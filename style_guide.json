@@ -1,0 +1,47 @@
+{
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "palette": {
+    "ink": "#17233C",
+    "paper": "#F7F2E8",
+    "white": "#FFFFFF",
+    "blue": "#2F66C7",
+    "red": "#C83E3E",
+    "gold": "#E8B44F",
+    "green": "#2C8064",
+    "muted": "#73809A"
+  },
+  "stroke": {
+    "width": 3,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "fonts": {
+    "primary": "Liberation Sans",
+    "display": "Liberation Sans"
+  },
+  "rig": {
+    "view_box": "0 0 500 800",
+    "head_pivot": [250, 210],
+    "torso_pivot": [250, 430],
+    "arm_left_pivot": [180, 420],
+    "arm_right_pivot": [320, 420],
+    "leg_left_pivot": [220, 650],
+    "leg_right_pivot": [280, 650]
+  },
+  "characters": {
+    "ecc": {
+      "role": "host",
+      "hair": "ponytail",
+      "hair_position": "back"
+    },
+    "ponytail": {
+      "role": "separate_hair_variant",
+      "hair": "ponytail",
+      "hair_position": "back"
+    }
+  }
+}

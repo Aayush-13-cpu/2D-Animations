@@ -1,0 +1,89 @@
+name: 1 - Audio and Sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  audio-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Download Rhubarb Lip Sync
+        run: |
+          curl -L --fail https://github.com/DanielSWolf/rhubarb-lip-sync/releases/latest/download/rhubarb-lip-sync-1.14.0-linux.zip -o rhubarb.zip
+          unzip rhubarb.zip -d rhubarb
+          chmod +x rhubarb/rhubarb
+
+      - name: Generate voiceover with Piper
+        run: |
+          if [ ! -f audio/voiceover.wav ]; then
+            python -m pip install piper-tts
+            python -m piper.download_voices en_US-lessac-medium
+            python -m piper --model en_US-lessac-medium --output_file audio/voiceover.wav < audio/script.txt
+          fi
+
+      - name: Generate word timestamps
+        run: |
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          import json
+
+          model = WhisperModel("base.en", device="cpu", compute_type="int8")
+          segments, _ = model.transcribe("audio/voiceover.wav", word_timestamps=True)
+          words = []
+          for segment in segments:
+              for word in segment.words or []:
+                  words.append({
+                      "word": word.word.strip(),
+                      "start": word.start,
+                      "end": word.end,
+                  })
+          with open("audio/timestamps.json", "w", encoding="utf-8") as output:
+              json.dump({"words": words}, output, indent=2)
+          PY
+
+      - name: Generate lip-sync cues
+        run: |
+          ./rhubarb/rhubarb -f json -o audio/lipsync.json audio/voiceover.wav
+
+      - name: Commit timestamps and lip sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/timestamps.json audio/lipsync.json
+          git diff --cached --quiet || git commit -m "Update timestamps and lip-sync data"
+          git push
+
+      - name: Convert voiceover to compact audio
+        run: ffmpeg -y -i audio/voiceover.wav -c:a aac -b:a 128k voiceover.m4a
+
+      - name: Prune previous voiceover artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name=="voiceover-audio" and .expired==false) | .id' |
+          while read -r id; do gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voiceover-audio
+          path: voiceover.m4a
+          retention-days: 1
