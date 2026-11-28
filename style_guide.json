@@ -5,43 +5,96 @@
     "fps": 30
   },
   "palette": {
-    "ink": "#17233C",
-    "paper": "#F7F2E8",
-    "white": "#FFFFFF",
-    "blue": "#2F66C7",
-    "red": "#C83E3E",
-    "gold": "#E8B44F",
-    "green": "#2C8064",
-    "muted": "#73809A"
+    "ink": "#0E1116",
+    "night": "#12151C",
+    "dusk": "#4A3A34",
+    "steel": "#262B34",
+    "slate": "#2C323C",
+    "ground": "#1E2229",
+    "smoke": "#8F98A6",
+    "bone": "#EDE6D6",
+    "muted": "#7C8696",
+    "skin": "#D9A47E",
+    "hair": "#3B2A20",
+    "hair_grey": "#8A8580",
+    "olive": "#5B6B3F",
+    "olive_dark": "#434F2E",
+    "charcoal": "#3A3D44",
+    "charcoal_dark": "#25272C",
+    "leather": "#2B2620",
+    "wood": "#4A3526",
+    "wood_dark": "#33251B",
+    "gold": "#D9A441",
+    "ember": "#E2572B",
+    "blood": "#B23A2E",
+    "mouth": "#3A1E1E",
+    "tongue": "#C9655A",
+    "silhouette": "#181C22"
   },
   "stroke": {
-    "width": 3,
+    "width": 4,
+    "detail_width": 3,
     "linecap": "round",
-    "linejoin": "round"
+    "linejoin": "round",
+    "note": "Units are character viewBox units; characters render at ~0.75 scale on stage = 3px lines"
   },
   "fonts": {
     "primary": "Liberation Sans",
-    "display": "Liberation Sans"
+    "display": "Liberation Sans Narrow",
+    "fallback": "DejaVu Sans Condensed, sans-serif"
   },
   "rig": {
     "view_box": "0 0 500 800",
-    "head_pivot": [250, 210],
-    "torso_pivot": [250, 430],
-    "arm_left_pivot": [180, 420],
-    "arm_right_pivot": [320, 420],
-    "leg_left_pivot": [220, 650],
-    "leg_right_pivot": [280, 650]
+    "ground_y": 786,
+    "root_pivot": [
+      250,
+      786
+    ],
+    "head_pivot": [
+      250,
+      210
+    ],
+    "torso_pivot": [
+      250,
+      520
+    ],
+    "arm_left_pivot": [
+      185,
+      258
+    ],
+    "forearm_left_pivot": [
+      178,
+      380
+    ],
+    "arm_right_pivot": [
+      315,
+      258
+    ],
+    "forearm_right_pivot": [
+      322,
+      380
+    ],
+    "leg_left_pivot": [
+      215,
+      520
+    ],
+    "leg_right_pivot": [
+      285,
+      520
+    ],
+    "left_right": "viewer's left/right",
+    "default_visible": [
+      "eyes_neutral",
+      "eyebrows_neutral",
+      "mouth_X"
+    ]
   },
-  "characters": {
-    "ecc": {
-      "role": "host",
-      "hair": "ponytail",
-      "hair_position": "back"
-    },
-    "ponytail": {
-      "role": "separate_hair_variant",
-      "hair": "ponytail",
-      "hair_position": "back"
+  "backgrounds": {
+    "view_box": "0 0 2400 1080",
+    "parallax": {
+      "bg_far": 0.2,
+      "bg_mid": 0.6,
+      "bg_near": 1.0
     }
   }
 }

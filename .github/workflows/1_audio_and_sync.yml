@@ -28,14 +28,14 @@ jobs:
 
       - name: Download Rhubarb Lip Sync
         run: |
-          curl -L --fail https://github.com/DanielSWolf/rhubarb-lip-sync/releases/latest/download/rhubarb-lip-sync-1.14.0-linux.zip -o rhubarb.zip
-          unzip rhubarb.zip -d rhubarb
-          chmod +x rhubarb/rhubarb
+          curl -L --fail https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip -o rhubarb.zip
+          unzip -q rhubarb.zip -d rhubarb
+          # zip contains a versioned subfolder; the binary needs its sibling res/ dir
+          echo "RHUBARB=$(find "$PWD/rhubarb" -type f -name rhubarb | head -1)" >> "$GITHUB_ENV"
 
       - name: Generate voiceover with Piper
         run: |
           if [ ! -f audio/voiceover.wav ]; then
-            python -m pip install piper-tts
             python -m piper.download_voices en_US-lessac-medium
             python -m piper --model en_US-lessac-medium --output_file audio/voiceover.wav < audio/script.txt
           fi
@@ -62,7 +62,10 @@ jobs:
 
       - name: Generate lip-sync cues
         run: |
-          ./rhubarb/rhubarb -f json -o audio/lipsync.json audio/voiceover.wav
+          chmod +x "$RHUBARB"
+          dialog=()
+          [ -f audio/script.txt ] && dialog=(--dialogFile audio/script.txt)
+          "$RHUBARB" -f json "${dialog[@]}" -o audio/lipsync.json audio/voiceover.wav
 
       - name: Commit timestamps and lip sync
         run: |

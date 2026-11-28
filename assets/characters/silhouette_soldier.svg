@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 800" width="500" height="800">
+  <!-- Background extra: solid silhouette, same body rig/pivots as host.svg, no face groups (never seen up close). -->
+  <g id="char_root" data-pivot="250 786" fill="#181C22" stroke="#181C22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g id="legs">
+      <g id="leg_left" data-pivot="215 520">
+        <path d="M192 510 L240 510 L236 745 L198 745 Z"/>
+        <path d="M238 740 L194 740 Q166 752 168 786 L240 786 Z"/>
+      </g>
+      <g id="leg_right" data-pivot="285 520">
+        <path d="M260 510 L308 510 L302 745 L264 745 Z"/>
+        <path d="M262 740 L306 740 Q334 752 332 786 L260 786 Z"/>
+      </g>
+    </g>
+    <g id="torso" data-pivot="250 520">
+      <path d="M346 120 L362 124 L222 560 L206 556 Z"/>
+      <path d="M232 196 L268 196 L270 252 L230 252 Z"/>
+      <path d="M178 250 Q250 228 322 250 L334 530 Q250 548 166 530 Z"/>
+      <path d="M150 300 h40 v120 h-40 Z"/>
+      <g id="arm_left" data-pivot="185 258">
+        <path d="M166 252 L204 258 L196 382 L160 378 Z"/>
+        <g id="forearm_left" data-pivot="178 380">
+          <path d="M160 372 L196 376 L190 470 L158 468 Z"/>
+          <circle cx="174" cy="490" r="20"/>
+        </g>
+      </g>
+      <g id="arm_right" data-pivot="315 258">
+        <path d="M334 252 L296 258 L304 382 L340 378 Z"/>
+        <g id="forearm_right" data-pivot="322 380">
+          <path d="M340 372 L304 376 L310 470 L342 468 Z"/>
+          <circle cx="326" cy="490" r="20"/>
+        </g>
+      </g>
+    </g>
+    <g id="head" data-pivot="250 210">
+      <ellipse cx="250" cy="140" rx="72" ry="76"/>
+      <path d="M160 116 Q164 34 250 32 Q336 34 340 116 L358 122 L142 122 Z"/>
+    </g>
+  </g>
+</svg>

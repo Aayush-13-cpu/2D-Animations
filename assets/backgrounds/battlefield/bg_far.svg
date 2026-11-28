@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1080" width="2400" height="1080">
+  <!-- Battlefield far layer (parallax 0.2x): opaque smoky dusk sky + distant ridges. -->
+  <defs>
+    <linearGradient id="bf_far_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12151C"/>
+      <stop offset="0.65" stop-color="#2C323C"/>
+      <stop offset="1" stop-color="#4A3A34"/>
+    </linearGradient>
+    <radialGradient id="bf_far_glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E2572B" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#E2572B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="1080" fill="url(#bf_far_sky)"/>
+  <ellipse cx="1620" cy="760" rx="620" ry="260" fill="url(#bf_far_glow)"/>
+  <ellipse cx="520" cy="800" rx="420" ry="180" fill="url(#bf_far_glow)" opacity="0.6"/>
+  <circle cx="1620" cy="600" r="70" fill="#D9A441" opacity="0.35"/>
+  <g fill="#8F98A6" opacity="0.12">
+    <ellipse cx="560" cy="520" rx="140" ry="260"/>
+    <ellipse cx="640" cy="300" rx="220" ry="140"/>
+    <ellipse cx="1700" cy="460" rx="120" ry="300"/>
+    <ellipse cx="1800" cy="200" rx="260" ry="150"/>
+  </g>
+  <path d="M0 760 Q300 650 620 720 T1260 690 T1900 710 T2400 680 L2400 1080 L0 1080 Z" fill="#262B34"/>
+  <path d="M0 820 Q420 740 860 800 T1700 780 T2400 790 L2400 1080 L0 1080 Z" fill="#1E2229"/>
+</svg>

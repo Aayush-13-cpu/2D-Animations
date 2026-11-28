@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1080" width="2400" height="1080">
+  <!-- Battlefield mid layer (parallax 0.6x): ruined town + dead trees, transparent above skyline. -->
+  <g fill="#2C323C" stroke="#0E1116" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M120 860 L120 600 L200 560 L260 610 L260 520 L340 520 L360 580 L420 560 L420 860 Z"/>
+    <path d="M760 860 L760 640 L820 600 L880 660 L900 560 L1000 560 L1000 700 L1060 680 L1060 860 Z"/>
+    <path d="M1480 860 L1480 560 L1560 540 L1580 600 L1660 590 L1680 500 L1760 520 L1760 860 Z"/>
+    <path d="M2080 860 L2080 660 L2160 620 L2240 680 L2240 860 Z"/>
+  </g>
+  <g fill="#12151C">
+    <path d="M160 640 h40 v50 h-40 Z M290 560 h36 v46 h-36 Z M290 660 h36 v46 h-36 Z M360 620 h36 v50 h-36 Z"/>
+    <path d="M790 680 h40 v50 h-40 Z M920 600 h50 v60 h-50 Z M920 720 h50 v60 h-50 Z"/>
+    <path d="M1510 600 h40 v50 h-40 Z M1600 640 h40 v50 h-40 Z M1690 560 h44 v54 h-44 Z M1690 680 h44 v54 h-44 Z"/>
+    <path d="M2120 700 h40 v46 h-40 Z"/>
+  </g>
+  <g fill="none" stroke="#0E1116" stroke-width="10" stroke-linecap="round">
+    <path d="M560 860 L572 600 M566 700 L520 650 M570 660 L620 610 M568 760 L610 730"/>
+    <path d="M1260 860 L1250 640 M1254 720 L1210 690 M1252 680 L1300 630"/>
+    <path d="M1950 860 L1956 560 M1956 600 L1880 600 M1956 640 L1890 640"/>
+  </g>
+  <path d="M0 850 Q600 830 1200 850 T2400 845 L2400 900 L0 900 Z" fill="#262B34"/>
+</svg>

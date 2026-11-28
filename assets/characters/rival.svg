@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 800" width="500" height="800">
+  <!-- Rival: enemy commander. Same rig/pivots/face groups as host.svg (face copied from it). -->
+  <g id="char_root" data-pivot="250 786" stroke="#0E1116" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g id="legs">
+      <g id="leg_left" data-pivot="215 520">
+        <path d="M192 510 L240 510 L236 745 L198 745 Z" fill="#25272C"/>
+        <path d="M240 690 L194 690 L194 752 Q166 756 168 786 L240 786 Z" fill="#2B2620"/>
+      </g>
+      <g id="leg_right" data-pivot="285 520">
+        <path d="M260 510 L308 510 L302 745 L264 745 Z" fill="#25272C"/>
+        <path d="M260 690 L306 690 L306 752 Q334 756 332 786 L260 786 Z" fill="#2B2620"/>
+      </g>
+    </g>
+    <g id="torso" data-pivot="250 520">
+      <path d="M232 196 L268 196 L270 252 L230 252 Z" fill="#D9A47E"/>
+      <path d="M176 250 Q250 228 324 250 L346 620 Q250 640 154 620 Z" fill="#3A3D44"/>
+      <path d="M250 300 L250 624" fill="none" stroke-width="3"/>
+      <path d="M218 242 L250 300 L232 316 L196 256 Z" fill="#25272C"/>
+      <path d="M282 242 L250 300 L268 316 L304 256 Z" fill="#25272C"/>
+      <circle cx="226" cy="350" r="6" fill="#D9A441" stroke-width="3"/>
+      <circle cx="274" cy="350" r="6" fill="#D9A441" stroke-width="3"/>
+      <circle cx="226" cy="410" r="6" fill="#D9A441" stroke-width="3"/>
+      <circle cx="274" cy="410" r="6" fill="#D9A441" stroke-width="3"/>
+      <path d="M170 462 L330 462 L332 490 L168 490 Z" fill="#2B2620"/>
+      <path d="M238 464 h24 v24 h-24 Z" fill="#D9A441" stroke-width="3"/>
+      <g id="arm_left" data-pivot="185 258">
+        <path d="M164 252 L206 258 L198 384 L158 380 Z" fill="#3A3D44"/>
+        <path d="M160 330 L201 334 L200 354 L159 350 Z" fill="#B23A2E" stroke-width="3"/>
+        <path d="M156 246 L208 252 L206 268 L154 262 Z" fill="#D9A441" stroke-width="3"/>
+        <g id="forearm_left" data-pivot="178 380">
+          <path d="M158 372 L198 376 L192 470 L156 468 Z" fill="#3A3D44"/>
+          <path d="M155 454 L193 457 L192 474 L155 472 Z" fill="#B23A2E" stroke-width="3"/>
+          <circle cx="174" cy="490" r="20" fill="#D9A47E"/>
+        </g>
+      </g>
+      <g id="arm_right" data-pivot="315 258">
+        <path d="M336 252 L294 258 L302 384 L342 380 Z" fill="#3A3D44"/>
+        <path d="M344 246 L292 252 L294 268 L346 262 Z" fill="#D9A441" stroke-width="3"/>
+        <g id="forearm_right" data-pivot="322 380">
+          <path d="M342 372 L302 376 L308 470 L344 468 Z" fill="#3A3D44"/>
+          <path d="M345 454 L307 457 L308 474 L345 472 Z" fill="#B23A2E" stroke-width="3"/>
+          <circle cx="326" cy="490" r="20" fill="#D9A47E"/>
+        </g>
+      </g>
+    </g>
+    <g id="head" data-pivot="250 210">
+      <circle cx="172" cy="142" r="14" fill="#D9A47E"/>
+      <circle cx="328" cy="142" r="14" fill="#D9A47E"/>
+      <ellipse cx="250" cy="130" rx="78" ry="84" fill="#D9A47E"/>
+      <path d="M174 96 Q168 140 182 156 L190 100 Z" fill="#8A8580" stroke-width="3"/>
+      <path d="M326 96 Q332 140 318 156 L310 100 Z" fill="#8A8580" stroke-width="3"/>
+      <path d="M158 66 Q168 14 250 12 Q332 14 342 66 L322 90 L178 90 Z" fill="#3A3D44"/>
+      <path d="M178 84 L322 84 L322 104 L178 104 Z" fill="#B23A2E"/>
+      <path d="M196 100 Q250 120 304 100 L302 108 Q250 130 198 108 Z" fill="#25272C"/>
+      <path d="M250 44 L262 60 L250 76 L238 60 Z" fill="#D9A441" stroke-width="3"/>
+
+      <g id="eyes_neutral">
+        <ellipse cx="220" cy="146" rx="11" ry="13" fill="#EDE6D6" stroke-width="3"/>
+        <ellipse cx="280" cy="146" rx="11" ry="13" fill="#EDE6D6" stroke-width="3"/>
+        <circle cx="222" cy="148" r="6" fill="#0E1116" stroke="none"/>
+        <circle cx="278" cy="148" r="6" fill="#0E1116" stroke="none"/>
+      </g>
+      <g id="eyes_angry" display="none">
+        <path d="M208 142 L232 148 Q232 160 220 160 Q208 160 208 148 Z" fill="#EDE6D6" stroke-width="3"/>
+        <path d="M292 142 L268 148 Q268 160 280 160 Q292 160 292 148 Z" fill="#EDE6D6" stroke-width="3"/>
+        <circle cx="221" cy="153" r="5" fill="#0E1116" stroke="none"/>
+        <circle cx="279" cy="153" r="5" fill="#0E1116" stroke="none"/>
+      </g>
+      <g id="eyes_shocked" display="none">
+        <ellipse cx="220" cy="144" rx="14" ry="17" fill="#EDE6D6" stroke-width="3"/>
+        <ellipse cx="280" cy="144" rx="14" ry="17" fill="#EDE6D6" stroke-width="3"/>
+        <circle cx="220" cy="145" r="3" fill="#0E1116" stroke="none"/>
+        <circle cx="280" cy="145" r="3" fill="#0E1116" stroke="none"/>
+      </g>
+      <g id="eyes_closed" display="none" fill="none" stroke-width="3">
+        <path d="M208 148 Q220 156 232 148"/>
+        <path d="M268 148 Q280 156 292 148"/>
+      </g>
+
+      <g id="eyebrows_neutral" fill="#8A8580" stroke-width="3">
+        <path d="M206 124 Q220 116 234 122 L234 127 Q220 122 206 129 Z"/>
+        <path d="M294 124 Q280 116 266 122 L266 127 Q280 122 294 129 Z"/>
+      </g>
+      <g id="eyebrows_angry" display="none" fill="#8A8580" stroke-width="3">
+        <path d="M206 116 L236 128 L234 134 L204 122 Z"/>
+        <path d="M294 116 L264 128 L266 134 L296 122 Z"/>
+      </g>
+      <g id="eyebrows_worried" display="none" fill="#8A8580" stroke-width="3">
+        <path d="M206 128 L234 116 L236 122 L208 134 Z"/>
+        <path d="M294 128 L266 116 L264 122 L292 134 Z"/>
+      </g>
+
+      <path d="M250 150 Q242 170 252 174" fill="none" stroke-width="3"/>
+
+      <!-- Rhubarb mouth shapes: A=MBP, B=most consonants, C=EH, D=AA, E=AO, F=UW/OO, G=F/V, H=L, X=rest -->
+      <g id="mouth_A" display="none"><path d="M232 190 L268 190" fill="none"/></g>
+      <g id="mouth_B" display="none">
+        <path d="M230 186 Q250 182 270 186 Q268 200 250 200 Q232 200 230 186 Z" fill="#3A1E1E"/>
+        <path d="M234 187 Q250 184 266 187 L265 192 Q250 190 235 192 Z" fill="#EDE6D6" stroke-width="2"/>
+      </g>
+      <g id="mouth_C" display="none">
+        <path d="M228 184 Q250 180 272 184 Q270 206 250 206 Q230 206 228 184 Z" fill="#3A1E1E"/>
+        <path d="M233 185 Q250 182 267 185 L266 190 Q250 188 234 190 Z" fill="#EDE6D6" stroke-width="2"/>
+      </g>
+      <g id="mouth_D" display="none">
+        <path d="M228 180 Q250 176 272 180 Q272 218 250 218 Q228 218 228 180 Z" fill="#3A1E1E"/>
+        <path d="M236 208 Q250 198 264 208 Q258 216 250 216 Q242 216 236 208 Z" fill="#C9655A" stroke="none"/>
+      </g>
+      <g id="mouth_E" display="none"><ellipse cx="250" cy="192" rx="14" ry="16" fill="#3A1E1E"/></g>
+      <g id="mouth_F" display="none"><ellipse cx="250" cy="192" rx="8" ry="9" fill="#3A1E1E"/></g>
+      <g id="mouth_G" display="none">
+        <path d="M232 186 Q250 182 268 186 Q266 198 250 198 Q234 198 232 186 Z" fill="#3A1E1E"/>
+        <path d="M238 186 L262 186 L261 193 L239 193 Z" fill="#EDE6D6" stroke-width="2"/>
+      </g>
+      <g id="mouth_H" display="none">
+        <path d="M228 184 Q250 180 272 184 Q270 206 250 206 Q230 206 228 184 Z" fill="#3A1E1E"/>
+        <path d="M240 198 Q250 186 260 198 Z" fill="#C9655A" stroke="none"/>
+      </g>
+      <g id="mouth_X"><path d="M234 190 Q250 196 266 190" fill="none"/></g>
+      <path d="M224 178 Q250 166 276 178 Q264 186 250 179 Q236 186 224 178 Z" fill="#8A8580" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

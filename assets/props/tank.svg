@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300">
+  <!-- Generic tank, side view facing right. Rotate #turret around its pivot for aiming. -->
+  <g stroke="#0E1116" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g id="turret" data-pivot="300 120">
+      <path d="M330 104 L560 96 L560 116 L330 124 Z" fill="#434F2E"/>
+      <path d="M210 140 Q220 80 300 76 Q370 76 380 140 Z" fill="#5B6B3F"/>
+      <circle cx="270" cy="104" r="8" fill="#D9A441" stroke-width="3"/>
+    </g>
+    <path d="M90 140 L510 140 L540 200 L60 200 Z" fill="#5B6B3F"/>
+    <rect x="60" y="196" width="480" height="70" rx="35" fill="#25272C"/>
+    <g fill="#3A3D44">
+      <circle cx="110" cy="231" r="24"/><circle cx="190" cy="231" r="24"/><circle cx="270" cy="231" r="24"/>
+      <circle cx="350" cy="231" r="24"/><circle cx="430" cy="231" r="24"/><circle cx="500" cy="231" r="20"/>
+    </g>
+  </g>
+</svg>

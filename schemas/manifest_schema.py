@@ -85,7 +85,7 @@ class Manifest(BaseModel):
     def validate_scene_order(self) -> "Manifest":
         previous_end = -1
         for scene in self.scenes:
-            if scene.start_frame <= previous_end:
+            if scene.start_frame < previous_end:
                 raise ValueError("Scenes must be in ascending, non-overlapping frame order")
             previous_end = scene.end_frame
         return self

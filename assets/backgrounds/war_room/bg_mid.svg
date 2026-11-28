@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1080" width="2400" height="1080">
+  <!-- War room mid layer (parallax 0.6x): filing cabinets, faction flags, wall clock; transparent elsewhere. -->
+  <g stroke="#0E1116" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="160" y="420" width="260" height="440" fill="#2C323C"/>
+    <rect x="180" y="440" width="220" height="130" fill="#3A3D44"/>
+    <rect x="180" y="585" width="220" height="130" fill="#3A3D44"/>
+    <rect x="180" y="730" width="220" height="110" fill="#3A3D44"/>
+    <path d="M260 500 h60 M260 645 h60 M260 785 h60" stroke-width="8"/>
+    <rect x="1980" y="460" width="260" height="400" fill="#2C323C"/>
+    <rect x="2000" y="480" width="220" height="170" fill="#3A3D44"/>
+    <rect x="2000" y="670" width="220" height="170" fill="#3A3D44"/>
+    <path d="M2080 560 h60 M2080 750 h60" stroke-width="8"/>
+    <path d="M560 860 V300" stroke-width="10"/>
+    <path d="M566 310 L760 330 L752 470 L566 450 Z" fill="#5B6B3F"/>
+    <path d="M640 360 l14 28 l30 4 l-22 20 l6 30 l-28 -14 l-28 14 l6 -30 l-22 -20 l30 -4 Z" fill="#D9A441" stroke-width="3"/>
+    <path d="M1840 860 V300" stroke-width="10"/>
+    <path d="M1834 310 L1640 330 L1648 470 L1834 450 Z" fill="#25272C"/>
+    <path d="M1834 360 L1644 378 L1646 410 L1834 394 Z" fill="#B23A2E" stroke-width="3"/>
+    <path d="M1740 410 L1756 430 L1740 450 L1724 430 Z" fill="#D9A441" stroke-width="3"/>
+    <circle cx="1200" cy="100" r="60" fill="#EDE6D6"/>
+    <path d="M1200 100 V62 M1200 100 L1226 114" stroke-width="5"/>
+  </g>
+</svg>

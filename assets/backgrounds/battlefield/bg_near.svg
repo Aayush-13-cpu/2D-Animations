@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1080" width="2400" height="1080">
+  <!-- Battlefield near layer (parallax 1.0x): muddy ground characters stand on (y≈980), sandbags + wire at the edges. -->
+  <path d="M0 880 Q600 860 1200 890 T2400 875 L2400 1080 L0 1080 Z" fill="#1E2229"/>
+  <path d="M0 960 Q700 940 1300 970 T2400 955 L2400 1080 L0 1080 Z" fill="#25272C"/>
+  <ellipse cx="1180" cy="1010" rx="260" ry="34" fill="#12151C"/>
+  <g fill="#4A3A34" stroke="#0E1116" stroke-width="4" stroke-linejoin="round">
+    <rect x="80" y="880" width="150" height="62" rx="28"/>
+    <rect x="220" y="880" width="150" height="62" rx="28"/>
+    <rect x="150" y="826" width="150" height="62" rx="28"/>
+    <rect x="2030" y="870" width="150" height="62" rx="28"/>
+    <rect x="2170" y="870" width="150" height="62" rx="28"/>
+    <rect x="2100" y="816" width="150" height="62" rx="28"/>
+  </g>
+  <g fill="none" stroke="#0E1116" stroke-linecap="round">
+    <path d="M520 940 L530 840 M760 950 L770 845 M1640 945 L1650 840 M1880 940 L1890 842" stroke-width="10"/>
+    <path d="M528 860 Q645 900 768 864 M526 900 Q645 940 766 902 M1648 862 Q1765 900 1888 864 M1646 900 Q1765 938 1886 902" stroke-width="3"/>
+    <path d="M580 870 l12 14 m-12 0 l12 -14 M690 880 l12 14 m-12 0 l12 -14 M1700 870 l12 14 m-12 0 l12 -14 M1810 880 l12 14 m-12 0 l12 -14" stroke-width="3"/>
+  </g>
+</svg>

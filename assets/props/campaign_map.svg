@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <!-- Fictional campaign map (not real geography). #front_line and #advance_arrow are animated by the engine. -->
+  <g stroke="#0E1116" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="10" width="1180" height="780" rx="12" fill="#EDE6D6"/>
+    <path d="M10 560 Q160 520 220 600 Q300 700 460 660 Q600 640 700 720 Q820 790 1190 700 L1190 790 L10 790 Z" fill="#7C8696"/>
+    <path d="M10 10 H620 Q560 160 640 260 Q560 380 600 560 Q420 640 240 590 Q140 520 10 560 Z" fill="#5B6B3F" opacity="0.75"/>
+    <path d="M620 10 H1190 V700 Q900 760 760 700 Q640 640 600 560 Q560 380 640 260 Q560 160 620 10 Z" fill="#B23A2E" opacity="0.6"/>
+    <path id="front_line" d="M620 10 Q560 160 640 260 Q560 380 600 560" fill="none" stroke="#0E1116" stroke-width="6" stroke-dasharray="18 14"/>
+    <path id="advance_arrow" d="M300 300 Q420 250 540 300 L530 270 L600 316 L520 350 L536 322 Q420 280 310 330 Z" fill="#D9A441"/>
+    <g fill="#0E1116" stroke="none">
+      <circle cx="280" cy="220" r="10"/><circle cx="880" cy="300" r="10"/><circle cx="760" cy="520" r="10"/>
+    </g>
+  </g>
+  <g font-family="Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="700" font-size="34" fill="#0E1116">
+    <text id="city_1" x="300" y="210">CITY ONE</text>
+    <text id="city_2" x="900" y="290">CITY TWO</text>
+    <text id="city_3" x="780" y="510">CITY THREE</text>
+  </g>
+</svg>

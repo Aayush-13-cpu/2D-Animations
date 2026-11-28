@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1080" width="2400" height="1080">
+  <!-- War room far layer (parallax 0.2x): opaque paneled wall, big wall map, hanging-lamp glow. -->
+  <defs>
+    <radialGradient id="wr_far_lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#D9A441" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#D9A441" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="1080" fill="#1E2229"/>
+  <g stroke="#12151C" stroke-width="6">
+    <path d="M200 0 V1080 M600 0 V1080 M1000 0 V1080 M1400 0 V1080 M1800 0 V1080 M2200 0 V1080"/>
+  </g>
+  <rect y="700" width="2400" height="380" fill="#33251B"/>
+  <path d="M0 700 H2400" stroke="#0E1116" stroke-width="8"/>
+  <g stroke="#0E1116" stroke-width="4" stroke-linejoin="round">
+    <rect x="700" y="160" width="1000" height="460" fill="#4A3526"/>
+    <rect x="720" y="180" width="960" height="420" fill="#7C8696"/>
+    <path d="M720 180 H1100 Q1050 260 1120 330 Q1060 420 1150 600 H720 Z" fill="#8F98A6"/>
+    <path d="M1300 180 Q1260 300 1340 380 Q1300 480 1380 600 H1680 V180 Z" fill="#8F98A6"/>
+  </g>
+  <path d="M1220 200 Q1180 320 1240 420 Q1200 520 1260 590" fill="none" stroke="#B23A2E" stroke-width="5" stroke-dasharray="14 12"/>
+  <ellipse cx="1200" cy="260" rx="700" ry="380" fill="url(#wr_far_lamp)"/>
+</svg>
