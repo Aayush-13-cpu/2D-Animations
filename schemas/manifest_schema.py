@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
 Easing = Literal["linear", "easeInOutCubic", "easeOutBack", "spring"]
-Expression = Literal["neutral", "angry", "shocked", "worried"]
+Expression = Literal["neutral", "angry", "shocked", "worried", "calm"]
+Sky = Literal["dawn", "day", "dusk", "night", "storm"]
+Fx = Literal["rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals"]
 Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"]
 Animation = Literal["pop", "fade", "slide_up", "wipe", "slam", "none"]
 
@@ -43,6 +45,7 @@ class CharacterBeat(BaseModel):
     """At `frame`, ease into this pose/transform and switch expression."""
 
     frame: int = Field(ge=0)
+    ease: int | None = Field(default=None, ge=1)  # frames to reach this beat (default 8)
     expression: Expression | None = None
     pose: dict[Joint, float] | None = None
     transform: Transform | None = None
@@ -52,7 +55,9 @@ class Character(BaseModel):
     id: str
     asset: str
     rig: RigState = Field(default_factory=RigState)
-    talking: bool = False  # drive mouth_* from audio/lipsync.json
+    talking: bool = False  # drive mouth_* from the manifest's lipsync file
+    flip: bool = False
+    z: float | None = None  # draw order in the world (higher = in front)
     enter_frame: int | None = None
     exit_frame: int | None = None
     animation: Animation = "slide_up"
@@ -68,6 +73,10 @@ class Prop(BaseModel):
     visible: bool = True
     animation: Animation = "pop"
     text: dict[str, str] = Field(default_factory=dict)  # <text id> -> replacement string
+    flip: bool = False
+    z: float | None = None
+    beats: list[CharacterBeat] = Field(default_factory=list)  # transform beats (pose/expression ignored)
+    idle: Literal["flicker", "sway", "bob"] | None = None
 
 
 class KineticText(BaseModel):
@@ -76,7 +85,7 @@ class KineticText(BaseModel):
     y: float
     enter_frame: int
     exit_frame: int | None = None
-    style: Literal["title", "subtitle", "date", "caption", "quote"] = "title"
+    style: Literal["title", "subtitle", "date", "caption", "quote", "cc"] = "title"
     animation: Animation = "pop"
 
 
@@ -86,6 +95,8 @@ class Scene(BaseModel):
     end_frame: int = Field(gt=0)
     duration_frames: int | None = None
     background: str
+    sky: Sky | None = None
+    fx: list[Fx] = Field(default_factory=list)
     camera: Camera = Field(default_factory=Camera)
     camera_end: Camera | None = None
     characters: list[Character] = Field(default_factory=list)
@@ -101,6 +112,7 @@ class Scene(BaseModel):
         timed = [(f"character {c.id}", c.enter_frame, c.exit_frame) for c in self.characters]
         timed += [(f"character {c.id} beat", b.frame, None) for c in self.characters for b in c.beats]
         timed += [(f"prop {p.id}", p.enter_frame, p.exit_frame) for p in self.props]
+        timed += [(f"prop {p.id} beat", b.frame, None) for p in self.props for b in p.beats]
         timed += [(f"text '{t.text}'", t.enter_frame, t.exit_frame) for t in self.text]
         for label, enter, exit_ in timed:
             for frame in (enter, exit_):
@@ -117,7 +129,7 @@ class Manifest(BaseModel):
     width: int = Field(default=1920, ge=1)
     height: int = Field(default=1080, ge=1)
     title: str
-    lipsync: str | None = "audio/lipsync.json"
+    lipsync: str | None = None
     scenes: list[Scene] = Field(min_length=1)
 
     @model_validator(mode="after")

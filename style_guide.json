@@ -96,5 +96,107 @@
       "bg_mid": 0.6,
       "bg_near": 1.0
     }
+  },
+  "cutout": {
+    "palette": {
+      "ink": "#2b2118",
+      "white": "#fffdf6",
+      "mouth": "#5a2320",
+      "tongue": "#e0706a",
+      "gold": "#f4c542",
+      "glow": "#fff1b8",
+      "wood": "#9a6a3c",
+      "wood_dark": "#6e4a28",
+      "stone": "#b9ad99",
+      "stone_dark": "#8c816f",
+      "hay": "#e8c85a",
+      "leaf": "#6aa84f",
+      "leaf_dark": "#4f8a3a",
+      "water": "#4f9ccf",
+      "water_dark": "#3a7fb0",
+      "sand": "#e3c08a"
+    },
+    "people": {
+      "jesus": [
+        "#f6f1e6",
+        "#ddd5c4",
+        "#b83a3a",
+        "#c68a5a"
+      ],
+      "mary": [
+        "#2f6fc0",
+        "#2456a0",
+        "#9cc3ef",
+        "#c68a5a"
+      ],
+      "man": [
+        "#4f7fc0",
+        "#3a62a0",
+        "#f2d6a8",
+        "#e0ac7e"
+      ],
+      "woman": [
+        "#d6587e",
+        "#b0405f",
+        "#f4b942",
+        "#d29a6e"
+      ],
+      "elder": [
+        "#8a77b8",
+        "#6c5a98",
+        "#fbf7ee",
+        "#e6b48a"
+      ],
+      "child": [
+        "#f2c14e",
+        "#d9a52e",
+        "#4caf50",
+        "#f0c090"
+      ],
+      "shepherd": [
+        "#a0703a",
+        "#7d5528",
+        "#e8d8b0",
+        "#b97a4f"
+      ],
+      "angel": [
+        "#fbf7ee",
+        "#e8e0cc",
+        "#f4c542",
+        "#f3d2b0"
+      ],
+      "master": [
+        "#e8772e",
+        "#c95f1f",
+        "#f4c542",
+        "#c98a5e"
+      ],
+      "monk": [
+        "#a33b3b",
+        "#7f2a2a",
+        "#e8772e",
+        "#d9a070"
+      ],
+      "seeker": [
+        "#2f9e9a",
+        "#237a77",
+        "#f2d6a8",
+        "#e2b088"
+      ],
+      "samurai": [
+        "#2c3e78",
+        "#1f2d5c",
+        "#c0c4cc",
+        "#e8b88e"
+      ],
+      "nun": [
+        "#4f5678",
+        "#3c4260",
+        "#fbf7ee",
+        "#f0c8a0"
+      ]
+    },
+    "outline": 2.6,
+    "units": "paper-engine units: figure ~190 tall, feet at (0,0); horizon 760, ground 850"
   }
 }

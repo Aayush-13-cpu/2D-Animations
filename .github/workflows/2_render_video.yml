@@ -3,13 +3,17 @@ name: 2 - Render Video
 on:
   workflow_dispatch:
     inputs:
+      video:
+        description: Video id (folder under videos/, narrated by workflow 1)
+        required: true
+        type: string
       test_mode:
         description: Render the first 10 seconds only
         required: true
         default: true
         type: boolean
       audio_run_id:
-        description: Optional Workflow 1 run ID
+        description: Optional Workflow 1 run ID (default = newest voiceover-<video> artifact)
         required: false
         default: ""
         type: string
@@ -17,6 +21,9 @@ on:
 permissions:
   contents: read
   actions: write
+
+env:
+  VIDEO: ${{ inputs.video }}
 
 jobs:
   validate_and_plan:
@@ -31,13 +38,21 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Build manifest
+        run: |
+          [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
+          if [ -f "videos/$VIDEO/source.json" ]; then python engine/adapt.py "$VIDEO"
+          elif [ -f "videos/$VIDEO/build_manifest.py" ]; then python "videos/$VIDEO/build_manifest.py"
+          fi
+          test -f "videos/$VIDEO/manifest.json"
+
       - name: Install schema dependencies
         run: pip install --disable-pip-version-check "pydantic>=2,<3"
 
       - name: Validate manifest
         id: validate
         run: |
-          python schemas/manifest_schema.py scenes/manifest.json > validation.json
+          python schemas/manifest_schema.py "videos/$VIDEO/manifest.json" > validation.json
           python - <<'PY'
           import json
           import os
@@ -91,9 +106,18 @@ jobs:
           pip install --disable-pip-version-check "pydantic>=2,<3" "playwright>=1.48,<2"
           python -m playwright install --with-deps chromium
 
+      - name: Build manifest
+        run: |
+          [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
+          if [ -f "videos/$VIDEO/source.json" ]; then python engine/adapt.py "$VIDEO"
+          elif [ -f "videos/$VIDEO/build_manifest.py" ]; then python "videos/$VIDEO/build_manifest.py"
+          fi
+          test -f "videos/$VIDEO/manifest.json"
+
       - name: Render chunk
         run: |
           python engine/render_chunk.py \
+            --video "$VIDEO" \
             --start-frame "${{ matrix.start }}" \
             --end-frame "${{ matrix.end }}" \
             --fps 30 \
@@ -124,16 +148,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AUDIO_RUN_ID: ${{ inputs.audio_run_id }}
         run: |
-          if [ -n "$AUDIO_RUN_ID" ]; then
-            gh run download "$AUDIO_RUN_ID" --name voiceover-audio
-          else
-            latest_id=$(gh run list --workflow='1_audio_and_sync.yml' --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-            if [ -z "$latest_id" ] || [ "$latest_id" = "null" ]; then
-              echo "No successful Workflow 1 audio run found" >&2
-              exit 1
-            fi
-            gh run download "$latest_id" --name voiceover-audio
+          run_id="$AUDIO_RUN_ID"
+          if [ -z "$run_id" ]; then
+            run_id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=voiceover-$VIDEO&per_page=20" \
+              --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
           fi
+          if [ -z "$run_id" ]; then
+            echo "No unexpired voiceover-$VIDEO artifact (kept 1 day): re-run workflow 1 for $VIDEO" >&2
+            exit 1
+          fi
+          gh run download "$run_id" --name "voiceover-$VIDEO"
 
       - name: Concatenate chunks
         run: |
@@ -149,7 +173,7 @@ jobs:
         run: |
           # Review frames for checking layout without downloading/decoding the video locally.
           mkdir -p stills
-          interval=$([ "$TEST_MODE" = "true" ] && echo 1 || echo 6)
+          interval=$([ "$TEST_MODE" = "true" ] && echo 1 || echo 10)
           ffmpeg -y -loglevel error -i final_video.mp4 -vf "fps=1/${interval},scale=960:-1" stills/still_%03d.png
           ls stills | wc -l
 
@@ -157,18 +181,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name=="final-video" or .name=="preview-stills") and .expired==false) | .id' |
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name=="final-${{ inputs.video }}" or .name=="stills-${{ inputs.video }}") and .expired==false) | .id' |
           while read -r id; do gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: final-video
+          name: final-${{ inputs.video }}
           path: final_video.mp4
           retention-days: 1
 
       - uses: actions/upload-artifact@v4
         with:
-          name: preview-stills
+          name: stills-${{ inputs.video }}
           path: stills/
           retention-days: 1
 

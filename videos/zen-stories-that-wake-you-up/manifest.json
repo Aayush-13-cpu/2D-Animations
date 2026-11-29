@@ -1,0 +1,9685 @@
+{
+ "title": "Osho and the Zen Stories That Wake You Up",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "lipsync": null,
+ "scenes": [
+  {
+   "id": "c01b01",
+   "start_frame": 0,
+   "end_frame": 396,
+   "background": "zen",
+   "sky": "dawn",
+   "fx": [
+    "mist"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b01-c0-master",
+     "asset": "master",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 60,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Osho and the Zen Stories That Wake You Up",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "title",
+     "animation": "none"
+    },
+    {
+     "text": "Osho, The Book of Wisdom",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "subtitle",
+     "animation": "none"
+    },
+    {
+     "text": "O Show told hundreds of zen stories",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 40,
+     "exit_frame": 123,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and they are strange.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 123,
+     "exit_frame": 166,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They don't give you a philosophy to",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 182,
+     "exit_frame": 230,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "carry home.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 230,
+     "exit_frame": 262,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They hit you,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 271,
+     "exit_frame": 297,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "like a bucket of cold water in",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 297,
+     "exit_frame": 361,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the morning.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 361,
+     "exit_frame": 386,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b02",
+   "start_frame": 396,
+   "end_frame": 666,
+   "background": "zen",
+   "sky": "dawn",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b02-c0-master",
+     "asset": "master",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 396,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      },
+      {
+       "frame": 426,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "And if you are lucky,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 400,
+     "exit_frame": 432,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "for one moment you are awake,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 432,
+     "exit_frame": 490,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the mind stops,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 502,
+     "exit_frame": 533,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "it doesn't know what to say,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 533,
+     "exit_frame": 581,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and in that gap something opens.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 586,
+     "exit_frame": 650,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b03",
+   "start_frame": 666,
+   "end_frame": 1082,
+   "background": "sea",
+   "sky": "night",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c01b03-c0-stones",
+     "asset": "stones",
+     "flip": false,
+     "z": 900.0,
+     "transform": {
+      "x": 960,
+      "y": 900,
+      "scale": 1.4
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "He gave this advice,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 670,
+     "exit_frame": 707,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "remain in wonder if you want mysteries",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 713,
+     "exit_frame": 779,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "to open up for you.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 779,
+     "exit_frame": 829,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "So don't try to solve these stories",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 832,
+     "exit_frame": 887,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "like a puzzle in the newspaper.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 887,
+     "exit_frame": 953,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Just let them fall into you like",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 968,
+     "exit_frame": 1016,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "stones into a pond.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1016,
+     "exit_frame": 1070,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b04",
+   "start_frame": 1082,
+   "end_frame": 1192,
+   "background": "sea",
+   "sky": "night",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c01b04-c0-lotus",
+     "asset": "lotus",
+     "flip": false,
+     "z": 900.0,
+     "transform": {
+      "x": 960,
+      "y": 900,
+      "scale": 1.4
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "And watch the ripples.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1084,
+     "exit_frame": 1121,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The ripples are the real teaching.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1133,
+     "exit_frame": 1192,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b01",
+   "start_frame": 1192,
+   "end_frame": 1539,
+   "background": "city",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b01-c0-master",
+     "asset": "master",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 1314,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b01-crowd1-0",
+     "asset": "crowd_2",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 695.5505154639176,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-1",
+     "asset": "crowd_3",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 737.9340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-2",
+     "asset": "crowd_4",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 780.3175257731958,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-3",
+     "asset": "crowd_5",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 842.7010309278351,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-4",
+     "asset": "crowd_6",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 885.0845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-5",
+     "asset": "crowd_1",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 927.4680412371134,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-6",
+     "asset": "crowd_2",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 989.8515463917525,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-7",
+     "asset": "crowd_3",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1032.2350515463918,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-8",
+     "asset": "crowd_4",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1074.618556701031,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-9",
+     "asset": "crowd_5",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1137.00206185567,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-10",
+     "asset": "crowd_6",
+     "z": 804.3298969072165,
+     "rig": {
+      "transform": {
+       "x": 1179.3855670103094,
+       "y": 834.3298969072165,
+       "scale": 0.7418556701030928
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c02b01-crowd1-11",
+     "asset": "crowd_1",
+     "z": 813.2783505154639,
+     "rig": {
+      "transform": {
+       "x": 1241.7690721649485,
+       "y": 843.2783505154639,
+       "scale": 0.8696907216494845
+      }
+     },
+     "animation": "none",
+     "beats": []
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Is That So?",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 1192,
+     "exit_frame": 1278,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A Zen story",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 1192,
+     "exit_frame": 1278,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "In a village in Japan lived a",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1258,
+     "exit_frame": 1309,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "master named Hakuan.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1309,
+     "exit_frame": 1362,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Everybody respected him.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1373,
+     "exit_frame": 1422,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They said, what a pure man,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1429,
+     "exit_frame": 1481,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "what a holy man.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1481,
+     "exit_frame": 1529,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b02",
+   "start_frame": 1539,
+   "end_frame": 1833,
+   "background": "city",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b02-c1-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 800,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 1539,
+       "expression": "worried"
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b02-c2-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 600,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 1539,
+       "expression": "worried"
+      },
+      {
+       "frame": 1599,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b02-c0-house",
+     "asset": "house",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "a young girl in the village became",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1544,
+     "exit_frame": 1595,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "pregnant.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1595,
+     "exit_frame": 1620,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Her parents were furious.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1630,
+     "exit_frame": 1667,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Who is the father?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1677,
+     "exit_frame": 1720,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And the girl afraid said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1726,
+     "exit_frame": 1784,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "it is Hakuan.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1787,
+     "exit_frame": 1821,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b03",
+   "start_frame": 1833,
+   "end_frame": 2080,
+   "background": "hills",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b03-c1-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1100,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [],
+     "animation": "none"
+    },
+    {
+     "id": "c02b03-c2-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 600,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 1845,
+       "ease": 90,
+       "transform": {
+        "x": 850,
+        "y": 850
+       }
+      },
+      {
+       "frame": 1845,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 1853,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 1861,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 1869,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 1877,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 1885,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 1893,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 1901,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 1909,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 1917,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 1925,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 1933,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 1935,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      },
+      {
+       "frame": 1941,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b03-c0-hut",
+     "asset": "hut",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "parents ran to the master's hut,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1836,
+     "exit_frame": 1898,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "shouting and abusing him.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1898,
+     "exit_frame": 1952,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And Hakuan listened and said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 1960,
+     "exit_frame": 2008,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "only this, is that so?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2008,
+     "exit_frame": 2068,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b04",
+   "start_frame": 2080,
+   "end_frame": 2356,
+   "background": "hills",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 140.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 140.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b04-c1-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1000,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 2200,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b04-c2-child",
+     "asset": "child",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 900,
+       "y": 850,
+       "scale": 0.9299999999999999
+      }
+     },
+     "beats": [],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b04-c0-hut",
+     "asset": "hut",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "the child was born,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2087,
+     "exit_frame": 2126,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "they brought it to him.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2126,
+     "exit_frame": 2162,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "You are the father,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2170,
+     "exit_frame": 2196,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "you look after it.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2196,
+     "exit_frame": 2238,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "He took the baby in his arms",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2240,
+     "exit_frame": 2282,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and said, is that so?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2282,
+     "exit_frame": 2344,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b05",
+   "start_frame": 2356,
+   "end_frame": 2651,
+   "background": "city",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": -110.0,
+    "y": 128.9,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -110.0,
+    "y": 150,
+    "zoom": 1.407,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b05-c0-master",
+     "asset": "master",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 500,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 2368,
+       "ease": 270,
+       "transform": {
+        "x": 1300,
+        "y": 850
+       }
+      },
+      {
+       "frame": 2368,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2376,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2384,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2392,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2400,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2408,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2416,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2424,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2432,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2440,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2448,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2456,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2464,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2472,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2480,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2488,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2496,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2504,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2512,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2520,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2528,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2536,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2544,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2552,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2560,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2568,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2576,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2584,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2592,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2600,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2608,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2616,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2624,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2632,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2638,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b05-c1-child",
+     "asset": "child",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 400,
+       "y": 850,
+       "scale": 0.9299999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 2368,
+       "ease": 270,
+       "transform": {
+        "x": 1200,
+        "y": 850
+       }
+      },
+      {
+       "frame": 2368,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2376,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2384,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2392,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2400,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2408,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2416,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2424,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2432,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2440,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2448,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2456,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2464,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2472,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2480,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2488,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2496,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2504,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2512,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2520,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2528,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2536,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2544,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2552,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2560,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2568,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2576,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2584,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2592,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2600,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2608,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2616,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2624,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 2632,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 2638,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "good name was finished.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2359,
+     "exit_frame": 2403,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Nobody came to him anymore.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2423,
+     "exit_frame": 2466,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "But he cared for the child with",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2471,
+     "exit_frame": 2525,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "great love.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2525,
+     "exit_frame": 2557,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "He begged for milk from house to",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2566,
+     "exit_frame": 2614,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "house.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2614,
+     "exit_frame": 2638,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b06",
+   "start_frame": 2651,
+   "end_frame": 2898,
+   "background": "city",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b06-c0-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 800,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 2681,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5,
+        "leg_left": 55,
+        "leg_right": -55
+       },
+       "transform": {
+        "y": 877.0
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b06-c1-man",
+     "asset": "man",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1100,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "A year later,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2653,
+     "exit_frame": 2676,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the girl could not bear it.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2676,
+     "exit_frame": 2730,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "She told the truth.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2731,
+     "exit_frame": 2765,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The real father was a young man",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2779,
+     "exit_frame": 2833,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "who worked in the fish market.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2833,
+     "exit_frame": 2885,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b07",
+   "start_frame": 2898,
+   "end_frame": 3168,
+   "background": "hills",
+   "sky": "dawn",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 40.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 40.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b07-c1-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1050,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 3000,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b07-c2-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 700,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 2916,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5
+       },
+       "transform": {
+        "y": 859.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b07-c0-hut",
+     "asset": "hut",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "parents ran to Hakuan again,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2900,
+     "exit_frame": 2960,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "begging his forgiveness,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 2960,
+     "exit_frame": 2999,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "asking for the child back.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3002,
+     "exit_frame": 3058,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And he gave the child and said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3067,
+     "exit_frame": 3123,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "is that so?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3128,
+     "exit_frame": 3157,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "This",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3161,
+     "exit_frame": 3168,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c02b08",
+   "start_frame": 3168,
+   "end_frame": 3467,
+   "background": "zen",
+   "sky": "dawn",
+   "fx": [],
+   "camera": {
+    "x": 40.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 40.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b08-c1-master",
+     "asset": "master",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 800,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 3180,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b08-c0-mirror",
+     "asset": "mirror",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1200,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "is what Osho called being scented.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3173,
+     "exit_frame": 3241,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Praise came, blame came and he remained",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3247,
+     "exit_frame": 3325,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the same.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3325,
+     "exit_frame": 3356,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Like a mirror,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3364,
+     "exit_frame": 3394,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "which shows whatever comes and keeps nothing.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3394,
+     "exit_frame": 3467,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c03b01",
+   "start_frame": 3467,
+   "end_frame": 3855,
+   "background": "river",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": -185.0,
+    "y": 86.7,
+    "zoom": 1.193,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -185.0,
+    "y": 116.3,
+    "zoom": 1.276,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b01-c0-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1300,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 3467,
+       "expression": "worried"
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c03b01-c1-monk",
+     "asset": "monk",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 400,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 3467,
+       "expression": "worried"
+      },
+      {
+       "frame": 3540,
+       "ease": 150,
+       "transform": {
+        "x": 800,
+        "y": 850
+       }
+      },
+      {
+       "frame": 3540,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3548,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3556,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3564,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3572,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3580,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3588,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3596,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3604,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3612,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3620,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3628,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3636,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3644,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3652,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3660,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3668,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3676,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3684,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3690,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c03b01-c2-monk",
+     "asset": "monk",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 250,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 3467,
+       "expression": "worried"
+      },
+      {
+       "frame": 3540,
+       "ease": 150,
+       "transform": {
+        "x": 620,
+        "y": 850
+       }
+      },
+      {
+       "frame": 3540,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3548,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3556,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3564,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3572,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3580,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3588,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3596,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3604,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3612,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3620,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3628,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3636,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3644,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3652,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3660,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3668,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3676,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3684,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3690,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Two Monks and the River",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 3467,
+     "exit_frame": 3552,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A Zen story",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 3467,
+     "exit_frame": 3552,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "Two monks were walking back to their",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3526,
+     "exit_frame": 3580,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "monastery.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3580,
+     "exit_frame": 3601,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They came to a river,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3620,
+     "exit_frame": 3663,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "swollen after the rain.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3663,
+     "exit_frame": 3715,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "At the bank stood a young woman,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3728,
+     "exit_frame": 3787,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "afraid to step into the water.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3787,
+     "exit_frame": 3843,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c03b02",
+   "start_frame": 3855,
+   "end_frame": 4117,
+   "background": "river",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 50.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 50.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b02-c0-monk",
+     "asset": "monk",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 700,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 3873,
+       "ease": 180,
+       "transform": {
+        "x": 1300,
+        "y": 850
+       }
+      },
+      {
+       "frame": 3873,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3881,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3889,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3897,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3905,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3913,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3921,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3929,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3937,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3945,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3953,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3961,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3969,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3977,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3985,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3993,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4001,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4009,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4017,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4025,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4033,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4041,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4049,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4053,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c03b02-c1-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 700.01,
+     "rig": {
+      "transform": {
+       "x": 720,
+       "y": 700,
+       "scale": 1.2
+      }
+     },
+     "beats": [
+      {
+       "frame": 3873,
+       "ease": 180,
+       "transform": {
+        "x": 1320,
+        "y": 700
+       }
+      },
+      {
+       "frame": 3873,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3881,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3889,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3897,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3905,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3913,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3921,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3929,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3937,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3945,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3953,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3961,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3969,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3977,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 3985,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 3993,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4001,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4009,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4017,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4025,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4033,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4041,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4049,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4053,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The older monks simply picked her up,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3856,
+     "exit_frame": 3921,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "carried her across the water,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3921,
+     "exit_frame": 3974,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and put her down on the other",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 3975,
+     "exit_frame": 4014,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "side.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4014,
+     "exit_frame": 4036,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Then the two monks walked on.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4049,
+     "exit_frame": 4105,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4113,
+     "exit_frame": 4117,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c03b03",
+   "start_frame": 4117,
+   "end_frame": 4528,
+   "background": "mountain",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": 70.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 70.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b03-c1-monk",
+     "asset": "monk",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1000,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [],
+     "animation": "none"
+    },
+    {
+     "id": "c03b03-c2-monk",
+     "asset": "monk",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 760,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 4267,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c03b03-c0-gate",
+     "asset": "gate",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "younger monk was boiling inside.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4120,
+     "exit_frame": 4188,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "For hours, he said nothing.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4203,
+     "exit_frame": 4256,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Finally, at the gate of the monastery,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4264,
+     "exit_frame": 4336,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "he burst out.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4339,
+     "exit_frame": 4371,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "We are monks.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4373,
+     "exit_frame": 4397,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "We are not even allowed to look",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4406,
+     "exit_frame": 4446,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "at a woman.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4446,
+     "exit_frame": 4473,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "How could you carry her?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4478,
+     "exit_frame": 4520,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c03b04",
+   "start_frame": 4528,
+   "end_frame": 4699,
+   "background": "mountain",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": 70.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 70.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b04-c1-monk",
+     "asset": "monk",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1000,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 4528,
+       "expression": "calm"
+      },
+      {
+       "frame": 4558,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c03b04-c2-monk",
+     "asset": "monk",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 760,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 4528,
+       "expression": "calm"
+      },
+      {
+       "frame": 4588,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c03b04-c0-gate",
+     "asset": "gate",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "And the old monk said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4531,
+     "exit_frame": 4571,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "brother, I put her down at the",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4576,
+     "exit_frame": 4619,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "river. You are still carrying her.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4619,
+     "exit_frame": 4692,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c03b05",
+   "start_frame": 4699,
+   "end_frame": 5035,
+   "background": "hills",
+   "sky": "night",
+   "fx": [],
+   "camera": {
+    "x": 70.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 70.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b05-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 4699,
+       "expression": "calm"
+      },
+      {
+       "frame": 4711,
+       "ease": 120,
+       "transform": {
+        "x": 1100,
+        "y": 850
+       }
+      },
+      {
+       "frame": 4711,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4719,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4727,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4735,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4743,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4751,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4759,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4767,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4775,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4783,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4791,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4799,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4807,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4815,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 4823,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 4831,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      },
+      {
+       "frame": 4879,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5,
+        "leg_left": 55,
+        "leg_right": -55
+       },
+       "transform": {
+        "y": 877.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Look at your own mind.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4699,
+     "exit_frame": 4745,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "How many people are you still carrying?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4754,
+     "exit_frame": 4816,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The man who insulted you 10 years",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4822,
+     "exit_frame": 4886,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "ago. The woman who left.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4886,
+     "exit_frame": 4953,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The father who never understood.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 4961,
+     "exit_frame": 5023,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c03b06",
+   "start_frame": 5035,
+   "end_frame": 5326,
+   "background": "river",
+   "sky": "dawn",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b06-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 820.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 820,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5065,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0,
+        "leg_left": 0,
+        "leg_right": 0
+       },
+       "transform": {
+        "y": 820,
+        "rotation": 0
+       }
+      },
+      {
+       "frame": 5185,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "O show taught,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5038,
+     "exit_frame": 5074,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "die to the past every moment.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5074,
+     "exit_frame": 5133,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They have gone long ago.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5137,
+     "exit_frame": 5184,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Only you are carrying them mile after",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5193,
+     "exit_frame": 5257,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "mile. Put them down at the river.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5257,
+     "exit_frame": 5326,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c04b01",
+   "start_frame": 5326,
+   "end_frame": 5632,
+   "background": "sea",
+   "sky": "night",
+   "fx": [],
+   "camera": {
+    "x": -260.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -260.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c04b01-c1-master",
+     "asset": "master",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 700,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 5436,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c04b01-c0-moon",
+     "asset": "moon",
+     "flip": false,
+     "z": 640.0,
+     "transform": {
+      "x": 1350,
+      "y": 640,
+      "scale": 0.9
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "The Finger Pointing at the Moon",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 5326,
+     "exit_frame": 5412,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A Zen saying",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 5326,
+     "exit_frame": 5412,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "There is an old zen saying.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5377,
+     "exit_frame": 5447,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The teaching is like a finger pointing",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5453,
+     "exit_frame": 5507,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "at the moon.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5507,
+     "exit_frame": 5539,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Look at the moon.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5545,
+     "exit_frame": 5575,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Not at the finger.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5590,
+     "exit_frame": 5619,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c04b02",
+   "start_frame": 5632,
+   "end_frame": 5889,
+   "background": "city",
+   "sky": "night",
+   "fx": [],
+   "camera": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c04b02-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 596.3505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 638.7340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 681.1175257731959,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 743.501030927835,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 785.8845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 828.2680412371134,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 890.6515463917526,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 933.0350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 975.4185567010309,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1037.8020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-10",
+     "asset": "crowd_5",
+     "z": 804.3298969072165,
+     "rig": {
+      "transform": {
+       "x": 1080.1855670103093,
+       "y": 834.3298969072165,
+       "scale": 0.7418556701030928
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-11",
+     "asset": "crowd_6",
+     "z": 813.2783505154639,
+     "rig": {
+      "transform": {
+       "x": 1142.5690721649485,
+       "y": 843.2783505154639,
+       "scale": 0.8696907216494845
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-12",
+     "asset": "crowd_1",
+     "z": 808.2268041237113,
+     "rig": {
+      "transform": {
+       "x": 1184.9525773195876,
+       "y": 838.2268041237113,
+       "scale": 0.7975257731958764
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-13",
+     "asset": "crowd_2",
+     "z": 803.1752577319587,
+     "rig": {
+      "transform": {
+       "x": 1227.3360824742267,
+       "y": 833.1752577319587,
+       "scale": 0.725360824742268
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-14",
+     "asset": "crowd_3",
+     "z": 812.1237113402062,
+     "rig": {
+      "transform": {
+       "x": 1289.719587628866,
+       "y": 842.1237113402062,
+       "scale": 0.8531958762886598
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-crowd0-15",
+     "asset": "crowd_4",
+     "z": 807.0721649484536,
+     "rig": {
+      "transform": {
+       "x": 1332.1030927835052,
+       "y": 837.0721649484536,
+       "scale": 0.7810309278350516
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c04b02-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 700,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5722,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c04b02-c2-man",
+     "asset": "man",
+     "flip": true,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 1200,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5752,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "But what do people do?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5633,
+     "exit_frame": 5678,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They fall in love with the finger.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5683,
+     "exit_frame": 5741,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They worship the finger.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5746,
+     "exit_frame": 5777,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They fight about whose finger is the",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5777,
+     "exit_frame": 5847,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "true finger.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5847,
+     "exit_frame": 5879,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c04b03",
+   "start_frame": 5889,
+   "end_frame": 6164,
+   "background": "city",
+   "sky": "night",
+   "fx": [],
+   "camera": {
+    "x": 40.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 40.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c04b03-c0-pagoda",
+     "asset": "pagoda",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    },
+    {
+     "id": "c04b03-c1-scroll",
+     "asset": "scroll",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 700,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "temples, the books,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5891,
+     "exit_frame": 5924,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the words of the masters.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5924,
+     "exit_frame": 5966,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Even these words tonight.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 5983,
+     "exit_frame": 6026,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "All fingers, useful,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6034,
+     "exit_frame": 6077,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "beautiful.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6077,
+     "exit_frame": 6100,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "But only fingers.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6113,
+     "exit_frame": 6149,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c04b04",
+   "start_frame": 6164,
+   "end_frame": 6333,
+   "background": "sea",
+   "sky": "night",
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "x": -360.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -360.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c04b04-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 600,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 6224,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c04b04-c0-moon",
+     "asset": "moon",
+     "flip": false,
+     "z": 640.0,
+     "transform": {
+      "x": 960,
+      "y": 640,
+      "scale": 1.0
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "the moon is shining all the time.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6169,
+     "exit_frame": 6241,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Above your head,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6244,
+     "exit_frame": 6273,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "waiting for you to look up.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6274,
+     "exit_frame": 6323,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c04b05",
+   "start_frame": 6333,
+   "end_frame": 6577,
+   "background": "sea",
+   "sky": "night",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": -360.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -360.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c04b05-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 600,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 6363,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c04b05-c0-moon",
+     "asset": "moon",
+     "flip": false,
+     "z": 640.0,
+     "transform": {
+      "x": 960,
+      "y": 640,
+      "scale": 1.0
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "O show taught,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6335,
+     "exit_frame": 6367,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "words are only fingers.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6371,
+     "exit_frame": 6418,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Don't hold on to them.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6425,
+     "exit_frame": 6463,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Use them. And throw them away.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6463,
+     "exit_frame": 6524,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Look where they are pointing.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6529,
+     "exit_frame": 6574,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c05b01",
+   "start_frame": 6577,
+   "end_frame": 6994,
+   "background": "mountain",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 215.0,
+    "y": 142.6,
+    "zoom": 1.361,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 215.0,
+    "y": 114.8,
+    "zoom": 1.272,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b01-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 900,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 6668,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      },
+      {
+       "frame": 6698,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      },
+      {
+       "frame": 6728,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c05b01-c3-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.55,
+     "rig": {
+      "transform": {
+       "x": 1241.5,
+       "y": 741.2,
+       "scale": 0.68
+      }
+     },
+     "beats": [],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c05b01-c0-rock",
+     "asset": "rock",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 700,
+      "y": 850,
+      "scale": 0.9
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    },
+    {
+     "id": "c05b01-c2-donkey",
+     "asset": "donkey",
+     "flip": false,
+     "z": 850.02,
+     "transform": {
+      "x": 1250,
+      "y": 850,
+      "scale": 0.85
+     },
+     "beats": [
+      {
+       "frame": 6740,
+       "ease": 180,
+       "transform": {
+        "x": 1650,
+        "y": 850
+       }
+      }
+     ],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "The Stonecutter",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 6577,
+     "exit_frame": 6662,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A Japanese folk tale \u00b7 Osho, The Book of Wisdom",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 6577,
+     "exit_frame": 6662,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "There was a poor stone cutter who",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6628,
+     "exit_frame": 6690,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "worked all day at the foot of",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6690,
+     "exit_frame": 6739,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "a mountain.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6739,
+     "exit_frame": 6763,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "One day, a rich merchant passed by",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6775,
+     "exit_frame": 6850,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "in a beautiful carriage and he thought,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6850,
+     "exit_frame": 6931,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "if only I were rich.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6939,
+     "exit_frame": 6981,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c05b02",
+   "start_frame": 6994,
+   "end_frame": 7365,
+   "background": "city",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 140.0,
+    "y": 100.8,
+    "zoom": 1.231,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 140.0,
+    "y": 129.5,
+    "zoom": 1.317,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b02-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 820.3505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 862.7340206185568,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 905.1175257731959,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 967.501030927835,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 1009.8845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 1052.2680412371135,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 1114.6515463917524,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1157.0350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1199.4185567010309,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1261.8020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-crowd0-10",
+     "asset": "crowd_5",
+     "z": 804.3298969072165,
+     "rig": {
+      "transform": {
+       "x": 1304.1855670103093,
+       "y": 834.3298969072165,
+       "scale": 0.7418556701030928
+      }
+     },
+     "animation": "none",
+     "beats": []
+    },
+    {
+     "id": "c05b02-c2-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 600,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 7144,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c05b02-c1-drum",
+     "asset": "drum",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 1600,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [
+      {
+       "frame": 7084,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7096,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7108,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7120,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7132,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7144,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7156,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7168,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7180,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7192,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7204,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7216,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7228,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7240,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7252,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7264,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7276,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7288,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7300,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7312,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7324,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7336,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7348,
+       "ease": 12,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 7360,
+       "ease": 12,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 7365,
+       "transform": {
+        "rotation": 0
+       }
+      }
+     ],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "And a voice from the mountain said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 6997,
+     "exit_frame": 7055,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "so be it.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7059,
+     "exit_frame": 7089,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "He became the rich merchant.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7095,
+     "exit_frame": 7139,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Then the prince came by with soldiers",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7156,
+     "exit_frame": 7209,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and drums and everybody bowed.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7209,
+     "exit_frame": 7289,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "If only I were the prince.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7297,
+     "exit_frame": 7349,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c05b03",
+   "start_frame": 7365,
+   "end_frame": 7636,
+   "background": "desert",
+   "sky": "day",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b03-c0-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 7485,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "became the prince.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7368,
+     "exit_frame": 7402,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "But the sun burned him in his",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7408,
+     "exit_frame": 7459,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "golden chair and he thought,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7459,
+     "exit_frame": 7518,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the sun is more powerful and he",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7523,
+     "exit_frame": 7588,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "became the sun.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7588,
+     "exit_frame": 7623,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Then",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7631,
+     "exit_frame": 7636,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c05b04",
+   "start_frame": 7636,
+   "end_frame": 7872,
+   "background": "hills",
+   "sky": "storm",
+   "fx": [],
+   "camera": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 34.8,
+    "zoom": 1.07,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c05b04-c0-cloud",
+     "asset": "cloud",
+     "flip": false,
+     "z": 300.0,
+     "transform": {
+      "x": 400,
+      "y": 300,
+      "scale": 1.5
+     },
+     "beats": [
+      {
+       "frame": 7648,
+       "ease": 240,
+       "transform": {
+        "x": 1600,
+        "y": 300
+       }
+      }
+     ],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "a cloud covered the sun and he",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7639,
+     "exit_frame": 7697,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "became the cloud.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7697,
+     "exit_frame": 7733,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Then the wind blew the cloud away",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7748,
+     "exit_frame": 7808,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and he became the wind.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7808,
+     "exit_frame": 7858,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "But",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7869,
+     "exit_frame": 7872,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c05b05",
+   "start_frame": 7872,
+   "end_frame": 8105,
+   "background": "mountain",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c05b05-c0-rock",
+     "asset": "rock",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 960,
+      "y": 850,
+      "scale": 1.4
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "the wind could not move the mountain.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7874,
+     "exit_frame": 7942,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The mountain is the most powerful he",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 7951,
+     "exit_frame": 8017,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "thought.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8017,
+     "exit_frame": 8039,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And he became the mountain.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8047,
+     "exit_frame": 8088,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c05b06",
+   "start_frame": 8105,
+   "end_frame": 8363,
+   "background": "mountain",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": -130.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -130.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b06-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 700,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 8135,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      },
+      {
+       "frame": 8165,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      },
+      {
+       "frame": 8195,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      },
+      {
+       "frame": 8225,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c05b06-c0-rock",
+     "asset": "rock",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 960,
+      "y": 850,
+      "scale": 1.4
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "then he felt something chipping,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8111,
+     "exit_frame": 8156,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "chipping at his feet.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8156,
+     "exit_frame": 8197,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "He looked down.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8201,
+     "exit_frame": 8239,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "It was a poor stone cutter working",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8248,
+     "exit_frame": 8302,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "at the foot of the mountain.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8302,
+     "exit_frame": 8350,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c05b07",
+   "start_frame": 8363,
+   "end_frame": 8657,
+   "background": "mountain",
+   "sky": "night",
+   "fx": [
+    "fireflies"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b07-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 8393,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Ocho said, be,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8363,
+     "exit_frame": 8404,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "don't try to become.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8404,
+     "exit_frame": 8441,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Ambition is a wheel.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8449,
+     "exit_frame": 8496,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "It goes round and round and brings",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8504,
+     "exit_frame": 8557,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "you back to where you started.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8557,
+     "exit_frame": 8610,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Only more tired.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8620,
+     "exit_frame": 8657,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c06b01",
+   "start_frame": 8657,
+   "end_frame": 8955,
+   "background": "zen",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -10.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c06b01-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1200,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 8719,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c06b01-c1-samurai",
+     "asset": "samurai",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 700,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 8731,
+       "ease": 90,
+       "transform": {
+        "x": 850,
+        "y": 850
+       }
+      },
+      {
+       "frame": 8731,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 8739,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 8747,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 8755,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 8763,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 8771,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 8779,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 8787,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 8795,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 8803,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 8811,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 8819,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 8821,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Heaven and Hell",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 8657,
+     "exit_frame": 8743,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A Zen story",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 8657,
+     "exit_frame": 8743,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "A great samurai came to an old",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8719,
+     "exit_frame": 8775,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Zen master and said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8775,
+     "exit_frame": 8825,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "tell me old man,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8836,
+     "exit_frame": 8872,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "is there really a heaven and a",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8873,
+     "exit_frame": 8927,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "hell?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8927,
+     "exit_frame": 8947,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c06b02",
+   "start_frame": 8955,
+   "end_frame": 9234,
+   "background": "zen",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c06b02-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1200,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 8955,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      },
+      {
+       "frame": 8985,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c06b02-c1-samurai",
+     "asset": "samurai",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 850,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "master looked at him and laughed.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 8958,
+     "exit_frame": 9014,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "You a samurai.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9025,
+     "exit_frame": 9061,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "You look more like a beggar and",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9068,
+     "exit_frame": 9129,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "your sword is so blunt it could",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9129,
+     "exit_frame": 9181,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "not cut a radish.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9181,
+     "exit_frame": 9226,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c06b03",
+   "start_frame": 9234,
+   "end_frame": 9448,
+   "background": "zen",
+   "sky": "storm",
+   "fx": [
+    "lightning"
+   ],
+   "camera": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c06b03-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1200,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 9234,
+       "expression": "angry"
+      },
+      {
+       "frame": 9234,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c06b03-c1-samurai",
+     "asset": "samurai",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 850,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 9234,
+       "expression": "angry"
+      },
+      {
+       "frame": 9282,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "samurai turned red with rage.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9236,
+     "exit_frame": 9303,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "He pulled out his sword and raised",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9315,
+     "exit_frame": 9365,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "it to strike the old man down.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9365,
+     "exit_frame": 9434,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c06b04",
+   "start_frame": 9448,
+   "end_frame": 9577,
+   "background": "zen",
+   "sky": "storm",
+   "fx": [],
+   "camera": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c06b04-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1200,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 9448,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      },
+      {
+       "frame": 9466,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c06b04-c1-samurai",
+     "asset": "samurai",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 850,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 9448,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "And quietly the master said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9449,
+     "exit_frame": 9508,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "hear open the gates of hell.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9513,
+     "exit_frame": 9566,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c06b05",
+   "start_frame": 9577,
+   "end_frame": 9952,
+   "background": "zen",
+   "sky": "dawn",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 65.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c06b05-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1200,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 9577,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      },
+      {
+       "frame": 9787,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c06b05-c1-samurai",
+     "asset": "samurai",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 850,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 9637,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      },
+      {
+       "frame": 9697,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5
+       },
+       "transform": {
+        "y": 859.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The samurai froze.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9577,
+     "exit_frame": 9620,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "He understood.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9635,
+     "exit_frame": 9652,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Slowly he put the sword back and",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9683,
+     "exit_frame": 9731,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "bowed down to the old man full",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9731,
+     "exit_frame": 9794,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "of gratitude.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9794,
+     "exit_frame": 9826,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And the master said,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9833,
+     "exit_frame": 9881,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "hear open the gates of heaven.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9885,
+     "exit_frame": 9940,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c06b06",
+   "start_frame": 9952,
+   "end_frame": 10261,
+   "background": "hills",
+   "sky": "dawn",
+   "fx": [],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c06b06-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 9952,
+       "expression": "worried"
+      },
+      {
+       "frame": 9982,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      },
+      {
+       "frame": 10012,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Ocho taught that heaven and hell are",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 9956,
+     "exit_frame": 10019,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "not places.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10019,
+     "exit_frame": 10047,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They are not after death.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10059,
+     "exit_frame": 10103,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "They are moments and you are choosing",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10111,
+     "exit_frame": 10166,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "between them.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10166,
+     "exit_frame": 10201,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "A hundred times every day.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10209,
+     "exit_frame": 10261,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c07b01",
+   "start_frame": 10261,
+   "end_frame": 10584,
+   "background": "garden",
+   "sky": "night",
+   "fx": [],
+   "camera": {
+    "x": 15.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 15.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c07b01-c0-nun",
+     "asset": "nun",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 600,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 10335,
+       "ease": 210,
+       "transform": {
+        "x": 1000,
+        "y": 850
+       }
+      },
+      {
+       "frame": 10335,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10343,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10351,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10359,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10367,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10375,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10383,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10391,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10399,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10407,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10415,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10423,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10431,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10439,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10447,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10455,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10463,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10471,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10479,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10487,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10495,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10503,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10511,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10519,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10527,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10535,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10543,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10545,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c07b01-c1-well",
+     "asset": "well",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 1350,
+      "y": 850,
+      "scale": 1.5
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    },
+    {
+     "id": "c07b01-c2-bucket",
+     "asset": "bucket",
+     "flip": false,
+     "z": 850.52,
+     "transform": {
+      "x": 666.0,
+      "y": 838.0,
+      "scale": 0.8250000000000001
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "No Water, No Moon",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 10261,
+     "exit_frame": 10347,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A Zen story \u00b7 Osho, No Water, No Moon",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 10261,
+     "exit_frame": 10347,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "A nun named Chiono studied for years",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10317,
+     "exit_frame": 10390,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and nothing happened.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10390,
+     "exit_frame": 10445,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Then one night she was carrying an",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10459,
+     "exit_frame": 10504,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "old wooden bucket full of water.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10504,
+     "exit_frame": 10573,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c07b02",
+   "start_frame": 10584,
+   "end_frame": 10793,
+   "background": "garden",
+   "sky": "night",
+   "fx": [],
+   "camera": {
+    "x": 140.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 140.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c07b02-c1-nun",
+     "asset": "nun",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1000,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 10596,
+       "ease": 180,
+       "transform": {
+        "x": 1200,
+        "y": 850
+       }
+      },
+      {
+       "frame": 10596,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10604,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10612,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10620,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10628,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10636,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10644,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10652,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10660,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10668,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10676,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10684,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10692,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10700,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10708,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10716,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10724,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10732,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10740,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10748,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10756,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10764,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 10772,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 10776,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c07b02-c0-moon",
+     "asset": "moon",
+     "flip": false,
+     "z": 560.0,
+     "transform": {
+      "x": 1350,
+      "y": 560,
+      "scale": 0.7
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    },
+    {
+     "id": "c07b02-c2-bucket",
+     "asset": "bucket",
+     "flip": false,
+     "z": 850.53,
+     "transform": {
+      "x": 1066.0,
+      "y": 838.0,
+      "scale": 0.8250000000000001
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "In the water she could see the",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10585,
+     "exit_frame": 10626,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "full moon shining.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10626,
+     "exit_frame": 10667,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "She walked carefully looking at the moon",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10678,
+     "exit_frame": 10753,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "in her bucket.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10753,
+     "exit_frame": 10782,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c07b03",
+   "start_frame": 10793,
+   "end_frame": 11081,
+   "background": "garden",
+   "sky": "night",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": 273.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 273.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c07b03-c0-nun",
+     "asset": "nun",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1200,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 10793,
+       "expression": "shocked"
+      },
+      {
+       "frame": 10841,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5,
+        "leg_left": 55,
+        "leg_right": -55
+       },
+       "transform": {
+        "y": 877.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c07b03-c1-bucket",
+     "asset": "bucket",
+     "flip": false,
+     "z": 850.51,
+     "transform": {
+      "x": 1266.0,
+      "y": 838.0,
+      "scale": 0.8250000000000001
+     },
+     "beats": [
+      {
+       "frame": 10829,
+       "ease": 6,
+       "transform": {
+        "rotation": -90,
+        "y": 805.0
+       }
+      }
+     ],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "the bamboo strip holding the bucket together",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10803,
+     "exit_frame": 10873,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "snapped.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10873,
+     "exit_frame": 10897,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The bottom fell out.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10906,
+     "exit_frame": 10951,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The water was gone.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 10957,
+     "exit_frame": 10999,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And the moon in the water was",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11008,
+     "exit_frame": 11048,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "gone.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11048,
+     "exit_frame": 11069,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c07b04",
+   "start_frame": 11081,
+   "end_frame": 11439,
+   "background": "hills",
+   "sky": "night",
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c07b04-c0-nun",
+     "asset": "nun",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 11141,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0,
+        "leg_left": 0,
+        "leg_right": 0
+       },
+       "transform": {
+        "y": 850,
+        "rotation": 0
+       }
+      },
+      {
+       "frame": 11201,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "And in that moment Chiono was free.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11081,
+     "exit_frame": 11150,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "No water, no moon.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11168,
+     "exit_frame": 11214,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "All the reflections she had been holding",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11222,
+     "exit_frame": 11279,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "were gone and only the real moon",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11279,
+     "exit_frame": 11349,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "remained shining in the sky.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11349,
+     "exit_frame": 11426,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c07b05",
+   "start_frame": 11439,
+   "end_frame": 11797,
+   "background": "hills",
+   "sky": "dawn",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c07b05-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 11469,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "named a whole book after this story.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11453,
+     "exit_frame": 11525,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "No water, no moon.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11533,
+     "exit_frame": 11578,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Your bucket is your mind.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11587,
+     "exit_frame": 11637,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "One day the bottom falls out.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11645,
+     "exit_frame": 11705,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And that is not a loss.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11711,
+     "exit_frame": 11757,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "That is the beginning.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11764,
+     "exit_frame": 11797,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c08b01",
+   "start_frame": 11797,
+   "end_frame": 12083,
+   "background": "zen",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": -5.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -5.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c08b01-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1150,
+       "y": 850,
+       "scale": 1.59
+      }
+     },
+     "beats": [
+      {
+       "frame": 11858,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 891.34
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c08b01-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 760,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 11870,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Why the Masters Tell Stories",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 11797,
+     "exit_frame": 11882,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A reflection",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 11797,
+     "exit_frame": 11882,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "Why do the masters tell stories?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11859,
+     "exit_frame": 11920,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Why not simply say the truth plainly",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11931,
+     "exit_frame": 11993,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "in one sentence and finish the matter?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 11993,
+     "exit_frame": 12074,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c08b02",
+   "start_frame": 12083,
+   "end_frame": 12376,
+   "background": "zen",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": -130.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -130.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c08b02-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 700,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 12173,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c08b02-c0-gate",
+     "asset": "gate",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 960,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "Because the mind is a clever guard",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12083,
+     "exit_frame": 12141,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "at the gate.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12141,
+     "exit_frame": 12169,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Give it a sentence and it argues.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12179,
+     "exit_frame": 12236,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Give it a philosophy and it collects",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12245,
+     "exit_frame": 12299,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "it like stamps in an album.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12299,
+     "exit_frame": 12366,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c08b03",
+   "start_frame": 12376,
+   "end_frame": 12709,
+   "background": "zen",
+   "sky": "night",
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "x": -5.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -5.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c08b03-c1-child",
+     "asset": "child",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 760,
+       "y": 850,
+       "scale": 0.9299999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 12436,
+       "ease": 150,
+       "transform": {
+        "x": 1150,
+        "y": 850
+       }
+      },
+      {
+       "frame": 12436,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12444,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12452,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12460,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12468,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12476,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12484,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12492,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12500,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12508,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12516,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12524,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12532,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12540,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12548,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12556,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12564,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12572,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 12580,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 12586,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c08b03-c0-gate",
+     "asset": "gate",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 960,
+      "y": 850,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "a story slips past the guard.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12379,
+     "exit_frame": 12443,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The mind thinks,",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12452,
+     "exit_frame": 12487,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "oh it is only a little story",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12490,
+     "exit_frame": 12546,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "for children.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12546,
+     "exit_frame": 12586,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And while it is laughing the story",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12593,
+     "exit_frame": 12647,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "goes straight into the heart.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12647,
+     "exit_frame": 12698,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c08b04",
+   "start_frame": 12709,
+   "end_frame": 13093,
+   "background": "garden",
+   "sky": "day",
+   "fx": [
+    "petals"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c08b04-c0-lotus",
+     "asset": "lotus",
+     "flip": false,
+     "z": 860.0,
+     "transform": {
+      "x": 960,
+      "y": 860,
+      "scale": 0.24
+     },
+     "beats": [
+      {
+       "frame": 12739,
+       "ease": 90,
+       "transform": {
+        "scale": 1.6
+       }
+      }
+     ],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "That is why Ocho told so many",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12710,
+     "exit_frame": 12768,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "stories.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12768,
+     "exit_frame": 12797,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Years later on some ordinary afternoon one",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12808,
+     "exit_frame": 12907,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "suddenly opens inside you like a flower.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 12907,
+     "exit_frame": 12995,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And you laugh because now you understand.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13009,
+     "exit_frame": 13084,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b01",
+   "start_frame": 13093,
+   "end_frame": 13534,
+   "background": "mountain",
+   "sky": "night",
+   "fx": [],
+   "camera": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b01-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 800,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 13093,
+       "expression": "calm"
+      },
+      {
+       "frame": 13185,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c09b01-c0-bell",
+     "asset": "bell",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "A Meditation: The Sound of the Bell",
+     "x": 960,
+     "y": 400,
+     "enter_frame": 13093,
+     "exit_frame": 13179,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "A meditation",
+     "x": 960,
+     "y": 500,
+     "enter_frame": 13093,
+     "exit_frame": 13179,
+     "style": "subtitle",
+     "animation": "fade"
+    },
+    {
+     "text": "Now let us sit.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13143,
+     "exit_frame": 13192,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Ocho taught that silence is the real",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13202,
+     "exit_frame": 13265,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "teaching of Zen.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13265,
+     "exit_frame": 13308,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Close your eyes.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13318,
+     "exit_frame": 13352,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Imagine that somewhere far away in a",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13369,
+     "exit_frame": 13433,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "temple on a hill a bell is",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13433,
+     "exit_frame": 13492,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "being struck.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13492,
+     "exit_frame": 13522,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b02",
+   "start_frame": 13534,
+   "end_frame": 13818,
+   "background": "mountain",
+   "sky": "night",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b02-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 800,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 13534,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      },
+      {
+       "frame": 13534,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c09b02-c0-bell",
+     "asset": "bell",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [
+      {
+       "frame": 13534,
+       "ease": 45,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 13579,
+       "ease": 45,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 13624,
+       "ease": 45,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 13669,
+       "ease": 45,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 13714,
+       "ease": 45,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 13759,
+       "ease": 45,
+       "transform": {
+        "rotation": 3
+       }
+      },
+      {
+       "frame": 13804,
+       "ease": 45,
+       "transform": {
+        "rotation": -3
+       }
+      },
+      {
+       "frame": 13818,
+       "transform": {
+        "rotation": 0
+       }
+      }
+     ],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "Listen to the sound.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13538,
+     "exit_frame": 13576,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "It is loud at first.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13580,
+     "exit_frame": 13621,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And then it begins to fade.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13630,
+     "exit_frame": 13673,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Go with it.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13685,
+     "exit_frame": 13712,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Follow the sound as it becomes softer",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13715,
+     "exit_frame": 13769,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and softer.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13769,
+     "exit_frame": 13803,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b03",
+   "start_frame": 13818,
+   "end_frame": 13984,
+   "background": "mountain",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "camera": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b03-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 800,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 13818,
+       "expression": "calm"
+      },
+      {
+       "frame": 13818,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      },
+      {
+       "frame": 13818,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c09b03-c0-bell",
+     "asset": "bell",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "Where does the sound go?",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13822,
+     "exit_frame": 13864,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "It goes into silence.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13866,
+     "exit_frame": 13904,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Go with it into the silence.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13914,
+     "exit_frame": 13964,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Now",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13973,
+     "exit_frame": 13984,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b04",
+   "start_frame": 13984,
+   "end_frame": 14265,
+   "background": "zen",
+   "sky": "night",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b04-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 13984,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      },
+      {
+       "frame": 13984,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "the bell rings again.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 13990,
+     "exit_frame": 14040,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And again it fades.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14048,
+     "exit_frame": 14084,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Each time let yourself go a little",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14100,
+     "exit_frame": 14158,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "deeper into what remains when the sound",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14158,
+     "exit_frame": 14221,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "is gone.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14221,
+     "exit_frame": 14251,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b05",
+   "start_frame": 14265,
+   "end_frame": 14507,
+   "background": "zen",
+   "sky": "night",
+   "fx": [
+    "fireflies"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b05-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 14265,
+       "expression": "calm"
+      },
+      {
+       "frame": 14265,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      },
+      {
+       "frame": 14265,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "There is no need to think about",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14265,
+     "exit_frame": 14307,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "it. No need to understand it.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14307,
+     "exit_frame": 14382,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Just listen to the silence the way",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14384,
+     "exit_frame": 14449,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "you listen to the bell.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14449,
+     "exit_frame": 14497,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b06",
+   "start_frame": 14507,
+   "end_frame": 14728,
+   "background": "sea",
+   "sky": "night",
+   "fx": [
+    "fireflies",
+    "mist"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b06-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 820.0,
+     "rig": {
+      "transform": {
+       "x": 960,
+       "y": 820,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 14507,
+       "expression": "calm"
+      },
+      {
+       "frame": 14507,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 859.0
+       }
+      },
+      {
+       "frame": 14507,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The silence was here before the bell.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14509,
+     "exit_frame": 14576,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "It will be here after the bell.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14576,
+     "exit_frame": 14627,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "It is here now.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14632,
+     "exit_frame": 14663,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "You are this silence.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14672,
+     "exit_frame": 14711,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Rest",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14724,
+     "exit_frame": 14728,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b07",
+   "start_frame": 14728,
+   "end_frame": 14837,
+   "background": "sea",
+   "sky": "night",
+   "fx": [
+    "ripples"
+   ],
+   "camera": {
+    "x": 140.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 140.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b07-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 820.01,
+     "rig": {
+      "transform": {
+       "x": 900,
+       "y": 820,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 14728,
+       "expression": "calm"
+      },
+      {
+       "frame": 14728,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 859.0
+       }
+      },
+      {
+       "frame": 14728,
+       "expression": "calm"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c09b07-c0-lotus",
+     "asset": "lotus",
+     "flip": false,
+     "z": 900.0,
+     "transform": {
+      "x": 1300,
+      "y": 900,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "in it nothing to do just this",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14733,
+     "exit_frame": 14788,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and this.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14788,
+     "exit_frame": 14825,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "And",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14834,
+     "exit_frame": 14837,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c09b08",
+   "start_frame": 14837,
+   "end_frame": 15115,
+   "background": "mountain",
+   "sky": "dawn",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.45,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 90.0,
+    "y": 150,
+    "zoom": 1.552,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b08-c1-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 800,
+       "y": 850,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 14837,
+       "expression": "calm"
+      },
+      {
+       "frame": 14837,
+       "pose": {
+        "leg_left": 80,
+        "leg_right": -80,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50
+       },
+       "transform": {
+        "y": 889.0
+       }
+      },
+      {
+       "frame": 14957,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5
+       },
+       "transform": {
+        "y": 859.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c09b08-c0-bell",
+     "asset": "bell",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1300,
+      "y": 850,
+      "scale": 1.1
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "now take a deep breath.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14842,
+     "exit_frame": 14893,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Slowly open your eyes.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14904,
+     "exit_frame": 14953,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Carry the sound of the bell with",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 14961,
+     "exit_frame": 15002,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "you. And the silence behind it.",
+     "x": 960,
+     "y": 1010,
+     "enter_frame": 15002,
+     "exit_frame": 15079,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  }
+ ]
+}

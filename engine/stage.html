@@ -17,20 +17,31 @@
 <script>
 "use strict";
 // Deterministic renderer: window.renderFrame(frame, fps) sets the DOM for exactly that frame. No timers, no rAF, no randomness.
-// Serve the repo root over HTTP (render_chunk.py does) and open /engine/stage.html?frame=N to inspect a frame.
+// Serve the repo root over HTTP (render_chunk.py does) and open /engine/stage.html?video=<id>&frame=N to inspect a frame.
 const NS = "http://www.w3.org/2000/svg";
+const PARAMS = new URLSearchParams(location.search);
 const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
 const OVERLAY_PROPS = new Set(["lower_third", "stamp_classified", "bar_chart", "campaign_map"]);  // screen-space, ignore camera
-const FACE = { neutral: ["neutral", "neutral"], angry: ["angry", "angry"], shocked: ["shocked", "worried"], worried: ["neutral", "worried"] };
+const FACE = { neutral: ["neutral", "neutral"], angry: ["angry", "angry"], shocked: ["shocked", "worried"], worried: ["neutral", "worried"], calm: ["closed", "neutral"] };
 const JOINTS = ["torso", "head", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
 const POSE_EASE = 8, ENTER = 12, EXIT = 8, BLINK_PERIOD = 97, BLINK_LEN = 4;
 const DISPLAY = "'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif";
+const BODY = "'DejaVu Sans', 'Liberation Sans', sans-serif";
 const TEXT_STYLES = {
-  title:    { size: 104, fill: "#EDE6D6", spacing: 4, max: 1500 },
-  subtitle: { size: 60,  fill: "#D9A441", spacing: 3, max: 1400 },
-  date:     { size: 120, fill: "#D9A441", spacing: 2, max: 520 },
-  caption:  { size: 54,  fill: "#EDE6D6", spacing: 2, max: 1050 },
-  quote:    { size: 60,  fill: "#EDE6D6", spacing: 1, max: 1150 },
+  title:    { size: 104, fill: "#EDE6D6", spacing: 4, max: 1500, family: DISPLAY },
+  subtitle: { size: 60,  fill: "#D9A441", spacing: 3, max: 1400, family: DISPLAY },
+  date:     { size: 120, fill: "#D9A441", spacing: 2, max: 520,  family: DISPLAY },
+  caption:  { size: 54,  fill: "#EDE6D6", spacing: 2, max: 1050, family: DISPLAY },
+  quote:    { size: 60,  fill: "#EDE6D6", spacing: 1, max: 1150, family: DISPLAY },
+  cc:       { size: 46,  fill: "#FFFDF6", spacing: 0, max: 1700, family: BODY },
+};
+// Sky gradient top/bottom, sun or moon, and the colour wash laid over the whole world for that light.
+const SKIES = {
+  dawn:  { top: "#7fa6d8", bottom: "#f9c49a", orb: [1700, 640, 70, "#fff1c4"], tint: ["#ffb88c", 0.12] },
+  day:   { top: "#6fbbec", bottom: "#cfeefc", orb: [1650, 200, 60, "#fff6cf"], tint: ["#ffffff", 0] },
+  dusk:  { top: "#5b4a8a", bottom: "#f39a5b", orb: [500, 660, 80, "#ffd08a"], tint: ["#ff8a4c", 0.16] },
+  night: { top: "#0f1b3d", bottom: "#2b3f73", orb: [1680, 180, 46, "#f6efd2"], tint: ["#1e2f6b", 0.36], stars: true },
+  storm: { top: "#3c4654", bottom: "#7b8794", orb: null, tint: ["#3c4654", 0.3] },
 };
 const EASE = {
   linear: t => t,
@@ -42,6 +53,7 @@ const EASE = {
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 1000; };
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1103515245 + 12345) >>> 0) / 4294967296); }
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
@@ -58,7 +70,11 @@ async function loadSvg(path) {
   if (!svgCache.has(path)) svgCache.set(path, getText("../assets/" + path));
   const doc = new DOMParser().parseFromString(await svgCache.get(path), "image/svg+xml");
   if (doc.querySelector("parsererror")) throw new Error(`assets/${path}: invalid SVG`);
-  return document.importNode(doc.documentElement, true);
+  const svg = document.importNode(doc.documentElement, true);
+  svg.setAttribute("overflow", "visible");  // raised arms, halos and wings may leave the viewBox
+  const [vx, vy] = (svg.getAttribute("viewBox") || "0 0").split(/[\s,]+/).map(Number);
+  svg.vb = { x: vx, y: vy };  // content coords -> nested-svg coords: subtract the viewBox origin
+  return svg;
 }
 
 // ---------- timing helpers ----------
@@ -80,17 +96,22 @@ function animate(type, p) {
   else if (type === "wipe") a.sx = Math.max(0.001, EASE.easeInOutCubic(p));
   return a;
 }
-// Value of one animated channel at frame f: each beat eases from wherever the channel currently is to its new target.
+// Value of one animated channel at frame f: each beat eases (over its own `ease` frames) from wherever the channel is.
 function track(beats, pick, initial, f) {
-  let from = initial, to = initial, t0 = -Infinity;
+  let from = initial, to = initial, t0 = -Infinity, len = POSE_EASE;
   for (const b of beats) {
     if (b.frame > f) break;
     const target = pick(b);
     if (target === undefined || target === null) continue;
-    from = lerp(from, to, EASE.easeInOutCubic(clamp01((b.frame - t0) / POSE_EASE)));
-    to = target; t0 = b.frame;
+    from = lerp(from, to, EASE.easeInOutCubic(clamp01((b.frame - t0) / len)));
+    to = target; t0 = b.frame; len = Math.max(1, b.ease ?? POSE_EASE);
   }
-  return lerp(from, to, EASE.easeInOutCubic(clamp01((f - t0) / POSE_EASE)));
+  return lerp(from, to, EASE.easeInOutCubic(clamp01((f - t0) / len)));
+}
+function transformAt(d, base, f) {
+  const tr = {};
+  for (const [k, def] of [["x", 0], ["y", 0], ["scale", 1], ["rotation", 0]]) tr[k] = track(d.beats || [], b => b.transform?.[k], base[k] ?? def, f);
+  return tr;
 }
 let CUES = [];
 function mouthAt(t) {  // binary search Rhubarb cues
@@ -116,17 +137,16 @@ async function buildCharacter(d, parent) {
   }
   const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
   const [rx, ry] = (svg.querySelector("#char_root")?.getAttribute("data-pivot") || "250 786").split(" ").map(Number);
-  d.beats.sort((a, b) => a.frame - b.frame);
+  const ox = rx - svg.vb.x, oy = ry - svg.vb.y;
+  (d.beats ||= []).sort((a, b) => a.frame - b.frame);
   const phase = hash(d.id);
   return {
     g, render(s, f, t) {
       const life = lifetime(d, s, f);
       if (!life || d.rig.visible === false) return hide(g);
       g.setAttribute("display", "inline");
-      const an = animate(d.animation, life.pIn), base = d.rig.transform || {};
-      const tr = {};
-      for (const [k, def] of [["x", 0], ["y", 0], ["scale", 1], ["rotation", 0]]) tr[k] = track(d.beats, b => b.transform?.[k], base[k] ?? def, f);
-      g.setAttribute("transform", `translate(${tr.x} ${tr.y + an.dy}) rotate(${tr.rotation}) scale(${tr.scale * an.s * an.sx} ${tr.scale * an.s}) translate(${-rx} ${-ry})`);
+      const an = animate(d.animation, life.pIn), tr = transformAt(d, d.rig.transform || {}, f), flip = d.flip ? -1 : 1;
+      g.setAttribute("transform", `translate(${tr.x} ${tr.y + an.dy}) rotate(${tr.rotation}) scale(${flip * tr.scale * an.s * an.sx} ${tr.scale * an.s}) translate(${-ox} ${-oy})`);
       g.setAttribute("opacity", an.o * life.pOut);
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
       const torso = track(d.beats, b => b.pose?.torso, 0, f) + 0.6 * Math.sin((f / 90) * 2 * Math.PI + phase);
@@ -158,14 +178,26 @@ async function buildProp(d, parent) {
   }
   g.append(svg);
   const w = +svg.getAttribute("width"), h = +svg.getAttribute("height");
+  const anchor = svg.getAttribute("data-anchor");  // base point in content coords; default = centre of the art
+  const [ax, ay] = anchor ? anchor.split(" ").map(Number).map((v, i) => v - (i ? svg.vb.y : svg.vb.x)) : [w / 2, h / 2];
+  const flame = svg.querySelector("#flame");
+  (d.beats ||= []).sort((a, b) => a.frame - b.frame);
+  const phase = hash(d.id);
   return {
     g, render(s, f) {
       const life = lifetime(d, s, f);
       if (!life || d.visible === false) return hide(g);
       g.setAttribute("display", "inline");
-      const an = animate(d.animation, life.pIn), t = d.transform || {};
+      const an = animate(d.animation, life.pIn), tr = transformAt(d, d.transform || {}, f), flip = d.flip ? -1 : 1;
+      let rot = tr.rotation, dy = an.dy, idleS = 1;
+      if (d.idle === "sway") rot += 3 * Math.sin(f / 45 + phase);
+      if (d.idle === "bob") dy += 6 * Math.sin(f / 30 + phase);
+      if (d.idle === "flicker") {
+        const k = 1 + 0.12 * Math.sin(f * 0.9 + phase) + 0.06 * Math.sin(f * 2.3);
+        if (flame) flame.setAttribute("opacity", (0.75 + 0.25 * Math.sin(f * 1.7 + phase)).toFixed(3)); else idleS = k;
+      }
       // wipe grows from the prop's own left edge (after rotation, e.g. the tail of a reversed arrow)
-      g.setAttribute("transform", `translate(${t.x ?? 0} ${(t.y ?? 0) + an.dy}) rotate(${t.rotation ?? 0}) scale(${(t.scale ?? 1) * an.s}) translate(${-w / 2} ${-h / 2}) scale(${an.sx} 1)`);
+      g.setAttribute("transform", `translate(${tr.x} ${tr.y + dy}) rotate(${rot}) scale(${flip * tr.scale * an.s * idleS} ${tr.scale * an.s * idleS}) translate(${-ax} ${-ay}) scale(${an.sx} 1)`);
       g.setAttribute("opacity", an.o * life.pOut);
     },
   };
@@ -174,7 +206,7 @@ function buildText(d, parent) {
   const st = TEXT_STYLES[d.style];
   const g = el("g", {}, parent);
   const n = el("text", {
-    "text-anchor": "middle", "dominant-baseline": "central", "font-family": DISPLAY, "font-weight": 700,
+    "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.family, "font-weight": 700,
     "font-size": st.size, "letter-spacing": st.spacing, fill: st.fill, stroke: "#0E1116",
     "stroke-width": Math.round(st.size / 8), "stroke-linejoin": "round", "paint-order": "stroke",
   }, g);
@@ -195,10 +227,70 @@ function buildText(d, parent) {
   };
 }
 
+// ---------- sky and full-frame effects (screen space, driven only by frame number) ----------
+function buildSky(name, parent) {
+  const sk = SKIES[name], g = el("g", { display: "none" }, parent);
+  const grad = el("linearGradient", { id: `sky_${name}`, x1: 0, y1: 0, x2: 0, y2: 1 }, el("defs", {}, g));
+  el("stop", { offset: 0, "stop-color": sk.top }, grad); el("stop", { offset: 1, "stop-color": sk.bottom }, grad);
+  el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: `url(#sky_${name})` }, g);
+  if (sk.stars) { const r = rng(7); for (let i = 0; i < 90; i++) el("circle", { cx: -240 + r() * 2400, cy: r() * 620, r: 1 + r() * 2.2, fill: "#f6efd2", opacity: 0.5 + r() * 0.5 }, g); }
+  if (sk.orb) { const [x, y, rad, c] = sk.orb; el("circle", { cx: x, cy: y, r: rad * 1.8, fill: c, opacity: 0.25 }, g); el("circle", { cx: x, cy: y, r: rad, fill: c }, g); }
+  if (name === "storm") { const r = rng(3); for (let i = 0; i < 6; i++) el("ellipse", { cx: -240 + r() * 2400, cy: 80 + r() * 260, rx: 260 + r() * 200, ry: 60 + r() * 40, fill: "#5a6472", opacity: 0.8 }, g); }
+  return g;
+}
+const FX_BUILDERS = {
+  rays(g) {
+    const rays = el("g", { fill: "#fff4c2" }, g);
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 0.9 + Math.PI * 0.05; el("path", { d: `M0 0 L${2600 * Math.cos(a - 0.04)} ${2600 * Math.sin(a - 0.04)} L${2600 * Math.cos(a + 0.04)} ${2600 * Math.sin(a + 0.04)} Z` }, rays); }
+    return t => { rays.setAttribute("transform", `translate(1500 -120) rotate(${25 + 4 * Math.sin(t * 0.3)})`); rays.setAttribute("opacity", 0.16 * clamp01(t)); };
+  },
+  sparkle(g) {
+    const r = rng(11), stars = [];
+    for (let i = 0; i < 26; i++) { const s = el("path", { d: "M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z", fill: "#ffe066" }, g); stars.push([s, 80 + r() * 1760, 60 + r() * 640, r() * 6]); }
+    return t => stars.forEach(([s, x, y, ph]) => { const k = Math.max(0, Math.sin(t * 2.2 + ph)); s.setAttribute("transform", `translate(${x} ${y}) scale(${0.4 + k})`); s.setAttribute("opacity", (k * k).toFixed(3)); });
+  },
+  rain(g) {
+    const r = rng(13), drops = [];
+    for (let i = 0; i < 160; i++) drops.push([el("path", { d: "M0 0 l-10 34", stroke: "#d6e8f8", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.7 }, g), r() * 2100, r() * 1200]);
+    return t => drops.forEach(([p, x, y]) => { const yy = ((y + t * 1300) % 1200) - 60; p.setAttribute("transform", `translate(${x - yy * 0.3} ${yy})`); });
+  },
+  lightning(g) {
+    const flash = el("rect", { width: 1920, height: 1080, fill: "#ffffff", opacity: 0 }, g);
+    const bolt = el("path", { d: "M1240 0 L1180 220 L1250 230 L1150 470 L1210 480 L1100 760", fill: "none", stroke: "#fffbe0", "stroke-width": 10, "stroke-linejoin": "round", opacity: 0 }, g);
+    return t => { const p = (t % 3.3) - 0.6, o = p >= 0 && p < 0.35 ? 1 - p / 0.35 : 0; flash.setAttribute("opacity", (0.6 * o).toFixed(3)); bolt.setAttribute("opacity", o.toFixed(3)); };
+  },
+  dove(g) {
+    const d = el("g", {}, g);
+    el("path", { d: "M-30 4 Q-10 -18 16 -6 L32 -12 L26 0 Q10 18 -18 12 Z", fill: "#fffdf6", stroke: "#2b2118", "stroke-width": 2.5 }, d);
+    const wing = el("path", { d: "M-6 -4 Q4 -30 18 -22 Q8 -10 4 2 Z", fill: "#eeeae0", stroke: "#2b2118", "stroke-width": 2.5 }, d);
+    return t => { const p = EASE.easeOutCubic(clamp01(t / 3)); d.setAttribute("transform", `translate(${960 + 60 * Math.sin(t)} ${lerp(-60, 300, p) + 8 * Math.sin(t * 3)}) scale(2.4)`); wing.setAttribute("transform", `rotate(${25 * Math.sin(t * 9)} 4 -4)`); };
+  },
+  mist(g) {
+    const bands = [0, 1, 2].map(i => el("ellipse", { cx: 960, cy: 700 + i * 60, rx: 1100, ry: 50 + i * 10, fill: "#ffffff", opacity: 0.28 }, g));
+    return t => bands.forEach((b, i) => b.setAttribute("transform", `translate(${120 * Math.sin(t * 0.15 + i * 2)} 0)`));
+  },
+  ripples(g) {
+    const rings = [0, 1, 2].map(() => el("ellipse", { cx: 960, cy: 900, fill: "none", stroke: "#e8f6fc", "stroke-width": 5 }, g));
+    return t => rings.forEach((c, i) => { const p = (t * 0.45 + i / 3) % 1; c.setAttribute("rx", 40 + p * 520); c.setAttribute("ry", 10 + p * 110); c.setAttribute("opacity", (1 - p).toFixed(3)); });
+  },
+  fireflies(g) {
+    const r = rng(17), flies = [];
+    for (let i = 0; i < 30; i++) flies.push([el("circle", { r: 5, fill: "#fff27a" }, g), 100 + r() * 1720, 380 + r() * 560, r() * 6]);
+    return t => flies.forEach(([c, x, y, ph]) => { c.setAttribute("cx", x + 40 * Math.sin(t * 0.7 + ph)); c.setAttribute("cy", y + 30 * Math.cos(t * 0.9 + ph)); c.setAttribute("opacity", (0.35 + 0.65 * Math.max(0, Math.sin(t * 1.6 + ph))).toFixed(3)); });
+  },
+  petals(g) {
+    const r = rng(19), petals = [];
+    for (let i = 0; i < 34; i++) petals.push([el("ellipse", { rx: 9, ry: 5, fill: "#f2a6c0" }, g), r() * 1920, r() * 1200, r() * 6]);
+    return t => petals.forEach(([p, x, y, ph]) => { const yy = ((y + t * 80) % 1200) - 60; p.setAttribute("transform", `translate(${x + 40 * Math.sin(t + ph)} ${yy}) rotate(${(t * 90 + ph * 60) % 360})`); });
+  },
+};
+
 // ---------- stage ----------
-let M = null, SCENES = [], LAYERS = [], BG = {}, current = -1;
+let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, current = -1;
 async function init() {
-  M = JSON.parse(await getText("../scenes/manifest.json"));
+  const video = PARAMS.get("video");
+  if (!video || !/^[a-z0-9-]+$/.test(video)) throw new Error("open stage.html?video=<video-id>");
+  M = JSON.parse(await getText(`../videos/${video}/manifest.json`));
   if (M.lipsync) CUES = JSON.parse(await getText("../" + M.lipsync)).mouthCues;
   const stage = document.getElementById("stage");
   const world = el("g", {}, stage);
@@ -206,6 +298,7 @@ async function init() {
   for (const [name, k] of PARALLAX) {
     const g = el("g", {}, world);
     LAYERS.push({ g, k });
+    if (name === "bg_far") for (const sky of new Set(M.scenes.map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
     for (const set of sets) {
       const holder = el("g", { display: "none" }, g);
       const svg = await loadSvg(`backgrounds/${set}/${name}.svg`);
@@ -215,19 +308,24 @@ async function init() {
     }
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
-  const overlay = el("g", {}, stage);
+  TINT = el("rect", { width: 1920, height: 1080, opacity: 0 }, stage);  // light/mood wash over the world, under fx and text
+  const fxLayer = el("g", {}, stage), overlay = el("g", {}, stage);
   for (const s of M.scenes) {
-    const sc = { d: s, world: el("g", {}, near), overlay: el("g", {}, overlay), actors: [], texts: [] };
-    for (const p of s.props.filter(p => !OVERLAY_PROPS.has(p.asset))) sc.actors.push(await buildProp(p, sc.world));
+    const sc = { d: s, world: el("g", {}, near), fx: el("g", {}, fxLayer), overlay: el("g", {}, overlay), actors: [], texts: [], fxs: [] };
+    // world draw order: explicit z (adapter: by y, farther first); default keeps props < extras < cast
     const isExtra = c => c.asset.includes("silhouette");
-    const cast = [...s.characters.filter(isExtra), ...s.characters.filter(c => !isExtra(c))];  // extras stand behind
-    for (const c of cast) sc.actors.push(await buildCharacter(c, sc.world));
+    const items = [
+      ...s.props.filter(p => !OVERLAY_PROPS.has(p.asset)).map(d => ({ d, z: d.z ?? 0, prop: true })),
+      ...s.characters.map(d => ({ d, z: d.z ?? (isExtra(d) ? 1 : 2), prop: false })),
+    ].sort((a, b) => a.z - b.z);
+    for (const it of items) sc.actors.push(it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world));
     for (const p of s.props.filter(p => OVERLAY_PROPS.has(p.asset))) sc.actors.push(await buildProp(p, sc.overlay));
+    for (const name of s.fx || []) sc.fxs.push(FX_BUILDERS[name](el("g", {}, sc.fx)));
     for (const t of s.text) sc.texts.push(buildText(t, sc.overlay));
     SCENES.push(sc);
   }
   await document.fonts.ready;
-  for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.overlay); }
+  for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.fx); hide(sc.overlay); }
 }
 function renderFrame(frameNumber, fps = 30) {
   if (!M) throw new Error("stage not ready: await window.stageReady first");
@@ -236,8 +334,11 @@ function renderFrame(frameNumber, fps = 30) {
   if (i < 0) i = SCENES.length - 1;
   const sc = SCENES[i], s = sc.d;
   if (i !== current) {
-    SCENES.forEach((o, j) => { o.world.setAttribute("display", j === i ? "inline" : "none"); o.overlay.setAttribute("display", j === i ? "inline" : "none"); });
+    SCENES.forEach((o, j) => { for (const k of ["world", "fx", "overlay"]) o[k].setAttribute("display", j === i ? "inline" : "none"); });
     for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === s.background ? "inline" : "none"));
+    for (const [name, g] of Object.entries(SKY)) g.setAttribute("display", name === s.sky ? "inline" : "none");
+    const [color, alpha] = s.sky ? SKIES[s.sky].tint : ["#000", 0];
+    TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);
     current = i;
   }
   const c0 = s.camera, c1 = s.camera_end || s.camera;
@@ -245,12 +346,13 @@ function renderFrame(frameNumber, fps = 30) {
   const cam = { x: lerp(c0.x, c1.x, e), y: lerp(c0.y, c1.y, e), zoom: lerp(c0.zoom, c1.zoom, e) };
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(960 540) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   for (const a of sc.actors) a.render(s, f, t);
+  for (const fx of sc.fxs) fx((f - s.start_frame) / M.fps);
   for (const a of sc.texts) a.render(s, f, t);
   return f;
 }
 window.renderFrame = renderFrame;
 window.stageReady = init()
-  .then(() => { const q = new URLSearchParams(location.search).get("frame"); renderFrame(q ? Number(q) : 0, M.fps); return true; })
+  .then(() => { const q = PARAMS.get("frame"); renderFrame(q ? Number(q) : 0, M.fps); return true; })
   .catch(err => { document.body.insertAdjacentHTML("beforeend", `<div id="error"></div>`); document.getElementById("error").textContent = String(err); throw err; });
 </script>
 </body>

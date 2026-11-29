@@ -1,6 +1,6 @@
 """Render frames [start, end) of engine/stage.html to an MP4 (runs on GitHub Actions, not locally).
 
-python engine/render_chunk.py --start-frame 0 --end-frame 300 --fps 30 --output chunk_0.mp4
+python engine/render_chunk.py --video the-life-of-jesus --start-frame 0 --end-frame 300 --fps 30 --output chunk_0.mp4
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ def serve_repo() -> http.server.ThreadingHTTPServer:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--video", required=True, help="folder under videos/ holding manifest.json")
     parser.add_argument("--start-frame", type=int, required=True)
     parser.add_argument("--end-frame", type=int, required=True, help="exclusive")
     parser.add_argument("--fps", type=int, default=30)
@@ -38,13 +39,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     args = parser.parse_args(argv)
     if args.start_frame < 0 or args.end_frame <= args.start_frame or args.fps <= 0:
         parser.error("need 0 <= start-frame < end-frame and fps > 0")
+    if not (ROOT / "videos" / args.video / "manifest.json").is_file():
+        parser.error(f"videos/{args.video}/manifest.json not found")
     return args
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     server = serve_repo()
-    url = f"http://127.0.0.1:{server.server_address[1]}/engine/stage.html"
+    url = f"http://127.0.0.1:{server.server_address[1]}/engine/stage.html?video={args.video}"
     ffmpeg = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error",
          "-f", "image2pipe", "-vcodec", "png", "-r", str(args.fps), "-i", "-",

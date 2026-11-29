@@ -264,6 +264,16 @@ S.append(scene("s13_closing", cam(40, -20, 1.12), cam(0, 0, 1.0),
     [text("THE MONROE DOCTRINE", at("The Monroe Doctrine was never"), "title", x=1000, y=300, anim="slam"),
      text("THE SILENT WARS", at("silent struggle"), "subtitle", x=1000, y=400)]))
 
+# Fill any >4 s stretch without a new event with a host gesture (pacing rule), alternating poses.
+for sc in S:
+    host_c = next(c for c in sc["characters"] if c["id"] == "host")
+    ev = sorted({sc["start_frame"], sc["end_frame"]} | {b["frame"] for c in sc["characters"] for b in c["beats"]}
+                | {x["enter_frame"] for x in sc["props"] + sc["text"]})
+    for k, (a0, a1) in enumerate(zip(ev, ev[1:])):
+        if a1 - a0 > 4 * FPS:
+            host_c["beats"].append({"frame": (a0 + a1) // 2, "pose": POSES["lean" if k % 2 else "explain"]})
+    host_c["beats"].sort(key=lambda b: b["frame"])
+
 manifest = {"title": "The Monroe Doctrine: The Silent Wars", "fps": FPS, "width": 1920, "height": 1080,
             "lipsync": "videos/monroe-doctrine/lipsync.json", "scenes": S}
 out = VDIR / "manifest.json"
