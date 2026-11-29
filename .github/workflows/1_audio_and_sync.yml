@@ -24,6 +24,18 @@ on:
         description: Speaking speed (1.0 = Kokoro default)
         default: "0.95"
         type: string
+      kind:
+        description: long video or Short (Shorts use folder short-<story id>)
+        default: long
+        type: choice
+        options: [long, short]
+  workflow_call:  # used by 3_make_video.yml
+    inputs:
+      video: {required: true, type: string}
+      source: {required: true, type: string}
+      kind: {required: false, type: string, default: long}
+      voice: {required: false, type: string, default: am_michael}
+      speed: {required: false, type: string, default: "0.95"}
 
 permissions:
   contents: write
@@ -37,6 +49,7 @@ jobs:
       SOURCE: ${{ inputs.source }}
       VOICE: ${{ inputs.voice }}
       SPEED: ${{ inputs.speed }}
+      KIND: ${{ inputs.kind }}
     steps:
       - uses: actions/checkout@v4
 
@@ -45,6 +58,7 @@ jobs:
           [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
           [[ "$VOICE" =~ ^[a-z_]+$ ]] || { echo "bad voice name" >&2; exit 1; }
           [[ "$SPEED" =~ ^[0-9.]+$ ]] || { echo "bad speed" >&2; exit 1; }
+          [[ "$KIND" =~ ^(long|short)$ ]] || { echo "kind: long or short" >&2; exit 1; }
 
       - name: Install system dependencies
         run: |
@@ -77,10 +91,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p "videos/$VIDEO"
-          file=$(gh api "repos/$SOURCE/contents/longform/videos" --jq '.[].name' | grep -E "^([0-9]+-)?${VIDEO}\.json$" | head -1)
-          [ -n "$file" ] || { echo "no longform/videos/*${VIDEO}.json in $SOURCE" >&2; exit 1; }
-          gh api "repos/$SOURCE/contents/longform/videos/$file" --jq .content | base64 -d > "videos/$VIDEO/source.json"
-          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['id']==sys.argv[2], d['id']" "videos/$VIDEO/source.json" "$VIDEO"
+          python engine/fetch_source.py get "$SOURCE" "$KIND" "${VIDEO#short-}" "videos/$VIDEO/source.json"
 
       - name: Narrate (Kokoro) and time every word (faster-whisper)
         run: python engine/narrate.py "$VIDEO" --voice "$VOICE" --speed "$SPEED"

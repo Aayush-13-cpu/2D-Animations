@@ -37,6 +37,10 @@ PEOPLE = {
     "seeker": ("#2f9e9a", "#237a77", "#f2d6a8", "#e2b088", "short"),
     "samurai": ("#2c3e78", "#1f2d5c", "#c0c4cc", "#e8b88e", "short"),
     "nun": ("#4f5678", "#3c4260", "#fbf7ee", "#f0c8a0", "long"),
+    "nasruddin": ("#7b3fa0", "#5e2e80", "#fbf7ee", "#c98a5e", "long"),
+    "farmer": ("#6aa84f", "#4f8a3a", "#e8c068", "#d9a070", "short"),
+    "dancer": ("#c8408c", "#a02e6e", "#f4c542", "#e2b088", "long"),
+    "widow": ("#4a3a5a", "#382a46", "#6a5a7a", "#d29a6e", "long"),
 }
 CROWD = [("man", "#4f7fc0", "#3a62a0"), ("woman", "#d6587e", "#b0405f"), ("man", "#6aa84f", "#4f8a3a"),
          ("woman", "#e8a33a", "#c9862a"), ("man", "#8a77b8", "#6c5a98"), ("woman", "#a0703a", "#7d5528")]
@@ -105,6 +109,17 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         back.append(f'<path d="M-54 -150 Q-56 -192 0 -192 Q56 -192 54 -150 L56 -92 Q0 -82 -56 -92 Z" fill="{acc if kind != "mary" else robe}"/>')
         top.append(f'<path d="M-48 -158 Q-40 -192 0 -192 Q40 -192 48 -158 Q24 -176 0 -176 Q-24 -176 -48 -158 Z" '
                    f'fill="{acc if kind != "mary" else robe}"/>')
+    if kind == "widow":
+        back.append(f'<path d="M-54 -150 Q-56 -192 0 -192 Q56 -192 54 -150 L56 -92 Q0 -82 -56 -92 Z" fill="{shade}"/>')
+        top.append(f'<path d="M-48 -158 Q-40 -192 0 -192 Q40 -192 48 -158 Q24 -176 0 -176 Q-24 -176 -48 -158 Z" fill="{shade}"/>')
+    if kind == "nasruddin":
+        top.append(f'<ellipse cx="0" cy="-182" rx="50" ry="22" fill="{acc}"/><path d="M-40 -186 Q0 -170 40 -186" fill="none" stroke-width="2"/>')
+        beard = f'<path d="M-36 -126 Q-30 -82 0 -74 Q30 -82 36 -126 Q20 -108 0 -108 Q-20 -108 -36 -126 Z" fill="{HAIR["grey"]}"/>'
+    if kind == "farmer":
+        top.append(f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q24 -160 0 -158 Q-24 -160 -46 -146 Z" fill="{hair}"/>'
+                   f'<path d="M-76 -170 Q0 -232 76 -170 Q0 -184 -76 -170 Z" fill="{acc}"/>')
+    if kind == "dancer":
+        top.append(f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q24 -164 0 -160 Q-24 -164 -46 -146 Z" fill="{hair}"/><circle cx="0" cy="-192" r="12" fill="{hair}"/>')
     if kind == "nun":
         back.append(f'<path d="M-56 -150 Q-58 -194 0 -194 Q58 -194 56 -150 L60 -86 Q0 -76 -60 -86 Z" fill="{robe}"/>')
         top.append(f'<path d="M-46 -160 Q-38 -190 0 -190 Q38 -190 46 -160 Q24 -172 0 -172 Q-24 -172 -46 -160 Z" fill="{acc}"/>')
@@ -131,7 +146,7 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
                    f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q30 -166 0 -162 Q-30 -166 -46 -146 Z" fill="#e8c060"/>')
     hem = "-6" if length == "long" else "-26"
     body = f'<path d="M-30 -98 Q0 -106 30 -98 L{44 if length == "long" else 38} {hem} Q0 {int(hem) + 8} -{44 if length == "long" else 38} {hem} Z" fill="{robe}"/>'
-    if kind in ("jesus", "master", "monk"):
+    if kind in ("jesus", "master", "monk", "dancer"):
         body += f'<path d="M-18 -100 L-6 -104 L30 -14 L18 -8 Z" fill="{acc}"/>'
     elif kind in ("man", "child", "seeker", "samurai", "shepherd"):
         body += f'<path d="M-38 -34 L38 -34 L38 -26 L-38 -26 Z" fill="{shade}"/>'
@@ -286,6 +301,44 @@ LANDS: dict[str, tuple[str, str, str]] = {  # land: (far, mid, near)
             f'<path d="M0 700 L2400 700 L2400 760 L0 760 Z" fill="#e4dccd" stroke="{INK}" stroke-width="{BG_SW}"/><path d="M-20 700 L2420 700 L2400 680 L0 680 Z" fill="#5a4a3a" stroke="{INK}" stroke-width="{BG_SW}"/>' + bamboo([150, 230, 2150, 2240], 850),
             f'<path d="M0 790 L2400 790 L2400 1080 L0 1080 Z" fill="#e6e0d4" stroke="{INK}" stroke-width="{BG_SW}"/>' + "".join(f'<path d="M0 {y} Q600 {y - 6} 1200 {y} T2400 {y}" fill="none" stroke="#cfc6b4" stroke-width="3"/>' for y in range(820, 1080, 24)) + scatter("rock", [500, 1900], 960, 0.6)),
 }
+
+PROPS.update({  # the rest of the content repos' cast vocabulary
+    "fire": ("-50 -96 100 98", g(f'<path d="M-40 -4 L36 -16 M-36 -16 L40 -4" stroke="{P["wood_dark"]}" stroke-width="9"/>') + f'<path id="flame" d="M-26 -12 Q-34 -50 -6 -70 Q-10 -46 6 -50 Q2 -76 18 -92 Q34 -50 26 -12 Z" fill="#f08a2e" stroke="{INK}" stroke-width="{SW}"/><path d="M-10 -12 Q-14 -34 2 -44 Q14 -30 10 -12 Z" fill="{P["gold"]}"/>', "0 0"),
+    "candle": ("-16 -70 32 72", g(f'<path d="M-8 0 L-8 -40 L8 -40 L8 0 Z" fill="{WHITE}"/><path d="M-14 0 L14 0" stroke-width="5"/>') + f'<path id="flame" d="M0 -42 Q-8 -54 0 -68 Q8 -54 0 -42 Z" fill="{P["gold"]}" stroke="#e8772e" stroke-width="2"/>', "0 0"),
+    "plant": ("-40 -90 80 92", g(f'<path d="M0 0 L0 -70" stroke="{P["leaf_dark"]}" stroke-width="5"/><path d="M0 -40 Q-30 -52 -34 -72 Q-6 -66 0 -40 Z M0 -54 Q28 -66 32 -86 Q6 -80 0 -54 Z" fill="{P["leaf"]}"/>'), "0 0"),
+    "birds": ("-70 -26 140 52", g('<path d="M-60 -6 Q-48 -18 -36 -6 Q-24 -18 -12 -6 M10 4 Q20 -6 30 4 Q40 -6 50 4 M-20 18 Q-12 10 -4 18 Q4 10 12 18" fill="none" stroke-width="3.5"/>'), "0 0"),
+    "eagle": ("-90 -40 180 70", g(f'<path d="M-84 -6 Q-40 -38 -8 -6 Q0 -14 8 -6 Q40 -38 84 -6 Q40 -14 10 10 L0 24 L-10 10 Q-40 -14 -84 -6 Z" fill="#6e4a28"/><circle cx="0" cy="-10" r="8" fill="{WHITE}"/><path d="M4 -10 L12 -6 L4 -4 Z" fill="{P["gold"]}"/>'), "0 0"),
+    "butterfly": ("-24 -20 48 40", g(f'<path d="M0 0 Q-20 -22 -20 -4 Q-20 14 0 0 Q20 -22 20 -4 Q20 14 0 0 Z" fill="#f2a6c0"/><path d="M0 -10 L0 10" stroke-width="3"/>'), "0 0"),
+    "basket": ("-40 -44 80 46", g(f'<path d="M-34 -30 L34 -30 L26 0 L-26 0 Z" fill="#c9a640"/><path d="M-30 -18 L30 -18 M-28 -8 L28 -8" stroke="#a8862e" stroke-width="2.5"/><path d="M-26 -30 Q0 -58 26 -30" fill="none" stroke="#a8862e" stroke-width="4"/>'), "0 0"),
+    "mat": ("-90 -16 180 18", g(f'<path d="M-84 0 L-74 -10 L74 -10 L84 0 Z" fill="#c0392b"/><path d="M-60 -5 L60 -5" stroke="{P["gold"]}" stroke-width="2.5"/>'), "0 0"),
+    "cushion": ("-40 -30 80 32", g(f'<ellipse cx="0" cy="-12" rx="34" ry="14" fill="#8a2c2c"/><path d="M-30 -12 Q0 -4 30 -12" fill="none" stroke="#5e1e1e" stroke-width="2.5"/>'), "0 0"),
+    "jar": ("-30 -76 60 78", g(f'<path d="M-12 -70 L12 -70 L10 -58 Q30 -46 26 -18 Q22 0 0 0 Q-22 0 -26 -18 Q-30 -46 -10 -58 Z" fill="#c26a3a"/><path d="M-22 -34 L22 -34" stroke="#8e4a24" stroke-width="3"/>'), "0 0"),
+    "rope": ("-40 -26 80 28", g(f'<ellipse cx="0" cy="-10" rx="34" ry="12" fill="none" stroke="#b08d5a" stroke-width="6"/><ellipse cx="0" cy="-10" rx="20" ry="7" fill="none" stroke="#b08d5a" stroke-width="6"/><path d="M30 -6 Q40 4 34 0" fill="none" stroke="#b08d5a" stroke-width="6"/>'), "0 0"),
+    "coin": ("-16 -32 32 34", g(f'<circle cx="0" cy="-15" r="13" fill="{P["gold"]}"/><circle cx="0" cy="-15" r="7" fill="none" stroke="#c9a030" stroke-width="2"/>'), "0 0"),
+    "chest": ("-50 -66 100 68", g(f'<path d="M-44 0 L-44 -40 L44 -40 L44 0 Z" fill="{P["wood"]}"/><path d="M-44 -40 Q0 -70 44 -40 Z" fill="{P["wood_dark"]}"/><path d="M-6 -44 L6 -44 L6 -28 L-6 -28 Z" fill="{P["gold"]}"/>'), "0 0"),
+    "seed": ("-10 -14 20 16", g('<ellipse cx="0" cy="-6" rx="7" ry="5" fill="#8a6a3a"/>'), "0 0"),
+    "lily": ("-24 -84 48 86", g(f'<path d="M0 0 L0 -54" stroke="{P["leaf_dark"]}" stroke-width="4"/><path d="M0 -24 Q-18 -30 -20 -46 Q-4 -40 0 -24 Z" fill="{P["leaf"]}"/><path d="M0 -54 Q-20 -64 -16 -80 Q-4 -72 0 -64 Q4 -72 16 -80 Q20 -64 0 -54 Z" fill="{WHITE}"/>'), "0 0"),
+    "cage": ("-40 -116 80 118", g(f'<path d="M-30 0 L-30 -70 Q-30 -100 0 -100 Q30 -100 30 -70 L30 0 Z" fill="none" stroke="#b08d3a" stroke-width="3"/>' + "".join(f'<path d="M{x} 0 L{x} -{int(70 + 28 * (1 - (x / 30) ** 2))}" stroke="#b08d3a" stroke-width="2.5"/>' for x in (-15, 0, 15)) + '<path d="M-34 0 L34 0" stroke-width="5"/><path d="M0 -100 L0 -112" stroke-width="3"/>'), "0 0"),
+    "vine": ("-70 -170 140 172", g(f'<path d="M0 0 Q-20 -60 10 -100 Q40 -140 0 -164" fill="none" stroke="#6e4a28" stroke-width="7"/><path d="M-8 -70 Q-50 -80 -56 -110 Q-20 -104 -8 -70 Z M14 -110 Q56 -120 62 -150 Q24 -146 14 -110 Z" fill="{P["leaf"]}"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#6a3a8a"/>' for x, y in ((24, -86), (32, -80), (26, -72), (34, -70), (30, -62)))), "0 0"),
+    "teapot": ("-44 -50 88 52", g(f'<path d="M-24 0 Q-34 -36 0 -38 Q34 -36 24 0 Z" fill="#5a7a6a"/><path d="M24 -20 Q40 -26 40 -40" fill="none" stroke-width="5"/><path d="M-24 -22 Q-40 -20 -34 -6" fill="none" stroke-width="5"/><ellipse cx="0" cy="-40" rx="10" ry="4" fill="#5a7a6a"/>'), "0 0"),
+    "hen": ("-34 -54 68 56", g(f'<path d="M-18 0 L-18 -8 M6 0 L6 -8" stroke="#e8a33a" stroke-width="4"/><path d="M-30 -24 Q-30 -46 -4 -44 Q14 -60 22 -40 Q26 -18 0 -10 Q-26 -8 -30 -24 Z" fill="#c26a3a"/><path d="M16 -56 L20 -62 L24 -56 Z" fill="#c0392b"/><path d="M26 -46 L34 -42 L26 -40 Z" fill="#e8a33a"/><circle cx="20" cy="-48" r="2" fill="{INK}" stroke="none"/>'), "0 0"),
+    "frog": ("-30 -34 60 36", g(f'<path d="M-24 0 Q-30 -26 0 -26 Q30 -26 24 0 Z" fill="{P["leaf"]}"/><circle cx="-10" cy="-26" r="7" fill="{WHITE}"/><circle cx="10" cy="-26" r="7" fill="{WHITE}"/><circle cx="-10" cy="-26" r="2.5" fill="{INK}" stroke="none"/><circle cx="10" cy="-26" r="2.5" fill="{INK}" stroke="none"/>'), "0 0"),
+    "fish": ("-36 -30 72 32", g(f'<path d="M-30 -14 Q0 -32 22 -14 L34 -24 L34 -4 L22 -14 Q0 4 -30 -14 Z" fill="#7aa6c8"/><circle cx="-18" cy="-16" r="2.5" fill="{INK}" stroke="none"/>'), "0 0"),
+    "pig": ("-56 -64 112 66", g(f'<path d="M-30 0 L-30 -12 M-10 0 L-10 -12 M14 0 L14 -12 M32 0 L32 -12" stroke="#d98a9a" stroke-width="7"/><ellipse cx="0" cy="-30" rx="44" ry="24" fill="#f2b0bc"/><ellipse cx="42" cy="-34" rx="12" ry="10" fill="#f2b0bc"/><path d="M34 -50 L38 -62 L44 -50 Z" fill="#f2b0bc"/>'), "0 0"),
+    "wolf": ("-70 -84 140 86", g(f'<path d="M-40 0 L-40 -20 M-20 0 L-20 -20 M24 0 L24 -20 M42 0 L42 -20" stroke="#5a5a5a" stroke-width="7"/><path d="M-56 -28 Q-60 -56 -20 -54 L30 -54 Q56 -54 50 -28 Q20 -14 -56 -28 Z" fill="#8a8a8a"/><path d="M-56 -40 Q-74 -46 -66 -60" fill="none" stroke="#8a8a8a" stroke-width="8"/><path d="M40 -50 L66 -60 L54 -40 Z M42 -54 L46 -76 L54 -58 Z" fill="#8a8a8a"/><circle cx="54" cy="-54" r="2" fill="{INK}" stroke="none"/>'), "0 0"),
+    "oxen": ("-90 -126 180 128", g(f'<path d="M-50 0 L-50 -30 M-28 0 L-28 -30 M30 0 L30 -30 M52 0 L52 -30" stroke="#5e3e22" stroke-width="10"/><path d="M-70 -34 Q-74 -86 -20 -84 L40 -84 Q70 -84 66 -34 Q20 -22 -70 -34 Z" fill="#8e5e34"/><path d="M52 -82 Q80 -86 80 -60 Q76 -44 58 -48 Z" fill="#8e5e34"/><path d="M58 -84 Q50 -110 66 -112 M74 -84 Q86 -106 98 -100" fill="none" stroke="#f2efe8" stroke-width="5"/>'), "0 0"),
+    "bush": ("-70 -80 140 82", g(f'<path d="M-62 0 Q-74 -40 -40 -50 Q-30 -80 0 -70 Q30 -82 44 -54 Q74 -44 62 0 Z" fill="{P["leaf_dark"]}"/>'), "0 0"),
+    "fold": ("-140 -56 280 58", g(f'<path d="M-130 0 L-130 -40 L130 -40 L130 0 Z" fill="{P["stone"]}"/><path d="M-20 0 L-20 -40 L20 -40 L20 0 Z" fill="#6e4a28"/>' + "".join(f'<path d="M{x} -40 L{x} 0" stroke="{P["stone_dark"]}" stroke-width="2.5"/>' for x in (-90, -50, 60, 100)) + f'<path d="M-130 -20 L-20 -20 M20 -20 L130 -20" stroke="{P["stone_dark"]}" stroke-width="2.5"/>'), "0 0"),
+    "bamboo": ("-40 -420 80 422", g("".join(f'<path d="M{x} 0 L{x} -{h}" stroke="#7da55a" stroke-width="14"/>' + "".join(f'<path d="M{x - 8} -{k} L{x + 8} -{k}"/>' for k in range(60, h, 70)) for x, h in ((-14, 400), (14, 340))) + f'<path d="M-14 -300 q-40 -10 -56 8 q30 6 56 -8 Z M14 -260 q40 -12 56 6 q-30 6 -56 -6 Z" fill="{P["leaf"]}"/>'), "0 0"),
+    "bridge": ("-210 -110 420 112", g(f'<path d="M-200 0 Q0 -150 200 0 L200 -14 Q0 -164 -200 -14 Z" fill="{P["wood"]}"/><path d="M-170 -40 Q0 -170 170 -40" fill="none" stroke="#c0392b" stroke-width="7"/>' + "".join(f'<path d="M{x} {-int(150 * (1 - (x / 200) ** 2)) + 10} L{x} {-int(150 * (1 - (x / 200) ** 2)) - 26}" stroke="#c0392b" stroke-width="5"/>' for x in range(-150, 160, 50))), "0 0"),
+})
+PROPS["bodhi"] = ("-170 -330 340 334", PROPS["tree"][1].replace(P["leaf"], "#4f8a3a").replace(P["leaf_dark"], "#2f6a2a").replace('Q-110 -210', 'Q-130 -250').replace('Q114 -210', 'Q134 -250').replace(' -262 ', ' -310 '), "0 0")
+
+LANDS["forest"] = (
+    ridge(700, 60, 12, 25, "#4f7a4a"),
+    "".join(f'<g transform="translate({x} 850) scale({s})" stroke="{INK}" stroke-width="3"><path d="M-10 0 L-10 -120 L10 -120 L10 0 Z" fill="{PAL["wood"]}"/><path d="M0 -400 L90 -110 L-90 -110 Z" fill="#3f7a3a"/><path d="M0 -330 L70 -200 L-70 -200 Z" fill="#4f8a44"/></g>' for x, s in ((120, 1.0), (520, 0.8), (980, 1.1), (1500, 0.85), (1950, 1.05), (2300, 0.9))),
+    ridge(860, 14, 8, 26, "#5e7a3e", True) + tufts(880, 1060, 70, 27, "#3f5a2a"),
+)
 
 
 def main() -> None:

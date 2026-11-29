@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import json
 import subprocess
 import sys
 import threading
@@ -61,7 +62,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+            size = json.loads((ROOT / "videos" / args.video / "manifest.json").read_text(encoding="utf-8"))
+            page = browser.new_page(viewport={"width": size["width"], "height": size["height"]}, device_scale_factor=1)
             page.on("pageerror", lambda exc: errors.append(f"page error: {exc}"))
             page.on("console", lambda msg: errors.append(f"console {msg.type}: {msg.text}") if msg.type == "error" else None)
             page.on("requestfailed", lambda req: errors.append(f"request failed: {req.url}"))
