@@ -47,6 +47,7 @@ class CharacterBeat(BaseModel):
     frame: int = Field(ge=0)
     ease: int | None = Field(default=None, ge=1)  # frames to reach this beat (default 8)
     expression: Expression | None = None
+    mouth: Literal["A", "B", "C", "D", "E", "F", "G", "H", "X"] | None = None  # lip shape from this frame on
     pose: dict[Joint, float] | None = None
     transform: Transform | None = None
 

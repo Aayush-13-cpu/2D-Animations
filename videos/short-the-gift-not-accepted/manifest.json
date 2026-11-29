@@ -1,0 +1,1066 @@
+{
+ "title": "The Gift Not Accepted",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "lipsync": null,
+ "scenes": [
+  {
+   "id": "c01b01",
+   "start_frame": 0,
+   "end_frame": 365,
+   "background": "garden",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b01-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1083.75,
+       "y": 850.0,
+       "scale": 0.9540000000000001
+      }
+     },
+     "beats": [
+      {
+       "frame": 20,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 48,
+       "pose": {
+        "leg_left": -75,
+        "leg_right": 75,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50,
+        "head": 0
+       },
+       "transform": {
+        "y": 876.712
+       }
+      },
+      {
+       "frame": 100,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 180,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 260,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 328,
+       "pose": {
+        "head": 9
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b01-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 836.25,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 31,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 78,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      },
+      {
+       "frame": 104,
+       "expression": "angry"
+      },
+      {
+       "frame": 111,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 138,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      },
+      {
+       "frame": 198,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      },
+      {
+       "frame": 271,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The Gift Not Accepted",
+     "x": 540.0,
+     "y": 560,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "title",
+     "animation": "none"
+    },
+    {
+     "text": "A Buddhist story",
+     "x": 540.0,
+     "y": 660,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "subtitle",
+     "animation": "none"
+    },
+    {
+     "text": "A man stood in",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 48,
+     "exit_frame": 74,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "front of the Buddha",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 74,
+     "exit_frame": 93,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "and insulted him for",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 93,
+     "exit_frame": 131,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "a long time.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 131,
+     "exit_frame": 170,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Shouting, spitting, calling him",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 178,
+     "exit_frame": 241,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "every bad name he",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 241,
+     "exit_frame": 278,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "knew.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 278,
+     "exit_frame": 298,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "The Buddha only listened.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 308,
+     "exit_frame": 355,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b02",
+   "start_frame": 365,
+   "end_frame": 676,
+   "background": "garden",
+   "sky": "day",
+   "fx": [],
+   "camera": {
+    "x": 0.0,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b02-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1083.75,
+       "y": 850.0,
+       "scale": 0.9540000000000001
+      }
+     },
+     "beats": [
+      {
+       "frame": 365,
+       "pose": {
+        "leg_left": -75,
+        "leg_right": 75,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50,
+        "head": 0
+       },
+       "transform": {
+        "y": 876.712
+       }
+      },
+      {
+       "frame": 425,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -80,
+        "forearm_right": -10,
+        "head": -4
+       }
+      },
+      {
+       "frame": 467,
+       "mouth": "C"
+      },
+      {
+       "frame": 467,
+       "ease": 10,
+       "pose": {
+        "arm_left": 35,
+        "forearm_left": -20,
+        "arm_right": -60,
+        "forearm_right": -30
+       }
+      },
+      {
+       "frame": 468,
+       "mouth": "C"
+      },
+      {
+       "frame": 472,
+       "mouth": "A"
+      },
+      {
+       "frame": 475,
+       "mouth": "C"
+      },
+      {
+       "frame": 478,
+       "mouth": "B"
+      },
+      {
+       "frame": 481,
+       "mouth": "E"
+      },
+      {
+       "frame": 484,
+       "mouth": "C"
+      },
+      {
+       "frame": 487,
+       "mouth": "B"
+      },
+      {
+       "frame": 489,
+       "mouth": "D"
+      },
+      {
+       "frame": 492,
+       "mouth": "D"
+      },
+      {
+       "frame": 494,
+       "mouth": "B"
+      },
+      {
+       "frame": 497,
+       "mouth": "C"
+      },
+      {
+       "frame": 500,
+       "mouth": "G"
+      },
+      {
+       "frame": 502,
+       "mouth": "D"
+      },
+      {
+       "frame": 505,
+       "mouth": "D"
+      },
+      {
+       "frame": 508,
+       "mouth": "B"
+      },
+      {
+       "frame": 511,
+       "mouth": "B"
+      },
+      {
+       "frame": 512,
+       "ease": 10,
+       "pose": {
+        "arm_left": 15,
+        "forearm_left": -70,
+        "arm_right": -15,
+        "forearm_right": 70
+       }
+      },
+      {
+       "frame": 514,
+       "mouth": "B"
+      },
+      {
+       "frame": 517,
+       "mouth": "B"
+      },
+      {
+       "frame": 521,
+       "mouth": "B"
+      },
+      {
+       "frame": 524,
+       "mouth": "E"
+      },
+      {
+       "frame": 528,
+       "mouth": "D"
+      },
+      {
+       "frame": 531,
+       "mouth": "B"
+      },
+      {
+       "frame": 534,
+       "mouth": "C"
+      },
+      {
+       "frame": 537,
+       "mouth": "A"
+      },
+      {
+       "frame": 540,
+       "mouth": "C"
+      },
+      {
+       "frame": 543,
+       "mouth": "B"
+      },
+      {
+       "frame": 547,
+       "mouth": "X"
+      },
+      {
+       "frame": 554,
+       "mouth": "F"
+      },
+      {
+       "frame": 557,
+       "mouth": "C"
+      },
+      {
+       "frame": 557,
+       "ease": 10,
+       "pose": {
+        "arm_left": 35,
+        "forearm_left": -20,
+        "arm_right": -60,
+        "forearm_right": -30
+       }
+      },
+      {
+       "frame": 560,
+       "mouth": "B"
+      },
+      {
+       "frame": 562,
+       "mouth": "B"
+      },
+      {
+       "frame": 565,
+       "mouth": "B"
+      },
+      {
+       "frame": 568,
+       "mouth": "C"
+      },
+      {
+       "frame": 572,
+       "mouth": "B"
+      },
+      {
+       "frame": 575,
+       "mouth": "G"
+      },
+      {
+       "frame": 578,
+       "mouth": "X"
+      },
+      {
+       "frame": 584,
+       "ease": 10,
+       "pose": {
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50,
+        "head": 0
+       }
+      },
+      {
+       "frame": 625,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b02-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 836.25,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 377,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      },
+      {
+       "frame": 383,
+       "ease": 24,
+       "transform": {
+        "x": 1016.25
+       }
+      },
+      {
+       "frame": 383,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 391,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0
+       }
+      },
+      {
+       "frame": 399,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0
+       }
+      },
+      {
+       "frame": 407,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      },
+      {
+       "frame": 476,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 556,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 640,
+       "pose": {
+        "arm_left": 35,
+        "forearm_left": -20,
+        "arm_right": -60,
+        "forearm_right": -30
+       }
+      },
+      {
+       "frame": 670,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "When the man ran",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 372,
+     "exit_frame": 391,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "out of breath,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 391,
+     "exit_frame": 421,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the Buddha asked:",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 421,
+     "exit_frame": 454,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "If you bring someone",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 467,
+     "exit_frame": 489,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "a gift, and he",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 489,
+     "exit_frame": 517,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "does not accept it,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 517,
+     "exit_frame": 554,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "whose is the gift?",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 554,
+     "exit_frame": 590,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Mine, of course,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 607,
+     "exit_frame": 640,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "said the man.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 640,
+     "exit_frame": 664,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b03",
+   "start_frame": 676,
+   "end_frame": 832,
+   "background": "garden",
+   "sky": "dusk",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b03-c0-master",
+     "asset": "master",
+     "flip": true,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1083.75,
+       "y": 850.0,
+       "scale": 0.9540000000000001
+      }
+     },
+     "beats": [
+      {
+       "frame": 676,
+       "pose": {
+        "leg_left": -75,
+        "leg_right": 75,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50,
+        "head": 0
+       },
+       "transform": {
+        "y": 876.712
+       }
+      },
+      {
+       "frame": 706,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      },
+      {
+       "frame": 776,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b03-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 836.25,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 707,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 766,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5,
+        "leg_left": -40,
+        "leg_right": 40
+       },
+       "transform": {
+        "y": 862.6
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Then I do not",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 679,
+     "exit_frame": 692,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "accept your anger,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 692,
+     "exit_frame": 722,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "said the Buddha.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 722,
+     "exit_frame": 750,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Please, take it home",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 760,
+     "exit_frame": 796,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "with you.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 796,
+     "exit_frame": 821,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b04",
+   "start_frame": 832,
+   "end_frame": 1124,
+   "background": "zen",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": 0.0,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b04-c0-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 862,
+       "pose": {
+        "leg_left": -75,
+        "leg_right": 75,
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50,
+        "head": 0
+       },
+       "transform": {
+        "y": 875.2
+       }
+      },
+      {
+       "frame": 871,
+       "mouth": "F"
+      },
+      {
+       "frame": 874,
+       "mouth": "B"
+      },
+      {
+       "frame": 877,
+       "mouth": "X"
+      },
+      {
+       "frame": 890,
+       "mouth": "B"
+      },
+      {
+       "frame": 892,
+       "expression": "calm"
+      },
+      {
+       "frame": 893,
+       "mouth": "B"
+      },
+      {
+       "frame": 896,
+       "mouth": "B"
+      },
+      {
+       "frame": 899,
+       "mouth": "D"
+      },
+      {
+       "frame": 903,
+       "mouth": "X"
+      },
+      {
+       "frame": 909,
+       "ease": 10,
+       "pose": {
+        "arm_left": 15,
+        "forearm_left": -50,
+        "arm_right": -15,
+        "forearm_right": 50,
+        "head": 0
+       }
+      },
+      {
+       "frame": 1012,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1092,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "taught:",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 845,
+     "exit_frame": 865,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "watch, don't react.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 871,
+     "exit_frame": 915,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "An insult is a",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 926,
+     "exit_frame": 952,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "parcel. You don't have",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 952,
+     "exit_frame": 986,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "to open it.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 986,
+     "exit_frame": 1020,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Let it stay with",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1023,
+     "exit_frame": 1045,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the one who brought",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1045,
+     "exit_frame": 1068,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "it.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1068,
+     "exit_frame": 1087,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  }
+ ]
+}

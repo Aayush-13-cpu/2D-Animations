@@ -198,7 +198,7 @@ PROPS: dict[str, tuple[str, str, str]] = {  # name: (viewBox, body, anchor)
     "rock": ("-90 -96 180 98", g(f'<path d="M-82 0 Q-90 -50 -50 -74 Q-10 -96 40 -80 Q84 -60 84 0 Z" fill="{P["stone"]}"/><path d="M-40 -50 Q-10 -64 20 -56" fill="none" stroke="{P["stone_dark"]}" stroke-width="3"/>'), "0 0"),
     "boat": ("-170 -190 340 194", g(f'<path d="M-6 -60 L-6 -180" stroke="{P["wood_dark"]}" stroke-width="7"/><path d="M0 -176 L80 -72 L0 -72 Z" fill="#f2e8d0"/><path d="M-160 -60 L160 -60 Q130 0 0 0 Q-130 0 -160 -60 Z" fill="{P["wood"]}"/><path d="M-150 -44 L150 -44" stroke="{P["wood_dark"]}" stroke-width="4"/>'), "0 0"),
     "net": ("-66 -56 132 58", g(f'<path d="M-60 0 Q-40 -54 0 -50 Q40 -54 60 0 Z" fill="#d9c79a" fill-opacity="0.6"/>' + "".join(f'<path d="M{x} 0 L{x // 2} -50" stroke="#8c7a55" stroke-width="2"/>' for x in range(-50, 60, 20)) + "".join(f'<path d="M-{56 - y} -{y} L{56 - y} -{y}" stroke="#8c7a55" stroke-width="2"/>' for y in range(10, 50, 12))), "0 0"),
-    "tree": ("-120 -260 240 264", g(f'<path d="M-14 0 L-10 -110 Q-30 -140 -50 -150 M14 0 L10 -110 Q30 -130 46 -150 M-10 -110 L10 -110" stroke="{P["wood_dark"]}" stroke-width="3" fill="none"/><path d="M-16 0 L-10 -120 L10 -120 L16 0 Z" fill="{P["wood"]}"/><path d="M-100 -150 Q-110 -210 -50 -226 Q0 -262 56 -226 Q114 -210 100 -150 Q60 -110 0 -124 Q-60 -110 -100 -150 Z" fill="{P["leaf"]}"/><path d="M-60 -180 Q-30 -196 0 -184 M20 -200 Q46 -206 62 -186" fill="none" stroke="{P["leaf_dark"]}" stroke-width="3"/>'), "0 0"),
+    "tree": ("-192 -416 384 422", '<g transform="scale(1.6)">' + g(f'<path d="M-14 0 L-10 -110 Q-30 -140 -50 -150 M14 0 L10 -110 Q30 -130 46 -150 M-10 -110 L10 -110" stroke="{P["wood_dark"]}" stroke-width="3" fill="none"/><path d="M-16 0 L-10 -120 L10 -120 L16 0 Z" fill="{P["wood"]}"/><path d="M-100 -150 Q-110 -210 -50 -226 Q0 -262 56 -226 Q114 -210 100 -150 Q60 -110 0 -124 Q-60 -110 -100 -150 Z" fill="{P["leaf"]}"/><path d="M-60 -180 Q-30 -196 0 -184 M20 -200 Q46 -206 62 -186" fill="none" stroke="{P["leaf_dark"]}" stroke-width="3"/>') + "</g>", "0 0"),
     "house": ("-140 -214 280 216", g(f'<path d="M-124 0 L-124 -170 L124 -170 L124 0 Z" fill="#e4cfa6"/><path d="M-134 -170 L134 -170 L134 -190 L-134 -190 Z" fill="#c9b08a"/><path d="M-30 0 L-30 -80 Q0 -104 30 -80 L30 0 Z" fill="#6e4a28"/><path d="M60 -130 L96 -130 L96 -100 L60 -100 Z M-96 -130 L-60 -130 L-60 -100 L-96 -100 Z" fill="#4a3526"/>'), "0 0"),
     "hut": ("-120 -194 240 196", g(f'<path d="M-90 0 L-90 -90 L90 -90 L90 0 Z" fill="#d9b98a"/><path d="M-116 -86 L0 -186 L116 -86 Z" fill="{P["hay"]}"/><path d="M-80 -110 L80 -110 M-50 -140 L50 -140" stroke="#c9a640" stroke-width="3"/><path d="M-22 0 L-22 -60 L22 -60 L22 0 Z" fill="#6e4a28"/>'), "0 0"),
     "table": ("-110 -64 220 66", g(f'<path d="M-90 -50 L-84 0 M90 -50 L84 0" stroke="{P["wood_dark"]}" stroke-width="8"/><path d="M-104 -60 L104 -60 L104 -46 L-104 -46 Z" fill="{P["wood"]}"/>'), "0 0"),
@@ -257,7 +257,7 @@ def scatter(prop: str, xs, y: float, s: float) -> str:
 
 
 def olive_tree(x, y, s):
-    return scatter("tree", [x], y, s)
+    return scatter("tree", [x], y, s / 1.6)  # backdrop trees keep their size; the prop tree grew 1.6x
 
 
 def houses(xs, y, s, seed):
@@ -311,7 +311,7 @@ PROPS.update({  # the rest of the content repos' cast vocabulary
     "butterfly": ("-24 -20 48 40", g(f'<path d="M0 0 Q-20 -22 -20 -4 Q-20 14 0 0 Q20 -22 20 -4 Q20 14 0 0 Z" fill="#f2a6c0"/><path d="M0 -10 L0 10" stroke-width="3"/>'), "0 0"),
     "basket": ("-40 -44 80 46", g(f'<path d="M-34 -30 L34 -30 L26 0 L-26 0 Z" fill="#c9a640"/><path d="M-30 -18 L30 -18 M-28 -8 L28 -8" stroke="#a8862e" stroke-width="2.5"/><path d="M-26 -30 Q0 -58 26 -30" fill="none" stroke="#a8862e" stroke-width="4"/>'), "0 0"),
     "mat": ("-90 -16 180 18", g(f'<path d="M-84 0 L-74 -10 L74 -10 L84 0 Z" fill="#c0392b"/><path d="M-60 -5 L60 -5" stroke="{P["gold"]}" stroke-width="2.5"/>'), "0 0"),
-    "cushion": ("-40 -30 80 32", g(f'<ellipse cx="0" cy="-12" rx="34" ry="14" fill="#8a2c2c"/><path d="M-30 -12 Q0 -4 30 -12" fill="none" stroke="#5e1e1e" stroke-width="2.5"/>'), "0 0"),
+    "cushion": ("-44 -48 88 50", g(f'<ellipse cx="0" cy="-22" rx="38" ry="22" fill="#8a2c2c"/><path d="M-34 -22 Q0 -10 34 -22" fill="none" stroke="#5e1e1e" stroke-width="2.5"/>'), "0 0"),
     "jar": ("-30 -76 60 78", g(f'<path d="M-12 -70 L12 -70 L10 -58 Q30 -46 26 -18 Q22 0 0 0 Q-22 0 -26 -18 Q-30 -46 -10 -58 Z" fill="#c26a3a"/><path d="M-22 -34 L22 -34" stroke="#8e4a24" stroke-width="3"/>'), "0 0"),
     "rope": ("-40 -26 80 28", g(f'<ellipse cx="0" cy="-10" rx="34" ry="12" fill="none" stroke="#b08d5a" stroke-width="6"/><ellipse cx="0" cy="-10" rx="20" ry="7" fill="none" stroke="#b08d5a" stroke-width="6"/><path d="M30 -6 Q40 4 34 0" fill="none" stroke="#b08d5a" stroke-width="6"/>'), "0 0"),
     "coin": ("-16 -32 32 34", g(f'<circle cx="0" cy="-15" r="13" fill="{P["gold"]}"/><circle cx="0" cy="-15" r="7" fill="none" stroke="#c9a030" stroke-width="2"/>'), "0 0"),
@@ -332,7 +332,7 @@ PROPS.update({  # the rest of the content repos' cast vocabulary
     "bamboo": ("-40 -420 80 422", g("".join(f'<path d="M{x} 0 L{x} -{h}" stroke="#7da55a" stroke-width="14"/>' + "".join(f'<path d="M{x - 8} -{k} L{x + 8} -{k}"/>' for k in range(60, h, 70)) for x, h in ((-14, 400), (14, 340))) + f'<path d="M-14 -300 q-40 -10 -56 8 q30 6 56 -8 Z M14 -260 q40 -12 56 6 q-30 6 -56 -6 Z" fill="{P["leaf"]}"/>'), "0 0"),
     "bridge": ("-210 -110 420 112", g(f'<path d="M-200 0 Q0 -150 200 0 L200 -14 Q0 -164 -200 -14 Z" fill="{P["wood"]}"/><path d="M-170 -40 Q0 -170 170 -40" fill="none" stroke="#c0392b" stroke-width="7"/>' + "".join(f'<path d="M{x} {-int(150 * (1 - (x / 200) ** 2)) + 10} L{x} {-int(150 * (1 - (x / 200) ** 2)) - 26}" stroke="#c0392b" stroke-width="5"/>' for x in range(-150, 160, 50))), "0 0"),
 })
-PROPS["bodhi"] = ("-170 -330 340 334", PROPS["tree"][1].replace(P["leaf"], "#4f8a3a").replace(P["leaf_dark"], "#2f6a2a").replace('Q-110 -210', 'Q-130 -250').replace('Q114 -210', 'Q134 -250').replace(' -262 ', ' -310 '), "0 0")
+PROPS["bodhi"] = ("-272 -528 544 534", PROPS["tree"][1].replace(P["leaf"], "#4f8a3a").replace(P["leaf_dark"], "#2f6a2a").replace('Q-110 -210', 'Q-130 -250').replace('Q114 -210', 'Q134 -250').replace(' -262 ', ' -310 '), "0 0")
 
 LANDS["forest"] = (
     ridge(700, 60, 12, 25, "#4f7a4a"),

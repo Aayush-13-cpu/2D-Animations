@@ -159,13 +159,13 @@ async function buildCharacter(d, parent) {
           n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
         } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
       }
-      let expr = d.rig.expression || "neutral";
-      for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; }
+      let expr = d.rig.expression || "neutral", mouth = "X";
+      for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; }
       const [eyes, brows] = FACE[expr];
       const blinking = (f + phase) % BLINK_PERIOD < BLINK_LEN;
       show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`);
       show(groups.eyebrows, `eyebrows_${brows}`);
-      show(groups.mouth, `mouth_${d.talking ? mouthAt(t) : "X"}`);
+      show(groups.mouth, `mouth_${d.talking ? mouthAt(t) : mouth}`);
     },
   };
 }

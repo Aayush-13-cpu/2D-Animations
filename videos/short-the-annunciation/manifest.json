@@ -1,0 +1,808 @@
+{
+ "title": "Be It unto Me",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "lipsync": null,
+ "scenes": [
+  {
+   "id": "c01b01",
+   "start_frame": 0,
+   "end_frame": 283,
+   "background": "city",
+   "sky": "dusk",
+   "fx": [],
+   "camera": {
+    "x": 28.1,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 28.1,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b01-c1-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 892.5,
+       "y": 850.0,
+       "scale": 0.8718750000000001
+      }
+     },
+     "beats": [
+      {
+       "frame": 20,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 60,
+       "ease": 60,
+       "transform": {
+        "x": 937.5,
+        "y": 850.0
+       }
+      },
+      {
+       "frame": 60,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0,
+        "head": -3.0
+       },
+       "transform": {
+        "y": 850.0
+       }
+      },
+      {
+       "frame": 68,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0,
+        "head": 3.0
+       },
+       "transform": {
+        "y": 846.5125
+       }
+      },
+      {
+       "frame": 76,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0,
+        "head": -3.0
+       },
+       "transform": {
+        "y": 850.0
+       }
+      },
+      {
+       "frame": 84,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0,
+        "head": 3.0
+       },
+       "transform": {
+        "y": 846.5125
+       }
+      },
+      {
+       "frame": 92,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0,
+        "head": -3.0
+       },
+       "transform": {
+        "y": 850.0
+       }
+      },
+      {
+       "frame": 100,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0,
+        "head": 3.0
+       },
+       "transform": {
+        "y": 846.5125
+       }
+      },
+      {
+       "frame": 108,
+       "pose": {
+        "leg_left": -18,
+        "leg_right": 18,
+        "arm_left": 9.0,
+        "arm_right": 9.0,
+        "head": -3.0
+       },
+       "transform": {
+        "y": 850.0
+       }
+      },
+      {
+       "frame": 116,
+       "pose": {
+        "leg_left": 18,
+        "leg_right": -18,
+        "arm_left": -9.0,
+        "arm_right": -9.0,
+        "head": 3.0
+       },
+       "transform": {
+        "y": 846.5125
+       }
+      },
+      {
+       "frame": 120,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0,
+        "arm_right": 0
+       }
+      },
+      {
+       "frame": 180,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 260,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b01-c0-house",
+     "asset": "house",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 1083.75,
+      "y": 850.0,
+      "scale": 0.5625
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "Be It unto Me",
+     "x": 540.0,
+     "y": 560,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "title",
+     "animation": "none"
+    },
+    {
+     "text": "Luke 1:38",
+     "x": 540.0,
+     "y": 660,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "subtitle",
+     "animation": "none"
+    },
+    {
+     "text": "A teenage girl in",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 48,
+     "exit_frame": 83,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "a small town called",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 83,
+     "exit_frame": 120,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Nazareth.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 120,
+     "exit_frame": 151,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "An ordinary day,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 160,
+     "exit_frame": 194,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "until an angel stood",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 194,
+     "exit_frame": 241,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "before her.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 241,
+     "exit_frame": 276,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b02",
+   "start_frame": 283,
+   "end_frame": 472,
+   "background": "city",
+   "sky": "night",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 16.9,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 16.9,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b02-c0-angel",
+     "asset": "angel",
+     "flip": true,
+     "z": 799.375,
+     "enter_frame": 292,
+     "animation": "fade",
+     "rig": {
+      "transform": {
+       "x": 1083.75,
+       "y": 799.375,
+       "scale": 0.7875
+      }
+     },
+     "beats": [
+      {
+       "frame": 325,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      },
+      {
+       "frame": 383,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b02-c1-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 870.0,
+       "y": 850.0,
+       "scale": 0.8718750000000001
+      }
+     },
+     "beats": [
+      {
+       "frame": 313,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5,
+        "leg_left": -40,
+        "leg_right": 40
+       },
+       "transform": {
+        "y": 862.20625
+       }
+      },
+      {
+       "frame": 407,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": -130,
+        "forearm_right": 30,
+        "head": 4
+       }
+      },
+      {
+       "frame": 407,
+       "mouth": "A"
+      },
+      {
+       "frame": 407,
+       "mouth": "D"
+      },
+      {
+       "frame": 410,
+       "mouth": "D"
+      },
+      {
+       "frame": 413,
+       "mouth": "B"
+      },
+      {
+       "frame": 416,
+       "mouth": "B"
+      },
+      {
+       "frame": 419,
+       "mouth": "B"
+      },
+      {
+       "frame": 422,
+       "mouth": "B"
+      },
+      {
+       "frame": 425,
+       "mouth": "E"
+      },
+      {
+       "frame": 428,
+       "mouth": "D"
+      },
+      {
+       "frame": 431,
+       "mouth": "A"
+      },
+      {
+       "frame": 434,
+       "mouth": "B"
+      },
+      {
+       "frame": 436,
+       "mouth": "F"
+      },
+      {
+       "frame": 439,
+       "mouth": "E"
+      },
+      {
+       "frame": 442,
+       "mouth": "A"
+      },
+      {
+       "frame": 445,
+       "mouth": "C"
+      },
+      {
+       "frame": 448,
+       "mouth": "B"
+      },
+      {
+       "frame": 449,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5
+       }
+      },
+      {
+       "frame": 450,
+       "mouth": "X"
+      },
+      {
+       "frame": 456,
+       "ease": 10,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Hail, thou that art",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 292,
+     "exit_frame": 317,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "highly favoured, the Lord",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 317,
+     "exit_frame": 361,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "is with thee:",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 361,
+     "exit_frame": 394,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "blessed art thou among",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 407,
+     "exit_frame": 436,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "women.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 436,
+     "exit_frame": 462,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b03",
+   "start_frame": 472,
+   "end_frame": 662,
+   "background": "city",
+   "sky": "night",
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "x": -90.0,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -90.0,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b03-c1-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 870.0,
+       "y": 850.0,
+       "scale": 0.8718750000000001
+      }
+     },
+     "beats": [
+      {
+       "frame": 472,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5,
+        "leg_left": -40,
+        "leg_right": 40
+       },
+       "transform": {
+        "y": 862.20625
+       }
+      },
+      {
+       "frame": 572,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b03-c0-star",
+     "asset": "star",
+     "flip": false,
+     "z": 461.875,
+     "enter_frame": 490,
+     "animation": "fade",
+     "transform": {
+      "x": 960.0,
+      "y": 461.875,
+      "scale": 0.50625
+     },
+     "beats": [],
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "She would bear a",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 473,
+     "exit_frame": 493,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "son, and call his",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 493,
+     "exit_frame": 529,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "name Jesus.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 529,
+     "exit_frame": 559,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "For with God nothing",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 576,
+     "exit_frame": 608,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "shall be impossible.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 608,
+     "exit_frame": 647,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b04",
+   "start_frame": 662,
+   "end_frame": 952,
+   "background": "city",
+   "sky": "dawn",
+   "fx": [
+    "rays"
+   ],
+   "camera": {
+    "x": 0.0,
+    "y": 34.8,
+    "zoom": 1.902,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b04-c0-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 0.8718750000000001
+      }
+     },
+     "beats": [
+      {
+       "frame": 662,
+       "pose": {
+        "arm_left": -25,
+        "forearm_left": -60,
+        "arm_right": 25,
+        "forearm_right": 60,
+        "head": 5,
+        "leg_left": -40,
+        "leg_right": 40
+       },
+       "transform": {
+        "y": 862.20625
+       }
+      },
+      {
+       "frame": 698,
+       "pose": {
+        "arm_left": 0,
+        "forearm_left": 0,
+        "arm_right": 0,
+        "forearm_right": 0,
+        "head": 0,
+        "leg_left": 0,
+        "leg_right": 0
+       },
+       "transform": {
+        "y": 850.0,
+        "rotation": 0
+       }
+      },
+      {
+       "frame": 734,
+       "pose": {
+        "arm_left": 150,
+        "forearm_left": 0,
+        "arm_right": -150,
+        "forearm_right": 0,
+        "head": -3
+       }
+      },
+      {
+       "frame": 762,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 842,
+       "ease": 20,
+       "pose": {
+        "head": -3,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 922,
+       "ease": 20,
+       "pose": {
+        "head": 3,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Behold the handmaid of",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 663,
+     "exit_frame": 697,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "the Lord; be it",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 697,
+     "exit_frame": 733,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "unto me according to",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 733,
+     "exit_frame": 765,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "thy word. Her yes",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 765,
+     "exit_frame": 813,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "changed the world.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 813,
+     "exit_frame": 857,
+     "style": "cc",
+     "animation": "none"
+    },
+    {
+     "text": "Yours matters too.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 865,
+     "exit_frame": 911,
+     "style": "cc",
+     "animation": "none"
+    }
+   ]
+  }
+ ]
+}
