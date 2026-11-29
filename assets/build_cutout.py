@@ -170,7 +170,7 @@ def star_path(cx, cy, r1, r2, n=8):
 
 P = PAL
 PROPS: dict[str, tuple[str, str, str]] = {  # name: (viewBox, body, anchor)
-    "star": ("-70 -70 140 140", f'<circle r="60" fill="{P["glow"]}" opacity="0.4"/>' + g(f'<path d="{star_path(0, 0, 40, 14)}" fill="{P["gold"]}"/>'), "0 0"),
+    "star": ("-110 -110 220 220", f'<circle r="100" fill="{P["glow"]}" opacity="0.4"/>' + g(f'<path d="{star_path(0, 0, 70, 24)}" fill="{P["gold"]}"/>'), "0 0"),
     "moon": ("-70 -70 140 140", f'<circle r="64" fill="{P["glow"]}" opacity="0.3"/>' + g(f'<circle r="46" fill="#f6efd2"/><circle cx="-14" cy="-10" r="8" fill="#e4dbb8" stroke="none"/><circle cx="12" cy="14" r="6" fill="#e4dbb8" stroke="none"/>'), "0 0"),
     "cloud": ("-110 -50 220 90", g(f'<path d="M-90 30 Q-104 0 -70 -6 Q-66 -40 -26 -32 Q-6 -56 26 -36 Q66 -44 70 -6 Q104 0 90 30 Z" fill="{WHITE}"/>'), "0 0"),
     "dove": ("-40 -30 80 50", g(f'<path d="M-30 4 Q-10 -18 16 -6 L32 -12 L26 0 Q10 18 -18 12 Z" fill="{WHITE}"/><path d="M-6 -4 Q4 -30 18 -22 Q8 -10 4 2 Z" fill="#eeeae0"/><circle cx="20" cy="-8" r="1.8" fill="{INK}" stroke="none"/>'), "0 0"),
@@ -284,7 +284,7 @@ LANDS: dict[str, tuple[str, str, str]] = {  # land: (far, mid, near)
                ridge(860, 12, 8, 22, "#7fb069", True) + "".join(f'<circle cx="{r * 197 % 2400}" cy="{900 + r * 53 % 150}" r="6" fill="{c}" stroke="{INK}" stroke-width="2"/>' for r, c in zip(range(1, 40), ["#f2a6c0", "#f4c542", "#fbf7ee"] * 14))),
     "zen": (ridge(650, 120, 4, 23, "#c4cdd4") + ridge(720, 80, 5, 24, "#aebac4"),
             f'<path d="M0 700 L2400 700 L2400 760 L0 760 Z" fill="#e4dccd" stroke="{INK}" stroke-width="{BG_SW}"/><path d="M-20 700 L2420 700 L2400 680 L0 680 Z" fill="#5a4a3a" stroke="{INK}" stroke-width="{BG_SW}"/>' + bamboo([150, 230, 2150, 2240], 850),
-            f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#e6e0d4" stroke="{INK}" stroke-width="{BG_SW}"/>' + "".join(f'<path d="M0 {y} Q600 {y - 6} 1200 {y} T2400 {y}" fill="none" stroke="#cfc6b4" stroke-width="3"/>' for y in range(880, 1080, 24)) + scatter("rock", [500, 1900], 960, 0.6)),
+            f'<path d="M0 790 L2400 790 L2400 1080 L0 1080 Z" fill="#e6e0d4" stroke="{INK}" stroke-width="{BG_SW}"/>' + "".join(f'<path d="M0 {y} Q600 {y - 6} 1200 {y} T2400 {y}" fill="none" stroke="#cfc6b4" stroke-width="3"/>' for y in range(820, 1080, 24)) + scatter("rock", [500, 1900], 960, 0.6)),
 }
 
 

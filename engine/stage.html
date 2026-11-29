@@ -215,6 +215,10 @@ function buildText(d, parent) {
     g, fit() {  // shrink long lines to the style's max width (needs layout, so runs while visible)
       const len = n.getComputedTextLength();
       if (len > st.max) n.setAttribute("font-size", (st.size * st.max / len).toFixed(1));
+      if (d.style === "title" || d.style === "subtitle") {
+        const bb = n.getBBox();
+        g.insertBefore(el("rect", { x: bb.x - 28, y: bb.y - 8, width: bb.width + 56, height: bb.height + 16, rx: 14, fill: "#12151C", opacity: 0.55 }), n);
+      }
     },
     render(s, f) {
       const life = lifetime(d, s, f);

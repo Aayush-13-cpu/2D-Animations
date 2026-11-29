@@ -8,6 +8,7 @@ spoken; timestamps.json gives word timings for captions. Coordinates are the pap
 """
 from __future__ import annotations
 
+import difflib
 import json
 import math
 import re
@@ -175,6 +176,35 @@ def camera(focus: list[float], i: int) -> tuple[dict, dict]:
     return clamp(z0), clamp(z1)
 
 
+def align(say: str, heard: list[dict], t0: float, t1: float) -> list[dict]:
+    """Script words with times borrowed from Whisper (which misspells names, e.g. "O Show" for Osho)."""
+    norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    words = say.split()
+    times: list = [None] * len(words)
+    sm = difflib.SequenceMatcher(None, [norm(w) for w in words], [norm(h["word"]) for h in heard], autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            for k in range(i2 - i1):
+                times[i1 + k] = (heard[j1 + k]["start"], heard[j1 + k]["end"])
+        elif op == "replace":
+            a, b, n = heard[j1]["start"], heard[j2 - 1]["end"], i2 - i1
+            for k in range(n):
+                times[i1 + k] = (a + (b - a) * k / n, a + (b - a) * (k + 1) / n)
+    k = 0
+    while k < len(words):  # words Whisper missed: spread them between their timed neighbours
+        if times[k] is None:
+            e = k
+            while e < len(words) and times[e] is None:
+                e += 1
+            a = times[k - 1][1] if k else t0
+            b = times[e][0] if e < len(words) else max(a, t1)
+            for m in range(k, e):
+                times[m] = (a + (b - a) * (m - k) / (e - k), a + (b - a) * (m - k + 1) / (e - k))
+            k = e
+        k += 1
+    return [{"word": w, "start": t[0], "end": t[1]} for w, t in zip(words, times)]
+
+
 def captions(words: list[dict], t0: float, t1: float) -> list[dict]:
     blocks, cur = [], []
     for w in (w for w in words if t0 <= w["start"] < t1):
@@ -220,7 +250,8 @@ def build(video: str) -> dict:
         sid = f"c{ci + 1:02d}b{bi + 1:02d}"
         chars, props, focus = build_cast(beat, t["start"], s1, sf, ef, beat["say"], sid)
         cam0, cam1 = camera(focus, i)
-        texts = captions(words, s0, s1)
+        heard = [w for w in words if t["start"] - 0.3 <= w["start"] < t["end"] + 0.3]
+        texts = captions(align(beat["say"], heard, t["start"], t["end"]), s0, s1)
         if bi == 0:
             ch = src["chapters"][ci]
             title, sub = (src["title"], ch["title"] if ch["title"] != src["title"] else ch.get("ref", "")) if ci == 0 \
