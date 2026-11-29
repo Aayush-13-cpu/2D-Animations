@@ -116,7 +116,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   Write `audio/script.txt`. The user pushes to GitHub and clicks **Run Workflow** on `1_audio_and_sync.yml`, then pulls the generated `timestamps.json` and `lipsync.json`.
 - **Phase 4: Scene Choreography (`scenes/manifest.json`)** — DONE (13 scenes, 5540 frames; built by ~/.cache/2d-anim-scratch/build_manifest.py from word anchors).
   Map every line of `timestamps.json` to visual beats in `scenes/manifest.json` and validate against `manifest_schema.py`.
-- **Phase 5: Engine Build & Cloud Test Render**
+- **Phase 5: Engine Build & Cloud Test Render** — DONE (test + full render green; final_video.mp4 1920x1080 30fps, 3:04, ~6 min cloud render).
   Build `engine/stage.html` and `engine/render_chunk.py`. User pushes and triggers `2_render_video.yml` with `test_mode=true` (10s clip), downloads the artifact to verify sync/pacing, then runs with `test_mode=false` for the full video.
 
 ---
