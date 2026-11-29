@@ -45,9 +45,19 @@ jobs:
           python - <<'PY'
           from faster_whisper import WhisperModel
           import json
+          import subprocess
+          import numpy as np
+
+          # Decode with ffmpeg, not PyAV: faster-whisper 1.2.1 passes metadata_errors, which PyAV 19 removed.
+          pcm = subprocess.run(
+              ["ffmpeg", "-v", "error", "-i", "audio/voiceover.wav", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+              check=True, capture_output=True,
+          ).stdout
+          audio = np.frombuffer(pcm, dtype=np.float32)
+          assert audio.size > 16000, "voiceover decoded to under 1 second of audio"
 
           model = WhisperModel("base.en", device="cpu", compute_type="int8")
-          segments, _ = model.transcribe("audio/voiceover.wav", word_timestamps=True)
+          segments, _ = model.transcribe(audio, word_timestamps=True)
           words = []
           for segment in segments:
               for word in segment.words or []:
