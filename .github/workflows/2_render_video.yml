@@ -143,17 +143,33 @@ jobs:
       - name: Mux voiceover
         run: ffmpeg -y -i concatenated.mp4 -i voiceover.m4a -c:v copy -c:a aac -b:a 192k -shortest final_video.mp4
 
+      - name: Extract preview stills
+        env:
+          TEST_MODE: ${{ inputs.test_mode }}
+        run: |
+          # Review frames for checking layout without downloading/decoding the video locally.
+          mkdir -p stills
+          interval=$([ "$TEST_MODE" = "true" ] && echo 1 || echo 6)
+          ffmpeg -y -loglevel error -i final_video.mp4 -vf "fps=1/${interval},scale=960:-1" stills/still_%03d.png
+          ls stills | wc -l
+
       - name: Prune previous final artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name=="final-video" and .expired==false) | .id' |
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name=="final-video" or .name=="preview-stills") and .expired==false) | .id' |
           while read -r id; do gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done
 
       - uses: actions/upload-artifact@v4
         with:
           name: final-video
           path: final_video.mp4
+          retention-days: 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-stills
+          path: stills/
           retention-days: 1
 
       - name: Delete chunk artifacts

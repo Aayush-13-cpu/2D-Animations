@@ -1,0 +1,3257 @@
+{
+  "title": "The Monroe Doctrine: The Silent Wars",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "lipsync": "audio/lipsync.json",
+  "scenes": [
+    {
+      "id": "s01_cold_open",
+      "start_frame": 0,
+      "end_frame": 309,
+      "background": "war_room",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 60,
+        "y": -20,
+        "zoom": 1.12,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 560,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 93,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 186,
+              "pose": {
+                "arm_left": 5,
+                "forearm_left": -40,
+                "arm_right": -5,
+                "forearm_right": 40,
+                "head": 5,
+                "torso": 3
+              }
+            },
+            {
+              "frame": 278,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            }
+          ],
+          "enter_frame": 81
+        }
+      ],
+      "props": [
+        {
+          "id": "flag_us",
+          "asset": "flag_host",
+          "transform": {
+            "x": 170,
+            "y": 700,
+            "scale": 0.8,
+            "rotation": 0
+          },
+          "enter_frame": 147,
+          "animation": "slide_up"
+        }
+      ],
+      "text": [
+        {
+          "text": "THE MONROE DOCTRINE",
+          "x": 960,
+          "y": 360,
+          "enter_frame": 0,
+          "style": "title",
+          "animation": "pop",
+          "exit_frame": 75
+        },
+        {
+          "text": "THE SILENT WARS",
+          "x": 960,
+          "y": 450,
+          "enter_frame": 38,
+          "style": "subtitle",
+          "animation": "pop",
+          "exit_frame": 75
+        },
+        {
+          "text": "1823",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 81,
+          "style": "date",
+          "animation": "slam"
+        },
+        {
+          "text": "STAY OUT OF THE AMERICAS",
+          "x": 1180,
+          "y": 280,
+          "enter_frame": 278,
+          "style": "quote",
+          "animation": "slam"
+        }
+      ]
+    },
+    {
+      "id": "s02_monroe_warning",
+      "start_frame": 309,
+      "end_frame": 622,
+      "background": "war_room",
+      "camera": {
+        "x": -40,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 40,
+        "y": 0,
+        "zoom": 1.06,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 520,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 317,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": 0,
+                "forearm_right": 0,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 431,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              }
+            },
+            {
+              "frame": 530,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 594,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              }
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lt_monroe",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 317,
+          "animation": "slide_up",
+          "exit_frame": 440,
+          "text": {
+            "title": "PRESIDENT JAMES MONROE",
+            "subtitle": "Message to Congress · December 2, 1823"
+          }
+        },
+        {
+          "id": "map",
+          "asset": "campaign_map",
+          "transform": {
+            "x": 1290,
+            "y": 470,
+            "scale": 0.62,
+            "rotation": 0
+          },
+          "enter_frame": 431,
+          "animation": "wipe",
+          "text": {
+            "city_1": "WASHINGTON",
+            "city_2": "LONDON",
+            "city_3": "PARIS"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "NO NEW COLONIES",
+          "x": 1290,
+          "y": 170,
+          "enter_frame": 454,
+          "style": "caption",
+          "animation": "slam"
+        },
+        {
+          "text": "U.S. STAYS OUT OF EUROPE",
+          "x": 1290,
+          "y": 790,
+          "enter_frame": 530,
+          "style": "caption",
+          "animation": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s03_no_navy",
+      "start_frame": 622,
+      "end_frame": 965,
+      "background": "war_room",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.08,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": -30,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 520,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 643,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 701,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 736,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 833,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 908,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              }
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "navy_chart",
+          "asset": "bar_chart",
+          "transform": {
+            "x": 1300,
+            "y": 470,
+            "scale": 0.9,
+            "rotation": 0
+          },
+          "enter_frame": 701,
+          "animation": "slide_up",
+          "text": {
+            "chart_title": "NAVAL POWER, 1820s",
+            "value_host": "WEAK",
+            "value_rival": "DOMINANT",
+            "label_host": "U.S.",
+            "label_rival": "BRITAIN"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "ONE PROBLEM",
+          "x": 1300,
+          "y": 150,
+          "enter_frame": 637,
+          "style": "caption",
+          "animation": "slam",
+          "exit_frame": 701
+        },
+        {
+          "text": "BRITAIN WANTED THE TRADE",
+          "x": 1300,
+          "y": 150,
+          "enter_frame": 908,
+          "style": "caption",
+          "animation": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s04_france_mexico",
+      "start_frame": 965,
+      "end_frame": 1480,
+      "background": "battlefield",
+      "camera": {
+        "x": -80,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 80,
+        "y": -10,
+        "zoom": 1.1,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 480,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 973,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 1086,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 1115,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 1213,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -150,
+                "forearm_right": -20,
+                "head": 0,
+                "torso": -3
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 1307,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": 0,
+                "forearm_right": 0,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 1429,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "rival",
+          "asset": "rival",
+          "rig": {
+            "transform": {
+              "x": 1420,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": false,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 1141,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 1267,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 1349,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              },
+              "expression": "shocked"
+            }
+          ],
+          "enter_frame": 1115,
+          "exit_frame": 1447
+        },
+        {
+          "id": "troop_1",
+          "asset": "silhouette_soldier",
+          "rig": {
+            "transform": {
+              "x": 1880,
+              "y": 940,
+              "scale": 0.5
+            }
+          },
+          "talking": false,
+          "animation": "fade",
+          "beats": [
+            {
+              "frame": 1228,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1872.289156626506,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1238,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1853.012048192771,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1248,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1833.7349397590363,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1258,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1814.4578313253012,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1268,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1795.1807228915663,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1278,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1775.9036144578313,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1288,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1756.6265060240964,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1298,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1737.3493975903614,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1307,
+              "pose": {
+                "leg_left": 0,
+                "leg_right": 0,
+                "arm_left": 0,
+                "arm_right": 0
+              }
+            }
+          ],
+          "enter_frame": 1224
+        },
+        {
+          "id": "troop_2",
+          "asset": "silhouette_soldier",
+          "rig": {
+            "transform": {
+              "x": 2040,
+              "y": 950,
+              "scale": 0.5
+            }
+          },
+          "talking": false,
+          "animation": "fade",
+          "beats": [
+            {
+              "frame": 1237,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2031.3513513513512,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1247,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 2009.7297297297298,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1257,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1988.1081081081081,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1267,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1966.4864864864865,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1277,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1944.8648648648648,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1287,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1923.2432432432433,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1297,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1901.6216216216217,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 1307,
+              "pose": {
+                "leg_left": 0,
+                "leg_right": 0,
+                "arm_left": 0,
+                "arm_right": 0
+              }
+            }
+          ],
+          "enter_frame": 1233
+        }
+      ],
+      "props": [
+        {
+          "id": "lt_max",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 1141,
+          "animation": "slide_up",
+          "exit_frame": 1180,
+          "text": {
+            "title": "EMPEROR MAXIMILIAN",
+            "subtitle": "Installed in Mexico by France, 1864"
+          }
+        },
+        {
+          "id": "flag_fr",
+          "asset": "flag_rival",
+          "transform": {
+            "x": 1760,
+            "y": 700,
+            "scale": 0.7,
+            "rotation": 0
+          },
+          "enter_frame": 1115,
+          "animation": "slide_up",
+          "exit_frame": 1349
+        },
+        {
+          "id": "push_arrow",
+          "asset": "arrow",
+          "transform": {
+            "x": 1250,
+            "y": 560,
+            "scale": 1.0,
+            "rotation": 180
+          },
+          "enter_frame": 1267,
+          "animation": "wipe",
+          "exit_frame": 1307
+        }
+      ],
+      "text": [
+        {
+          "text": "1860s",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 982,
+          "style": "date",
+          "animation": "slam",
+          "exit_frame": 1304
+        },
+        {
+          "text": "1867",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 1307,
+          "style": "date",
+          "animation": "slam"
+        },
+        {
+          "text": "THE FRENCH LEAVE MEXICO",
+          "x": 960,
+          "y": 300,
+          "enter_frame": 1349,
+          "style": "caption",
+          "animation": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s05_roosevelt_corollary",
+      "start_frame": 1480,
+      "end_frame": 1938,
+      "background": "war_room",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 0,
+        "y": -30,
+        "zoom": 1.15,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 560,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 1488,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 1594,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 1618,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": 0,
+                "forearm_right": 0,
+                "head": 0,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 1750,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 1814,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 1899,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -150,
+                "forearm_right": -20,
+                "head": 0,
+                "torso": -3
+              },
+              "expression": "angry"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lt_tr",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 1653,
+          "animation": "slide_up",
+          "exit_frame": 1750,
+          "text": {
+            "title": "THEODORE ROOSEVELT",
+            "subtitle": "The Roosevelt Corollary, 1904"
+          }
+        },
+        {
+          "id": "police_stamp",
+          "asset": "stamp_classified",
+          "transform": {
+            "x": 1300,
+            "y": 520,
+            "scale": 0.9,
+            "rotation": 0
+          },
+          "enter_frame": 1899,
+          "animation": "slam",
+          "text": {
+            "label": "POLICE POWER"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "KEEP EUROPE OUT",
+          "x": 1300,
+          "y": 360,
+          "enter_frame": 1488,
+          "style": "caption",
+          "animation": "pop",
+          "exit_frame": 1585
+        },
+        {
+          "text": "STEP IN",
+          "x": 1300,
+          "y": 480,
+          "enter_frame": 1594,
+          "style": "title",
+          "animation": "slam",
+          "exit_frame": 1618
+        },
+        {
+          "text": "1904",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 1618,
+          "style": "date",
+          "animation": "slam"
+        },
+        {
+          "text": "CAN'T KEEP ORDER? CAN'T PAY DEBTS?",
+          "x": 1300,
+          "y": 300,
+          "enter_frame": 1750,
+          "style": "caption",
+          "animation": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s06_banana_wars",
+      "start_frame": 1938,
+      "end_frame": 2439,
+      "background": "battlefield",
+      "camera": {
+        "x": 80,
+        "y": 0,
+        "zoom": 1.12,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": -80,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 480,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 1946,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 2053,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 2118,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 2270,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 2382,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              }
+            }
+          ]
+        },
+        {
+          "id": "m1",
+          "asset": "silhouette_soldier",
+          "rig": {
+            "transform": {
+              "x": 1900,
+              "y": 940,
+              "scale": 0.5
+            }
+          },
+          "talking": false,
+          "animation": "fade",
+          "beats": [
+            {
+              "frame": 2122,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1894.1818181818182,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2132,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1879.6363636363637,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2142,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1865.090909090909,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2152,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1850.5454545454545,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2162,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1836.0,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2172,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1821.4545454545455,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2182,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1806.909090909091,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2192,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1792.3636363636363,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2202,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1777.8181818181818,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2212,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1763.2727272727273,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2222,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1748.7272727272727,
+                "y": 940,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2228,
+              "pose": {
+                "leg_left": 0,
+                "leg_right": 0,
+                "arm_left": 0,
+                "arm_right": 0
+              }
+            }
+          ],
+          "enter_frame": 2118
+        },
+        {
+          "id": "m2",
+          "asset": "silhouette_soldier",
+          "rig": {
+            "transform": {
+              "x": 2060,
+              "y": 950,
+              "scale": 0.5
+            }
+          },
+          "talking": false,
+          "animation": "fade",
+          "beats": [
+            {
+              "frame": 2131,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2053.6633663366338,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2141,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 2037.8217821782177,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2151,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2021.980198019802,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2161,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 2006.1386138613861,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2171,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1990.2970297029703,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2181,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1974.4554455445545,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2191,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1958.6138613861385,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2201,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1942.7722772277227,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2211,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1926.930693069307,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2221,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1911.0891089108911,
+                "y": 950,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2228,
+              "pose": {
+                "leg_left": 0,
+                "leg_right": 0,
+                "arm_left": 0,
+                "arm_right": 0
+              }
+            }
+          ],
+          "enter_frame": 2127
+        },
+        {
+          "id": "m3",
+          "asset": "silhouette_soldier",
+          "rig": {
+            "transform": {
+              "x": 2220,
+              "y": 945,
+              "scale": 0.5
+            }
+          },
+          "talking": false,
+          "animation": "fade",
+          "beats": [
+            {
+              "frame": 2140,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2213.0434782608695,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2150,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 2195.6521739130435,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2160,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2178.2608695652175,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2170,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 2160.8695652173915,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2180,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2143.478260869565,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2190,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 2126.086956521739,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2200,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2108.695652173913,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2210,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 2091.304347826087,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2220,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 2073.913043478261,
+                "y": 945,
+                "scale": 0.5
+              }
+            },
+            {
+              "frame": 2228,
+              "pose": {
+                "leg_left": 0,
+                "leg_right": 0,
+                "arm_left": 0,
+                "arm_right": 0
+              }
+            }
+          ],
+          "enter_frame": 2136
+        }
+      ],
+      "props": [
+        {
+          "id": "tank1",
+          "asset": "tank",
+          "transform": {
+            "x": 1520,
+            "y": 880,
+            "scale": 0.6,
+            "rotation": 0
+          },
+          "enter_frame": 2270,
+          "animation": "slide_up"
+        }
+      ],
+      "text": [
+        {
+          "text": "THE BANANA WARS",
+          "x": 1200,
+          "y": 330,
+          "enter_frame": 1990,
+          "style": "title",
+          "animation": "slam",
+          "exit_frame": 2118
+        },
+        {
+          "text": "QUIET · UNDECLARED · FORGOTTEN",
+          "x": 1200,
+          "y": 420,
+          "enter_frame": 2016,
+          "style": "subtitle",
+          "animation": "pop",
+          "exit_frame": 2118
+        },
+        {
+          "text": "NICARAGUA  1912–1933",
+          "x": 1280,
+          "y": 200,
+          "enter_frame": 2155,
+          "style": "caption",
+          "animation": "pop"
+        },
+        {
+          "text": "HAITI  1915–1934",
+          "x": 1280,
+          "y": 280,
+          "enter_frame": 2270,
+          "style": "caption",
+          "animation": "pop"
+        },
+        {
+          "text": "DOMINICAN REPUBLIC  1916–1924",
+          "x": 1280,
+          "y": 360,
+          "enter_frame": 2382,
+          "style": "caption",
+          "animation": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s07_smedley_butler",
+      "start_frame": 2439,
+      "end_frame": 2743,
+      "background": "war_room",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 40,
+        "y": -40,
+        "zoom": 1.18,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 560,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 2447,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": 0,
+                "forearm_right": 0,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 2521,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 2591,
+              "pose": {
+                "arm_left": 5,
+                "forearm_left": -40,
+                "arm_right": -5,
+                "forearm_right": 40,
+                "head": 5,
+                "torso": 3
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 2701,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              },
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lt_butler",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 2447,
+          "animation": "slide_up",
+          "exit_frame": 2591,
+          "text": {
+            "title": "MAJ. GEN. SMEDLEY BUTLER",
+            "subtitle": "U.S. Marine Corps · two Medals of Honor"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "“A GANGSTER FOR CAPITALISM”",
+          "x": 1260,
+          "y": 420,
+          "enter_frame": 2701,
+          "style": "quote",
+          "animation": "slam"
+        }
+      ]
+    },
+    {
+      "id": "s08_cold_war",
+      "start_frame": 2743,
+      "end_frame": 3307,
+      "background": "war_room",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.1,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 520,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 2750,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 2894,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 2936,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 2983,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 3130,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -150,
+                "forearm_right": -20,
+                "head": 0,
+                "torso": -3
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 3242,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "id": "rival",
+          "asset": "rival",
+          "rig": {
+            "transform": {
+              "x": 1420,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": false,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 3130,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 3277,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              }
+            }
+          ],
+          "enter_frame": 3056
+        }
+      ],
+      "props": [
+        {
+          "id": "flag_good",
+          "asset": "flag_host",
+          "transform": {
+            "x": 1700,
+            "y": 700,
+            "scale": 0.7,
+            "rotation": 0
+          },
+          "enter_frame": 2842,
+          "animation": "slide_up",
+          "exit_frame": 3056
+        },
+        {
+          "id": "flag_red",
+          "asset": "flag_rival",
+          "transform": {
+            "x": 1760,
+            "y": 700,
+            "scale": 0.7,
+            "rotation": 0
+          },
+          "enter_frame": 3130,
+          "animation": "slide_up"
+        }
+      ],
+      "text": [
+        {
+          "text": "1933",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 2750,
+          "style": "date",
+          "animation": "slam",
+          "exit_frame": 2983
+        },
+        {
+          "text": "GOOD NEIGHBOR POLICY",
+          "x": 1300,
+          "y": 300,
+          "enter_frame": 2842,
+          "style": "caption",
+          "animation": "pop",
+          "exit_frame": 2983
+        },
+        {
+          "text": "THE COLD WAR",
+          "x": 1000,
+          "y": 300,
+          "enter_frame": 3026,
+          "style": "title",
+          "animation": "slam",
+          "exit_frame": 3130
+        },
+        {
+          "text": "SPIES",
+          "x": 960,
+          "y": 200,
+          "enter_frame": 3242,
+          "style": "caption",
+          "animation": "slam"
+        },
+        {
+          "text": "MONEY",
+          "x": 960,
+          "y": 270,
+          "enter_frame": 3249,
+          "style": "caption",
+          "animation": "slam"
+        },
+        {
+          "text": "PROXY ARMIES",
+          "x": 960,
+          "y": 340,
+          "enter_frame": 3277,
+          "style": "caption",
+          "animation": "slam"
+        }
+      ]
+    },
+    {
+      "id": "s09_coups_and_cuba",
+      "start_frame": 3307,
+      "end_frame": 3896,
+      "background": "battlefield",
+      "camera": {
+        "x": -60,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 60,
+        "y": -20,
+        "zoom": 1.12,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 480,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 3314,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 3395,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 3509,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 3632,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              }
+            },
+            {
+              "frame": 3674,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              },
+              "expression": "shocked"
+            },
+            {
+              "frame": 3760,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "shocked"
+            },
+            {
+              "frame": 3848,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cia_stamp",
+          "asset": "stamp_classified",
+          "transform": {
+            "x": 1320,
+            "y": 520,
+            "scale": 0.9,
+            "rotation": 0
+          },
+          "enter_frame": 3365,
+          "animation": "slam",
+          "exit_frame": 3509
+        },
+        {
+          "id": "bay_arrow",
+          "asset": "arrow",
+          "transform": {
+            "x": 1300,
+            "y": 600,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 3607,
+          "animation": "wipe",
+          "exit_frame": 3725
+        },
+        {
+          "id": "tank_bop",
+          "asset": "tank",
+          "transform": {
+            "x": 1600,
+            "y": 860,
+            "scale": 0.6,
+            "rotation": 0
+          },
+          "enter_frame": 3632,
+          "animation": "slide_up",
+          "exit_frame": 3725
+        },
+        {
+          "id": "boom",
+          "asset": "explosion",
+          "transform": {
+            "x": 1560,
+            "y": 640,
+            "scale": 0.8,
+            "rotation": 0
+          },
+          "enter_frame": 3674,
+          "animation": "pop",
+          "exit_frame": 3725
+        },
+        {
+          "id": "missile_stamp",
+          "asset": "stamp_classified",
+          "transform": {
+            "x": 1320,
+            "y": 520,
+            "scale": 0.9,
+            "rotation": 0
+          },
+          "enter_frame": 3760,
+          "animation": "slam",
+          "text": {
+            "label": "MISSILES"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "1954",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 3314,
+          "style": "date",
+          "animation": "slam",
+          "exit_frame": 3509
+        },
+        {
+          "text": "GUATEMALA · ÁRBENZ OVERTHROWN",
+          "x": 1300,
+          "y": 280,
+          "enter_frame": 3416,
+          "style": "caption",
+          "animation": "pop",
+          "exit_frame": 3509
+        },
+        {
+          "text": "1961",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 3509,
+          "style": "date",
+          "animation": "slam",
+          "exit_frame": 3725
+        },
+        {
+          "text": "BAY OF PIGS",
+          "x": 1300,
+          "y": 280,
+          "enter_frame": 3632,
+          "style": "caption",
+          "animation": "pop",
+          "exit_frame": 3725
+        },
+        {
+          "text": "1962",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 3725,
+          "style": "date",
+          "animation": "slam"
+        },
+        {
+          "text": "CUBAN MISSILE CRISIS",
+          "x": 1300,
+          "y": 280,
+          "enter_frame": 3760,
+          "style": "caption",
+          "animation": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s10_chile_and_80s",
+      "start_frame": 3896,
+      "end_frame": 4561,
+      "background": "war_room",
+      "camera": {
+        "x": 40,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": -40,
+        "y": -20,
+        "zoom": 1.1,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 520,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 3903,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 3980,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 4097,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "shocked"
+            },
+            {
+              "frame": 4225,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 4300,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              }
+            },
+            {
+              "frame": 4351,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -150,
+                "forearm_right": -20,
+                "head": 0,
+                "torso": -3
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 4493,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "id": "rival",
+          "asset": "rival",
+          "rig": {
+            "transform": {
+              "x": 1420,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": false,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 4165,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -150,
+                "forearm_right": -20,
+                "head": 0,
+                "torso": -3
+              },
+              "expression": "angry"
+            }
+          ],
+          "enter_frame": 4097,
+          "exit_frame": 4240
+        }
+      ],
+      "props": [
+        {
+          "id": "lt_chile",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 3903,
+          "animation": "slide_up",
+          "exit_frame": 4165,
+          "text": {
+            "title": "CHILE, 1973",
+            "subtitle": "Allende's elected government overthrown"
+          }
+        },
+        {
+          "id": "chile_stamp",
+          "asset": "stamp_classified",
+          "transform": {
+            "x": 1320,
+            "y": 520,
+            "scale": 0.9,
+            "rotation": 0
+          },
+          "enter_frame": 3980,
+          "animation": "slam",
+          "exit_frame": 4097
+        },
+        {
+          "id": "lt_pinochet",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 4165,
+          "animation": "slide_up",
+          "exit_frame": 4225,
+          "text": {
+            "title": "GEN. AUGUSTO PINOCHET",
+            "subtitle": "Seizes power, September 1973"
+          }
+        },
+        {
+          "id": "map80",
+          "asset": "campaign_map",
+          "transform": {
+            "x": 1290,
+            "y": 480,
+            "scale": 0.62,
+            "rotation": 0
+          },
+          "enter_frame": 4225,
+          "animation": "wipe",
+          "text": {
+            "city_1": "NICARAGUA",
+            "city_2": "GRENADA",
+            "city_3": "PANAMA"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "1973",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 4097,
+          "style": "date",
+          "animation": "slam",
+          "exit_frame": 4225
+        },
+        {
+          "text": "1980s",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 4225,
+          "style": "date",
+          "animation": "slam"
+        },
+        {
+          "text": "CONTRA REBELS FUNDED",
+          "x": 1290,
+          "y": 150,
+          "enter_frame": 4300,
+          "style": "caption",
+          "animation": "pop",
+          "exit_frame": 4351
+        },
+        {
+          "text": "GRENADA INVADED · 1983",
+          "x": 1290,
+          "y": 150,
+          "enter_frame": 4351,
+          "style": "caption",
+          "animation": "pop",
+          "exit_frame": 4412
+        },
+        {
+          "text": "PANAMA · 1989",
+          "x": 1290,
+          "y": 150,
+          "enter_frame": 4412,
+          "style": "caption",
+          "animation": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s11_never_declared",
+      "start_frame": 4561,
+      "end_frame": 4797,
+      "background": "battlefield",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.15,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 560,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 4568,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 4660,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 4767,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "id": "s1",
+          "asset": "silhouette_soldier",
+          "rig": {
+            "transform": {
+              "x": 1700,
+              "y": 930,
+              "scale": 0.45
+            }
+          },
+          "talking": false,
+          "animation": "fade",
+          "beats": [
+            {
+              "frame": 4572,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1694.7826086956522,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4582,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1681.7391304347825,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4592,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1668.695652173913,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4602,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1655.6521739130435,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4612,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1642.608695652174,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4622,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1629.5652173913043,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4632,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1616.5217391304348,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4642,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1603.4782608695652,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4652,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1590.4347826086957,
+                "y": 930,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4660,
+              "pose": {
+                "leg_left": 0,
+                "leg_right": 0,
+                "arm_left": 0,
+                "arm_right": 0
+              }
+            }
+          ],
+          "enter_frame": 4568
+        },
+        {
+          "id": "s2",
+          "asset": "silhouette_soldier",
+          "rig": {
+            "transform": {
+              "x": 1860,
+              "y": 940,
+              "scale": 0.45
+            }
+          },
+          "talking": false,
+          "animation": "fade",
+          "beats": [
+            {
+              "frame": 4581,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1854.2168674698796,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4591,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1839.7590361445782,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4601,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1825.301204819277,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4611,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1810.8433734939758,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4621,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1796.3855421686746,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4631,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1781.9277108433735,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4641,
+              "pose": {
+                "leg_left": -14,
+                "leg_right": 14,
+                "arm_left": 8,
+                "arm_right": 8
+              },
+              "transform": {
+                "x": 1767.4698795180723,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4651,
+              "pose": {
+                "leg_left": 14,
+                "leg_right": -14,
+                "arm_left": -8,
+                "arm_right": -8
+              },
+              "transform": {
+                "x": 1753.012048192771,
+                "y": 940,
+                "scale": 0.45
+              }
+            },
+            {
+              "frame": 4660,
+              "pose": {
+                "leg_left": 0,
+                "leg_right": 0,
+                "arm_left": 0,
+                "arm_right": 0
+              }
+            }
+          ],
+          "enter_frame": 4577
+        }
+      ],
+      "props": [
+        {
+          "id": "map_end",
+          "asset": "campaign_map",
+          "transform": {
+            "x": 1290,
+            "y": 470,
+            "scale": 0.62,
+            "rotation": 0
+          },
+          "enter_frame": 4724,
+          "animation": "wipe",
+          "text": {
+            "city_1": "WASHINGTON",
+            "city_2": "HAVANA",
+            "city_3": "MANAGUA"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "NO DECLARATION OF WAR",
+          "x": 1100,
+          "y": 200,
+          "enter_frame": 4660,
+          "style": "title",
+          "animation": "slam",
+          "exit_frame": 4724
+        }
+      ]
+    },
+    {
+      "id": "s12_alive_and_well",
+      "start_frame": 4797,
+      "end_frame": 5130,
+      "background": "war_room",
+      "camera": {
+        "x": -30,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 30,
+        "y": -20,
+        "zoom": 1.1,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 520,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 4804,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 4950,
+              "pose": {
+                "arm_left": 40,
+                "forearm_left": -100,
+                "arm_right": -40,
+                "forearm_right": 100,
+                "head": 6,
+                "torso": 0
+              }
+            },
+            {
+              "frame": 4979,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "shocked"
+            },
+            {
+              "frame": 5102,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              },
+              "expression": "angry"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lt_kerry",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 4840,
+          "animation": "slide_up",
+          "exit_frame": 4979,
+          "text": {
+            "title": "JOHN KERRY",
+            "subtitle": "U.S. Secretary of State, 2013"
+          }
+        },
+        {
+          "id": "lt_bolton",
+          "asset": "lower_third",
+          "transform": {
+            "x": 560,
+            "y": 130,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "enter_frame": 5039,
+          "animation": "slide_up",
+          "text": {
+            "title": "WHITE HOUSE, 2019",
+            "subtitle": "National Security Adviser"
+          }
+        },
+        {
+          "id": "over_stamp",
+          "asset": "stamp_classified",
+          "transform": {
+            "x": 1320,
+            "y": 560,
+            "scale": 0.8,
+            "rotation": 0
+          },
+          "enter_frame": 4950,
+          "animation": "slam",
+          "exit_frame": 4979,
+          "text": {
+            "label": "IT'S OVER"
+          }
+        }
+      ],
+      "text": [
+        {
+          "text": "2013",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 4804,
+          "style": "date",
+          "animation": "slam",
+          "exit_frame": 4979
+        },
+        {
+          "text": "“THE ERA OF THE MONROE DOCTRINE IS OVER”",
+          "x": 1240,
+          "y": 330,
+          "enter_frame": 4887,
+          "style": "quote",
+          "animation": "pop",
+          "exit_frame": 4979
+        },
+        {
+          "text": "2019",
+          "x": 1640,
+          "y": 170,
+          "enter_frame": 4979,
+          "style": "date",
+          "animation": "slam"
+        },
+        {
+          "text": "“ALIVE AND WELL”",
+          "x": 1260,
+          "y": 420,
+          "enter_frame": 5102,
+          "style": "quote",
+          "animation": "slam"
+        }
+      ]
+    },
+    {
+      "id": "s13_closing",
+      "start_frame": 5130,
+      "end_frame": 5540,
+      "background": "battlefield",
+      "camera": {
+        "x": 40,
+        "y": -20,
+        "zoom": 1.12,
+        "easing": "easeInOutCubic"
+      },
+      "camera_end": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "easing": "easeInOutCubic"
+      },
+      "characters": [
+        {
+          "id": "host",
+          "asset": "host",
+          "rig": {
+            "transform": {
+              "x": 520,
+              "y": 985,
+              "scale": 0.75
+            }
+          },
+          "talking": true,
+          "animation": "slide_up",
+          "beats": [
+            {
+              "frame": 5137,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 5195,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -110,
+                "forearm_right": -10,
+                "head": -4,
+                "torso": -2
+              }
+            },
+            {
+              "frame": 5264,
+              "pose": {
+                "arm_left": 10,
+                "forearm_left": -95,
+                "arm_right": -10,
+                "forearm_right": 95,
+                "head": -6,
+                "torso": 0
+              },
+              "expression": "worried"
+            },
+            {
+              "frame": 5310,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": 0,
+                "forearm_right": 0,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            },
+            {
+              "frame": 5405,
+              "pose": {
+                "arm_left": 0,
+                "forearm_left": 0,
+                "arm_right": -150,
+                "forearm_right": -20,
+                "head": 0,
+                "torso": -3
+              },
+              "expression": "angry"
+            },
+            {
+              "frame": 5479,
+              "pose": {
+                "arm_left": 15,
+                "forearm_left": -70,
+                "arm_right": -15,
+                "forearm_right": 70,
+                "head": 0,
+                "torso": 0
+              },
+              "expression": "neutral"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "map_close",
+          "asset": "campaign_map",
+          "transform": {
+            "x": 1290,
+            "y": 470,
+            "scale": 0.62,
+            "rotation": 0
+          },
+          "enter_frame": 5195,
+          "animation": "wipe",
+          "exit_frame": 5310,
+          "text": {
+            "city_1": "",
+            "city_2": "",
+            "city_3": ""
+          }
+        },
+        {
+          "id": "flag_end",
+          "asset": "flag_host",
+          "transform": {
+            "x": 180,
+            "y": 700,
+            "scale": 0.8,
+            "rotation": 0
+          },
+          "enter_frame": 5405,
+          "animation": "slide_up"
+        }
+      ],
+      "text": [
+        {
+          "text": "THE MONROE DOCTRINE",
+          "x": 1240,
+          "y": 330,
+          "enter_frame": 5310,
+          "style": "title",
+          "animation": "slam"
+        },
+        {
+          "text": "THE SILENT WARS",
+          "x": 1240,
+          "y": 420,
+          "enter_frame": 5446,
+          "style": "subtitle",
+          "animation": "pop"
+        }
+      ]
+    }
+  ]
+}

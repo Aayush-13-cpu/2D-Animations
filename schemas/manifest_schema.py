@@ -7,32 +7,56 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+
+Easing = Literal["linear", "easeInOutCubic", "easeOutBack", "spring"]
+Expression = Literal["neutral", "angry", "shocked", "worried"]
+Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"]
+Animation = Literal["pop", "fade", "slide_up", "wipe", "slam", "none"]
+
 
 class Transform(BaseModel):
+    """Stage pixels. Characters: x,y = feet. Props/text: x,y = centre."""
+
     x: float = 0
     y: float = 0
-    scale: float = 1
+    scale: float = Field(default=1, gt=0)
     rotation: float = 0
 
 
 class Camera(BaseModel):
     x: float = 0
     y: float = 0
-    zoom: float = 1
-    easing: Literal["linear", "easeInOutCubic", "easeOutBack", "spring"] = "easeInOutCubic"
+    zoom: float = Field(default=1, gt=0)
+    easing: Easing = "easeInOutCubic"
 
 
 class RigState(BaseModel):
     transform: Transform = Field(default_factory=Transform)
-    expression: str = "neutral"
-    mouth: str = "rest"
+    expression: Expression = "neutral"
+    mouth: str = "X"
     visible: bool = True
+
+
+class CharacterBeat(BaseModel):
+    """At `frame`, ease into this pose/transform and switch expression."""
+
+    frame: int = Field(ge=0)
+    expression: Expression | None = None
+    pose: dict[Joint, float] | None = None
+    transform: Transform | None = None
 
 
 class Character(BaseModel):
     id: str
     asset: str
     rig: RigState = Field(default_factory=RigState)
+    talking: bool = False  # drive mouth_* from audio/lipsync.json
+    enter_frame: int | None = None
+    exit_frame: int | None = None
+    animation: Animation = "slide_up"
+    beats: list[CharacterBeat] = Field(default_factory=list)
 
 
 class Prop(BaseModel):
@@ -42,6 +66,8 @@ class Prop(BaseModel):
     enter_frame: int | None = None
     exit_frame: int | None = None
     visible: bool = True
+    animation: Animation = "pop"
+    text: dict[str, str] = Field(default_factory=dict)  # <text id> -> replacement string
 
 
 class KineticText(BaseModel):
@@ -50,7 +76,8 @@ class KineticText(BaseModel):
     y: float
     enter_frame: int
     exit_frame: int | None = None
-    style: str = "title"
+    style: Literal["title", "subtitle", "date", "caption", "quote"] = "title"
+    animation: Animation = "pop"
 
 
 class Scene(BaseModel):
@@ -71,6 +98,17 @@ class Scene(BaseModel):
             raise ValueError("Scene end_frame must be greater than start_frame")
         if self.duration_frames is not None and self.duration_frames != self.end_frame - self.start_frame:
             raise ValueError("duration_frames must equal end_frame - start_frame")
+        timed = [(f"character {c.id}", c.enter_frame, c.exit_frame) for c in self.characters]
+        timed += [(f"character {c.id} beat", b.frame, None) for c in self.characters for b in c.beats]
+        timed += [(f"prop {p.id}", p.enter_frame, p.exit_frame) for p in self.props]
+        timed += [(f"text '{t.text}'", t.enter_frame, t.exit_frame) for t in self.text]
+        for label, enter, exit_ in timed:
+            for frame in (enter, exit_):
+                if frame is not None and not self.start_frame <= frame <= self.end_frame:
+                    raise ValueError(f"Scene {self.id}: {label} frame {frame} outside [{self.start_frame}, {self.end_frame}]")
+        ids = [c.id for c in self.characters] + [p.id for p in self.props]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"Scene {self.id}: duplicate character/prop ids")
         return self
 
 
@@ -79,6 +117,7 @@ class Manifest(BaseModel):
     width: int = Field(default=1920, ge=1)
     height: int = Field(default=1080, ge=1)
     title: str
+    lipsync: str | None = "audio/lipsync.json"
     scenes: list[Scene] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -88,6 +127,20 @@ class Manifest(BaseModel):
             if scene.start_frame < previous_end:
                 raise ValueError("Scenes must be in ascending, non-overlapping frame order")
             previous_end = scene.end_frame
+        return self
+
+    @model_validator(mode="after")
+    def validate_assets_exist(self) -> "Manifest":
+        missing = []
+        for scene in self.scenes:
+            missing += [f"backgrounds/{scene.background}/{layer}.svg" for layer in ("bg_far", "bg_mid", "bg_near")]
+            missing += [f"characters/{c.asset}.svg" for c in scene.characters]
+            missing += [f"props/{p.asset}.svg" for p in scene.props]
+        missing = sorted({path for path in missing if not (ASSETS / path).is_file()})
+        if self.lipsync and not (ROOT / self.lipsync).is_file():
+            missing.append(self.lipsync)
+        if missing:
+            raise ValueError(f"Missing asset files: {missing}")
         return self
 
 

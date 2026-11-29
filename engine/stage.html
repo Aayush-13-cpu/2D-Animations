@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Stage</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #12151C; }
+  svg { display: block; }
+  #error { position: absolute; top: 20px; left: 20px; color: #E2572B; font: 28px sans-serif; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#12151C"/>
+</svg>
+<script>
+"use strict";
+// Deterministic renderer: window.renderFrame(frame, fps) sets the DOM for exactly that frame. No timers, no rAF, no randomness.
+// Serve the repo root over HTTP (render_chunk.py does) and open /engine/stage.html?frame=N to inspect a frame.
+const NS = "http://www.w3.org/2000/svg";
+const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
+const OVERLAY_PROPS = new Set(["lower_third", "stamp_classified", "bar_chart", "campaign_map"]);  // screen-space, ignore camera
+const FACE = { neutral: ["neutral", "neutral"], angry: ["angry", "angry"], shocked: ["shocked", "worried"], worried: ["neutral", "worried"] };
+const JOINTS = ["torso", "head", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
+const POSE_EASE = 8, ENTER = 12, EXIT = 8, BLINK_PERIOD = 97, BLINK_LEN = 4;
+const DISPLAY = "'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif";
+const TEXT_STYLES = {
+  title:    { size: 104, fill: "#EDE6D6", spacing: 4, max: 1500 },
+  subtitle: { size: 60,  fill: "#D9A441", spacing: 3, max: 1400 },
+  date:     { size: 120, fill: "#D9A441", spacing: 2, max: 520 },
+  caption:  { size: 54,  fill: "#EDE6D6", spacing: 2, max: 1050 },
+  quote:    { size: 60,  fill: "#EDE6D6", spacing: 1, max: 1150 },
+};
+const EASE = {
+  linear: t => t,
+  easeInOutCubic: t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  easeOutCubic: t => 1 - Math.pow(1 - t, 3),
+  easeOutBack: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  spring: t => (t >= 1 ? 1 : 1 - Math.exp(-6 * t) * Math.cos(12 * t)),
+};
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 1000; };
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (parent) parent.append(e);
+  return e;
+}
+async function getText(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return r.text();
+}
+const svgCache = new Map();
+async function loadSvg(path) {
+  if (!svgCache.has(path)) svgCache.set(path, getText("../assets/" + path));
+  const doc = new DOMParser().parseFromString(await svgCache.get(path), "image/svg+xml");
+  if (doc.querySelector("parsererror")) throw new Error(`assets/${path}: invalid SVG`);
+  return document.importNode(doc.documentElement, true);
+}
+
+// ---------- timing helpers ----------
+function lifetime(d, s, f) {  // null = hidden; otherwise entrance/exit progress 0..1
+  const enter = d.enter_frame ?? s.start_frame, exit = d.exit_frame ?? null;
+  if (f < enter || (exit !== null && f >= exit)) return null;
+  return {
+    pIn: enter === s.start_frame ? 1 : clamp01((f - enter) / ENTER),
+    pOut: exit === null || exit >= s.end_frame ? 1 : clamp01((exit - f) / EXIT),
+  };
+}
+function animate(type, p) {
+  const a = { dy: 0, s: 1, sx: 1, o: 1 };
+  if (p >= 1 || type === "none") return a;
+  if (type === "pop") { a.s = Math.max(0.001, EASE.easeOutBack(p)); a.o = clamp01(p * 3); }
+  else if (type === "fade") a.o = p;
+  else if (type === "slide_up") { a.dy = 120 * (1 - EASE.easeOutCubic(p)); a.o = clamp01(p * 2); }
+  else if (type === "slam") { a.s = 1 + 0.6 * (1 - EASE.easeOutCubic(p)); a.o = clamp01(p * 2); }
+  else if (type === "wipe") a.sx = Math.max(0.001, EASE.easeInOutCubic(p));
+  return a;
+}
+// Value of one animated channel at frame f: each beat eases from wherever the channel currently is to its new target.
+function track(beats, pick, initial, f) {
+  let from = initial, to = initial, t0 = -Infinity;
+  for (const b of beats) {
+    if (b.frame > f) break;
+    const target = pick(b);
+    if (target === undefined || target === null) continue;
+    from = lerp(from, to, EASE.easeInOutCubic(clamp01((b.frame - t0) / POSE_EASE)));
+    to = target; t0 = b.frame;
+  }
+  return lerp(from, to, EASE.easeInOutCubic(clamp01((f - t0) / POSE_EASE)));
+}
+let CUES = [];
+function mouthAt(t) {  // binary search Rhubarb cues
+  let lo = 0, hi = CUES.length - 1;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1, c = CUES[m];
+    if (t < c.start) hi = m - 1; else if (t >= c.end) lo = m + 1; else return c.value;
+  }
+  return "X";
+}
+function show(nodes, id) { for (const n of nodes) n.setAttribute("display", n.id === id ? "inline" : "none"); }
+function hide(g) { g.setAttribute("display", "none"); }
+
+// ---------- actors ----------
+async function buildCharacter(d, parent) {
+  const g = el("g", {}, parent);
+  const svg = await loadSvg(`characters/${d.asset}.svg`);
+  g.append(svg);
+  const joints = {};
+  for (const j of JOINTS) {
+    const n = svg.querySelector(`#${j}`);
+    if (n) joints[j] = { n, pivot: n.getAttribute("data-pivot") };
+  }
+  const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
+  const [rx, ry] = (svg.querySelector("#char_root")?.getAttribute("data-pivot") || "250 786").split(" ").map(Number);
+  d.beats.sort((a, b) => a.frame - b.frame);
+  const phase = hash(d.id);
+  return {
+    g, render(s, f, t) {
+      const life = lifetime(d, s, f);
+      if (!life || d.rig.visible === false) return hide(g);
+      g.setAttribute("display", "inline");
+      const an = animate(d.animation, life.pIn), base = d.rig.transform || {};
+      const tr = {};
+      for (const [k, def] of [["x", 0], ["y", 0], ["scale", 1], ["rotation", 0]]) tr[k] = track(d.beats, b => b.transform?.[k], base[k] ?? def, f);
+      g.setAttribute("transform", `translate(${tr.x} ${tr.y + an.dy}) rotate(${tr.rotation}) scale(${tr.scale * an.s * an.sx} ${tr.scale * an.s}) translate(${-rx} ${-ry})`);
+      g.setAttribute("opacity", an.o * life.pOut);
+      // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
+      const torso = track(d.beats, b => b.pose?.torso, 0, f) + 0.6 * Math.sin((f / 90) * 2 * Math.PI + phase);
+      for (const [j, { n, pivot }] of Object.entries(joints)) {
+        if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
+        let deg = track(d.beats, b => b.pose?.[j], 0, f);
+        if (j === "head") {
+          deg += 1.2 * Math.sin((f / 70) * 2 * Math.PI + phase * 1.3);
+          n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
+        } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
+      }
+      let expr = d.rig.expression || "neutral";
+      for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; }
+      const [eyes, brows] = FACE[expr];
+      const blinking = (f + phase) % BLINK_PERIOD < BLINK_LEN;
+      show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`);
+      show(groups.eyebrows, `eyebrows_${brows}`);
+      show(groups.mouth, `mouth_${d.talking ? mouthAt(t) : "X"}`);
+    },
+  };
+}
+async function buildProp(d, parent) {
+  const g = el("g", {}, parent);
+  const svg = await loadSvg(`props/${d.asset}.svg`);
+  for (const [id, value] of Object.entries(d.text || {})) {
+    const n = svg.querySelector(`#${CSS.escape(id)}`);
+    if (!n) throw new Error(`prop ${d.id}: ${d.asset}.svg has no #${id}`);
+    n.textContent = value;
+  }
+  g.append(svg);
+  const w = +svg.getAttribute("width"), h = +svg.getAttribute("height");
+  return {
+    g, render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life || d.visible === false) return hide(g);
+      g.setAttribute("display", "inline");
+      const an = animate(d.animation, life.pIn), t = d.transform || {};
+      // wipe grows from the prop's own left edge (after rotation, e.g. the tail of a reversed arrow)
+      g.setAttribute("transform", `translate(${t.x ?? 0} ${(t.y ?? 0) + an.dy}) rotate(${t.rotation ?? 0}) scale(${(t.scale ?? 1) * an.s}) translate(${-w / 2} ${-h / 2}) scale(${an.sx} 1)`);
+      g.setAttribute("opacity", an.o * life.pOut);
+    },
+  };
+}
+function buildText(d, parent) {
+  const st = TEXT_STYLES[d.style];
+  const g = el("g", {}, parent);
+  const n = el("text", {
+    "text-anchor": "middle", "dominant-baseline": "central", "font-family": DISPLAY, "font-weight": 700,
+    "font-size": st.size, "letter-spacing": st.spacing, fill: st.fill, stroke: "#0E1116",
+    "stroke-width": Math.round(st.size / 8), "stroke-linejoin": "round", "paint-order": "stroke",
+  }, g);
+  n.textContent = d.text;
+  return {
+    g, fit() {  // shrink long lines to the style's max width (needs layout, so runs while visible)
+      const len = n.getComputedTextLength();
+      if (len > st.max) n.setAttribute("font-size", (st.size * st.max / len).toFixed(1));
+    },
+    render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline");
+      const an = animate(d.animation, life.pIn);
+      g.setAttribute("transform", `translate(${d.x} ${d.y + an.dy}) scale(${an.s * an.sx} ${an.s})`);
+      g.setAttribute("opacity", an.o * life.pOut);
+    },
+  };
+}
+
+// ---------- stage ----------
+let M = null, SCENES = [], LAYERS = [], BG = {}, current = -1;
+async function init() {
+  M = JSON.parse(await getText("../scenes/manifest.json"));
+  if (M.lipsync) CUES = JSON.parse(await getText("../" + M.lipsync)).mouthCues;
+  const stage = document.getElementById("stage");
+  const world = el("g", {}, stage);
+  const sets = [...new Set(M.scenes.map(s => s.background))];
+  for (const [name, k] of PARALLAX) {
+    const g = el("g", {}, world);
+    LAYERS.push({ g, k });
+    for (const set of sets) {
+      const holder = el("g", { display: "none" }, g);
+      const svg = await loadSvg(`backgrounds/${set}/${name}.svg`);
+      for (const [a, v] of [["x", -240], ["y", 0], ["width", 2400], ["height", 1080]]) svg.setAttribute(a, v);
+      holder.append(svg);
+      (BG[set] ||= []).push(holder);
+    }
+  }
+  const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
+  const overlay = el("g", {}, stage);
+  for (const s of M.scenes) {
+    const sc = { d: s, world: el("g", {}, near), overlay: el("g", {}, overlay), actors: [], texts: [] };
+    for (const p of s.props.filter(p => !OVERLAY_PROPS.has(p.asset))) sc.actors.push(await buildProp(p, sc.world));
+    const isExtra = c => c.asset.includes("silhouette");
+    const cast = [...s.characters.filter(isExtra), ...s.characters.filter(c => !isExtra(c))];  // extras stand behind
+    for (const c of cast) sc.actors.push(await buildCharacter(c, sc.world));
+    for (const p of s.props.filter(p => OVERLAY_PROPS.has(p.asset))) sc.actors.push(await buildProp(p, sc.overlay));
+    for (const t of s.text) sc.texts.push(buildText(t, sc.overlay));
+    SCENES.push(sc);
+  }
+  await document.fonts.ready;
+  for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.overlay); }
+}
+function renderFrame(frameNumber, fps = 30) {
+  if (!M) throw new Error("stage not ready: await window.stageReady first");
+  const f = Math.round((frameNumber * M.fps) / fps), t = f / M.fps;
+  let i = SCENES.findIndex(sc => f < sc.d.end_frame);
+  if (i < 0) i = SCENES.length - 1;
+  const sc = SCENES[i], s = sc.d;
+  if (i !== current) {
+    SCENES.forEach((o, j) => { o.world.setAttribute("display", j === i ? "inline" : "none"); o.overlay.setAttribute("display", j === i ? "inline" : "none"); });
+    for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === s.background ? "inline" : "none"));
+    current = i;
+  }
+  const c0 = s.camera, c1 = s.camera_end || s.camera;
+  const e = EASE[c1.easing || "easeInOutCubic"](clamp01((f - s.start_frame) / (s.end_frame - s.start_frame)));
+  const cam = { x: lerp(c0.x, c1.x, e), y: lerp(c0.y, c1.y, e), zoom: lerp(c0.zoom, c1.zoom, e) };
+  for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(960 540) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
+  for (const a of sc.actors) a.render(s, f, t);
+  for (const a of sc.texts) a.render(s, f, t);
+  return f;
+}
+window.renderFrame = renderFrame;
+window.stageReady = init()
+  .then(() => { const q = new URLSearchParams(location.search).get("frame"); renderFrame(q ? Number(q) : 0, M.fps); return true; })
+  .catch(err => { document.body.insertAdjacentHTML("beforeend", `<div id="error"></div>`); document.getElementById("error").textContent = String(err); throw err; });
+</script>
+</body>
+</html>

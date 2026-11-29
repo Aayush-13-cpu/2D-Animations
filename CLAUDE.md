@@ -112,9 +112,9 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   Create `style_guide.json`, `requirements.txt`, `schemas/manifest_schema.py`, and both GitHub Actions workflows (`.github/workflows/1_audio_and_sync.yml` and `2_render_video.yml`).
 - **Phase 2: Modular SVG Asset Library** — DONE (3 characters, 2 parallax sets, 10 props, preview page).
   Build the rigged character SVGs, 3-layer parallax backgrounds, key props, and `assets/preview_assets.html` so the user can visually inspect all art locally in a normal web browser.
-- **Phase 3: Script & Cloud Audio Sync**
+- **Phase 3: Script & Cloud Audio Sync** — DONE (184.15 s voiceover, 531 timed words, 1197 mouth cues).
   Write `audio/script.txt`. The user pushes to GitHub and clicks **Run Workflow** on `1_audio_and_sync.yml`, then pulls the generated `timestamps.json` and `lipsync.json`.
-- **Phase 4: Scene Choreography (`scenes/manifest.json`)**
+- **Phase 4: Scene Choreography (`scenes/manifest.json`)** — DONE (13 scenes, 5540 frames; built by ~/.cache/2d-anim-scratch/build_manifest.py from word anchors).
   Map every line of `timestamps.json` to visual beats in `scenes/manifest.json` and validate against `manifest_schema.py`.
 - **Phase 5: Engine Build & Cloud Test Render**
   Build `engine/stage.html` and `engine/render_chunk.py`. User pushes and triggers `2_render_video.yml` with `test_mode=true` (10s clip), downloads the artifact to verify sync/pacing, then runs with `test_mode=false` for the full video.
