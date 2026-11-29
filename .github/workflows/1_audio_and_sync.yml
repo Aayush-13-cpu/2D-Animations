@@ -29,9 +29,6 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: commit-main  # every run pushes to main; one at a time avoids push races
-
 jobs:
   audio-and-sync:
     runs-on: ubuntu-latest
@@ -106,8 +103,8 @@ jobs:
             [ -f "videos/$VIDEO/$f" ] && git add "videos/$VIDEO/$f"
           done
           git diff --cached --quiet || git commit -m "Narrate $VIDEO ($VOICE x$SPEED)"
-          git pull --rebase --quiet
-          git push
+          # parallel runs for other videos push to main too: rebase and retry
+          for i in 1 2 3 4 5; do git pull --rebase --quiet && git push && break; sleep $((i * 5)); done
 
       - name: Convert voiceover to compact audio
         run: ffmpeg -y -i "videos/$VIDEO/voice.wav" -c:a aac -b:a 128k voiceover.m4a
