@@ -33,6 +33,44 @@
     0,
     120
    ],
+   "shots": [
+    {
+     "start_frame": 0,
+     "shot": "establishing",
+     "camera": {
+      "x": 0,
+      "y": 7.6,
+      "zoom": 1.12,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0,
+      "y": -0.0,
+      "zoom": 1.0,
+      "easing": "easeInOutCubic"
+     },
+     "camera_frames": [
+      0,
+      120
+     ]
+    },
+    {
+     "start_frame": 236,
+     "shot": "pan",
+     "camera": {
+      "x": -100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     }
+    }
+   ],
    "characters": [],
    "props": [
     {
@@ -54,16 +92,17 @@
     {
      "text": "The Life of Jesus",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 0,
      "exit_frame": 72,
      "style": "title",
-     "animation": "none"
+     "animation": "none",
+     "card": true
     },
     {
      "text": "John 1:14",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 0,
      "exit_frame": 72,
      "style": "subtitle",
@@ -378,7 +417,7 @@
    },
    "camera_frames": [
     584,
-    704
+    673
    ],
    "shots": [
     {
@@ -399,7 +438,28 @@
      "subject": "mary",
      "camera_frames": [
       584,
-      704
+      673
+     ]
+    },
+    {
+     "start_frame": 673,
+     "shot": "tracking",
+     "camera": {
+      "x": -480.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -320.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "mary",
+     "camera_frames": [
+      673,
+      745
      ]
     },
     {
@@ -529,16 +589,17 @@
     {
      "text": "Born in Bethlehem",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 584,
      "exit_frame": 670,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Luke 2:7",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 584,
      "exit_frame": 670,
      "style": "subtitle",
@@ -680,14 +741,14 @@
      "shot": "full",
      "camera": {
       "x": 10.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 10.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -960,7 +1021,7 @@
      ]
     },
     {
-     "start_frame": 1365,
+     "start_frame": 1301,
      "shot": "close",
      "camera": {
       "x": 280.0,
@@ -1533,14 +1594,31 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "angel"
+    },
+    {
+     "start_frame": 1753,
+     "shot": "medium",
+     "camera": {
+      "x": -145.2,
+      "y": -59.2,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -114.8,
+      "y": -59.2,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "angel"
@@ -2198,14 +2276,14 @@
      "shot": "full",
      "camera": {
       "x": -140.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -140.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"
@@ -2384,7 +2462,7 @@
    },
    "camera_frames": [
     2394,
-    2514
+    2489
    ],
    "shots": [
     {
@@ -2405,7 +2483,28 @@
      "subject": "mary",
      "camera_frames": [
       2394,
-      2514
+      2489
+     ]
+    },
+    {
+     "start_frame": 2489,
+     "shot": "tracking",
+     "camera": {
+      "x": 210.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 40.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "mary",
+     "camera_frames": [
+      2489,
+      2581
      ]
     },
     {
@@ -2543,16 +2642,17 @@
     {
      "text": "About My Father's Business",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 2394,
      "exit_frame": 2480,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Luke 2:49",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 2394,
      "exit_frame": 2480,
      "style": "subtitle",
@@ -2662,7 +2762,7 @@
    },
    "camera_frames": [
     2714,
-    2834
+    2808
    ],
    "shots": [
     {
@@ -2683,22 +2783,39 @@
      "subject": "elder",
      "camera_frames": [
       2714,
-      2834
+      2808
      ]
     },
     {
-     "start_frame": 2869,
+     "start_frame": 2808,
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "elder"
+    },
+    {
+     "start_frame": 2869,
+     "shot": "medium",
+     "camera": {
+      "x": -145.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -114.8,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "elder"
@@ -3154,33 +3271,50 @@
      "focus": true
     },
     {
-     "start_frame": 3278,
-     "shot": "full",
+     "start_frame": 3226,
+     "shot": "medium",
      "camera": {
-      "x": -40.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": -24.8,
+      "y": 150.8,
+      "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -40.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": -55.2,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "mary"
     },
     {
      "start_frame": 3385,
+     "shot": "full",
+     "camera": {
+      "x": -40.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -40.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "mary"
+    },
+    {
+     "start_frame": 3461,
      "shot": "medium",
      "camera": {
-      "x": -55.2,
+      "x": -24.8,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -24.8,
+      "x": -55.2,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -3564,6 +3698,63 @@
     3559,
     3679
    ],
+   "shots": [
+    {
+     "start_frame": 3559,
+     "shot": "establishing",
+     "camera": {
+      "x": 40.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 40.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      3559,
+      3679
+     ]
+    },
+    {
+     "start_frame": 3694,
+     "shot": "full",
+     "camera": {
+      "x": -80.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -80.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 3758,
+     "shot": "medium",
+     "camera": {
+      "x": -64.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -95.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    }
+   ],
    "characters": [
     {
      "id": "c03b05-c1-man",
@@ -3719,26 +3910,47 @@
    "sky": "day",
    "fx": [],
    "transition": "dip",
-   "shot": "tracking",
+   "shot": "establishing",
    "camera": {
     "x": -150.0,
-    "y": 93.2,
-    "zoom": 1.395,
+    "y": 13.2,
+    "zoom": 1.141,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 80.0,
-    "y": 98.0,
-    "zoom": 1.395,
+    "x": -150.0,
+    "y": 9.5,
+    "zoom": 1.019,
     "easing": "easeInOutCubic"
    },
    "camera_frames": [
-    3875,
-    3989
+    3802,
+    3901
    ],
    "shots": [
     {
      "start_frame": 3802,
+     "shot": "establishing",
+     "camera": {
+      "x": -150.0,
+      "y": 13.2,
+      "zoom": 1.141,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -150.0,
+      "y": 9.5,
+      "zoom": 1.019,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      3802,
+      3901
+     ]
+    },
+    {
+     "start_frame": 3901,
      "shot": "tracking",
      "camera": {
       "x": -150.0,
@@ -3754,7 +3966,7 @@
      },
      "subject": "jesus",
      "camera_frames": [
-      3875,
+      3901,
       3989
      ]
     },
@@ -3783,13 +3995,13 @@
      "start_frame": 4088,
      "shot": "medium",
      "camera": {
-      "x": 244.8,
+      "x": 275.2,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 275.2,
+      "x": 244.8,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -3925,16 +4137,17 @@
     {
      "text": "The Heavens Opened",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 3802,
      "exit_frame": 3887,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Matthew 3:17",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 3802,
      "exit_frame": 3887,
      "style": "subtitle",
@@ -4743,14 +4956,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 98.0,
-    "zoom": 1.426,
+    "y": 138.8,
+    "zoom": 1.766,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 98.0,
-    "zoom": 1.426,
+    "y": 138.8,
+    "zoom": 1.766,
     "easing": "easeInOutCubic"
    },
    "shots": [
@@ -4759,20 +4972,20 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
     },
     {
-     "start_frame": 4805,
+     "start_frame": 4906,
      "shot": "medium",
      "camera": {
       "x": -15.2,
@@ -4784,23 +4997,6 @@
       "x": 15.2,
       "y": 150.8,
       "zoom": 1.938,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "jesus"
-    },
-    {
-     "start_frame": 4906,
-     "shot": "full",
-     "camera": {
-      "x": 0.0,
-      "y": 98.0,
-      "zoom": 1.426,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": 0.0,
-      "y": 98.0,
-      "zoom": 1.426,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
@@ -5022,14 +5218,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"
@@ -5197,7 +5393,7 @@
    },
    "camera_frames": [
     5285,
-    5405
+    5384
    ],
    "shots": [
     {
@@ -5218,22 +5414,39 @@
      "subject": "jesus",
      "camera_frames": [
       5285,
-      5405
+      5384
      ]
+    },
+    {
+     "start_frame": 5384,
+     "shot": "medium",
+     "camera": {
+      "x": -115.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -84.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus"
     },
     {
      "start_frame": 5483,
      "shot": "full",
      "camera": {
       "x": -100.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -100.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
@@ -5242,13 +5455,13 @@
      "start_frame": 5585,
      "shot": "medium",
      "camera": {
-      "x": -84.8,
+      "x": -115.2,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -115.2,
+      "x": -84.8,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -5350,16 +5563,17 @@
     {
      "text": "Forty Days",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 5285,
      "exit_frame": 5371,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Matthew 4:4",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 5285,
      "exit_frame": 5371,
      "style": "subtitle",
@@ -5476,14 +5690,14 @@
    "shot": "full",
    "camera": {
     "x": -100.0,
-    "y": 98.0,
-    "zoom": 1.426,
+    "y": 138.8,
+    "zoom": 1.766,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": -100.0,
-    "y": 98.0,
-    "zoom": 1.426,
+    "y": 138.8,
+    "zoom": 1.766,
     "easing": "easeInOutCubic"
    },
    "shots": [
@@ -5492,20 +5706,20 @@
      "shot": "full",
      "camera": {
       "x": -100.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -100.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
     },
     {
-     "start_frame": 5896,
+     "start_frame": 5855,
      "shot": "medium",
      "camera": {
       "x": -84.8,
@@ -5517,6 +5731,23 @@
       "x": -115.2,
       "y": 150.8,
       "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus"
+    },
+    {
+     "start_frame": 5982,
+     "shot": "full",
+     "camera": {
+      "x": -100.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -100.0,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
@@ -5773,7 +6004,7 @@
    },
    "camera_frames": [
     6116,
-    6236
+    6220
    ],
    "shots": [
     {
@@ -5794,11 +6025,11 @@
      "subject": "jesus",
      "camera_frames": [
       6116,
-      6236
+      6220
      ]
     },
     {
-     "start_frame": 6285,
+     "start_frame": 6220,
      "shot": "close",
      "camera": {
       "x": 0.0,
@@ -5814,6 +6045,23 @@
      },
      "subject": "jesus",
      "focus": true
+    },
+    {
+     "start_frame": 6368,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus"
     }
    ],
    "characters": [
@@ -6339,7 +6587,7 @@
    },
    "camera_frames": [
     6524,
-    6644
+    6611
    ],
    "shots": [
     {
@@ -6360,11 +6608,11 @@
      "subject": "angel",
      "camera_frames": [
       6524,
-      6644
+      6611
      ]
     },
     {
-     "start_frame": 6682,
+     "start_frame": 6611,
      "shot": "medium",
      "camera": {
       "x": 115.2,
@@ -6376,6 +6624,23 @@
       "x": 84.8,
       "y": 150.8,
       "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "angel"
+    },
+    {
+     "start_frame": 6682,
+     "shot": "full",
+     "camera": {
+      "x": 100.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 100.0,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "angel"
@@ -6660,14 +6925,14 @@
      "shot": "full",
      "camera": {
       "x": -80.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -80.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -6846,7 +7111,7 @@
    },
    "camera_frames": [
     7097,
-    7217
+    7195
    ],
    "shots": [
     {
@@ -6867,8 +7132,25 @@
      "subject": "man",
      "camera_frames": [
       7097,
-      7217
+      7195
      ]
+    },
+    {
+     "start_frame": 7195,
+     "shot": "medium",
+     "camera": {
+      "x": 43.2,
+      "y": 52.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 12.8,
+      "y": 52.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
     },
     {
      "start_frame": 7279,
@@ -7083,16 +7365,17 @@
     {
      "text": "Fishers of Men",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 7097,
      "exit_frame": 7183,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Matthew 4:19",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 7097,
      "exit_frame": 7183,
      "style": "subtitle",
@@ -7559,6 +7842,27 @@
      "subject": "jesus",
      "camera_frames": [
       7696,
+      7760
+     ]
+    },
+    {
+     "start_frame": 7760,
+     "shot": "tracking",
+     "camera": {
+      "x": -80.0,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -200.0,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus",
+     "camera_frames": [
+      7760,
       7761
      ]
     }
@@ -8012,7 +8316,7 @@
    },
    "camera_frames": [
     8128,
-    8248
+    8238
    ],
    "shots": [
     {
@@ -8033,20 +8337,41 @@
      "subject": "seeker",
      "camera_frames": [
       8128,
-      8248
+      8238
+     ]
+    },
+    {
+     "start_frame": 8238,
+     "shot": "tracking",
+     "camera": {
+      "x": -51.0,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -130.5,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus",
+     "camera_frames": [
+      8243,
+      8283
      ]
     },
     {
      "start_frame": 8333,
      "shot": "medium",
      "camera": {
-      "x": -426.8,
+      "x": -457.2,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -457.2,
+      "x": -426.8,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -8678,16 +9003,17 @@
     {
      "text": "The Sermon on the Mount",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 8128,
      "exit_frame": 8213,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Matthew 5:3",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 8128,
      "exit_frame": 8213,
      "style": "subtitle",
@@ -8833,14 +9159,14 @@
      "shot": "full",
      "camera": {
       "x": -20.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -20.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"
@@ -9397,14 +9723,14 @@
      "shot": "full",
      "camera": {
       "x": 300.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 300.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
@@ -10107,14 +10433,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"
@@ -10320,14 +10646,14 @@
      "shot": "full",
      "camera": {
       "x": 300.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 300.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
@@ -10802,16 +11128,17 @@
     {
      "text": "Moved with Compassion",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 9630,
      "exit_frame": 9716,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Mark 1:41",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 9630,
      "exit_frame": 9716,
      "style": "subtitle",
@@ -11283,22 +11610,39 @@
     "rays"
    ],
    "transition": "cut",
-   "shot": "close",
+   "shot": "medium",
    "camera": {
-    "x": 120.0,
-    "y": 108.0,
-    "zoom": 4.2,
+    "x": 25.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 120.0,
-    "y": 108.0,
-    "zoom": 4.368,
+    "x": -5.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 10158,
+     "shot": "medium",
+     "camera": {
+      "x": 25.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -5.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus"
+    },
+    {
+     "start_frame": 10378,
      "shot": "close",
      "camera": {
       "x": 120.0,
@@ -11715,6 +12059,23 @@
       "x": -95.2,
       "y": 150.8,
       "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 10669,
+     "shot": "full",
+     "camera": {
+      "x": -80.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -80.0,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"
@@ -12602,16 +12963,17 @@
     {
      "text": "To Seek and to Save",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 10727,
      "exit_frame": 10813,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Luke 19:10",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 10727,
      "exit_frame": 10813,
      "style": "subtitle",
@@ -13410,24 +13772,24 @@
      "subject": "man"
     },
     {
-     "start_frame": 11656,
+     "start_frame": 11594,
      "shot": "full",
      "camera": {
       "x": 40.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 40.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
     },
     {
-     "start_frame": 11866,
+     "start_frame": 11656,
      "shot": "medium",
      "camera": {
       "x": 55.2,
@@ -13439,6 +13801,23 @@
       "x": 24.8,
       "y": 150.8,
       "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 11866,
+     "shot": "full",
+     "camera": {
+      "x": 40.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 40.0,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -13726,48 +14105,65 @@
     "rays"
    ],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": -80.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -95.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -80.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -64.8,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 11958,
-     "shot": "full",
+     "shot": "medium",
      "camera": {
-      "x": -80.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": -95.2,
+      "y": 150.8,
+      "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -80.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": -64.8,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
     },
     {
      "start_frame": 12100,
+     "shot": "full",
+     "camera": {
+      "x": -80.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -80.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 12227,
      "shot": "medium",
      "camera": {
-      "x": -64.8,
+      "x": -95.2,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -95.2,
+      "x": -64.8,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -14194,16 +14590,17 @@
     {
      "text": "In Remembrance of Me",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 12271,
      "exit_frame": 12357,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Luke 22:19",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 12271,
      "exit_frame": 12357,
      "style": "subtitle",
@@ -15902,14 +16299,31 @@
      "shot": "full",
      "camera": {
       "x": -140.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -140.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 13607,
+     "shot": "medium",
+     "camera": {
+      "x": -124.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -155.2,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -16134,7 +16548,7 @@
    },
    "camera_frames": [
     13647,
-    13767
+    13735
    ],
    "shots": [
     {
@@ -16155,7 +16569,28 @@
      "subject": "jesus",
      "camera_frames": [
       13647,
-      13767
+      13735
+     ]
+    },
+    {
+     "start_frame": 13735,
+     "shot": "tracking",
+     "camera": {
+      "x": -320.0,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 140.0,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus",
+     "camera_frames": [
+      13735,
+      13876
      ]
     },
     {
@@ -16581,16 +17016,17 @@
     {
      "text": "It Is Finished",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 13647,
      "exit_frame": 13732,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "John 19:30",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 13647,
      "exit_frame": 13732,
      "style": "subtitle",
@@ -16868,14 +17304,14 @@
      "shot": "full",
      "camera": {
       "x": -260.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -260.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "mary"
@@ -17087,6 +17523,40 @@
     "zoom": 1.15,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 14517,
+     "shot": "pan",
+     "camera": {
+      "x": 100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     }
+    },
+    {
+     "start_frame": 14626,
+     "shot": "drift-in",
+     "camera": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.288,
+      "easing": "easeInOutCubic"
+     }
+    }
+   ],
    "characters": [],
    "props": [
     {
@@ -17225,6 +17695,23 @@
      },
      "subject": "cross",
      "focus": true
+    },
+    {
+     "start_frame": 14882,
+     "shot": "full",
+     "camera": {
+      "x": 220.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 220.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
     }
    ],
    "characters": [
@@ -17406,7 +17893,7 @@
    },
    "camera_frames": [
     14967,
-    15087
+    15082
    ],
    "shots": [
     {
@@ -17427,7 +17914,28 @@
      "subject": "woman",
      "camera_frames": [
       14967,
-      15087
+      15082
+     ]
+    },
+    {
+     "start_frame": 15082,
+     "shot": "tracking",
+     "camera": {
+      "x": -564.6,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -430.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      15082,
+      15182
      ]
     },
     {
@@ -17594,16 +18102,17 @@
     {
      "text": "He Is Risen",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 14967,
      "exit_frame": 15053,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Matthew 28:6",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 14967,
      "exit_frame": 15053,
      "style": "subtitle",
@@ -18565,22 +19074,39 @@
     "rays"
    ],
    "transition": "cut",
-   "shot": "close",
+   "shot": "medium",
    "camera": {
-    "x": -160.0,
-    "y": 125.5,
-    "zoom": 4.2,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -160.0,
-    "y": 125.5,
-    "zoom": 4.368,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 15867,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 15982,
      "shot": "close",
      "camera": {
       "x": -160.0,
@@ -18598,7 +19124,7 @@
      "focus": true
     },
     {
-     "start_frame": 16054,
+     "start_frame": 16127,
      "shot": "close",
      "camera": {
       "x": 160.0,
@@ -19089,14 +19615,14 @@
      "shot": "full",
      "camera": {
       "x": -100.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -100.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"
@@ -19297,7 +19823,7 @@
    },
    "camera_frames": [
     16471,
-    16591
+    16561
    ],
    "shots": [
     {
@@ -19318,22 +19844,39 @@
      "subject": "jesus",
      "camera_frames": [
       16471,
-      16591
+      16561
      ]
+    },
+    {
+     "start_frame": 16561,
+     "shot": "medium",
+     "camera": {
+      "x": 295.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 264.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jesus"
     },
     {
      "start_frame": 16691,
      "shot": "full",
      "camera": {
       "x": 280.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 280.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "jesus"
@@ -19771,16 +20314,17 @@
     {
      "text": "With You Always",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 16471,
      "exit_frame": 16557,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "Matthew 28:20",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 16471,
      "exit_frame": 16557,
      "style": "subtitle",
@@ -19894,23 +20438,6 @@
      },
      "subject": "jesus",
      "focus": true
-    },
-    {
-     "start_frame": 16862,
-     "shot": "full",
-     "camera": {
-      "x": -30.0,
-      "y": 98.0,
-      "zoom": 1.426,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": -30.0,
-      "y": 98.0,
-      "zoom": 1.426,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "man"
     }
    ],
    "characters": [
@@ -20690,7 +21217,65 @@
    },
    "camera_frames": [
     17195,
-    17315
+    17292
+   ],
+   "shots": [
+    {
+     "start_frame": 17195,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "angel",
+     "camera_frames": [
+      17195,
+      17292
+     ]
+    },
+    {
+     "start_frame": 17292,
+     "shot": "close",
+     "camera": {
+      "x": -200.0,
+      "y": 164.5,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -200.0,
+      "y": 164.5,
+      "zoom": 4.368,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "angel",
+     "focus": true
+    },
+    {
+     "start_frame": 17430,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "angel"
+    }
    ],
    "characters": [
     {
@@ -21341,18 +21926,35 @@
      "subject": "woman"
     },
     {
-     "start_frame": 17723,
+     "start_frame": 17584,
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 17666,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"

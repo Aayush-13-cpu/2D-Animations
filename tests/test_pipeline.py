@@ -111,7 +111,9 @@ class Pipeline(unittest.TestCase):
         for v, (m, board) in BUILT.items():
             with self.subTest(v):
                 runs = [(n["shot"], n["subject"]) for n in board]
-                self.assertGreater(len(board), len(m["scenes"]) if len(m["scenes"]) > 10 else 0)
+                if m["width"] > m["height"] and len(m["scenes"]) > 10:  # long videos are cut finer than one shot a beat
+                    self.assertGreater(len(board), len(m["scenes"]))
+                    self.assertLess(max(n["end"] - n["start"] for n in board), 12)
                 for a, b in zip(runs, runs[1:]):
                     if a == b and a[0] in ("close", "medium"):
                         self.fail(f"jump cut: {a}")

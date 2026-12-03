@@ -31,7 +31,7 @@
    },
    "camera_frames": [
     0,
-    120
+    94
    ],
    "shots": [
     {
@@ -52,8 +52,42 @@
      "subject": "master",
      "camera_frames": [
       0,
-      120
+      94
      ]
+    },
+    {
+     "start_frame": 94,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
+    },
+    {
+     "start_frame": 179,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
     },
     {
      "start_frame": 294,
@@ -183,16 +217,17 @@
     {
      "text": "Osho and the Zen Stories That Wake You Up",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 0,
      "exit_frame": 72,
      "style": "title",
-     "animation": "none"
+     "animation": "none",
+     "card": true
     },
     {
      "text": "Osho, The Book of Wisdom",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 0,
      "exit_frame": 72,
      "style": "subtitle",
@@ -331,6 +366,42 @@
     "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 396,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
+    },
+    {
+     "start_frame": 499,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
+    }
+   ],
    "characters": [
     {
      "id": "c01b02-c0-master",
@@ -530,6 +601,60 @@
     666,
     786
    ],
+   "shots": [
+    {
+     "start_frame": 666,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "camera_frames": [
+      666,
+      786
+     ]
+    },
+    {
+     "start_frame": 829,
+     "shot": "pan",
+     "camera": {
+      "x": -100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     }
+    },
+    {
+     "start_frame": 965,
+     "shot": "drift-in",
+     "camera": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.288,
+      "easing": "easeInOutCubic"
+     }
+    }
+   ],
    "characters": [],
    "props": [
     {
@@ -677,15 +802,15 @@
     "ripples"
    ],
    "transition": "cut",
-   "shot": "pan",
+   "shot": "drift-out",
    "camera": {
-    "x": -100.2,
+    "x": 0.0,
     "y": 30.0,
-    "zoom": 1.15,
+    "zoom": 1.288,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 100.2,
+    "x": 0.0,
     "y": 30.0,
     "zoom": 1.15,
     "easing": "easeInOutCubic"
@@ -765,7 +890,65 @@
    },
    "camera_frames": [
     1192,
-    1312
+    1287
+   ],
+   "shots": [
+    {
+     "start_frame": 1192,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 13.2,
+      "zoom": 1.141,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 9.5,
+      "zoom": 1.019,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "camera_frames": [
+      1192,
+      1287
+     ]
+    },
+    {
+     "start_frame": 1287,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
+    },
+    {
+     "start_frame": 1370,
+     "shot": "close",
+     "camera": {
+      "x": 0.0,
+      "y": 108.0,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 108.0,
+      "zoom": 4.368,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "focus": true
+    }
    ],
    "characters": [
     {
@@ -1427,16 +1610,17 @@
     {
      "text": "Is That So?",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 1192,
      "exit_frame": 1278,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A Zen story",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 1192,
      "exit_frame": 1278,
      "style": "subtitle",
@@ -1530,22 +1714,48 @@
    "sky": "dusk",
    "fx": [],
    "transition": "cut",
-   "shot": "close",
+   "shot": "push",
    "camera": {
     "x": -160.0,
-    "y": 125.5,
-    "zoom": 4.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": -160.0,
     "y": 125.5,
-    "zoom": 4.368,
+    "zoom": 4.2,
     "easing": "easeInOutCubic"
    },
+   "camera_frames": [
+    1640,
+    1674
+   ],
    "shots": [
     {
      "start_frame": 1539,
+     "shot": "push",
+     "camera": {
+      "x": -160.0,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -160.0,
+      "y": 125.5,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      1640,
+      1674
+     ],
+     "focus": true
+    },
+    {
+     "start_frame": 1674,
      "shot": "close",
      "camera": {
       "x": -160.0,
@@ -1898,6 +2108,47 @@
     1833,
     1953
    ],
+   "shots": [
+    {
+     "start_frame": 1833,
+     "shot": "establishing",
+     "camera": {
+      "x": -10.0,
+      "y": 13.2,
+      "zoom": 1.141,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -10.0,
+      "y": 9.5,
+      "zoom": 1.019,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "camera_frames": [
+      1833,
+      1953
+     ]
+    },
+    {
+     "start_frame": 1957,
+     "shot": "close",
+     "camera": {
+      "x": 140.0,
+      "y": 108.0,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 140.0,
+      "y": 108.0,
+      "zoom": 4.368,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "focus": true
+    }
+   ],
    "characters": [
     {
      "id": "c02b03-c1-master",
@@ -2163,22 +2414,39 @@
    "sky": "day",
    "fx": [],
    "transition": "cut",
-   "shot": "close",
+   "shot": "medium",
    "camera": {
-    "x": 40.0,
-    "y": 108.0,
-    "zoom": 4.2,
+    "x": -25.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 40.0,
-    "y": 108.0,
-    "zoom": 4.368,
+    "x": 5.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 2080,
+     "shot": "medium",
+     "camera": {
+      "x": -25.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 5.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "child"
+    },
+    {
+     "start_frame": 2167,
      "shot": "close",
      "camera": {
       "x": 40.0,
@@ -2492,7 +2760,72 @@
    },
    "camera_frames": [
     2356,
-    2476
+    2468
+   ],
+   "shots": [
+    {
+     "start_frame": 2356,
+     "shot": "establishing",
+     "camera": {
+      "x": -110.0,
+      "y": 13.2,
+      "zoom": 1.141,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -110.0,
+      "y": 9.5,
+      "zoom": 1.019,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "child",
+     "camera_frames": [
+      2356,
+      2468
+     ]
+    },
+    {
+     "start_frame": 2468,
+     "shot": "tracking",
+     "camera": {
+      "x": -464.3,
+      "y": 98.0,
+      "zoom": 1.306,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -110.0,
+      "y": 78.4,
+      "zoom": 1.306,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "camera_frames": [
+      2468,
+      2563
+     ]
+    },
+    {
+     "start_frame": 2563,
+     "shot": "tracking",
+     "camera": {
+      "x": -464.3,
+      "y": 98.0,
+      "zoom": 1.306,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -110.0,
+      "y": 78.4,
+      "zoom": 1.306,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "camera_frames": [
+      2563,
+      2638
+     ]
+    }
    ],
    "characters": [
     {
@@ -2963,7 +3296,65 @@
    },
    "camera_frames": [
     2898,
-    3018
+    2999
+   ],
+   "shots": [
+    {
+     "start_frame": 2898,
+     "shot": "establishing",
+     "camera": {
+      "x": 91.0,
+      "y": 13.2,
+      "zoom": 1.141,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 91.0,
+      "y": 9.5,
+      "zoom": 1.019,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "camera_frames": [
+      2898,
+      2999
+     ]
+    },
+    {
+     "start_frame": 2999,
+     "shot": "medium",
+     "camera": {
+      "x": 250.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 281.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "child"
+    },
+    {
+     "start_frame": 3064,
+     "shot": "close",
+     "camera": {
+      "x": 442.0,
+      "y": 236.6,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 442.0,
+      "y": 236.6,
+      "zoom": 4.368,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "child",
+     "focus": true
+    }
    ],
    "characters": [
     {
@@ -3287,33 +3678,58 @@
    "sky": "dawn",
    "fx": [],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "establishing",
    "camera": {
-    "x": -175.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 40.0,
+    "y": 13.2,
+    "zoom": 1.141,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -144.8,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 40.0,
+    "y": 9.5,
+    "zoom": 1.019,
     "easing": "easeInOutCubic"
    },
+   "camera_frames": [
+    3168,
+    3261
+   ],
    "shots": [
     {
      "start_frame": 3168,
-     "shot": "medium",
+     "shot": "establishing",
      "camera": {
-      "x": -175.2,
-      "y": 150.8,
-      "zoom": 1.9,
+      "x": 40.0,
+      "y": 13.2,
+      "zoom": 1.141,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -144.8,
-      "y": 150.8,
-      "zoom": 1.938,
+      "x": 40.0,
+      "y": 9.5,
+      "zoom": 1.019,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "camera_frames": [
+      3168,
+      3261
+     ]
+    },
+    {
+     "start_frame": 3261,
+     "shot": "full",
+     "camera": {
+      "x": -160.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -160.0,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "master"
@@ -3563,7 +3979,7 @@
    },
    "camera_frames": [
     3467,
-    3587
+    3555
    ],
    "shots": [
     {
@@ -3584,11 +4000,11 @@
      "subject": "monk",
      "camera_frames": [
       3467,
-      3587
+      3555
      ]
     },
     {
-     "start_frame": 3617,
+     "start_frame": 3555,
      "shot": "tracking",
      "camera": {
       "x": -185.0,
@@ -3604,7 +4020,7 @@
      },
      "subject": "monk",
      "camera_frames": [
-      3617,
+      3555,
       3690
      ]
     },
@@ -3842,16 +4258,17 @@
     {
      "text": "Two Monks and the River",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 3467,
      "exit_frame": 3552,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A Zen story",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 3467,
      "exit_frame": 3552,
      "style": "subtitle",
@@ -3978,7 +4395,51 @@
    },
    "camera_frames": [
     3873,
-    4053
+    4046
+   ],
+   "shots": [
+    {
+     "start_frame": 3855,
+     "shot": "tracking",
+     "camera": {
+      "x": -250.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 50.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "monk",
+     "camera_frames": [
+      3873,
+      4046
+     ]
+    },
+    {
+     "start_frame": 4046,
+     "shot": "tracking",
+     "camera": {
+      "x": -250.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 50.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "monk",
+     "camera_frames": [
+      4046,
+      4053
+     ]
+    }
    ],
    "characters": [
     {
@@ -4227,6 +4688,23 @@
       "easing": "easeInOutCubic"
      },
      "subject": "monk"
+    },
+    {
+     "start_frame": 4403,
+     "shot": "medium",
+     "camera": {
+      "x": -305.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -336.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
     }
    ],
    "characters": [
@@ -4892,6 +5370,67 @@
     4699,
     4819
    ],
+   "shots": [
+    {
+     "start_frame": 4699,
+     "shot": "establishing",
+     "camera": {
+      "x": -151.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -151.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      4699,
+      4819
+     ]
+    },
+    {
+     "start_frame": 4819,
+     "shot": "tracking",
+     "camera": {
+      "x": -221.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -151.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      4819,
+      4831
+     ]
+    },
+    {
+     "start_frame": 4894,
+     "shot": "medium",
+     "camera": {
+      "x": -205.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -236.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    }
+   ],
    "characters": [
     {
      "id": "c03b05-c0-seeker",
@@ -5114,19 +5653,63 @@
     "ripples"
    ],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "establishing",
    "camera": {
-    "x": -15.2,
-    "y": 120.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 0.0,
+    "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 15.2,
-    "y": 120.8,
-    "zoom": 1.938,
+    "x": 0.0,
+    "y": 0.0,
+    "zoom": 1.08,
     "easing": "easeInOutCubic"
    },
+   "camera_frames": [
+    5035,
+    5134
+   ],
+   "shots": [
+    {
+     "start_frame": 5035,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      5035,
+      5134
+     ]
+    },
+    {
+     "start_frame": 5134,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 120.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 120.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
+    }
+   ],
    "characters": [
     {
      "id": "c03b06-c0-seeker",
@@ -5306,7 +5889,64 @@
    },
    "camera_frames": [
     5326,
-    5446
+    5419
+   ],
+   "shots": [
+    {
+     "start_frame": 5326,
+     "shot": "establishing",
+     "camera": {
+      "x": -260.0,
+      "y": 13.2,
+      "zoom": 1.141,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -257.3,
+      "y": 9.5,
+      "zoom": 1.019,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "camera_frames": [
+      5326,
+      5419
+     ]
+    },
+    {
+     "start_frame": 5419,
+     "shot": "medium",
+     "camera": {
+      "x": -275.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -244.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
+    },
+    {
+     "start_frame": 5542,
+     "shot": "full",
+     "camera": {
+      "x": -260.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -260.0,
+      "y": 138.8,
+      "zoom": 1.766,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
+    }
    ],
    "characters": [
     {
@@ -5381,16 +6021,17 @@
     {
      "text": "The Finger Pointing at the Moon",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 5326,
      "exit_frame": 5412,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A Zen saying",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 5326,
      "exit_frame": 5412,
      "style": "subtitle",
@@ -5485,50 +6126,58 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "establishing",
    "camera": {
-    "x": -275.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": -10.0,
+    "y": 30.0,
+    "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -244.8,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": -10.0,
+    "y": 30.0,
+    "zoom": 1.08,
     "easing": "easeInOutCubic"
    },
+   "camera_frames": [
+    5632,
+    5743
+   ],
    "shots": [
     {
      "start_frame": 5632,
+     "shot": "establishing",
+     "camera": {
+      "x": -10.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -10.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      5632,
+      5743
+     ]
+    },
+    {
+     "start_frame": 5743,
      "shot": "medium",
      "camera": {
-      "x": -275.2,
+      "x": 255.2,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -244.8,
+      "x": 224.8,
       "y": 150.8,
       "zoom": 1.938,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "man"
-    },
-    {
-     "start_frame": 5774,
-     "shot": "full",
-     "camera": {
-      "x": -10.0,
-      "y": 110.0,
-      "zoom": 1.512,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": -10.0,
-      "y": 110.0,
-      "zoom": 1.512,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -6293,6 +6942,22 @@
      },
      "subject": "scroll",
      "focus": true
+    },
+    {
+     "start_frame": 6054,
+     "shot": "pan",
+     "camera": {
+      "x": -60.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 140.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     }
     }
    ],
    "characters": [],
@@ -6439,7 +7104,47 @@
    },
    "camera_frames": [
     6164,
-    6284
+    6271
+   ],
+   "shots": [
+    {
+     "start_frame": 6164,
+     "shot": "establishing",
+     "camera": {
+      "x": -360.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -310.6,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      6164,
+      6271
+     ]
+    },
+    {
+     "start_frame": 6271,
+     "shot": "full",
+     "camera": {
+      "x": -360.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -360.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
+    }
    ],
    "characters": [
     {
@@ -6577,6 +7282,42 @@
     "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 6333,
+     "shot": "medium",
+     "camera": {
+      "x": -344.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -375.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
+    },
+    {
+     "start_frame": 6485,
+     "shot": "full",
+     "camera": {
+      "x": -360.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -360.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
+    }
+   ],
    "characters": [
     {
      "id": "c04b05-c1-seeker",
@@ -6735,7 +7476,7 @@
    },
    "camera_frames": [
     6577,
-    6697
+    6679
    ],
    "shots": [
     {
@@ -6756,22 +7497,56 @@
      "subject": "man",
      "camera_frames": [
       6577,
-      6697
+      6679
      ]
+    },
+    {
+     "start_frame": 6679,
+     "shot": "medium",
+     "camera": {
+      "x": 125.9,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 95.6,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
     },
     {
      "start_frame": 6772,
      "shot": "full",
      "camera": {
       "x": 110.8,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 110.8,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 6884,
+     "shot": "medium",
+     "camera": {
+      "x": 125.9,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 95.6,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -6959,16 +7734,17 @@
     {
      "text": "The Stonecutter",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 6577,
      "exit_frame": 6662,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A Japanese folk tale \u00b7 Osho, The Book of Wisdom",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 6577,
      "exit_frame": 6662,
      "style": "subtitle",
@@ -7110,7 +7886,7 @@
    },
    "camera_frames": [
     6994,
-    7114
+    7092
    ],
    "shots": [
     {
@@ -7131,11 +7907,11 @@
      "subject": "man",
      "camera_frames": [
       6994,
-      7114
+      7092
      ]
     },
     {
-     "start_frame": 7153,
+     "start_frame": 7092,
      "shot": "tracking",
      "camera": {
       "x": -360.0,
@@ -8037,7 +8813,64 @@
    },
    "camera_frames": [
     7365,
-    7485
+    7481
+   ],
+   "shots": [
+    {
+     "start_frame": 7365,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      7365,
+      7481
+     ]
+    },
+    {
+     "start_frame": 7481,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 7558,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    }
    ],
    "characters": [
     {
@@ -8176,19 +9009,61 @@
    "sky": "storm",
    "fx": [],
    "transition": "cut",
-   "shot": "pan",
+   "shot": "establishing",
    "camera": {
-    "x": 100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0,
+    "y": 7.6,
+    "zoom": 1.12,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0,
+    "y": -0.0,
+    "zoom": 1.0,
     "easing": "easeInOutCubic"
    },
+   "camera_frames": [
+    7636,
+    7745
+   ],
+   "shots": [
+    {
+     "start_frame": 7636,
+     "shot": "establishing",
+     "camera": {
+      "x": 0,
+      "y": 7.6,
+      "zoom": 1.12,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0,
+      "y": -0.0,
+      "zoom": 1.0,
+      "easing": "easeInOutCubic"
+     },
+     "camera_frames": [
+      7636,
+      7745
+     ]
+    },
+    {
+     "start_frame": 7745,
+     "shot": "pan",
+     "camera": {
+      "x": -100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     }
+    }
+   ],
    "characters": [],
    "props": [
     {
@@ -8433,18 +9308,18 @@
      "subject": "man"
     },
     {
-     "start_frame": 8245,
+     "start_frame": 8198,
      "shot": "full",
      "camera": {
       "x": -260.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -260.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -8664,14 +9539,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "seeker"
@@ -8867,7 +9742,7 @@
    },
    "camera_frames": [
     8657,
-    8777
+    8756
    ],
    "shots": [
     {
@@ -8888,7 +9763,28 @@
      "subject": "samurai",
      "camera_frames": [
       8657,
-      8777
+      8756
+     ]
+    },
+    {
+     "start_frame": 8756,
+     "shot": "tracking",
+     "camera": {
+      "x": -10.0,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 65.0,
+      "y": 98.0,
+      "zoom": 1.426,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "samurai",
+     "camera_frames": [
+      8756,
+      8821
      ]
     },
     {
@@ -9194,16 +10090,17 @@
     {
      "text": "Heaven and Hell",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 8657,
      "exit_frame": 8743,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A Zen story",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 8657,
      "exit_frame": 8743,
      "style": "subtitle",
@@ -9312,7 +10209,7 @@
    },
    "camera_frames": [
     8987,
-    9068
+    9065
    ],
    "shots": [
     {
@@ -9333,23 +10230,23 @@
      "subject": "master",
      "camera_frames": [
       8987,
-      9068
+      9065
      ],
      "focus": true
     },
     {
-     "start_frame": 9113,
+     "start_frame": 9065,
      "shot": "full",
      "camera": {
       "x": 65.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 65.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "master"
@@ -10055,7 +10952,7 @@
      "subject": "samurai"
     },
     {
-     "start_frame": 9680,
+     "start_frame": 9830,
      "shot": "close",
      "camera": {
       "x": 240.0,
@@ -10472,7 +11369,7 @@
    },
    "camera_frames": [
     9952,
-    10072
+    10056
    ],
    "shots": [
     {
@@ -10493,22 +11390,39 @@
      "subject": "seeker",
      "camera_frames": [
       9952,
-      10072
+      10056
      ]
     },
     {
-     "start_frame": 10108,
+     "start_frame": 10056,
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
+    },
+    {
+     "start_frame": 10206,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "seeker"
@@ -10697,7 +11611,7 @@
    },
    "camera_frames": [
     10261,
-    10381
+    10360
    ],
    "shots": [
     {
@@ -10718,7 +11632,28 @@
      "subject": "nun",
      "camera_frames": [
       10261,
-      10381
+      10360
+     ]
+    },
+    {
+     "start_frame": 10360,
+     "shot": "tracking",
+     "camera": {
+      "x": -360.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 40.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "nun",
+     "camera_frames": [
+      10360,
+      10456
      ]
     },
     {
@@ -10864,16 +11799,17 @@
     {
      "text": "No Water, No Moon",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 10261,
      "exit_frame": 10347,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A Zen story \u00b7 Osho, No Water, No Moon",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 10261,
      "exit_frame": 10347,
      "style": "subtitle",
@@ -11154,6 +12090,40 @@
      },
      "subject": "bucket",
      "focus": true
+    },
+    {
+     "start_frame": 10903,
+     "shot": "full",
+     "camera": {
+      "x": 240.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 240.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "nun"
+    },
+    {
+     "start_frame": 11005,
+     "shot": "medium",
+     "camera": {
+      "x": 255.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 224.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "nun"
     }
    ],
    "characters": [
@@ -11398,14 +12368,31 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "nun"
+    },
+    {
+     "start_frame": 11295,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "nun"
@@ -11611,6 +12598,40 @@
      },
      "subject": "scroll",
      "focus": true
+    },
+    {
+     "start_frame": 11584,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
+    },
+    {
+     "start_frame": 11708,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
     }
    ],
    "characters": [
@@ -11826,7 +12847,7 @@
    },
    "camera_frames": [
     11797,
-    11917
+    11893
    ],
    "shots": [
     {
@@ -11847,22 +12868,22 @@
      "subject": "seeker",
      "camera_frames": [
       11797,
-      11917
+      11893
      ]
     },
     {
-     "start_frame": 11928,
+     "start_frame": 11893,
      "shot": "full",
      "camera": {
       "x": -5.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -5.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "y": 138.8,
+      "zoom": 1.766,
       "easing": "easeInOutCubic"
      },
      "subject": "seeker"
@@ -11995,16 +13016,17 @@
     {
      "text": "Why the Masters Tell Stories",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 11797,
      "exit_frame": 11882,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A reflection",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 11797,
      "exit_frame": 11882,
      "style": "subtitle",
@@ -12116,18 +13138,18 @@
      "subject": "man"
     },
     {
-     "start_frame": 12242,
+     "start_frame": 12176,
      "shot": "full",
      "camera": {
       "x": -260.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -260.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -12621,6 +13643,44 @@
     12709,
     12829
    ],
+   "shots": [
+    {
+     "start_frame": 12709,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "camera_frames": [
+      12709,
+      12829
+     ]
+    },
+    {
+     "start_frame": 13006,
+     "shot": "pan",
+     "camera": {
+      "x": -100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 100.2,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     }
+    }
+   ],
    "characters": [],
    "props": [
     {
@@ -12763,31 +13823,56 @@
    "sky": "night",
    "fx": [],
    "transition": "dip",
-   "shot": "medium",
+   "shot": "establishing",
    "camera": {
-    "x": -175.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 90.0,
+    "y": 30.0,
+    "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -144.8,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 90.0,
+    "y": 30.0,
+    "zoom": 1.08,
     "easing": "easeInOutCubic"
    },
+   "camera_frames": [
+    13093,
+    13199
+   ],
    "shots": [
     {
      "start_frame": 13093,
+     "shot": "establishing",
+     "camera": {
+      "x": 90.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 90.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      13093,
+      13199
+     ]
+    },
+    {
+     "start_frame": 13199,
      "shot": "medium",
      "camera": {
-      "x": -175.2,
+      "x": -144.8,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -144.8,
+      "x": -175.2,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -12795,24 +13880,7 @@
      "subject": "seeker"
     },
     {
-     "start_frame": 13199,
-     "shot": "full",
-     "camera": {
-      "x": -160.0,
-      "y": 110.0,
-      "zoom": 1.512,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": -160.0,
-      "y": 110.0,
-      "zoom": 1.512,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "seeker"
-    },
-    {
-     "start_frame": 13366,
+     "start_frame": 13315,
      "shot": "insert",
      "camera": {
       "x": 340.0,
@@ -12932,16 +14000,17 @@
     {
      "text": "A Meditation: The Sound of the Bell",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 13093,
      "exit_frame": 13179,
      "style": "title",
-     "animation": "fade"
+     "animation": "fade",
+     "card": true
     },
     {
      "text": "A meditation",
      "x": 960.0,
-     "y": 500,
+     "y": 640,
      "enter_frame": 13093,
      "exit_frame": 13179,
      "style": "subtitle",
@@ -13105,14 +14174,14 @@
      "shot": "full",
      "camera": {
       "x": -160.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": -160.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "seeker"
@@ -13561,14 +14630,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "seeker"
@@ -13982,7 +15051,48 @@
    },
    "camera_frames": [
     14507,
-    14627
+    14599
+   ],
+   "shots": [
+    {
+     "start_frame": 14507,
+     "shot": "establishing",
+     "camera": {
+      "x": -221.0,
+      "y": 0.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -221.0,
+      "y": 0.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      14507,
+      14599
+     ]
+    },
+    {
+     "start_frame": 14599,
+     "shot": "insert",
+     "camera": {
+      "x": -442.0,
+      "y": 195.5,
+      "zoom": 2.123,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -442.0,
+      "y": 195.5,
+      "zoom": 2.292,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "bell",
+     "focus": true
+    }
    ],
    "characters": [
     {
@@ -14272,6 +15382,47 @@
    "camera_frames": [
     14837,
     14957
+   ],
+   "shots": [
+    {
+     "start_frame": 14837,
+     "shot": "establishing",
+     "camera": {
+      "x": 90.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 90.0,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      14837,
+      14957
+     ]
+    },
+    {
+     "start_frame": 14958,
+     "shot": "insert",
+     "camera": {
+      "x": 340.0,
+      "y": 205.1,
+      "zoom": 2.316,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 340.0,
+      "y": 205.1,
+      "zoom": 2.501,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "bell",
+     "focus": true
+    }
    ],
    "characters": [
     {

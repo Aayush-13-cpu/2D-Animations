@@ -31,47 +31,7 @@
    },
    "camera_frames": [
     0,
-    64
-   ],
-   "shots": [
-    {
-     "start_frame": 0,
-     "shot": "establishing",
-     "camera": {
-      "x": 0.0,
-      "y": 7.6,
-      "zoom": 1.12,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": 0.0,
-      "y": -0.0,
-      "zoom": 1.0,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "jack",
-     "camera_frames": [
-      0,
-      64
-     ]
-    },
-    {
-     "start_frame": 64,
-     "shot": "full",
-     "camera": {
-      "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "jack"
-    }
+    120
    ],
    "characters": [
     {
@@ -112,11 +72,12 @@
     {
      "text": "Spring-Heeled Jack: The Victorian Monster Who Became the First Superhero",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 0,
      "exit_frame": 72,
      "style": "title",
-     "animation": "none"
+     "animation": "none",
+     "card": true
     },
     {
      "text": "London. February, eighteen thirty eight.",
@@ -303,7 +264,47 @@
    },
    "camera_frames": [
     270,
-    390
+    361
+   ],
+   "shots": [
+    {
+     "start_frame": 270,
+     "shot": "establishing",
+     "camera": {
+      "x": -150.0,
+      "y": 7.6,
+      "zoom": 1.12,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -150.0,
+      "y": -0.0,
+      "zoom": 1.0,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      270,
+      361
+     ]
+    },
+    {
+     "start_frame": 361,
+     "shot": "medium",
+     "camera": {
+      "x": 164.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 195.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    }
    ],
    "characters": [
     {
@@ -437,11 +438,12 @@
     {
      "text": "Cold Open",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 270,
      "exit_frame": 355,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "An eighteen year old girl named Jane",
@@ -937,14 +939,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 106.3,
+    "zoom": 1.484,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 106.3,
+    "zoom": 1.484,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -1351,14 +1353,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -1564,14 +1566,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -1894,14 +1896,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -2029,14 +2031,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -2132,11 +2134,12 @@
     {
      "text": "The Leaping Man",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 1559,
      "exit_frame": 1644,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "It started in the autumn of eighteen",
@@ -2228,14 +2231,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -2442,14 +2445,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -4260,7 +4263,7 @@
    },
    "camera_frames": [
     2999,
-    3119
+    3107
    ],
    "shots": [
     {
@@ -4281,8 +4284,25 @@
      "subject": "man",
      "camera_frames": [
       2999,
-      3119
+      3107
      ]
+    },
+    {
+     "start_frame": 3107,
+     "shot": "medium",
+     "camera": {
+      "x": -195.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -164.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
     },
     {
      "start_frame": 3211,
@@ -4938,11 +4958,12 @@
     {
      "text": "The Lord Mayor",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 2999,
      "exit_frame": 3085,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "On the ninth of January eighteen thirty",
@@ -5048,31 +5069,48 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "full",
    "camera": {
-    "x": -195.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -164.8,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 0.0,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 3383,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 115.4,
+      "zoom": 1.554,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 115.4,
+      "zoom": 1.554,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 3454,
      "shot": "medium",
      "camera": {
-      "x": -195.2,
+      "x": -164.8,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -164.8,
+      "x": -195.2,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -5084,14 +5122,31 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 115.4,
+      "zoom": 1.554,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 115.4,
+      "zoom": 1.554,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 3782,
+     "shot": "medium",
+     "camera": {
+      "x": -164.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -195.2,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -5448,17 +5503,17 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "full",
    "camera": {
-    "x": -164.8,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -195.2,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 0.0,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -6002,14 +6057,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -6254,14 +6309,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -6467,11 +6522,12 @@
     {
      "text": "The Night at Old Ford",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 4682,
      "exit_frame": 4768,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "Six weeks later came the most famous",
@@ -6827,14 +6883,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -7670,14 +7726,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -8084,14 +8140,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -9296,14 +9352,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -9586,7 +9642,7 @@
    },
    "camera_frames": [
     6639,
-    6759
+    6728
    ],
    "shots": [
     {
@@ -9607,20 +9663,37 @@
      "subject": "woman",
      "camera_frames": [
       6639,
-      6759
+      6728
      ]
+    },
+    {
+     "start_frame": 6728,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
     },
     {
      "start_frame": 6794,
      "shot": "medium",
      "camera": {
-      "x": -275.2,
+      "x": -244.8,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -244.8,
+      "x": -275.2,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -9731,11 +9804,12 @@
     {
      "text": "Green Dragon Alley",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 6639,
      "exit_frame": 6725,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "Days later, a few miles away in",
@@ -9871,14 +9945,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "subject": "jack"
@@ -10188,14 +10262,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -10421,14 +10495,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -10814,11 +10888,12 @@
     {
      "text": "Who Was He",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 7783,
      "exit_frame": 7868,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "So who was Spring-heeled Jack?",
@@ -11325,14 +11400,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 115.4,
+    "zoom": 1.554,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -11671,42 +11746,6 @@
     "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
-   "shots": [
-    {
-     "start_frame": 8210,
-     "shot": "medium",
-     "camera": {
-      "x": -164.8,
-      "y": 150.8,
-      "zoom": 1.9,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": -195.2,
-      "y": 150.8,
-      "zoom": 1.938,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "man"
-    },
-    {
-     "start_frame": 8311,
-     "shot": "full",
-     "camera": {
-      "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "man"
-    }
-   ],
    "characters": [
     {
      "id": "c07b05-crowd0-0",
@@ -12134,31 +12173,48 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "full",
    "camera": {
-    "x": -275.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -244.8,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 8383,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 8474,
      "shot": "medium",
      "camera": {
-      "x": -275.2,
+      "x": -244.8,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -244.8,
+      "x": -275.2,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
@@ -12170,14 +12226,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -12487,14 +12543,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -12649,14 +12705,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -13504,7 +13560,68 @@
    },
    "camera_frames": [
     9353,
-    9473
+    9448
+   ],
+   "shots": [
+    {
+     "start_frame": 9353,
+     "shot": "establishing",
+     "camera": {
+      "x": -86.2,
+      "y": 7.6,
+      "zoom": 1.12,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -86.2,
+      "y": -0.0,
+      "zoom": 1.0,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      9353,
+      9448
+     ]
+    },
+    {
+     "start_frame": 9448,
+     "shot": "tracking",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -172.5,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      9462,
+      9502
+     ]
+    },
+    {
+     "start_frame": 9556,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 124.2,
+      "zoom": 1.628,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 124.2,
+      "zoom": 1.628,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
    ],
    "characters": [
     {
@@ -13553,11 +13670,12 @@
     {
      "text": "The Return",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 9353,
      "exit_frame": 9438,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "Over the next decades,",
@@ -13616,19 +13734,55 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 9615,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 9683,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 124.2,
+      "zoom": 1.628,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 124.2,
+      "zoom": 1.628,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c08b02-c0-jack",
@@ -13756,14 +13910,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "subject": "jack"
@@ -13898,14 +14052,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "subject": "jack"
@@ -14229,14 +14383,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -14365,14 +14519,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -14536,14 +14690,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -14617,6 +14771,44 @@
    "camera_frames": [
     10736,
     10856
+   ],
+   "shots": [
+    {
+     "start_frame": 10736,
+     "shot": "establishing",
+     "camera": {
+      "x": -330.0,
+      "y": 30.0,
+      "zoom": 1.21,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -310.6,
+      "y": 30.0,
+      "zoom": 1.08,
+      "easing": "easeInOutCubic"
+     },
+     "camera_frames": [
+      10736,
+      10856
+     ]
+    },
+    {
+     "start_frame": 10961,
+     "shot": "pan",
+     "camera": {
+      "x": -229.8,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -364.7,
+      "y": 30.0,
+      "zoom": 1.15,
+      "easing": "easeInOutCubic"
+     }
+    }
    ],
    "characters": [
     {
@@ -15028,11 +15220,12 @@
     {
      "text": "The Monster Becomes a Hero",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 10736,
      "exit_frame": 10821,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "Penny dreadfuls were cheap illustrated serials sold",
@@ -15442,14 +15635,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "shots": [
@@ -15458,14 +15651,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "subject": "jack"
@@ -15619,14 +15812,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -15727,14 +15920,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -15851,14 +16044,31 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "y": 148.5,
+      "zoom": 1.872,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 11723,
+     "shot": "medium",
+     "camera": {
+      "x": 275.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 244.8,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "man"
@@ -16081,17 +16291,17 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "full",
    "camera": {
-    "x": -15.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 15.2,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -16148,17 +16358,17 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -16214,17 +16424,17 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "full",
    "camera": {
-    "x": -15.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 15.2,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -16342,17 +16552,17 @@
     "mist"
    ],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -16423,17 +16633,17 @@
     "mist"
    ],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "full",
    "camera": {
-    "x": -15.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 15.2,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": 0.0,
+    "y": 148.5,
+    "zoom": 1.872,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -16493,33 +16703,33 @@
     "mist"
    ],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 12242,
-     "shot": "full",
+     "shot": "medium",
      "camera": {
-      "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
      "subject": "herojack"
@@ -17121,11 +17331,12 @@
     {
      "text": "The Last Leap",
      "x": 960.0,
-     "y": 400,
+     "y": 540,
      "enter_frame": 12465,
      "exit_frame": 12551,
      "style": "title",
-     "animation": "slam"
+     "animation": "slam",
+     "card": true
     },
     {
      "text": "Most books say the last sighting came",
@@ -17187,14 +17398,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "shots": [
@@ -17203,20 +17414,20 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "subject": "jack"
     },
     {
-     "start_frame": 12826,
+     "start_frame": 12759,
      "shot": "medium",
      "camera": {
       "x": -15.2,
@@ -17228,6 +17439,23 @@
       "x": 15.2,
       "y": 150.8,
       "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 12826,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 124.2,
+      "zoom": 1.628,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "subject": "jack"
@@ -17785,14 +18013,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -18028,14 +18256,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -18408,14 +18636,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "shots": [
@@ -18424,14 +18652,14 @@
      "shot": "full",
      "camera": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
       "x": 0.0,
-      "y": 80.0,
-      "zoom": 1.315,
+      "y": 124.2,
+      "zoom": 1.628,
       "easing": "easeInOutCubic"
      },
      "subject": "jack"
@@ -18627,14 +18855,14 @@
    "shot": "full",
    "camera": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "y": 124.2,
+    "zoom": 1.628,
     "easing": "easeInOutCubic"
    },
    "characters": [

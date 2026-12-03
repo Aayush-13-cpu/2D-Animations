@@ -7,8 +7,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 0.0,
-   "end": 6.1,
-   "say": "He fed thousands, calmed storms, and raised the dead.",
+   "end": 3.23,
+   "say": "He fed thousands, calmed",
    "id": "c01b01",
    "place": "hills/dusk",
    "cast": [
@@ -23,10 +23,27 @@
    "shot": "medium",
    "why": "man acts: on the action",
    "subject": "man",
+   "start": 3.23,
+   "end": 6.1,
+   "say": "storms, and raised the dead.",
+   "id": "c01b01.2",
+   "place": "hills/dusk",
+   "cast": [
+    "man",
+    "man",
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "man acts: on the action (size changed: no jump cut)",
+   "subject": "man",
    "start": 6.1,
    "end": 10.77,
    "say": "But the one thing his disciples asked him to teach them was how to pray.",
-   "id": "c01b01.2",
+   "id": "c01b01.3",
    "place": "hills/dusk",
    "cast": [
     "man",
@@ -101,8 +118,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 27.03,
-   "end": 33.97,
-   "say": "So find a quiet place, and breathe slowly. You do not need the right words tonight. You only need to come.",
+   "end": 30.17,
+   "say": "So find a quiet place, and breathe slowly.",
    "id": "c01b04",
    "place": "field/night",
    "cast": [
@@ -114,12 +131,29 @@
    "transition": "cut"
   },
   {
-   "shot": "medium",
-   "why": "jesus acts: on the action",
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "man",
+   "start": 30.17,
+   "end": 33.97,
+   "say": "You do not need the right words tonight. You only need to come.",
+   "id": "c01b04.2",
+   "place": "field/night",
+   "cast": [
+    "man"
+   ],
+   "props": [
+    "lamp"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "establishing",
+   "why": "new place: show where we are",
    "subject": "jesus",
    "start": 33.97,
-   "end": 38.8,
-   "say": "In Capernaum the day had been long.",
+   "end": 36.97,
+   "say": "In Capernaum",
    "id": "c02b01",
    "place": "city/dusk",
    "cast": [
@@ -131,12 +165,12 @@
    "transition": "dip"
   },
   {
-   "shot": "full",
-   "why": "jesus acts: on the action (size changed: no jump cut)",
+   "shot": "medium",
+   "why": "jesus acts: on the action",
    "subject": "jesus",
-   "start": 38.8,
+   "start": 36.97,
    "end": 44.67,
-   "say": "At evening the whole city was gathered together at the door, and he healed many that were sick.",
+   "say": "the day had been long. At evening the whole city was gathered together at the door, and he healed many that were sick.",
    "id": "c02b01.2",
    "place": "city/dusk",
    "cast": [
@@ -216,8 +250,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 62.4,
-   "end": 69.63,
-   "say": "Simon and the others followed after him, and when they had found him, they said unto him: All men seek for thee.",
+   "end": 64.97,
+   "say": "Simon and the others followed after him,",
    "id": "c02b04",
    "place": "hills/day",
    "cast": [
@@ -230,8 +264,42 @@
   },
   {
    "shot": "tracking",
-   "why": "jesus walks: follow the move",
-   "subject": "jesus",
+   "why": "man walks: follow the move",
+   "subject": "man",
+   "start": 64.97,
+   "end": 67.63,
+   "say": "and when they had found him, they said unto him:",
+   "id": "c02b04.2",
+   "place": "hills/day",
+   "cast": [
+    "man",
+    "man",
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "man speaks: on the speaker",
+   "subject": "man",
+   "start": 67.63,
+   "end": 69.63,
+   "say": "All men seek for thee.",
+   "id": "c02b04.3",
+   "place": "hills/day",
+   "cast": [
+    "man",
+    "man",
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "establishing",
+   "why": "new place: show where we are",
+   "subject": "man",
    "start": 69.63,
    "end": 73.97,
    "say": "He was ready for them. Prayer was not his escape from the work.",
@@ -267,9 +335,26 @@
    "why": "woman acts: on the action",
    "subject": "woman",
    "start": 76.97,
-   "end": 85.1,
-   "say": "So tomorrow morning, before your phone, and before the noise of the day, give him the first quiet moment. He will meet you there.",
+   "end": 79.13,
+   "say": "So tomorrow morning, before your phone,",
    "id": "c02b06",
+   "place": "field/dawn",
+   "cast": [
+    "woman"
+   ],
+   "props": [
+    "tree"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "woman acts: on the action (size changed: no jump cut)",
+   "subject": "woman",
+   "start": 79.13,
+   "end": 85.1,
+   "say": "and before the noise of the day, give him the first quiet moment. He will meet you there.",
+   "id": "c02b06.2",
    "place": "field/dawn",
    "cast": [
     "woman"
@@ -284,8 +369,8 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 85.1,
-   "end": 94.73,
-   "say": "There was a choice to be made: the twelve men who would carry his message to the world. He did not make it alone.",
+   "end": 89.87,
+   "say": "There was a choice to be made: the twelve men",
    "id": "c03b01",
    "place": "mountain/dusk",
    "cast": [
@@ -293,6 +378,21 @@
    ],
    "props": [],
    "transition": "dip"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jesus",
+   "start": 89.87,
+   "end": 94.73,
+   "say": "who would carry his message to the world. He did not make it alone.",
+   "id": "c03b01.2",
+   "place": "mountain/dusk",
+   "cast": [
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
   },
   {
    "shot": "tracking",
@@ -329,8 +429,8 @@
    "why": "jesus acts: on the action (size changed: no jump cut)",
    "subject": "jesus",
    "start": 103.0,
-   "end": 105.83,
-   "say": "Hour after hour, under the stars,",
+   "end": 109.93,
+   "say": "Hour after hour, under the stars, the Son of God talked with his Father about the people he loved.",
    "id": "c03b03",
    "place": "mountain/night",
    "cast": [
@@ -343,24 +443,7 @@
   },
   {
    "shot": "medium",
-   "why": "the people in the scene, held still (size changed: no jump cut)",
-   "subject": "jesus",
-   "start": 105.83,
-   "end": 109.93,
-   "say": "the Son of God talked with his Father about the people he loved.",
-   "id": "c03b03.2",
-   "place": "mountain/night",
-   "cast": [
-    "jesus"
-   ],
-   "props": [
-    "fire"
-   ],
-   "transition": "cut"
-  },
-  {
-   "shot": "full",
-   "why": "jesus acts: on the action (size changed: no jump cut)",
+   "why": "jesus acts: on the action",
    "subject": "jesus",
    "start": 109.93,
    "end": 113.47,
@@ -378,24 +461,9 @@
    "why": "jesus speaks: on the speaker",
    "subject": "jesus",
    "start": 113.47,
-   "end": 115.77,
-   "say": "and of them he chose twelve.",
-   "id": "c03b04.2",
-   "place": "mountain/dawn",
-   "cast": [
-    "jesus"
-   ],
-   "props": [],
-   "transition": "cut"
-  },
-  {
-   "shot": "full",
-   "why": "the people in the scene, held still",
-   "subject": "jesus",
-   "start": 115.77,
    "end": 119.73,
-   "say": "Even Judas, he chose after a night of prayer.",
-   "id": "c03b04.3",
+   "say": "and of them he chose twelve. Even Judas, he chose after a night of prayer.",
+   "id": "c03b04.2",
    "place": "mountain/dawn",
    "cast": [
     "jesus"
@@ -457,8 +525,8 @@
    "why": "jesus speaks: on the speaker",
    "subject": "jesus",
    "start": 133.13,
-   "end": 140.17,
-   "say": "But thou, when thou prayest, enter into thy closet, and pray to thy Father which is in secret.",
+   "end": 136.7,
+   "say": "But thou, when thou prayest, enter into thy closet,",
    "id": "c04b01.2",
    "place": "hills/day",
    "cast": [
@@ -470,6 +538,21 @@
   {
    "shot": "full",
    "why": "jesus speaks: on the speaker (size changed: no jump cut)",
+   "subject": "jesus",
+   "start": 136.7,
+   "end": 140.17,
+   "say": "and pray to thy Father which is in secret.",
+   "id": "c04b01.3",
+   "place": "hills/day",
+   "cast": [
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "jesus speaks: on the speaker",
    "subject": "jesus",
    "start": 140.17,
    "end": 144.73,
@@ -483,8 +566,8 @@
    "transition": "cut"
   },
   {
-   "shot": "close",
-   "why": "jesus speaks: on the speaker",
+   "shot": "full",
+   "why": "jesus speaks: on the speaker (size changed: no jump cut)",
    "subject": "jesus",
    "start": 144.73,
    "end": 147.87,
@@ -498,12 +581,12 @@
    "transition": "cut"
   },
   {
-   "shot": "reaction",
-   "why": "woman listens to jesus",
-   "subject": "woman",
+   "shot": "close",
+   "why": "jesus speaks: on the speaker",
+   "subject": "jesus",
    "start": 147.87,
-   "end": 153.17,
-   "say": "Our Father which art in heaven, Hallowed be thy name. Thy kingdom come.",
+   "end": 151.5,
+   "say": "Our Father which art in heaven, Hallowed be thy name.",
    "id": "c04b03",
    "place": "hills/night",
    "cast": [
@@ -515,12 +598,12 @@
    "transition": "cut"
   },
   {
-   "shot": "close",
-   "why": "jesus speaks: on the speaker",
-   "subject": "jesus",
-   "start": 153.17,
+   "shot": "reaction",
+   "why": "woman listens to jesus",
+   "subject": "woman",
+   "start": 151.5,
    "end": 157.0,
-   "say": "Thy will be done in earth, as it is in heaven.",
+   "say": "Thy kingdom come. Thy will be done in earth, as it is in heaven.",
    "id": "c04b03.2",
    "place": "hills/night",
    "cast": [
@@ -614,13 +697,31 @@
    "transition": "cut"
   },
   {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "woman",
+   "start": 176.73,
+   "end": 179.37,
+   "say": "Every line is a door: to his name,",
+   "id": "c04b08.2",
+   "place": "hills/night",
+   "cast": [
+    "woman"
+   ],
+   "props": [
+    "lamp",
+    "bread"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "insert",
    "why": "the words name the bread: cut in on it",
    "subject": "bread",
-   "start": 176.73,
+   "start": 179.37,
    "end": 182.63,
-   "say": "Every line is a door: to his name, his will, his bread, his mercy, and his protection.",
-   "id": "c04b08.2",
+   "say": "his will, his bread, his mercy, and his protection.",
+   "id": "c04b08.3",
    "place": "hills/night",
    "cast": [
     "woman"
@@ -636,8 +737,8 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 182.63,
-   "end": 189.0,
-   "say": "Five thousand men, and only five loaves and two fishes.",
+   "end": 185.67,
+   "say": "Five thousand men,",
    "id": "c05b01",
    "place": "field/day",
    "cast": [
@@ -653,10 +754,28 @@
    "shot": "insert",
    "why": "the words name the bread: cut in on it",
    "subject": "bread",
+   "start": 185.67,
+   "end": 189.0,
+   "say": "and only five loaves and two fishes.",
+   "id": "c05b01.2",
+   "place": "field/day",
+   "cast": [
+    "jesus"
+   ],
+   "props": [
+    "basket",
+    "bread"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jesus acts: on the action",
+   "subject": "jesus",
    "start": 189.0,
    "end": 193.1,
    "say": "And he looked up to heaven, and blessed, and brake the loaves.",
-   "id": "c05b01.2",
+   "id": "c05b01.3",
    "place": "field/day",
    "cast": [
     "jesus"
@@ -689,9 +808,43 @@
    "why": "the people in the scene, held still",
    "subject": "child",
    "start": 196.3,
-   "end": 206.27,
-   "say": "I thank thee, O Father, Lord of heaven and earth, that thou hast hid these things from the wise and prudent, and hast revealed them unto babes.",
+   "end": 199.73,
+   "say": "I thank thee, O Father, Lord of heaven and earth,",
    "id": "c05b02.2",
+   "place": "hills/dawn",
+   "cast": [
+    "child",
+    "child",
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "child",
+   "start": 199.73,
+   "end": 203.57,
+   "say": "that thou hast hid these things from the wise and prudent,",
+   "id": "c05b02.3",
+   "place": "hills/dawn",
+   "cast": [
+    "child",
+    "child",
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "child",
+   "start": 203.57,
+   "end": 206.27,
+   "say": "and hast revealed them unto babes.",
+   "id": "c05b02.4",
    "place": "hills/dawn",
    "cast": [
     "child",
@@ -706,9 +859,27 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 206.27,
-   "end": 213.13,
-   "say": "At the tomb of his friend Lazarus, before anything had changed, Jesus lifted up his eyes, and said:",
+   "end": 209.37,
+   "say": "At the tomb of his friend Lazarus, before anything had",
    "id": "c05b03",
+   "place": "garden/dusk",
+   "cast": [
+    "woman",
+    "jesus"
+   ],
+   "props": [
+    "tomb"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jesus acts: on the action",
+   "subject": "jesus",
+   "start": 209.37,
+   "end": 213.13,
+   "say": "changed, Jesus lifted up his eyes, and said:",
+   "id": "c05b03.2",
    "place": "garden/dusk",
    "cast": [
     "woman",
@@ -726,7 +897,7 @@
    "start": 213.13,
    "end": 216.97,
    "say": "Father, I thank thee that thou hast heard me.",
-   "id": "c05b03.2",
+   "id": "c05b03.3",
    "place": "garden/dusk",
    "cast": [
     "woman",
@@ -742,9 +913,27 @@
    "why": "man listens to jesus",
    "subject": "man",
    "start": 216.97,
-   "end": 224.43,
-   "say": "And I knew that thou hearest me always. Then he cried with a loud voice: Lazarus, come forth.",
+   "end": 220.17,
+   "say": "And I knew that thou hearest me always.",
    "id": "c05b04",
+   "place": "garden/night",
+   "cast": [
+    "man",
+    "jesus"
+   ],
+   "props": [
+    "tomb"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "push",
+   "why": "emotional beat on man: move in on the word",
+   "subject": "man",
+   "start": 220.17,
+   "end": 224.43,
+   "say": "Then he cried with a loud voice: Lazarus, come forth.",
+   "id": "c05b04.2",
    "place": "garden/night",
    "cast": [
     "man",
@@ -826,8 +1015,8 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 238.8,
-   "end": 245.13,
-   "say": "On his last night, Jesus looked at Peter, the boldest of them all,",
+   "end": 241.73,
+   "say": "On his last night,",
    "id": "c06b01",
    "place": "city/night",
    "cast": [
@@ -841,12 +1030,30 @@
   },
   {
    "shot": "medium",
+   "why": "jesus acts: on the action",
+   "subject": "jesus",
+   "start": 241.73,
+   "end": 245.13,
+   "say": "Jesus looked at Peter, the boldest of them all,",
+   "id": "c06b01.2",
+   "place": "city/night",
+   "cast": [
+    "man",
+    "jesus"
+   ],
+   "props": [
+    "table"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
    "why": "man acts: on the action",
    "subject": "man",
    "start": 245.13,
    "end": 248.43,
    "say": "and saw what was coming before Peter could.",
-   "id": "c06b01.2",
+   "id": "c06b01.3",
    "place": "city/night",
    "cast": [
     "man",
@@ -944,13 +1151,31 @@
    "transition": "cut"
   },
   {
+   "shot": "medium",
+   "why": "man acts: on the action",
+   "subject": "man",
+   "start": 270.87,
+   "end": 273.37,
+   "say": "Days later, by the sea, Peter said:",
+   "id": "c06b04.2",
+   "place": "sea/dawn",
+   "cast": [
+    "man",
+    "jesus"
+   ],
+   "props": [
+    "fire"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "close",
    "why": "man speaks: on the speaker",
    "subject": "man",
-   "start": 270.87,
+   "start": 273.37,
    "end": 277.53,
-   "say": "Days later, by the sea, Peter said: Lord, thou knowest all things; thou knowest that I love thee.",
-   "id": "c06b04.2",
+   "say": "Lord, thou knowest all things; thou knowest that I love thee.",
+   "id": "c06b04.3",
    "place": "sea/dawn",
    "cast": [
     "man",
@@ -1000,8 +1225,8 @@
    "why": "new place: show where we are",
    "subject": "child",
    "start": 286.93,
-   "end": 293.17,
-   "say": "Then were there brought unto him little children, that he should put his hands on them,",
+   "end": 289.93,
+   "say": "Then were there brought unto",
    "id": "c07b01",
    "place": "hills/day",
    "cast": [
@@ -1015,12 +1240,30 @@
   },
   {
    "shot": "medium",
+   "why": "child acts: on the action",
+   "subject": "child",
+   "start": 289.93,
+   "end": 293.17,
+   "say": "him little children, that he should put his hands on them,",
+   "id": "c07b01.2",
+   "place": "hills/day",
+   "cast": [
+    "child",
+    "child",
+    "man",
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
    "why": "man acts: on the action",
    "subject": "man",
    "start": 293.17,
    "end": 296.53,
    "say": "and pray: and the disciples rebuked them.",
-   "id": "c07b01.2",
+   "id": "c07b01.3",
    "place": "hills/day",
    "cast": [
     "child",
@@ -1038,7 +1281,7 @@
    "start": 296.53,
    "end": 301.1,
    "say": "A teacher this important had no time for children, they thought.",
-   "id": "c07b01.3",
+   "id": "c07b01.4",
    "place": "hills/day",
    "cast": [
     "child",
@@ -1070,9 +1313,25 @@
    "why": "jesus speaks: on the speaker",
    "subject": "jesus",
    "start": 305.07,
-   "end": 312.27,
-   "say": "Suffer the little children to come unto me, and forbid them not: for of such is the kingdom of God.",
+   "end": 307.2,
+   "say": "Suffer the little children to come unto me,",
    "id": "c07b02.2",
+   "place": "hills/day",
+   "cast": [
+    "child",
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "reaction",
+   "why": "child listens to jesus",
+   "subject": "child",
+   "start": 307.2,
+   "end": 312.27,
+   "say": "and forbid them not: for of such is the kingdom of God.",
+   "id": "c07b02.3",
    "place": "hills/day",
    "cast": [
     "child",
@@ -1137,8 +1396,8 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 322.3,
-   "end": 329.83,
-   "say": "On the night he was betrayed, Jesus led his friends into a garden called Gethsemane.",
+   "end": 326.1,
+   "say": "On the night he was betrayed,",
    "id": "c08b01",
    "place": "garden/night",
    "cast": [
@@ -1155,10 +1414,29 @@
    "shot": "tracking",
    "why": "jesus walks: follow the move",
    "subject": "jesus",
+   "start": 326.1,
+   "end": 329.83,
+   "say": "Jesus led his friends into a garden called Gethsemane.",
+   "id": "c08b01.2",
+   "place": "garden/night",
+   "cast": [
+    "man",
+    "man",
+    "jesus"
+   ],
+   "props": [
+    "tree"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "tracking",
+   "why": "jesus walks: follow the move",
+   "subject": "jesus",
    "start": 329.83,
    "end": 333.73,
    "say": "My soul is exceeding sorrowful, even unto death:",
-   "id": "c08b01.2",
+   "id": "c08b01.3",
    "place": "garden/night",
    "cast": [
     "man",
@@ -1177,7 +1455,7 @@
    "start": 333.73,
    "end": 336.03,
    "say": "tarry ye here, and watch with me.",
-   "id": "c08b01.3",
+   "id": "c08b01.4",
    "place": "garden/night",
    "cast": [
     "man",
@@ -1292,9 +1570,24 @@
    "why": "jesus speaks: on the speaker",
    "subject": "jesus",
    "start": 364.63,
-   "end": 372.73,
-   "say": "Then a second time: O my Father, if this cup may not pass away from me, except I drink it, thy will be done.",
+   "end": 369.57,
+   "say": "Then a second time: O my Father, if this cup may not pass away from me,",
    "id": "c08b06",
+   "place": "garden/night",
+   "cast": [
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "jesus speaks: on the speaker (size changed: no jump cut)",
+   "subject": "jesus",
+   "start": 369.57,
+   "end": 372.73,
+   "say": "except I drink it, thy will be done.",
+   "id": "c08b06.2",
    "place": "garden/night",
    "cast": [
     "jesus"
@@ -1307,8 +1600,8 @@
    "why": "jesus acts: on the action",
    "subject": "jesus",
    "start": 372.73,
-   "end": 379.77,
-   "say": "He told the Father exactly what he wanted, and then he trusted him with the answer. You are allowed to pray both:",
+   "end": 378.03,
+   "say": "He told the Father exactly what he wanted, and then he trusted him with the answer.",
    "id": "c08b07",
    "place": "garden/dawn",
    "cast": [
@@ -1323,9 +1616,9 @@
    "shot": "close",
    "why": "jesus speaks: on the speaker",
    "subject": "jesus",
-   "start": 379.77,
+   "start": 378.03,
    "end": 382.9,
-   "say": "here is what I want, and thy will be done.",
+   "say": "You are allowed to pray both: here is what I want, and thy will be done.",
    "id": "c08b07.2",
    "place": "garden/dawn",
    "cast": [
@@ -1341,8 +1634,8 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 382.9,
-   "end": 389.83,
-   "say": "Mark kept the very word Jesus used in the garden, in his own language:",
+   "end": 385.83,
+   "say": "Mark kept the very",
    "id": "c09b01",
    "place": "garden/night",
    "cast": [
@@ -1352,13 +1645,28 @@
    "transition": "dip"
   },
   {
+   "shot": "medium",
+   "why": "jesus acts: on the action",
+   "subject": "jesus",
+   "start": 385.83,
+   "end": 389.83,
+   "say": "word Jesus used in the garden, in his own language:",
+   "id": "c09b01.2",
+   "place": "garden/night",
+   "cast": [
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
    "shot": "close",
    "why": "jesus speaks: on the speaker",
    "subject": "jesus",
    "start": 389.83,
    "end": 393.0,
    "say": "Abba, Father, all things are possible unto thee;",
-   "id": "c09b01.2",
+   "id": "c09b01.3",
    "place": "garden/night",
    "cast": [
     "jesus"
@@ -1373,7 +1681,7 @@
    "start": 393.0,
    "end": 398.6,
    "say": "take away this cup from me: nevertheless not what I will, but what thou wilt.",
-   "id": "c09b01.3",
+   "id": "c09b01.4",
    "place": "garden/night",
    "cast": [
     "jesus"
@@ -1402,25 +1710,9 @@
    "why": "elder acts: on the action",
    "subject": "elder",
    "start": 401.73,
-   "end": 404.33,
-   "say": "Not a title for a distant king,",
-   "id": "c09b02.2",
-   "place": "garden/night",
-   "cast": [
-    "elder",
-    "child"
-   ],
-   "props": [],
-   "transition": "cut"
-  },
-  {
-   "shot": "full",
-   "why": "elder acts: on the action (size changed: no jump cut)",
-   "subject": "elder",
-   "start": 404.33,
    "end": 408.6,
-   "say": "but the first word a little one learns for the father who holds him.",
-   "id": "c09b02.3",
+   "say": "Not a title for a distant king, but the first word a little one learns for the father who holds him.",
+   "id": "c09b02.2",
    "place": "garden/night",
    "cast": [
     "elder",
@@ -1434,8 +1726,8 @@
    "why": "new place: show where we are",
    "subject": "woman",
    "start": 408.6,
-   "end": 415.0,
-   "say": "And Paul wrote that we have received the Spirit of adoption, whereby we cry, Abba, Father.",
+   "end": 412.2,
+   "say": "And Paul wrote that we have received the Spirit of adoption,",
    "id": "c09b03",
    "place": "hills/dawn",
    "cast": [
@@ -1448,9 +1740,9 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "woman",
-   "start": 415.0,
-   "end": 417.73,
-   "say": "His word for God became ours.",
+   "start": 412.2,
+   "end": 415.0,
+   "say": "whereby we cry, Abba, Father.",
    "id": "c09b03.2",
    "place": "hills/dawn",
    "cast": [
@@ -1463,9 +1755,9 @@
    "shot": "medium",
    "why": "woman acts: on the action",
    "subject": "woman",
-   "start": 417.73,
+   "start": 415.0,
    "end": 421.1,
-   "say": "You may pray to God the way a child runs to a father.",
+   "say": "His word for God became ours. You may pray to God the way a child runs to a father.",
    "id": "c09b03.3",
    "place": "hills/dawn",
    "cast": [
@@ -1479,8 +1771,8 @@
    "why": "new place: show where we are",
    "subject": null,
    "start": 421.1,
-   "end": 431.5,
-   "say": "On a hill outside Jerusalem, they nailed him to a cross between two thieves. And the first thing he said was a prayer.",
+   "end": 428.57,
+   "say": "On a hill outside Jerusalem, they nailed him to a cross between two thieves.",
    "id": "c10b01",
    "place": "hills/storm",
    "cast": [],
@@ -1495,6 +1787,23 @@
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
+   "start": 428.57,
+   "end": 431.5,
+   "say": "And the first thing he said was a prayer.",
+   "id": "c10b01.2",
+   "place": "hills/storm",
+   "cast": [],
+   "props": [
+    "cross",
+    "cross",
+    "cross"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "drift-in",
+   "why": "no one in shot, after a pan: ease in on the scenery",
+   "subject": null,
    "start": 431.5,
    "end": 435.23,
    "say": "Father, forgive them; for they know not what they do.",
@@ -1507,8 +1816,8 @@
    "transition": "cut"
   },
   {
-   "shot": "drift-in",
-   "why": "no one in shot, after a pan: ease in on the scenery",
+   "shot": "drift-out",
+   "why": "no one in shot, after a drift-in: ease back from the scenery",
    "subject": null,
    "start": 435.23,
    "end": 443.77,
@@ -1522,13 +1831,28 @@
    "transition": "cut"
   },
   {
-   "shot": "drift-out",
-   "why": "no one in shot, after a drift-in: ease back from the scenery",
+   "shot": "pan",
+   "why": "no one in shot: travel across the scenery",
    "subject": null,
    "start": 443.77,
-   "end": 455.23,
-   "say": "In the darkness he cried: My God, my God, why hast thou forsaken me? He was praying the words of a psalm. Even his prayers could be honest about the dark.",
+   "end": 449.37,
+   "say": "In the darkness he cried: My God, my God, why hast thou forsaken me?",
    "id": "c10b04",
+   "place": "hills/storm",
+   "cast": [],
+   "props": [
+    "cross"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "drift-in",
+   "why": "no one in shot, after a pan: ease in on the scenery",
+   "subject": null,
+   "start": 449.37,
+   "end": 455.23,
+   "say": "He was praying the words of a psalm. Even his prayers could be honest about the dark.",
+   "id": "c10b04.2",
    "place": "hills/storm",
    "cast": [],
    "props": [
@@ -1611,8 +1935,8 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 471.5,
-   "end": 479.77,
-   "say": "At the end of the last supper, Jesus lifted up his eyes to heaven, and said: Father, the hour is come;",
+   "end": 474.43,
+   "say": "At the end of the last",
    "id": "c11b01",
    "place": "city/night",
    "cast": [
@@ -1626,13 +1950,32 @@
    "transition": "dip"
   },
   {
+   "shot": "medium",
+   "why": "jesus acts: on the action",
+   "subject": "jesus",
+   "start": 474.43,
+   "end": 478.37,
+   "say": "supper, Jesus lifted up his eyes to heaven, and said:",
+   "id": "c11b01.2",
+   "place": "city/night",
+   "cast": [
+    "man",
+    "man",
+    "jesus"
+   ],
+   "props": [
+    "table"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "close",
    "why": "jesus speaks: on the speaker",
    "subject": "jesus",
-   "start": 479.77,
+   "start": 478.37,
    "end": 484.93,
-   "say": "glorify thy Son, that thy Son also may glorify thee.",
-   "id": "c11b01.2",
+   "say": "Father, the hour is come; glorify thy Son, that thy Son also may glorify thee.",
+   "id": "c11b01.3",
    "place": "city/night",
    "cast": [
     "man",
@@ -1649,9 +1992,26 @@
    "why": "jesus speaks: on the speaker (size changed: no jump cut)",
    "subject": "jesus",
    "start": 484.93,
-   "end": 492.1,
-   "say": "I pray not that thou shouldest take them out of the world, but that thou shouldest keep them from the evil.",
+   "end": 488.57,
+   "say": "I pray not that thou shouldest take them out of the world,",
    "id": "c11b02",
+   "place": "city/night",
+   "cast": [
+    "jesus"
+   ],
+   "props": [
+    "table"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "jesus speaks: on the speaker",
+   "subject": "jesus",
+   "start": 488.57,
+   "end": 492.1,
+   "say": "but that thou shouldest keep them from the evil.",
+   "id": "c11b02.2",
    "place": "city/night",
    "cast": [
     "jesus"
@@ -1666,8 +2026,8 @@
    "why": "new place: show where we are",
    "subject": "jesus",
    "start": 492.1,
-   "end": 500.03,
-   "say": "Then his prayer reached past that room, past that night, past two thousand years: Neither pray I for these alone,",
+   "end": 495.77,
+   "say": "Then his prayer reached past that room, past that night,",
    "id": "c11b03",
    "place": "hills/night",
    "cast": [
@@ -1680,10 +2040,25 @@
    "shot": "medium",
    "why": "jesus acts: on the action",
    "subject": "jesus",
+   "start": 495.77,
+   "end": 500.03,
+   "say": "past two thousand years: Neither pray I for these alone,",
+   "id": "c11b03.2",
+   "place": "hills/night",
+   "cast": [
+    "jesus"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "jesus acts: on the action (size changed: no jump cut)",
+   "subject": "jesus",
    "start": 500.03,
    "end": 503.93,
    "say": "but for them also which shall believe on me through their word.",
-   "id": "c11b03.2",
+   "id": "c11b03.3",
    "place": "hills/night",
    "cast": [
     "jesus"
@@ -1748,8 +2123,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 518.43,
-   "end": 524.2,
-   "say": "Let us pray together now. Be careful for nothing;",
+   "end": 522.33,
+   "say": "Let us pray together now.",
    "id": "c12b01",
    "place": "hills/night",
    "cast": [
@@ -1761,13 +2136,30 @@
    "transition": "dip"
   },
   {
+   "shot": "medium",
+   "why": "man acts: on the action",
+   "subject": "man",
+   "start": 522.33,
+   "end": 524.2,
+   "say": "Be careful for nothing;",
+   "id": "c12b01.2",
+   "place": "hills/night",
+   "cast": [
+    "man"
+   ],
+   "props": [
+    "lamp"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "man",
    "start": 524.2,
    "end": 531.37,
    "say": "but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",
-   "id": "c12b01.2",
+   "id": "c12b01.3",
    "place": "hills/night",
    "cast": [
     "man"
@@ -1814,8 +2206,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 539.53,
-   "end": 542.0,
-   "say": "Our Father, hallowed be your name.",
+   "end": 542.43,
+   "say": "Our Father, hallowed be your name. Let your will be",
    "id": "c12b03",
    "place": "field/night",
    "cast": [
@@ -1830,9 +2222,9 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "man",
-   "start": 542.0,
+   "start": 542.43,
    "end": 546.27,
-   "say": "Let your will be done in my home, in my work, and in my heart.",
+   "say": "done in my home, in my work, and in my heart.",
    "id": "c12b03.2",
    "place": "field/night",
    "cast": [

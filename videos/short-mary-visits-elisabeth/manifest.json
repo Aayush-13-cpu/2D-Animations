@@ -29,7 +29,7 @@
    },
    "camera_frames": [
     0,
-    120
+    98
    ],
    "shots": [
     {
@@ -50,7 +50,28 @@
      "subject": "woman",
      "camera_frames": [
       0,
-      120
+      98
+     ]
+    },
+    {
+     "start_frame": 98,
+     "shot": "tracking",
+     "camera": {
+      "x": -225.0,
+      "y": 168.9,
+      "zoom": 2.59,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -56.2,
+      "y": 168.9,
+      "zoom": 2.59,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      98,
+      167
      ]
     },
     {

@@ -715,6 +715,10 @@ EMOTION = {"sad", "fear", "anger", "surprise", "joy"}
 
 
 PACE = {"lore": (1.8, 4.5), "gospel": (2.3, 5.5), "zen": (3.2, 7.5), "war": (2.2, 5.5)}  # seconds per shot: min, max
+# long videos cut faster: a 16:9 frame holds smaller figures, so it has to keep moving (Shorts keep PACE)
+PACE_LONG = {"lore": (1.6, 3.6), "gospel": (2.0, 4.2), "zen": (2.4, 5.0), "war": (2.0, 4.5)}
+EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
+JOIN = {"and", "but", "then", "when", "while", "so", "until", "because", "as", "who", "which"}
 PROP_WORDS = {"lamp": r"lamps?|lanterns?", "candle": r"candles?", "scroll": r"scrolls?|parchment|shem|letters?|books?",
               "fire": r"fires?|flames?|bonfire", "bread": r"bread|loaf|loaves", "cup": r"cup|chalice|wine",
               "cross": r"cross", "net": r"nets?", "boat": r"boats?", "bell": r"bells?", "drum": r"drums?",
@@ -732,11 +736,11 @@ def prop_box(asset: str) -> tuple[float, float]:
     return _VB[asset]
 
 
-def segments(said: list[dict], sf: int, ef: int, theme: str) -> list[tuple[int, int, int, int]]:
+def segments(said: list[dict], sf: int, ef: int, theme: str, pace: dict = PACE) -> list[tuple[int, int, int, int]]:
     """Cut points inside one narrated beat: at sentence ends, where quoted speech starts or stops, and in long
     sentences at the comma nearest the middle. Returns (first word, last word, start frame, end frame) per shot;
     shots shorter than the theme's minimum join their neighbour."""
-    lo, hi = PACE.get(theme, PACE["gospel"])
+    lo, hi = pace.get(theme, pace["gospel"])
     if not said:
         return [(0, -1, sf, ef)]
     inq = {k for q0, q1 in quote_spans([w["word"] for w in said]) for k in range(q0, q1 + 1)}
@@ -746,29 +750,33 @@ def segments(said: list[dict], sf: int, ef: int, theme: str) -> list[tuple[int, 
         if prev.rstrip("\"”'").endswith((".", "?", "!", ";")) or (k in inq) != (k - 1 in inq):
             cuts.append(k)
     groups = [list(range(a, b)) for a, b in zip(cuts, cuts[1:] + [len(said)])]
-    out = []
-    for g in groups:  # long sentence: split at the comma nearest its middle (once is enough for one shot length)
+    def cut(g):  # a long sentence splits at the comma (else the "and"/"but"...) nearest its middle, until it fits
         dur = said[g[-1]]["end"] - said[g[0]]["start"]
-        commas = [k for k in g[:-1] if said[k]["word"].endswith(",") and k + 1 not in inq | {g[0]}]
-        if dur > hi and commas:
-            mid = said[g[0]]["start"] + dur / 2
-            c = min(commas, key=lambda k: abs(said[k]["end"] - mid))
-            out += [[k for k in g if k <= c], [k for k in g if k > c]]
+        if dur <= hi or len(g) < 6:
+            return [g]
+        inner = [k for k in g[2:-2] if (k in inq) == (g[0] in inq)]
+        at = [k for k in inner if said[k]["word"].endswith((",", ";"))] or [k - 1 for k in inner if norm(said[k]["word"]) in JOIN]
+        if not at:
+            return [g]
+        t0, t1 = said[g[0]]["start"], said[g[-1]]["end"]
+        at = [k for k in at if said[k]["end"] - t0 >= lo and t1 - said[k + 1]["start"] >= lo]  # both halves a real shot
+        if not at:
+            return [g]
+        mid = t0 + dur / 2
+        c = min(at, key=lambda k: abs(said[k]["end"] - mid))
+        return cut([k for k in g if k <= c]) + cut([k for k in g if k > c])
+
+    span = lambda g: said[g[-1]]["end"] - said[g[0]]["start"]
+    out = []  # gather pieces into shots of at least `lo` seconds, closing a shot before it runs past `hi`
+    for g in (h for g in groups for h in cut(g)):
+        if out and (span(out[-1]) < lo or (span(g) < 0.8 and span(out[-1]) + span(g) <= hi)):
+            out[-1] = out[-1] + g
         else:
             out.append(g)
+    if len(out) > 1 and span(out[-1]) < 0.6 * lo:  # only a real scrap joins the shot before
+        out[-2:] = [out[-2] + out[-1]]
     starts = [sf] + [max(sf, F(said[g[0]]["start"]) - 3) for g in out[1:]]  # cut a beat before the words
-    segs = [[g[0], g[-1], s0, s1] for g, s0, s1 in zip(out, starts, starts[1:] + [ef])]
-    k = 0
-    while len(segs) > 1 and k < len(segs):
-        if segs[k][3] - segs[k][2] < lo * FPS:
-            j = k - 1 if k > 0 else k + 1  # join the shot before (or the next, for the first)
-            a, b = sorted((k, j))
-            segs[a] = [segs[a][0], segs[b][1], segs[a][2], segs[b][3]]
-            del segs[b]
-            k = max(0, a - 1)
-        else:
-            k += 1
-    return [tuple(s) for s in segs]
+    return [(g[0], g[-1], s0, s1) for g, s0, s1 in zip(out, starts, starts[1:] + [ef])]
 
 
 def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict], talk: list, new_place: bool,
@@ -820,7 +828,15 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
     walk = next(((b["frame"], b["frame"] + (b.get("ease") or 8), c, b["transform"]["x"])
                  for c in people for b in c["beats"] if b.get("gait") and "x" in (b.get("transform") or {})), None)
     shots, notes, last = [], [], (prev["shot"], prev["subject"]) if prev else (None, None)
-    segs = segments(said, sf, ef, theme) if people else [(0, len(said) - 1, sf, ef)]  # empty set: one unbroken move
+    pace = PACE if K < 1 else PACE_LONG
+    if not people:  # an empty set: fewer, longer moves (pan, drift in, drift out), never one long still
+        pace = {k: (max(lo, 3.0), max(hi, 6.0)) for k, (lo, hi) in pace.items()}
+    segs = segments(said, sf, ef, theme, pace)
+    if people and new_place and (not prev or prev["shot"] != "establishing") and segs[0][3] - segs[0][2] > (EST_MAX + 2) * FPS:
+        w0, w1, a, b = segs[0]  # hold the wide shot ~3 s, then cut in to the people for the rest of the line
+        k = next((k for k in range(w0 + 1, w1 + 1) if F(said[k]["start"]) >= a + EST_MAX * FPS), None)
+        if k is not None:
+            segs = [(w0, k - 1, a, F(said[k]["start"]) - 3), (k, w1, F(said[k]["start"]) - 3, b)] + list(segs[1:])
     for n, (w0, w1, s0, s1) in enumerate(segs):
         words = said[w0:w1 + 1] if w1 >= w0 else []
         wl = lw[w0:w1 + 1] if w1 >= w0 else []
@@ -885,11 +901,11 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         elif kind == "medium":
             sx, sy, ss = at(subj)
             partner = min((at(c) for c in people if c is not subj), key=lambda p: abs(p[0] - sx), default=None)
-            z, cx, cy = fit([(sx, sy, ss)] + ([partner] if partner and abs(partner[0] - sx) < 500 * K else []), 0.62)
+            z, cx, cy = fit([(sx, sy, ss)] + ([partner] if partner and abs(partner[0] - sx) < 500 * K else []), 0.62 if K < 1 else 0.7)
             drift = (1 if (i + n) % 2 else -1) * 0.015 * W / z  # moving hold: alive, never a "move"
             c0, c1 = cam(z, cx - drift, cy), cam(z * 1.02, cx + drift, cy)
         elif leads:
-            z, cx, cy = fit(leads, 0.42)
+            z, cx, cy = fit(leads, 0.42 if K < 1 else 0.52)
             c0 = c1 = cam(z, cx, cy)
         else:  # scenery or objects only: move across them so the shot is not a still picture; alternate pan / push
             z, cx, cy = fit([], 0.3, focus or [960])
@@ -1016,9 +1032,10 @@ def build(video: str) -> tuple[dict, list[dict]]:
             title, sub = (src["title"], ch["title"] if ch["title"] != src["title"] else ch.get("ref", "")) if ci == 0 \
                 else (ch["title"], ch.get("ref", ""))
             card_end = min(F(t["start"] + 0.8), ef)
-            texts.insert(0, {"text": title, "x": fr["W"] / 2, "y": fr["title_y"], "enter_frame": sf, "exit_frame": card_end, "style": "title", "animation": ("slam" if theme in ("lore", "war") else "fade") if sf else "none"})
+            card = {"card": True} if fr["K"] == 1 else {}  # long videos: a full-frame chapter card, never over a face
+            texts.insert(0, {"text": title, "x": fr["W"] / 2, "y": fr["title_y"] + (140 if card else 0), "enter_frame": sf, "exit_frame": card_end, "style": "title", "animation": ("slam" if theme in ("lore", "war") else "fade") if sf else "none", **card})
             if sub:
-                texts.insert(1, {"text": sub, "x": fr["W"] / 2, "y": fr["title_y"] + 100, "enter_frame": sf, "exit_frame": card_end, "style": "subtitle", "animation": "fade" if sf else "none"})
+                texts.insert(1, {"text": sub, "x": fr["W"] / 2, "y": fr["title_y"] + 100 + (140 if card else 0), "enter_frame": sf, "exit_frame": card_end, "style": "subtitle", "animation": "fade" if sf else "none"})
         if fr["K"] < 1:  # Shorts: keep the story title in the empty sky above the action (after the opening card)
             hs = min(F(t["start"] + 0.8), ef) if ci == 0 and bi == 0 else sf
             if hs < ef:

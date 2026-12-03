@@ -29,7 +29,7 @@
    },
    "camera_frames": [
     0,
-    120
+    88
    ],
    "shots": [
     {
@@ -50,6 +50,27 @@
      "subject": "woman",
      "camera_frames": [
       0,
+      88
+     ]
+    },
+    {
+     "start_frame": 88,
+     "shot": "tracking",
+     "camera": {
+      "x": -67.5,
+      "y": 172.5,
+      "zoom": 3.876,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -22.5,
+      "y": 172.5,
+      "zoom": 3.876,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      88,
       120
      ]
     },
@@ -959,18 +980,18 @@
      "focus": true
     },
     {
-     "start_frame": 838,
-     "shot": "full",
+     "start_frame": 774,
+     "shot": "medium",
      "camera": {
-      "x": 0.0,
+      "x": 4.1,
       "y": 172.5,
       "zoom": 3.911,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 0.0,
+      "x": -4.1,
       "y": 172.5,
-      "zoom": 3.911,
+      "zoom": 3.989,
       "easing": "easeInOutCubic"
      },
      "subject": "woman"

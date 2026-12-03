@@ -7,9 +7,43 @@
    "why": "new place: show where we are",
    "subject": "master",
    "start": 0.0,
-   "end": 9.8,
-   "say": "Osho told hundreds of Zen stories, and they are strange. They don't give you a philosophy to carry home. They hit you...",
+   "end": 3.13,
+   "say": "Osho told hundreds of",
    "id": "c01b01",
+   "place": "zen/dawn",
+   "cast": [
+    "master"
+   ],
+   "props": [
+    "bucket"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "master",
+   "start": 3.13,
+   "end": 5.97,
+   "say": "Zen stories, and they are strange.",
+   "id": "c01b01.2",
+   "place": "zen/dawn",
+   "cast": [
+    "master"
+   ],
+   "props": [
+    "bucket"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "master acts: on the action",
+   "subject": "master",
+   "start": 5.97,
+   "end": 9.8,
+   "say": "They don't give you a philosophy to carry home. They hit you...",
+   "id": "c01b01.3",
    "place": "zen/dawn",
    "cast": [
     "master"
@@ -26,7 +60,7 @@
    "start": 9.8,
    "end": 13.2,
    "say": "like a bucket of cold water in the morning.",
-   "id": "c01b01.2",
+   "id": "c01b01.4",
    "place": "zen/dawn",
    "cast": [
     "master"
@@ -41,9 +75,24 @@
    "why": "master acts: on the action",
    "subject": "master",
    "start": 13.2,
-   "end": 22.2,
-   "say": "And if you are lucky, for one moment you are awake. The mind stops, it doesn't know what to say... and in that gap, something opens.",
+   "end": 16.63,
+   "say": "And if you are lucky, for one moment you are awake.",
    "id": "c01b02",
+   "place": "zen/dawn",
+   "cast": [
+    "master"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "master acts: on the action (size changed: no jump cut)",
+   "subject": "master",
+   "start": 16.63,
+   "end": 22.2,
+   "say": "The mind stops, it doesn't know what to say... and in that gap, something opens.",
+   "id": "c01b02.2",
    "place": "zen/dawn",
    "cast": [
     "master"
@@ -56,8 +105,8 @@
    "why": "new place: show where we are",
    "subject": null,
    "start": 22.2,
-   "end": 36.07,
-   "say": "He gave this advice: \"Remain in wonder if you want mysteries to open up for you.\" So don't try to solve these stories, like a puzzle in the newspaper. Just let them fall into you, like stones into a pond.",
+   "end": 27.63,
+   "say": "He gave this advice: \"Remain in wonder if you want mysteries to open up for you.\"",
    "id": "c01b03",
    "place": "sea/night",
    "cast": [],
@@ -69,6 +118,36 @@
   {
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
+   "subject": null,
+   "start": 27.63,
+   "end": 32.17,
+   "say": "So don't try to solve these stories, like a puzzle in the newspaper.",
+   "id": "c01b03.2",
+   "place": "sea/night",
+   "cast": [],
+   "props": [
+    "stones"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "drift-in",
+   "why": "no one in shot, after a pan: ease in on the scenery",
+   "subject": null,
+   "start": 32.17,
+   "end": 36.07,
+   "say": "Just let them fall into you, like stones into a pond.",
+   "id": "c01b03.3",
+   "place": "sea/night",
+   "cast": [],
+   "props": [
+    "stones"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "drift-out",
+   "why": "no one in shot, after a drift-in: ease back from the scenery",
    "subject": null,
    "start": 36.07,
    "end": 39.73,
@@ -86,8 +165,8 @@
    "why": "new place: show where we are",
    "subject": "master",
    "start": 39.73,
-   "end": 51.3,
-   "say": "In a village in Japan lived a master named Hakuin. Everybody respected him. They said: what a pure man, what a holy man.",
+   "end": 42.9,
+   "say": "In a village in Japan",
    "id": "c02b01",
    "place": "city/day",
    "cast": [
@@ -97,13 +176,61 @@
    "transition": "dip"
   },
   {
+   "shot": "medium",
+   "why": "master acts: on the action",
+   "subject": "master",
+   "start": 42.9,
+   "end": 45.67,
+   "say": "lived a master named Hakuin.",
+   "id": "c02b01.2",
+   "place": "city/day",
+   "cast": [
+    "master"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "master speaks: on the speaker",
+   "subject": "master",
+   "start": 45.67,
+   "end": 51.3,
+   "say": "Everybody respected him. They said: what a pure man, what a holy man.",
+   "id": "c02b01.3",
+   "place": "city/day",
+   "cast": [
+    "master"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "push",
+   "why": "emotional beat on woman: move in on the word",
+   "subject": "woman",
+   "start": 51.3,
+   "end": 55.8,
+   "say": "Then a young girl in the village became pregnant. Her parents were furious.",
+   "id": "c02b02",
+   "place": "city/dusk",
+   "cast": [
+    "woman",
+    "man"
+   ],
+   "props": [
+    "house"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "close",
    "why": "woman speaks: on the speaker",
    "subject": "woman",
-   "start": 51.3,
+   "start": 55.8,
    "end": 61.1,
-   "say": "Then a young girl in the village became pregnant. Her parents were furious. Who is the father? And the girl, afraid, said: it is Hakuin.",
-   "id": "c02b02",
+   "say": "Who is the father? And the girl, afraid, said: it is Hakuin.",
+   "id": "c02b02.2",
    "place": "city/dusk",
    "cast": [
     "woman",
@@ -119,8 +246,8 @@
    "why": "new place: show where we are",
    "subject": "master",
    "start": 61.1,
-   "end": 69.33,
-   "say": "The parents ran to the master's hut, shouting and abusing him. And Hakuin listened, and said only this: Is that so?",
+   "end": 65.23,
+   "say": "The parents ran to the master's hut, shouting and abusing him.",
    "id": "c02b03",
    "place": "hills/dusk",
    "cast": [
@@ -136,10 +263,46 @@
    "shot": "close",
    "why": "master speaks: on the speaker",
    "subject": "master",
+   "start": 65.23,
+   "end": 69.33,
+   "say": "And Hakuin listened, and said only this: Is that so?",
+   "id": "c02b03.2",
+   "place": "hills/dusk",
+   "cast": [
+    "master",
+    "man"
+   ],
+   "props": [
+    "hut"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "child acts: on the action",
+   "subject": "child",
    "start": 69.33,
-   "end": 78.53,
-   "say": "When the child was born, they brought it to him. You are the father, you look after it. He took the baby in his arms and said: Is that so?",
+   "end": 72.23,
+   "say": "When the child was born, they brought it to him.",
    "id": "c02b04",
+   "place": "hills/day",
+   "cast": [
+    "master",
+    "child"
+   ],
+   "props": [
+    "hut"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "master speaks: on the speaker",
+   "subject": "master",
+   "start": 72.23,
+   "end": 78.53,
+   "say": "You are the father, you look after it. He took the baby in his arms and said: Is that so?",
+   "id": "c02b04.2",
    "place": "hills/day",
    "cast": [
     "master",
@@ -155,9 +318,41 @@
    "why": "new place: show where we are",
    "subject": "child",
    "start": 78.53,
-   "end": 88.37,
-   "say": "His good name was finished. Nobody came to him any more. But he cared for the child with great love. He begged for milk from house to house.",
+   "end": 82.27,
+   "say": "His good name was finished. Nobody came to him any more.",
    "id": "c02b05",
+   "place": "city/day",
+   "cast": [
+    "master",
+    "child"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "tracking",
+   "why": "master walks: follow the move",
+   "subject": "master",
+   "start": 82.27,
+   "end": 85.43,
+   "say": "But he cared for the child with great love.",
+   "id": "c02b05.2",
+   "place": "city/day",
+   "cast": [
+    "master",
+    "child"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "tracking",
+   "why": "master walks: follow the move",
+   "subject": "master",
+   "start": 85.43,
+   "end": 88.37,
+   "say": "He begged for milk from house to house.",
+   "id": "c02b05.3",
    "place": "city/day",
    "cast": [
     "master",
@@ -203,8 +398,8 @@
    "why": "new place: show where we are",
    "subject": "master",
    "start": 96.6,
-   "end": 105.6,
-   "say": "The parents ran to Hakuin again, begging his forgiveness, asking for the child back. And he gave the child, and said: Is that so?",
+   "end": 99.97,
+   "say": "The parents ran to Hakuin again, begging his forgiveness,",
    "id": "c02b07",
    "place": "hills/dawn",
    "cast": [
@@ -219,12 +414,67 @@
   },
   {
    "shot": "medium",
-   "why": "master acts: on the action",
+   "why": "child acts: on the action",
+   "subject": "child",
+   "start": 99.97,
+   "end": 102.13,
+   "say": "asking for the child back.",
+   "id": "c02b07.2",
+   "place": "hills/dawn",
+   "cast": [
+    "master",
+    "man",
+    "child"
+   ],
+   "props": [
+    "hut"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "child speaks: on the speaker",
+   "subject": "child",
+   "start": 102.13,
+   "end": 105.6,
+   "say": "And he gave the child, and said: Is that so?",
+   "id": "c02b07.3",
+   "place": "hills/dawn",
+   "cast": [
+    "master",
+    "man",
+    "child"
+   ],
+   "props": [
+    "hut"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "establishing",
+   "why": "new place: show where we are",
    "subject": "master",
    "start": 105.6,
-   "end": 112.03,
-   "say": "This is what Osho called being centred. Praise came, blame came, and he remained the same.",
+   "end": 108.7,
+   "say": "This is what Osho called being centred. Praise",
    "id": "c02b08",
+   "place": "zen/dawn",
+   "cast": [
+    "master"
+   ],
+   "props": [
+    "mirror"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "master",
+   "start": 108.7,
+   "end": 112.03,
+   "say": "came, blame came, and he remained the same.",
+   "id": "c02b08.2",
    "place": "zen/dawn",
    "cast": [
     "master"
@@ -241,7 +491,7 @@
    "start": 112.03,
    "end": 115.57,
    "say": "Like a mirror, which shows whatever comes, and keeps nothing.",
-   "id": "c02b08.2",
+   "id": "c02b08.3",
    "place": "zen/dawn",
    "cast": [
     "master"
@@ -256,8 +506,8 @@
    "why": "new place: show where we are",
    "subject": "monk",
    "start": 115.57,
-   "end": 120.57,
-   "say": "Two monks were walking back to their monastery.",
+   "end": 118.5,
+   "say": "Two monks were walking",
    "id": "c03b01",
    "place": "river/day",
    "cast": [
@@ -272,9 +522,9 @@
    "shot": "tracking",
    "why": "monk walks: follow the move",
    "subject": "monk",
-   "start": 120.57,
+   "start": 118.5,
    "end": 124.17,
-   "say": "They came to a river, swollen after the rain.",
+   "say": "back to their monastery. They came to a river, swollen after the rain.",
    "id": "c03b01.2",
    "place": "river/day",
    "cast": [
@@ -307,9 +557,25 @@
    "why": "monk walks: follow the move",
    "subject": "monk",
    "start": 128.5,
-   "end": 137.23,
-   "say": "The older monk simply picked her up, carried her across the water, and put her down on the other side. Then the two monks walked on.",
+   "end": 134.87,
+   "say": "The older monk simply picked her up, carried her across the water, and put her down on the other side.",
    "id": "c03b02",
+   "place": "river/day",
+   "cast": [
+    "monk",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "tracking",
+   "why": "monk walks: follow the move",
+   "subject": "monk",
+   "start": 134.87,
+   "end": 137.23,
+   "say": "Then the two monks walked on.",
+   "id": "c03b02.2",
    "place": "river/day",
    "cast": [
     "monk",
@@ -342,9 +608,28 @@
    "why": "monk acts: on the action",
    "subject": "monk",
    "start": 142.03,
-   "end": 150.93,
-   "say": "Finally, at the gate of the monastery, he burst out: We are monks! We are not even allowed to look at a woman. How could you carry her?",
+   "end": 146.77,
+   "say": "Finally, at the gate of the monastery, he burst out: We are monks!",
    "id": "c03b03.2",
+   "place": "mountain/dusk",
+   "cast": [
+    "monk",
+    "monk",
+    "woman"
+   ],
+   "props": [
+    "gate"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "woman acts: on the action",
+   "subject": "woman",
+   "start": 146.77,
+   "end": 150.93,
+   "say": "We are not even allowed to look at a woman. How could you carry her?",
+   "id": "c03b03.3",
    "place": "mountain/dusk",
    "cast": [
     "monk",
@@ -379,8 +664,8 @@
    "why": "new place: show where we are",
    "subject": "seeker",
    "start": 156.63,
-   "end": 167.83,
-   "say": "Look at your own mind. How many people are you still carrying? The man who insulted you ten years ago. The woman who left. The father who never understood.",
+   "end": 160.63,
+   "say": "Look at your own mind. How many people are you still carrying?",
    "id": "c03b05",
    "place": "hills/night",
    "cast": [
@@ -391,13 +676,60 @@
    "transition": "cut"
   },
   {
+   "shot": "tracking",
+   "why": "seeker walks: follow the move",
+   "subject": "seeker",
+   "start": 160.63,
+   "end": 163.13,
+   "say": "The man who insulted you ten years ago.",
+   "id": "c03b05.2",
+   "place": "hills/night",
+   "cast": [
+    "seeker",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "woman acts: on the action",
+   "subject": "woman",
+   "start": 163.13,
+   "end": 167.83,
+   "say": "The woman who left. The father who never understood.",
+   "id": "c03b05.3",
+   "place": "hills/night",
+   "cast": [
+    "seeker",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "establishing",
+   "why": "new place: show where we are",
+   "subject": "seeker",
+   "start": 167.83,
+   "end": 171.13,
+   "say": "Osho taught: die to the past every moment.",
+   "id": "c03b06",
+   "place": "river/dawn",
+   "cast": [
+    "seeker"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
    "shot": "medium",
    "why": "seeker acts: on the action",
    "subject": "seeker",
-   "start": 167.83,
+   "start": 171.13,
    "end": 177.53,
-   "say": "Osho taught: die to the past every moment. They have gone long ago. Only you are carrying them, mile after mile. Put them down at the river.",
-   "id": "c03b06",
+   "say": "They have gone long ago. Only you are carrying them, mile after mile. Put them down at the river.",
+   "id": "c03b06.2",
    "place": "river/dawn",
    "cast": [
     "seeker"
@@ -410,8 +742,8 @@
    "why": "new place: show where we are",
    "subject": "master",
    "start": 177.53,
-   "end": 187.73,
-   "say": "There is an old Zen saying. The teaching is like a finger pointing at the moon. Look at the moon... not at the finger.",
+   "end": 180.63,
+   "say": "There is an old Zen",
    "id": "c04b01",
    "place": "sea/night",
    "cast": [
@@ -424,11 +756,45 @@
   },
   {
    "shot": "medium",
-   "why": "man acts: on the action",
+   "why": "master acts: on the action",
+   "subject": "master",
+   "start": 180.63,
+   "end": 184.73,
+   "say": "saying. The teaching is like a finger pointing at the moon.",
+   "id": "c04b01.2",
+   "place": "sea/night",
+   "cast": [
+    "master"
+   ],
+   "props": [
+    "moon"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "master",
+   "start": 184.73,
+   "end": 187.73,
+   "say": "Look at the moon... not at the finger.",
+   "id": "c04b01.3",
+   "place": "sea/night",
+   "cast": [
+    "master"
+   ],
+   "props": [
+    "moon"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "establishing",
+   "why": "new place: show where we are",
    "subject": "man",
    "start": 187.73,
-   "end": 192.47,
-   "say": "But what do people do? They fall in love with the finger. They worship the finger.",
+   "end": 191.43,
+   "say": "But what do people do? They fall in love with the finger.",
    "id": "c04b02",
    "place": "city/night",
    "cast": [
@@ -439,12 +805,12 @@
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
+   "shot": "medium",
+   "why": "man acts: on the action",
    "subject": "man",
-   "start": 192.47,
+   "start": 191.43,
    "end": 196.3,
-   "say": "They fight about whose finger is the true finger.",
+   "say": "They worship the finger. They fight about whose finger is the true finger.",
    "id": "c04b02.2",
    "place": "city/night",
    "cast": [
@@ -459,9 +825,25 @@
    "why": "the words name the scroll: cut in on it",
    "subject": "scroll",
    "start": 196.3,
-   "end": 205.47,
-   "say": "The temples, the books, the words of the masters... even these words tonight. All fingers. Useful, beautiful... but only fingers.",
+   "end": 201.8,
+   "say": "The temples, the books, the words of the masters... even these words tonight. All fingers.",
    "id": "c04b03",
+   "place": "city/night",
+   "cast": [],
+   "props": [
+    "pagoda",
+    "scroll"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "pan",
+   "why": "no one in shot: travel across the scenery",
+   "subject": null,
+   "start": 201.8,
+   "end": 205.47,
+   "say": "Useful, beautiful... but only fingers.",
+   "id": "c04b03.2",
    "place": "city/night",
    "cast": [],
    "props": [
@@ -475,9 +857,26 @@
    "why": "new place: show where we are",
    "subject": "seeker",
    "start": 205.47,
-   "end": 211.1,
-   "say": "And the moon is shining all the time, above your head, waiting for you to look up.",
+   "end": 209.03,
+   "say": "And the moon is shining all the time, above your head,",
    "id": "c04b04",
+   "place": "sea/night",
+   "cast": [
+    "seeker"
+   ],
+   "props": [
+    "moon"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "seeker",
+   "start": 209.03,
+   "end": 211.1,
+   "say": "waiting for you to look up.",
+   "id": "c04b04.2",
    "place": "sea/night",
    "cast": [
     "seeker"
@@ -492,9 +891,26 @@
    "why": "seeker acts: on the action",
    "subject": "seeker",
    "start": 211.1,
-   "end": 219.23,
-   "say": "Osho taught: words are only fingers. Don't hold on to them. Use them... and throw them away. Look where they are pointing.",
+   "end": 216.17,
+   "say": "Osho taught: words are only fingers. Don't hold on to them. Use them...",
    "id": "c04b05",
+   "place": "sea/night",
+   "cast": [
+    "seeker"
+   ],
+   "props": [
+    "moon"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "seeker",
+   "start": 216.17,
+   "end": 219.23,
+   "say": "and throw them away. Look where they are pointing.",
+   "id": "c04b05.2",
    "place": "sea/night",
    "cast": [
     "seeker"
@@ -509,8 +925,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 219.23,
-   "end": 225.73,
-   "say": "There was a poor stonecutter who worked all day at the foot of a mountain.",
+   "end": 222.63,
+   "say": "There was a poor stonecutter",
    "id": "c05b01",
    "place": "mountain/day",
    "cast": [
@@ -524,13 +940,51 @@
    "transition": "dip"
   },
   {
+   "shot": "medium",
+   "why": "man acts: on the action",
+   "subject": "man",
+   "start": 222.63,
+   "end": 225.73,
+   "say": "who worked all day at the foot of a mountain.",
+   "id": "c05b01.2",
+   "place": "mountain/day",
+   "cast": [
+    "man",
+    "man"
+   ],
+   "props": [
+    "rock",
+    "donkey"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "man",
    "start": 225.73,
+   "end": 229.47,
+   "say": "One day a rich merchant passed by in a beautiful carriage,",
+   "id": "c05b01.3",
+   "place": "mountain/day",
+   "cast": [
+    "man",
+    "man"
+   ],
+   "props": [
+    "rock",
+    "donkey"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "man",
+   "start": 229.47,
    "end": 233.13,
-   "say": "One day a rich merchant passed by in a beautiful carriage, and he thought: if only I were rich.",
-   "id": "c05b01.2",
+   "say": "and he thought: if only I were rich.",
+   "id": "c05b01.4",
    "place": "mountain/day",
    "cast": [
     "man",
@@ -547,8 +1001,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 233.13,
-   "end": 238.43,
-   "say": "And a voice from the mountain said: so be it. He became the rich merchant.",
+   "end": 236.4,
+   "say": "And a voice from the mountain said: so be it.",
    "id": "c05b02",
    "place": "city/day",
    "cast": [
@@ -563,9 +1017,9 @@
    "shot": "tracking",
    "why": "man walks: follow the move",
    "subject": "man",
-   "start": 238.43,
+   "start": 236.4,
    "end": 245.5,
-   "say": "Then the prince came by with soldiers and drums, and everybody bowed. If only I were the prince.",
+   "say": "He became the rich merchant. Then the prince came by with soldiers and drums, and everybody bowed. If only I were the prince.",
    "id": "c05b02.2",
    "place": "city/day",
    "cast": [
@@ -581,8 +1035,8 @@
    "why": "new place: show where we are",
    "subject": "man",
    "start": 245.5,
-   "end": 254.53,
-   "say": "He became the prince. But the sun burned him in his golden chair, and he thought: the sun is more powerful. And he became the sun.",
+   "end": 249.37,
+   "say": "He became the prince. But the sun burned him in his golden chair,",
    "id": "c05b03",
    "place": "desert/day",
    "cast": [
@@ -592,13 +1046,58 @@
    "transition": "cut"
   },
   {
+   "shot": "medium",
+   "why": "man acts: on the action",
+   "subject": "man",
+   "start": 249.37,
+   "end": 251.93,
+   "say": "and he thought: the sun is more powerful.",
+   "id": "c05b03.2",
+   "place": "desert/day",
+   "cast": [
+    "man"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "man",
+   "start": 251.93,
+   "end": 254.53,
+   "say": "And he became the sun.",
+   "id": "c05b03.3",
+   "place": "desert/day",
+   "cast": [
+    "man"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "establishing",
+   "why": "new place: show where we are",
+   "subject": null,
+   "start": 254.53,
+   "end": 258.17,
+   "say": "Then a cloud covered the sun, and he became the cloud.",
+   "id": "c05b04",
+   "place": "hills/storm",
+   "cast": [],
+   "props": [
+    "cloud"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "start": 254.53,
+   "start": 258.17,
    "end": 262.4,
-   "say": "Then a cloud covered the sun, and he became the cloud. Then the wind blew the cloud away, and he became the wind.",
-   "id": "c05b04",
+   "say": "Then the wind blew the cloud away, and he became the wind.",
+   "id": "c05b04.2",
    "place": "hills/storm",
    "cast": [],
    "props": [
@@ -626,8 +1125,8 @@
    "why": "man acts: on the action",
    "subject": "man",
    "start": 270.17,
-   "end": 274.83,
-   "say": "And then he felt something chipping, chipping at his feet. He looked down.",
+   "end": 273.27,
+   "say": "And then he felt something chipping, chipping at his feet.",
    "id": "c05b06",
    "place": "mountain/dusk",
    "cast": [
@@ -640,11 +1139,11 @@
   },
   {
    "shot": "full",
-   "why": "the people in the scene, held still",
+   "why": "man acts: on the action (size changed: no jump cut)",
    "subject": "man",
-   "start": 274.83,
+   "start": 273.27,
    "end": 278.77,
-   "say": "It was a poor stonecutter, working at the foot of the mountain.",
+   "say": "He looked down. It was a poor stonecutter, working at the foot of the mountain.",
    "id": "c05b06.2",
    "place": "mountain/dusk",
    "cast": [
@@ -690,8 +1189,8 @@
    "why": "new place: show where we are",
    "subject": "samurai",
    "start": 288.57,
-   "end": 294.43,
-   "say": "A great samurai came to an old Zen master and said:",
+   "end": 291.87,
+   "say": "A great samurai came",
    "id": "c06b01",
    "place": "zen/day",
    "cast": [
@@ -702,13 +1201,29 @@
    "transition": "dip"
   },
   {
+   "shot": "tracking",
+   "why": "samurai walks: follow the move",
+   "subject": "samurai",
+   "start": 291.87,
+   "end": 294.43,
+   "say": "to an old Zen master and said:",
+   "id": "c06b01.2",
+   "place": "zen/day",
+   "cast": [
+    "master",
+    "samurai"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
    "shot": "close",
    "why": "master speaks: on the speaker",
    "subject": "master",
    "start": 294.43,
    "end": 298.5,
    "say": "Tell me, old man, is there really a heaven and a hell?",
-   "id": "c06b01.2",
+   "id": "c06b01.3",
    "place": "zen/day",
    "cast": [
     "master",
@@ -722,8 +1237,8 @@
    "why": "emotional beat on master: move in on the word",
    "subject": "master",
    "start": 298.5,
-   "end": 303.77,
-   "say": "The master looked at him and laughed. You, a samurai? You look more like a beggar.",
+   "end": 302.17,
+   "say": "The master looked at him and laughed. You, a samurai?",
    "id": "c06b02",
    "place": "zen/day",
    "cast": [
@@ -737,9 +1252,9 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "master",
-   "start": 303.77,
+   "start": 302.17,
    "end": 307.8,
-   "say": "And your sword is so blunt it could not cut a radish.",
+   "say": "You look more like a beggar. And your sword is so blunt it could not cut a radish.",
    "id": "c06b02.2",
    "place": "zen/day",
    "cast": [
@@ -786,8 +1301,8 @@
    "why": "samurai acts: on the action",
    "subject": "samurai",
    "start": 319.23,
-   "end": 322.67,
-   "say": "The samurai froze. He understood.",
+   "end": 327.67,
+   "say": "The samurai froze. He understood. Slowly he put the sword back, and bowed down to the old man, full of gratitude.",
    "id": "c06b05",
    "place": "zen/dawn",
    "cast": [
@@ -801,9 +1316,9 @@
    "shot": "close",
    "why": "master speaks: on the speaker",
    "subject": "master",
-   "start": 322.67,
+   "start": 327.67,
    "end": 331.73,
-   "say": "Slowly he put the sword back, and bowed down to the old man, full of gratitude. And the master said: Here open the gates of heaven.",
+   "say": "And the master said: Here open the gates of heaven.",
    "id": "c06b05.2",
    "place": "zen/dawn",
    "cast": [
@@ -818,8 +1333,8 @@
    "why": "new place: show where we are",
    "subject": "seeker",
    "start": 331.73,
-   "end": 336.93,
-   "say": "Osho taught that heaven and hell are not places. They are not after death.",
+   "end": 335.2,
+   "say": "Osho taught that heaven and hell are not places.",
    "id": "c06b06",
    "place": "hills/dawn",
    "cast": [
@@ -832,10 +1347,25 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "seeker",
-   "start": 336.93,
-   "end": 342.03,
-   "say": "They are moments, and you are choosing between them... a hundred times every day.",
+   "start": 335.2,
+   "end": 340.2,
+   "say": "They are not after death. They are moments, and you are choosing between them...",
    "id": "c06b06.2",
+   "place": "hills/dawn",
+   "cast": [
+    "seeker"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "seeker",
+   "start": 340.2,
+   "end": 342.03,
+   "say": "a hundred times every day.",
+   "id": "c06b06.3",
    "place": "hills/dawn",
    "cast": [
     "seeker"
@@ -848,8 +1378,8 @@
    "why": "new place: show where we are",
    "subject": "nun",
    "start": 342.03,
-   "end": 348.53,
-   "say": "A nun named Chiyono studied for years, and nothing happened.",
+   "end": 345.33,
+   "say": "A nun named Chiyono",
    "id": "c07b01",
    "place": "garden/night",
    "cast": [
@@ -865,10 +1395,28 @@
    "shot": "tracking",
    "why": "nun walks: follow the move",
    "subject": "nun",
+   "start": 345.33,
+   "end": 348.53,
+   "say": "studied for years, and nothing happened.",
+   "id": "c07b01.2",
+   "place": "garden/night",
+   "cast": [
+    "nun"
+   ],
+   "props": [
+    "well",
+    "bucket"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "tracking",
+   "why": "nun walks: follow the move",
+   "subject": "nun",
    "start": 348.53,
    "end": 352.8,
    "say": "Then one night she was carrying an old wooden bucket full of water.",
-   "id": "c07b01.2",
+   "id": "c07b01.3",
    "place": "garden/night",
    "cast": [
     "nun"
@@ -902,9 +1450,43 @@
    "why": "the words name the bucket: cut in on it",
    "subject": "bucket",
    "start": 359.77,
-   "end": 369.37,
-   "say": "Suddenly the bamboo strip holding the bucket together snapped. The bottom fell out. The water was gone... and the moon in the water was gone.",
+   "end": 363.43,
+   "say": "Suddenly the bamboo strip holding the bucket together snapped.",
    "id": "c07b03",
+   "place": "garden/night",
+   "cast": [
+    "nun"
+   ],
+   "props": [
+    "bucket"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "nun",
+   "start": 363.43,
+   "end": 366.83,
+   "say": "The bottom fell out. The water was gone...",
+   "id": "c07b03.2",
+   "place": "garden/night",
+   "cast": [
+    "nun"
+   ],
+   "props": [
+    "bucket"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "nun",
+   "start": 366.83,
+   "end": 369.37,
+   "say": "and the moon in the water was gone.",
+   "id": "c07b03.3",
    "place": "garden/night",
    "cast": [
     "nun"
@@ -934,9 +1516,24 @@
    "why": "the people in the scene, held still",
    "subject": "nun",
    "start": 373.97,
-   "end": 381.3,
-   "say": "All the reflections she had been holding were gone, and only the real moon remained, shining in the sky.",
+   "end": 376.5,
+   "say": "All the reflections she had been holding were gone,",
    "id": "c07b04.2",
+   "place": "hills/night",
+   "cast": [
+    "nun"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "nun",
+   "start": 376.5,
+   "end": 381.3,
+   "say": "and only the real moon remained, shining in the sky.",
+   "id": "c07b04.3",
    "place": "hills/night",
    "cast": [
     "nun"
@@ -949,9 +1546,45 @@
    "why": "the words name the scroll: cut in on it",
    "subject": "scroll",
    "start": 381.3,
-   "end": 393.23,
-   "say": "Osho named a whole book after this story: No Water, No Moon. Your bucket is your mind. One day the bottom falls out... and that is not a loss. That is the beginning.",
+   "end": 386.13,
+   "say": "Osho named a whole book after this story: No Water, No Moon.",
    "id": "c07b05",
+   "place": "hills/dawn",
+   "cast": [
+    "seeker"
+   ],
+   "props": [
+    "scroll",
+    "bucket"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "seeker",
+   "start": 386.13,
+   "end": 390.27,
+   "say": "Your bucket is your mind. One day the bottom falls out...",
+   "id": "c07b05.2",
+   "place": "hills/dawn",
+   "cast": [
+    "seeker"
+   ],
+   "props": [
+    "scroll",
+    "bucket"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "seeker",
+   "start": 390.27,
+   "end": 393.23,
+   "say": "and that is not a loss. That is the beginning.",
+   "id": "c07b05.3",
    "place": "hills/dawn",
    "cast": [
     "seeker"
@@ -967,8 +1600,8 @@
    "why": "new place: show where we are",
    "subject": "seeker",
    "start": 393.23,
-   "end": 397.6,
-   "say": "Why do the masters tell stories?",
+   "end": 396.43,
+   "say": "Why do the masters tell",
    "id": "c08b01",
    "place": "zen/dusk",
    "cast": [
@@ -982,9 +1615,9 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "seeker",
-   "start": 397.6,
+   "start": 396.43,
    "end": 402.77,
-   "say": "Why not simply say the truth, plainly, in one sentence, and finish the matter?",
+   "say": "stories? Why not simply say the truth, plainly, in one sentence, and finish the matter?",
    "id": "c08b01.2",
    "place": "zen/dusk",
    "cast": [
@@ -999,8 +1632,8 @@
    "why": "man acts: on the action",
    "subject": "man",
    "start": 402.77,
-   "end": 408.07,
-   "say": "Because the mind is a clever guard at the gate. Give it a sentence, and it argues.",
+   "end": 405.87,
+   "say": "Because the mind is a clever guard at the gate.",
    "id": "c08b02",
    "place": "zen/dusk",
    "cast": [
@@ -1015,9 +1648,9 @@
    "shot": "full",
    "why": "man acts: on the action (size changed: no jump cut)",
    "subject": "man",
-   "start": 408.07,
+   "start": 405.87,
    "end": 412.53,
-   "say": "Give it a philosophy, and it collects it, like stamps in an album.",
+   "say": "Give it a sentence, and it argues. Give it a philosophy, and it collects it, like stamps in an album.",
    "id": "c08b02.2",
    "place": "zen/dusk",
    "cast": [
@@ -1067,8 +1700,8 @@
    "why": "new place: show where we are",
    "subject": null,
    "start": 423.63,
-   "end": 436.43,
-   "say": "That is why Osho told so many stories. Years later, on some ordinary afternoon, one suddenly opens inside you like a flower. And you laugh, because now you understand.",
+   "end": 433.53,
+   "say": "That is why Osho told so many stories. Years later, on some ordinary afternoon, one suddenly opens inside you like a flower.",
    "id": "c08b04",
    "place": "garden/day",
    "cast": [],
@@ -1078,8 +1711,23 @@
    "transition": "cut"
   },
   {
-   "shot": "medium",
-   "why": "seeker acts: on the action",
+   "shot": "pan",
+   "why": "no one in shot: travel across the scenery",
+   "subject": null,
+   "start": 433.53,
+   "end": 436.43,
+   "say": "And you laugh, because now you understand.",
+   "id": "c08b04.2",
+   "place": "garden/day",
+   "cast": [],
+   "props": [
+    "lotus"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "establishing",
+   "why": "new place: show where we are",
    "subject": "seeker",
    "start": 436.43,
    "end": 439.97,
@@ -1095,12 +1743,12 @@
    "transition": "dip"
   },
   {
-   "shot": "full",
-   "why": "seeker acts: on the action (size changed: no jump cut)",
+   "shot": "medium",
+   "why": "seeker acts: on the action",
    "subject": "seeker",
    "start": 439.97,
-   "end": 445.53,
-   "say": "Osho taught that silence is the real teaching of Zen. Close your eyes.",
+   "end": 443.83,
+   "say": "Osho taught that silence is the real teaching of Zen.",
    "id": "c09b01.2",
    "place": "mountain/night",
    "cast": [
@@ -1115,9 +1763,9 @@
    "shot": "insert",
    "why": "the words name the bell: cut in on it",
    "subject": "bell",
-   "start": 445.53,
+   "start": 443.83,
    "end": 451.13,
-   "say": "Imagine that somewhere far away, in a temple on a hill, a bell is being struck.",
+   "say": "Close your eyes. Imagine that somewhere far away, in a temple on a hill, a bell is being struck.",
    "id": "c09b01.3",
    "place": "mountain/night",
    "cast": [
@@ -1252,9 +1900,26 @@
    "why": "new place: show where we are",
    "subject": "seeker",
    "start": 483.57,
-   "end": 490.93,
-   "say": "The silence was here before the bell. It will be here after the bell. It is here now. You are this silence.",
+   "end": 486.63,
+   "say": "The silence was here before the bell. It will be here after",
    "id": "c09b06",
+   "place": "sea/night",
+   "cast": [
+    "seeker"
+   ],
+   "props": [
+    "bell"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "insert",
+   "why": "the words name the bell: cut in on it",
+   "subject": "bell",
+   "start": 486.63,
+   "end": 490.93,
+   "say": "the bell. It is here now. You are this silence.",
+   "id": "c09b06.2",
    "place": "sea/night",
    "cast": [
     "seeker"
@@ -1286,9 +1951,26 @@
    "why": "new place: show where we are",
    "subject": "seeker",
    "start": 494.57,
-   "end": 503.83,
-   "say": "And now, take a deep breath. Slowly open your eyes. Carry the sound of the bell with you... and the silence behind it.",
+   "end": 498.6,
+   "say": "And now, take a deep breath. Slowly open your eyes.",
    "id": "c09b08",
+   "place": "mountain/dawn",
+   "cast": [
+    "seeker"
+   ],
+   "props": [
+    "bell"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "insert",
+   "why": "the words name the bell: cut in on it",
+   "subject": "bell",
+   "start": 498.6,
+   "end": 503.83,
+   "say": "Carry the sound of the bell with you... and the silence behind it.",
+   "id": "c09b08.2",
    "place": "mountain/dawn",
    "cast": [
     "seeker"

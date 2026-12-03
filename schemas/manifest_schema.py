@@ -89,6 +89,7 @@ class KineticText(BaseModel):
     enter_frame: int
     exit_frame: int | None = None
     style: Literal["title", "subtitle", "date", "caption", "quote", "cc"] = "title"
+    card: bool = False  # a full-frame chapter card behind this title (long videos)
     animation: Animation = "pop"
     words: list[int] | None = None  # start frame of each space-separated word: highlights the word being spoken
 

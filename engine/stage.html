@@ -269,6 +269,8 @@ async function buildProp(d, parent) {
 }
 function buildText(d, parent) {
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
+  // chapter card: the title on a full frame of the theme's ink with a soft vignette, not over the action
+  const card = d.card ? el("rect", { width: W, height: H, fill: TH.plate, display: "none" }, parent) : null;
   const g = el("g", {}, parent);
   const n = el("text", {
     "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.display ? TH.display : BODY, "font-weight": st.display ? TH.weight : 700,
@@ -297,6 +299,7 @@ function buildText(d, parent) {
     },
     render(s, f) {
       const life = lifetime(d, s, f);
+      if (card) { card.setAttribute("display", life ? "inline" : "none"); if (life) card.setAttribute("opacity", (0.96 * life.pOut).toFixed(3)); }
       if (!life) return hide(g);
       g.setAttribute("display", "inline");
       const an = animate(d.animation, life.pIn);

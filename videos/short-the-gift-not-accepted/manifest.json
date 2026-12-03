@@ -29,7 +29,7 @@
    },
    "camera_frames": [
     0,
-    120
+    89
    ],
    "shots": [
     {
@@ -50,20 +50,42 @@
      "subject": "man",
      "camera_frames": [
       0,
-      120
+      89
      ]
+    },
+    {
+     "start_frame": 89,
+     "shot": "push",
+     "camera": {
+      "x": -123.8,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -123.8,
+      "y": 242.5,
+      "zoom": 7.467,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      98,
+      174
+     ],
+     "focus": true
     },
     {
      "start_frame": 174,
      "shot": "medium",
      "camera": {
-      "x": -8.1,
+      "x": 8.1,
       "y": 42.1,
       "zoom": 2.007,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 8.1,
+      "x": -8.1,
       "y": 42.1,
       "zoom": 2.047,
       "easing": "easeInOutCubic"
@@ -1098,7 +1120,7 @@
      ]
     },
     {
-     "start_frame": 1012,
+     "start_frame": 953,
      "shot": "full",
      "camera": {
       "x": 0.0,
