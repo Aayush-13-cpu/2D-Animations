@@ -153,6 +153,7 @@ jobs:
     needs: validate_and_plan
     if: ${{ !inputs.preview }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30  # a chunk takes 5-10 min; a stuck browser fails fast instead of holding the run for hours
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.validate_and_plan.outputs.matrix) }}

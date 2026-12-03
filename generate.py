@@ -107,11 +107,16 @@ def main():
     print(f"Started {len(runs)} runs: https://github.com/{repo}/actions/workflows/{WORKFLOW}")
     if a.no_wait:
         return
-    pending, results = dict(runs), {}
+    pending, results, retried = dict(runs), {}, set()
     while pending:
         time.sleep(30)
         for rid in list(pending):
             r = json.loads(sh("gh", "run", "view", str(rid), "--json", "status,conclusion", out=True))
+            if r["status"] == "completed" and r["conclusion"] != "success" and rid not in retried:
+                retried.add(rid)  # runner flakes (a stuck chunk, a network blip): re-run the failed jobs once
+                print(f"  {r['conclusion']:9} {pending[rid][0]} {pending[rid][2]} {pending[rid][3]}: re-running failed jobs")
+                sh("gh", "run", "rerun", str(rid), "--failed")
+                continue
             if r["status"] == "completed":
                 results[rid] = r["conclusion"]
                 ch, _, kind, vid = pending.pop(rid)
