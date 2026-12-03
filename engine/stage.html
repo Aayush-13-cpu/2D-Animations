@@ -476,6 +476,10 @@ function renderFrame(frameNumber, fps = 30) {
     cam.x += TH.handheld * (0.6 * Math.sin(f * 0.031 + 1.3) + 0.4 * Math.sin(f * 0.077)) / cam.zoom;
     cam.y += TH.handheld * (0.6 * Math.sin(f * 0.023 + 0.4) + 0.4 * Math.sin(f * 0.061 + 2.1)) / cam.zoom;
   }
+  // the paper drop shadow is drawn at zoom scale over the whole cast: past 2x it costs seconds a frame and is not
+  // visible in a close-up anyway, so close shots go without it
+  const paper = cam.zoom > 2 ? "none" : "url(#paper)";
+  if (sc.world.getAttribute("filter") !== paper) sc.world.setAttribute("filter", paper);
   HAZE.setAttribute("fill", s.sky ? SKIES[s.sky].bottom : TH.dip);
   HAZE.setAttribute("opacity", sh.focus ? 0.32 : 0);
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
