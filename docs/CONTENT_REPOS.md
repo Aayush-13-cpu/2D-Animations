@@ -32,6 +32,12 @@ engine reads `narration` (spoken, word for word), `visual` (staging: place, ligh
 `characters` (char ids), `fx`, `chapter` and `template = title` (chapter breaks). Rows without narration (sting,
 end screen) are skipped. Characters the engine has drawn: `GOLEM`, `RABBI`, `SHJACK`, `HEROJACK`, `JANE`; a new legend
 character needs a cutout design in `assets/build_cutout.py` (`PEOPLE` + `lore_source.ART`) first.
+Each legend is drawn in its period (from its characters: Victorian London for Spring-heeled Jack, Prague c. 1580 for
+the golem). People a `visual` describes are cast in that dress: gentlemen/aristocrats, ladies, servants, workmen,
+boys, constables, soldiers/sentries, the Lord Mayor, the Duke of Wellington (London); townsmen, townswomen, Emperor
+Rudolf II (Prague); crowds in period dress. If the narration names a role ("the Duke of Wellington") a generic
+figure in the shot is drawn as that person. Indoor visuals (hall, club, office, study, room) use a panelled room,
+an attic visual the timbered attic. Each sentence of a row is its own shot.
 
 ## Prompts to paste into a Claude session in each content repo
 

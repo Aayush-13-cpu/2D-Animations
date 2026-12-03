@@ -17,18 +17,25 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"  # the art always comes from this checkout (tests point ROOT at temporary videos)
 FPS, GF = 30, 850  # frame rate, world ground line
 # paper engine frames: output size, its ground line, default figure scale, crowd y offset/scale; K maps it to the world
 FRAMES = {"long": dict(W=1920, H=1080, GF=850, S0=1.5, CY=-20, CS=0.8, K=1.0, cc_y=968, cc_words=7, title_y=400),
           "short": dict(W=1080, H=1920, GF=1390, S0=1.6, CY=-40, CS=0.9, K=1080 / 1920, cc_words=4, cc_y=1580, title_y=560)}
 PEOPLE = {"jesus", "mary", "man", "woman", "elder", "child", "shepherd", "angel", "master", "monk", "seeker",
           "samurai", "nun", "nasruddin", "farmer", "dancer", "widow", "rabbi", "golem", "jack", "herojack", "jane"}
-SIZES = {"child": 0.62, "master": 1.06, "jesus": 1.06, "golem": 2.0, "jack": 1.15}  # the golem: twice a man's height
+PERIOD = {"victorian": {"gent", "workman", "lady", "maid", "constable", "soldier", "mayor", "duke", "urchin"},
+          "prague": {"townsman", "townswoman", "emperor"}}  # the legends' period dress (lore_source sets a beat's era)
+PEOPLE |= PERIOD["victorian"] | PERIOD["prague"]
+DRESS = {"victorian": {"man": "gent", "woman": "lady", "child": "urchin"}, "prague": {"man": "townsman", "woman": "townswoman"}}
+UNIQUE = {"jesus", "master", "angel", "jack", "herojack", "jane", "golem", "rabbi", "nasruddin"}  # never stand-ins
+SIZES = {"child": 0.62, "urchin": 0.7, "master": 1.06, "jesus": 1.06, "golem": 2.0, "jack": 1.15, "duke": 1.02}  # the golem: twice a man's height
 # performance: (gesture size, tempo) per character. Holy figures and elders move less and slower, a child bigger and
 # quicker; every instance also gets a seeded +-8% so two figures of one kind never gesture identically.
 PROFILE = {"jesus": (0.85, 1.5), "master": (0.75, 1.6), "angel": (0.9, 1.3), "elder": (0.85, 1.3), "monk": (0.8, 1.4),
            "nun": (0.85, 1.3), "widow": (0.85, 1.3), "child": (1.15, 0.75), "nasruddin": (1.15, 0.9), "dancer": (1.1, 0.8),
-           "golem": (1.2, 1.7), "rabbi": (0.85, 1.3), "jack": (1.25, 0.65), "herojack": (1.15, 0.75)}  # golem: big and heavy
+           "golem": (1.2, 1.7), "rabbi": (0.85, 1.3), "jack": (1.25, 0.65), "herojack": (1.15, 0.75),
+           "mayor": (0.8, 1.4), "duke": (0.8, 1.3), "emperor": (0.8, 1.5), "urchin": (1.15, 0.75), "soldier": (1.0, 0.85)}  # golem: big and heavy
 GESTURE_JOINTS = {"arm_left", "forearm_left", "arm_right", "forearm_right", "head"}
 SKY_OBJECTS = {"star", "moon", "cloud", "dove", "birds", "eagle"}  # never framed by the camera
 FLICKER = {"lamp", "candle", "fire"}
@@ -65,7 +72,7 @@ NAMES = {
     "disciples": "seeker", "student": "seeker", "samurai": "samurai", "warrior": "samurai", "nasruddin": "nasruddin",
     "mulla": "nasruddin", "farmer": "farmer", "dancer": "dancer", "widow": "widow", "woman": "woman", "girl": "woman",
     "mother": "woman", "wife": "woman", "daughter": "woman", "sister": "woman", "man": "man", "father": "man",
-    "son": "man", "king": "man", "soldier": "man", "brother": "man", "thief": "man", "professor": "man",
+    "son": "man", "king": "man", "soldier": "soldier", "soldiers": "soldier", "brother": "man", "thief": "man", "professor": "man",
     "fisherman": "man", "fishermen": "man", "child": "child", "boy": "child", "children": "child", "elder": "elder",
     "priest": "elder", "pharisee": "elder", "crowd": "crowd", "crowds": "crowd", "people": "crowd", "everyone": "crowd",
     "villagers": "crowd", "rabbi": "rabbi", "maharal": "rabbi", "loew": "rabbi", "golem": "golem", "yossele": "golem",
@@ -74,9 +81,13 @@ NAMES = {
     "peter": "man", "simon": "man", "andrew": "man", "john": "man", "james": "man", "thomas": "man", "judas": "man",
     "zacchaeus": "man", "lazarus": "man", "leper": "man", "pilate": "man", "herod": "man", "centurion": "man",
     "joseph": "man", "nicodemus": "man", "magdalene": "woman", "martha": "woman",
+    "mayor": "mayor", "constable": "constable", "policeman": "constable", "police": "constable", "sentry": "soldier",
+    "sentries": "soldier", "guard": "soldier", "guards": "soldier", "duke": "duke", "wellington": "duke", "emperor": "emperor",
+    "rudolf": "emperor", "servant": "maid", "maid": "maid", "aristocrat": "gent", "aristocrats": "gent", "gentleman": "gent",
+    "gentlemen": "gent", "marquess": "gent", "lucy": "woman", "sisters": "woman", "boys": "child",
     "elisabeth": "elder", "elizabeth": "elder", "simeon": "elder", "anna": "elder",  # the content repos draw the old as elder
 }
-FEMALE = {"mary", "woman", "nun", "widow", "dancer", "jane"}
+FEMALE = {"mary", "woman", "nun", "widow", "dancer", "jane", "lady", "maid", "townswoman"}
 HOLY = {"jesus", "master", "angel"}  # stay serene unless a sentence is about them
 VERBS = [  # spoken word (whole, lower case) -> what the character the sentence is about does at that moment
     (r"pray|prays|prayed|praying", "pray"), (r"knelt|kneel|kneels|kneeling", "kneel"), (r"bow|bows|bowed|bowing", "bow"),
@@ -97,7 +108,7 @@ VERBS = [  # spoken word (whole, lower case) -> what the character the sentence 
     # dramatic actions: acted only when the words just before name who does them ("night fell" moves no one)
     (r"leapt|leaped|leap|leaps|jumped|jump|jumps|sprang|springs|bounded|vaulted", "jump"),
     (r"struck|strikes|hit|hits|attacked|attacks|seized|seizes|grabbed|grabs|clawed|claws|tore|slashed|smashed|smashes|"
-     r"hurled|threw|pushed|punched|lunged|knocked|banged", "strike"),
+     r"hurled|threw|pushed|punched|lunged|knocked|banged|fired|shot|shoots|aimed", "strike"),
     (r"shaped|shapes|moulded|molded|moulds|molds|sculpted|kneaded|carved|formed", "work"),
     (r"read|reads|reading|wrote|writes|write|written|inscribed|studied|studies", "read"),
     (r"fell|falls|collapsed|collapses|crumbled|crumbles|toppled|fainted|died|dies", "fall"),
@@ -180,8 +191,11 @@ def resolve(kind: str, cast: list[str]) -> str | None:
     people = [k for k in cast if k in PEOPLE]
     if kind in people:
         return kind
-    if kind in ("man", "woman"):  # "a man" may be any adult figure of that sex in the shot (never a child)
-        return next((k for k in people if (k in FEMALE) == (kind == "woman") and k not in HOLY and k != "child"), None)
+    if kind in ("man", "woman") or (kind in PEOPLE and kind not in UNIQUE | FEMALE | {"child", "urchin"}):
+        # "a man", "the soldier": any adult figure of that sex in the shot plays it (never a child)
+        female, role = kind == "woman", kind not in ("man", "woman")  # Jack may be "a man", never "the soldier"
+        return next((k for k in people if (k in FEMALE) == female and k not in HOLY and k not in ("child", "urchin")
+                     and not (role and k in UNIQUE)), None)
     if kind in HOLY:
         return next((k for k in people if k in HOLY), None)
     if kind in FEMALE:  # Mary drawn as the shot's woman
@@ -560,6 +574,54 @@ def script_motion(people: list[dict], crowd: list[dict], words: list[dict], star
     return talk
 
 
+def script_cast(beat: dict, fr: dict | None = None) -> list[dict]:
+    """What the script demands that the staging lacks: a person the narration makes do something ("the soldiers fired",
+    "Lucy screamed") or an object it names ("she lit a candle"), as extra cast entries placed in free spots. Lore
+    beats dress them in their era. "_mention" is the word index; adapt brings them in on that word (narrate.py uses
+    the kinds only, so voices and figures agree)."""
+    fr = fr or FRAMES["long"]
+    words, era, W = beat["say"].split(), beat.get("era"), fr["W"]
+    cast = beat.get("cast", [])
+    kinds = [c["k"] for c in cast]
+    taken = [c.get("x", W / 2) for c in cast if c["k"] in PEOPLE or c["k"] == "crowd"]
+    inq = {k for a, b in quote_spans(words) for k in range(a, b + 1)}
+    out = []
+
+    def slot():
+        x = next((W * f for f in (0.27, 0.73, 0.16, 0.84, 0.5) if all(abs(W * f - t) >= 0.12 * W for t in taken)), None)
+        if x is not None:
+            taken.append(x)
+        return x
+
+    for k, w in enumerate(words):
+        kind = NAMES.get(norm(w))
+        if k in inq or kind not in PEOPLE or kind in HOLY or resolve(kind, kinds) or len(out) >= 2:
+            continue
+        if not any(rx.match(norm(v)) and a not in ("speak", "listen") for v in words[k + 1:k + 5] for rx, a in VERBS):
+            continue  # only someone the sentence makes act
+        if {norm(v) for v in words[max(0, k - 3):k]} & {"like", "way", "as", "than", "if"}:
+            continue  # a simile ("the way a child runs"), not someone in the scene
+        if kind in PERIOD["victorian"] | PERIOD["prague"] and kind not in PERIOD.get(era, ()):
+            kind = "woman" if kind in FEMALE else "man"  # no redcoats in Galilee
+        kind = DRESS.get(era, {}).get(kind, kind)
+        x = slot()
+        if x is not None and kind not in kinds:
+            out.append({"k": kind, "x": round(x), "_mention": k, **({"flip": True} if x > W / 2 else {})})
+            kinds.append(kind)
+    props = 0
+    for k, w in enumerate(words):
+        if k in inq or props >= 2:
+            continue
+        hit = next((a for a, rx in PROP_WORDS.items() if a not in ("blue_fire", "stone", "fire") and re.fullmatch(rx, norm(w))), None)
+        if hit and hit not in kinds and (ASSETS / f"props/{hit}.svg").exists():
+            x = slot()
+            if x is not None:
+                out.append({"k": hit, "x": round(x), "s": 1.2, "_mention": k})
+                kinds.append(hit)
+                props += 1
+    return out
+
+
 def build_cast(beat: dict, t0: float, t1: float, start_f: int, end_f: int, words: list[dict], sid: str, fr: dict,
                carry: list[str] = (), voiced: list | None = None):
     cast, characters, props, focus = beat.get("cast", []), [], [], []
@@ -583,10 +645,11 @@ def build_cast(beat: dict, t0: float, t1: float, start_f: int, end_f: int, words
         placed[j] = (x, y, s, z)
         if kind == "crowd":
             n, cs, cy = c.get("n", 12), c.get("s", fr["CS"]) * K, wy(c.get("y", fr["GF"] + fr["CY"]))
+            prefix = {"victorian": "crowd_v", "prague": "crowd_p"}.get(c.get("era"), "crowd_")  # period dress
             for i in range(n):
                 h = (i * 7919 + len(sid) * 31) % 97 / 97  # deterministic jitter
                 fx = x + (i - (n - 1) / 2) * 62 * cs + (h - 0.5) * 20
-                characters.append({"id": f"{sid}-crowd{j}-{i}", "asset": f"crowd_{1 + (i + j) % 6}", "z": cy + h * 14 - 30,
+                characters.append({"id": f"{sid}-crowd{j}-{i}", "asset": f"{prefix}{1 + (i + j) % 6}", "z": cy + h * 14 - 30,
                                    "rig": {"transform": {"x": fx, "y": cy + h * 14, "scale": cs * (0.85 + 0.25 * h)}},
                                    "animation": "none", "beats": []})
                 crowd.append(characters[-1])
@@ -596,6 +659,9 @@ def build_cast(beat: dict, t0: float, t1: float, start_f: int, end_f: int, words
             s *= SIZES.get(kind, 1.0)
             if y < GF - 60 and "in" not in c:  # perched up high (in a tree, on a roof): in front of the props
                 z += 2000
+        if "_mention" in c and words[c["_mention"]:]:  # brought in by the script: enters on the word that calls for it
+            at = words[c["_mention"]]["start"] - t0 - 0.4
+            c = {**c, "acts": [{"do": "appear", "at": at}] if at > 1.5 else []}
         beats, extra = act_beats(c, kind, t0, t1, x, y, s, to_world)
         item = {"id": f"{sid}-c{j}-{kind}", "asset": kind, "flip": bool(c.get("flip")), "z": z}
         if kind == "angel" or z >= 2000:  # flying or perched: no shadow on the ground
@@ -661,7 +727,7 @@ _VB = {}
 def prop_box(asset: str) -> tuple[float, float]:
     """(width, height) of a prop's art, from its SVG viewBox."""
     if asset not in _VB:
-        m = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', (ROOT / f"assets/props/{asset}.svg").read_text())
+        m = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', (ASSETS / f"props/{asset}.svg").read_text())
         _VB[asset] = (float(m.group(1)), float(m.group(2))) if m else (120.0, 120.0)
     return _VB[asset]
 
@@ -931,6 +997,7 @@ def build(video: str) -> tuple[dict, list[dict]]:
         sid = f"c{ci + 1:02d}b{bi + 1:02d}"
         heard = [w for w in words if t["start"] - 0.3 <= w["start"] < t["end"] + 0.3]
         said = align(beat["say"], heard, t["start"], t["end"])
+        beat = {**beat, "cast": beat.get("cast", []) + script_cast(beat, fr)}
         chars, props, focus, talk = build_cast(beat, t["start"], s1, sf, ef, said, sid, fr, carry, t.get("quotes"))
         for x in (NAMES.get(re.sub(r"[^a-z]", "", w["word"].lower())) for w in said):
             if x in PEOPLE:

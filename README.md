@@ -39,7 +39,11 @@ To redo only the picture after changing the engine or art, run **2 - Render Vide
 - **`engine/fetch_source.py`** reads `longform/videos/*.json` or `shorts/stories*.json` and normalises them;
   for lore-engine, **`engine/lore_source.py`** reads the Excel sheet (standard library) and stages each legend
   scene from its visual prompt (place, light, cast, props), one beat per sentence (each sentence adds the props
-  and weather it names).
+  and weather it names). Legends are cast in their period's dress (Victorian London or Prague c. 1580: gentlemen,
+  ladies, maids, constables, redcoats, the Lord Mayor, Wellington, Emperor Rudolf, period crowds) and indoor
+  scenes use a panelled room or the timbered attic.
+- **Script demands** (`adapt.script_cast`, every channel): a person the narration makes act ("the soldiers fired")
+  or an object it names ("she lit a candle") that the staging lacks is brought into the shot on that word.
 - **`engine/narrate.py`** voices each beat and records when it is spoken. Quoted speech is spoken in the
   character's own Kokoro voice (`VOICES`): marked quotes, "X said: …", King James *thou/thee/ye* lines and
   "I …, he says." Who speaks comes from `adapt.quote_speakers` (names, he/she, the dialogue so far), the same

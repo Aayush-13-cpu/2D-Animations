@@ -29,7 +29,9 @@
    "cast": [
     "jesus"
    ],
-   "props": [],
+   "props": [
+    "tomb"
+   ],
    "transition": "cut"
   },
   {
@@ -44,7 +46,9 @@
    "cast": [
     "jesus"
    ],
-   "props": [],
+   "props": [
+    "tomb"
+   ],
    "transition": "cut"
   },
   {
@@ -796,14 +800,15 @@
     "man"
    ],
    "props": [
-    "boat"
+    "boat",
+    "net"
    ],
    "transition": "dip"
   },
   {
-   "shot": "medium",
-   "why": "man acts: on the action",
-   "subject": "man",
+   "shot": "insert",
+   "why": "the words name the net: cut in on it",
+   "subject": "net",
    "start": 242.63,
    "end": 248.33,
    "say": "and Andrew his brother, casting a net into the sea: for they were fishers.",
@@ -814,7 +819,8 @@
     "man"
    ],
    "props": [
-    "boat"
+    "boat",
+    "net"
    ],
    "transition": "cut"
   },
@@ -849,7 +855,8 @@
     "man"
    ],
    "props": [
-    "net"
+    "net",
+    "boat"
    ],
    "transition": "cut"
   },
@@ -867,7 +874,8 @@
     "man"
    ],
    "props": [
-    "net"
+    "net",
+    "boat"
    ],
    "transition": "cut"
   },
@@ -908,29 +916,31 @@
   {
    "shot": "establishing",
    "why": "new place: show where we are",
-   "subject": "jesus",
+   "subject": "seeker",
    "start": 270.93,
    "end": 277.77,
    "say": "And seeing the multitudes, he went up into a mountain: and when he was set,",
    "id": "c07b01",
    "place": "mountain/day",
    "cast": [
-    "jesus"
+    "jesus",
+    "seeker"
    ],
    "props": [],
    "transition": "dip"
   },
   {
    "shot": "medium",
-   "why": "jesus acts: on the action",
-   "subject": "jesus",
+   "why": "seeker acts: on the action",
+   "subject": "seeker",
    "start": 277.77,
    "end": 282.5,
    "say": "his disciples came unto him: and he opened his mouth, and taught them.",
    "id": "c07b01.2",
    "place": "mountain/day",
    "cast": [
-    "jesus"
+    "jesus",
+    "seeker"
    ],
    "props": [],
    "transition": "cut"
@@ -1384,7 +1394,7 @@
   {
    "shot": "establishing",
    "why": "new place: show where we are",
-   "subject": "jesus",
+   "subject": "man",
    "start": 409.03,
    "end": 413.77,
    "say": "On his last night, he poured water into a basin,",
@@ -1430,9 +1440,9 @@
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "jesus acts: on the action (size changed: no jump cut)",
-   "subject": "jesus",
+   "shot": "insert",
+   "why": "the words name the bread: cut in on it",
+   "subject": "bread",
    "start": 420.2,
    "end": 424.83,
    "say": "Then he took bread, and gave thanks, and brake it, and gave unto them, saying:",
@@ -1444,7 +1454,8 @@
     "jesus"
    ],
    "props": [
-    "table"
+    "table",
+    "bread"
    ],
    "transition": "cut"
   },
@@ -1463,7 +1474,8 @@
     "jesus"
    ],
    "props": [
-    "table"
+    "table",
+    "bread"
    ],
    "transition": "cut"
   },
@@ -1583,7 +1595,9 @@
    "cast": [
     "jesus"
    ],
-   "props": [],
+   "props": [
+    "cross"
+   ],
    "transition": "dip"
   },
   {
@@ -1598,7 +1612,9 @@
    "cast": [
     "jesus"
    ],
-   "props": [],
+   "props": [
+    "cross"
+   ],
    "transition": "cut"
   },
   {

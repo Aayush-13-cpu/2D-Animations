@@ -30,7 +30,10 @@ VOICES = {"jesus": ("bm_george", 0.92), "angel": ("bm_lewis", 0.9), "mary": ("af
           "man": ("am_adam", 0.97), "elder": ("bm_daniel", 0.9), "shepherd": ("am_eric", 0.97), "farmer": ("am_eric", 0.97),
           "master": ("bm_fable", 0.9), "monk": ("bm_daniel", 0.92), "seeker": ("am_liam", 1.0), "samurai": ("am_onyx", 0.92),
           "nasruddin": ("am_puck", 1.0), "rabbi": ("bm_daniel", 0.9), "jack": ("am_onyx", 0.85), "herojack": ("am_fenrir", 1.0),
-          "jane": ("bf_emma", 1.0)}
+          "jane": ("bf_emma", 1.0), "gent": ("bm_lewis", 0.95), "workman": ("am_eric", 1.0), "lady": ("bf_isabella", 0.97),
+          "maid": ("bf_lily", 1.0), "constable": ("bm_daniel", 0.95), "soldier": ("am_fenrir", 0.95), "mayor": ("bm_george", 0.9),
+          "duke": ("bm_fable", 0.88), "urchin": ("af_sky", 1.08), "townsman": ("am_adam", 0.95), "townswoman": ("af_bella", 0.95),
+          "emperor": ("bm_george", 0.85)}
 LEAD_CHAPTER, LEAD_SCRIPT = 1.6, 0.3  # silence before each chapter (holds its title card) / before a plain script
 
 
@@ -38,7 +41,7 @@ def load_chapters(vdir: Path) -> tuple[list[list[dict]], float]:
     """Beats grouped by chapter ({say, cast kinds, cont}), and the lead-in before each chapter."""
     src = vdir / "source.json"
     if src.exists():
-        chapters = [[{"say": b["say"].strip(), "cast": [c["k"] for c in b.get("cast", [])], "cont": bool(b.get("cont"))}
+        chapters = [[{"say": b["say"].strip(), "cast": [c["k"] for c in b.get("cast", []) + adapt.script_cast(b)], "cont": bool(b.get("cont"))}
                      for b in ch["beats"]] for ch in json.loads(src.read_text(encoding="utf-8"))["chapters"]]
         lead = LEAD_CHAPTER
     else:

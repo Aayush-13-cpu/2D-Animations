@@ -20,7 +20,8 @@
        "k": "jack",
        "x": 960
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Late at night, someone rings the bell at a quiet house in Old Ford.",
@@ -35,6 +36,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -58,7 +60,7 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       },
@@ -67,7 +69,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "A man in a long cloak is standing in the dark.",
@@ -84,7 +87,7 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       },
@@ -94,6 +97,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -111,7 +115,7 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       },
@@ -120,7 +124,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "For God's sake, bring me a light.",
@@ -137,7 +142,7 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       },
@@ -147,6 +152,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -164,7 +170,7 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       },
@@ -174,6 +180,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -187,7 +194,7 @@
        "x": 700
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1220,
        "flip": true
       },
@@ -196,7 +203,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "And the moment she hands it to him, he throws off his cloak.",
@@ -209,7 +217,7 @@
        "x": 700
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1220,
        "flip": true
       },
@@ -219,6 +227,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -231,7 +240,8 @@
        "k": "jack",
        "x": 960
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "It leapt over walls no man could climb.",
@@ -244,6 +254,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -257,6 +268,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -270,6 +282,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -282,7 +295,8 @@
        "k": "herojack",
        "x": 960
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "The monster became a hero.",
@@ -295,6 +309,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -308,6 +323,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -323,7 +339,8 @@
      "fx": [
       "mist"
      ],
-     "cast": []
+     "cast": [],
+     "era": "victorian"
     },
     {
      "say": "People reported a strange figure on the commons at night. Tall. Thin.",
@@ -342,7 +359,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Wrapped in a cloak.",
@@ -362,6 +380,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -382,6 +401,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -392,14 +412,19 @@
      "cast": [
       {
        "k": "jack",
-       "x": 700
+       "x": 600
       },
       {
-       "k": "woman",
-       "x": 1220,
+       "k": "maid",
+       "x": 960
+      },
+      {
+       "k": "lady",
+       "x": 1320,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Her screams brought people running.",
@@ -412,14 +437,16 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "lamp",
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "By the time they arrived, the attacker was gone.",
@@ -432,7 +459,8 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "lamp",
@@ -440,6 +468,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -453,7 +482,8 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "lamp",
@@ -461,6 +491,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -474,9 +505,11 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Because of the impossible leaps, he became Spring-heeled Jack.",
@@ -489,9 +522,11 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -502,98 +537,48 @@
    "beats": [
     {
      "say": "On the ninth of January eighteen thirty eight, the Lord Mayor of London, Sir John Cowan, stood up at the Mansion House and read out an anonymous letter.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
-       "k": "man",
+       "k": "mayor",
        "x": 600
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 1320,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "The writer, a resident of Peckham, claimed that a group of wealthy young gentlemen had made a bet: one of them would roam the villages around London in disguise, as a ghost, a bear, or a devil, and terrify the people living there.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
-       "k": "man",
+       "k": "gent",
        "x": 600
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 960
       },
       {
-       "k": "man",
-       "x": 1320,
-       "flip": true
-      },
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "The Mayor thought it sounded exaggerated.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "man",
-       "x": 600
-      },
-      {
-       "k": "man",
-       "x": 960
-      },
-      {
-       "k": "man",
-       "x": 1320,
-       "flip": true
-      },
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "Then the letters started arriving.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "man",
-       "x": 600
-      },
-      {
-       "k": "man",
-       "x": 960
-      },
-      {
-       "k": "man",
+       "k": "gent",
        "x": 1320,
        "flip": true
       },
@@ -603,38 +588,71 @@
        "s": 1.2
       }
      ],
+     "era": "victorian"
+    },
+    {
+     "say": "The Mayor thought it sounded exaggerated.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "mayor",
+       "x": 600
+      },
+      {
+       "k": "gent",
+       "x": 960
+      },
+      {
+       "k": "gent",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "victorian"
+    },
+    {
+     "say": "Then the letters started arriving.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "mayor",
+       "x": 600
+      },
+      {
+       "k": "gent",
+       "x": 960
+      },
+      {
+       "k": "gent",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "Dozens of them. Women frightened into fits.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
-       "k": "man",
-       "x": 960
-      },
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      },
-      {
-       "k": "table",
-       "x": 1620,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "Servants too scared to walk home.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "man",
+       "k": "gent",
        "x": 960
       },
       {
@@ -648,16 +666,40 @@
        "s": 1.2
       }
      ],
+     "era": "victorian"
+    },
+    {
+     "say": "Servants too scared to walk home.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "gent",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "Whole neighbourhoods locking their doors at sunset.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
-       "k": "man",
+       "k": "gent",
        "x": 960
       },
       {
@@ -671,18 +713,19 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "Men formed patrols and went hunting with lanterns and clubs.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [
       "mist"
      ],
      "cast": [
       {
-       "k": "man",
+       "k": "duke",
        "x": 960
       },
       {
@@ -690,18 +733,19 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "According to legend, even the Duke of Wellington, the hero of Waterloo, then in his late sixties, rode out armed to look for him.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [
       "mist"
      ],
      "cast": [
       {
-       "k": "man",
+       "k": "duke",
        "x": 960
       },
       {
@@ -710,6 +754,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -734,7 +779,8 @@
        "x": 1620,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "The one that opened this video.",
@@ -753,6 +799,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -772,6 +819,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -789,7 +837,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "A tight suit that looked like white oilskin.",
@@ -807,6 +856,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -830,6 +880,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -847,11 +898,12 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "He grabbed her by the neck and tore at her dress with claws she said felt like metal.",
@@ -868,11 +920,12 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "She broke free and ran for the house.",
@@ -889,46 +942,57 @@
        "x": 960
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1320,
        "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "He caught her again on the steps.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
        "k": "jane",
-       "x": 700
+       "x": 600
       },
       {
-       "k": "woman",
-       "x": 1220,
-       "flip": true
-      }
-     ]
-    },
-    {
-     "say": "Her sister screamed from an upstairs window, and the family dragged Jane inside and slammed the door.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "jane",
-       "x": 700
+       "k": "jack",
+       "x": 960
       },
       {
-       "k": "woman",
-       "x": 1220,
+       "k": "lady",
+       "x": 1320,
        "flip": true
       }
      ],
+     "era": "victorian"
+    },
+    {
+     "say": "Her sister screamed from an upstairs window, and the family dragged Jane inside and slammed the door.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "lady",
+       "x": 1320,
+       "flip": true
+      }
+     ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -943,7 +1007,8 @@
        "k": "jack",
        "x": 960
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Then he was gone.",
@@ -958,118 +1023,111 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "On the second of March, The Times reported the case.",
-     "land": "town",
+     "land": "room",
      "sky": "day",
      "fx": [],
      "cast": [
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "jane",
-       "x": 600
+       "x": 700
       },
       {
-       "k": "woman",
-       "x": 960
-      },
-      {
-       "k": "man",
-       "x": 1320,
+       "k": "lady",
+       "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "A man was arrested, but Jane insisted her attacker had breathed fire.",
-     "land": "town",
+     "land": "room",
      "sky": "day",
      "fx": [],
      "cast": [
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "jane",
-       "x": 600
+       "x": 700
       },
       {
-       "k": "woman",
-       "x": 960
-      },
-      {
-       "k": "man",
-       "x": 1320,
+       "k": "lady",
+       "x": 1220,
        "flip": true
       },
       {
        "k": "fire",
-       "x": 300,
+       "x": 1620,
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "No ordinary man could do that.",
-     "land": "town",
+     "land": "room",
      "sky": "day",
      "fx": [],
      "cast": [
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "jane",
-       "x": 600
+       "x": 700
       },
       {
-       "k": "woman",
-       "x": 960
-      },
-      {
-       "k": "man",
-       "x": 1320,
+       "k": "lady",
+       "x": 1220,
        "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "He was never convicted.",
-     "land": "town",
+     "land": "room",
      "sky": "day",
      "fx": [],
      "cast": [
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "jane",
-       "x": 600
+       "x": 700
       },
       {
-       "k": "woman",
-       "x": 960
-      },
-      {
-       "k": "man",
-       "x": 1320,
+       "k": "lady",
+       "x": 1220,
        "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -1087,15 +1145,16 @@
      ],
      "cast": [
       {
-       "k": "woman",
+       "k": "lady",
        "x": 700
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "As they passed a narrow passage called Green Dragon Alley, a tall figure in a cloak stepped out of the shadows.",
@@ -1112,7 +1171,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "He spurted a blue flame straight into Lucy's face.",
@@ -1127,11 +1187,12 @@
        "x": 700
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "She collapsed into violent fits.",
@@ -1146,11 +1207,12 @@
        "x": 700
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1220,
        "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1166,11 +1228,12 @@
        "x": 700
       },
       {
-       "k": "woman",
+       "k": "lady",
        "x": 1220,
        "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1182,7 +1245,7 @@
      ],
      "cast": [
       {
-       "k": "man",
+       "k": "workman",
        "x": 960
       },
       {
@@ -1190,7 +1253,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "The same impossible details.",
@@ -1201,7 +1265,7 @@
      ],
      "cast": [
       {
-       "k": "man",
+       "k": "workman",
        "x": 960
       },
       {
@@ -1210,6 +1274,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1221,7 +1286,7 @@
      ],
      "cast": [
       {
-       "k": "man",
+       "k": "workman",
        "x": 960
       },
       {
@@ -1235,6 +1300,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -1252,7 +1318,7 @@
      ],
      "cast": [
       {
-       "k": "man",
+       "k": "workman",
        "x": 960
       },
       {
@@ -1260,7 +1326,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Remember the letter about rich young gentlemen and a bet.",
@@ -1271,7 +1338,7 @@
      ],
      "cast": [
       {
-       "k": "man",
+       "k": "workman",
        "x": 960
       },
       {
@@ -1280,6 +1347,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1291,22 +1359,24 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 600
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 1320,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Henry Beresford, the Marquess of Waterford.",
@@ -1317,22 +1387,24 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 600
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 1320,
        "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1344,22 +1416,24 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 600
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 1320,
        "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1369,15 +1443,16 @@
      "fx": [],
      "cast": [
       {
-       "k": "man",
+       "k": "gent",
        "x": 700
       },
       {
-       "k": "man",
+       "k": "gent",
        "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Was he Spring-heeled Jack?",
@@ -1394,7 +1469,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "It was never proven.",
@@ -1412,6 +1488,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1430,6 +1507,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1448,6 +1526,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1466,6 +1545,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1477,9 +1557,11 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "And some people simply believed it was the Devil himself.",
@@ -1490,9 +1572,11 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -1511,7 +1595,8 @@
        "k": "jack",
        "x": 960
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Always the same story: a figure who leapt over walls and vanished.",
@@ -1524,6 +1609,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1534,9 +1620,15 @@
      "cast": [
       {
        "k": "jack",
-       "x": 960
+       "x": 700
+      },
+      {
+       "k": "soldier",
+       "x": 1220,
+       "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Sentries on night duty said a figure sprang out of the dark, leapt over them, and slapped their faces with a cold, clammy hand.",
@@ -1546,9 +1638,15 @@
      "cast": [
       {
        "k": "jack",
-       "x": 960
+       "x": 700
+      },
+      {
+       "k": "soldier",
+       "x": 1220,
+       "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1559,14 +1657,24 @@
      "cast": [
       {
        "k": "jack",
+       "x": 600
+      },
+      {
+       "k": "soldier",
        "x": 960
+      },
+      {
+       "k": "soldier",
+       "x": 1320,
+       "flip": true
       },
       {
        "k": "fire",
        "x": 1620,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "The figure did not fall.",
@@ -1576,9 +1684,19 @@
      "cast": [
       {
        "k": "jack",
+       "x": 600
+      },
+      {
+       "k": "soldier",
        "x": 960
+      },
+      {
+       "k": "soldier",
+       "x": 1320,
+       "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1589,9 +1707,19 @@
      "cast": [
       {
        "k": "jack",
+       "x": 600
+      },
+      {
+       "k": "soldier",
        "x": 960
+      },
+      {
+       "k": "soldier",
+       "x": 1320,
+       "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1602,9 +1730,19 @@
      "cast": [
       {
        "k": "jack",
+       "x": 600
+      },
+      {
+       "k": "soldier",
        "x": 960
+      },
+      {
+       "k": "soldier",
+       "x": 1320,
+       "flip": true
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "And by then, Spring-heeled Jack had already escaped into another world entirely.",
@@ -1614,9 +1752,19 @@
      "cast": [
       {
        "k": "jack",
+       "x": 600
+      },
+      {
+       "k": "soldier",
        "x": 960
+      },
+      {
+       "k": "soldier",
+       "x": 1320,
+       "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1627,9 +1775,19 @@
      "cast": [
       {
        "k": "jack",
+       "x": 600
+      },
+      {
+       "k": "soldier",
        "x": 960
+      },
+      {
+       "k": "soldier",
+       "x": 1320,
+       "flip": true
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -1647,14 +1805,16 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "lamp",
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "They were the comic books of the Victorian age.",
@@ -1665,7 +1825,8 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "lamp",
@@ -1678,11 +1839,12 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "And from the eighteen sixties onward, Spring-heeled Jack became one of their stars.",
-     "land": "town",
+     "land": "attic",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -1691,29 +1853,7 @@
        "x": 700
       },
       {
-       "k": "child",
-       "x": 1220,
-       "flip": true
-      },
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "But the writers did something nobody expected.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "jack",
-       "x": 700
-      },
-      {
-       "k": "child",
+       "k": "urchin",
        "x": 1220,
        "flip": true
       },
@@ -1723,11 +1863,35 @@
        "s": 1.2
       }
      ],
+     "era": "victorian"
+    },
+    {
+     "say": "But the writers did something nobody expected.",
+     "land": "attic",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "urchin",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "victorian",
      "cont": true
     },
     {
      "say": "They made him the good guy.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -1736,28 +1900,30 @@
        "x": 700
       },
       {
-       "k": "man",
-       "x": 1220,
-       "flip": true
-      }
-     ]
-    },
-    {
-     "say": "In the later serials, Jack is a wronged young aristocrat who puts on a devil costume and spring-loaded boots, and hunts down criminals who are too rich or too powerful for the law.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "herojack",
-       "x": 700
-      },
-      {
-       "k": "man",
+       "k": "gent",
        "x": 1220,
        "flip": true
       }
      ],
+     "era": "victorian"
+    },
+    {
+     "say": "In the later serials, Jack is a wronged young aristocrat who puts on a devil costume and spring-loaded boots, and hunts down criminals who are too rich or too powerful for the law.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 700
+      },
+      {
+       "k": "gent",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1770,7 +1936,8 @@
        "k": "herojack",
        "x": 960
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "He terrifies corrupt men.",
@@ -1783,6 +1950,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1796,6 +1964,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1810,7 +1979,8 @@
        "k": "herojack",
        "x": 960
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "A mission to punish the wicked.",
@@ -1825,6 +1995,7 @@
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1845,6 +2016,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]
@@ -1862,7 +2034,8 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "jack",
@@ -1873,7 +2046,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Crowds said they watched a figure leap up and down William Henry Street, clearing whole houses, before he vanished for good.",
@@ -1884,13 +2058,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "victorian"
       },
       {
        "k": "jack",
        "x": 960
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1906,7 +2082,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Maybe he was a cruel aristocrat.",
@@ -1935,7 +2112,8 @@
        "x": 1620,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "Maybe a dozen copycats.",
@@ -1965,6 +2143,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -1995,6 +2174,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -2025,6 +2205,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     },
     {
@@ -2054,7 +2235,8 @@
        "x": 1620,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "victorian"
     },
     {
      "say": "The next one is waiting.",
@@ -2084,6 +2266,7 @@
        "s": 1.2
       }
      ],
+     "era": "victorian",
      "cont": true
     }
    ]

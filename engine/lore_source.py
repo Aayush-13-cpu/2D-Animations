@@ -24,7 +24,10 @@ ANIMATED = {"legend"}  # Videos.method values made as 2D animation
 ART = {"SHJACK": "jack", "HEROJACK": "herojack", "JANE": "jane", "RABBI": "rabbi", "GOLEM": "golem"}  # char_id -> asset
 
 # first match wins; checked against the visual prompt (lower case)
-LANDS = [(r"river|bank|vltava|thames", "river"), (r"\bsea\b|ship|harbou?r|coast", "sea"), (r"forest|woods", "forest"),
+LANDS = [(r"attic|loft|rafters|under old timber beams", "attic"),
+         (r"\broom\b|\bhall\b|club|office|study|parlou?r|bedroom|chamber|courtroom|\bcourt\b|tavern|\bpub\b|inside|"
+          r"interior|library|workshop|cellar|\bdesk\b|candle-lit|wood-panelled", "room"),
+         (r"river|bank|vltava|thames", "river"), (r"\bsea\b|ship|harbou?r|coast", "sea"), (r"forest|woods", "forest"),
          (r"mountain|cliff", "mountain"), (r"common|heath|moor|meadow|field|countryside|lane outside", "hills"),
          (r"garden", "garden")]
 SKIES = [(r"storm|lightning|thunder", "storm"), (r"night|moon|midnight|dark|lantern|torch|candle|gas ?lamp", "night"),
@@ -34,14 +37,26 @@ VISUAL_FX = [(r"\brain", "rain"), (r"mist|fog", "mist"), (r"lightning", "lightni
 PROPS = [(r"candle", "candle"), (r"lantern|lamp", "lamp"), (r"scroll|parchment", "scroll"), (r"torch|fire|flames", "fire"),
          (r"\bdesk\b|\btable\b", "table"), (r"\btrees?\b", "tree"), (r"\bbooks?\b", "scroll")]
 CROWD = r"mob|crowd|townspeople|townsfolk|families|congregation|people|audience|villagers|workmen|onlookers|hall full|cheering"
-# unnamed people a visual describes (first matches first, up to three figures). A cloaked/caped figure in these
-# legends is the legend's own monster: Spring-heeled Jack in the London videos.
-EXTRAS = [(r"(?:cloaked|caped|devilish|shadowy) figure", ["jack"]),
-          (r"three (?:robed )?men|two helpers|helpers|aristocrats|gentlemen|friends", ["man", "man"]),
-          (r"sisters|two (?:young )?(?:women|girls)", ["woman", "woman"]), (r"\bboy\b|\bchild\b|children", ["child"]),
-          (r"\bwoman|girl|lady\b", ["woman"]),
-          (r"young man|writer|printer|scholar|sage|emperor|constable|gentleman|aristocrat|mayor|clerk|lamplighter|"
-           r"coachman|policem[ae]n|watchman|magistrate|\bman\b", ["man"])]
+# Each legend has its period: the generic people a visual describes are drawn in that period's dress.
+ERA_OF = {"SHJACK": "victorian", "HEROJACK": "victorian", "JANE": "victorian", "GOLEM": "prague", "RABBI": "prague"}
+DRESS = {"victorian": {"man": "gent", "woman": "lady", "child": "urchin", "worker": "workman", "soldier": "soldier", "servant": "maid"},
+         "prague": {"man": "townsman", "woman": "townswoman", "child": "child", "worker": "townsman", "soldier": "townsman", "servant": "townswoman"},
+         None: {"man": "man", "woman": "woman", "child": "child", "worker": "man", "soldier": "man", "servant": "woman"}}
+# unnamed people a visual describes (first matches first, up to three figures; generic words are dressed by era).
+# A cloaked/caped figure in the London legend is Spring-heeled Jack; a clay giant in Prague is the golem.
+EXTRAS = [(r"(?:cloaked|caped|devilish|shadowy|menacing|terrifying|dark|tall) (?:victorian )?figure", ["jack"], "victorian"),
+          (r"clay (?:giant|figure|man|guard)|huge (?:clay )?(?:giant|figure)|\bgiant\b", ["golem"], "prague"),
+          (r"(?:old|elderly) rabbi|\brabbi\b", ["rabbi"], None),
+          (r"lord mayor|\bmayor\b", ["mayor"], "victorian"), (r"duke|wellington", ["duke"], "victorian"),
+          (r"emperor|rudolf", ["emperor"], "prague"), (r"constable|policem[ae]n|watchman|peeler", ["constable"], "victorian"),
+          (r"soldiers|sentries|guards", ["soldier", "soldier"], None), (r"soldier|sentry|\bguard\b", ["soldier"], None),
+          (r"(?<!brown )servant(?!'s| tunic)|\bmaid\b", ["servant"], None),
+          (r"three (?:robed )?men|two helpers|helpers|workmen|workers", ["worker", "worker"], None),
+          (r"lamplighter|carter|labourer|printer", ["worker"], None),
+          (r"aristocrats|gentlemen|friends", ["man", "man"], None),
+          (r"sisters|two (?:young )?(?:women|girls)", ["woman", "woman"], None), (r"\bboy\b|\bchild\b|children", ["child"], None),
+          (r"\bwoman|girl|lady\b", ["woman"], None),
+          (r"young man|writer|scholar|clerk|gentleman|aristocrat|\bman\b", ["man"], None)]
 
 
 def read_xlsx(data: bytes) -> dict[str, list[dict]]:
@@ -77,7 +92,7 @@ def read_xlsx(data: bytes) -> dict[str, list[dict]]:
     return out
 
 
-def stage(row: dict, prev: dict | None = None) -> dict:
+def stage(row: dict, prev: dict | None = None, era: str | None = None) -> dict:
     """One narrated Scenes row -> a beat: say + land/sky/fx/cast read from its visual prompt.
     A row with no visual of its own holds on the previous shot (same place and cast) instead of cutting away."""
     v = (row.get("visual") or "").lower()
@@ -91,18 +106,19 @@ def stage(row: dict, prev: dict | None = None) -> dict:
         fx.append("lightning")
     leads = [ART.get(c.strip().upper(), c.strip().lower()) for c in (row.get("characters") or "").split(",") if c.strip()]
     leads = list(dict.fromkeys(leads))
-    for rx, kinds in EXTRAS:  # unnamed people the shot describes, up to three figures in all
-        if re.search(rx, v):
+    for rx, kinds, only in EXTRAS:  # unnamed people the shot describes, up to three figures in all
+        if re.search(rx, v) and (only is None or only == era):
+            kinds = [DRESS[era].get(k, k) for k in kinds]
             kinds = [k for k in kinds if k not in ART.values() or k not in leads]  # one Jack, one golem
             leads += kinds[: max(0, 3 - len(leads))]
     xs = {1: [960], 2: [700, 1220], 3: [600, 960, 1320]}.get(len(leads[:3]), [])
     cast = [{"k": k, "x": x, **({"flip": True} if x > 960 else {})} for k, x in zip(leads[:3], xs)]
     if re.search(CROWD, v):
-        cast.insert(0, {"k": "crowd", "x": 960, "n": 10})
+        cast.insert(0, {"k": "crowd", "x": 960, "n": 10, **({"era": era} if era else {})})
     props = [p for rx, p in PROPS if re.search(rx, v)]
     for k, p in enumerate(dict.fromkeys(props)):  # beside the action, never on top of the leads
         cast.append({"k": p, "x": 300 + 1320 * (k % 2), "s": 1.2})
-    return {"say": row["narration"].strip(), "land": land, "sky": sky, "fx": fx, "cast": cast}
+    return {"say": row["narration"].strip(), "land": land, "sky": sky, "fx": fx, "cast": cast, **({"era": era} if era else {})}
 
 
 ABBREV = re.compile(r"^(?:Mr|Mrs|Ms|Dr|St|Rev|Capt|Col|Gen|Lt|Sgt|No|vs|etc)\.$")
@@ -152,11 +168,34 @@ def split(beat: dict) -> list[dict]:
     return out
 
 
-def held(rows: list[dict]) -> list[dict]:
+ROLES = [(r"duke|wellington", "duke"), (r"lord mayor|\bmayor\b", "mayor"), (r"emperor|rudolf", "emperor"),
+         (r"constables?|policem[ae]n|\bpolice\b", "constable"), (r"soldiers?|sentr(?:y|ies)", "soldier")]
+STAND_INS = {"gent", "workman", "townsman", "man"}
+
+
+def recast(beat: dict) -> dict:
+    """The narration names who this is ("the Duke of Wellington ..."); a generic figure of the period standing in for
+    them is drawn as that person. Not when the speaker only claims it ("I am a policeman, he says")."""
+    low, cast = beat["say"].lower(), [dict(c) for c in beat["cast"]]
+    for rx, role in ROLES:
+        if re.search(rx, low) and role not in {c["k"] for c in cast} and not re.search(r"\bi am a\b", low):
+            stand = next((c for c in cast if c["k"] in STAND_INS), None)
+            if stand:
+                stand["k"] = role
+    return {**beat, "cast": cast}
+
+
+def era_of(rows: list[dict]) -> str | None:
+    """The legend's period, from who is in it (Spring-heeled Jack: Victorian London; the golem: Prague c. 1580)."""
+    ids = [c.strip().upper() for r in rows for c in (r.get("characters") or "").split(",") if c.strip()]
+    return next((ERA_OF[i] for i in ids if i in ERA_OF), None)
+
+
+def held(rows: list[dict], era: str | None = None) -> list[dict]:
     out, prev = [], None
     for r in rows:
-        prev = stage(r, prev)
-        out += split(prev)
+        prev = stage(r, prev, era)
+        out += split(recast(prev))
     return out
 
 
@@ -185,16 +224,16 @@ def get(sheets: dict, repo: str, kind: str, vid: str) -> dict:
     if kind == "short":
         sh = next(s for s in sheets["Shorts"] if s["video_id"] == code and s["short_no"] == m.group(2))
         lo, hi = int(sh["from_scene"]), int(sh["to_scene"])
-        beats = held([r for r in rows if lo <= int(r["scene"]) <= hi and r.get("narration", "").strip()])
+        beats = held([r for r in rows if lo <= int(r["scene"]) <= hi and r.get("narration", "").strip()], era_of(rows))
         return {"id": vid, "title": sh["title"], "frame": "short", "channel": repo,
                 "chapters": [{"title": sh["title"], "ref": sh.get("hook_text", ""), "beats": beats}]}
-    chapters, prev = [], None
+    chapters, prev, era = [], None, era_of(rows)
     for r in rows:
         if not chapters or (r.get("chapter") and r["chapter"] != chapters[-1]["title"]):
             chapters.append({"title": video["title"] if not chapters else r["chapter"], "ref": "", "beats": []})
         if r.get("narration", "").strip():
-            prev = stage(r, prev)
-            chapters[-1]["beats"] += split(prev)
+            prev = stage(r, prev, era)
+            chapters[-1]["beats"] += split(recast(prev))
     return {"id": vid, "title": video["title"], "frame": "long", "channel": repo,
             "chapters": [c for c in chapters if c["beats"]]}
 
@@ -209,6 +248,14 @@ if __name__ == "__main__":  # self-check on tiny synthetic rows
     assert b["land"] == "river" and [c["k"] for c in b["cast"]][:3] == ["rabbi", "man", "man"] and "lamp" in [c["k"] for c in b["cast"]], b
     assert stage({"narration": "Then he forgot.", "visual": ""}, b) == {**b, "say": "Then he forgot."}
     assert sentences('He said: "Stop. Now." Then the clay moved. It walked.') == ['He said: "Stop. Now."', "Then the clay moved. It walked."], sentences('He said: "Stop. Now." Then the clay moved. It walked.')
+    v = stage({"narration": "x", "visual": "A dignified Victorian Lord Mayor reading a letter aloud in a grand wood-panelled hall full of gentlemen"}, None, "victorian")
+    assert v["land"] == "room" and [c["k"] for c in v["cast"]][:3] == ["crowd", "mayor", "gent"] and v["cast"][0]["era"] == "victorian", v
+    v = stage({"narration": "x", "visual": "A huge clay giant in a coarse brown servant's tunic carrying stones, an old rabbi"}, None, "prague")
+    assert [c["k"] for c in v["cast"]] == ["golem", "rabbi"], v
+    w = recast({"say": "Even the Duke of Wellington rode out with a pistol.", "cast": [{"k": "gent", "x": 960}, {"k": "lamp"}]})
+    assert [c["k"] for c in w["cast"]] == ["duke", "lamp"], w
+    assert recast({"say": "I am a policeman, he says.", "cast": [{"k": "gent"}]})["cast"][0]["k"] == "gent"
+    assert stage({"narration": "x", "visual": "a dark dusty synagogue attic under old timber beams"})["land"] == "attic"
     assert sentences("Then. The clay giant woke up slowly.") == ["Then. The clay giant woke up slowly."]
     s = split({**b, "say": "The rabbi worked all night. At dawn he lit a single candle and wrote the word."})
     assert len(s) == 2 and "cont" not in s[0] and s[1]["cont"] and "candle" in [c["k"] for c in s[1]["cast"]], s

@@ -18,13 +18,13 @@
    "transition": "cut",
    "shot": "establishing",
    "camera": {
-    "x": 0.0,
+    "x": -221.0,
     "y": 13.2,
     "zoom": 1.141,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
+    "x": -221.0,
     "y": 9.5,
     "zoom": 1.019,
     "easing": "easeInOutCubic"
@@ -38,13 +38,13 @@
      "start_frame": 0,
      "shot": "establishing",
      "camera": {
-      "x": 0.0,
+      "x": -221.0,
       "y": 13.2,
       "zoom": 1.141,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 0.0,
+      "x": -221.0,
       "y": 9.5,
       "zoom": 1.019,
       "easing": "easeInOutCubic"
@@ -57,20 +57,21 @@
     },
     {
      "start_frame": 294,
-     "shot": "full",
+     "shot": "insert",
      "camera": {
-      "x": 0.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "x": -442.0,
+      "y": 286.2,
+      "zoom": 4.0,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 0.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "x": -442.0,
+      "y": 286.2,
+      "zoom": 4.32,
       "easing": "easeInOutCubic"
      },
-     "subject": "master"
+     "subject": "bucket",
+     "focus": true
     }
    ],
    "characters": [
@@ -161,7 +162,23 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c01b01-c1-bucket",
+     "asset": "bucket",
+     "flip": false,
+     "z": 850.01,
+     "enter_frame": 299,
+     "animation": "fade",
+     "transform": {
+      "x": 518.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "idle": null
+    }
+   ],
    "text": [
     {
      "text": "Osho and the Zen Stories That Wake You Up",
@@ -2933,13 +2950,13 @@
    "transition": "cut",
    "shot": "establishing",
    "camera": {
-    "x": 40.0,
+    "x": 91.0,
     "y": 13.2,
     "zoom": 1.141,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 40.0,
+    "x": 91.0,
     "y": 9.5,
     "zoom": 1.019,
     "easing": "easeInOutCubic"
@@ -3004,53 +3021,15 @@
        "ease": 13
       },
       {
-       "frame": 3128,
-       "mouth": "C"
-      },
-      {
-       "frame": 3128,
-       "ease": 10,
+       "frame": 3132,
+       "ease": 14,
        "pose": {
-        "arm_left": 27.3,
-        "forearm_left": -15.6,
-        "arm_right": -46.9,
-        "forearm_right": -23.4
+        "head": -4.7
        }
       },
       {
-       "frame": 3131,
-       "mouth": "B"
-      },
-      {
-       "frame": 3134,
-       "mouth": "D"
-      },
-      {
-       "frame": 3136,
-       "mouth": "B"
-      },
-      {
-       "frame": 3139,
-       "mouth": "B"
-      },
-      {
-       "frame": 3142,
-       "mouth": "E"
-      },
-      {
-       "frame": 3145,
-       "mouth": "X"
-      },
-      {
-       "frame": 3151,
-       "ease": 10,
-       "pose": {
-        "arm_left": 0.0,
-        "forearm_left": 0.0,
-        "arm_right": 0.0,
-        "forearm_right": 0.0,
-        "head": 0.0
-       }
+       "frame": 3149,
+       "expression": "shocked"
       }
      ],
      "animation": "none"
@@ -3099,7 +3078,7 @@
        }
       },
       {
-       "frame": 3132,
+       "frame": 3135,
        "ease": 14,
        "pose": {
         "head": -5.9
@@ -3111,6 +3090,96 @@
       }
      ],
      "animation": "none"
+    },
+    {
+     "id": "c02b07-c3-child",
+     "asset": "child",
+     "flip": true,
+     "z": 850.03,
+     "enter_frame": 3014,
+     "animation": "fade",
+     "rig": {
+      "transform": {
+       "x": 1402.0,
+       "y": 850.0,
+       "scale": 0.9299999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 2940,
+       "ease": 20,
+       "pose": {
+        "head": -3.4,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 3020,
+       "ease": 20,
+       "pose": {
+        "head": 3.4,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 3100,
+       "ease": 20,
+       "pose": {
+        "head": -3.4,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 3128,
+       "mouth": "C"
+      },
+      {
+       "frame": 3128,
+       "ease": 10,
+       "pose": {
+        "arm_left": 39.8,
+        "forearm_left": -22.7,
+        "arm_right": -68.2,
+        "forearm_right": -34.1
+       }
+      },
+      {
+       "frame": 3131,
+       "mouth": "B"
+      },
+      {
+       "frame": 3134,
+       "mouth": "D"
+      },
+      {
+       "frame": 3136,
+       "mouth": "B"
+      },
+      {
+       "frame": 3139,
+       "mouth": "B"
+      },
+      {
+       "frame": 3142,
+       "mouth": "E"
+      },
+      {
+       "frame": 3145,
+       "mouth": "X"
+      },
+      {
+       "frame": 3151,
+       "ease": 10,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      }
+     ]
     }
    ],
    "props": [
@@ -4105,13 +4174,13 @@
    "transition": "cut",
    "shot": "establishing",
    "camera": {
-    "x": 70.0,
+    "x": -51.0,
     "y": 30.0,
     "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 70.0,
+    "x": -51.0,
     "y": 30.0,
     "zoom": 1.08,
     "easing": "easeInOutCubic"
@@ -4125,13 +4194,13 @@
      "start_frame": 4117,
      "shot": "establishing",
      "camera": {
-      "x": 70.0,
+      "x": -51.0,
       "y": 30.0,
       "zoom": 1.21,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 70.0,
+      "x": -51.0,
       "y": 30.0,
       "zoom": 1.08,
       "easing": "easeInOutCubic"
@@ -4296,6 +4365,63 @@
       }
      ],
      "animation": "none"
+    },
+    {
+     "id": "c03b03-c3-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.03,
+     "enter_frame": 4441,
+     "animation": "fade",
+     "rig": {
+      "transform": {
+       "x": 518.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 4159,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 4239,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 4319,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 4399,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 4479,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      }
+     ]
     }
    ],
    "props": [
@@ -4751,13 +4877,13 @@
    "transition": "cut",
    "shot": "establishing",
    "camera": {
-    "x": 70.0,
+    "x": -151.0,
     "y": 30.0,
     "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 70.0,
+    "x": -151.0,
     "y": 30.0,
     "zoom": 1.08,
     "easing": "easeInOutCubic"
@@ -4831,6 +4957,63 @@
       }
      ],
      "animation": "none"
+    },
+    {
+     "id": "c03b05-c1-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.01,
+     "enter_frame": 4905,
+     "animation": "fade",
+     "rig": {
+      "transform": {
+       "x": 518.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 4730,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 4810,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 4890,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 4932,
+       "ease": 40,
+       "transform": {
+        "x": 668.0
+       },
+       "gait": "walk"
+      },
+      {
+       "frame": 4970,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      }
+     ]
     }
    ],
    "props": [],
@@ -11397,19 +11580,39 @@
     "rays"
    ],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "insert",
    "camera": {
-    "x": 15.2,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": -442.0,
+    "y": 285.2,
+    "zoom": 4.0,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -15.2,
-    "y": 150.8,
-    "zoom": 1.938,
+    "x": -442.0,
+    "y": 285.2,
+    "zoom": 4.32,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 11439,
+     "shot": "insert",
+     "camera": {
+      "x": -442.0,
+      "y": 285.2,
+      "zoom": 4.0,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -442.0,
+      "y": 285.2,
+      "zoom": 4.32,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "scroll",
+     "focus": true
+    }
+   ],
    "characters": [
     {
      "id": "c07b05-c0-seeker",
@@ -11468,7 +11671,37 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c07b05-c1-scroll",
+     "asset": "scroll",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 518.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    },
+    {
+     "id": "c07b05-c2-bucket",
+     "asset": "bucket",
+     "flip": false,
+     "z": 850.02,
+     "enter_frame": 11577,
+     "animation": "fade",
+     "transform": {
+      "x": 1402.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "idle": null
+    }
+   ],
    "text": [
     {
      "text": "named a whole book after this story:",
@@ -13286,13 +13519,13 @@
    "transition": "cut",
    "shot": "establishing",
    "camera": {
-    "x": 0.0,
+    "x": -221.0,
     "y": 30.0,
     "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
+    "x": -221.0,
     "y": 30.0,
     "zoom": 1.08,
     "easing": "easeInOutCubic"
@@ -13306,13 +13539,13 @@
      "start_frame": 13984,
      "shot": "establishing",
      "camera": {
-      "x": 0.0,
+      "x": -221.0,
       "y": 30.0,
       "zoom": 1.21,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 0.0,
+      "x": -221.0,
       "y": 30.0,
       "zoom": 1.08,
       "easing": "easeInOutCubic"
@@ -13403,7 +13636,22 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c09b04-c1-bell",
+     "asset": "bell",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 518.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
    "text": [
     {
      "text": "Now the bell rings again.",
@@ -13530,20 +13778,21 @@
     },
     {
      "start_frame": 14381,
-     "shot": "full",
+     "shot": "insert",
      "camera": {
-      "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": -442.0,
+      "y": 195.5,
+      "zoom": 2.123,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 0.0,
-      "y": 110.0,
-      "zoom": 1.512,
+      "x": -442.0,
+      "y": 195.5,
+      "zoom": 2.292,
       "easing": "easeInOutCubic"
      },
-     "subject": "seeker"
+     "subject": "bell",
+     "focus": true
     }
    ],
    "characters": [
@@ -13618,7 +13867,23 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c09b05-c1-bell",
+     "asset": "bell",
+     "flip": false,
+     "z": 850.01,
+     "enter_frame": 14464,
+     "animation": "fade",
+     "transform": {
+      "x": 518.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "idle": null
+    }
+   ],
    "text": [
     {
      "text": "There is no need to think about",
@@ -13704,13 +13969,13 @@
    "transition": "cut",
    "shot": "establishing",
    "camera": {
-    "x": 0.0,
+    "x": -221.0,
     "y": 0.0,
     "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
+    "x": -221.0,
     "y": 0.0,
     "zoom": 1.08,
     "easing": "easeInOutCubic"
@@ -13785,7 +14050,22 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c09b06-c1-bell",
+     "asset": "bell",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 518.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
    "text": [
     {
      "text": "The silence was here before the bell.",

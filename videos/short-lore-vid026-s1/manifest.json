@@ -509,34 +509,34 @@
     },
     {
      "start_frame": 573,
-     "shot": "full",
+     "shot": "medium",
      "camera": {
-      "x": 236.2,
-      "y": 172.5,
-      "zoom": 3.911,
+      "x": -146.5,
+      "y": 78.1,
+      "zoom": 2.318,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 236.2,
-      "y": 172.5,
-      "zoom": 3.911,
+      "x": -132.5,
+      "y": 78.1,
+      "zoom": 2.365,
       "easing": "easeInOutCubic"
      },
-     "subject": "rabbi"
+     "subject": "golem"
     },
     {
      "start_frame": 673,
-     "shot": "medium",
+     "shot": "full",
      "camera": {
-      "x": 240.4,
-      "y": 172.5,
-      "zoom": 3.911,
+      "x": 48.4,
+      "y": -0.0,
+      "zoom": 1.778,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 232.1,
-      "y": 172.5,
-      "zoom": 3.989,
+      "x": 48.4,
+      "y": -0.0,
+      "zoom": 1.778,
       "easing": "easeInOutCubic"
      },
      "subject": "rabbi"
@@ -590,6 +590,47 @@
       }
      ],
      "animation": "none"
+    },
+    {
+     "id": "c01b03-c2-golem",
+     "asset": "golem",
+     "flip": false,
+     "z": 850.02,
+     "enter_frame": 601,
+     "animation": "fade",
+     "rig": {
+      "transform": {
+       "x": 820.5,
+       "y": 850.0,
+       "scale": 1.8
+      }
+     },
+     "beats": [
+      {
+       "frame": 485,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 565,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 645,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ]
     }
    ],
    "props": [
@@ -742,48 +783,31 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 236.2,
-    "y": 70.0,
-    "zoom": 2.24,
+    "x": 229.3,
+    "y": 78.1,
+    "zoom": 2.318,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 236.2,
-    "y": 70.0,
-    "zoom": 2.24,
+    "x": 243.2,
+    "y": 78.1,
+    "zoom": 2.365,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 741,
-     "shot": "full",
-     "camera": {
-      "x": 236.2,
-      "y": 70.0,
-      "zoom": 2.24,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": 236.2,
-      "y": 70.0,
-      "zoom": 2.24,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "golem"
-    },
-    {
-     "start_frame": 841,
      "shot": "medium",
      "camera": {
-      "x": 243.2,
+      "x": 229.3,
       "y": 78.1,
       "zoom": 2.318,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 229.3,
+      "x": 243.2,
       "y": 78.1,
       "zoom": 2.365,
       "easing": "easeInOutCubic"
@@ -791,7 +815,7 @@
      "subject": "golem"
     },
     {
-     "start_frame": 949,
+     "start_frame": 841,
      "shot": "full",
      "camera": {
       "x": 236.2,
@@ -803,6 +827,23 @@
       "x": 236.2,
       "y": 70.0,
       "zoom": 2.24,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "golem"
+    },
+    {
+     "start_frame": 949,
+     "shot": "medium",
+     "camera": {
+      "x": 229.3,
+      "y": 78.1,
+      "zoom": 2.318,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 243.2,
+      "y": 78.1,
+      "zoom": 2.365,
       "easing": "easeInOutCubic"
      },
      "subject": "golem"

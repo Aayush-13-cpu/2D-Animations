@@ -17,14 +17,16 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "candle",
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "In the Jewish Town, the Sabbath is about to begin.",
@@ -35,7 +37,8 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "candle",
@@ -43,6 +46,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     }
    ]
@@ -53,7 +57,7 @@
    "beats": [
     {
      "say": "And in a house near the synagogue, something enormous, made of clay, begins to move on its own.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -66,7 +70,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "It smashes through the door.",
@@ -77,13 +82,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "It tears through the streets. People run screaming.",
@@ -94,13 +101,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -112,13 +121,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -130,13 +141,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -149,7 +162,8 @@
        "k": "golem",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "And at the end, I will tell you the strangest part.",
@@ -162,6 +176,7 @@
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -175,6 +190,7 @@
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     }
    ]
@@ -185,29 +201,7 @@
    "beats": [
     {
      "say": "The man at the centre of the story was real.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "rabbi",
-       "x": 960
-      },
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      },
-      {
-       "k": "scroll",
-       "x": 1620,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "Rabbi Judah Loew, known as the Maharal.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -226,11 +220,35 @@
        "s": 1.2
       }
      ],
+     "era": "prague"
+    },
+    {
+     "say": "Rabbi Judah Loew, known as the Maharal.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "A towering scholar of the sixteenth century, and the chief rabbi of Prague.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -249,11 +267,12 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "He wrote books on philosophy, ethics and mysticism.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -262,7 +281,7 @@
        "x": 700
       },
       {
-       "k": "man",
+       "k": "emperor",
        "x": 1220,
        "flip": true
       },
@@ -276,11 +295,12 @@
        "x": 1620,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "In fifteen ninety two, he was even received by the Emperor, Rudolf the Second, a ruler obsessed with alchemy and the occult.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -289,7 +309,7 @@
        "x": 700
       },
       {
-       "k": "man",
+       "k": "emperor",
        "x": 1220,
        "flip": true
       },
@@ -299,6 +319,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -310,9 +331,11 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "They lived crowded behind walls, and they were often blamed when anything went wrong.",
@@ -323,9 +346,11 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -337,14 +362,16 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "fire",
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "One accusation could end in a riot.",
@@ -355,7 +382,8 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "fire",
@@ -363,6 +391,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -375,7 +404,8 @@
        "k": "rabbi",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "Something no mob could hurt.",
@@ -388,6 +418,7 @@
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     }
    ]
@@ -409,11 +440,11 @@
        "x": 600
       },
       {
-       "k": "man",
+       "k": "townsman",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "townsman",
        "x": 1320,
        "flip": true
       },
@@ -422,7 +453,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "In the dark, they dug up wet river clay and shaped it, with their bare hands, into the figure of a man. A giant.",
@@ -435,11 +467,11 @@
        "x": 600
       },
       {
-       "k": "man",
+       "k": "golem",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "townsman",
        "x": 1320,
        "flip": true
       },
@@ -448,7 +480,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "Lying on its back in the mud.",
@@ -461,11 +494,11 @@
        "x": 600
       },
       {
-       "k": "man",
+       "k": "golem",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "townsman",
        "x": 1320,
        "flip": true
       },
@@ -475,6 +508,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -490,11 +524,11 @@
        "x": 600
       },
       {
-       "k": "man",
+       "k": "golem",
        "x": 960
       },
       {
-       "k": "man",
+       "k": "townsman",
        "x": 1320,
        "flip": true
       },
@@ -508,11 +542,12 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "The clay grew hot.",
-     "land": "river",
+     "land": "room",
      "sky": "night",
      "fx": [
       "fireflies"
@@ -522,11 +557,12 @@
        "k": "golem",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "It glowed like an oven.",
-     "land": "river",
+     "land": "room",
      "sky": "night",
      "fx": [
       "fireflies"
@@ -537,11 +573,12 @@
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "Steam rose from the body.",
-     "land": "river",
+     "land": "room",
      "sky": "night",
      "fx": [
       "fireflies"
@@ -552,6 +589,7 @@
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -574,7 +612,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "And the giant opened its eyes.",
@@ -597,6 +636,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -610,7 +650,7 @@
        "x": 700
       },
       {
-       "k": "man",
+       "k": "townsman",
        "x": 1220,
        "flip": true
       },
@@ -619,7 +659,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "Either way, the golem was alive.",
@@ -632,7 +673,7 @@
        "x": 700
       },
       {
-       "k": "man",
+       "k": "townsman",
        "x": 1220,
        "flip": true
       },
@@ -642,6 +683,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -659,7 +701,8 @@
        "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "It could not think for itself.",
@@ -677,6 +720,7 @@
        "flip": true
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -695,6 +739,7 @@
        "flip": true
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -713,6 +758,7 @@
        "flip": true
       }
      ],
+     "era": "prague",
      "cont": true
     }
    ]
@@ -736,7 +782,8 @@
        "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "By night, the rabbi sent him out to walk the streets of the Jewish Town.",
@@ -754,6 +801,7 @@
        "flip": true
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -766,7 +814,8 @@
        "k": "golem",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "The town was saved.",
@@ -779,6 +828,7 @@
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -789,14 +839,20 @@
      "cast": [
       {
        "k": "golem",
-       "x": 960
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       },
       {
        "k": "lamp",
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "Somewhere out in the dark, the clay giant was watching over them.",
@@ -806,7 +862,12 @@
      "cast": [
       {
        "k": "golem",
-       "x": 960
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       },
       {
        "k": "lamp",
@@ -814,28 +875,12 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "But the golem was getting bigger.",
-     "land": "town",
-     "sky": "day",
-     "fx": [],
-     "cast": [
-      {
-       "k": "golem",
-       "x": 700
-      },
-      {
-       "k": "rabbi",
-       "x": 1220,
-       "flip": true
-      }
-     ]
-    },
-    {
-     "say": "Every day, the story says, it grew a little taller.",
-     "land": "town",
+     "land": "room",
      "sky": "day",
      "fx": [],
      "cast": [
@@ -849,11 +894,30 @@
        "flip": true
       }
      ],
+     "era": "prague"
+    },
+    {
+     "say": "Every day, the story says, it grew a little taller.",
+     "land": "room",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "rabbi",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "And a little harder to control.",
-     "land": "town",
+     "land": "room",
      "sky": "day",
      "fx": [],
      "cast": [
@@ -867,6 +931,7 @@
        "flip": true
       }
      ],
+     "era": "prague",
      "cont": true
     }
    ]
@@ -900,7 +965,8 @@
        "x": 1620,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "Every Friday, before the Sabbath began, the rabbi took the scroll out of the golem's mouth, and it lay still until the holy day was over.",
@@ -928,6 +994,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -955,28 +1022,12 @@
        "x": 1620,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "The rabbi was already in the synagogue, leading the prayers.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "rabbi",
-       "x": 960
-      },
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "Back at the house, the golem stood alone in the dark.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -990,11 +1041,30 @@
        "s": 1.2
       }
      ],
+     "era": "prague"
+    },
+    {
+     "say": "Back at the house, the golem stood alone in the dark.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "And it started to move.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -1008,6 +1078,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1019,13 +1090,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "It smashed furniture, uprooted trees, threw carts into the walls.",
@@ -1036,13 +1109,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1054,50 +1129,31 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "Someone ran into the synagogue, screaming.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
-       "k": "man",
-       "x": 960
-      },
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "The golem has gone mad.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "crowd",
-       "x": 960,
-       "n": 10
-      },
-      {
-       "k": "man",
+       "k": "townsman",
        "x": 960
       },
       {
@@ -1106,6 +1162,31 @@
        "s": 1.2
       }
      ],
+     "era": "prague"
+    },
+    {
+     "say": "The golem has gone mad.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10,
+       "era": "prague"
+      },
+      {
+       "k": "townsman",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1123,7 +1204,8 @@
        "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "The giant turned toward him, towering over the old man.",
@@ -1141,6 +1223,7 @@
        "flip": true
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1163,7 +1246,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "In the versions with the word on its forehead, he rubbed out the first letter, and emet, truth, became met. Dead.",
@@ -1186,6 +1270,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1199,7 +1284,8 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
@@ -1210,7 +1296,8 @@
        "x": 1220,
        "flip": true
       }
-     ]
+     ],
+     "era": "prague"
     }
    ]
   },
@@ -1225,7 +1312,8 @@
      "fx": [
       "mist"
      ],
-     "cast": []
+     "cast": [],
+     "era": "prague"
     },
     {
      "say": "The story says he carried it up into the attic of the Old-New Synagogue, one of the oldest synagogues in Europe, and forbade anyone to go up there ever again.",
@@ -1235,6 +1323,7 @@
       "mist"
      ],
      "cast": [],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1244,7 +1333,8 @@
      "fx": [
       "mist"
      ],
-     "cast": []
+     "cast": [],
+     "era": "prague"
     },
     {
      "say": "It still stands in Prague today.",
@@ -1254,6 +1344,7 @@
       "mist"
      ],
      "cast": [],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1264,11 +1355,12 @@
       "mist"
      ],
      "cast": [],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "For generations, people whispered that the golem was still up there, waiting under a pile of old prayer books, for the day someone would bring it back.",
-     "land": "town",
+     "land": "attic",
      "sky": "night",
      "fx": [
       "mist"
@@ -1279,18 +1371,29 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "When the attic was renovated in eighteen eighty three, the workers went up. They found dust. Old books. And no golem.",
-     "land": "town",
+     "land": "attic",
      "sky": "night",
      "fx": [],
      "cast": [
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
+      },
+      {
+       "k": "townsman",
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       },
       {
        "k": "lamp",
@@ -1302,7 +1405,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     }
    ]
   },
@@ -1312,30 +1416,7 @@
    "beats": [
     {
      "say": "Now the strangest part.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      },
-      {
-       "k": "table",
-       "x": 1620,
-       "s": 1.2
-      },
-      {
-       "k": "scroll",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "Rabbi Loew wrote many books.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -1355,11 +1436,36 @@
        "s": 1.2
       }
      ],
+     "era": "prague"
+    },
+    {
+     "say": "Rabbi Loew wrote many books.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "So did his students.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -1379,11 +1485,12 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "Not one of them ever mentions a golem.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
@@ -1403,6 +1510,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1412,10 +1520,11 @@
      "fx": [],
      "cast": [
       {
-       "k": "man",
+       "k": "townsman",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "In eighteen thirty eight, a journalist named Franz Klutschak published one of the first golem stories about the rabbi in a popular magazine.",
@@ -1424,47 +1533,21 @@
      "fx": [],
      "cast": [
       {
-       "k": "man",
+       "k": "townsman",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "And many of the details people know today, the false accusations, the giant guardian, come from a book published in nineteen oh nine by Yudl Rosenberg, who presented it as an old manuscript.",
-     "land": "town",
+     "land": "room",
      "sky": "day",
      "fx": [],
      "cast": [
       {
-       "k": "man",
-       "x": 960
-      },
-      {
-       "k": "lamp",
-       "x": 300,
-       "s": 1.2
-      },
-      {
-       "k": "scroll",
-       "x": 1620,
-       "s": 1.2
-      },
-      {
-       "k": "table",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "Researchers believe he wrote it himself.",
-     "land": "town",
-     "sky": "day",
-     "fx": [],
-     "cast": [
-      {
-       "k": "man",
+       "k": "townsman",
        "x": 960
       },
       {
@@ -1483,44 +1566,51 @@
        "s": 1.2
       }
      ],
+     "era": "prague"
+    },
+    {
+     "say": "Researchers believe he wrote it himself.",
+     "land": "room",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "townsman",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "But the idea itself is truly ancient.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
-       "k": "man",
-       "x": 960
+       "k": "golem",
+       "x": 700
       },
       {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      },
-      {
-       "k": "scroll",
-       "x": 1620,
-       "s": 1.2
-      },
-      {
-       "k": "table",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "The Talmud already tells of a sage who created an artificial man, and medieval mystics wrote instructions for bringing clay to life.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
-      {
-       "k": "man",
-       "x": 960
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       },
       {
        "k": "candle",
@@ -1538,17 +1628,56 @@
        "s": 1.2
       }
      ],
+     "era": "prague"
+    },
+    {
+     "say": "The Talmud already tells of a sage who created an artificial man, and medieval mystics wrote instructions for bringing clay to life.",
+     "land": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "The golem is old.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
-       "k": "man",
-       "x": 960
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       },
       {
        "k": "candle",
@@ -1566,17 +1695,23 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
      "say": "Its Prague address is new.",
-     "land": "town",
+     "land": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
-       "k": "man",
-       "x": 960
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       },
       {
        "k": "candle",
@@ -1594,6 +1729,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     }
    ]
@@ -1611,13 +1747,20 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
-       "k": "man",
-       "x": 960
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "In nineteen twenty, a German silent film turned the golem into a movie monster, years before the most famous Frankenstein film.",
@@ -1628,13 +1771,20 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
-       "k": "man",
-       "x": 960
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "townsman",
+       "x": 1220,
+       "flip": true
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1648,13 +1798,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "A gentle giant made of stone or clay, fighting for the weak.",
@@ -1667,13 +1819,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1687,13 +1841,15 @@
       {
        "k": "crowd",
        "x": 960,
-       "n": 10
+       "n": 10,
+       "era": "prague"
       },
       {
        "k": "golem",
        "x": 960
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1711,7 +1867,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "Make something powerful enough to save you, and one day you may have to find the courage to stop it.",
@@ -1729,6 +1886,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     },
     {
@@ -1746,7 +1904,8 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "era": "prague"
     },
     {
      "say": "The next one is waiting.",
@@ -1764,6 +1923,7 @@
        "s": 1.2
       }
      ],
+     "era": "prague",
      "cont": true
     }
    ]

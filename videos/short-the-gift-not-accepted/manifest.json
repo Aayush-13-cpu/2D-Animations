@@ -54,7 +54,7 @@
      ]
     },
     {
-     "start_frame": 175,
+     "start_frame": 174,
      "shot": "medium",
      "camera": {
       "x": -8.1,
@@ -265,7 +265,7 @@
      "x": 540.0,
      "y": 1580,
      "enter_frame": 74,
-     "exit_frame": 93,
+     "exit_frame": 92,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -279,12 +279,12 @@
      "text": "and insulted him for",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 93,
+     "enter_frame": 92,
      "exit_frame": 131,
      "style": "cc",
      "animation": "none",
      "words": [
-      93,
+      92,
       104,
       116,
       125
@@ -295,7 +295,7 @@
      "x": 540.0,
      "y": 1580,
      "enter_frame": 131,
-     "exit_frame": 170,
+     "exit_frame": 171,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -308,14 +308,14 @@
      "text": "Shouting, spitting, calling him",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 178,
+     "enter_frame": 177,
      "exit_frame": 241,
      "style": "cc",
      "animation": "none",
      "words": [
-      178,
+      177,
       204,
-      224,
+      225,
       231
      ]
     },
@@ -330,7 +330,7 @@
      "words": [
       241,
       248,
-      261,
+      260,
       272
      ]
     },
@@ -375,7 +375,7 @@
   {
    "id": "c01b02",
    "start_frame": 365,
-   "end_frame": 676,
+   "end_frame": 671,
    "background": "garden",
    "sky": "day",
    "fx": [],
@@ -394,49 +394,8 @@
     "easing": "easeInOutCubic"
    },
    "camera_frames": [
-    383,
-    407
-   ],
-   "shots": [
-    {
-     "start_frame": 365,
-     "shot": "tracking",
-     "camera": {
-      "x": 0.0,
-      "y": 42.1,
-      "zoom": 2.007,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": 90.0,
-      "y": 61.2,
-      "zoom": 2.007,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "man",
-     "camera_frames": [
-      383,
-      407
-     ]
-    },
-    {
-     "start_frame": 464,
-     "shot": "close",
-     "camera": {
-      "x": 123.8,
-      "y": 232.0,
-      "zoom": 7.467,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": 123.8,
-      "y": 232.0,
-      "zoom": 7.765,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "master",
-     "focus": true
-    }
+    381,
+    405
    ],
    "characters": [
     {
@@ -480,11 +439,11 @@
        "ease": 13
       },
       {
-       "frame": 467,
+       "frame": 458,
        "mouth": "C"
       },
       {
-       "frame": 467,
+       "frame": 458,
        "ease": 10,
        "pose": {
         "arm_left": 27.0,
@@ -494,60 +453,74 @@
        }
       },
       {
-       "frame": 468,
+       "frame": 460,
        "mouth": "C"
       },
       {
-       "frame": 472,
+       "frame": 464,
        "mouth": "A"
       },
       {
-       "frame": 475,
-       "mouth": "C"
-      },
-      {
-       "frame": 478,
+       "frame": 468,
        "mouth": "B"
       },
       {
-       "frame": 481,
+       "frame": 471,
+       "mouth": "A"
+      },
+      {
+       "frame": 474,
        "mouth": "E"
       },
       {
+       "frame": 478,
+       "mouth": "D"
+      },
+      {
+       "frame": 481,
+       "mouth": "D"
+      },
+      {
        "frame": 484,
-       "mouth": "C"
+       "mouth": "B"
       },
       {
        "frame": 487,
-       "mouth": "B"
-      },
-      {
-       "frame": 489,
-       "mouth": "D"
-      },
-      {
-       "frame": 492,
-       "mouth": "D"
-      },
-      {
-       "frame": 494,
-       "mouth": "B"
-      },
-      {
-       "frame": 497,
-       "mouth": "C"
-      },
-      {
-       "frame": 500,
        "mouth": "G"
       },
       {
-       "frame": 502,
+       "frame": 490,
        "mouth": "D"
       },
       {
-       "frame": 505,
+       "frame": 493,
        "mouth": "D"
+      },
+      {
+       "frame": 496,
+       "mouth": "B"
+      },
+      {
+       "frame": 499,
+       "mouth": "B"
+      },
+      {
+       "frame": 502,
+       "mouth": "B"
+      },
+      {
+       "frame": 503,
+       "ease": 10,
+       "pose": {
+        "arm_left": 11.6,
+        "forearm_left": -54.1,
+        "arm_right": -11.6,
+        "forearm_right": 54.1
+       }
+      },
+      {
+       "frame": 505,
+       "mouth": "B"
       },
       {
        "frame": 508,
@@ -558,69 +531,47 @@
        "mouth": "B"
       },
       {
-       "frame": 512,
-       "ease": 10,
-       "pose": {
-        "arm_left": 11.6,
-        "forearm_left": -54.1,
-        "arm_right": -11.6,
-        "forearm_right": 54.1
-       }
-      },
-      {
        "frame": 514,
-       "mouth": "B"
-      },
-      {
-       "frame": 517,
-       "mouth": "B"
-      },
-      {
-       "frame": 521,
-       "mouth": "B"
-      },
-      {
-       "frame": 524,
        "mouth": "E"
       },
       {
-       "frame": 528,
+       "frame": 517,
        "mouth": "D"
       },
       {
-       "frame": 531,
+       "frame": 520,
        "mouth": "B"
       },
       {
-       "frame": 534,
-       "mouth": "C"
-      },
-      {
-       "frame": 537,
+       "frame": 523,
        "mouth": "A"
       },
       {
-       "frame": 540,
+       "frame": 527,
        "mouth": "C"
       },
       {
-       "frame": 543,
+       "frame": 530,
+       "mouth": "C"
+      },
+      {
+       "frame": 533,
        "mouth": "B"
       },
       {
-       "frame": 547,
+       "frame": 535,
        "mouth": "X"
       },
       {
-       "frame": 554,
+       "frame": 545,
        "mouth": "F"
       },
       {
-       "frame": 557,
-       "mouth": "C"
+       "frame": 548,
+       "mouth": "E"
       },
       {
-       "frame": 557,
+       "frame": 548,
        "ease": 10,
        "pose": {
         "arm_left": 27.0,
@@ -630,35 +581,31 @@
        }
       },
       {
-       "frame": 560,
+       "frame": 551,
+       "mouth": "C"
+      },
+      {
+       "frame": 554,
+       "mouth": "B"
+      },
+      {
+       "frame": 557,
+       "mouth": "B"
+      },
+      {
+       "frame": 559,
        "mouth": "B"
       },
       {
        "frame": 562,
-       "mouth": "B"
-      },
-      {
-       "frame": 565,
-       "mouth": "B"
-      },
-      {
-       "frame": 568,
-       "mouth": "C"
-      },
-      {
-       "frame": 572,
-       "mouth": "B"
-      },
-      {
-       "frame": 575,
        "mouth": "G"
       },
       {
-       "frame": 578,
+       "frame": 564,
        "mouth": "X"
       },
       {
-       "frame": 584,
+       "frame": 570,
        "ease": 10,
        "pose": {
         "arm_left": 11.6,
@@ -704,7 +651,7 @@
        "ease": 8
       },
       {
-       "frame": 383,
+       "frame": 381,
        "ease": 24,
        "transform": {
         "x": 1016.25
@@ -712,7 +659,7 @@
        "gait": "run"
       },
       {
-       "frame": 471,
+       "frame": 462,
        "ease": 14,
        "pose": {
         "head": -5.9
@@ -727,15 +674,11 @@
        }
       },
       {
-       "frame": 582,
+       "frame": 568,
        "expression": "shocked"
       },
       {
-       "frame": 638,
-       "expression": "neutral"
-      },
-      {
-       "frame": 640,
+       "frame": 619,
        "pose": {
         "arm_left": 34.3,
         "forearm_left": -19.6,
@@ -745,7 +688,11 @@
        "ease": 8
       },
       {
-       "frame": 670,
+       "frame": 624,
+       "expression": "neutral"
+      },
+      {
+       "frame": 649,
        "pose": {
         "arm_left": 0.0,
         "forearm_left": 0.0,
@@ -765,131 +712,131 @@
      "text": "When the man ran",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 372,
-     "exit_frame": 391,
+     "enter_frame": 370,
+     "exit_frame": 387,
      "style": "cc",
      "animation": "none",
      "words": [
-      372,
-      373,
-      376,
-      383
+      370,
+      370,
+      374,
+      381
      ]
     },
     {
      "text": "out of breath,",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 391,
-     "exit_frame": 421,
+     "enter_frame": 387,
+     "exit_frame": 417,
      "style": "cc",
      "animation": "none",
      "words": [
-      391,
-      401,
-      403
+      387,
+      395,
+      398
      ]
     },
     {
      "text": "the Buddha asked:",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 421,
-     "exit_frame": 454,
+     "enter_frame": 418,
+     "exit_frame": 452,
      "style": "cc",
      "animation": "none",
      "words": [
+      418,
       421,
-      422,
-      430
+      428
      ]
     },
     {
      "text": "If you bring someone",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 467,
-     "exit_frame": 489,
+     "enter_frame": 458,
+     "exit_frame": 478,
      "style": "cc",
      "animation": "none",
      "words": [
-      467,
-      468,
-      472,
-      478
+      458,
+      460,
+      464,
+      468
      ]
     },
     {
      "text": "a gift, and he",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 489,
-     "exit_frame": 517,
+     "enter_frame": 478,
+     "exit_frame": 508,
      "style": "cc",
      "animation": "none",
      "words": [
-      489,
-      494,
-      502,
-      514
+      478,
+      484,
+      490,
+      505
      ]
     },
     {
      "text": "does not accept it,",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 517,
-     "exit_frame": 554,
+     "enter_frame": 508,
+     "exit_frame": 545,
      "style": "cc",
      "animation": "none",
      "words": [
+      508,
+      511,
       517,
-      521,
-      528,
-      540
+      527
      ]
     },
     {
      "text": "whose is the gift?",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 554,
-     "exit_frame": 590,
+     "enter_frame": 545,
+     "exit_frame": 576,
      "style": "cc",
      "animation": "none",
      "words": [
+      545,
+      551,
       554,
-      557,
-      562,
-      572
+      559
      ]
     },
     {
      "text": "Mine, of course,",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 607,
-     "exit_frame": 640,
+     "enter_frame": 599,
+     "exit_frame": 619,
      "style": "cc",
      "animation": "none",
      "words": [
-      607,
-      617,
-      623
+      599,
+      604,
+      614
      ]
     },
     {
      "text": "said the man.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 640,
-     "exit_frame": 664,
+     "enter_frame": 619,
+     "exit_frame": 655,
      "style": "cc",
      "animation": "none",
      "words": [
-      640,
-      643,
-      647
+      619,
+      632,
+      637
      ]
     },
     {
@@ -897,7 +844,7 @@
      "x": 540.0,
      "y": 330,
      "enter_frame": 365,
-     "exit_frame": 676,
+     "exit_frame": 671,
      "style": "subtitle",
      "animation": "none"
     }
@@ -905,8 +852,8 @@
   },
   {
    "id": "c01b03",
-   "start_frame": 676,
-   "end_frame": 832,
+   "start_frame": 671,
+   "end_frame": 827,
    "background": "garden",
    "sky": "dusk",
    "fx": [
@@ -941,7 +888,7 @@
      },
      "beats": [
       {
-       "frame": 676,
+       "frame": 671,
        "pose": {
         "leg_left": -75,
         "leg_right": 75,
@@ -957,7 +904,7 @@
        "ease": 13
       },
       {
-       "frame": 706,
+       "frame": 701,
        "pose": {
         "arm_left": 0.0,
         "forearm_left": 0.0,
@@ -968,7 +915,7 @@
        "ease": 13
       },
       {
-       "frame": 776,
+       "frame": 771,
        "ease": 20,
        "pose": {
         "head": 2.3,
@@ -992,7 +939,7 @@
      },
      "beats": [
       {
-       "frame": 707,
+       "frame": 702,
        "ease": 20,
        "pose": {
         "head": -2.9,
@@ -1000,7 +947,7 @@
        }
       },
       {
-       "frame": 766,
+       "frame": 761,
        "pose": {
         "arm_left": -24.5,
         "forearm_left": -58.8,
@@ -1025,79 +972,79 @@
      "text": "Then I do not",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 679,
-     "exit_frame": 692,
+     "enter_frame": 674,
+     "exit_frame": 687,
      "style": "cc",
      "animation": "none",
      "words": [
+      674,
+      675,
       679,
-      680,
-      684,
-      688
+      682
      ]
     },
     {
      "text": "accept your anger,",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 692,
-     "exit_frame": 722,
+     "enter_frame": 687,
+     "exit_frame": 713,
      "style": "cc",
      "animation": "none",
      "words": [
-      692,
-      701,
-      708
+      687,
+      697,
+      703
      ]
     },
     {
      "text": "said the Buddha.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 722,
-     "exit_frame": 750,
+     "enter_frame": 713,
+     "exit_frame": 745,
      "style": "cc",
      "animation": "none",
      "words": [
+      713,
       722,
-      728,
-      732
+      727
      ]
     },
     {
      "text": "Please, take it home",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 760,
-     "exit_frame": 796,
+     "enter_frame": 755,
+     "exit_frame": 791,
      "style": "cc",
      "animation": "none",
      "words": [
+      755,
       760,
-      765,
-      785,
-      790
+      781,
+      785
      ]
     },
     {
      "text": "with you.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 796,
-     "exit_frame": 821,
+     "enter_frame": 791,
+     "exit_frame": 817,
      "style": "cc",
      "animation": "none",
      "words": [
-      796,
-      803
+      791,
+      798
      ]
     },
     {
      "text": "The Gift Not Accepted",
      "x": 540.0,
      "y": 330,
-     "enter_frame": 676,
-     "exit_frame": 832,
+     "enter_frame": 671,
+     "exit_frame": 827,
      "style": "subtitle",
      "animation": "none"
     }
@@ -1105,8 +1052,8 @@
   },
   {
    "id": "c01b04",
-   "start_frame": 832,
-   "end_frame": 1124,
+   "start_frame": 827,
+   "end_frame": 1119,
    "background": "zen",
    "sky": "dusk",
    "fx": [],
@@ -1125,12 +1072,12 @@
     "easing": "easeInOutCubic"
    },
    "camera_frames": [
-    832,
-    952
+    827,
+    947
    ],
    "shots": [
     {
-     "start_frame": 832,
+     "start_frame": 827,
      "shot": "establishing",
      "camera": {
       "x": 0.0,
@@ -1146,12 +1093,12 @@
      },
      "subject": "seeker",
      "camera_frames": [
-      832,
-      952
+      827,
+      947
      ]
     },
     {
-     "start_frame": 1020,
+     "start_frame": 1012,
      "shot": "full",
      "camera": {
       "x": 0.0,
@@ -1183,7 +1130,7 @@
      },
      "beats": [
       {
-       "frame": 862,
+       "frame": 857,
        "pose": {
         "leg_left": -75,
         "leg_right": 75,
@@ -1199,11 +1146,11 @@
        "ease": 8
       },
       {
-       "frame": 892,
+       "frame": 887,
        "expression": "calm"
       },
       {
-       "frame": 932,
+       "frame": 927,
        "ease": 20,
        "pose": {
         "head": 3.0,
@@ -1211,7 +1158,7 @@
        }
       },
       {
-       "frame": 1012,
+       "frame": 1007,
        "ease": 20,
        "pose": {
         "head": -3.0,
@@ -1219,7 +1166,7 @@
        }
       },
       {
-       "frame": 1092,
+       "frame": 1087,
        "ease": 20,
        "pose": {
         "head": 3.0,
@@ -1236,12 +1183,12 @@
      "text": "taught:",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 845,
-     "exit_frame": 865,
+     "enter_frame": 841,
+     "exit_frame": 860,
      "style": "cc",
      "animation": "none",
      "words": [
-      845
+      841
      ]
     },
     {
@@ -1249,107 +1196,107 @@
      "x": 540.0,
      "y": 1580,
      "enter_frame": 871,
-     "exit_frame": 915,
+     "exit_frame": 910,
      "style": "cc",
      "animation": "none",
      "words": [
       871,
-      890,
-      896
+      886,
+      891
      ]
     },
     {
      "text": "An insult is a",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 926,
-     "exit_frame": 952,
+     "enter_frame": 922,
+     "exit_frame": 947,
      "style": "cc",
      "animation": "none",
      "words": [
-      926,
-      928,
-      940,
-      949
+      922,
+      923,
+      935,
+      944
      ]
     },
     {
      "text": "parcel. You don't have",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 952,
-     "exit_frame": 986,
+     "enter_frame": 947,
+     "exit_frame": 982,
      "style": "cc",
      "animation": "none",
      "words": [
-      952,
-      976,
-      977,
-      983
+      947,
+      956,
+      971,
+      978
      ]
     },
     {
      "text": "to open it.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 986,
-     "exit_frame": 1020,
+     "enter_frame": 982,
+     "exit_frame": 1015,
      "style": "cc",
      "animation": "none",
      "words": [
+      982,
       986,
-      992,
-      1001
+      997
      ]
     },
     {
      "text": "Let it stay with",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 1023,
-     "exit_frame": 1045,
+     "enter_frame": 1015,
+     "exit_frame": 1040,
      "style": "cc",
      "animation": "none",
      "words": [
-      1023,
-      1025,
-      1028,
-      1037
+      1015,
+      1021,
+      1024,
+      1032
      ]
     },
     {
      "text": "the one who brought",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 1045,
-     "exit_frame": 1068,
+     "enter_frame": 1040,
+     "exit_frame": 1063,
      "style": "cc",
      "animation": "none",
      "words": [
+      1040,
       1045,
-      1049,
-      1055,
-      1060
+      1050,
+      1055
      ]
     },
     {
      "text": "it.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 1068,
-     "exit_frame": 1087,
+     "enter_frame": 1063,
+     "exit_frame": 1082,
      "style": "cc",
      "animation": "none",
      "words": [
-      1068
+      1063
      ]
     },
     {
      "text": "The Gift Not Accepted",
      "x": 540.0,
      "y": 330,
-     "enter_frame": 832,
-     "exit_frame": 1124,
+     "enter_frame": 827,
+     "exit_frame": 1119,
      "style": "subtitle",
      "animation": "none"
     }

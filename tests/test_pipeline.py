@@ -45,7 +45,8 @@ class Pipeline(unittest.TestCase):
 
     def test_speaker_attribution(self):
         self.assertEqual(shot("short-the-annunciation", "c01b02")[1]["subject"], "angel")  # unattributed greeting
-        self.assertEqual(shot("the-life-of-jesus", "c10b02")[1]["subject"], "jesus")  # "he ... saying:" after "the Master"
+        board = BUILT["the-life-of-jesus"][1]  # "he ... saying:" after "the Master": the close-up is on Jesus
+        self.assertEqual({n["subject"] for n in board if n["id"].startswith("c10b02") and n["shot"] == "close"}, {"jesus"})
 
     def test_walks_use_gait(self):  # legs come from stage.html's gait cycle, not 8-frame leg keys
         for v, (m, _) in BUILT.items():  # (a lunge or a recoil is a short shift, not a walk)
@@ -169,6 +170,22 @@ class Lore(unittest.TestCase):
         self.assertTrue(any(b.get("cont") for b in beats))
         self.assertTrue(all(len(b["say"].split()) < 60 for b in beats))
         self.assertIn("jack", {c["k"] for b in beats for c in b["cast"]})
+
+    def test_period_cast(self):  # legends are cast in their own period's dress, never the gospels' robes
+        for name, era_kinds, wrong in (("lore-vid025", {"mayor", "duke", "soldier", "lady", "gent"}, {"man", "woman", "townsman"}),
+                                       ("lore-vid026", {"emperor", "townsman", "golem", "rabbi"}, {"man", "woman", "gent", "soldier"})):
+            m, _ = self.build(name)
+            kinds = {c["asset"] for s in m["scenes"] for c in s["characters"]}
+            self.assertTrue(era_kinds <= kinds, (name, era_kinds - kinds))
+            self.assertFalse(kinds & wrong, name)
+            self.assertFalse({k for k in kinds if k.startswith("crowd_") and not k.startswith(("crowd_v", "crowd_p"))}, name)
+
+    def test_script_demands(self):  # people the narration makes act and objects it names join the shot
+        add = lambda say, cast, era=None: [e["k"] for e in adapt.script_cast({"say": say, "cast": cast, **({"era": era} if era else {})})]
+        self.assertEqual(add("Then the soldiers fired at him.", [{"k": "jack", "x": 960}], "victorian"), ["soldier"])
+        self.assertEqual(add("Then the soldiers fired at him.", [{"k": "jesus", "x": 960}]), ["man"])  # no redcoats in Galilee
+        self.assertEqual(add("He ran the way a child runs to its mother.", [{"k": "man", "x": 960}]), [])  # a simile
+        self.assertEqual(add("She lit a candle and wept.", [{"k": "woman", "x": 960}]), ["candle"])
 
     def test_golem_cast(self):
         m, board = self.build("lore-vid026")

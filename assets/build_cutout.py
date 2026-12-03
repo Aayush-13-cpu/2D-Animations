@@ -50,7 +50,24 @@ PEOPLE = {
     "jack": ("#e9e6dc", "#c9c5b8", "#15151b", "#cfc8bd", "short"),  # white oilskin suit, black cloak, helmet, red eyes
     "herojack": ("#a81c24", "#18181e", "#18181e", "#e8c0a0", "short"),  # scarlet and black devil costume, bat-wing cape
     "jane": ("#8d8f94", "#75777c", "#f2efe8", "#f0c8a0", "long"),  # plain grey cotton day dress, white collar
+    # the legends' period cast: London 1837-1904 (the Spring-heeled Jack years) and Prague c. 1580 (the golem)
+    "gent": ("#2a2d38", "#1e2028", "#f2efe8", "#f0c8a0", "short"),  # frock coat, top hat, cravat, side-whiskers
+    "workman": ("#6b5a45", "#4a4f5a", "#d8c9a8", "#e0ac7e", "short"),  # waistcoat, rolled shirt sleeves, flat cap
+    "lady": ("#5a4a6e", "#4a3c5c", "#e8dcc4", "#f0c8a0", "long"),  # long day dress, shawl, bonnet tied under the chin
+    "maid": ("#3c4a5c", "#323e4e", "#f6f3ec", "#f0c8a0", "long"),  # dark servant's dress, white cap and apron
+    "constable": ("#1f2a4a", "#1a1f30", "#c9cfd8", "#e8b88e", "short"),  # Metropolitan Police: blue tailcoat, tall hat
+    "soldier": ("#b22222", "#9a1c1c", "#f6f3ec", "#e8b88e", "short"),  # British redcoat: shako, white cross-belts
+    "mayor": ("#1d1d24", "#16161c", "#e0b040", "#ecc0a0", "long"),  # Lord Mayor: black gown, fur trim, gold chain
+    "duke": ("#202838", "#1a2030", "#c9a640", "#ecc0a0", "short"),  # Wellington: dark coat, high collar, white hair, the nose
+    "urchin": ("#7a5a3a", "#4a4f5a", "#d8c9a8", "#f0c090", "short"),  # Victorian boy: short jacket, flat cap
+    "townsman": ("#3a3530", "#2c2824", "#c9b89a", "#e0ac7e", "long"),  # Prague Jewish quarter: long dark coat, flat hat, beard
+    "townswoman": ("#5a3a3a", "#47302f", "#d8cfc0", "#e8b88e", "long"),  # dark dress, shawl, headscarf
+    "emperor": ("#7a1f2a", "#5a1820", "#e0b040", "#ecc0a0", "long"),  # Rudolf II: crimson robe, white ruff, crown, beard
 }
+CROWD_V = [("gent", "#2a2d38", "#1e2028"), ("lady", "#5a4a6e", "#4a3c5c"), ("workman", "#6b5a45", "#4a4f5a"),
+           ("lady", "#3f5a4a", "#324a3c"), ("gent", "#4a3a2e", "#2e2620"), ("maid", "#3c4a5c", "#323e4e")]  # London
+CROWD_P = [("townsman", "#3a3530", "#2c2824"), ("townswoman", "#5a3a3a", "#47302f"), ("townsman", "#2e3440", "#242a34"),
+           ("townswoman", "#4a4a3a", "#3a3a2e"), ("townsman", "#4a3a2e", "#3a2e24"), ("townswoman", "#3a3a4a", "#2e2e3a")]  # Prague
 CROWD = [("man", "#4f7fc0", "#3a62a0"), ("woman", "#d6587e", "#b0405f"), ("man", "#6aa84f", "#4f8a3a"),
          ("woman", "#e8a33a", "#c9862a"), ("man", "#8a77b8", "#6c5a98"), ("woman", "#a0703a", "#7d5528")]
 HAIR = {"brown": "#5a3a24", "dark": "#2f2420", "grey": "#b8b2a8", "white": "#f2efe8"}
@@ -114,7 +131,7 @@ def face_groups(white: str = WHITE, ink: str = INK) -> str:
 def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str) -> str:
     hair = HAIR["brown"] if kind in ("jesus", "shepherd") else HAIR["dark"]
     back, top, beard, held, waist, behind = [], [], "", "", "", ""  # behind: drawn first inside the torso (capes)
-    front, hand_r, claws, wide, eyes, rest = "", 8, False, 1.0, (WHITE, INK), None
+    front, hand_r, claws, wide, eyes, rest, pants = "", 8, False, 1.0, (WHITE, INK), None, shade
     if kind in ("jesus", "master", "angel"):  # sunburst aureole behind the head
         rays = "".join(f'<path d="M0 -138 L{70 * math.cos(a - .1):.1f} {-138 + 70 * math.sin(a - .1):.1f} '
                        f'L{70 * math.cos(a + .1):.1f} {-138 + 70 * math.sin(a + .1):.1f} Z"/>'
@@ -198,6 +215,60 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         top.append(f'<path d="M-46 -146 Q-40 -182 0 -184 Q40 -182 46 -146 Q24 -168 0 -170 Q-24 -168 -46 -146 Z" fill="{HAIR["brown"]}"/>'
                    f'<path d="M0 -184 L0 -170" stroke="{darken(HAIR["brown"], 0.4)}" stroke-width="2"/>')
         waist = f'<path d="M-18 -101 L0 -88 L18 -101 L10 -103 L0 -96 L-10 -103 Z" fill="{acc}"/>'
+    hat = lambda w, h, col, brim: (f'<path d="M-{w} -172 L-{w - 3} -{172 + h} Q0 -{176 + h} {w - 3} -{172 + h} L{w} -172 Z" fill="{col}"/>'
+                                   f'<ellipse cx="0" cy="-172" rx="{brim}" ry="8" fill="{col}"/>')
+    whiskers = lambda col: f'<path d="M-46 -150 Q-50 -120 -36 -110 L-34 -140 Z M46 -150 Q50 -120 36 -110 L34 -140 Z" fill="{col}"/>'
+    if kind == "gent":
+        top.append(whiskers(HAIR["brown"]) + hat(26, 52, "#1a1a20", 42))
+        waist = f'<path d="M-12 -101 L0 -84 L12 -101 Z" fill="{acc}"/><path d="M-7 -99 L7 -99 L4 -90 L-4 -90 Z" fill="#7a2030"/>'
+        pants = "#3a3a44"
+    if kind in ("workman", "urchin"):
+        top.append(f'<path d="M-46 -150 Q-46 -186 0 -186 Q46 -186 46 -150 Q24 -164 0 -160 Q-24 -164 -46 -150 Z" fill="{HAIR["brown"]}"/>'
+                   f'<path d="M-44 -166 Q-40 -196 4 -194 Q44 -190 46 -166 Q10 -172 -44 -166 Z" fill="#5a5048"/><path d="M-44 -166 Q-20 -160 22 -168 L40 -160 Q0 -150 -46 -160 Z" fill="#4a4038"/>')
+        waist = f'<path d="M-6 -100 L6 -100 L6 -40 L-6 -40 Z" fill="{acc}" stroke="none"/>'
+    if kind == "lady":
+        back.append(f'<path d="M-58 -132 Q-66 -204 0 -206 Q66 -204 58 -132 Q50 -112 40 -116 Q46 -180 0 -182 Q-46 -180 -40 -116 Q-50 -112 -58 -132 Z" fill="{acc}"/>')
+        top.append(f'<path d="M-44 -150 Q-38 -176 0 -178 Q38 -176 44 -150 Q22 -166 0 -168 Q-22 -166 -44 -150 Z" fill="{HAIR["brown"]}"/>'
+                   f'<path d="M-40 -116 Q-20 -104 -6 -100 M40 -116 Q20 -104 6 -100" fill="none" stroke="{acc}" stroke-width="4"/>'
+                   f'<path d="M-6 -100 L-16 -92 L-6 -94 Z M6 -100 L16 -92 L6 -94 Z" fill="{acc}"/>')
+        waist = f'<path d="M-30 -99 Q0 -60 30 -99 L36 -82 Q0 -46 -36 -82 Z" fill="#8a6a4a"/>'  # shawl
+    if kind == "maid":
+        top.append(f'<path d="M-44 -150 Q-38 -176 0 -178 Q38 -176 44 -150 Q22 -166 0 -168 Q-22 -166 -44 -150 Z" fill="{HAIR["brown"]}"/>'
+                   f'<path d="M-40 -168 Q-30 -196 0 -196 Q30 -196 40 -168 Q20 -176 0 -176 Q-20 -176 -40 -168 Z" fill="{acc}"/>')
+        waist = f'<path d="M-22 -80 L22 -80 L28 -12 L-28 -12 Z" fill="{acc}"/><path d="M-30 -82 L30 -82" stroke="{acc}" stroke-width="4"/>'
+    if kind == "constable":
+        top.append(whiskers(HAIR["dark"]) + hat(24, 40, "#14141a", 36))
+        waist = "".join(f'<circle cx="0" cy="{y}" r="2.6" fill="{acc}"/>' for y in (-92, -78, -64, -50))
+        held = '<path d="M5 -40 L5 -86" stroke="#2a2018" stroke-width="6"/>'
+        pants = "#1a1f30"
+    if kind == "soldier":
+        top.append(f'<path d="M-34 -172 L-30 -214 L30 -214 L34 -172 Z" fill="#16161c"/><path d="M-36 -172 Q0 -162 36 -172 L30 -164 Q0 -156 -30 -164 Z" fill="#16161c"/>'
+                   f'<circle cx="0" cy="-196" r="7" fill="{PAL["gold"]}"/><path d="M0 -214 Q-6 -236 4 -246" fill="none" stroke="{WHITE}" stroke-width="6"/>')
+        waist = f'<path d="M-28 -98 L30 -30 M28 -98 L-30 -30" stroke="{acc}" stroke-width="6"/>'
+        pants = "#1e2230"
+    if kind == "mayor":
+        top.append(f'<path d="M-46 -146 Q-46 -184 0 -184 Q46 -184 46 -146 Q30 -160 0 -160 Q-30 -160 -46 -146 Z" fill="{HAIR["grey"]}"/>')
+        waist = (f'<path d="M-30 -98 L-34 -10 M30 -98 L34 -10" stroke="#f2efe8" stroke-width="9"/>'
+                 f'<path d="M-24 -100 Q0 -60 24 -100" fill="none" stroke="{acc}" stroke-width="5" stroke-dasharray="5 3"/><circle cx="0" cy="-70" r="8" fill="{acc}"/>')
+    if kind == "duke":
+        top.append(f'<path d="M-46 -146 Q-48 -186 0 -186 Q48 -186 46 -146 Q36 -170 10 -168 Q-20 -176 -46 -146 Z" fill="{HAIR["white"]}"/>')
+        front = f'<path d="M-2 -146 Q12 -136 6 -124 Q2 -120 -4 -124" fill="{darken(skin, 0.1)}"/>'  # the famous nose
+        back.insert(0, f'<path d="M-40 -104 L-44 -126 L-20 -110 Z M40 -104 L44 -126 L20 -110 Z" fill="{robe}"/>')
+        waist = f'<path d="M-34 -100 L-20 -96 L-22 -90 L-36 -92 Z M34 -100 L20 -96 L22 -90 L36 -92 Z" fill="{acc}"/>'
+        pants = "#e8e4da"
+    if kind == "townsman":
+        top.append(f'<ellipse cx="0" cy="-174" rx="50" ry="9" fill="#1e1c1a"/><path d="M-30 -176 Q-28 -200 0 -200 Q28 -200 30 -176 Z" fill="#1e1c1a"/>')
+        beard = f'<path d="M-40 -128 Q-38 -84 0 -76 Q38 -84 40 -128 Q22 -108 0 -108 Q-22 -108 -40 -128 Z" fill="{HAIR["brown"]}"/>'
+        waist = f'<path d="M-16 -100 L16 -100 L12 -92 L-12 -92 Z" fill="{acc}"/>'
+    if kind == "townswoman":
+        back.append(f'<path d="M-52 -140 Q-56 -194 0 -196 Q56 -194 52 -140 L50 -104 L-50 -104 Z" fill="{acc}"/>')
+        top.append(f'<path d="M-46 -150 Q-42 -190 0 -192 Q42 -190 46 -150 Q24 -170 0 -170 Q-24 -170 -46 -150 Z" fill="{acc}"/>')
+        waist = f'<path d="M-30 -99 Q0 -64 30 -99 L34 -84 Q0 -52 -34 -84 Z" fill="#6a5a4a"/>'
+    if kind == "emperor":  # Rudolf II after his portraits: crown, white ruff, dark beard
+        top.append(f'<path d="M-30 -172 L-34 -204 L-16 -186 L0 -212 L16 -186 L34 -204 L30 -172 Z" fill="{acc}"/><circle cx="0" cy="-196" r="4" fill="#c0392b"/>')
+        beard = f'<path d="M-36 -126 Q-30 -82 0 -70 Q30 -82 36 -126 Q20 -110 0 -110 Q-20 -110 -36 -126 Z" fill="{HAIR["brown"]}"/>'
+        waist = (f'<ellipse cx="0" cy="-98" rx="38" ry="10" fill="{WHITE}"/><path d="M-34 -98 Q0 -90 34 -98" fill="none" stroke="#d8d2c4" stroke-width="2"/>'
+                 f'<path d="M-4 -88 L4 -88 L4 -10 L-4 -10 Z" fill="{acc}" stroke="none"/>')
     if kind == "angel":
         back.insert(0, f'<g fill="{WHITE}"><path d="M-20 -90 C-110 -170 -150 -80 -120 -20 C-90 -60 -50 -70 -20 -60 Z"/>'
                        f'<path d="M20 -90 C110 -170 150 -80 120 -20 C90 -60 50 -70 20 -60 Z"/></g>')
@@ -221,9 +292,9 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     talons = lambda x: (f'<path d="M{x - 7} -36 L{x - 10} -22 M{x} -34 L{x} -19 M{x + 7} -36 L{x + 10} -22" '
                         f'stroke="#9aa0a8" stroke-width="2.6"/>')
     held = held.replace("M5 ", "M39 ").replace("L5 ", "L39 ").replace("Q5 ", "Q39 ").replace(" 24 -226", " 58 -226") if held else ""
-    legs = (f'<g id="legs"><g id="leg_left" data-pivot="-11 -34"><path d="M-17 -36 L-5 -36 L-5 -6 L-17 -6 Z" fill="{shade}"/>'
+    legs = (f'<g id="legs"><g id="leg_left" data-pivot="-11 -34"><path d="M-17 -36 L-5 -36 L-5 -6 L-17 -6 Z" fill="{pants}"/>'
             f'<ellipse cx="-13" cy="-4" rx="11" ry="5" fill="{INK}"/></g>'
-            f'<g id="leg_right" data-pivot="11 -34"><path d="M5 -36 L17 -36 L17 -6 L5 -6 Z" fill="{shade}"/>'
+            f'<g id="leg_right" data-pivot="11 -34"><path d="M5 -36 L17 -36 L17 -6 L5 -6 Z" fill="{pants}"/>'
             f'<ellipse cx="13" cy="-4" rx="11" ry="5" fill="{INK}"/></g></g>')
     torso = (f'<g id="torso" data-pivot="0 -30">{behind}<path d="M-8 -104 L8 -104 L8 -90 L-8 -90 Z" fill="{darken(skin, 0.18)}"/>{body}{waist}'
              f'{arm(-1)}{arm(1)}</g>')
@@ -437,6 +508,38 @@ LANDS["forest"] = (
 )
 
 
+def boards(y0: int, fill: str, line: str) -> str:  # a wooden floor from y0 to the bottom of the frame
+    return (f'<rect x="0" y="{y0}" width="2400" height="{1080 - y0}" fill="{fill}"/>'
+            + "".join(f'<path d="M0 {y} L2400 {y}" stroke="{line}" stroke-width="3"/>' for y in range(y0 + 40, 1080, 55))
+            + "".join(f'<path d="M{x} {y0 + 40 + 55 * (k % 4)} l0 55" stroke="{line}" stroke-width="3"/>' for k, x in enumerate(range(90, 2400, 230))))
+
+
+# interiors (the legends' halls, clubs, offices and the synagogue attic): the back wall hides the sky entirely
+LANDS["room"] = (  # a panelled Victorian room at night: tall window, portrait, fireplace, bookcase
+    f'<rect width="2400" height="860" fill="#4a3022"/><rect width="2400" height="420" fill="#5e3c2c"/>'
+    + "".join(f'<rect x="{x}" y="470" width="190" height="300" rx="6" fill="#553626" stroke="#3a2418" stroke-width="4"/>' for x in range(40, 2400, 240))
+    + f'<g stroke="{INK}" stroke-width="4"><rect x="1560" y="120" width="260" height="340" fill="#1d2a4a"/><circle cx="1740" cy="200" r="34" fill="#f6efd2" stroke="none"/>'
+      '<path d="M1690 120 L1690 460 M1560 290 L1820 290" stroke="#3a2418" stroke-width="12"/><path d="M1530 110 Q1560 300 1540 470 L1500 470 L1500 110 Z M1850 110 Q1820 300 1840 470 L1880 470 L1880 110 Z" fill="#6e1f24"/>'
+      '<rect x="560" y="150" width="200" height="250" fill="#8a6a3a"/><rect x="580" y="170" width="160" height="210" fill="#3a3a44"/><ellipse cx="660" cy="250" rx="40" ry="50" fill="#d8b890"/></g>',
+    f'<g stroke="{INK}" stroke-width="4"><rect x="980" y="560" width="440" height="300" fill="{PAL["stone_dark"]}"/><rect x="1060" y="640" width="280" height="220" fill="#1a1410"/>'
+    f'<ellipse cx="1200" cy="830" rx="110" ry="40" fill="#e8772e"/><ellipse cx="1200" cy="820" rx="60" ry="26" fill="{PAL["gold"]}" stroke="none"/><rect x="950" y="540" width="500" height="28" fill="#6e4a28"/>'
+    f'<rect x="1000" y="500" width="14" height="40" fill="{WHITE}"/><rect x="1386" y="500" width="14" height="40" fill="{WHITE}"/>'
+    f'<rect x="180" y="380" width="300" height="480" fill="#3a2418"/>'
+    + "".join(f'<rect x="{200 + 22 * k}" y="{400 + 115 * r}" width="18" height="95" fill="{["#7a2a2a", "#2a4a3a", "#6e5a2a", "#2a3a5a"][(k + r) % 4]}" stroke-width="2"/>' for r in range(4) for k in range(12))
+    + '</g>',
+    boards(850, "#4a3020", "#3a2418") + f'<ellipse cx="1200" cy="960" rx="560" ry="70" fill="#6e2226" stroke="{INK}" stroke-width="4"/>',
+)
+LANDS["attic"] = (  # under the roof timbers: one round window, a shaft of moonlight, stacks of old books
+    f'<rect width="2400" height="860" fill="#2e2219"/>' + "".join(f'<path d="M{x} 0 L{x + 40} 860" stroke="#241a13" stroke-width="10"/>' for x in range(0, 2400, 120))
+    + f'<g stroke="{INK}" stroke-width="5"><circle cx="1680" cy="300" r="80" fill="#22345a"/><path d="M1600 300 L1760 300 M1680 220 L1680 380" stroke="#3a2418" stroke-width="10"/></g>'
+    + '<path d="M1620 330 L1750 330 L1500 1080 L1000 1080 Z" fill="#dfe8ff" opacity="0.12"/>',
+    f'<g stroke="{INK}" stroke-width="4" fill="#5a3e28">' + "".join(f'<rect x="{x}" y="0" width="46" height="860"/>' for x in (300, 1150, 2050))
+    + '<path d="M0 260 L2400 60 L2400 110 L0 310 Z"/><path d="M300 120 L1196 700 L1196 760 L300 180 Z"/></g>'
+    + f'<g stroke="{INK}" stroke-width="3">' + "".join(f'<rect x="{620 + 4 * (k % 3)}" y="{830 - 26 * (k + 1)}" width="{130 - 6 * (k % 3)}" height="26" fill="{["#6e2a22", "#3a4a3a", "#7a5a2a"][k % 3]}"/>' for k in range(6))
+    + '<path d="M1380 860 Q1380 700 1500 690 Q1620 700 1620 860 Z" fill="#8a8478"/><path d="M1420 780 Q1500 740 1580 790" fill="none"/></g>',
+    boards(850, "#3e2a1c", "#2a1c12"),
+)
+
 def registry_entry(art: str, colours: dict) -> dict:
     """Model-sheet facts for one character, read back from its SVG: what every shot must keep the same."""
     return {"version": hashlib.sha1(art.encode()).hexdigest()[:10], **colours,
@@ -458,6 +561,13 @@ def main() -> None:
         (ASSETS / "characters" / f"crowd_{i}.svg").write_text(art)
         registry[f"crowd_{i}"] = registry_entry(art, {"base": base, "robe": robe, "shade": shade, "skin": skin})
         written += 1
+    for prefix, crowd in (("crowd_v", CROWD_V), ("crowd_p", CROWD_P)):  # the legends' period crowds
+        for i, (base, robe, shade) in enumerate(crowd, 1):
+            _, _, acc, skin, length = PEOPLE[base]
+            art = character(base, robe, shade, acc, skin, length)
+            (ASSETS / "characters" / f"{prefix}{i}.svg").write_text(art)
+            registry[f"{prefix}{i}"] = registry_entry(art, {"base": base, "robe": robe, "shade": shade, "skin": skin})
+            written += 1
     for name, (vb, body, anchor) in PROPS.items():
         (ASSETS / "props" / f"{name}.svg").write_text(svg(vb, body, anchor))
         written += 1

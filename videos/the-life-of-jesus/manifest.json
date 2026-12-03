@@ -269,7 +269,23 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c01b02-c1-tomb",
+     "asset": "tomb",
+     "flip": false,
+     "z": 850.01,
+     "enter_frame": 552,
+     "animation": "fade",
+     "transform": {
+      "x": 1402.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "idle": null
+    }
+   ],
    "text": [
     {
      "text": "And the Word was made flesh,",
@@ -6817,13 +6833,13 @@
    "transition": "dip",
    "shot": "establishing",
    "camera": {
-    "x": 28.0,
+    "x": -177.0,
     "y": 44.0,
     "zoom": 2.016,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 28.0,
+    "x": -177.0,
     "y": 44.0,
     "zoom": 1.8,
     "easing": "easeInOutCubic"
@@ -6837,13 +6853,13 @@
      "start_frame": 7097,
      "shot": "establishing",
      "camera": {
-      "x": 28.0,
+      "x": -177.0,
       "y": 44.0,
       "zoom": 2.016,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 28.0,
+      "x": -177.0,
       "y": 44.0,
       "zoom": 1.8,
       "easing": "easeInOutCubic"
@@ -6856,20 +6872,21 @@
     },
     {
      "start_frame": 7279,
-     "shot": "medium",
+     "shot": "insert",
      "camera": {
-      "x": 43.2,
-      "y": 52.8,
-      "zoom": 1.9,
+      "x": -442.0,
+      "y": 278.7,
+      "zoom": 4.0,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 12.8,
-      "y": 52.8,
-      "zoom": 1.938,
+      "x": -442.0,
+      "y": 278.7,
+      "zoom": 4.32,
       "easing": "easeInOutCubic"
      },
-     "subject": "man"
+     "subject": "net",
+     "focus": true
     }
    ],
    "characters": [
@@ -7044,6 +7061,21 @@
       }
      ],
      "animation": "none",
+     "idle": null
+    },
+    {
+     "id": "c06b01-c3-net",
+     "asset": "net",
+     "flip": false,
+     "z": 850.03,
+     "enter_frame": 7337,
+     "animation": "fade",
+     "transform": {
+      "x": 518.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
      "idle": null
     }
    ],
@@ -7629,6 +7661,21 @@
      "beats": [],
      "animation": "none",
      "idle": null
+    },
+    {
+     "id": "c06b03-c3-boat",
+     "asset": "boat",
+     "flip": false,
+     "z": 850.03,
+     "enter_frame": 7687,
+     "animation": "fade",
+     "transform": {
+      "x": 518.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "idle": null
     }
    ],
    "text": [
@@ -7952,13 +7999,13 @@
    "transition": "dip",
    "shot": "establishing",
    "camera": {
-    "x": 70.0,
+    "x": -51.0,
     "y": 13.2,
     "zoom": 1.141,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 70.0,
+    "x": -51.0,
     "y": 9.5,
     "zoom": 1.019,
     "easing": "easeInOutCubic"
@@ -7972,18 +8019,18 @@
      "start_frame": 8128,
      "shot": "establishing",
      "camera": {
-      "x": 70.0,
+      "x": -51.0,
       "y": 13.2,
       "zoom": 1.141,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 70.0,
+      "x": -51.0,
       "y": 9.5,
       "zoom": 1.019,
       "easing": "easeInOutCubic"
      },
-     "subject": "jesus",
+     "subject": "seeker",
      "camera_frames": [
       8128,
       8248
@@ -7993,18 +8040,18 @@
      "start_frame": 8333,
      "shot": "medium",
      "camera": {
-      "x": 355.2,
+      "x": -426.8,
       "y": 150.8,
       "zoom": 1.9,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 324.8,
+      "x": -457.2,
       "y": 150.8,
       "zoom": 1.938,
       "easing": "easeInOutCubic"
      },
-     "subject": "jesus"
+     "subject": "seeker"
     }
    ],
    "characters": [
@@ -8575,6 +8622,55 @@
       }
      ],
      "animation": "none"
+    },
+    {
+     "id": "c07b01-c2-seeker",
+     "asset": "seeker",
+     "flip": false,
+     "z": 850.02,
+     "enter_frame": 8326,
+     "animation": "fade",
+     "rig": {
+      "transform": {
+       "x": 518.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 8159,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 8239,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 8319,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 8399,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      }
+     ]
     }
    ],
    "props": [],
@@ -13907,7 +14003,7 @@
       "zoom": 1.019,
       "easing": "easeInOutCubic"
      },
-     "subject": "jesus",
+     "subject": "man",
      "camera_frames": [
       12271,
       12391
@@ -14205,36 +14301,37 @@
     "sparkle"
    ],
    "transition": "cut",
-   "shot": "full",
+   "shot": "insert",
    "camera": {
-    "x": -10.0,
-    "y": 98.0,
-    "zoom": 1.426,
+    "x": -653.0,
+    "y": 293.8,
+    "zoom": 4.0,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -10.0,
-    "y": 98.0,
-    "zoom": 1.426,
+    "x": -653.0,
+    "y": 293.8,
+    "zoom": 4.32,
     "easing": "easeInOutCubic"
    },
    "shots": [
     {
      "start_frame": 12606,
-     "shot": "full",
+     "shot": "insert",
      "camera": {
-      "x": -10.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "x": -653.0,
+      "y": 293.8,
+      "zoom": 4.0,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": -10.0,
-      "y": 98.0,
-      "zoom": 1.426,
+      "x": -653.0,
+      "y": 293.8,
+      "zoom": 4.32,
       "easing": "easeInOutCubic"
      },
-     "subject": "jesus"
+     "subject": "bread",
+     "focus": true
     },
     {
      "start_frame": 12745,
@@ -14657,6 +14754,20 @@
       "x": 960.0,
       "y": 850.0,
       "scale": 1.4
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    },
+    {
+     "id": "c10b02-c4-bread",
+     "asset": "bread",
+     "flip": false,
+     "z": 850.04,
+     "transform": {
+      "x": 307.0,
+      "y": 850.0,
+      "scale": 1.2
      },
      "beats": [],
      "animation": "none",
@@ -16010,13 +16121,13 @@
    "transition": "dip",
    "shot": "establishing",
    "camera": {
-    "x": 10.0,
+    "x": -156.5,
     "y": 13.2,
     "zoom": 1.141,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 10.0,
+    "x": -156.5,
     "y": 9.5,
     "zoom": 1.019,
     "easing": "easeInOutCubic"
@@ -16030,13 +16141,13 @@
      "start_frame": 13647,
      "shot": "establishing",
      "camera": {
-      "x": 10.0,
+      "x": -156.5,
       "y": 13.2,
       "zoom": 1.141,
       "easing": "easeInOutCubic"
      },
      "camera_end": {
-      "x": 10.0,
+      "x": -156.5,
       "y": 9.5,
       "zoom": 1.019,
       "easing": "easeInOutCubic"
@@ -16449,7 +16560,23 @@
      ]
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c11b01-c2-cross",
+     "asset": "cross",
+     "flip": false,
+     "z": 850.02,
+     "enter_frame": 13888,
+     "animation": "fade",
+     "transform": {
+      "x": 307.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "idle": null
+    }
+   ],
    "text": [
     {
      "text": "It Is Finished",

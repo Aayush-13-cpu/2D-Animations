@@ -54,7 +54,7 @@
      ]
     },
     {
-     "start_frame": 157,
+     "start_frame": 158,
      "shot": "full",
      "camera": {
       "x": -67.5,
@@ -224,12 +224,12 @@
      "text": "An ordinary day,",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 160,
+     "enter_frame": 161,
      "exit_frame": 194,
      "style": "cc",
      "animation": "none",
      "words": [
-      160,
+      161,
       161,
       172
      ]
@@ -244,9 +244,9 @@
      "animation": "none",
      "words": [
       194,
-      210,
+      211,
       218,
-      227
+      232
      ]
     },
     {
@@ -259,7 +259,7 @@
      "animation": "none",
      "words": [
       241,
-      253
+      254
      ]
     },
     {
@@ -334,15 +334,15 @@
      },
      "beats": [
       {
-       "frame": 293,
+       "frame": 292,
        "mouth": "B"
       },
       {
-       "frame": 293,
+       "frame": 292,
        "mouth": "B"
       },
       {
-       "frame": 293,
+       "frame": 292,
        "ease": 10,
        "pose": {
         "arm_left": 30.8,
@@ -352,40 +352,44 @@
        }
       },
       {
-       "frame": 296,
+       "frame": 295,
+       "mouth": "B"
+      },
+      {
+       "frame": 298,
        "mouth": "E"
       },
       {
-       "frame": 300,
+       "frame": 301,
        "mouth": "B"
       },
       {
-       "frame": 303,
+       "frame": 304,
        "mouth": "B"
       },
       {
-       "frame": 306,
+       "frame": 307,
        "mouth": "D"
       },
       {
-       "frame": 310,
+       "frame": 311,
        "mouth": "D"
       },
       {
-       "frame": 313,
+       "frame": 315,
        "mouth": "B"
       },
       {
-       "frame": 317,
-       "mouth": "B"
-      },
-      {
-       "frame": 320,
+       "frame": 318,
        "mouth": "C"
       },
       {
-       "frame": 323,
+       "frame": 321,
        "mouth": "B"
+      },
+      {
+       "frame": 324,
+       "mouth": "H"
       },
       {
        "frame": 325,
@@ -400,7 +404,7 @@
       },
       {
        "frame": 326,
-       "mouth": "H"
+       "mouth": "G"
       },
       {
        "frame": 329,
@@ -408,18 +412,14 @@
       },
       {
        "frame": 332,
-       "mouth": "D"
-      },
-      {
-       "frame": 335,
-       "mouth": "E"
-      },
-      {
-       "frame": 338,
        "mouth": "F"
       },
       {
-       "frame": 338,
+       "frame": 335,
+       "mouth": "C"
+      },
+      {
+       "frame": 337,
        "ease": 10,
        "pose": {
         "arm_left": 13.2,
@@ -429,44 +429,36 @@
        }
       },
       {
-       "frame": 341,
-       "mouth": "C"
-      },
-      {
-       "frame": 343,
+       "frame": 338,
        "mouth": "X"
       },
       {
-       "frame": 352,
+       "frame": 353,
        "mouth": "B"
       },
       {
-       "frame": 355,
+       "frame": 356,
        "mouth": "H"
       },
       {
-       "frame": 358,
+       "frame": 359,
        "mouth": "B"
       },
       {
-       "frame": 361,
+       "frame": 363,
        "mouth": "C"
       },
       {
-       "frame": 364,
+       "frame": 366,
        "mouth": "C"
       },
       {
-       "frame": 367,
+       "frame": 369,
        "mouth": "B"
       },
       {
-       "frame": 370,
+       "frame": 373,
        "mouth": "F"
-      },
-      {
-       "frame": 374,
-       "mouth": "B"
       },
       {
        "frame": 377,
@@ -478,10 +470,6 @@
       },
       {
        "frame": 382,
-       "mouth": "X"
-      },
-      {
-       "frame": 383,
        "ease": 10,
        "pose": {
         "arm_left": 30.8,
@@ -491,43 +479,43 @@
        }
       },
       {
-       "frame": 407,
+       "frame": 384,
+       "mouth": "X"
+      },
+      {
+       "frame": 409,
        "mouth": "A"
       },
       {
-       "frame": 407,
+       "frame": 409,
        "mouth": "D"
       },
       {
-       "frame": 410,
+       "frame": 412,
        "mouth": "D"
       },
       {
-       "frame": 413,
+       "frame": 415,
        "mouth": "B"
       },
       {
-       "frame": 416,
+       "frame": 418,
        "mouth": "B"
       },
       {
-       "frame": 419,
+       "frame": 421,
        "mouth": "B"
       },
       {
-       "frame": 422,
+       "frame": 424,
        "mouth": "B"
       },
       {
-       "frame": 425,
+       "frame": 427,
        "mouth": "E"
       },
       {
-       "frame": 428,
-       "mouth": "D"
-      },
-      {
-       "frame": 428,
+       "frame": 427,
        "ease": 10,
        "pose": {
         "arm_left": 13.2,
@@ -537,39 +525,39 @@
        }
       },
       {
-       "frame": 431,
-       "mouth": "A"
-      },
-      {
-       "frame": 434,
-       "mouth": "B"
-      },
-      {
-       "frame": 436,
+       "frame": 430,
        "mouth": "F"
       },
       {
-       "frame": 439,
+       "frame": 433,
+       "mouth": "D"
+      },
+      {
+       "frame": 436,
        "mouth": "E"
       },
       {
+       "frame": 439,
+       "mouth": "F"
+      },
+      {
        "frame": 442,
-       "mouth": "A"
+       "mouth": "E"
       },
       {
        "frame": 445,
-       "mouth": "C"
+       "mouth": "A"
       },
       {
        "frame": 448,
-       "mouth": "B"
+       "mouth": "C"
       },
       {
-       "frame": 450,
+       "frame": 452,
        "mouth": "X"
       },
       {
-       "frame": 456,
+       "frame": 458,
        "ease": 10,
        "pose": {
         "arm_left": 0.0,
@@ -595,7 +583,7 @@
      },
      "beats": [
       {
-       "frame": 297,
+       "frame": 296,
        "ease": 14,
        "pose": {
         "head": -6.1
@@ -618,7 +606,7 @@
        "ease": 8
       },
       {
-       "frame": 407,
+       "frame": 409,
        "pose": {
         "arm_left": 0.0,
         "forearm_left": 0.0,
@@ -629,7 +617,7 @@
        "ease": 8
       },
       {
-       "frame": 449,
+       "frame": 451,
        "pose": {
         "arm_left": -25.6,
         "forearm_left": -61.4,
@@ -649,71 +637,71 @@
      "text": "Hail, thou that art",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 293,
-     "exit_frame": 317,
+     "enter_frame": 292,
+     "exit_frame": 315,
      "style": "cc",
      "animation": "none",
      "words": [
-      293,
-      293,
-      300,
-      310
+      292,
+      292,
+      301,
+      311
      ]
     },
     {
      "text": "highly favoured, the Lord",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 317,
-     "exit_frame": 361,
+     "enter_frame": 315,
+     "exit_frame": 363,
      "style": "cc",
      "animation": "none",
      "words": [
-      317,
-      329,
-      352,
-      355
+      315,
+      326,
+      353,
+      356
      ]
     },
     {
      "text": "is with thee:",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 361,
-     "exit_frame": 394,
+     "enter_frame": 363,
+     "exit_frame": 396,
      "style": "cc",
      "animation": "none",
      "words": [
-      361,
-      370,
-      374
+      363,
+      373,
+      377
      ]
     },
     {
      "text": "blessed art thou among",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 407,
-     "exit_frame": 436,
+     "enter_frame": 409,
+     "exit_frame": 439,
      "style": "cc",
      "animation": "none",
      "words": [
-      407,
-      407,
-      419,
-      428
+      409,
+      409,
+      421,
+      433
      ]
     },
     {
      "text": "women.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 436,
-     "exit_frame": 462,
+     "enter_frame": 439,
+     "exit_frame": 464,
      "style": "cc",
      "animation": "none",
      "words": [
-      436
+      439
      ]
     },
     {
@@ -847,46 +835,45 @@
    ],
    "text": [
     {
-     "text": "She would bear a",
+     "text": "would bear a son,",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 472,
-     "exit_frame": 493,
+     "enter_frame": 476,
+     "exit_frame": 502,
      "style": "cc",
      "animation": "none",
      "words": [
-      472,
       476,
       481,
-      487
+      487,
+      493
      ]
     },
     {
-     "text": "son, and call his",
+     "text": "and call his name",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 493,
-     "exit_frame": 529,
+     "enter_frame": 502,
+     "exit_frame": 535,
      "style": "cc",
      "animation": "none",
      "words": [
-      493,
       502,
       514,
-      521
+      521,
+      529
      ]
     },
     {
-     "text": "name Jesus.",
+     "text": "Jesus.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 529,
+     "enter_frame": 535,
      "exit_frame": 559,
      "style": "cc",
      "animation": "none",
      "words": [
-      529,
-      536
+      535
      ]
     },
     {
@@ -909,7 +896,7 @@
      "x": 540.0,
      "y": 1580,
      "enter_frame": 608,
-     "exit_frame": 647,
+     "exit_frame": 646,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -932,7 +919,7 @@
   {
    "id": "c01b04",
    "start_frame": 662,
-   "end_frame": 952,
+   "end_frame": 926,
    "background": "city",
    "sky": "dawn",
    "fx": [
@@ -972,24 +959,7 @@
      "focus": true
     },
     {
-     "start_frame": 778,
-     "shot": "medium",
-     "camera": {
-      "x": 4.1,
-      "y": 172.5,
-      "zoom": 3.911,
-      "easing": "easeInOutCubic"
-     },
-     "camera_end": {
-      "x": -4.1,
-      "y": 172.5,
-      "zoom": 3.989,
-      "easing": "easeInOutCubic"
-     },
-     "subject": "woman"
-    },
-    {
-     "start_frame": 862,
+     "start_frame": 838,
      "shot": "full",
      "camera": {
       "x": 0.0,
@@ -1037,43 +1007,43 @@
        "ease": 8
       },
       {
-       "frame": 663,
+       "frame": 662,
        "mouth": "A"
       },
       {
-       "frame": 666,
+       "frame": 665,
        "mouth": "E"
       },
       {
-       "frame": 668,
+       "frame": 669,
        "mouth": "B"
       },
       {
-       "frame": 671,
+       "frame": 672,
        "mouth": "B"
       },
       {
-       "frame": 674,
+       "frame": 675,
        "mouth": "C"
       },
       {
-       "frame": 676,
+       "frame": 678,
        "mouth": "B"
       },
       {
-       "frame": 679,
+       "frame": 681,
        "mouth": "D"
       },
       {
-       "frame": 682,
+       "frame": 684,
        "mouth": "B"
       },
       {
-       "frame": 685,
+       "frame": 687,
        "mouth": "A"
       },
       {
-       "frame": 688,
+       "frame": 690,
        "mouth": "C"
       },
       {
@@ -1111,31 +1081,19 @@
       },
       {
        "frame": 704,
-       "mouth": "E"
+       "mouth": "B"
       },
       {
        "frame": 707,
-       "mouth": "B"
-      },
-      {
-       "frame": 709,
        "mouth": "X"
       },
       {
-       "frame": 727,
+       "frame": 730,
        "mouth": "A"
       },
       {
-       "frame": 727,
+       "frame": 731,
        "mouth": "C"
-      },
-      {
-       "frame": 730,
-       "mouth": "B"
-      },
-      {
-       "frame": 733,
-       "mouth": "F"
       },
       {
        "frame": 734,
@@ -1149,8 +1107,12 @@
        "ease": 8
       },
       {
+       "frame": 734,
+       "mouth": "B"
+      },
+      {
        "frame": 736,
-       "mouth": "A"
+       "mouth": "F"
       },
       {
        "frame": 739,
@@ -1161,19 +1123,19 @@
        "mouth": "C"
       },
       {
-       "frame": 745,
+       "frame": 746,
        "mouth": "D"
       },
       {
-       "frame": 748,
+       "frame": 749,
        "mouth": "E"
       },
       {
-       "frame": 751,
+       "frame": 752,
        "mouth": "C"
       },
       {
-       "frame": 753,
+       "frame": 752,
        "ease": 10,
        "pose": {
         "arm_left": 35.9,
@@ -1183,43 +1145,43 @@
        }
       },
       {
-       "frame": 755,
+       "frame": 754,
        "mouth": "B"
       },
       {
-       "frame": 758,
+       "frame": 757,
        "mouth": "B"
       },
       {
-       "frame": 761,
+       "frame": 760,
        "mouth": "E"
       },
       {
-       "frame": 765,
+       "frame": 764,
        "mouth": "B"
       },
       {
-       "frame": 768,
+       "frame": 767,
        "mouth": "B"
       },
       {
-       "frame": 771,
+       "frame": 769,
        "mouth": "F"
       },
       {
-       "frame": 774,
+       "frame": 772,
        "mouth": "E"
       },
       {
-       "frame": 777,
+       "frame": 775,
        "mouth": "B"
       },
       {
-       "frame": 781,
+       "frame": 777,
        "mouth": "X"
       },
       {
-       "frame": 787,
+       "frame": 783,
        "ease": 10,
        "pose": {
         "arm_left": 0.0,
@@ -1236,14 +1198,6 @@
         "head": -3.1,
         "torso": -1.2
        }
-      },
-      {
-       "frame": 922,
-       "ease": 20,
-       "pose": {
-        "head": 3.1,
-        "torso": 1.2
-       }
       }
      ],
      "animation": "none"
@@ -1252,91 +1206,90 @@
    "props": [],
    "text": [
     {
-     "text": "Behold the handmaid of",
+     "text": "the handmaid of the",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 663,
-     "exit_frame": 697,
+     "enter_frame": 669,
+     "exit_frame": 701,
      "style": "cc",
      "animation": "none",
      "words": [
-      663,
-      668,
-      676,
-      692
+      669,
+      678,
+      692,
+      697
      ]
     },
     {
-     "text": "the Lord; be it",
+     "text": "Lord;",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 697,
-     "exit_frame": 733,
+     "enter_frame": 701,
+     "exit_frame": 719,
      "style": "cc",
      "animation": "none",
      "words": [
-      697,
-      701,
-      727,
-      727
+      701
      ]
     },
     {
-     "text": "unto me according to",
+     "text": "be it unto me",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 733,
-     "exit_frame": 765,
+     "enter_frame": 730,
+     "exit_frame": 746,
      "style": "cc",
      "animation": "none",
      "words": [
-      733,
+      730,
+      731,
       736,
-      745,
-      755
+      739
      ]
     },
     {
-     "text": "thy word. Her yes",
+     "text": "according to thy word.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 765,
-     "exit_frame": 813,
+     "enter_frame": 746,
+     "exit_frame": 777,
      "style": "cc",
      "animation": "none",
      "words": [
-      765,
-      771,
-      781,
-      806
+      746,
+      754,
+      764,
+      769
      ]
     },
     {
-     "text": "changed the world.",
+     "text": "Her yes changed the",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 813,
-     "exit_frame": 857,
+     "enter_frame": 777,
+     "exit_frame": 815,
      "style": "cc",
      "animation": "none",
      "words": [
-      813,
-      824,
-      836
+      777,
+      793,
+      799,
+      805
      ]
     },
     {
-     "text": "Yours matters too.",
+     "text": "world. Yours matters too.",
      "x": 540.0,
      "y": 1580,
-     "enter_frame": 865,
-     "exit_frame": 911,
+     "enter_frame": 815,
+     "exit_frame": 884,
      "style": "cc",
      "animation": "none",
      "words": [
-      865,
-      869,
-      886
+      815,
+      841,
+      847,
+      861
      ]
     },
     {
@@ -1344,7 +1297,7 @@
      "x": 540.0,
      "y": 330,
      "enter_frame": 662,
-     "exit_frame": 952,
+     "exit_frame": 926,
      "style": "subtitle",
      "animation": "none"
     }

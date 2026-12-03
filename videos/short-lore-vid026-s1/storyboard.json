@@ -82,7 +82,26 @@
    "id": "c01b03",
    "place": "town/night",
    "cast": [
-    "rabbi"
+    "rabbi",
+    "golem"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "golem acts: on the action",
+   "subject": "golem",
+   "start": 19.1,
+   "end": 22.43,
+   "say": "Back at the house, the golem stood alone in the dark.",
+   "id": "c01b03.2",
+   "place": "town/night",
+   "cast": [
+    "rabbi",
+    "golem"
    ],
    "props": [
     "candle"
@@ -93,13 +112,14 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "rabbi",
-   "start": 19.1,
-   "end": 22.43,
-   "say": "Back at the house, the golem stood alone in the dark.",
-   "id": "c01b03.2",
+   "start": 22.43,
+   "end": 24.7,
+   "say": "And it started to move.",
+   "id": "c01b03.3",
    "place": "town/night",
    "cast": [
-    "rabbi"
+    "rabbi",
+    "golem"
    ],
    "props": [
     "candle"
@@ -108,23 +128,6 @@
   },
   {
    "shot": "medium",
-   "why": "the people in the scene, held still (size changed: no jump cut)",
-   "subject": "rabbi",
-   "start": 22.43,
-   "end": 24.7,
-   "say": "And it started to move.",
-   "id": "c01b03.3",
-   "place": "town/night",
-   "cast": [
-    "rabbi"
-   ],
-   "props": [
-    "candle"
-   ],
-   "transition": "cut"
-  },
-  {
-   "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "golem",
    "start": 24.7,
@@ -139,8 +142,8 @@
    "transition": "cut"
   },
   {
-   "shot": "medium",
-   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "shot": "full",
+   "why": "the people in the scene, held still",
    "subject": "golem",
    "start": 28.03,
    "end": 31.63,
@@ -154,8 +157,8 @@
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
    "subject": "golem",
    "start": 31.63,
    "end": 34.03,

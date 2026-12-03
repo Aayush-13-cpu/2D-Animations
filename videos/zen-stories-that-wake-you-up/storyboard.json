@@ -14,13 +14,15 @@
    "cast": [
     "master"
    ],
-   "props": [],
+   "props": [
+    "bucket"
+   ],
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
-   "subject": "master",
+   "shot": "insert",
+   "why": "the words name the bucket: cut in on it",
+   "subject": "bucket",
    "start": 9.8,
    "end": 13.2,
    "say": "like a bucket of cold water in the morning.",
@@ -29,7 +31,9 @@
    "cast": [
     "master"
    ],
-   "props": [],
+   "props": [
+    "bucket"
+   ],
    "transition": "cut"
   },
   {
@@ -205,7 +209,8 @@
    "place": "hills/dawn",
    "cast": [
     "master",
-    "man"
+    "man",
+    "child"
    ],
    "props": [
     "hut"
@@ -324,7 +329,8 @@
    "place": "mountain/dusk",
    "cast": [
     "monk",
-    "monk"
+    "monk",
+    "woman"
    ],
    "props": [
     "gate"
@@ -342,7 +348,8 @@
    "place": "mountain/dusk",
    "cast": [
     "monk",
-    "monk"
+    "monk",
+    "woman"
    ],
    "props": [
     "gate"
@@ -377,7 +384,8 @@
    "id": "c03b05",
    "place": "hills/night",
    "cast": [
-    "seeker"
+    "seeker",
+    "woman"
    ],
    "props": [],
    "transition": "cut"
@@ -937,9 +945,9 @@
    "transition": "cut"
   },
   {
-   "shot": "medium",
-   "why": "seeker acts: on the action",
-   "subject": "seeker",
+   "shot": "insert",
+   "why": "the words name the scroll: cut in on it",
+   "subject": "scroll",
    "start": 381.3,
    "end": 393.23,
    "say": "Osho named a whole book after this story: No Water, No Moon. Your bucket is your mind. One day the bottom falls out... and that is not a loss. That is the beginning.",
@@ -948,7 +956,10 @@
    "cast": [
     "seeker"
    ],
-   "props": [],
+   "props": [
+    "scroll",
+    "bucket"
+   ],
    "transition": "cut"
   },
   {
@@ -1180,7 +1191,9 @@
    "cast": [
     "seeker"
    ],
-   "props": [],
+   "props": [
+    "bell"
+   ],
    "transition": "cut"
   },
   {
@@ -1195,7 +1208,9 @@
    "cast": [
     "seeker"
    ],
-   "props": [],
+   "props": [
+    "bell"
+   ],
    "transition": "cut"
   },
   {
@@ -1210,13 +1225,15 @@
    "cast": [
     "seeker"
    ],
-   "props": [],
+   "props": [
+    "bell"
+   ],
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "seeker acts: on the action (size changed: no jump cut)",
-   "subject": "seeker",
+   "shot": "insert",
+   "why": "the words name the bell: cut in on it",
+   "subject": "bell",
    "start": 479.37,
    "end": 483.57,
    "say": "Just listen to the silence, the way you listened to the bell.",
@@ -1225,7 +1242,9 @@
    "cast": [
     "seeker"
    ],
-   "props": [],
+   "props": [
+    "bell"
+   ],
    "transition": "cut"
   },
   {
@@ -1240,7 +1259,9 @@
    "cast": [
     "seeker"
    ],
-   "props": [],
+   "props": [
+    "bell"
+   ],
    "transition": "cut"
   },
   {
