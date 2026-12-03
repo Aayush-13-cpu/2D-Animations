@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
 Easing = Literal["linear", "easeInOutCubic", "easeOutBack", "spring"]
-Expression = Literal["neutral", "angry", "shocked", "worried", "calm"]
+Expression = Literal["neutral", "angry", "shocked", "worried", "calm", "happy"]
 Sky = Literal["dawn", "day", "dusk", "night", "storm"]
 Fx = Literal["rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals"]
 Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"]
@@ -47,7 +47,7 @@ class CharacterBeat(BaseModel):
     frame: int = Field(ge=0)
     ease: int | None = Field(default=None, ge=1)  # frames to reach this beat (default 8)
     expression: Expression | None = None
-    mouth: Literal["A", "B", "C", "D", "E", "F", "G", "H", "X"] | None = None  # lip shape from this frame on
+    mouth: Literal["A", "B", "C", "D", "E", "F", "G", "H", "S", "X"] | None = None  # lip shape from this frame on
     pose: dict[Joint, float] | None = None
     transform: Transform | None = None
     gait: Literal["walk", "run"] | None = None  # with a transform x: legs cycle while the move is under way
@@ -93,6 +93,17 @@ class KineticText(BaseModel):
     words: list[int] | None = None  # start frame of each space-separated word: highlights the word being spoken
 
 
+class Shot(BaseModel):
+    """One camera set-up inside a scene (coverage): from start_frame until the next shot starts."""
+    start_frame: int = Field(ge=0)
+    shot: str  # establishing, tracking, close, reaction, insert, push, medium, full, pan, drift-in, drift-out
+    camera: Camera
+    camera_end: Camera | None = None
+    camera_frames: tuple[int, int] | None = None
+    subject: str | None = None
+    focus: bool = False  # shallow depth of field: the backdrop softens behind the subject
+
+
 class Scene(BaseModel):
     id: str
     start_frame: int = Field(ge=0)
@@ -105,7 +116,8 @@ class Scene(BaseModel):
     camera: Camera = Field(default_factory=Camera)
     camera_end: Camera | None = None
     camera_frames: tuple[int, int] | None = None  # camera eases between these frames (holds before/after); default: whole scene
-    shot: str | None = None  # storyboard shot type (establishing, tracking, push, medium, full): for QA and review
+    shot: str | None = None  # storyboard shot type of the first shot: for QA and review
+    shots: list[Shot] | None = None  # coverage: cuts within the scene (camera/camera_end above = the first shot)
     characters: list[Character] = Field(default_factory=list)
     props: list[Prop] = Field(default_factory=list)
     text: list[KineticText] = Field(default_factory=list)
@@ -116,6 +128,10 @@ class Scene(BaseModel):
             raise ValueError("Scene end_frame must be greater than start_frame")
         if self.duration_frames is not None and self.duration_frames != self.end_frame - self.start_frame:
             raise ValueError("duration_frames must equal end_frame - start_frame")
+        if self.shots:
+            starts = [s.start_frame for s in self.shots]
+            if starts[0] != self.start_frame or starts != sorted(set(starts)) or starts[-1] >= self.end_frame:
+                raise ValueError(f"Scene {self.id}: shots must start at the scene start, in order, inside the scene")
         timed = [(f"character {c.id}", c.enter_frame, c.exit_frame) for c in self.characters]
         timed += [(f"character {c.id} beat", b.frame, None) for c in self.characters for b in c.beats]
         timed += [(f"prop {p.id}", p.enter_frame, p.exit_frame) for p in self.props]

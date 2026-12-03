@@ -38,21 +38,34 @@ To redo only the picture after changing the engine or art, run **2 - Render Vide
 
 - **`engine/fetch_source.py`** reads `longform/videos/*.json` or `shorts/stories*.json` and normalises them;
   for lore-engine, **`engine/lore_source.py`** reads the Excel sheet (standard library) and stages each legend
-  scene from its visual prompt (place, light, cast, props).
-- **`engine/narrate.py`** voices each beat and records when it is spoken.
+  scene from its visual prompt (place, light, cast, props), one beat per sentence (each sentence adds the props
+  and weather it names).
+- **`engine/narrate.py`** voices each beat and records when it is spoken. Quoted speech is spoken in the
+  character's own Kokoro voice (`VOICES`): marked quotes, "X said: …", King James *thou/thee/ye* lines and
+  "I …, he says." Who speaks comes from `adapt.quote_speakers` (names, he/she, the dialogue so far), the same
+  function that picks whose mouth moves, so voice and lips always agree. Off-screen speakers (a voice from
+  heaven, the tempter) and the mute golem stay with the narrator.
 - **`engine/adapt.py`** turns each beat into a scene: its `land`/`sky`/`fx`, the `cast` at the repo's x/y/s, the
   cast's `acts` (walk, kneel, sit, bless, …) as eased motion, plus motion read from the narration itself: verbs
-  like *knelt, prayed, wept, laughed, pointed, said* make the character the sentence is about do it on that word,
-  quoted lines lip-sync on the speaker, and everyone keeps small idle movements. It also adds chapter title cards
+  like *knelt, prayed, wept, laughed, pointed, said, leapt, struck, shaped, read, fell, cowered, screamed, carried*
+  make the character the sentence names do it on that word (the one struck recoils), quoted lines lip-sync on the
+  speaker while listeners turn to them and nod or start, Spring-heeled Jack breathes blue fire when the words say
+  so, and everyone keeps small idle movements. It also adds chapter title cards
   and captions (the script's own words, timed by Whisper).
-- It also **directs** each beat (`plan_shot`): a new place opens on a wide establishing shot with a slow pull-back,
-  a walk is followed by a tracking shot, quoted speech holds a medium on the speaker (the one lip-synced), an
-  emotional word (*wept, afraid, suddenly…*) starts a push-in on that word, everything else is a still full shot.
+- It also **directs** each beat like an editor (`plan_coverage`): the beat is cut into shots at its sentences and
+  quotes (shot length per genre), and each shot is picked from its words: a new place opens wide with a slow
+  pull-back, a walk gets a tracking shot, speech a close-up on the speaker (a long one cuts to the listener), a
+  named object an insert, an emotional word a push-in, an action a medium on whoever does it, else a still full
+  shot; never the same size on the same subject twice running.
   The plan is written to `videos/<id>/storyboard.json` (shot, why, subject, narration, cast, transition) for review.
 - Characters perform to a **profile**: Jesus, the Master and elders gesture smaller and slower, a child bigger and
   quicker, and every figure gets its own seeded variation, so no two move in lockstep.
-- The **look follows the channel** (`theme` in the manifest, from the content repo): `gospel` (serif titles, gold),
-  `zen` (serif, saffron, chapters dip through rice-paper white), `war` (the prototype).
+- The **look follows the genre** (`theme` in the manifest, from the content repo), with letterboxed long videos,
+  a colour grade and an ambience bed under the voice (workflow 2): `gospel` (Cinzel titles between gold rules,
+  warm golden grade, motes of light, warm pad), `lore` (IM Fell broadsheet type, blood-red rules, cold drained
+  moonlight, old-film flicker and specks, a breathing handheld camera, wind and a low drone), `zen` (Cormorant
+  titles over an ink ensō, muted rice-paper grade, slow cutting, quiet drone), `war` (the prototype). Fonts are
+  OFL, in `assets/fonts/`.
 - **`engine/stage.html`** draws any frame on demand (`window.renderFrame(frame)`); open
   `engine/stage.html?video=<id>&frame=300` through `python3 -m http.server` to inspect a frame locally.
 

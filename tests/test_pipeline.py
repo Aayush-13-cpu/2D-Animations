@@ -48,10 +48,11 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(shot("the-life-of-jesus", "c10b02")[1]["subject"], "jesus")  # "he ... saying:" after "the Master"
 
     def test_walks_use_gait(self):  # legs come from stage.html's gait cycle, not 8-frame leg keys
-        for v, (m, _) in BUILT.items():
-            beats = [b for s in m["scenes"] for c in s["characters"] if c["asset"] in adapt.PEOPLE for b in c["beats"]]
-            walking_x = [b for b in beats if "x" in (b.get("transform") or {})]
-            self.assertTrue(all(b.get("gait") for b in walking_x), v)
+        for v, (m, _) in BUILT.items():  # (a lunge or a recoil is a short shift, not a walk)
+            for c in (c for s in m["scenes"] for c in s["characters"] if c["asset"] in adapt.PEOPLE and c["asset"] != "angel"):
+                x0, s = c["rig"]["transform"]["x"], c["rig"]["transform"]["scale"]
+                walks = [b for b in c["beats"] if abs((b.get("transform") or {}).get("x", x0) - x0) > 30 * s]
+                self.assertTrue(all(b.get("gait") for b in walks), f"{v} {c['id']}")
 
     def test_captions_karaoke(self):
         for v, (m, _) in BUILT.items():
@@ -89,6 +90,33 @@ class Pipeline(unittest.TestCase):
                 keys = [(b["frame"], json.dumps(b["pose"], sort_keys=True)) for c in s["characters"]
                         if c["asset"] in adapt.PEOPLE for b in c["beats"] if b.get("pose") and len(b["pose"]) > 2]
                 self.assertEqual(len(keys), len(set(keys)), f"{v} {s['id']}")
+
+
+    def test_quotes_and_speakers(self):  # who speaks decides the voice (narrate.py) and the moving mouth (adapt.py)
+        q = lambda s: [s.split()[a:b + 1] for a, b in adapt.quote_spans(s.split())]
+        self.assertEqual(q('The angel said: "Do not be afraid." She trembled.'), [['"Do', 'not', 'be', 'afraid."']])
+        self.assertEqual(q("Jesus said: Blessed are the meek. Then he left."), [["Blessed", "are", "the", "meek."]])
+        self.assertEqual(q("They had made a bet: one of them would roam the villages."), [])  # a colon is not speech
+        self.assertEqual(q("I am a policeman, he says. Then, she said, he vomited flame."), [["I", "am", "a", "policeman,"]])
+        self.assertEqual(adapt.quote_speakers('"Who touched me?" asked Jesus.'.split(), ["woman", "jesus"]), ["jesus"])
+        d = {}  # dialogue across beats: an unattributed line goes to who the story just turned to
+        adapt.quote_speakers("When Elisabeth heard the salutation of Mary, the babe leaped.".split(), ["woman", "elder"], [], d)
+        self.assertEqual(adapt.quote_speakers("Blessed art thou among women.".split(), ["woman", "elder"], [], d), ["elder"])
+        adapt.quote_speakers("The young woman was troubled.".split(), ["woman", "elder"], [], d)  # narration between: a reply
+        self.assertEqual(adapt.quote_speakers("Be it unto me according to thy word.".split(), ["woman", "elder"], [], d), ["woman"])
+        self.assertEqual(adapt.quote_speakers("And lo a voice from heaven, saying: This is my beloved Son.".split(), ["jesus"]), [None])
+
+    def test_coverage_cuts(self):  # beats are cut into shots; never the same size on the same subject twice running
+        for v, (m, board) in BUILT.items():
+            with self.subTest(v):
+                runs = [(n["shot"], n["subject"]) for n in board]
+                self.assertGreater(len(board), len(m["scenes"]) if len(m["scenes"]) > 10 else 0)
+                for a, b in zip(runs, runs[1:]):
+                    if a == b and a[0] in ("close", "medium"):
+                        self.fail(f"jump cut: {a}")
+                for s in m["scenes"]:
+                    for k in s.get("shots") or []:
+                        self.assertTrue(s["start_frame"] <= k["start_frame"] < s["end_frame"])
 
 
 class Lore(unittest.TestCase):
@@ -134,6 +162,13 @@ class Lore(unittest.TestCase):
                     Manifest.model_validate(m)
                 except ImportError:
                     pass
+
+    def test_sentence_beats(self):  # each sentence of a lore row is its own beat (its own shot design)
+        src = json.loads((ROOT / "tests/fixtures/lore-vid025.source.json").read_text())
+        beats = [b for c in src["chapters"] for b in c["beats"]]
+        self.assertTrue(any(b.get("cont") for b in beats))
+        self.assertTrue(all(len(b["say"].split()) < 60 for b in beats))
+        self.assertIn("jack", {c["k"] for b in beats for c in b["cast"]})
 
     def test_golem_cast(self):
         m, board = self.build("lore-vid026")

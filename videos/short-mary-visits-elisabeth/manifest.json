@@ -1,0 +1,1436 @@
+{
+ "title": "My Soul Doth Magnify",
+ "theme": "gospel",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "lipsync": null,
+ "scenes": [
+  {
+   "id": "c01b01",
+   "start_frame": 0,
+   "end_frame": 293,
+   "background": "hills",
+   "sky": "day",
+   "fx": [],
+   "transition": "cut",
+   "shot": "establishing",
+   "camera": {
+    "x": -39.4,
+    "y": 7.6,
+    "zoom": 1.991,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -39.4,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    0,
+    120
+   ],
+   "shots": [
+    {
+     "start_frame": 0,
+     "shot": "establishing",
+     "camera": {
+      "x": -39.4,
+      "y": 7.6,
+      "zoom": 1.991,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -39.4,
+      "y": -0.0,
+      "zoom": 1.778,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      0,
+      120
+     ]
+    },
+    {
+     "start_frame": 167,
+     "shot": "tracking",
+     "camera": {
+      "x": -225.0,
+      "y": 168.9,
+      "zoom": 2.59,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -56.2,
+      "y": 168.9,
+      "zoom": 2.59,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      167,
+      177
+     ]
+    }
+   ],
+   "characters": [
+    {
+     "id": "c01b01-c0-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 735.0,
+       "y": 850.0,
+       "scale": 0.84375
+      }
+     },
+     "beats": [
+      {
+       "frame": 20,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 57,
+       "ease": 120,
+       "transform": {
+        "x": 903.75,
+        "y": 850.0
+       },
+       "gait": "walk"
+      },
+      {
+       "frame": 100,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 180,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 260,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b01-c1-house",
+     "asset": "house",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 1106.25,
+      "y": 850.0,
+      "scale": 0.50625
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "My Soul Doth Magnify",
+     "x": 540.0,
+     "y": 560,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "title",
+     "animation": "none"
+    },
+    {
+     "text": "Luke 1:46-47",
+     "x": 540.0,
+     "y": 660,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "subtitle",
+     "animation": "none"
+    },
+    {
+     "text": "Mary hurried into the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 48,
+     "exit_frame": 82,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      48,
+      56,
+      67,
+      76
+     ]
+    },
+    {
+     "text": "hill country to see",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 82,
+     "exit_frame": 116,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      82,
+      87,
+      101,
+      110
+     ]
+    },
+    {
+     "text": "her cousin Elisabeth,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 116,
+     "exit_frame": 152,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      116,
+      120,
+      133
+     ]
+    },
+    {
+     "text": "old and, against all",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 170,
+     "exit_frame": 211,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      170,
+      176,
+      187,
+      198
+     ]
+    },
+    {
+     "text": "hope, expecting a child.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 211,
+     "exit_frame": 281,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      211,
+      238,
+      247,
+      257
+     ]
+    },
+    {
+     "text": "My Soul Doth Magnify",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 72,
+     "exit_frame": 293,
+     "style": "subtitle",
+     "animation": "fade"
+    }
+   ]
+  },
+  {
+   "id": "c01b02",
+   "start_frame": 293,
+   "end_frame": 444,
+   "background": "hills",
+   "sky": "day",
+   "fx": [
+    "sparkle"
+   ],
+   "transition": "cut",
+   "shot": "medium",
+   "camera": {
+    "x": -0.2,
+    "y": 115.6,
+    "zoom": 2.766,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 11.5,
+    "y": 115.6,
+    "zoom": 2.821,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b02-c0-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 892.5,
+       "y": 850.0,
+       "scale": 0.84375
+      }
+     },
+     "beats": [
+      {
+       "frame": 311,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": -81.8,
+        "forearm_right": -10.2,
+        "head": -4.1
+       },
+       "ease": 8
+      },
+      {
+       "frame": 387,
+       "ease": 4,
+       "pose": {
+        "leg_left": 12,
+        "leg_right": -12,
+        "arm_left": 71.6,
+        "forearm_left": -71.6,
+        "arm_right": -71.6,
+        "forearm_right": 71.6,
+        "head": -4.1
+       },
+       "transform": {
+        "y": 855.0625
+       }
+      },
+      {
+       "frame": 391,
+       "ease": 10,
+       "pose": {
+        "leg_left": -25,
+        "leg_right": 25,
+        "arm_left": 153.4,
+        "forearm_left": 0.0,
+        "arm_right": -153.4,
+        "forearm_right": 0.0,
+        "head": -3.1
+       },
+       "transform": {
+        "y": 824.6875
+       }
+      },
+      {
+       "frame": 409,
+       "ease": 9,
+       "transform": {
+        "y": 850.0
+       }
+      },
+      {
+       "frame": 418,
+       "ease": 6,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b02-c1-elder",
+     "asset": "elder",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1038.75,
+       "y": 850.0,
+       "scale": 0.84375
+      }
+     },
+     "beats": [
+      {
+       "frame": 308,
+       "pose": {
+        "head": 7.6
+       },
+       "ease": 10
+      },
+      {
+       "frame": 341,
+       "pose": {
+        "arm_left": 126.1,
+        "forearm_left": 0.0,
+        "arm_right": -126.1,
+        "forearm_right": 0.0,
+        "head": -2.5
+       },
+       "ease": 10
+      },
+      {
+       "frame": 353,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 10
+      },
+      {
+       "frame": 404,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "When Elisabeth heard the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 297,
+     "exit_frame": 326,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      297,
+      298,
+      308,
+      319
+     ]
+    },
+    {
+     "text": "salutation of Mary,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 326,
+     "exit_frame": 369,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      326,
+      340,
+      350
+     ]
+    },
+    {
+     "text": "the babe leaped in",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 378,
+     "exit_frame": 408,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      378,
+      379,
+      387,
+      404
+     ]
+    },
+    {
+     "text": "her womb.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 408,
+     "exit_frame": 430,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      408,
+      411
+     ]
+    },
+    {
+     "text": "My Soul Doth Magnify",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 293,
+     "exit_frame": 444,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b03",
+   "start_frame": 444,
+   "end_frame": 583,
+   "background": "hills",
+   "sky": "dusk",
+   "fx": [],
+   "transition": "cut",
+   "shot": "close",
+   "camera": {
+    "x": -56.2,
+    "y": 253.5,
+    "zoom": 7.467,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -56.2,
+    "y": 253.5,
+    "zoom": 7.765,
+    "easing": "easeInOutCubic"
+   },
+   "shots": [
+    {
+     "start_frame": 444,
+     "shot": "close",
+     "camera": {
+      "x": -56.2,
+      "y": 253.5,
+      "zoom": 7.467,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -56.2,
+      "y": 253.5,
+      "zoom": 7.765,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "focus": true
+    }
+   ],
+   "characters": [
+    {
+     "id": "c01b03-c0-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 903.75,
+       "y": 850.0,
+       "scale": 0.84375
+      }
+     },
+     "beats": [
+      {
+       "frame": 449,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": -133.1,
+        "forearm_right": 30.7,
+        "head": 4.1
+       },
+       "ease": 8
+      },
+      {
+       "frame": 449,
+       "mouth": "A"
+      },
+      {
+       "frame": 449,
+       "mouth": "D"
+      },
+      {
+       "frame": 452,
+       "mouth": "D"
+      },
+      {
+       "frame": 455,
+       "mouth": "B"
+      },
+      {
+       "frame": 458,
+       "mouth": "B"
+      },
+      {
+       "frame": 460,
+       "mouth": "B"
+      },
+      {
+       "frame": 463,
+       "mouth": "B"
+      },
+      {
+       "frame": 466,
+       "mouth": "E"
+      },
+      {
+       "frame": 468,
+       "mouth": "D"
+      },
+      {
+       "frame": 471,
+       "mouth": "A"
+      },
+      {
+       "frame": 474,
+       "mouth": "B"
+      },
+      {
+       "frame": 476,
+       "mouth": "F"
+      },
+      {
+       "frame": 479,
+       "mouth": "E"
+      },
+      {
+       "frame": 482,
+       "mouth": "A"
+      },
+      {
+       "frame": 485,
+       "mouth": "C"
+      },
+      {
+       "frame": 488,
+       "mouth": "B"
+      },
+      {
+       "frame": 490,
+       "mouth": "X"
+      },
+      {
+       "frame": 491,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
+      },
+      {
+       "frame": 507,
+       "mouth": "D"
+      },
+      {
+       "frame": 509,
+       "mouth": "A"
+      },
+      {
+       "frame": 512,
+       "mouth": "C"
+      },
+      {
+       "frame": 515,
+       "mouth": "B"
+      },
+      {
+       "frame": 517,
+       "mouth": "C"
+      },
+      {
+       "frame": 520,
+       "mouth": "C"
+      },
+      {
+       "frame": 523,
+       "mouth": "B"
+      },
+      {
+       "frame": 526,
+       "mouth": "B"
+      },
+      {
+       "frame": 528,
+       "mouth": "B"
+      },
+      {
+       "frame": 531,
+       "mouth": "B"
+      },
+      {
+       "frame": 533,
+       "mouth": "G"
+      },
+      {
+       "frame": 536,
+       "mouth": "F"
+      },
+      {
+       "frame": 539,
+       "mouth": "E"
+      },
+      {
+       "frame": 539,
+       "ease": 10,
+       "pose": {
+        "arm_left": 35.8,
+        "forearm_left": -20.5,
+        "arm_right": -61.4,
+        "forearm_right": -30.7
+       }
+      },
+      {
+       "frame": 542,
+       "mouth": "G"
+      },
+      {
+       "frame": 545,
+       "mouth": "B"
+      },
+      {
+       "frame": 548,
+       "mouth": "B"
+      },
+      {
+       "frame": 550,
+       "mouth": "F"
+      },
+      {
+       "frame": 553,
+       "mouth": "E"
+      },
+      {
+       "frame": 556,
+       "mouth": "A"
+      },
+      {
+       "frame": 559,
+       "mouth": "X"
+      },
+      {
+       "frame": 565,
+       "ease": 10,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b03-c1-elder",
+     "asset": "elder",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1027.5,
+       "y": 850.0,
+       "scale": 0.84375
+      }
+     },
+     "beats": [
+      {
+       "frame": 453,
+       "ease": 14,
+       "pose": {
+        "head": 5.1
+       }
+      },
+      {
+       "frame": 468,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": -109.4,
+        "forearm_right": 25.3,
+        "head": 3.4
+       },
+       "ease": 10
+      },
+      {
+       "frame": 565,
+       "ease": 5,
+       "pose": {
+        "head": 4.2
+       }
+      },
+      {
+       "frame": 571,
+       "ease": 5,
+       "pose": {
+        "head": -0.8
+       }
+      },
+      {
+       "frame": 577,
+       "ease": 5,
+       "pose": {
+        "head": 3.4
+       }
+      },
+      {
+       "frame": 583,
+       "ease": 5,
+       "pose": {
+        "head": 0.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Blessed art thou among",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 449,
+     "exit_frame": 476,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      449,
+      449,
+      460,
+      468
+     ]
+    },
+    {
+     "text": "women, and blessed is",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 476,
+     "exit_frame": 528,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      476,
+      507,
+      509,
+      517
+     ]
+    },
+    {
+     "text": "the fruit of thy",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 528,
+     "exit_frame": 550,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      528,
+      533,
+      539,
+      545
+     ]
+    },
+    {
+     "text": "womb.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 550,
+     "exit_frame": 571,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      550
+     ]
+    },
+    {
+     "text": "My Soul Doth Magnify",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 444,
+     "exit_frame": 583,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b04",
+   "start_frame": 583,
+   "end_frame": 916,
+   "background": "hills",
+   "sky": "dawn",
+   "fx": [
+    "rays"
+   ],
+   "transition": "cut",
+   "shot": "reaction",
+   "camera": {
+    "x": 67.5,
+    "y": 253.5,
+    "zoom": 6.347,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 67.5,
+    "y": 253.5,
+    "zoom": 6.601,
+    "easing": "easeInOutCubic"
+   },
+   "shots": [
+    {
+     "start_frame": 583,
+     "shot": "reaction",
+     "camera": {
+      "x": 67.5,
+      "y": 253.5,
+      "zoom": 6.347,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 67.5,
+      "y": 253.5,
+      "zoom": 6.601,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "elder",
+     "focus": true
+    },
+    {
+     "start_frame": 784,
+     "shot": "push",
+     "camera": {
+      "x": -56.2,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -56.2,
+      "y": 253.5,
+      "zoom": 7.467,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      834,
+      915
+     ],
+     "focus": true
+    }
+   ],
+   "characters": [
+    {
+     "id": "c01b04-c0-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 903.75,
+       "y": 850.0,
+       "scale": 0.84375
+      }
+     },
+     "beats": [
+      {
+       "frame": 607,
+       "pose": {
+        "arm_left": 153.8,
+        "forearm_left": 0.0,
+        "arm_right": -153.8,
+        "forearm_right": 0.0,
+        "head": -3.1
+       },
+       "ease": 8
+      },
+      {
+       "frame": 630,
+       "mouth": "A"
+      },
+      {
+       "frame": 630,
+       "ease": 10,
+       "pose": {
+        "arm_left": 35.9,
+        "forearm_left": -20.5,
+        "arm_right": -61.5,
+        "forearm_right": -30.8
+       }
+      },
+      {
+       "frame": 632,
+       "mouth": "B"
+      },
+      {
+       "frame": 635,
+       "mouth": "E"
+      },
+      {
+       "frame": 638,
+       "mouth": "F"
+      },
+      {
+       "frame": 641,
+       "mouth": "B"
+      },
+      {
+       "frame": 644,
+       "mouth": "E"
+      },
+      {
+       "frame": 647,
+       "mouth": "B"
+      },
+      {
+       "frame": 650,
+       "mouth": "A"
+      },
+      {
+       "frame": 653,
+       "mouth": "D"
+      },
+      {
+       "frame": 656,
+       "mouth": "B"
+      },
+      {
+       "frame": 659,
+       "mouth": "B"
+      },
+      {
+       "frame": 662,
+       "mouth": "C"
+      },
+      {
+       "frame": 665,
+       "mouth": "G"
+      },
+      {
+       "frame": 668,
+       "mouth": "C"
+      },
+      {
+       "frame": 670,
+       "mouth": "B"
+      },
+      {
+       "frame": 673,
+       "mouth": "B"
+      },
+      {
+       "frame": 675,
+       "ease": 10,
+       "pose": {
+        "arm_left": 15.4,
+        "forearm_left": -71.8,
+        "arm_right": -15.4,
+        "forearm_right": 71.8
+       }
+      },
+      {
+       "frame": 676,
+       "mouth": "C"
+      },
+      {
+       "frame": 679,
+       "mouth": "H"
+      },
+      {
+       "frame": 682,
+       "mouth": "E"
+      },
+      {
+       "frame": 685,
+       "mouth": "B"
+      },
+      {
+       "frame": 687,
+       "mouth": "X"
+      },
+      {
+       "frame": 702,
+       "mouth": "D"
+      },
+      {
+       "frame": 703,
+       "mouth": "A"
+      },
+      {
+       "frame": 706,
+       "mouth": "C"
+      },
+      {
+       "frame": 708,
+       "mouth": "B"
+      },
+      {
+       "frame": 711,
+       "mouth": "A"
+      },
+      {
+       "frame": 714,
+       "mouth": "B"
+      },
+      {
+       "frame": 717,
+       "mouth": "C"
+      },
+      {
+       "frame": 721,
+       "mouth": "B"
+      },
+      {
+       "frame": 724,
+       "mouth": "D"
+      },
+      {
+       "frame": 727,
+       "mouth": "B"
+      },
+      {
+       "frame": 730,
+       "expression": "happy"
+      },
+      {
+       "frame": 730,
+       "pose": {
+        "arm_left": 153.8,
+        "forearm_left": 0.0,
+        "arm_right": -153.8,
+        "forearm_right": 0.0,
+        "head": -3.1
+       },
+       "ease": 8
+      },
+      {
+       "frame": 730,
+       "mouth": "B"
+      },
+      {
+       "frame": 733,
+       "mouth": "C"
+      },
+      {
+       "frame": 736,
+       "mouth": "B"
+      },
+      {
+       "frame": 739,
+       "mouth": "E"
+      },
+      {
+       "frame": 742,
+       "mouth": "C"
+      },
+      {
+       "frame": 745,
+       "mouth": "B"
+      },
+      {
+       "frame": 748,
+       "mouth": "C"
+      },
+      {
+       "frame": 752,
+       "mouth": "C"
+      },
+      {
+       "frame": 756,
+       "mouth": "B"
+      },
+      {
+       "frame": 759,
+       "mouth": "E"
+      },
+      {
+       "frame": 760,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
+      },
+      {
+       "frame": 763,
+       "mouth": "A"
+      },
+      {
+       "frame": 766,
+       "mouth": "A"
+      },
+      {
+       "frame": 769,
+       "mouth": "C"
+      },
+      {
+       "frame": 772,
+       "mouth": "C"
+      },
+      {
+       "frame": 775,
+       "mouth": "B"
+      },
+      {
+       "frame": 778,
+       "mouth": "D"
+      },
+      {
+       "frame": 781,
+       "mouth": "C"
+      },
+      {
+       "frame": 784,
+       "mouth": "F"
+      },
+      {
+       "frame": 787,
+       "mouth": "X"
+      },
+      {
+       "frame": 793,
+       "ease": 10,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      },
+      {
+       "frame": 805,
+       "expression": "neutral"
+      },
+      {
+       "frame": 840,
+       "expression": "happy"
+      },
+      {
+       "frame": 840,
+       "pose": {
+        "arm_left": 153.8,
+        "forearm_left": 0.0,
+        "arm_right": -153.8,
+        "forearm_right": 0.0,
+        "head": -3.1
+       },
+       "ease": 8
+      },
+      {
+       "frame": 870,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
+      },
+      {
+       "frame": 915,
+       "expression": "neutral"
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b04-c1-elder",
+     "asset": "elder",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1027.5,
+       "y": 850.0,
+       "scale": 0.84375
+      }
+     },
+     "beats": [
+      {
+       "frame": 631,
+       "pose": {
+        "arm_left": 126.5,
+        "forearm_left": 0.0,
+        "arm_right": -126.5,
+        "forearm_right": 0.0,
+        "head": -2.5
+       },
+       "ease": 10
+      },
+      {
+       "frame": 694,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 793,
+       "ease": 5,
+       "pose": {
+        "head": 4.2
+       }
+      },
+      {
+       "frame": 799,
+       "ease": 5,
+       "pose": {
+        "head": -0.8
+       }
+      },
+      {
+       "frame": 805,
+       "ease": 5,
+       "pose": {
+        "head": 3.4
+       }
+      },
+      {
+       "frame": 811,
+       "ease": 5,
+       "pose": {
+        "head": 0.0
+       }
+      },
+      {
+       "frame": 854,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "And Mary sang:",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 585,
+     "exit_frame": 618,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      585,
+      588,
+      595
+     ]
+    },
+    {
+     "text": "My soul doth magnify",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 630,
+     "exit_frame": 670,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      630,
+      632,
+      641,
+      650
+     ]
+    },
+    {
+     "text": "the Lord, And my",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 670,
+     "exit_frame": 708,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      670,
+      679,
+      702,
+      703
+     ]
+    },
+    {
+     "text": "spirit hath rejoiced in",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 708,
+     "exit_frame": 756,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      708,
+      721,
+      730,
+      752
+     ]
+    },
+    {
+     "text": "God my Saviour.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 756,
+     "exit_frame": 787,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      756,
+      763,
+      775
+     ]
+    },
+    {
+     "text": "Find someone to rejoice",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 787,
+     "exit_frame": 850,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      787,
+      817,
+      832,
+      840
+     ]
+    },
+    {
+     "text": "with.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 850,
+     "exit_frame": 878,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      850
+     ]
+    },
+    {
+     "text": "My Soul Doth Magnify",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 583,
+     "exit_frame": 916,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  }
+ ]
+}

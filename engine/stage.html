@@ -7,6 +7,10 @@
 <style>
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #12151C; }
   svg { display: block; }
+  @font-face { font-family: "Cinzel"; src: url("../assets/fonts/Cinzel.ttf"); font-weight: 400 900; }
+  @font-face { font-family: "IM Fell English SC"; src: url("../assets/fonts/IMFellEnglishSC.ttf"); }
+  @font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond.ttf"); font-weight: 300 700; }
+  .blend-multiply { mix-blend-mode: multiply; } .blend-soft-light { mix-blend-mode: soft-light; } .blend-saturation { mix-blend-mode: saturation; }
   #error { position: absolute; top: 20px; left: 20px; color: #E2572B; font: 28px sans-serif; white-space: pre-wrap; }
 </style>
 </head>
@@ -22,19 +26,28 @@ const NS = "http://www.w3.org/2000/svg";
 const PARAMS = new URLSearchParams(location.search);
 const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
 const OVERLAY_PROPS = new Set(["lower_third", "stamp_classified", "bar_chart", "campaign_map"]);  // screen-space, ignore camera
-const FACE = { neutral: ["neutral", "neutral"], angry: ["angry", "angry"], shocked: ["shocked", "worried"], worried: ["neutral", "worried"], calm: ["closed", "neutral"] };
+const FACE = { neutral: ["neutral", "neutral"], angry: ["angry", "angry"], shocked: ["shocked", "worried"], worried: ["neutral", "worried"], calm: ["closed", "neutral"], happy: ["happy", "neutral"] };
 const JOINTS = ["torso", "head", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
 const POSE_EASE = 8, ENTER = 12, EXIT = 8, DIP = 10;
 const LAG = { forearm_left: 2, forearm_right: 2, head: 2 };  // follow-through: these trail their parent joint (frames)
 const COND = "'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif";
 const SERIF = "'Liberation Serif', 'DejaVu Serif', serif";
 const BODY = "'DejaVu Sans', 'Liberation Sans', sans-serif";
-// Look of each channel: title font, text colours (fill/accent/cc), outline ink, title plate, chapter-dip colour, vignette.
+// Look of each channel, made for its genre: title font and weight, text colours (fill/accent/cc), outline ink, title
+// plate, chapter-dip colour, vignette, contact-shadow strength; and the film look: colour grade (blend layers over the
+// world), letterbox bars (long videos), title decoration, handheld camera drift (px), lore's old-film flicker and
+// specks, gospel's motes of light in the air.
 const THEMES = {
-  war:    { display: COND,  fill: "#EDE6D6", accent: "#D9A441", cc: "#FFFDF6", ink: "#0E1116", plate: "#12151C", dip: "#0E1116", vignette: ["#000000", 0.35], shadow: 0.28 },
-  gospel: { display: SERIF, fill: "#FFF6E2", accent: "#F2C14E", cc: "#FFFDF6", ink: "#2A1A0E", plate: "#2A1A0E", dip: "#1A120B", vignette: ["#2A1606", 0.38], shadow: 0.26 },
-  lore:   { display: COND,  fill: "#F6E27A", accent: "#E8402A", cc: "#FFFDF6", ink: "#111111", plate: "#111111", dip: "#000000", vignette: ["#05070d", 0.4], shadow: 0.34 },
-  zen:    { display: SERIF, fill: "#FBF7EE", accent: "#F08A2E", cc: "#FFFDF6", ink: "#1E1A17", plate: "#1E1A17", dip: "#F4EEE2", vignette: ["#1E1A17", 0.3], shadow: 0.22 },
+  war:    { display: COND, weight: 700, fill: "#EDE6D6", accent: "#D9A441", cc: "#FFFDF6", ink: "#0E1116", plate: "#12151C", dip: "#0E1116", vignette: ["#000000", 0.35], shadow: 0.28, grade: [], deco: "plate" },
+  // the gospels: warm golden light, engraved Roman capitals, gold rules, slow dissolves through umber
+  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#FFF4DC", accent: "#E9B949", cc: "#FFFDF6", ink: "#24160A", plate: "#24160A", dip: "#140D07", vignette: ["#2A1606", 0.45], shadow: 0.26,
+            grade: [["#ffcf8a", 0.16, "soft-light"]], letterbox: true, motes: true, deco: "rules" },
+  // folk-horror legends: cold moonlit grade, drained colour, broadsheet type, blood-red rules, old film, a camera that breathes
+  lore:   { display: "'IM Fell English SC', " + SERIF, weight: 400, fill: "#EFE6D0", accent: "#C0392B", cc: "#F3EEE2", ink: "#0B0B0D", plate: "#0B0B0D", dip: "#000000", vignette: ["#000000", 0.62], shadow: 0.4,
+            grade: [["#8a9ab5", 0.36, "multiply"], ["#808080", 0.35, "saturation"]], letterbox: true, film: true, handheld: 5, deco: "rules" },
+  // zen parables: muted rice-paper warmth, calm serif, an ink ensō behind titles, stillness
+  zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 600, fill: "#FBF7EE", accent: "#E0782A", cc: "#FFFDF6", ink: "#1E1A17", plate: "#1E1A17", dip: "#F4EEE2", vignette: ["#1E1A17", 0.3], shadow: 0.22,
+            grade: [["#efe2c8", 0.25, "multiply"], ["#808080", 0.2, "saturation"]], letterbox: true, deco: "enso" },
 };
 let TH = THEMES.war;
 const TEXT_STYLES = {  // fill names a theme colour
@@ -216,7 +229,7 @@ async function buildCharacter(d, parent, scene) {
       const blinking = blinkAt(f, phase);
       show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`);
       show(groups.eyebrows, `eyebrows_${brows}`);
-      show(groups.mouth, `mouth_${d.talking ? mouthAt(t) : mouth}`);
+      show(groups.mouth, `mouth_${d.talking ? mouthAt(t) : mouth === "X" && expr === "happy" ? "S" : mouth}`);
     },
   };
 }
@@ -258,7 +271,7 @@ function buildText(d, parent) {
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   const g = el("g", {}, parent);
   const n = el("text", {
-    "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.display ? TH.display : BODY, "font-weight": 700,
+    "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.display ? TH.display : BODY, "font-weight": st.display ? TH.weight : 700,
     "font-size": st.size, "letter-spacing": st.spacing, fill, stroke: TH.ink,
     "stroke-width": Math.round(st.size / 8), "stroke-linejoin": "round", "paint-order": "stroke",
   }, g);
@@ -272,9 +285,14 @@ function buildText(d, parent) {
       const len = n.getComputedTextLength();
       const max = Math.min(st.max, W * 0.9);
       if (len > max) n.setAttribute("font-size", (st.size * max / len).toFixed(1));
-      if (d.style === "title" || d.style === "subtitle") {
-        const bb = n.getBBox();
-        g.insertBefore(el("rect", { x: bb.x - 28, y: bb.y - 8, width: bb.width + 56, height: bb.height + 16, rx: 14, fill: TH.plate, opacity: 0.55 }), n);
+      const bb = (d.style === "title" || d.style === "subtitle") ? n.getBBox() : null;
+      if (bb && TH.deco === "plate") g.insertBefore(el("rect", { x: bb.x - 28, y: bb.y - 8, width: bb.width + 56, height: bb.height + 16, rx: 14, fill: TH.plate, opacity: 0.55 }), n);
+      if (bb && d.style === "title" && TH.deco === "rules") {  // thin accent rules above and below, like an engraved card
+        for (const y of [bb.y - 14, bb.y + bb.height + 10]) g.insertBefore(el("rect", { x: bb.x + bb.width * 0.15, y, width: bb.width * 0.7, height: 3, fill: TH.accent, stroke: TH.ink, "stroke-width": 1 }), n);
+      }
+      if (bb && d.style === "title" && TH.deco === "enso") {  // an open ink circle behind the title
+        const r = bb.height * 1.25, a0 = -1.2, a1 = a0 + 2 * Math.PI * 0.92;
+        g.insertBefore(el("path", { d: `M${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 1 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)}`, fill: "none", stroke: TH.accent, "stroke-width": 12, "stroke-linecap": "round", opacity: 0.55 }), n);
       }
     },
     render(s, f) {
@@ -352,7 +370,7 @@ const FX_BUILDERS = {
 };
 
 // ---------- stage ----------
-let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, current = -1;
+let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, LOOK = [], current = -1;
 async function init() {
   const video = PARAMS.get("video");
   if (!video || !/^[a-z0-9-]+$/.test(video)) throw new Error("open stage.html?video=<video-id>");
@@ -372,6 +390,7 @@ async function init() {
   const world = el("g", {}, stage);
   const sets = [...new Set(M.scenes.map(s => s.background))];
   for (const [name, k] of PARALLAX) {
+    if (name === "bg_near") HAZE = el("rect", { width: W, height: H, opacity: 0 }, world);  // depth: air between backdrop and actors
     const g = el("g", {}, world);
     LAYERS.push({ g, k });
     if (name === "bg_far") for (const sky of new Set(M.scenes.map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
@@ -387,7 +406,27 @@ async function init() {
   TINT = el("rect", { width: W, height: H, opacity: 0 }, stage);  // light/mood wash over the world, under fx and text
   el("rect", { width: W, height: H, fill: "url(#vignette)" }, stage);
   const fxLayer = el("g", {}, stage);
+  for (const [color, alpha, mode] of TH.grade) el("rect", { width: W, height: H, fill: color, opacity: alpha, class: `blend-${mode}` }, stage);
+  const look = el("g", {}, stage);  // film texture of the theme (screen space, frame-driven)
+  if (TH.film) {  // old film: exposure flicker, dust specks, the odd scratch
+    const flick = el("rect", { width: W, height: H, fill: "#000" }, look);
+    const specks = [...Array(7)].map(() => el("circle", { fill: "#111" }, look));
+    const scratch = el("rect", { width: 2, height: H, fill: "#d8d2c4" }, look);
+    LOOK.push(f => {
+      flick.setAttribute("opacity", (0.02 + 0.05 * rand(f, 91)).toFixed(3));
+      specks.forEach((c, k) => { const on = rand(f, k + 3) < 0.35; c.setAttribute("opacity", on ? 0.55 : 0); if (on) { c.setAttribute("cx", (rand(f, k + 40) * W).toFixed(0)); c.setAttribute("cy", (rand(f, k + 80) * H).toFixed(0)); c.setAttribute("r", (1 + 3 * rand(f, k + 120)).toFixed(1)); c.setAttribute("fill", rand(f, k + 7) < 0.5 ? "#111" : "#e8e2d4"); } });
+      const s = Math.floor(f / 9), on = rand(s, 77) < 0.25; scratch.setAttribute("opacity", on ? 0.18 : 0); scratch.setAttribute("x", (rand(s, 78) * W).toFixed(0));
+    });
+  }
+  if (TH.motes) {  // dust in the light, drifting up
+    const r = rng(23), motes = [...Array(28)].map(() => [el("circle", { r: 1.5 + r() * 2.5, fill: "#fff3c8" }, look), r() * W, r() * H, r() * 6]);
+    LOOK.push(f => { const t = f / 30; motes.forEach(([c, x, y, ph]) => { c.setAttribute("cx", (x + 14 * Math.sin(t * 0.4 + ph)).toFixed(1)); c.setAttribute("cy", (((y - t * 10) % H + H) % H).toFixed(1)); c.setAttribute("opacity", (0.18 + 0.22 * Math.max(0, Math.sin(t * 0.7 + ph))).toFixed(3)); }); });
+  }
   DIPR = el("rect", { width: W, height: H, fill: TH.dip, opacity: 0 }, stage);  // chapter change: dip through the theme colour
+  if (TH.letterbox && W > H) {  // cinema bars on long videos; captions sit just above the lower one
+    const bar = Math.round(H * 0.06);
+    el("rect", { width: W, height: bar, fill: "#000" }, stage); el("rect", { y: H - bar, width: W, height: bar, fill: "#000" }, stage);
+  }
   const overlay = el("g", {}, stage);
   for (const s of M.scenes) {
     const sc = { d: s, world: el("g", { filter: "url(#paper)" }, near), fx: el("g", {}, fxLayer), overlay: el("g", {}, overlay), actors: [], texts: [], fxs: [] };
@@ -403,6 +442,7 @@ async function init() {
     for (const t of s.text) sc.texts.push(buildText(t, sc.overlay));
     SCENES.push(sc);
   }
+  await document.fonts.load(`${TH.weight} 60px ${TH.display.split(",")[0]}`);  // web fonts load on first use: before measuring
   await document.fonts.ready;
   for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.fx); hide(sc.overlay); }
 }
@@ -420,10 +460,21 @@ function renderFrame(frameNumber, fps = 30) {
     TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);
     current = i;
   }
-  const c0 = s.camera, c1 = s.camera_end || s.camera;
-  const [ca, cb] = s.camera_frames || [s.start_frame, s.end_frame];
+  // coverage: the scene's shots cut on their start frames; each shot eases its own camera move
+  const shots = s.shots || [{ start_frame: s.start_frame, camera: s.camera, camera_end: s.camera_end, camera_frames: s.camera_frames }];
+  let k = 0;
+  while (k + 1 < shots.length && shots[k + 1].start_frame <= f) k++;
+  const sh = shots[k], shotEnd = k + 1 < shots.length ? shots[k + 1].start_frame : s.end_frame;
+  const c0 = sh.camera, c1 = sh.camera_end || sh.camera;
+  const [ca, cb] = sh.camera_frames || [sh.start_frame, shotEnd];
   const e = EASE[c1.easing || "easeInOutCubic"](clamp01((f - ca) / Math.max(1, cb - ca)));
   const cam = { x: lerp(c0.x, c1.x, e), y: lerp(c0.y, c1.y, e), zoom: lerp(c0.zoom, c1.zoom, e) };
+  if (TH.handheld) {  // a held camera: slow, small, never the same twice
+    cam.x += TH.handheld * (0.6 * Math.sin(f * 0.031 + 1.3) + 0.4 * Math.sin(f * 0.077)) / cam.zoom;
+    cam.y += TH.handheld * (0.6 * Math.sin(f * 0.023 + 0.4) + 0.4 * Math.sin(f * 0.061 + 2.1)) / cam.zoom;
+  }
+  HAZE.setAttribute("fill", s.sky ? SKIES[s.sky].bottom : TH.dip);
+  HAZE.setAttribute("opacity", sh.focus ? 0.32 : 0);
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   for (const a of sc.actors) a.render(s, f, t);
   for (const fx of sc.fxs) fx((f - s.start_frame) / M.fps);
@@ -431,7 +482,10 @@ function renderFrame(frameNumber, fps = 30) {
   const next = SCENES[i + 1]?.d;
   let dip = s.transition === "dip" ? 1 - (f - s.start_frame) / DIP : 0;
   if (next?.transition === "dip") dip = Math.max(dip, 1 - (s.end_frame - 1 - f) / DIP);
+  const last = SCENES[SCENES.length - 1].d.end_frame;
+  dip = Math.max(dip, 1 - f / 15, 1 - (last - 1 - f) / 24);  // fade up from the theme colour at the start, out at the end
   DIPR.setAttribute("opacity", EASE.easeInOutCubic(clamp01(dip)).toFixed(3));
+  for (const fn of LOOK) fn(f);
   return f;
 }
 window.renderFrame = renderFrame;

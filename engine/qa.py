@@ -43,22 +43,26 @@ def check(m: dict) -> list[tuple[str, str, str]]:
         for (f, _), n in poses.items():
             if n > 1:
                 out.append(("WARN", sid, f"{n} figures hit the same pose on the same frame {f} (lockstep)"))
-        cam, end = s["camera"], s.get("camera_end") or s["camera"]
-        moving = any(abs(cam[k] - end[k]) > 1e-3 for k in ("x", "y", "zoom"))
-        moves.append((s.get("shot"), moving))
-        for c in people if s.get("shot") not in ("medium", "push") else []:  # singles leave others out on purpose
+        shots = s.get("shots") or [{"shot": s.get("shot"), "camera": s["camera"], "camera_end": s.get("camera_end")}]
+        for k in shots:
+            cam, end = k["camera"], k.get("camera_end") or k["camera"]
+            moving = any(abs(cam[a] - end[a]) > 1e-3 for a in ("x", "y", "zoom"))
+            moves.append((k.get("shot"), k.get("subject"), moving, sid))
+        wide = [k for k in shots if k.get("shot") in (None, "full", "establishing", "tracking")]  # singles leave others out
+        for c in people if wide else []:
             if c.get("shadow") is False:  # flying or perched figures may sit outside a ground-level frame
                 continue
             x = c["rig"]["transform"].get("x", 0)
-            seen = [abs(x - 960 - k["x"]) <= W / (2 * k["zoom"]) for k in (cam, end)]
+            seen = [abs(x - 960 - cam["x"]) <= W / (2 * cam["zoom"]) for k in wide for cam in (k["camera"], k.get("camera_end") or k["camera"])]
             if not any(seen):
-                out.append(("WARN", sid, f"{c['id']} stays out of frame for the whole shot"))
+                out.append(("WARN", sid, f"{c['id']} stays out of frame in every wide shot"))
+        moving = any(m for *_, m, sid_ in moves if sid_ == sid)
         if not moving and not s["characters"] and dur > 8:
             out.append(("WARN", sid, f"{dur:.0f} s static shot with no one in it"))
-    for k in range(2, len(moves)):
-        shot, moving = moves[k]
-        if moving and moves[k - 1] == moves[k - 2] == moves[k] and shot not in ("tracking", "establishing"):
-            out.append(("WARN", m["scenes"][k]["id"], f"third '{shot}' camera move in a row"))
+    for k in range(2, len(moves)):  # the same framing of the same subject three times running reads as automated
+        shot, subject, moving, sid = moves[k]
+        if moving and moves[k - 1][:3] == moves[k - 2][:3] == moves[k][:3] and shot not in ("tracking", "establishing"):
+            out.append(("WARN", sid, f"third '{shot}' camera move in a row" + (f" on {subject}" if subject else "")))
     return out
 
 

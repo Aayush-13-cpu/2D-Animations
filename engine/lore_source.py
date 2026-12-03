@@ -7,7 +7,9 @@ and on runners).
 A Scenes row is one narration line plus a `visual` prompt and a `characters` list. The 2D engine needs a staged
 beat (land, sky, fx, cast), so `stage()` reads the visual prompt: place words pick the land, light words the sky,
 the characters column and people words the cast, object words a few props. The narration itself is kept word for
-word; adapt.py's script_motion then times gestures to it as for the other channels.
+word, but each row is split into its sentences (`split()`), one beat each, so every sentence gets its own shot
+design: the props and weather that sentence names join the row's staging. adapt.py's script_motion then times
+gestures to it as for the other channels.
 """
 from __future__ import annotations
 
@@ -31,9 +33,15 @@ FX = {"rain": "rain", "dust": "mist", "fog": "mist", "smoke": "mist", "embers": 
 VISUAL_FX = [(r"\brain", "rain"), (r"mist|fog", "mist"), (r"lightning", "lightning")]
 PROPS = [(r"candle", "candle"), (r"lantern|lamp", "lamp"), (r"scroll|parchment", "scroll"), (r"torch|fire|flames", "fire"),
          (r"\bdesk\b|\btable\b", "table"), (r"\btrees?\b", "tree"), (r"\bbooks?\b", "scroll")]
-CROWD = r"mob|crowd|townspeople|families|congregation|people|audience|villagers|workmen|onlookers"
-EXTRAS = [(r"three (?:robed )?men|two helpers|helpers", ["man", "man"]), (r"\bwoman|girl|lady\b", ["woman"]),
-          (r"young man|writer|printer|scholar|sage|emperor|constable|gentleman|\bman\b", ["man"])]
+CROWD = r"mob|crowd|townspeople|townsfolk|families|congregation|people|audience|villagers|workmen|onlookers|hall full|cheering"
+# unnamed people a visual describes (first matches first, up to three figures). A cloaked/caped figure in these
+# legends is the legend's own monster: Spring-heeled Jack in the London videos.
+EXTRAS = [(r"(?:cloaked|caped|devilish|shadowy) figure", ["jack"]),
+          (r"three (?:robed )?men|two helpers|helpers|aristocrats|gentlemen|friends", ["man", "man"]),
+          (r"sisters|two (?:young )?(?:women|girls)", ["woman", "woman"]), (r"\bboy\b|\bchild\b|children", ["child"]),
+          (r"\bwoman|girl|lady\b", ["woman"]),
+          (r"young man|writer|printer|scholar|sage|emperor|constable|gentleman|aristocrat|mayor|clerk|lamplighter|"
+           r"coachman|policem[ae]n|watchman|magistrate|\bman\b", ["man"])]
 
 
 def read_xlsx(data: bytes) -> dict[str, list[dict]]:
@@ -82,8 +90,10 @@ def stage(row: dict, prev: dict | None = None) -> dict:
     if sky == "storm" and "lightning" not in fx:
         fx.append("lightning")
     leads = [ART.get(c.strip().upper(), c.strip().lower()) for c in (row.get("characters") or "").split(",") if c.strip()]
+    leads = list(dict.fromkeys(leads))
     for rx, kinds in EXTRAS:  # unnamed people the shot describes, up to three figures in all
         if re.search(rx, v):
+            kinds = [k for k in kinds if k not in ART.values() or k not in leads]  # one Jack, one golem
             leads += kinds[: max(0, 3 - len(leads))]
     xs = {1: [960], 2: [700, 1220], 3: [600, 960, 1320]}.get(len(leads[:3]), [])
     cast = [{"k": k, "x": x, **({"flip": True} if x > 960 else {})} for k, x in zip(leads[:3], xs)]
@@ -95,10 +105,58 @@ def stage(row: dict, prev: dict | None = None) -> dict:
     return {"say": row["narration"].strip(), "land": land, "sky": sky, "fx": fx, "cast": cast}
 
 
-def held(rows: list[dict]) -> list[dict]:
+ABBREV = re.compile(r"^(?:Mr|Mrs|Ms|Dr|St|Rev|Capt|Col|Gen|Lt|Sgt|No|vs|etc)\.$")
+
+
+def sentences(text: str, min_words: int = 4) -> list[str]:
+    """Split narration at sentence ends, never inside a quotation; a very short sentence joins the one before."""
+    out, cur, open_q = [], [], False
+    for w in text.split():
+        cur.append(w)
+        open_q ^= (w.count('"') % 2 == 1) or ("“" in w) != ("”" in w)
+        if not open_q and w.rstrip('"”\')').endswith((".", "?", "!")) and not ABBREV.match(w):
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    merged = []
+    for s in out:
+        if merged and len(s) < min_words:
+            merged[-1] += s
+        else:
+            merged.append(s)
+    if len(merged) > 1 and len(merged[0]) < min_words:  # a short opener joins the sentence after it
+        first = merged.pop(0)
+        merged[0] = first + merged[0]
+    return [" ".join(s) for s in merged]
+
+
+def split(beat: dict) -> list[dict]:
+    """One staged row -> one beat per sentence; each keeps the row's place and cast and adds what it names."""
+    parts = sentences(beat["say"])
     out = []
+    for k, say in enumerate(parts):
+        b = {**beat, "say": say, "cast": list(beat["cast"]), "fx": list(beat["fx"])}
+        low = say.lower()
+        have = {c["k"] for c in b["cast"]}
+        for rx, prop in PROPS:
+            if prop not in have and re.search(rx, low) and prop != "tree":
+                b["cast"].append({"k": prop, "x": 300 + 1320 * (len(b["cast"]) % 2), "s": 1.2})
+                have.add(prop)
+        for rx, f in VISUAL_FX:
+            if f not in b["fx"] and re.search(rx, low):
+                b["fx"].append(f)
+        if k:
+            b["cont"] = True  # same shot continues: narrate.py leaves only a short breath before it
+        out.append(b)
+    return out
+
+
+def held(rows: list[dict]) -> list[dict]:
+    out, prev = [], None
     for r in rows:
-        out.append(stage(r, out[-1] if out else None))
+        prev = stage(r, prev)
+        out += split(prev)
     return out
 
 
@@ -136,7 +194,7 @@ def get(sheets: dict, repo: str, kind: str, vid: str) -> dict:
             chapters.append({"title": video["title"] if not chapters else r["chapter"], "ref": "", "beats": []})
         if r.get("narration", "").strip():
             prev = stage(r, prev)
-            chapters[-1]["beats"].append(prev)
+            chapters[-1]["beats"] += split(prev)
     return {"id": vid, "title": video["title"], "frame": "long", "channel": repo,
             "chapters": [c for c in chapters if c["beats"]]}
 
@@ -150,4 +208,8 @@ if __name__ == "__main__":  # self-check on tiny synthetic rows
                "characters": "RABBI"})
     assert b["land"] == "river" and [c["k"] for c in b["cast"]][:3] == ["rabbi", "man", "man"] and "lamp" in [c["k"] for c in b["cast"]], b
     assert stage({"narration": "Then he forgot.", "visual": ""}, b) == {**b, "say": "Then he forgot."}
+    assert sentences('He said: "Stop. Now." Then the clay moved. It walked.') == ['He said: "Stop. Now."', "Then the clay moved. It walked."], sentences('He said: "Stop. Now." Then the clay moved. It walked.')
+    assert sentences("Then. The clay giant woke up slowly.") == ["Then. The clay giant woke up slowly."]
+    s = split({**b, "say": "The rabbi worked all night. At dawn he lit a single candle and wrote the word."})
+    assert len(s) == 2 and "cont" not in s[0] and s[1]["cont"] and "candle" in [c["k"] for c in s[1]["cast"]], s
     print("lore_source ok")

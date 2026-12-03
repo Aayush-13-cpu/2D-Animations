@@ -6,10 +6,26 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": "man",
-   "id": "c01b01",
    "start": 0.0,
-   "end": 12.16,
-   "say": "A man stood in front of the Buddha and insulted him for a long time. Shouting, spitting, calling him every bad name he knew. The Buddha only listened.",
+   "end": 5.83,
+   "say": "A man stood in front of the Buddha and insulted him for a long time.",
+   "id": "c01b01",
+   "place": "garden/day",
+   "cast": [
+    "master",
+    "man"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "master acts: on the action",
+   "subject": "master",
+   "start": 5.83,
+   "end": 12.17,
+   "say": "Shouting, spitting, calling him every bad name he knew. The Buddha only listened.",
+   "id": "c01b01.2",
    "place": "garden/day",
    "cast": [
     "master",
@@ -22,10 +38,10 @@
    "shot": "tracking",
    "why": "man walks: follow the move",
    "subject": "man",
+   "start": 12.17,
+   "end": 15.47,
+   "say": "When the man ran out of breath, the Buddha asked:",
    "id": "c01b02",
-   "start": 12.16,
-   "end": 22.53,
-   "say": "When the man ran out of breath, the Buddha asked: If you bring someone a gift, and he does not accept it, whose is the gift? Mine, of course, said the man.",
    "place": "garden/day",
    "cast": [
     "master",
@@ -35,13 +51,29 @@
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
+   "shot": "close",
+   "why": "master speaks: on the speaker",
    "subject": "master",
-   "id": "c01b03",
+   "start": 15.47,
+   "end": 22.53,
+   "say": "If you bring someone a gift, and he does not accept it, whose is the gift? Mine, of course, said the man.",
+   "id": "c01b02.2",
+   "place": "garden/day",
+   "cast": [
+    "master",
+    "man"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "master acts: on the action",
+   "subject": "master",
    "start": 22.53,
-   "end": 27.72,
+   "end": 27.73,
    "say": "Then I do not accept your anger, said the Buddha. Please, take it home with you.",
+   "id": "c01b03",
    "place": "garden/dusk",
    "cast": [
     "master",
@@ -54,10 +86,25 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": "seeker",
+   "start": 27.73,
+   "end": 34.0,
+   "say": "Osho taught: watch, don't react. An insult is a parcel. You don't have to open it.",
    "id": "c01b04",
-   "start": 27.72,
+   "place": "zen/dusk",
+   "cast": [
+    "seeker"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "seeker",
+   "start": 34.0,
    "end": 37.47,
-   "say": "Osho taught: watch, don't react. An insult is a parcel. You don't have to open it. Let it stay with the one who brought it.",
+   "say": "Let it stay with the one who brought it.",
+   "id": "c01b04.2",
    "place": "zen/dusk",
    "cast": [
     "seeker"

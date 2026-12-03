@@ -6,23 +6,23 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c01b01",
    "start": 0.0,
-   "end": 9.54,
+   "end": 9.53,
    "say": "London. February, eighteen thirty eight. Late at night, someone rings the bell at a quiet house in Old Ford.",
+   "id": "c01b01",
    "place": "garden/night",
    "cast": [],
    "props": [],
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
+   "shot": "medium",
+   "why": "woman acts: on the action",
    "subject": "woman",
+   "start": 9.53,
+   "end": 14.13,
+   "say": "An eighteen year old girl named Jane Alsop opens the door.",
    "id": "c01b02",
-   "start": 9.54,
-   "end": 17.67,
-   "say": "An eighteen year old girl named Jane Alsop opens the door. A man in a long cloak is standing in the dark.",
    "place": "town/night",
    "cast": [
     "jane",
@@ -35,26 +35,89 @@
    "transition": "cut"
   },
   {
-   "shot": "pan",
-   "why": "no one in shot: travel across the scenery",
-   "subject": null,
-   "id": "c01b03",
-   "start": 17.67,
-   "end": 25.35,
-   "say": "I am a policeman, he says. For God's sake, bring me a light. We have caught Spring-heeled Jack, here in the lane.",
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 14.13,
+   "end": 17.67,
+   "say": "A man in a long cloak is standing in the dark.",
+   "id": "c01b02.2",
    "place": "town/night",
-   "cast": [],
-   "props": [],
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "jack speaks: on the speaker",
+   "subject": "jack",
+   "start": 17.67,
+   "end": 19.73,
+   "say": "I am a policeman, he says.",
+   "id": "c01b03",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 19.73,
+   "end": 21.83,
+   "say": "For God's sake, bring me a light.",
+   "id": "c01b03.2",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
    "transition": "cut"
   },
   {
    "shot": "full",
-   "why": "the people in the scene, held still",
-   "subject": "jane",
+   "why": "jack acts: on the action (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 21.83,
+   "end": 25.33,
+   "say": "We have caught Spring-heeled Jack, here in the lane.",
+   "id": "c01b03.3",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "insert",
+   "why": "the words name the candle: cut in on it",
+   "subject": "candle",
+   "start": 25.33,
+   "end": 27.4,
+   "say": "She hurries back with a candle.",
    "id": "c01b04",
-   "start": 25.35,
-   "end": 31.41,
-   "say": "She hurries back with a candle. And the moment she hands it to him, he throws off his cloak.",
    "place": "town/night",
    "cast": [
     "jane",
@@ -66,13 +129,61 @@
    "transition": "cut"
   },
   {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jane",
+   "start": 27.4,
+   "end": 31.4,
+   "say": "And the moment she hands it to him, he throws off his cloak.",
+   "id": "c01b04.2",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 31.4,
+   "end": 34.73,
+   "say": "For almost seventy years, this thing haunted England.",
+   "id": "c01b05",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "jack acts: on the action (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 34.73,
+   "end": 39.57,
+   "say": "It leapt over walls no man could climb. Soldiers shot at it.",
+   "id": "c01b05.2",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
    "shot": "push",
    "why": "emotional beat on jack: move in on the word",
    "subject": "jack",
-   "id": "c01b05",
-   "start": 31.41,
+   "start": 39.57,
    "end": 42.63,
-   "say": "For almost seventy years, this thing haunted England. It leapt over walls no man could climb. Soldiers shot at it. It laughed and vanished.",
+   "say": "It laughed and vanished.",
+   "id": "c01b05.3",
    "place": "town/night",
    "cast": [
     "jack"

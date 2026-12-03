@@ -31,6 +31,46 @@
     0,
     120
    ],
+   "shots": [
+    {
+     "start_frame": 0,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 42.1,
+      "zoom": 2.248,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 42.1,
+      "zoom": 2.007,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      0,
+      120
+     ]
+    },
+    {
+     "start_frame": 175,
+     "shot": "medium",
+     "camera": {
+      "x": -8.1,
+      "y": 42.1,
+      "zoom": 2.007,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 8.1,
+      "y": 42.1,
+      "zoom": 2.047,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master"
+    }
+   ],
    "characters": [
     {
      "id": "c01b01-c0-master",
@@ -157,6 +197,10 @@
         "head": 0.0
        },
        "ease": 8
+      },
+      {
+       "frame": 179,
+       "expression": "neutral"
       },
       {
        "frame": 198,
@@ -352,6 +396,47 @@
    "camera_frames": [
     383,
     407
+   ],
+   "shots": [
+    {
+     "start_frame": 365,
+     "shot": "tracking",
+     "camera": {
+      "x": 0.0,
+      "y": 42.1,
+      "zoom": 2.007,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 90.0,
+      "y": 61.2,
+      "zoom": 2.007,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      383,
+      407
+     ]
+    },
+    {
+     "start_frame": 464,
+     "shot": "close",
+     "camera": {
+      "x": 123.8,
+      "y": 232.0,
+      "zoom": 7.467,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 123.8,
+      "y": 232.0,
+      "zoom": 7.765,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "master",
+     "focus": true
+    }
    ],
    "characters": [
     {
@@ -627,11 +712,10 @@
        "gait": "run"
       },
       {
-       "frame": 476,
-       "ease": 20,
+       "frame": 471,
+       "ease": 14,
        "pose": {
-        "head": 2.9,
-        "torso": 1.2
+        "head": -5.9
        }
       },
       {
@@ -641,6 +725,14 @@
         "head": -2.9,
         "torso": -1.2
        }
+      },
+      {
+       "frame": 582,
+       "expression": "shocked"
+      },
+      {
+       "frame": 638,
+       "expression": "neutral"
       },
       {
        "frame": 640,
@@ -821,17 +913,17 @@
     "rays"
    ],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
+    "x": 8.1,
     "y": 42.1,
     "zoom": 2.007,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
+    "x": -8.1,
     "y": 42.1,
-    "zoom": 2.007,
+    "zoom": 2.047,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -1036,6 +1128,46 @@
     832,
     952
    ],
+   "shots": [
+    {
+     "start_frame": 832,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 142.0,
+      "zoom": 3.584,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 142.0,
+      "zoom": 3.2,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker",
+     "camera_frames": [
+      832,
+      952
+     ]
+    },
+    {
+     "start_frame": 1020,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "seeker"
+    }
+   ],
    "characters": [
     {
      "id": "c01b04-c0-seeker",
@@ -1067,50 +1199,15 @@
        "ease": 8
       },
       {
-       "frame": 871,
-       "mouth": "F"
-      },
-      {
-       "frame": 874,
-       "mouth": "B"
-      },
-      {
-       "frame": 877,
-       "mouth": "X"
-      },
-      {
-       "frame": 890,
-       "mouth": "B"
-      },
-      {
        "frame": 892,
        "expression": "calm"
       },
       {
-       "frame": 893,
-       "mouth": "B"
-      },
-      {
-       "frame": 896,
-       "mouth": "B"
-      },
-      {
-       "frame": 899,
-       "mouth": "D"
-      },
-      {
-       "frame": 903,
-       "mouth": "X"
-      },
-      {
-       "frame": 909,
-       "ease": 10,
+       "frame": 932,
+       "ease": 20,
        "pose": {
-        "arm_left": 15.2,
-        "forearm_left": -50.6,
-        "arm_right": -15.2,
-        "forearm_right": 50.6,
-        "head": 0.0
+        "head": 3.0,
+        "torso": 1.2
        }
       },
       {

@@ -29,7 +29,65 @@
    },
    "camera_frames": [
     0,
-    120
+    95
+   ],
+   "shots": [
+    {
+     "start_frame": 0,
+     "shot": "establishing",
+     "camera": {
+      "x": 236.2,
+      "y": 7.6,
+      "zoom": 1.991,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 236.2,
+      "y": -0.0,
+      "zoom": 1.778,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "rabbi",
+     "camera_frames": [
+      0,
+      95
+     ]
+    },
+    {
+     "start_frame": 95,
+     "shot": "insert",
+     "camera": {
+      "x": 607.5,
+      "y": 296.0,
+      "zoom": 7.111,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 607.5,
+      "y": 296.0,
+      "zoom": 7.68,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "scroll",
+     "focus": true
+    },
+    {
+     "start_frame": 275,
+     "shot": "full",
+     "camera": {
+      "x": 236.2,
+      "y": -0.0,
+      "zoom": 1.778,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 236.2,
+      "y": -0.0,
+      "zoom": 1.778,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "rabbi"
+    }
    ],
    "characters": [
     {
@@ -111,7 +169,7 @@
       "transform": {
        "x": 1342.5,
        "y": 850.0,
-       "scale": 1.53
+       "scale": 1.8
       }
      },
      "beats": [
@@ -418,19 +476,72 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 236.2,
+    "x": 240.4,
     "y": 172.5,
     "zoom": 3.911,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 236.2,
+    "x": 232.1,
     "y": 172.5,
-    "zoom": 3.911,
+    "zoom": 3.989,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 454,
+     "shot": "medium",
+     "camera": {
+      "x": 240.4,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 232.1,
+      "y": 172.5,
+      "zoom": 3.989,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "rabbi"
+    },
+    {
+     "start_frame": 573,
+     "shot": "full",
+     "camera": {
+      "x": 236.2,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 236.2,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "rabbi"
+    },
+    {
+     "start_frame": 673,
+     "shot": "medium",
+     "camera": {
+      "x": 240.4,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 232.1,
+      "y": 172.5,
+      "zoom": 3.989,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "rabbi"
+    }
+   ],
    "characters": [
     {
      "id": "c01b03-c0-rabbi",
@@ -634,16 +745,69 @@
    "shot": "full",
    "camera": {
     "x": 236.2,
-    "y": 106.0,
-    "zoom": 2.635,
+    "y": 70.0,
+    "zoom": 2.24,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 236.2,
-    "y": 106.0,
-    "zoom": 2.635,
+    "y": 70.0,
+    "zoom": 2.24,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 741,
+     "shot": "full",
+     "camera": {
+      "x": 236.2,
+      "y": 70.0,
+      "zoom": 2.24,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 236.2,
+      "y": 70.0,
+      "zoom": 2.24,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "golem"
+    },
+    {
+     "start_frame": 841,
+     "shot": "medium",
+     "camera": {
+      "x": 243.2,
+      "y": 78.1,
+      "zoom": 2.318,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 229.3,
+      "y": 78.1,
+      "zoom": 2.365,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "golem"
+    },
+    {
+     "start_frame": 949,
+     "shot": "full",
+     "camera": {
+      "x": 236.2,
+      "y": 70.0,
+      "zoom": 2.24,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 236.2,
+      "y": 70.0,
+      "zoom": 2.24,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "golem"
+    }
+   ],
    "characters": [
     {
      "id": "c01b04-crowd0-0",
@@ -1014,7 +1178,7 @@
       "transform": {
        "x": 1196.25,
        "y": 850.0,
-       "scale": 1.53
+       "scale": 1.8
       }
      },
      "beats": [
@@ -1182,6 +1346,46 @@
    "camera_frames": [
     1029,
     1053
+   ],
+   "shots": [
+    {
+     "start_frame": 1021,
+     "shot": "tracking",
+     "camera": {
+      "x": 236.2,
+      "y": 144.2,
+      "zoom": 2.429,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 56.2,
+      "y": 144.2,
+      "zoom": 2.429,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      1029,
+      1053
+     ]
+    },
+    {
+     "start_frame": 1102,
+     "shot": "full",
+     "camera": {
+      "x": 236.2,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 236.2,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    }
    ],
    "characters": [
     {
@@ -1586,6 +1790,46 @@
     1180,
     1204
    ],
+   "shots": [
+    {
+     "start_frame": 1168,
+     "shot": "tracking",
+     "camera": {
+      "x": 236.2,
+      "y": -0.0,
+      "zoom": 1.778,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 146.2,
+      "y": -0.0,
+      "zoom": 1.778,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "rabbi",
+     "camera_frames": [
+      1180,
+      1204
+     ]
+    },
+    {
+     "start_frame": 1247,
+     "shot": "medium",
+     "camera": {
+      "x": 389.5,
+      "y": 78.1,
+      "zoom": 2.318,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 375.5,
+      "y": 78.1,
+      "zoom": 2.365,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "golem"
+    }
+   ],
    "characters": [
     {
      "id": "c01b06-c0-rabbi",
@@ -1636,7 +1880,7 @@
       "transform": {
        "x": 1342.5,
        "y": 850.0,
-       "scale": 1.53
+       "scale": 1.8
       }
      },
      "beats": [
@@ -1649,12 +1893,22 @@
        }
       },
       {
-       "frame": 1279,
-       "ease": 20,
+       "frame": 1261,
        "pose": {
-        "head": 3.6,
-        "torso": 1.2
-       }
+        "head": 7.3
+       },
+       "ease": 14
+      },
+      {
+       "frame": 1311,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 14
       },
       {
        "frame": 1359,

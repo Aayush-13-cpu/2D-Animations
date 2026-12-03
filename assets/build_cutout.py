@@ -44,11 +44,12 @@ PEOPLE = {
     "dancer": ("#c8408c", "#a02e6e", "#f4c542", "#e2b088", "long"),
     "widow": ("#4a3a5a", "#382a46", "#6a5a7a", "#d29a6e", "long"),
     # lore-engine legends (Prague, Victorian London)
-    "rabbi": ("#2c2c38", "#20202a", "#f2efe8", "#e2b48a", "long"),
-    "golem": ("#6e5236", "#55402a", "#b08d5a", "#8f7a62", "short"),
-    "jack": ("#1d1d24", "#2a2a33", "#a52a2a", "#d9d2c8", "long"),
-    "herojack": ("#1d1d24", "#2a2a33", "#b8202a", "#e8c0a0", "short"),
-    "jane": ("#4f6d8f", "#3c5672", "#f2efe8", "#f0c8a0", "long"),
+    # designs follow lore-engine's Characters tab ("look"), which follows the period accounts
+    "rabbi": ("#1f1f26", "#18181e", "#f2efe8", "#e2b48a", "long"),  # black robe, white collar band, tall brimmed hat
+    "golem": ("#6b4a2e", "#8b7b68", "#a08560", "#8b7b68", "short"),  # brown servant's tunic over bare grey-brown clay
+    "jack": ("#e9e6dc", "#c9c5b8", "#15151b", "#cfc8bd", "short"),  # white oilskin suit, black cloak, helmet, red eyes
+    "herojack": ("#a81c24", "#18181e", "#18181e", "#e8c0a0", "short"),  # scarlet and black devil costume, bat-wing cape
+    "jane": ("#8d8f94", "#75777c", "#f2efe8", "#f0c8a0", "long"),  # plain grey cotton day dress, white collar
 }
 CROWD = [("man", "#4f7fc0", "#3a62a0"), ("woman", "#d6587e", "#b0405f"), ("man", "#6aa84f", "#4f8a3a"),
          ("woman", "#e8a33a", "#c9862a"), ("man", "#8a77b8", "#6c5a98"), ("woman", "#a0703a", "#7d5528")]
@@ -67,19 +68,20 @@ def darken(hex_: str, k: float) -> str:
     return "#" + "".join(f"{round(int(hex_[i:i + 2], 16) * (1 - k)):02x}" for i in (1, 3, 5))
 
 
-def pupil(px: float, py: float, pr: float) -> str:  # class="pupil": stage.html shifts these for eye direction
-    return (f'<g class="pupil"><circle cx="{px}" cy="{py}" r="{pr}" fill="{INK}" stroke="none"/>'
+def pupil(px: float, py: float, pr: float, fill: str = INK) -> str:  # class="pupil": stage.html shifts these for eye direction
+    return (f'<g class="pupil"><circle cx="{px}" cy="{py}" r="{pr}" fill="{fill}" stroke="none"/>'
             f'<circle cx="{px + pr * 0.35:.1f}" cy="{py - pr * 0.4:.1f}" r="{max(1.0, pr * 0.38):.1f}" fill="{WHITE}" stroke="none"/></g>')
 
 
-def face_groups() -> str:
-    eye = lambda cx, rx, ry, px, pr: f'<ellipse cx="{cx}" cy="-142" rx="{rx}" ry="{ry}" fill="{WHITE}"/>' + pupil(px, -141, pr)
+def face_groups(white: str = WHITE, ink: str = INK) -> str:
+    eye = lambda cx, rx, ry, px, pr: f'<ellipse cx="{cx}" cy="-142" rx="{rx}" ry="{ry}" fill="{white}"/>' + pupil(px, -141, pr, ink)
     eyes = {
         "neutral": eye(-12, 12, 14, -9, 5) + eye(12, 12, 14, 9, 5),
         "shocked": eye(-13, 13.5, 17, -12, 2.6) + eye(13, 13.5, 17, 12, 2.6),
-        "angry": (f'<path d="M-24 -150 L0 -142 Q0 -128 -12 -128 Q-24 -128 -24 -140 Z" fill="{WHITE}"/>'
-                  f'<path d="M24 -150 L0 -142 Q0 -128 12 -128 Q24 -128 24 -140 Z" fill="{WHITE}"/>'
-                  + pupil(-9, -137, 4) + pupil(9, -137, 4)),
+        "angry": (f'<path d="M-24 -150 L0 -142 Q0 -128 -12 -128 Q-24 -128 -24 -140 Z" fill="{white}"/>'
+                  f'<path d="M24 -150 L0 -142 Q0 -128 12 -128 Q24 -128 24 -140 Z" fill="{white}"/>'
+                  + pupil(-9, -137, 4, ink) + pupil(9, -137, 4, ink)),
+        "happy": '<path d="M-22 -138 Q-12 -152 -2 -138" fill="none" stroke-width="3.4"/><path d="M2 -138 Q12 -152 22 -138" fill="none" stroke-width="3.4"/>',
         "closed": '<path d="M-22 -141 Q-12 -134 -2 -141" fill="none"/><path d="M2 -141 Q12 -134 22 -141" fill="none"/>',
     }
     brows = {
@@ -101,6 +103,7 @@ def face_groups() -> str:
         "H": f'<path d="M-11 -117 Q0 -119 11 -117 Q9 -104 0 -104 Q-9 -104 -11 -117 Z" fill="{PAL["mouth"]}"/>'
              f'<path d="M-5 -110 Q0 -117 5 -110 Z" fill="{PAL["tongue"]}" stroke="none"/>',
         "X": '<path d="M-8 -115 Q0 -110 8 -115" fill="none"/>',
+        "S": f'<path d="M-13 -118 Q0 -116 13 -118 Q8 -105 0 -105 Q-8 -105 -13 -118 Z" fill="{PAL["mouth"]}"/>',  # smile (happy, at rest)
     }
     out = [f'<g id="eyes_{k}"{"" if k == "neutral" else " display=\"none\""}>{v}</g>' for k, v in eyes.items()]
     out += [f'<g id="eyebrows_{k}" stroke-width="3.4"{"" if k == "neutral" else " display=\"none\""}>{v}</g>' for k, v in brows.items()]
@@ -111,6 +114,7 @@ def face_groups() -> str:
 def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str) -> str:
     hair = HAIR["brown"] if kind in ("jesus", "shepherd") else HAIR["dark"]
     back, top, beard, held, waist, behind = [], [], "", "", "", ""  # behind: drawn first inside the torso (capes)
+    front, hand_r, claws, wide, eyes, rest = "", 8, False, 1.0, (WHITE, INK), None
     if kind in ("jesus", "master", "angel"):  # sunburst aureole behind the head
         rays = "".join(f'<path d="M0 -138 L{70 * math.cos(a - .1):.1f} {-138 + 70 * math.sin(a - .1):.1f} '
                        f'L{70 * math.cos(a + .1):.1f} {-138 + 70 * math.sin(a + .1):.1f} Z"/>'
@@ -155,27 +159,45 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         top.append(f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q24 -160 0 -158 Q-24 -160 -46 -146 Z" fill="{hair}"/>'
                    f'<path d="M-6 -186 Q0 -204 6 -186 Z" fill="{hair}"/><circle cx="0" cy="-200" r="7" fill="{hair}"/>')
         waist = f'<path d="M-40 -40 L44 -64" stroke="{acc}" stroke-width="7"/><path d="M-40 -40 L-30 -43" stroke="{INK}" stroke-width="8"/>'
-    if kind == "rabbi":  # broad black hat, long white beard, prayer shawl
-        top.append(f'<ellipse cx="0" cy="-176" rx="58" ry="9" fill="{robe}"/><path d="M-34 -178 Q-32 -212 0 -212 Q32 -212 34 -178 Z" fill="{robe}"/>')
-        beard = f'<path d="M-40 -126 Q-38 -70 0 -56 Q38 -70 40 -126 Q22 -106 0 -106 Q-22 -106 -40 -126 Z" fill="{HAIR["white"]}"/>'
-        waist = (f'<path d="M-31 -98 Q0 -90 31 -98 L34 -80 Q0 -72 -34 -80 Z" fill="{acc}"/>'
-                 '<path d="M-33 -86 Q0 -78 33 -86" fill="none" stroke="#3a5a9a" stroke-width="3"/>')
-    if kind == "golem":  # river clay: no hair, a heavy brow, cracks, rope belt
-        top.append(f'<path d="M-36 -160 Q0 -172 36 -160 L34 -152 Q0 -162 -34 -152 Z" fill="{darken(skin, 0.2)}"/>'
-                   f'<path d="M-28 -176 L-18 -164 L-22 -154 M30 -118 L20 -112 L24 -102" fill="none" stroke="{darken(skin, 0.35)}" stroke-width="2.4"/>')
-        waist = f'<path d="M-38 -40 L38 -40" stroke="{acc}" stroke-width="6"/><path d="M14 -40 L18 -22 M18 -40 L26 -24" stroke="{acc}" stroke-width="4"/>'
-    if kind == "jack":  # Spring-heeled Jack: high red-lined collar, pointed ears
-        back.insert(0, f'<path d="M-62 -96 L-74 -186 L-30 -120 Z M62 -96 L74 -186 L30 -120 Z" fill="{acc}"/>')
-        top.append(f'<path d="M-44 -150 L-58 -194 L-30 -168 Z M44 -150 L58 -194 L30 -168 Z" fill="{skin}"/>'
-                   f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q24 -166 0 -162 Q-24 -166 -46 -146 Z" fill="{robe}"/>')
-    if kind == "herojack":  # the penny-dreadful hero: domino mask, scarlet cape
-        behind = f'<path d="M-34 -100 Q-70 -40 -56 -4 L56 -4 Q70 -40 34 -100 Z" fill="{acc}"/>'
-        top.append(f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q30 -164 0 -160 Q-30 -164 -46 -146 Z" fill="{HAIR["dark"]}"/>'
-                   f'<path d="M-42 -156 Q0 -162 42 -156 L40 -128 Q0 -122 -40 -128 Z" fill="{robe}"/>')
-    if kind == "jane":  # centre-parted dark hair with a bun, white collar
-        back.append(f'<circle cx="0" cy="-168" r="20" fill="{HAIR["brown"]}"/><path d="M-48 -140 Q-52 -176 0 -186 Q52 -176 48 -140 L44 -116 L-44 -116 Z" fill="{HAIR["brown"]}"/>')
-        top.append(f'<path d="M-46 -150 Q-40 -182 0 -184 Q40 -182 46 -150 Q22 -170 0 -172 Q-22 -170 -46 -150 Z" fill="{HAIR["brown"]}"/>')
-        waist = f'<path d="M-16 -100 L0 -88 L16 -100 Z" fill="{acc}"/>'
+    if kind == "rabbi":  # the Maharal: tall dark brimmed hat over a skullcap, long full white beard, white collar band
+        top.append(f'<path d="M-30 -178 L-26 -228 Q0 -234 26 -228 L30 -178 Z" fill="#23232b"/>'
+                   f'<ellipse cx="0" cy="-177" rx="56" ry="9" fill="#23232b"/>'
+                   f'<path d="M-15 -166 Q0 -170 15 -166 M-11 -160 Q0 -163 11 -160" fill="none" stroke-width="1.4" stroke="{darken(skin, 0.3)}"/>')
+        beard = (f'<path d="M-42 -128 Q-42 -66 0 -50 Q42 -66 42 -128 Q24 -104 0 -104 Q-24 -104 -42 -128 Z" fill="{HAIR["white"]}"/>'
+                 f'<path d="M-8 -96 Q-6 -76 -2 -62 M8 -96 Q6 -78 3 -64" fill="none" stroke="#cfc8bb" stroke-width="2"/>')
+        waist = f'<path d="M-30 -99 L-16 -98 L-18 -86 L-31 -88 Z M30 -99 L16 -98 L18 -86 L31 -88 Z" fill="{acc}"/>'
+    if kind == "golem":  # river clay giant: heavy brow, deep-set eyes, cracks, the shem rolled between its lips, rope belt
+        top.append(f'<path d="M-38 -158 Q0 -174 38 -158 L36 -148 Q0 -160 -36 -148 Z" fill="{darken(skin, 0.22)}"/>'
+                   f'<path d="M-28 -176 L-18 -164 L-22 -154 M30 -122 L20 -114 L24 -104 M-34 -126 L-26 -120" fill="none" stroke="{darken(skin, 0.4)}" stroke-width="2.2"/>')
+        waist = (f'<path d="M-46 -40 L46 -40" stroke="{acc}" stroke-width="6"/><path d="M14 -40 L18 -20 M20 -40 L28 -22" stroke="{acc}" stroke-width="4"/>'
+                 f'<path d="M-20 -90 L-12 -76 L-16 -66 M22 -70 L14 -60" fill="none" stroke="{darken(robe, 0.35)}" stroke-width="2"/>')
+        front = (f'<rect x="-11" y="-118" width="22" height="7" rx="3.5" fill="#efe3c2"/>'
+                 f'<path d="M-4 -118 L-4 -111 M4 -118 L4 -111" stroke="#b8a070" stroke-width="1.4"/>')
+        hand_r, wide, eyes, rest = 12, 1.28, (darken(skin, 0.55), "#120d09"), '<path d="M-10 -114 L10 -114" fill="none"/>'
+    if kind == "jack":  # Spring-heeled Jack (Jane Alsop, 1838): black cloak thrown back over a white oilskin suit,
+        # dark round helmet, long pointed ears, burning red eyes, metal-tipped claws, a cruel thin grin
+        behind = (f'<path d="M-34 -104 Q-84 -40 -80 0 L-44 -6 L-30 -96 Z M34 -104 Q84 -40 80 0 L44 -6 L30 -96 Z" fill="{acc}"/>'
+                  f'<path d="M-32 -100 Q-70 -40 -68 -4 L-46 -8 Z M32 -100 Q70 -40 68 -4 L46 -8 Z" fill="#5a1418" stroke="none"/>')
+        back.insert(0, f'<path d="M-40 -98 L-70 -150 L-30 -118 Z M40 -98 L70 -150 L30 -118 Z" fill="{acc}"/>')
+        top.append(f'<path d="M-42 -142 L-80 -184 L-38 -158 Z M42 -142 L80 -184 L38 -158 Z" fill="{skin}"/>'
+                   f'<path d="M-48 -146 Q-50 -198 0 -200 Q50 -198 48 -146 Q30 -162 0 -162 Q-30 -162 -48 -146 Z" fill="#23232b"/>'
+                   f'<path d="M-44 -156 Q0 -170 44 -156" fill="none" stroke="#4a4a56" stroke-width="2"/>')
+        back.append('<circle cx="-12" cy="-142" r="19" fill="#ff3b1f" opacity="0.35" stroke="none"/>'
+                    '<circle cx="12" cy="-142" r="19" fill="#ff3b1f" opacity="0.35" stroke="none"/>')
+        claws, eyes, rest = True, ("#ff3b1f", "#ffe9a8"), '<path d="M-17 -119 Q-8 -112 0 -113 Q8 -112 17 -119" fill="none" stroke-width="2"/>'
+    if kind == "herojack":  # the penny-dreadful avenger: black horned cowl, half mask, scarlet-lined bat-wing cape
+        behind = (f'<path d="M-34 -102 L-84 -60 L-68 -42 L-78 -14 L-56 -20 L-48 0 L48 0 L56 -20 L78 -14 L68 -42 L84 -60 L34 -102 Z" fill="{acc}"/>'
+                  f'<path d="M-30 -96 L-70 -58 L-58 -44 L-64 -20 L-48 -24 L-42 -6 L42 -6 L48 -24 L64 -20 L58 -44 L70 -58 L30 -96 Z" fill="{robe}" stroke="none"/>')
+        back.append(f'<path d="M-50 -136 Q-54 -192 0 -194 Q54 -192 50 -136 L46 -104 L-46 -104 Z" fill="{acc}"/>')
+        top.append(f'<path d="M-30 -180 L-40 -210 L-18 -186 Z M30 -180 L40 -210 L18 -186 Z" fill="{acc}"/>'
+                   f'<path d="M-46 -146 Q-46 -188 0 -188 Q46 -188 46 -146 Q30 -166 0 -162 Q-30 -166 -46 -146 Z" fill="{acc}"/>'
+                   f'<path d="M-44 -158 Q0 -164 44 -158 L42 -126 Q0 -120 -42 -126 Z" fill="{acc}"/>')
+    if kind == "jane":  # Jane Alsop, 18: dark brown hair parted in the middle into a low bun, white collar
+        back.append(f'<ellipse cx="0" cy="-104" rx="22" ry="12" fill="{HAIR["brown"]}"/>'
+                    f'<path d="M-48 -136 Q-52 -178 0 -186 Q52 -178 48 -136 L44 -112 L-44 -112 Z" fill="{HAIR["brown"]}"/>')
+        top.append(f'<path d="M-46 -146 Q-40 -182 0 -184 Q40 -182 46 -146 Q24 -168 0 -170 Q-24 -168 -46 -146 Z" fill="{HAIR["brown"]}"/>'
+                   f'<path d="M0 -184 L0 -170" stroke="{darken(HAIR["brown"], 0.4)}" stroke-width="2"/>')
+        waist = f'<path d="M-18 -101 L0 -88 L18 -101 L10 -103 L0 -96 L-10 -103 Z" fill="{acc}"/>'
     if kind == "angel":
         back.insert(0, f'<g fill="{WHITE}"><path d="M-20 -90 C-110 -170 -150 -80 -120 -20 C-90 -60 -50 -70 -20 -60 Z"/>'
                        f'<path d="M20 -90 C110 -170 150 -80 120 -20 C90 -60 50 -70 20 -60 Z"/></g>')
@@ -184,9 +206,9 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     hem = "-6" if length == "long" else "-26"
     hx = 44 if length == "long" else 38
     outline = f'M-30 -98 Q0 -106 30 -98 L{hx} {hem} Q0 {int(hem) + 8} -{hx} {hem} Z'
-    body = (f'<path d="{outline}" fill="{robe}"/>'
+    body = (f'<g transform="scale({wide} 1)"><path d="{outline}" fill="{robe}"/>'
             f'<path d="M12 -101 Q22 -101 30 -98 L{hx} {hem} Q{hx - 12} {int(hem) + 4} {hx - 20} {int(hem) + 5} Z" fill="{darken(robe, 0.14)}" stroke="none"/>'
-            f'<path d="{outline}" fill="none"/>')
+            f'<path d="{outline}" fill="none"/></g>')
     if kind in ("jesus", "master", "monk", "dancer"):
         body += f'<path d="M-18 -100 L-6 -104 L30 -14 L18 -8 Z" fill="{acc}"/>'
     elif kind in ("man", "child", "seeker", "samurai", "shepherd"):
@@ -195,7 +217,9 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
                      f'<path d="M{37 * s} -97 L{25 * s} -94 L{30 * s} -64 L{42 * s} -66 Z" fill="{shade}"/>'
                      f'<g id="forearm_{"left" if s < 0 else "right"}" data-pivot="{36 * s} -65">'
                      f'<path d="M{42 * s} -67 L{30 * s} -64 L{33 * s} -44 L{44 * s} -46 Z" fill="{shade}"/>'
-                     f'{held if s > 0 else ""}<circle cx="{39 * s}" cy="-40" r="8" fill="{skin}"/></g></g>')
+                     f'{held if s > 0 else ""}{talons(39 * s) if claws else ""}<circle cx="{39 * s}" cy="-40" r="{hand_r}" fill="{skin if kind != "herojack" else INK}"/></g></g>')
+    talons = lambda x: (f'<path d="M{x - 7} -36 L{x - 10} -22 M{x} -34 L{x} -19 M{x + 7} -36 L{x + 10} -22" '
+                        f'stroke="#9aa0a8" stroke-width="2.6"/>')
     held = held.replace("M5 ", "M39 ").replace("L5 ", "L39 ").replace("Q5 ", "Q39 ").replace(" 24 -226", " 58 -226") if held else ""
     legs = (f'<g id="legs"><g id="leg_left" data-pivot="-11 -34"><path d="M-17 -36 L-5 -36 L-5 -6 L-17 -6 Z" fill="{shade}"/>'
             f'<ellipse cx="-13" cy="-4" rx="11" ry="5" fill="{INK}"/></g>'
@@ -203,10 +227,14 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
             f'<ellipse cx="13" cy="-4" rx="11" ry="5" fill="{INK}"/></g></g>')
     torso = (f'<g id="torso" data-pivot="0 -30">{behind}<path d="M-8 -104 L8 -104 L8 -90 L-8 -90 Z" fill="{darken(skin, 0.18)}"/>{body}{waist}'
              f'{arm(-1)}{arm(1)}</g>')
+    face = face_groups(*eyes)
+    if rest:  # a character's own resting mouth (the golem cannot speak; Jack grins)
+        face = re.sub(r'(<g id="mouth_X"[^>]*>).*?</g>', lambda m: m.group(1) + rest + "</g>", face)
+    blush = '' if kind in ("golem", "jack") else '<g fill="#e8806e" opacity="0.4" stroke="none"><ellipse cx="-29" cy="-121" rx="8" ry="5"/><ellipse cx="29" cy="-121" rx="8" ry="5"/></g>'
     head = (f'<g id="head" data-pivot="0 -96">{"".join(back)}'
             f'<ellipse cx="0" cy="-138" rx="46" ry="42" fill="{darken(skin, 0.13)}"/>'
             f'<ellipse cx="-2.5" cy="-139.5" rx="42" ry="38" fill="{skin}" stroke="none"/>'
-            f'<g fill="#e8806e" opacity="0.4" stroke="none"><ellipse cx="-29" cy="-121" rx="8" ry="5"/><ellipse cx="29" cy="-121" rx="8" ry="5"/></g>{beard}{"".join(top)}{face_groups()}</g>')
+            f'{blush}{beard}{"".join(top)}{face}{front}</g>')
     return svg("-130 -240 260 250",
                f'<g id="char_root" data-pivot="0 0" stroke="{INK}" stroke-width="{SW}" stroke-linecap="round" stroke-linejoin="round">'
                f'{legs}{torso}{head}</g>')
@@ -258,6 +286,8 @@ PROPS: dict[str, tuple[str, str, str]] = {  # name: (viewBox, body, anchor)
     "drum": ("-60 -110 120 112", g(f'<path d="M-40 0 L-30 -30 M40 0 L30 -30" stroke="{P["wood_dark"]}" stroke-width="7"/><ellipse cx="0" cy="-64" rx="44" ry="40" fill="#a33b3b"/><ellipse cx="0" cy="-64" rx="30" ry="34" fill="#f2e2b8"/>'), "0 0"),
     "well": ("-80 -184 160 186", g(f'<path d="M-50 -60 L-50 -150 M50 -60 L50 -150" stroke="{P["wood_dark"]}" stroke-width="7"/><path d="M-70 -146 L0 -180 L70 -146 Z" fill="#8a2c2c"/><path d="M-60 0 L-60 -60 L60 -60 L60 0 Z" fill="{P["stone"]}"/><path d="M-60 -30 L60 -30 M-20 -60 L-20 -30 M20 -30 L20 0" stroke="{P["stone_dark"]}" stroke-width="3"/>'), "0 0"),
     "bucket": ("-26 -42 52 44", g(f'<path d="M-18 -30 L18 -30 L14 0 L-14 0 Z" fill="{P["wood"]}"/><path d="M-18 -30 Q0 -52 18 -30" fill="none" stroke-width="3"/><path d="M-16 -16 L16 -16" stroke="{P["wood_dark"]}" stroke-width="3"/>'), "0 0"),
+    "blue_fire": ("-10 -60 200 120", '<path d="M0 0 Q40 -40 120 -34 Q190 -10 150 0 Q190 12 120 34 Q40 40 0 0 Z" fill="#4f8cff" opacity="0.85"/>'
+                  '<path id="flame" d="M4 0 Q40 -22 100 -18 Q140 0 100 18 Q40 22 4 0 Z" fill="#dff0ff"/>', "0 0"),  # Spring-heeled Jack's breath
     "bell": ("-80 -210 160 212", g(f'<path d="M-60 0 L-60 -190 M60 0 L60 -190" stroke="{P["wood_dark"]}" stroke-width="9"/><path d="M-74 -190 L74 -190 L74 -204 L-74 -204 Z" fill="{P["wood"]}"/><path d="M0 -190 L0 -176" stroke-width="4"/><path d="M-34 -80 Q-32 -176 0 -176 Q32 -176 34 -80 Z" fill="#b08d3a"/><path d="M-30 -110 L30 -110 M-32 -92 L32 -92" stroke="#7a6024" stroke-width="3"/>'), "0 0"),
 }
 

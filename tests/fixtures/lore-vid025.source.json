@@ -9,13 +9,33 @@
    "ref": "",
    "beats": [
     {
-     "say": "London. February, eighteen thirty eight. Late at night, someone rings the bell at a quiet house in Old Ford.",
+     "say": "London. February, eighteen thirty eight.",
      "land": "garden",
      "sky": "night",
      "fx": [
       "mist"
      ],
-     "cast": []
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ]
+    },
+    {
+     "say": "Late at night, someone rings the bell at a quiet house in Old Ford.",
+     "land": "garden",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -24,7 +44,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "An eighteen year old girl named Jane Alsop opens the door. A man in a long cloak is standing in the dark.",
+     "say": "An eighteen year old girl named Jane Alsop opens the door.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -50,7 +70,34 @@
      ]
     },
     {
-     "say": "I am a policeman, he says. For God's sake, bring me a light. We have caught Spring-heeled Jack, here in the lane.",
+     "say": "A man in a long cloak is standing in the dark.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "I am a policeman, he says.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -76,7 +123,61 @@
      ]
     },
     {
-     "say": "She hurries back with a candle. And the moment she hands it to him, he throws off his cloak.",
+     "say": "For God's sake, bring me a light.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "We have caught Spring-heeled Jack, here in the lane.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "She hurries back with a candle.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -98,7 +199,30 @@
      ]
     },
     {
-     "say": "For almost seventy years, this thing haunted England. It leapt over walls no man could climb. Soldiers shot at it. It laughed and vanished.",
+     "say": "And the moment she hands it to him, he throws off his cloak.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 700
+      },
+      {
+       "k": "woman",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "For almost seventy years, this thing haunted England.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -110,7 +234,46 @@
      ]
     },
     {
-     "say": "And then something even stranger happened. The monster became a hero. This is the true story of Spring-heeled Jack.",
+     "say": "It leapt over walls no man could climb.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Soldiers shot at it.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "It laughed and vanished.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And then something even stranger happened.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -120,6 +283,32 @@
        "x": 960
       }
      ]
+    },
+    {
+     "say": "The monster became a hero.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "This is the true story of Spring-heeled Jack.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 960
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -137,7 +326,7 @@
      "cast": []
     },
     {
-     "say": "People reported a strange figure on the commons at night. Tall. Thin. Wrapped in a cloak. And able to clear a hedge in a single bound.",
+     "say": "People reported a strange figure on the commons at night. Tall. Thin.",
      "land": "hills",
      "sky": "night",
      "fx": [
@@ -154,6 +343,46 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "Wrapped in a cloak.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And able to clear a hedge in a single bound.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     },
     {
      "say": "According to later accounts, a servant girl named Mary Stevens was crossing Barnes Common when it sprang at her from the dark, grabbed her with cold, clawed hands, and tore at her clothes.",
@@ -173,7 +402,7 @@
      ]
     },
     {
-     "say": "Her screams brought people running. By the time they arrived, the attacker was gone. He had not run. He had jumped.",
+     "say": "Her screams brought people running.",
      "land": "hills",
      "sky": "night",
      "fx": [
@@ -193,7 +422,49 @@
      ]
     },
     {
-     "say": "The newspapers gave him a name. Because of the impossible leaps, he became Spring-heeled Jack.",
+     "say": "By the time they arrived, the attacker was gone.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "He had not run. He had jumped.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The newspapers gave him a name.",
      "land": "town",
      "sky": "day",
      "fx": [
@@ -206,6 +477,22 @@
        "n": 10
       }
      ]
+    },
+    {
+     "say": "Because of the impossible leaps, he became Spring-heeled Jack.",
+     "land": "town",
+     "sky": "day",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -218,7 +505,26 @@
      "land": "town",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "man",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      }
+     ]
     },
     {
      "say": "The writer, a resident of Peckham, claimed that a group of wealthy young gentlemen had made a bet: one of them would roam the villages around London in disguise, as a ghost, a bear, or a devil, and terrify the people living there.",
@@ -227,18 +533,18 @@
      "fx": [],
      "cast": [
       {
-       "k": "candle",
-       "x": 300,
-       "s": 1.2
-      }
-     ]
-    },
-    {
-     "say": "The Mayor thought it sounded exaggerated. Then the letters started arriving.",
-     "land": "town",
-     "sky": "night",
-     "fx": [],
-     "cast": [
+       "k": "man",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      },
       {
        "k": "candle",
        "x": 300,
@@ -247,11 +553,68 @@
      ]
     },
     {
-     "say": "Dozens of them. Women frightened into fits. Servants too scared to walk home. Whole neighbourhoods locking their doors at sunset.",
+     "say": "The Mayor thought it sounded exaggerated.",
      "land": "town",
      "sky": "night",
      "fx": [],
      "cast": [
+      {
+       "k": "man",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "Then the letters started arriving.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Dozens of them. Women frightened into fits.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
       {
        "k": "candle",
        "x": 300,
@@ -265,7 +628,53 @@
      ]
     },
     {
-     "say": "Men formed patrols and went hunting with lanterns and clubs. According to legend, even the Duke of Wellington, the hero of Waterloo, then in his late sixties, rode out armed to look for him.",
+     "say": "Servants too scared to walk home.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Whole neighbourhoods locking their doors at sunset.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Men formed patrols and went hunting with lanterns and clubs.",
      "land": "town",
      "sky": "night",
      "fx": [
@@ -282,6 +691,26 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "According to legend, even the Duke of Wellington, the hero of Waterloo, then in his late sixties, rode out armed to look for him.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -290,7 +719,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "Six weeks later came the most famous attack of all. The one that opened this video. Jane Alsop, at her father's house in Bearbinder Lane.",
+     "say": "Six weeks later came the most famous attack of all.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -308,7 +737,45 @@
      ]
     },
     {
-     "say": "When the cloak came off, she later told the court, she saw a hideous figure. A large helmet. A tight suit that looked like white oilskin. And eyes like red balls of fire.",
+     "say": "The one that opened this video.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "tree",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Jane Alsop, at her father's house in Bearbinder Lane.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "tree",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "When the cloak came off, she later told the court, she saw a hideous figure. A large helmet.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -323,6 +790,47 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "A tight suit that looked like white oilskin.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And eyes like red balls of fire.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "fire",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     },
     {
      "say": "Then, she said, he vomited a mass of blue and white flame into her face.",
@@ -346,7 +854,7 @@
      ]
     },
     {
-     "say": "He grabbed her by the neck and tore at her dress with claws she said felt like metal. She broke free and ran for the house.",
+     "say": "He grabbed her by the neck and tore at her dress with claws she said felt like metal.",
      "land": "town",
      "sky": "day",
      "fx": [],
@@ -367,7 +875,29 @@
      ]
     },
     {
-     "say": "He caught her again on the steps. Her sister screamed from an upstairs window, and the family dragged Jane inside and slammed the door.",
+     "say": "She broke free and ran for the house.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "He caught her again on the steps.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -384,7 +914,25 @@
      ]
     },
     {
-     "say": "Through the window, they watched the figure stand there, for a moment, in the dark. Then he was gone.",
+     "say": "Her sister screamed from an upstairs window, and the family dragged Jane inside and slammed the door.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 700
+      },
+      {
+       "k": "woman",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Through the window, they watched the figure stand there, for a moment, in the dark.",
      "land": "garden",
      "sky": "night",
      "fx": [
@@ -398,7 +946,22 @@
      ]
     },
     {
-     "say": "On the second of March, The Times reported the case. A man was arrested, but Jane insisted her attacker had breathed fire. No ordinary man could do that. He was never convicted.",
+     "say": "Then he was gone.",
+     "land": "garden",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "On the second of March, The Times reported the case.",
      "land": "town",
      "sky": "day",
      "fx": [],
@@ -410,14 +973,104 @@
       },
       {
        "k": "jane",
-       "x": 700
+       "x": 600
       },
       {
        "k": "woman",
-       "x": 1220,
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
        "flip": true
       }
      ]
+    },
+    {
+     "say": "A man was arrested, but Jane insisted her attacker had breathed fire.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "woman",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "fire",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "No ordinary man could do that.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "woman",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "He was never convicted.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "woman",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -432,7 +1085,17 @@
      "fx": [
       "mist"
      ],
-     "cast": []
+     "cast": [
+      {
+       "k": "woman",
+       "x": 700
+      },
+      {
+       "k": "woman",
+       "x": 1220,
+       "flip": true
+      }
+     ]
     },
     {
      "say": "As they passed a narrow passage called Green Dragon Alley, a tall figure in a cloak stepped out of the shadows.",
@@ -452,7 +1115,7 @@
      ]
     },
     {
-     "say": "He spurted a blue flame straight into Lucy's face. She collapsed into violent fits. When her sister looked up, the figure had walked calmly away.",
+     "say": "He spurted a blue flame straight into Lucy's face.",
      "land": "town",
      "sky": "day",
      "fx": [
@@ -460,13 +1123,58 @@
      ],
      "cast": [
       {
+       "k": "jack",
+       "x": 700
+      },
+      {
        "k": "woman",
-       "x": 960
+       "x": 1220,
+       "flip": true
       }
      ]
     },
     {
-     "say": "Two young women. Two attacks. The same impossible details. Fire from the mouth. Claws. A cloak. London was terrified.",
+     "say": "She collapsed into violent fits.",
+     "land": "town",
+     "sky": "day",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "woman",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "When her sister looked up, the figure had walked calmly away.",
+     "land": "town",
+     "sky": "day",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "woman",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Two young women. Two attacks.",
      "land": "town",
      "sky": "night",
      "fx": [
@@ -474,11 +1182,60 @@
      ],
      "cast": [
       {
+       "k": "man",
+       "x": 960
+      },
+      {
        "k": "lamp",
        "x": 300,
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "The same impossible details.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Fire from the mouth. Claws. A cloak. London was terrified.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "fire",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -487,13 +1244,17 @@
    "ref": "",
    "beats": [
     {
-     "say": "So who was Spring-heeled Jack? Remember the letter about rich young gentlemen and a bet.",
+     "say": "So who was Spring-heeled Jack?",
      "land": "town",
      "sky": "night",
      "fx": [
       "mist"
      ],
      "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
       {
        "k": "lamp",
        "x": 300,
@@ -502,21 +1263,124 @@
      ]
     },
     {
-     "say": "Rumour pointed at one man in particular. Henry Beresford, the Marquess of Waterford. A wild young aristocrat famous for drunken pranks, brawls, and cruel jokes.",
+     "say": "Remember the letter about rich young gentlemen and a bet.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Rumour pointed at one man in particular.",
      "land": "town",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "man",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Henry Beresford, the Marquess of Waterford.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "man",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "A wild young aristocrat famous for drunken pranks, brawls, and cruel jokes.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "man",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      }
+     ],
+     "cont": true
     },
     {
      "say": "Legend says that in eighteen thirty seven he and his friends painted a town red, literally, which many people believe gave us the expression paint the town red.",
      "land": "town",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "man",
+       "x": 700
+      },
+      {
+       "k": "man",
+       "x": 1220,
+       "flip": true
+      }
+     ]
     },
     {
-     "say": "Was he Spring-heeled Jack? It was never proven. And there is one problem. The sightings did not stop when he married and settled down. They did not even stop when he died.",
+     "say": "Was he Spring-heeled Jack?",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -533,7 +1397,79 @@
      ]
     },
     {
-     "say": "Others blamed copycats, pranksters in masks, or plain mass panic. And some people simply believed it was the Devil himself.",
+     "say": "It was never proven.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "tree",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And there is one problem.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "tree",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The sightings did not stop when he married and settled down.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "tree",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "They did not even stop when he died.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "tree",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Others blamed copycats, pranksters in masks, or plain mass panic.",
      "land": "town",
      "sky": "day",
      "fx": [],
@@ -544,6 +1480,20 @@
        "n": 10
       }
      ]
+    },
+    {
+     "say": "And some people simply believed it was the Devil himself.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -552,7 +1502,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "Over the next decades, reports came from all over England. Sheffield. Norfolk. The Midlands. Always the same story: a figure who leapt over walls and vanished.",
+     "say": "Over the next decades, reports came from all over England. Sheffield. Norfolk. The Midlands.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -564,7 +1514,20 @@
      ]
     },
     {
-     "say": "In August eighteen seventy seven, it was reported at the army camp at Aldershot. Sentries on night duty said a figure sprang out of the dark, leapt over them, and slapped their faces with a cold, clammy hand.",
+     "say": "Always the same story: a figure who leapt over walls and vanished.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "In August eighteen seventy seven, it was reported at the army camp at Aldershot.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -576,7 +1539,63 @@
      ]
     },
     {
-     "say": "According to the stories, the soldiers opened fire. The figure did not fall. It simply bounded away into the night.",
+     "say": "Sentries on night duty said a figure sprang out of the dark, leapt over them, and slapped their faces with a cold, clammy hand.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "According to the stories, the soldiers opened fire.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "fire",
+       "x": 1620,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "The figure did not fall.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "It simply bounded away into the night.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The army never caught anyone.",
      "land": "hills",
      "sky": "night",
      "fx": [],
@@ -588,7 +1607,7 @@
      ]
     },
     {
-     "say": "The army never caught anyone. And by then, Spring-heeled Jack had already escaped into another world entirely. The world of the penny dreadfuls.",
+     "say": "And by then, Spring-heeled Jack had already escaped into another world entirely.",
      "land": "hills",
      "sky": "night",
      "fx": [],
@@ -597,7 +1616,21 @@
        "k": "jack",
        "x": 960
       }
-     ]
+     ],
+     "cont": true
+    },
+    {
+     "say": "The world of the penny dreadfuls.",
+     "land": "hills",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -606,7 +1639,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "Penny dreadfuls were cheap illustrated serials sold to working boys for a penny an issue. Murder, ghosts, highwaymen. They were the comic books of the Victorian age.",
+     "say": "Penny dreadfuls were cheap illustrated serials sold to working boys for a penny an issue. Murder, ghosts, highwaymen.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -624,11 +1657,44 @@
      ]
     },
     {
-     "say": "And from the eighteen sixties onward, Spring-heeled Jack became one of their stars. But the writers did something nobody expected.",
+     "say": "They were the comic books of the Victorian age.",
      "land": "town",
      "sky": "night",
      "fx": [],
      "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And from the eighteen sixties onward, Spring-heeled Jack became one of their stars.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "child",
+       "x": 1220,
+       "flip": true
+      },
       {
        "k": "candle",
        "x": 300,
@@ -637,7 +1703,65 @@
      ]
     },
     {
-     "say": "They made him the good guy. In the later serials, Jack is a wronged young aristocrat who puts on a devil costume and spring-loaded boots, and hunts down criminals who are too rich or too powerful for the law.",
+     "say": "But the writers did something nobody expected.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "child",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "They made him the good guy.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 700
+      },
+      {
+       "k": "man",
+       "x": 1220,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "In the later serials, Jack is a wronged young aristocrat who puts on a devil costume and spring-loaded boots, and hunts down criminals who are too rich or too powerful for the law.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 700
+      },
+      {
+       "k": "man",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "He rescues women in danger.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -649,7 +1773,7 @@
      ]
     },
     {
-     "say": "He rescues women in danger. He terrifies corrupt men. He leaps across the rooftops of London at night.",
+     "say": "He terrifies corrupt men.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -658,10 +1782,24 @@
        "k": "herojack",
        "x": 960
       }
-     ]
+     ],
+     "cont": true
     },
     {
-     "say": "A secret identity. A costume. Gadgets. A mission to punish the wicked. Some historians call him one of the earliest superheroes, decades before the first comic book ever existed.",
+     "say": "He leaps across the rooftops of London at night.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "A secret identity. A costume. Gadgets.",
      "land": "town",
      "sky": "night",
      "fx": [
@@ -673,6 +1811,41 @@
        "x": 960
       }
      ]
+    },
+    {
+     "say": "A mission to punish the wicked.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Some historians call him one of the earliest superheroes, decades before the first comic book ever existed.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "herojack",
+       "x": 960
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -681,7 +1854,29 @@
    "ref": "",
    "beats": [
     {
-     "say": "Most books say the last sighting came in nineteen oh four, in Everton, Liverpool. Crowds said they watched a figure leap up and down William Henry Street, clearing whole houses, before he vanished for good.",
+     "say": "Most books say the last sighting came in nineteen oh four, in Everton, Liverpool.",
+     "land": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "Crowds said they watched a figure leap up and down William Henry Street, clearing whole houses, before he vanished for good.",
      "land": "town",
      "sky": "dusk",
      "fx": [],
@@ -695,7 +1890,8 @@
        "k": "jack",
        "x": 960
       }
-     ]
+     ],
+     "cont": true
     },
     {
      "say": "After that, nothing. Spring-heeled Jack was never caught, never unmasked, and never explained.",
@@ -713,7 +1909,7 @@
      ]
     },
     {
-     "say": "Maybe he was a cruel aristocrat. Maybe a dozen copycats. Maybe a story that grew every time it was told. But the strangest part is that a terrified city slowly turned its nightmare into a hero.",
+     "say": "Maybe he was a cruel aristocrat.",
      "land": "town",
      "sky": "night",
      "fx": [
@@ -742,7 +1938,97 @@
      ]
     },
     {
-     "say": "If you like true stories like this, the forgotten legends that came before the comics, subscribe. The next one is waiting.",
+     "say": "Maybe a dozen copycats.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "herojack",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "fire",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Maybe a story that grew every time it was told.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "herojack",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "fire",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "But the strangest part is that a terrified city slowly turned its nightmare into a hero.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "herojack",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "fire",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "If you like true stories like this, the forgotten legends that came before the comics, subscribe.",
      "land": "town",
      "sky": "night",
      "fx": [
@@ -769,6 +2055,36 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "The next one is waiting.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "herojack",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "fire",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     }
    ]
   }

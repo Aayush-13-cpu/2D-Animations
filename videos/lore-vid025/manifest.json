@@ -48,15 +48,15 @@
     {
      "text": "London. February, eighteen thirty eight.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 43,
+     "y": 968,
+     "enter_frame": 42,
      "exit_frame": 130,
      "style": "cc",
      "animation": "none",
      "words": [
-      43,
+      42,
       69,
-      96,
+      95,
       103,
       111
      ]
@@ -64,7 +64,7 @@
     {
      "text": "Late at night,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 139,
      "exit_frame": 170,
      "style": "cc",
@@ -78,13 +78,13 @@
     {
      "text": "someone rings the bell at a quiet",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 173,
+     "y": 968,
+     "enter_frame": 172,
      "exit_frame": 219,
      "style": "cc",
      "animation": "none",
      "words": [
-      173,
+      172,
       178,
       187,
       196,
@@ -96,14 +96,14 @@
     {
      "text": "house in Old Ford.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 219,
      "exit_frame": 273,
      "style": "cc",
      "animation": "none",
      "words": [
       219,
-      237,
+      235,
       244,
       250
      ]
@@ -118,19 +118,55 @@
    "sky": "night",
    "fx": [],
    "transition": "dip",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 164.8,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 195.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 273,
+     "shot": "medium",
+     "camera": {
+      "x": 164.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 195.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 472,
+     "shot": "medium",
+     "camera": {
+      "x": -164.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -195.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c02b01-c0-jane",
@@ -250,20 +286,26 @@
        }
       },
       {
-       "frame": 395,
-       "ease": 20,
+       "frame": 415,
        "pose": {
-        "head": 3.1,
-        "torso": 1.2
-       }
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": -82.0,
+        "forearm_right": -10.3,
+        "head": -4.1
+       },
+       "ease": 8
       },
       {
-       "frame": 475,
-       "ease": 20,
+       "frame": 457,
        "pose": {
-        "head": -3.1,
-        "torso": -1.2
-       }
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
       },
       {
        "frame": 555,
@@ -306,7 +348,7 @@
     {
      "text": "An eighteen year old girl named Jane",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 338,
      "exit_frame": 401,
      "style": "cc",
@@ -315,18 +357,18 @@
       338,
       340,
       347,
-      361,
+      360,
       370,
-      379,
+      380,
       389
      ]
     },
     {
      "text": "Alsop opens the door.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 401,
-     "exit_frame": 465,
+     "exit_frame": 464,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -339,15 +381,15 @@
     {
      "text": "A man in a long cloak is",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 474,
+     "y": 968,
+     "enter_frame": 475,
      "exit_frame": 523,
      "style": "cc",
      "animation": "none",
      "words": [
-      474,
+      475,
       476,
-      484,
+      485,
       491,
       494,
       501,
@@ -357,7 +399,7 @@
     {
      "text": "standing in the dark.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 523,
      "exit_frame": 566,
      "style": "cc",
@@ -379,32 +421,342 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "pan",
+   "shot": "close",
    "camera": {
-    "x": 100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0.0,
+    "y": 81.6,
+    "zoom": 4.2,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0.0,
+    "y": 81.6,
+    "zoom": 4.368,
     "easing": "easeInOutCubic"
    },
-   "characters": [],
-   "props": [],
+   "shots": [
+    {
+     "start_frame": 578,
+     "shot": "close",
+     "camera": {
+      "x": 0.0,
+      "y": 81.6,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 81.6,
+      "zoom": 4.368,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "focus": true
+    },
+    {
+     "start_frame": 639,
+     "shot": "medium",
+     "camera": {
+      "x": -195.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -164.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 703,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
+   "characters": [
+    {
+     "id": "c02b02-c0-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 600.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 586,
+       "ease": 14,
+       "pose": {
+        "head": -5.8
+       }
+      },
+      {
+       "frame": 608,
+       "ease": 5,
+       "pose": {
+        "head": 4.9
+       }
+      },
+      {
+       "frame": 614,
+       "ease": 5,
+       "pose": {
+        "head": -1.0
+       }
+      },
+      {
+       "frame": 620,
+       "ease": 5,
+       "pose": {
+        "head": 3.9
+       }
+      },
+      {
+       "frame": 626,
+       "ease": 5,
+       "pose": {
+        "head": 0.0
+       }
+      },
+      {
+       "frame": 678,
+       "ease": 20,
+       "pose": {
+        "head": 2.9,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 758,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b02-c1-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 582,
+       "mouth": "C"
+      },
+      {
+       "frame": 582,
+       "ease": 10,
+       "pose": {
+        "arm_left": 42.4,
+        "forearm_left": -24.2,
+        "arm_right": -72.6,
+        "forearm_right": -36.3
+       }
+      },
+      {
+       "frame": 584,
+       "mouth": "D"
+      },
+      {
+       "frame": 588,
+       "mouth": "D"
+      },
+      {
+       "frame": 591,
+       "mouth": "A"
+      },
+      {
+       "frame": 594,
+       "mouth": "H"
+      },
+      {
+       "frame": 597,
+       "mouth": "B"
+      },
+      {
+       "frame": 600,
+       "mouth": "A"
+      },
+      {
+       "frame": 602,
+       "mouth": "X"
+      },
+      {
+       "frame": 608,
+       "ease": 10,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      },
+      {
+       "frame": 613,
+       "pose": {
+        "arm_left": 42.4,
+        "forearm_left": -24.2,
+        "arm_right": -72.6,
+        "forearm_right": -36.3
+       },
+       "ease": 5
+      },
+      {
+       "frame": 643,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      },
+      {
+       "frame": 689,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 769,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b02-c2-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 1320.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 589,
+       "ease": 14,
+       "pose": {
+        "head": 6.2
+       }
+      },
+      {
+       "frame": 611,
+       "ease": 5,
+       "pose": {
+        "head": 5.1
+       }
+      },
+      {
+       "frame": 617,
+       "ease": 5,
+       "pose": {
+        "head": -1.0
+       }
+      },
+      {
+       "frame": 623,
+       "ease": 5,
+       "pose": {
+        "head": 4.1
+       }
+      },
+      {
+       "frame": 629,
+       "ease": 5,
+       "pose": {
+        "head": 0.0
+       }
+      },
+      {
+       "frame": 700,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 780,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b02-c3-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.03,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
    "text": [
     {
      "text": "I am a policeman,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 583,
+     "y": 968,
+     "enter_frame": 582,
      "exit_frame": 611,
      "style": "cc",
      "animation": "none",
      "words": [
-      583,
+      582,
       584,
       588,
       591
@@ -413,7 +765,7 @@
     {
      "text": "he says.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 611,
      "exit_frame": 632,
      "style": "cc",
@@ -426,13 +778,13 @@
     {
      "text": "For God's sake,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 641,
+     "y": 968,
+     "enter_frame": 642,
      "exit_frame": 668,
      "style": "cc",
      "animation": "none",
      "words": [
-      641,
+      642,
       644,
       657
      ]
@@ -440,7 +792,7 @@
     {
      "text": "bring me a light.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 668,
      "exit_frame": 698,
      "style": "cc",
@@ -455,7 +807,7 @@
     {
      "text": "We have caught Spring-heeled Jack,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 706,
      "exit_frame": 753,
      "style": "cc",
@@ -471,7 +823,7 @@
     {
      "text": "here in the lane.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 753,
      "exit_frame": 796,
      "style": "cc",
@@ -493,19 +845,56 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "insert",
    "camera": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -660.0,
+    "y": 271.1,
+    "zoom": 4.0,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -660.0,
+    "y": 271.1,
+    "zoom": 4.32,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 808,
+     "shot": "insert",
+     "camera": {
+      "x": -660.0,
+      "y": 271.1,
+      "zoom": 4.0,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -660.0,
+      "y": 271.1,
+      "zoom": 4.32,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "candle",
+     "focus": true
+    },
+    {
+     "start_frame": 869,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jane"
+    }
+   ],
    "characters": [
     {
      "id": "c02b03-c0-jane",
@@ -592,14 +981,14 @@
     {
      "text": "She hurries back with a candle.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 809,
      "exit_frame": 863,
      "style": "cc",
      "animation": "none",
      "words": [
       809,
-      814,
+      813,
       824,
       833,
       839,
@@ -609,13 +998,13 @@
     {
      "text": "And the moment she hands it to",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 869,
+     "y": 968,
+     "enter_frame": 872,
      "exit_frame": 913,
      "style": "cc",
      "animation": "none",
      "words": [
-      869,
+      872,
       877,
       880,
       889,
@@ -627,16 +1016,16 @@
     {
      "text": "him, he throws off his cloak.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 913,
-     "exit_frame": 977,
+     "exit_frame": 976,
      "style": "cc",
      "animation": "none",
      "words": [
       913,
       929,
       932,
-      939,
+      940,
       952,
       957
      ]
@@ -651,22 +1040,76 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "push",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
-    "easing": "easeInOutCubic"
-   },
-   "camera_end": {
-    "x": 0.0,
+    "x": 15.2,
     "y": 150.8,
     "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
-   "camera_frames": [
-    1235,
-    1297
+   "camera_end": {
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.938,
+    "easing": "easeInOutCubic"
+   },
+   "shots": [
+    {
+     "start_frame": 990,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 1090,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 1233,
+     "shot": "push",
+     "camera": {
+      "x": 0.0,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 81.6,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      1235,
+      1297
+     ],
+     "focus": true
+    }
    ],
    "characters": [
     {
@@ -708,7 +1151,7 @@
       },
       {
        "frame": 1241,
-       "expression": "neutral"
+       "expression": "happy"
       },
       {
        "frame": 1241,
@@ -741,21 +1184,21 @@
     {
      "text": "almost seventy years,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 994,
      "exit_frame": 1033,
      "style": "cc",
      "animation": "none",
      "words": [
       994,
-      1002,
+      1003,
       1019
      ]
     },
     {
      "text": "this thing haunted England.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1033,
      "exit_frame": 1079,
      "style": "cc",
@@ -770,25 +1213,25 @@
     {
      "text": "It leapt over walls no man could",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 1091,
+     "y": 968,
+     "enter_frame": 1093,
      "exit_frame": 1148,
      "style": "cc",
      "animation": "none",
      "words": [
-      1091,
+      1093,
       1096,
       1100,
       1109,
       1120,
-      1130,
+      1131,
       1141
      ]
     },
     {
      "text": "climb.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1148,
      "exit_frame": 1169,
      "style": "cc",
@@ -800,7 +1243,7 @@
     {
      "text": "Soldiers shot at it.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1196,
      "exit_frame": 1236,
      "style": "cc",
@@ -815,9 +1258,9 @@
     {
      "text": "It laughed and vanished.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1236,
-     "exit_frame": 1284,
+     "exit_frame": 1285,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -850,6 +1293,59 @@
     "zoom": 1.512,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 1297,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 1376,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 1442,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    }
+   ],
    "characters": [
     {
      "id": "c02b05-c0-herojack",
@@ -897,7 +1393,7 @@
     {
      "text": "And then something even stranger happened.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1297,
      "exit_frame": 1371,
      "style": "cc",
@@ -906,7 +1402,7 @@
       1297,
       1302,
       1306,
-      1314,
+      1315,
       1327,
       1337
      ]
@@ -914,7 +1410,7 @@
     {
      "text": "The monster became a hero.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1379,
      "exit_frame": 1435,
      "style": "cc",
@@ -922,15 +1418,15 @@
      "words": [
       1379,
       1382,
-      1391,
-      1404,
+      1390,
+      1403,
       1412
      ]
     },
     {
      "text": "This is the true story of Spring-heeled",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1445,
      "exit_frame": 1516,
      "style": "cc",
@@ -938,17 +1434,17 @@
      "words": [
       1445,
       1451,
-      1451,
+      1456,
       1462,
-      1469,
-      1486,
+      1468,
+      1487,
       1492
      ]
     },
     {
      "text": "Jack.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1516,
      "exit_frame": 1537,
      "style": "cc",
@@ -1001,14 +1497,14 @@
     {
      "text": "It started in the autumn of eighteen",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 1601,
-     "exit_frame": 1652,
+     "y": 968,
+     "enter_frame": 1598,
+     "exit_frame": 1651,
      "style": "cc",
      "animation": "none",
      "words": [
-      1601,
-      1606,
+      1598,
+      1598,
       1615,
       1624,
       1627,
@@ -1019,27 +1515,27 @@
     {
      "text": "thirty seven, in the villages on the",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 1652,
+     "y": 968,
+     "enter_frame": 1651,
      "exit_frame": 1714,
      "style": "cc",
      "animation": "none",
      "words": [
-      1652,
-      1660,
-      1667,
+      1651,
+      1659,
+      1666,
       1684,
       1687,
-      1696,
+      1697,
       1710
      ]
     },
     {
      "text": "edge of London.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1714,
-     "exit_frame": 1747,
+     "exit_frame": 1748,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -1049,28 +1545,17 @@
      ]
     },
     {
-     "text": "Barnes.",
+     "text": "Barnes. Clapham. Peckham.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 1759,
-     "exit_frame": 1779,
+     "y": 968,
+     "enter_frame": 1760,
+     "exit_frame": 1851,
      "style": "cc",
      "animation": "none",
      "words": [
-      1759
-     ]
-    },
-    {
-     "text": "Clapham. Peckham.",
-     "x": 960.0,
-     "y": 1010,
-     "enter_frame": 1792,
-     "exit_frame": 1841,
-     "style": "cc",
-     "animation": "none",
-     "words": [
+      1760,
       1792,
-      1817
+      1823
      ]
     }
    ]
@@ -1098,6 +1583,42 @@
     "zoom": 1.315,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 1851,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 2053,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c03b02-c0-jack",
@@ -1168,17 +1689,17 @@
     {
      "text": "reported a strange figure on the commons",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 1856,
+     "y": 968,
+     "enter_frame": 1855,
      "exit_frame": 1925,
      "style": "cc",
      "animation": "none",
      "words": [
-      1856,
+      1855,
       1870,
-      1879,
+      1878,
       1888,
-      1902,
+      1904,
       1911,
       1915
      ]
@@ -1186,7 +1707,7 @@
     {
      "text": "at night.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1925,
      "exit_frame": 1953,
      "style": "cc",
@@ -1199,19 +1720,19 @@
     {
      "text": "Tall.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 1962,
+     "y": 968,
+     "enter_frame": 1961,
      "exit_frame": 1976,
      "style": "cc",
      "animation": "none",
      "words": [
-      1962
+      1961
      ]
     },
     {
      "text": "Thin.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 1994,
      "exit_frame": 2006,
      "style": "cc",
@@ -1223,13 +1744,13 @@
     {
      "text": "Wrapped in a cloak.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2013,
-     "exit_frame": 2040,
+     "y": 968,
+     "enter_frame": 2014,
+     "exit_frame": 2051,
      "style": "cc",
      "animation": "none",
      "words": [
-      2013,
+      2014,
       2018,
       2029,
       2032
@@ -1238,25 +1759,25 @@
     {
      "text": "And able to clear a hedge in",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2040,
+     "y": 968,
+     "enter_frame": 2056,
      "exit_frame": 2099,
      "style": "cc",
      "animation": "none",
      "words": [
-      2040,
+      2056,
       2058,
-      2062,
+      2063,
       2068,
       2077,
       2082,
-      2092
+      2093
      ]
     },
     {
      "text": "a single bound.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 2099,
      "exit_frame": 2132,
      "style": "cc",
@@ -1277,19 +1798,55 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 275.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 244.8,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 2145,
+     "shot": "medium",
+     "camera": {
+      "x": 275.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 244.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 2380,
+     "shot": "medium",
+     "camera": {
+      "x": -275.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -244.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c03b03-c0-jack",
@@ -1337,12 +1894,37 @@
        }
       },
       {
-       "frame": 2485,
-       "ease": 20,
+       "frame": 2440,
+       "ease": 4,
+       "expression": "shocked",
        "pose": {
-        "head": -3.6,
-        "torso": -1.2
+        "arm_left": 84.8,
+        "forearm_left": -84.8,
+        "arm_right": -84.8,
+        "forearm_right": 84.8,
+        "head": -4.8
+       },
+       "transform": {
+        "x": 668.95
        }
+      },
+      {
+       "frame": 2467,
+       "ease": 12,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "transform": {
+        "x": 700.0
+       }
+      },
+      {
+       "frame": 2527,
+       "expression": "neutral"
       }
      ],
      "animation": "none"
@@ -1385,11 +1967,37 @@
        }
       },
       {
-       "frame": 2416,
-       "ease": 20,
+       "frame": 2433,
+       "ease": 4,
        "pose": {
-        "head": 3.1,
-        "torso": 1.2
+        "arm_right": 20.6,
+        "arm_left": -20.6,
+        "head": -4.1
+       }
+      },
+      {
+       "frame": 2437,
+       "ease": 3,
+       "pose": {
+        "arm_left": 97.7,
+        "forearm_left": 10.3
+       },
+       "transform": {
+        "x": 1184.0
+       }
+      },
+      {
+       "frame": 2453,
+       "ease": 10,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "transform": {
+        "x": 1220.0
        }
       },
       {
@@ -1409,49 +2017,49 @@
     {
      "text": "According to later accounts,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2149,
+     "y": 968,
+     "enter_frame": 2150,
      "exit_frame": 2194,
      "style": "cc",
      "animation": "none",
      "words": [
-      2149,
+      2150,
       2154,
-      2162,
-      2171
+      2163,
+      2172
      ]
     },
     {
      "text": "a servant girl named Mary Stevens was",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 2204,
-     "exit_frame": 2273,
+     "exit_frame": 2272,
      "style": "cc",
      "animation": "none",
      "words": [
       2204,
       2207,
-      2215,
+      2214,
       2225,
-      2238,
+      2239,
       2246,
-      2258
+      2260
      ]
     },
     {
      "text": "crossing Barnes Common when it sprang at",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2273,
+     "y": 968,
+     "enter_frame": 2272,
      "exit_frame": 2344,
      "style": "cc",
      "animation": "none",
      "words": [
-      2273,
-      2284,
-      2306,
-      2312,
+      2272,
+      2283,
+      2304,
+      2310,
       2323,
       2326,
       2333
@@ -1460,47 +2068,47 @@
     {
      "text": "her from the dark,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 2344,
-     "exit_frame": 2377,
+     "exit_frame": 2376,
      "style": "cc",
      "animation": "none",
      "words": [
       2344,
       2347,
-      2352,
+      2353,
       2356
      ]
     },
     {
      "text": "grabbed her with cold,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2386,
-     "exit_frame": 2429,
+     "y": 968,
+     "enter_frame": 2383,
+     "exit_frame": 2436,
      "style": "cc",
      "animation": "none",
      "words": [
-      2386,
+      2383,
       2392,
-      2403,
-      2407
+      2402,
+      2412
      ]
     },
     {
      "text": "clawed hands, and tore at her clothes.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2440,
+     "y": 968,
+     "enter_frame": 2437,
      "exit_frame": 2516,
      "style": "cc",
      "animation": "none",
      "words": [
-      2440,
+      2437,
       2453,
-      2462,
+      2464,
       2474,
-      2482,
+      2483,
       2492,
       2495
      ]
@@ -1891,7 +2499,7 @@
     {
      "text": "Her screams brought people running.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 2537,
      "exit_frame": 2597,
      "style": "cc",
@@ -1899,21 +2507,21 @@
      "words": [
       2537,
       2540,
-      2551,
-      2563,
+      2550,
+      2564,
       2575
      ]
     },
     {
      "text": "By the time they arrived,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2608,
-     "exit_frame": 2639,
+     "y": 968,
+     "enter_frame": 2605,
+     "exit_frame": 2647,
      "style": "cc",
      "animation": "none",
      "words": [
-      2608,
+      2605,
       2609,
       2613,
       2620,
@@ -1923,28 +2531,28 @@
     {
      "text": "the attacker was gone.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2639,
+     "y": 968,
+     "enter_frame": 2647,
      "exit_frame": 2690,
      "style": "cc",
      "animation": "none",
      "words": [
-      2639,
+      2647,
       2649,
-      2659,
+      2657,
       2670
      ]
     },
     {
      "text": "He had not run.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2696,
-     "exit_frame": 2731,
+     "y": 968,
+     "enter_frame": 2697,
+     "exit_frame": 2732,
      "style": "cc",
      "animation": "none",
      "words": [
-      2696,
+      2697,
       2700,
       2703,
       2709
@@ -1953,9 +2561,9 @@
     {
      "text": "He had jumped.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 2738,
-     "exit_frame": 2766,
+     "exit_frame": 2768,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -2290,9 +2898,9 @@
     {
      "text": "The newspapers gave him a name.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 2782,
-     "exit_frame": 2840,
+     "exit_frame": 2837,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -2307,32 +2915,32 @@
     {
      "text": "Because of the impossible leaps,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2852,
+     "y": 968,
+     "enter_frame": 2847,
      "exit_frame": 2905,
      "style": "cc",
      "animation": "none",
      "words": [
-      2852,
-      2852,
+      2847,
+      2850,
       2859,
       2863,
-      2877
+      2876
      ]
     },
     {
      "text": "he became Spring-heeled Jack.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 2909,
+     "y": 968,
+     "enter_frame": 2908,
      "exit_frame": 2967,
      "style": "cc",
      "animation": "none",
      "words": [
-      2909,
+      2908,
       2911,
-      2920,
-      2946
+      2918,
+      2947
      ]
     }
    ]
@@ -2373,34 +2981,34 @@
     {
      "text": "On the ninth of January eighteen thirty",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 3028,
-     "exit_frame": 3093,
+     "exit_frame": 3090,
      "style": "cc",
      "animation": "none",
      "words": [
       3028,
       3034,
       3037,
+      3048,
       3049,
-      3049,
-      3077,
-      3085
+      3068,
+      3079
      ]
     },
     {
      "text": "eight, the Lord Mayor of London,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3093,
-     "exit_frame": 3176,
+     "y": 968,
+     "enter_frame": 3090,
+     "exit_frame": 3177,
      "style": "cc",
      "animation": "none",
      "words": [
-      3093,
-      3119,
+      3090,
+      3118,
       3126,
-      3134,
+      3133,
       3143,
       3155
      ]
@@ -2408,49 +3016,49 @@
     {
      "text": "Sir John Cowan,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3178,
+     "y": 968,
+     "enter_frame": 3181,
      "exit_frame": 3224,
      "style": "cc",
      "animation": "none",
      "words": [
-      3178,
+      3181,
       3184,
-      3193
+      3191
      ]
     },
     {
      "text": "stood up at the Mansion House and",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 3224,
-     "exit_frame": 3278,
+     "exit_frame": 3304,
      "style": "cc",
      "animation": "none",
      "words": [
       3224,
-      3233,
+      3232,
       3239,
-      3243,
-      3246,
-      3254,
-      3269
+      3301,
+      3304,
+      3304,
+      3304
      ]
     },
     {
      "text": "read out an anonymous letter.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3278,
-     "exit_frame": 3340,
+     "y": 968,
+     "enter_frame": 3304,
+     "exit_frame": 3341,
      "style": "cc",
      "animation": "none",
      "words": [
-      3278,
-      3284,
-      3295,
-      3300,
-      3310
+      3304,
+      3304,
+      3304,
+      3304,
+      3314
      ]
     }
    ]
@@ -2497,9 +3105,9 @@
     {
      "text": "writer, a resident of Peckham,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 3353,
-     "exit_frame": 3422,
+     "exit_frame": 3421,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -2513,13 +3121,13 @@
     {
      "text": "claimed that a group of wealthy young",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3422,
+     "y": 968,
+     "enter_frame": 3424,
      "exit_frame": 3482,
      "style": "cc",
      "animation": "none",
      "words": [
-      3422,
+      3424,
       3433,
       3443,
       3446,
@@ -2531,9 +3139,9 @@
     {
      "text": "gentlemen had made a bet:",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 3482,
-     "exit_frame": 3537,
+     "exit_frame": 3538,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -2541,15 +3149,15 @@
       3499,
       3508,
       3515,
-      3520
+      3519
      ]
     },
     {
      "text": "one of them would roam the villages",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 3548,
-     "exit_frame": 3593,
+     "exit_frame": 3594,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -2558,35 +3166,35 @@
       3557,
       3562,
       3567,
-      3574,
+      3575,
       3582
      ]
     },
     {
      "text": "around London in disguise,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3593,
-     "exit_frame": 3641,
+     "y": 968,
+     "enter_frame": 3594,
+     "exit_frame": 3656,
      "style": "cc",
      "animation": "none",
      "words": [
-      3593,
-      3608,
-      3623,
+      3594,
+      3609,
+      3622,
       3632
      ]
     },
     {
      "text": "as a ghost,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3641,
+     "y": 968,
+     "enter_frame": 3665,
      "exit_frame": 3694,
      "style": "cc",
      "animation": "none",
      "words": [
-      3641,
+      3665,
       3670,
       3673
      ]
@@ -2594,15 +3202,15 @@
     {
      "text": "a bear, or a devil,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3703,
+     "y": 968,
+     "enter_frame": 3702,
      "exit_frame": 3752,
      "style": "cc",
      "animation": "none",
      "words": [
-      3703,
+      3702,
       3704,
-      3713,
+      3724,
       3727,
       3731
      ]
@@ -2610,7 +3218,7 @@
     {
      "text": "and terrify the people living there.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 3754,
      "exit_frame": 3824,
      "style": "cc",
@@ -2618,10 +3226,10 @@
      "words": [
       3754,
       3761,
-      3776,
+      3777,
       3784,
       3793,
-      3803
+      3802
      ]
     }
    ]
@@ -2634,33 +3242,48 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "pan",
+   "shot": "drift-out",
    "camera": {
-    "x": -100.2,
+    "x": -454.2,
     "y": 30.0,
-    "zoom": 1.15,
+    "zoom": 1.288,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 100.2,
+    "x": -364.7,
     "y": 30.0,
     "zoom": 1.15,
     "easing": "easeInOutCubic"
    },
    "characters": [],
-   "props": [],
+   "props": [
+    {
+     "id": "c04b03-c0-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
    "text": [
     {
      "text": "Mayor thought it sounded exaggerated.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 3834,
      "exit_frame": 3893,
      "style": "cc",
      "animation": "none",
      "words": [
       3834,
-      3840,
+      3841,
       3851,
       3857,
       3868
@@ -2669,16 +3292,16 @@
     {
      "text": "Then the letters started arriving.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3902,
-     "exit_frame": 3975,
+     "y": 968,
+     "enter_frame": 3919,
+     "exit_frame": 3973,
      "style": "cc",
      "animation": "none",
      "words": [
-      3902,
-      3922,
+      3919,
+      3923,
       3928,
-      3938,
+      3936,
       3947
      ]
     }
@@ -2692,17 +3315,17 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "drift-in",
+   "shot": "pan",
    "camera": {
-    "x": 0.0,
+    "x": 100.2,
     "y": 7.6,
     "zoom": 1.15,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
+    "x": -100.2,
     "y": 7.6,
-    "zoom": 1.288,
+    "zoom": 1.15,
     "easing": "easeInOutCubic"
    },
    "characters": [],
@@ -2740,13 +3363,13 @@
     {
      "text": "Dozens of them.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 3989,
-     "exit_frame": 4025,
+     "y": 968,
+     "enter_frame": 3992,
+     "exit_frame": 4024,
      "style": "cc",
      "animation": "none",
      "words": [
-      3989,
+      3992,
       3997,
       4007
      ]
@@ -2754,22 +3377,22 @@
     {
      "text": "Women frightened into fits.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4025,
-     "exit_frame": 4083,
+     "y": 968,
+     "enter_frame": 4024,
+     "exit_frame": 4084,
      "style": "cc",
      "animation": "none",
      "words": [
-      4025,
+      4024,
       4036,
-      4050,
-      4060
+      4049,
+      4062
      ]
     },
     {
      "text": "Servants too scared to walk home.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 4087,
      "exit_frame": 4157,
      "style": "cc",
@@ -2777,22 +3400,22 @@
      "words": [
       4087,
       4102,
-      4110,
+      4111,
       4120,
       4127,
-      4133
+      4134
      ]
     },
     {
      "text": "Whole neighbourhoods locking their doors at sunset.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4162,
+     "y": 968,
+     "enter_frame": 4163,
      "exit_frame": 4247,
      "style": "cc",
      "animation": "none",
      "words": [
-      4162,
+      4163,
       4168,
       4184,
       4198,
@@ -2829,6 +3452,63 @@
    "camera_frames": [
     4309,
     4349
+   ],
+   "shots": [
+    {
+     "start_frame": 4262,
+     "shot": "tracking",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -150.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man",
+     "camera_frames": [
+      4309,
+      4349
+     ]
+    },
+    {
+     "start_frame": 4391,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    },
+    {
+     "start_frame": 4551,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "man"
+    }
    ],
    "characters": [
     {
@@ -2914,72 +3594,73 @@
    ],
    "text": [
     {
-     "text": "formed patrols and went hunting with lanterns",
+     "text": "Men formed patrols and went hunting with",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4267,
-     "exit_frame": 4358,
+     "y": 968,
+     "enter_frame": 4264,
+     "exit_frame": 4334,
      "style": "cc",
      "animation": "none",
      "words": [
+      4264,
       4267,
       4280,
       4294,
       4309,
       4314,
-      4325,
-      4335
+      4324
      ]
     },
     {
-     "text": "and clubs.",
+     "text": "lanterns and clubs.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4358,
+     "y": 968,
+     "enter_frame": 4334,
      "exit_frame": 4379,
      "style": "cc",
      "animation": "none",
      "words": [
-      4358,
+      4334,
+      4357,
       4360
      ]
     },
     {
      "text": "According to legend,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4393,
-     "exit_frame": 4438,
+     "y": 968,
+     "enter_frame": 4394,
+     "exit_frame": 4439,
      "style": "cc",
      "animation": "none",
      "words": [
-      4393,
-      4406,
+      4394,
+      4405,
       4414
      ]
     },
     {
      "text": "even the Duke of Wellington,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4440,
+     "y": 968,
+     "enter_frame": 4439,
      "exit_frame": 4486,
      "style": "cc",
      "animation": "none",
      "words": [
-      4440,
+      4439,
       4448,
       4453,
       4459,
-      4465
+      4464
      ]
     },
     {
      "text": "the hero of Waterloo,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 4496,
-     "exit_frame": 4546,
+     "exit_frame": 4544,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -2992,13 +3673,13 @@
     {
      "text": "then in his late sixties,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4555,
-     "exit_frame": 4601,
+     "y": 968,
+     "enter_frame": 4554,
+     "exit_frame": 4604,
      "style": "cc",
      "animation": "none",
      "words": [
-      4555,
+      4554,
       4558,
       4562,
       4565,
@@ -3008,19 +3689,19 @@
     {
      "text": "rode out armed to look for him.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4605,
+     "y": 968,
+     "enter_frame": 4604,
      "exit_frame": 4664,
      "style": "cc",
      "animation": "none",
      "words": [
-      4605,
+      4604,
       4611,
       4621,
       4631,
       4640,
       4646,
-      4652
+      4653
      ]
     }
    ]
@@ -3094,13 +3775,13 @@
     {
      "text": "Six weeks later came the most famous",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4724,
-     "exit_frame": 4786,
+     "y": 968,
+     "enter_frame": 4725,
+     "exit_frame": 4783,
      "style": "cc",
      "animation": "none",
      "words": [
-      4724,
+      4725,
       4732,
       4739,
       4751,
@@ -3112,13 +3793,13 @@
     {
      "text": "attack of all.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4786,
-     "exit_frame": 4824,
+     "y": 968,
+     "enter_frame": 4783,
+     "exit_frame": 4823,
      "style": "cc",
      "animation": "none",
      "words": [
-      4786,
+      4783,
       4797,
       4804
      ]
@@ -3126,48 +3807,48 @@
     {
      "text": "The one that opened this video.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4832,
-     "exit_frame": 4890,
+     "y": 968,
+     "enter_frame": 4825,
+     "exit_frame": 4891,
      "style": "cc",
      "animation": "none",
      "words": [
-      4832,
+      4825,
       4835,
       4840,
       4845,
-      4854,
-      4864
+      4853,
+      4865
      ]
     },
     {
      "text": "Jane Alsop, at her father's house in",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4900,
-     "exit_frame": 4972,
+     "y": 968,
+     "enter_frame": 4899,
+     "exit_frame": 4973,
      "style": "cc",
      "animation": "none",
      "words": [
-      4900,
+      4899,
       4906,
-      4915,
-      4932,
-      4941,
+      4922,
+      4937,
+      4942,
       4957,
-      4966
+      4964
      ]
     },
     {
      "text": "Bearbinder Lane.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 4972,
-     "exit_frame": 5012,
+     "y": 968,
+     "enter_frame": 4973,
+     "exit_frame": 5014,
      "style": "cc",
      "animation": "none",
      "words": [
-      4972,
+      4973,
       4990
      ]
     }
@@ -3198,6 +3879,64 @@
     5039,
     5079
    ],
+   "shots": [
+    {
+     "start_frame": 5027,
+     "shot": "tracking",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -172.5,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      5039,
+      5079
+     ]
+    },
+    {
+     "start_frame": 5197,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 5297,
+     "shot": "insert",
+     "camera": {
+      "x": 27.6,
+      "y": 20.2,
+      "zoom": 2.609,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 27.6,
+      "y": 20.2,
+      "zoom": 2.817,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "blue_fire",
+     "focus": true
+    }
+   ],
    "characters": [
     {
      "id": "c05b02-c0-jack",
@@ -3221,7 +3960,7 @@
        "gait": "walk"
       },
       {
-       "frame": 5070,
+       "frame": 5071,
        "pose": {
         "arm_left": 42.5,
         "forearm_left": -24.3,
@@ -3231,7 +3970,7 @@
        "ease": 5
       },
       {
-       "frame": 5100,
+       "frame": 5101,
        "pose": {
         "arm_left": 0.0,
         "forearm_left": 0.0,
@@ -3240,14 +3979,6 @@
         "head": 0.0
        },
        "ease": 5
-      },
-      {
-       "frame": 5127,
-       "ease": 20,
-       "pose": {
-        "head": 3.6,
-        "torso": 1.2
-       }
       },
       {
        "frame": 5207,
@@ -3264,6 +3995,14 @@
         "head": 3.6,
         "torso": 1.2
        }
+      },
+      {
+       "frame": 5354,
+       "expression": "angry",
+       "pose": {
+        "head": -9.7
+       },
+       "ease": 5
       },
       {
        "frame": 5367,
@@ -3291,15 +4030,31 @@
      "beats": [],
      "animation": "none",
      "idle": "flicker"
+    },
+    {
+     "id": "c05b02-c0-jack-fire32",
+     "asset": "blue_fire",
+     "flip": false,
+     "z": 851.0,
+     "transform": {
+      "x": 987.6,
+      "y": 653.35,
+      "scale": 1.7249999999999999
+     },
+     "enter_frame": 5354,
+     "exit_frame": 5389,
+     "animation": "pop",
+     "idle": "flicker",
+     "beats": []
     }
    ],
    "text": [
     {
      "text": "the cloak came off,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 5030,
-     "exit_frame": 5062,
+     "exit_frame": 5058,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -3312,15 +4067,15 @@
     {
      "text": "she later told the court,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5062,
-     "exit_frame": 5091,
+     "y": 968,
+     "enter_frame": 5058,
+     "exit_frame": 5101,
      "style": "cc",
      "animation": "none",
      "words": [
-      5062,
+      5058,
       5065,
-      5070,
+      5071,
       5078,
       5084
      ]
@@ -3328,45 +4083,45 @@
     {
      "text": "she saw a hideous figure.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5091,
-     "exit_frame": 5149,
+     "y": 968,
+     "enter_frame": 5101,
+     "exit_frame": 5148,
      "style": "cc",
      "animation": "none",
      "words": [
-      5091,
+      5101,
       5104,
       5111,
       5116,
-      5125
+      5126
      ]
     },
     {
      "text": "A large helmet.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5159,
-     "exit_frame": 5197,
+     "y": 968,
+     "enter_frame": 5161,
+     "exit_frame": 5198,
      "style": "cc",
      "animation": "none",
      "words": [
-      5159,
+      5161,
       5163,
-      5175
+      5170
      ]
     },
     {
      "text": "A tight suit that looked like white",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5203,
+     "y": 968,
+     "enter_frame": 5200,
      "exit_frame": 5259,
      "style": "cc",
      "animation": "none",
      "words": [
-      5203,
+      5200,
       5210,
-      5217,
+      5216,
       5228,
       5237,
       5243,
@@ -3376,25 +4131,25 @@
     {
      "text": "oilskin. And eyes like red balls of",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 5259,
      "exit_frame": 5354,
      "style": "cc",
      "animation": "none",
      "words": [
       5259,
-      5283,
+      5300,
       5303,
-      5312,
+      5313,
       5326,
       5333,
-      5344
+      5345
      ]
     },
     {
      "text": "fire.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 5354,
      "exit_frame": 5379,
      "style": "cc",
@@ -3413,17 +4168,17 @@
    "sky": "day",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -164.8,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -195.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
    "characters": [
@@ -3455,6 +4210,14 @@
         "head": 3.6,
         "torso": 1.2
        }
+      },
+      {
+       "frame": 5492,
+       "expression": "angry",
+       "pose": {
+        "head": -9.7
+       },
+       "ease": 5
       }
      ],
      "animation": "none"
@@ -3537,53 +4300,58 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c05b03-c0-jack-fire11",
+     "asset": "blue_fire",
+     "flip": false,
+     "z": 851.0,
+     "transform": {
+      "x": 627.6,
+      "y": 653.35,
+      "scale": 1.7249999999999999
+     },
+     "enter_frame": 5492,
+     "exit_frame": 5537,
+     "animation": "pop",
+     "idle": "flicker",
+     "beats": []
+    }
+   ],
    "text": [
     {
-     "text": "Then, she said,",
+     "text": "she said, he vomited a mass of",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5389,
-     "exit_frame": 5410,
+     "y": 968,
+     "enter_frame": 5394,
+     "exit_frame": 5465,
      "style": "cc",
      "animation": "none",
      "words": [
-      5389,
       5394,
-      5400
-     ]
-    },
-    {
-     "text": "he vomited a mass of blue and",
-     "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5410,
-     "exit_frame": 5483,
-     "style": "cc",
-     "animation": "none",
-     "words": [
-      5410,
+      5400,
+      5428,
       5430,
-      5445,
+      5444,
       5450,
-      5459,
-      5466,
-      5475
+      5459
      ]
     },
     {
-     "text": "white flame into her face.",
+     "text": "blue and white flame into her face.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5483,
-     "exit_frame": 5539,
+     "y": 968,
+     "enter_frame": 5465,
+     "exit_frame": 5538,
      "style": "cc",
      "animation": "none",
      "words": [
+      5465,
+      5475,
       5483,
-      5491,
+      5492,
       5503,
-      5512,
+      5510,
       5517
      ]
     }
@@ -3597,22 +4365,54 @@
    "sky": "day",
    "fx": [],
    "transition": "cut",
-   "shot": "tracking",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -195.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 150.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -164.8,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
-   "camera_frames": [
-    5746,
-    5770
+   "shots": [
+    {
+     "start_frame": 5550,
+     "shot": "medium",
+     "camera": {
+      "x": -195.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -164.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jane"
+    },
+    {
+     "start_frame": 5705,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jane"
+    }
    ],
    "characters": [
     {
@@ -3637,17 +4437,28 @@
        }
       },
       {
-       "frame": 5654,
+       "frame": 5628,
+       "ease": 4,
        "pose": {
-        "arm_left": 34.4,
-        "forearm_left": -19.6,
-        "arm_right": -58.9,
-        "forearm_right": -29.5
-       },
-       "ease": 8
+        "arm_right": 19.6,
+        "arm_left": -19.6,
+        "head": -3.9
+       }
       },
       {
-       "frame": 5684,
+       "frame": 5632,
+       "ease": 3,
+       "pose": {
+        "arm_right": -93.3,
+        "forearm_right": -9.8
+       },
+       "transform": {
+        "x": 636.0
+       }
+      },
+      {
+       "frame": 5648,
+       "ease": 10,
        "pose": {
         "arm_left": 0.0,
         "forearm_left": 0.0,
@@ -3655,7 +4466,9 @@
         "forearm_right": 0.0,
         "head": 0.0
        },
-       "ease": 8
+       "transform": {
+        "x": 600.0
+       }
       },
       {
        "frame": 5716,
@@ -3667,14 +4480,6 @@
         "head": -3.9
        },
        "ease": 8
-      },
-      {
-       "frame": 5746,
-       "ease": 24,
-       "transform": {
-        "x": 900.0
-       },
-       "gait": "run"
       },
       {
        "frame": 5758,
@@ -3712,12 +4517,37 @@
        }
       },
       {
-       "frame": 5661,
-       "ease": 20,
+       "frame": 5635,
+       "ease": 4,
+       "expression": "shocked",
        "pose": {
-        "head": 3.7,
-        "torso": 1.2
+        "arm_left": 85.4,
+        "forearm_left": -85.4,
+        "arm_right": -85.4,
+        "forearm_right": 85.4,
+        "head": -4.9
+       },
+       "transform": {
+        "x": 991.05
        }
+      },
+      {
+       "frame": 5662,
+       "ease": 12,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "transform": {
+        "x": 960.0
+       }
+      },
+      {
+       "frame": 5722,
+       "expression": "neutral"
       },
       {
        "frame": 5741,
@@ -3774,78 +4604,77 @@
    "props": [],
    "text": [
     {
-     "text": "He grabbed her by the neck and",
+     "text": "grabbed her by the neck and tore",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5551,
-     "exit_frame": 5594,
+     "y": 968,
+     "enter_frame": 5554,
+     "exit_frame": 5602,
      "style": "cc",
      "animation": "none",
      "words": [
-      5551,
       5554,
-      5561,
+      5560,
       5569,
       5574,
       5579,
-      5587
+      5587,
+      5594
      ]
     },
     {
-     "text": "tore at her dress with claws she",
+     "text": "at her dress with claws she said",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5594,
-     "exit_frame": 5654,
+     "y": 968,
+     "enter_frame": 5602,
+     "exit_frame": 5662,
      "style": "cc",
      "animation": "none",
      "words": [
-      5594,
-      5603,
+      5602,
       5612,
       5615,
       5624,
       5632,
-      5642
+      5641,
+      5654
      ]
     },
     {
-     "text": "said felt like metal.",
+     "text": "felt like metal.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5654,
+     "y": 968,
+     "enter_frame": 5662,
      "exit_frame": 5702,
      "style": "cc",
      "animation": "none",
      "words": [
-      5654,
       5662,
-      5671,
+      5670,
       5681
      ]
     },
     {
      "text": "She broke free and ran for the",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5710,
+     "y": 968,
+     "enter_frame": 5708,
      "exit_frame": 5765,
      "style": "cc",
      "animation": "none",
      "words": [
-      5710,
+      5708,
       5716,
       5722,
       5734,
       5746,
-      5752,
+      5753,
       5762
      ]
     },
     {
      "text": "house.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 5765,
      "exit_frame": 5786,
      "style": "cc",
@@ -3877,6 +4706,59 @@
     "zoom": 1.512,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 5797,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 5860,
+     "shot": "medium",
+     "camera": {
+      "x": 244.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 275.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 5947,
+     "shot": "medium",
+     "camera": {
+      "x": -244.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -275.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jane"
+    }
+   ],
    "characters": [
     {
      "id": "c05b05-c0-jane",
@@ -3940,12 +4822,35 @@
        }
       },
       {
-       "frame": 5908,
-       "ease": 20,
+       "frame": 5878,
+       "expression": "shocked",
+       "mouth": "D"
+      },
+      {
+       "frame": 5878,
        "pose": {
-        "head": 3.1,
-        "torso": 1.2
-       }
+        "arm_left": 72.5,
+        "forearm_left": -72.5,
+        "arm_right": -72.5,
+        "forearm_right": 72.5,
+        "head": -4.1
+       },
+       "ease": 8
+      },
+      {
+       "frame": 5898,
+       "mouth": "X"
+      },
+      {
+       "frame": 5918,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
       },
       {
        "frame": 5988,
@@ -3962,18 +4867,19 @@
    "props": [],
    "text": [
     {
-     "text": "caught her again on the steps.",
+     "text": "He caught her again on the steps.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5800,
+     "y": 968,
+     "enter_frame": 5798,
      "exit_frame": 5851,
      "style": "cc",
      "animation": "none",
      "words": [
+      5798,
       5800,
       5805,
       5811,
-      5819,
+      5820,
       5827,
       5831
      ]
@@ -3981,9 +4887,9 @@
     {
      "text": "Her sister screamed from an upstairs window,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 5863,
-     "exit_frame": 5934,
+     "exit_frame": 5948,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -3999,25 +4905,25 @@
     {
      "text": "and the family dragged Jane inside and",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 5934,
+     "y": 968,
+     "enter_frame": 5950,
      "exit_frame": 6023,
      "style": "cc",
      "animation": "none",
      "words": [
-      5934,
+      5950,
       5956,
       5959,
       5969,
-      5979,
+      5980,
       5994,
-      6010
+      6011
      ]
     },
     {
      "text": "slammed the door.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6023,
      "exit_frame": 6064,
      "style": "cc",
@@ -4096,15 +5002,15 @@
     {
      "text": "the window, they watched the figure stand",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6079,
-     "exit_frame": 6142,
+     "y": 968,
+     "enter_frame": 6078,
+     "exit_frame": 6141,
      "style": "cc",
      "animation": "none",
      "words": [
-      6079,
+      6078,
       6084,
-      6092,
+      6102,
       6106,
       6114,
       6122,
@@ -4114,14 +5020,14 @@
     {
      "text": "there, for a moment,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6142,
+     "y": 968,
+     "enter_frame": 6141,
      "exit_frame": 6169,
      "style": "cc",
      "animation": "none",
      "words": [
-      6142,
-      6150,
+      6141,
+      6151,
       6157,
       6161
      ]
@@ -4129,7 +5035,7 @@
     {
      "text": "in the dark.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6169,
      "exit_frame": 6203,
      "style": "cc",
@@ -4143,14 +5049,14 @@
     {
      "text": "Then he was gone.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6214,
-     "exit_frame": 6248,
+     "exit_frame": 6246,
      "style": "cc",
      "animation": "none",
      "words": [
       6214,
-      6218,
+      6217,
       6223,
       6227
      ]
@@ -4178,6 +5084,59 @@
     "zoom": 1.512,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 6262,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jane"
+    },
+    {
+     "start_frame": 6370,
+     "shot": "medium",
+     "camera": {
+      "x": -275.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -244.8,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jane"
+    },
+    {
+     "start_frame": 6525,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jane"
+    }
+   ],
    "characters": [
     {
      "id": "c05b07-crowd0-0",
@@ -4734,60 +5693,60 @@
     {
      "text": "On the second of March,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6265,
+     "y": 968,
+     "enter_frame": 6263,
      "exit_frame": 6304,
      "style": "cc",
      "animation": "none",
      "words": [
-      6265,
+      6263,
       6268,
       6271,
-      6279,
+      6281,
       6283
      ]
     },
     {
      "text": "The Times reported the case.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6306,
-     "exit_frame": 6361,
+     "exit_frame": 6362,
      "style": "cc",
      "animation": "none",
      "words": [
       6306,
       6309,
       6317,
-      6334,
+      6333,
       6342
      ]
     },
     {
      "text": "A man was arrested,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6372,
-     "exit_frame": 6401,
+     "y": 968,
+     "enter_frame": 6373,
+     "exit_frame": 6413,
      "style": "cc",
      "animation": "none",
      "words": [
-      6372,
+      6373,
       6374,
-      6383,
+      6382,
       6389
      ]
     },
     {
      "text": "but Jane insisted her attacker had breathed",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6401,
-     "exit_frame": 6488,
+     "y": 968,
+     "enter_frame": 6415,
+     "exit_frame": 6487,
      "style": "cc",
      "animation": "none",
      "words": [
-      6401,
+      6415,
       6417,
       6427,
       6445,
@@ -4799,19 +5758,19 @@
     {
      "text": "fire.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6488,
+     "y": 968,
+     "enter_frame": 6487,
      "exit_frame": 6519,
      "style": "cc",
      "animation": "none",
      "words": [
-      6488
+      6487
      ]
     },
     {
      "text": "No ordinary man could do that.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6528,
      "exit_frame": 6599,
      "style": "cc",
@@ -4819,8 +5778,8 @@
      "words": [
       6528,
       6533,
-      6546,
-      6568,
+      6545,
+      6567,
       6572,
       6579
      ]
@@ -4828,16 +5787,16 @@
     {
      "text": "He was never convicted.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6603,
-     "exit_frame": 6642,
+     "exit_frame": 6638,
      "style": "cc",
      "animation": "none",
      "words": [
       6603,
       6605,
       6608,
-      6616
+      6617
      ]
     }
    ]
@@ -4884,27 +5843,27 @@
     {
      "text": "Days later, a few miles away in",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6705,
      "exit_frame": 6766,
      "style": "cc",
      "animation": "none",
      "words": [
       6705,
-      6709,
+      6710,
       6730,
       6735,
       6740,
-      6748,
-      6759
+      6749,
+      6760
      ]
     },
     {
      "text": "Limehouse,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 6766,
-     "exit_frame": 6794,
+     "exit_frame": 6795,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -4914,50 +5873,50 @@
     {
      "text": "an eighteen year old named Lucy Scales",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6805,
-     "exit_frame": 6873,
+     "y": 968,
+     "enter_frame": 6803,
+     "exit_frame": 6874,
      "style": "cc",
      "animation": "none",
      "words": [
+      6803,
       6805,
-      6805,
-      6816,
-      6826,
-      6835,
+      6815,
+      6827,
+      6836,
       6845,
-      6855
+      6854
      ]
     },
     {
      "text": "was walking home with her sister after",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6873,
-     "exit_frame": 6945,
+     "y": 968,
+     "enter_frame": 6874,
+     "exit_frame": 6944,
      "style": "cc",
      "animation": "none",
      "words": [
-      6873,
-      6880,
-      6892,
-      6907,
+      6874,
+      6883,
+      6893,
+      6904,
       6914,
       6919,
-      6927
+      6926
      ]
     },
     {
      "text": "visiting their brother.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 6945,
-     "exit_frame": 6990,
+     "y": 968,
+     "enter_frame": 6944,
+     "exit_frame": 6992,
      "style": "cc",
      "animation": "none",
      "words": [
-      6945,
-      6961,
+      6944,
+      6962,
       6971
      ]
     }
@@ -4971,19 +5930,55 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 7002,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 7123,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c06b02-c0-jack",
@@ -5057,51 +6052,50 @@
    ],
    "text": [
     {
-     "text": "As they passed a narrow passage called",
+     "text": "they passed a narrow passage called Green",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7003,
-     "exit_frame": 7067,
+     "y": 968,
+     "enter_frame": 7007,
+     "exit_frame": 7081,
      "style": "cc",
      "animation": "none",
      "words": [
-      7003,
       7007,
       7011,
-      7021,
+      7020,
       7028,
-      7037,
-      7057
+      7036,
+      7057,
+      7067
      ]
     },
     {
-     "text": "Green Dragon Alley,",
+     "text": "Dragon Alley,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7067,
-     "exit_frame": 7118,
+     "y": 968,
+     "enter_frame": 7081,
+     "exit_frame": 7117,
      "style": "cc",
      "animation": "none",
      "words": [
-      7067,
-      7080,
+      7081,
       7090
      ]
     },
     {
      "text": "a tall figure in a cloak stepped",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7127,
+     "y": 968,
+     "enter_frame": 7126,
      "exit_frame": 7178,
      "style": "cc",
      "animation": "none",
      "words": [
-      7127,
+      7126,
       7129,
       7135,
       7151,
-      7158,
+      7157,
       7160,
       7167
      ]
@@ -5109,9 +6103,9 @@
     {
      "text": "out of the shadows.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 7178,
-     "exit_frame": 7213,
+     "exit_frame": 7212,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -5133,22 +6127,75 @@
     "mist"
    ],
    "transition": "cut",
-   "shot": "tracking",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -150.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
-   "camera_frames": [
-    7480,
-    7520
+   "shots": [
+    {
+     "start_frame": 7229,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 7333,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 7409,
+     "shot": "tracking",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -150.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      7480,
+      7520
+     ]
+    }
    ],
    "characters": [
     {
@@ -5173,12 +6220,35 @@
        }
       },
       {
-       "frame": 7329,
-       "ease": 20,
+       "frame": 7342,
+       "ease": 4,
+       "expression": "shocked",
        "pose": {
-        "head": 3.1,
-        "torso": 1.2
+        "arm_left": 72.2,
+        "forearm_left": -72.2,
+        "arm_right": -72.2,
+        "forearm_right": 72.2,
+        "head": -4.1
        }
+      },
+      {
+       "frame": 7348,
+       "ease": 12,
+       "transform": {
+        "rotation": -82,
+        "y": 805.0
+       },
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      },
+      {
+       "frame": 7362,
+       "expression": "calm"
       },
       {
        "frame": 7409,
@@ -5205,44 +6275,44 @@
     {
      "text": "spurted a blue flame straight into Lucy's",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 7232,
-     "exit_frame": 7308,
+     "exit_frame": 7307,
      "style": "cc",
      "animation": "none",
      "words": [
       7232,
-      7244,
+      7245,
       7248,
-      7253,
-      7267,
+      7254,
+      7266,
       7281,
-      7292
+      7291
      ]
     },
     {
      "text": "face.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7308,
-     "exit_frame": 7326,
+     "y": 968,
+     "enter_frame": 7307,
+     "exit_frame": 7327,
      "style": "cc",
      "animation": "none",
      "words": [
-      7308
+      7307
      ]
     },
     {
      "text": "She collapsed into violent fits.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7337,
+     "y": 968,
+     "enter_frame": 7336,
      "exit_frame": 7401,
      "style": "cc",
      "animation": "none",
      "words": [
-      7337,
-      7341,
+      7336,
+      7342,
       7350,
       7360,
       7375
@@ -5251,15 +6321,15 @@
     {
      "text": "When her sister looked up,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7409,
-     "exit_frame": 7457,
+     "y": 968,
+     "enter_frame": 7412,
+     "exit_frame": 7459,
      "style": "cc",
      "animation": "none",
      "words": [
-      7409,
+      7412,
       7415,
-      7418,
+      7419,
       7430,
       7438
      ]
@@ -5267,18 +6337,18 @@
     {
      "text": "the figure had walked calmly away.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7457,
-     "exit_frame": 7526,
+     "y": 968,
+     "enter_frame": 7459,
+     "exit_frame": 7528,
      "style": "cc",
      "animation": "none",
      "words": [
-      7457,
+      7459,
       7462,
       7473,
       7480,
       7488,
-      7500
+      7501
      ]
     }
    ]
@@ -5327,7 +6397,7 @@
     {
      "text": "young women. Two attacks.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 7543,
      "exit_frame": 7597,
      "style": "cc",
@@ -5335,35 +6405,35 @@
      "words": [
       7543,
       7550,
-      7561,
+      7566,
       7571
      ]
     },
     {
      "text": "The same impossible details.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 7604,
-     "exit_frame": 7646,
+     "exit_frame": 7658,
      "style": "cc",
      "animation": "none",
      "words": [
       7604,
       7607,
       7614,
-      7629
+      7631
      ]
     },
     {
      "text": "Fire from the mouth.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7646,
+     "y": 968,
+     "enter_frame": 7662,
      "exit_frame": 7704,
      "style": "cc",
      "animation": "none",
      "words": [
-      7646,
+      7662,
       7673,
       7682,
       7685
@@ -5372,23 +6442,23 @@
     {
      "text": "Claws. A cloak.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 7704,
-     "exit_frame": 7742,
+     "exit_frame": 7744,
      "style": "cc",
      "animation": "none",
      "words": [
       7704,
       7721,
-      7723
+      7722
      ]
     },
     {
      "text": "London was terrified.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 7750,
-     "exit_frame": 7788,
+     "exit_frame": 7786,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -5405,19 +6475,21 @@
    "end_frame": 8038,
    "background": "town",
    "sky": "night",
-   "fx": [],
+   "fx": [
+    "mist"
+   ],
    "transition": "dip",
    "shot": "establishing",
    "camera": {
-    "x": 0,
-    "y": 7.6,
-    "zoom": 1.12,
+    "x": -405.8,
+    "y": 30.0,
+    "zoom": 1.21,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0,
-    "y": -0.0,
-    "zoom": 1.0,
+    "x": -310.6,
+    "y": 30.0,
+    "zoom": 1.08,
     "easing": "easeInOutCubic"
    },
    "camera_frames": [
@@ -5425,7 +6497,22 @@
     7917
    ],
    "characters": [],
-   "props": [],
+   "props": [
+    {
+     "id": "c07b01-c0-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
    "text": [
     {
      "text": "Who Was He",
@@ -5439,13 +6526,13 @@
     {
      "text": "So who was Spring-heeled Jack?",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7858,
-     "exit_frame": 7917,
+     "y": 968,
+     "enter_frame": 7856,
+     "exit_frame": 7916,
      "style": "cc",
      "animation": "none",
      "words": [
-      7858,
+      7856,
       7863,
       7867,
       7871,
@@ -5455,17 +6542,17 @@
     {
      "text": "Remember the letter about rich young gentlemen",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 7924,
+     "y": 968,
+     "enter_frame": 7927,
      "exit_frame": 7999,
      "style": "cc",
      "animation": "none",
      "words": [
-      7924,
-      7933,
-      7940,
-      7948,
-      7958,
+      7927,
+      7932,
+      7941,
+      7949,
+      7960,
       7970,
       7981
      ]
@@ -5473,9 +6560,9 @@
     {
      "text": "and a bet.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 7999,
-     "exit_frame": 8028,
+     "exit_frame": 8027,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -5511,17 +6598,16 @@
    "props": [],
    "text": [
     {
-     "text": "Rumour pointed at one man in particular.",
+     "text": "pointed at one man in particular.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8039,
+     "y": 968,
+     "enter_frame": 8049,
      "exit_frame": 8108,
      "style": "cc",
      "animation": "none",
      "words": [
-      8039,
-      8048,
-      8058,
+      8049,
+      8057,
       8066,
       8072,
       8081,
@@ -5531,13 +6617,13 @@
     {
      "text": "Henry Beresford, the Marquess of Waterford.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8127,
-     "exit_frame": 8218,
+     "y": 968,
+     "enter_frame": 8123,
+     "exit_frame": 8219,
      "style": "cc",
      "animation": "none",
      "words": [
-      8127,
+      8123,
       8129,
       8162,
       8166,
@@ -5548,17 +6634,17 @@
     {
      "text": "A wild young aristocrat famous for drunken",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8221,
+     "y": 968,
+     "enter_frame": 8228,
      "exit_frame": 8312,
      "style": "cc",
      "animation": "none",
      "words": [
-      8221,
+      8228,
       8231,
-      8241,
+      8240,
       8254,
-      8278,
+      8277,
       8289,
       8303
      ]
@@ -5566,15 +6652,15 @@
     {
      "text": "pranks, brawls, and cruel jokes.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 8312,
      "exit_frame": 8396,
      "style": "cc",
      "animation": "none",
      "words": [
       8312,
-      8330,
-      8362,
+      8340,
+      8365,
       8365,
       8372
      ]
@@ -5608,73 +6694,84 @@
     {
      "text": "Legend says that in eighteen thirty seven",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 8414,
      "exit_frame": 8491,
      "style": "cc",
      "animation": "none",
      "words": [
       8414,
-      8423,
+      8422,
       8435,
-      8446,
-      8454,
-      8462,
-      8470
+      8444,
+      8455,
+      8463,
+      8471
      ]
     },
     {
      "text": "he and his friends painted a town",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8506,
-     "exit_frame": 8553,
+     "y": 968,
+     "enter_frame": 8504,
+     "exit_frame": 8554,
      "style": "cc",
      "animation": "none",
      "words": [
-      8506,
+      8504,
       8507,
       8510,
       8514,
       8523,
-      8542,
-      8545
+      8540,
+      8544
      ]
     },
     {
-     "text": "red, literally, which many people believe gave",
+     "text": "red, literally,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8553,
-     "exit_frame": 8663,
+     "y": 968,
+     "enter_frame": 8554,
+     "exit_frame": 8605,
      "style": "cc",
      "animation": "none",
      "words": [
-      8553,
-      8582,
+      8554,
+      8579
+     ]
+    },
+    {
+     "text": "which many people believe gave us the",
+     "x": 960.0,
+     "y": 968,
+     "enter_frame": 8611,
+     "exit_frame": 8677,
+     "style": "cc",
+     "animation": "none",
+     "words": [
       8611,
-      8622,
+      8621,
       8629,
       8642,
-      8654
+      8654,
+      8663,
+      8671
      ]
     },
     {
-     "text": "us the expression paint the town red.",
+     "text": "expression paint the town red.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8663,
-     "exit_frame": 8743,
+     "y": 968,
+     "enter_frame": 8677,
+     "exit_frame": 8742,
      "style": "cc",
      "animation": "none",
      "words": [
-      8663,
-      8671,
       8677,
-      8690,
+      8689,
       8701,
       8710,
-      8717
+      8719
      ]
     }
    ]
@@ -5687,19 +6784,89 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 8753,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 8839,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 8914,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 9029,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c07b04-c0-jack",
@@ -5745,6 +6912,37 @@
         "head": 3.7,
         "torso": 1.2
        }
+      },
+      {
+       "frame": 9075,
+       "ease": 4,
+       "expression": "shocked",
+       "pose": {
+        "arm_left": 85.5,
+        "forearm_left": -85.5,
+        "arm_right": -85.5,
+        "forearm_right": 85.5,
+        "head": -4.9
+       }
+      },
+      {
+       "frame": 9081,
+       "ease": 12,
+       "transform": {
+        "rotation": -82,
+        "y": 798.25
+       },
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      },
+      {
+       "frame": 9095,
+       "expression": "calm"
       }
      ],
      "animation": "none"
@@ -5770,44 +6968,44 @@
     {
      "text": "Was he Spring-heeled Jack?",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8755,
-     "exit_frame": 8808,
+     "y": 968,
+     "enter_frame": 8753,
+     "exit_frame": 8807,
      "style": "cc",
      "animation": "none",
      "words": [
-      8755,
+      8753,
       8761,
       8765,
-      8786
+      8787
      ]
     },
     {
      "text": "It was never proven.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 8814,
+     "y": 968,
+     "enter_frame": 8817,
      "exit_frame": 8842,
      "style": "cc",
      "animation": "none",
      "words": [
-      8814,
+      8817,
       8819,
       8822,
-      8831
+      8832
      ]
     },
     {
      "text": "And there is one problem.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 8842,
      "exit_frame": 8906,
      "style": "cc",
      "animation": "none",
      "words": [
       8842,
-      8863,
+      8849,
       8867,
       8872,
       8879
@@ -5816,7 +7014,7 @@
     {
      "text": "The sightings did not stop when he",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 8917,
      "exit_frame": 8972,
      "style": "cc",
@@ -5826,7 +7024,7 @@
       8920,
       8931,
       8941,
-      8948,
+      8947,
       8960,
       8969
      ]
@@ -5834,42 +7032,42 @@
     {
      "text": "married and settled down.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 8972,
      "exit_frame": 9026,
      "style": "cc",
      "animation": "none",
      "words": [
       8972,
-      8982,
+      8983,
       8991,
-      8999
+      9000
      ]
     },
     {
      "text": "They did not even stop when he",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9031,
+     "y": 968,
+     "enter_frame": 9032,
      "exit_frame": 9075,
      "style": "cc",
      "animation": "none",
      "words": [
-      9031,
+      9032,
       9035,
       9039,
       9045,
       9052,
-      9063,
+      9062,
       9072
      ]
     },
     {
      "text": "died.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 9075,
-     "exit_frame": 9096,
+     "exit_frame": 9097,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -6259,60 +7457,60 @@
     {
      "text": "Others blamed copycats,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9112,
+     "y": 968,
+     "enter_frame": 9113,
      "exit_frame": 9169,
      "style": "cc",
      "animation": "none",
      "words": [
-      9112,
-      9120,
+      9113,
+      9119,
       9131
      ]
     },
     {
      "text": "pranksters in masks,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 9170,
-     "exit_frame": 9210,
+     "exit_frame": 9211,
      "style": "cc",
      "animation": "none",
      "words": [
       9170,
-      9184,
+      9185,
       9191
      ]
     },
     {
      "text": "or plain mass panic.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9214,
-     "exit_frame": 9276,
+     "y": 968,
+     "enter_frame": 9218,
+     "exit_frame": 9272,
      "style": "cc",
      "animation": "none",
      "words": [
-      9214,
+      9218,
       9224,
       9236,
-      9249
+      9250
      ]
     },
     {
      "text": "And some people simply believed it was",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9283,
-     "exit_frame": 9342,
+     "y": 968,
+     "enter_frame": 9285,
+     "exit_frame": 9341,
      "style": "cc",
      "animation": "none",
      "words": [
-      9283,
+      9285,
       9288,
       9294,
       9305,
-      9313,
+      9316,
       9332,
       9337
      ]
@@ -6320,13 +7518,13 @@
     {
      "text": "the Devil himself.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9342,
-     "exit_frame": 9376,
+     "y": 968,
+     "enter_frame": 9341,
+     "exit_frame": 9377,
      "style": "cc",
      "animation": "none",
      "words": [
-      9342,
+      9341,
       9347,
       9355
      ]
@@ -6358,6 +7556,46 @@
     9382,
     9502
    ],
+   "shots": [
+    {
+     "start_frame": 9382,
+     "shot": "establishing",
+     "camera": {
+      "x": -86.2,
+      "y": 7.6,
+      "zoom": 1.12,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -86.2,
+      "y": -0.0,
+      "zoom": 1.0,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      9382,
+      9502
+     ]
+    },
+    {
+     "start_frame": 9650,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c08b01-c0-jack",
@@ -6381,7 +7619,7 @@
        }
       },
       {
-       "frame": 9492,
+       "frame": 9493,
        "ease": 40,
        "transform": {
         "x": 787.5
@@ -6405,122 +7643,11 @@
        }
       },
       {
-       "frame": 9706,
-       "mouth": "D"
-      },
-      {
-       "frame": 9706,
-       "ease": 10,
+       "frame": 9722,
+       "ease": 20,
        "pose": {
-        "arm_left": 42.6,
-        "forearm_left": -24.4,
-        "arm_right": -73.1,
-        "forearm_right": -36.5
-       }
-      },
-      {
-       "frame": 9708,
-       "mouth": "G"
-      },
-      {
-       "frame": 9711,
-       "mouth": "B"
-      },
-      {
-       "frame": 9714,
-       "mouth": "B"
-      },
-      {
-       "frame": 9718,
-       "mouth": "F"
-      },
-      {
-       "frame": 9721,
-       "mouth": "B"
-      },
-      {
-       "frame": 9724,
-       "mouth": "E"
-      },
-      {
-       "frame": 9728,
-       "mouth": "H"
-      },
-      {
-       "frame": 9731,
-       "mouth": "D"
-      },
-      {
-       "frame": 9733,
-       "mouth": "E"
-      },
-      {
-       "frame": 9736,
-       "mouth": "G"
-      },
-      {
-       "frame": 9739,
-       "mouth": "C"
-      },
-      {
-       "frame": 9742,
-       "mouth": "F"
-      },
-      {
-       "frame": 9745,
-       "mouth": "D"
-      },
-      {
-       "frame": 9748,
-       "mouth": "H"
-      },
-      {
-       "frame": 9751,
-       "mouth": "H"
-      },
-      {
-       "frame": 9751,
-       "ease": 10,
-       "pose": {
-        "arm_left": 18.3,
-        "forearm_left": -85.3,
-        "arm_right": -18.3,
-        "forearm_right": 85.3
-       }
-      },
-      {
-       "frame": 9754,
-       "mouth": "D"
-      },
-      {
-       "frame": 9757,
-       "mouth": "B"
-      },
-      {
-       "frame": 9760,
-       "mouth": "B"
-      },
-      {
-       "frame": 9764,
-       "mouth": "G"
-      },
-      {
-       "frame": 9767,
-       "mouth": "B"
-      },
-      {
-       "frame": 9771,
-       "mouth": "X"
-      },
-      {
-       "frame": 9777,
-       "ease": 10,
-       "pose": {
-        "arm_left": 0.0,
-        "forearm_left": 0.0,
-        "arm_right": 0.0,
-        "forearm_right": 0.0,
-        "head": 0.0
+        "head": -3.7,
+        "torso": -1.2
        }
       }
      ],
@@ -6541,13 +7668,13 @@
     {
      "text": "Over the next decades,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9441,
-     "exit_frame": 9479,
+     "y": 968,
+     "enter_frame": 9444,
+     "exit_frame": 9478,
      "style": "cc",
      "animation": "none",
      "words": [
-      9441,
+      9444,
       9452,
       9456,
       9461
@@ -6556,37 +7683,48 @@
     {
      "text": "reports came from all over England.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9479,
+     "y": 968,
+     "enter_frame": 9478,
      "exit_frame": 9553,
      "style": "cc",
      "animation": "none",
      "words": [
-      9479,
-      9492,
+      9478,
+      9493,
       9505,
       9512,
       9521,
-      9530
+      9531
      ]
     },
     {
-     "text": "Sheffield. Norfolk.",
+     "text": "Sheffield.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9565,
-     "exit_frame": 9613,
+     "y": 968,
+     "enter_frame": 9566,
+     "exit_frame": 9585,
      "style": "cc",
      "animation": "none",
      "words": [
-      9565,
-      9592
+      9566
+     ]
+    },
+    {
+     "text": "Norfolk.",
+     "x": 960.0,
+     "y": 968,
+     "enter_frame": 9595,
+     "exit_frame": 9612,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9595
      ]
     },
     {
      "text": "The Midlands.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 9625,
      "exit_frame": 9644,
      "style": "cc",
@@ -6599,32 +7737,32 @@
     {
      "text": "Always the same story:",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9656,
-     "exit_frame": 9704,
+     "y": 968,
+     "enter_frame": 9653,
+     "exit_frame": 9705,
      "style": "cc",
      "animation": "none",
      "words": [
-      9656,
-      9662,
-      9670,
+      9653,
+      9664,
+      9671,
       9678
      ]
     },
     {
      "text": "a figure who leapt over walls and",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9706,
+     "y": 968,
+     "enter_frame": 9705,
      "exit_frame": 9764,
      "style": "cc",
      "animation": "none",
      "words": [
-      9706,
+      9705,
       9708,
-      9718,
+      9719,
       9728,
-      9733,
+      9732,
       9742,
       9754
      ]
@@ -6632,9 +7770,9 @@
     {
      "text": "vanished.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 9764,
-     "exit_frame": 9783,
+     "exit_frame": 9784,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -6651,19 +7789,89 @@
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 80.0,
-    "zoom": 1.315,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 9800,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 9862,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 9970,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 10127,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
    "characters": [
     {
      "id": "c08b02-c0-jack",
@@ -6748,7 +7956,7 @@
     {
      "text": "In August eighteen seventy seven,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 9800,
      "exit_frame": 9865,
      "style": "cc",
@@ -6764,52 +7972,63 @@
     {
      "text": "it was reported at the army camp",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 9866,
+     "y": 968,
+     "enter_frame": 9865,
      "exit_frame": 9922,
      "style": "cc",
      "animation": "none",
      "words": [
-      9866,
+      9865,
       9871,
       9874,
       9887,
-      9896,
+      9897,
       9901,
-      9911
+      9910
      ]
     },
     {
-     "text": "at Aldershot. Sentries on night duty said",
+     "text": "at Aldershot.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 9922,
-     "exit_frame": 10028,
+     "exit_frame": 9962,
      "style": "cc",
      "animation": "none",
      "words": [
       9922,
-      9930,
-      9961,
-      9991,
-      9998,
-      10006,
-      10016
+      9930
      ]
     },
     {
-     "text": "a figure sprang out of the dark,",
+     "text": "Sentries on night duty said a figure",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10028,
+     "y": 968,
+     "enter_frame": 9973,
+     "exit_frame": 10042,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9973,
+      9991,
+      9998,
+      10006,
+      10016,
+      10028,
+      10031
+     ]
+    },
+    {
+     "text": "sprang out of the dark,",
+     "x": 960.0,
+     "y": 968,
+     "enter_frame": 10042,
      "exit_frame": 10090,
      "style": "cc",
      "animation": "none",
      "words": [
-      10028,
-      10031,
       10042,
-      10051,
+      10049,
       10063,
       10066,
       10069
@@ -6818,27 +8037,27 @@
     {
      "text": "leapt over them,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10095,
-     "exit_frame": 10131,
+     "y": 968,
+     "enter_frame": 10099,
+     "exit_frame": 10130,
      "style": "cc",
      "animation": "none",
      "words": [
-      10095,
+      10099,
       10101,
-      10113
+      10114
      ]
     },
     {
      "text": "and slapped their faces with a cold,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10131,
-     "exit_frame": 10192,
+     "y": 968,
+     "enter_frame": 10130,
+     "exit_frame": 10198,
      "style": "cc",
      "animation": "none",
      "words": [
-      10131,
+      10130,
       10137,
       10145,
       10155,
@@ -6850,13 +8069,13 @@
     {
      "text": "clammy hand.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10192,
+     "y": 968,
+     "enter_frame": 10198,
      "exit_frame": 10239,
      "style": "cc",
      "animation": "none",
      "words": [
-      10192,
+      10198,
       10217
      ]
     }
@@ -6885,7 +8104,64 @@
    },
    "camera_frames": [
     10250,
-    10370
+    10355
+   ],
+   "shots": [
+    {
+     "start_frame": 10250,
+     "shot": "establishing",
+     "camera": {
+      "x": 0.0,
+      "y": 7.6,
+      "zoom": 1.12,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": -0.0,
+      "zoom": 1.0,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      10250,
+      10355
+     ]
+    },
+    {
+     "start_frame": 10355,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 10413,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
    ],
    "characters": [
     {
@@ -6910,12 +8186,34 @@
        }
       },
       {
-       "frame": 10350,
-       "ease": 20,
+       "frame": 10305,
        "pose": {
-        "head": 3.7,
-        "torso": 1.2
-       }
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": -97.8,
+        "forearm_right": -12.2,
+        "head": -4.9
+       },
+       "ease": 5
+      },
+      {
+       "frame": 10321,
+       "expression": "angry",
+       "pose": {
+        "head": -9.8
+       },
+       "ease": 5
+      },
+      {
+       "frame": 10347,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
       },
       {
        "frame": 10430,
@@ -6929,44 +8227,60 @@
      "animation": "none"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "id": "c08b03-c0-jack-fire7",
+     "asset": "blue_fire",
+     "flip": false,
+     "z": 851.0,
+     "transform": {
+      "x": 987.6,
+      "y": 653.35,
+      "scale": 1.7249999999999999
+     },
+     "enter_frame": 10321,
+     "exit_frame": 10366,
+     "animation": "pop",
+     "idle": "flicker",
+     "beats": []
+    }
+   ],
    "text": [
     {
-     "text": "According to the stories,",
+     "text": "to the stories,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10250,
-     "exit_frame": 10291,
+     "y": 968,
+     "enter_frame": 10259,
+     "exit_frame": 10285,
      "style": "cc",
      "animation": "none",
      "words": [
-      10250,
-      10258,
-      10268,
+      10259,
+      10267,
       10271
      ]
     },
     {
      "text": "the soldiers opened fire.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10291,
+     "y": 968,
+     "enter_frame": 10285,
      "exit_frame": 10348,
      "style": "cc",
      "animation": "none",
      "words": [
-      10291,
+      10285,
       10294,
-      10307,
+      10305,
       10321
      ]
     },
     {
      "text": "The figure did not fall.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 10358,
-     "exit_frame": 10410,
+     "exit_frame": 10411,
      "style": "cc",
      "animation": "none",
      "words": [
@@ -6980,18 +8294,18 @@
     {
      "text": "It simply bounded away into the night.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10418,
-     "exit_frame": 10492,
+     "y": 968,
+     "enter_frame": 10416,
+     "exit_frame": 10491,
      "style": "cc",
      "animation": "none",
      "words": [
-      10418,
+      10416,
       10420,
-      10426,
+      10427,
       10441,
       10456,
-      10467,
+      10466,
       10472
      ]
     }
@@ -7001,67 +8315,169 @@
    "id": "c08b04",
    "start_frame": 10501,
    "end_frame": 10803,
-   "background": "town",
+   "background": "hills",
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "pan",
+   "shot": "full",
    "camera": {
-    "x": -100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
     "easing": "easeInOutCubic"
    },
-   "characters": [],
+   "shots": [
+    {
+     "start_frame": 10501,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 10598,
+     "shot": "medium",
+     "camera": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 10738,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
+   "characters": [
+    {
+     "id": "c08b04-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 10521,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 10601,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 10681,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 10761,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
    "props": [],
    "text": [
     {
      "text": "army never caught anyone.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10504,
+     "y": 968,
+     "enter_frame": 10503,
      "exit_frame": 10556,
      "style": "cc",
      "animation": "none",
      "words": [
-      10504,
-      10512,
+      10503,
+      10511,
       10522,
-      10531
+      10532
      ]
     },
     {
      "text": "And by then,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10569,
-     "exit_frame": 10597,
+     "y": 968,
+     "enter_frame": 10570,
+     "exit_frame": 10600,
      "style": "cc",
      "animation": "none",
      "words": [
-      10569,
+      10570,
       10573,
-      10577
+      10578
      ]
     },
     {
      "text": "Spring-heeled Jack had already escaped into another",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10597,
-     "exit_frame": 10685,
+     "y": 968,
+     "enter_frame": 10601,
+     "exit_frame": 10687,
      "style": "cc",
      "animation": "none",
      "words": [
-      10597,
+      10601,
       10622,
-      10630,
+      10631,
       10641,
       10651,
       10664,
@@ -7071,20 +8487,20 @@
     {
      "text": "world entirely.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 10685,
-     "exit_frame": 10725,
+     "y": 968,
+     "enter_frame": 10687,
+     "exit_frame": 10722,
      "style": "cc",
      "animation": "none",
      "words": [
-      10685,
+      10687,
       10697
      ]
     },
     {
      "text": "The world of the penny dreadfuls.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 10741,
      "exit_frame": 10803,
      "style": "cc",
@@ -7092,7 +8508,7 @@
      "words": [
       10741,
       10743,
-      10752,
+      10751,
       10762,
       10765,
       10772
@@ -7635,25 +9051,25 @@
     {
      "text": "Penny dreadfuls were cheap illustrated serials sold",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 10864,
      "exit_frame": 10954,
      "style": "cc",
      "animation": "none",
      "words": [
       10864,
-      10870,
+      10871,
       10890,
       10894,
-      10910,
+      10909,
       10928,
-      10944
+      10946
      ]
     },
     {
      "text": "to working boys for a penny an",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 10954,
      "exit_frame": 11011,
      "style": "cc",
@@ -7662,7 +9078,7 @@
       10954,
       10961,
       10969,
-      10979,
+      10989,
       10993,
       10996,
       11004
@@ -7671,7 +9087,7 @@
     {
      "text": "issue.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 11011,
      "exit_frame": 11033,
      "style": "cc",
@@ -7683,27 +9099,27 @@
     {
      "text": "Murder, ghosts,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11041,
+     "y": 968,
+     "enter_frame": 11042,
      "exit_frame": 11087,
      "style": "cc",
      "animation": "none",
      "words": [
-      11041,
-      11068
+      11042,
+      11067
      ]
     },
     {
      "text": "highwaymen. They were the comic books of",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 11098,
      "exit_frame": 11173,
      "style": "cc",
      "animation": "none",
      "words": [
       11098,
-      11130,
+      11131,
       11137,
       11140,
       11143,
@@ -7714,15 +9130,15 @@
     {
      "text": "the Victorian age.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 11173,
-     "exit_frame": 11218,
+     "exit_frame": 11216,
      "style": "cc",
      "animation": "none",
      "words": [
       11173,
       11177,
-      11192
+      11191
      ]
     }
    ]
@@ -7730,7 +9146,7 @@
   {
    "id": "c09b02",
    "start_frame": 11233,
-   "end_frame": 11508,
+   "end_frame": 11509,
    "background": "town",
    "sky": "night",
    "fx": [],
@@ -7769,33 +9185,33 @@
     {
      "text": "And from the eighteen sixties onward,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11235,
-     "exit_frame": 11300,
+     "y": 968,
+     "enter_frame": 11234,
+     "exit_frame": 11299,
      "style": "cc",
      "animation": "none",
      "words": [
-      11235,
+      11234,
       11239,
       11243,
-      11247,
-      11263,
+      11248,
+      11264,
       11279
      ]
     },
     {
      "text": "Spring-heeled Jack became one of their stars.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11311,
-     "exit_frame": 11390,
+     "y": 968,
+     "enter_frame": 11308,
+     "exit_frame": 11391,
      "style": "cc",
      "animation": "none",
      "words": [
-      11311,
-      11330,
-      11340,
-      11351,
+      11308,
+      11332,
+      11339,
+      11352,
       11363,
       11365,
       11370
@@ -7804,18 +9220,18 @@
     {
      "text": "But the writers did something nobody expected.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11405,
-     "exit_frame": 11492,
+     "y": 968,
+     "enter_frame": 11409,
+     "exit_frame": 11491,
      "style": "cc",
      "animation": "none",
      "words": [
-      11405,
+      11409,
       11411,
       11414,
-      11423,
+      11422,
       11435,
-      11445,
+      11444,
       11459
      ]
     }
@@ -7823,8 +9239,8 @@
   },
   {
    "id": "c09b03",
-   "start_frame": 11508,
-   "end_frame": 11925,
+   "start_frame": 11509,
+   "end_frame": 11926,
    "background": "town",
    "sky": "night",
    "fx": [],
@@ -7842,6 +9258,59 @@
     "zoom": 1.512,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 11509,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 11564,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 11764,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    }
+   ],
    "characters": [
     {
      "id": "c09b03-c0-herojack",
@@ -7857,7 +9326,7 @@
      },
      "beats": [
       {
-       "frame": 11528,
+       "frame": 11529,
        "ease": 20,
        "pose": {
         "head": -3.5,
@@ -7865,7 +9334,7 @@
        }
       },
       {
-       "frame": 11608,
+       "frame": 11609,
        "ease": 20,
        "pose": {
         "head": 3.5,
@@ -7873,7 +9342,7 @@
        }
       },
       {
-       "frame": 11688,
+       "frame": 11689,
        "ease": 20,
        "pose": {
         "head": -3.5,
@@ -7881,7 +9350,7 @@
        }
       },
       {
-       "frame": 11768,
+       "frame": 11769,
        "ease": 20,
        "pose": {
         "head": 3.5,
@@ -7889,7 +9358,7 @@
        }
       },
       {
-       "frame": 11848,
+       "frame": 11849,
        "ease": 20,
        "pose": {
         "head": -3.5,
@@ -7905,141 +9374,194 @@
     {
      "text": "made him the good guy.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11510,
-     "exit_frame": 11557,
+     "y": 968,
+     "enter_frame": 11512,
+     "exit_frame": 11558,
      "style": "cc",
      "animation": "none",
      "words": [
-      11510,
+      11512,
       11516,
       11524,
-      11529,
+      11530,
       11535
      ]
     },
     {
      "text": "In the later serials,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11570,
+     "y": 968,
+     "enter_frame": 11567,
      "exit_frame": 11611,
      "style": "cc",
      "animation": "none",
      "words": [
-      11570,
-      11572,
+      11567,
+      11573,
       11575,
-      11582
+      11583
      ]
     },
     {
      "text": "Jack is a wronged young aristocrat who",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 11611,
-     "exit_frame": 11684,
+     "exit_frame": 11685,
      "style": "cc",
      "animation": "none",
      "words": [
       11611,
-      11619,
+      11620,
       11629,
       11632,
-      11649,
-      11653,
+      11650,
+      11654,
       11676
      ]
     },
     {
      "text": "puts on a devil costume and spring-loaded",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11684,
+     "y": 968,
+     "enter_frame": 11685,
      "exit_frame": 11756,
      "style": "cc",
      "animation": "none",
      "words": [
-      11684,
-      11690,
-      11696,
-      11698,
+      11685,
+      11691,
+      11697,
+      11699,
       11707,
       11720,
-      11735
+      11736
      ]
     },
     {
      "text": "boots, and hunts down criminals who are",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 11756,
-     "exit_frame": 11835,
+     "exit_frame": 11836,
      "style": "cc",
      "animation": "none",
      "words": [
       11756,
-      11783,
-      11790,
+      11767,
+      11791,
       11796,
-      11806,
+      11807,
       11816,
-      11831
+      11832
      ]
     },
     {
      "text": "too rich or too powerful for the",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11835,
-     "exit_frame": 11895,
+     "y": 968,
+     "enter_frame": 11836,
+     "exit_frame": 11896,
      "style": "cc",
      "animation": "none",
      "words": [
-      11835,
-      11842,
+      11836,
+      11843,
       11854,
-      11859,
-      11866,
-      11881,
-      11891
+      11860,
+      11867,
+      11882,
+      11892
      ]
     },
     {
      "text": "law.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11895,
-     "exit_frame": 11915,
+     "y": 968,
+     "enter_frame": 11896,
+     "exit_frame": 11914,
      "style": "cc",
      "animation": "none",
      "words": [
-      11895
+      11896
      ]
     }
    ]
   },
   {
    "id": "c09b04",
-   "start_frame": 11925,
-   "end_frame": 12158,
+   "start_frame": 11926,
+   "end_frame": 12159,
    "background": "town",
    "sky": "night",
    "fx": [],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": -15.2,
+    "y": 150.8,
+    "zoom": 1.9,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 0.0,
-    "y": 110.0,
-    "zoom": 1.512,
+    "x": 15.2,
+    "y": 150.8,
+    "zoom": 1.938,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 11926,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 11992,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 12060,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    }
+   ],
    "characters": [
     {
      "id": "c09b04-c0-herojack",
@@ -8055,7 +9577,7 @@
      },
      "beats": [
       {
-       "frame": 11945,
+       "frame": 11946,
        "ease": 20,
        "pose": {
         "head": -3.5,
@@ -8063,7 +9585,7 @@
        }
       },
       {
-       "frame": 12025,
+       "frame": 12026,
        "ease": 20,
        "pose": {
         "head": 3.5,
@@ -8071,11 +9593,55 @@
        }
       },
       {
-       "frame": 12105,
-       "ease": 20,
+       "frame": 12065,
+       "ease": 4,
        "pose": {
-        "head": -3.5,
-        "torso": -1.2
+        "leg_left": 12,
+        "leg_right": -12,
+        "arm_left": 82.3,
+        "forearm_left": -82.3,
+        "arm_right": -82.3,
+        "forearm_right": 82.3,
+        "head": -4.7
+       },
+       "transform": {
+        "y": 859.0
+       }
+      },
+      {
+       "frame": 12069,
+       "ease": 10,
+       "pose": {
+        "leg_left": -25,
+        "leg_right": 25,
+        "arm_left": 176.4,
+        "forearm_left": 0.0,
+        "arm_right": -176.4,
+        "forearm_right": 0.0,
+        "head": -3.5
+       },
+       "transform": {
+        "y": 520.0
+       }
+      },
+      {
+       "frame": 12087,
+       "ease": 9,
+       "transform": {
+        "y": 850.0
+       }
+      },
+      {
+       "frame": 12096,
+       "ease": 6,
+       "pose": {
+        "leg_left": 0,
+        "leg_right": 0,
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
        }
       }
      ],
@@ -8087,30 +9653,30 @@
     {
      "text": "He rescues women in danger.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11925,
+     "y": 968,
+     "enter_frame": 11926,
      "exit_frame": 11980,
      "style": "cc",
      "animation": "none",
      "words": [
-      11925,
-      11927,
-      11941,
-      11952,
+      11926,
+      11928,
+      11942,
+      11954,
       11959
      ]
     },
     {
      "text": "He terrifies corrupt men.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 11991,
+     "y": 968,
+     "enter_frame": 11995,
      "exit_frame": 12053,
      "style": "cc",
      "animation": "none",
      "words": [
-      11991,
-      11996,
+      11995,
+      11997,
       12013,
       12026
      ]
@@ -8118,39 +9684,39 @@
     {
      "text": "He leaps across the rooftops of London",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12064,
+     "y": 968,
+     "enter_frame": 12063,
      "exit_frame": 12120,
      "style": "cc",
      "animation": "none",
      "words": [
-      12064,
+      12063,
       12065,
-      12069,
+      12070,
       12079,
-      12088,
-      12104,
+      12089,
+      12105,
       12112
      ]
     },
     {
      "text": "at night.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 12120,
-     "exit_frame": 12148,
+     "exit_frame": 12149,
      "style": "cc",
      "animation": "none",
      "words": [
       12120,
-      12128
+      12125
      ]
     }
    ]
   },
   {
    "id": "c09b05",
-   "start_frame": 12158,
+   "start_frame": 12159,
    "end_frame": 12568,
    "background": "town",
    "sky": "night",
@@ -8171,6 +9737,76 @@
     "zoom": 1.512,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 12159,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 12280,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 12349,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 110.0,
+      "zoom": 1.512,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    },
+    {
+     "start_frame": 12434,
+     "shot": "medium",
+     "camera": {
+      "x": -15.2,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 15.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "herojack"
+    }
+   ],
    "characters": [
     {
      "id": "c09b05-c0-herojack",
@@ -8186,7 +9822,7 @@
      },
      "beats": [
       {
-       "frame": 12178,
+       "frame": 12179,
        "ease": 20,
        "pose": {
         "head": -3.5,
@@ -8194,7 +9830,7 @@
        }
       },
       {
-       "frame": 12258,
+       "frame": 12259,
        "ease": 20,
        "pose": {
         "head": 3.5,
@@ -8202,7 +9838,7 @@
        }
       },
       {
-       "frame": 12338,
+       "frame": 12339,
        "ease": 20,
        "pose": {
         "head": -3.5,
@@ -8210,7 +9846,7 @@
        }
       },
       {
-       "frame": 12418,
+       "frame": 12419,
        "ease": 20,
        "pose": {
         "head": 3.5,
@@ -8218,7 +9854,7 @@
        }
       },
       {
-       "frame": 12498,
+       "frame": 12499,
        "ease": 20,
        "pose": {
         "head": -3.5,
@@ -8234,118 +9870,107 @@
     {
      "text": "A secret identity.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12161,
-     "exit_frame": 12198,
+     "y": 968,
+     "enter_frame": 12160,
+     "exit_frame": 12199,
      "style": "cc",
      "animation": "none",
      "words": [
-      12161,
-      12163,
-      12171
+      12160,
+      12164,
+      12173
      ]
     },
     {
      "text": "A costume.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 12211,
-     "exit_frame": 12236,
+     "exit_frame": 12238,
      "style": "cc",
      "animation": "none",
      "words": [
       12211,
-      12213
+      12214
      ]
     },
     {
      "text": "Gadgets.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12255,
-     "exit_frame": 12274,
+     "y": 968,
+     "enter_frame": 12248,
+     "exit_frame": 12268,
      "style": "cc",
      "animation": "none",
      "words": [
-      12255
+      12248
      ]
     },
     {
      "text": "A mission to punish the wicked.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12285,
-     "exit_frame": 12336,
+     "y": 968,
+     "enter_frame": 12283,
+     "exit_frame": 12337,
      "style": "cc",
      "animation": "none",
      "words": [
-      12285,
-      12285,
-      12292,
+      12283,
+      12286,
+      12295,
       12301,
-      12307,
-      12318
+      12310,
+      12319
      ]
     },
     {
      "text": "Some historians call him one of the",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12350,
-     "exit_frame": 12408,
+     "y": 968,
+     "enter_frame": 12352,
+     "exit_frame": 12409,
      "style": "cc",
      "animation": "none",
      "words": [
-      12350,
+      12352,
       12355,
-      12377,
-      12386,
+      12371,
+      12387,
       12397,
-      12401,
-      12404
+      12402,
+      12405
      ]
     },
     {
-     "text": "earliest superheroes,",
+     "text": "earliest superheroes, decades before the first comic",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12408,
-     "exit_frame": 12451,
+     "y": 968,
+     "enter_frame": 12409,
+     "exit_frame": 12518,
      "style": "cc",
      "animation": "none",
      "words": [
-      12408,
-      12419
-     ]
-    },
-    {
-     "text": "decades before the first comic book ever",
-     "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12464,
-     "exit_frame": 12539,
-     "style": "cc",
-     "animation": "none",
-     "words": [
-      12464,
+      12409,
+      12422,
+      12437,
       12475,
-      12492,
-      12497,
-      12508,
-      12517,
-      12530
+      12493,
+      12498,
+      12509
      ]
     },
     {
-     "text": "existed.",
+     "text": "book ever existed.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12539,
+     "y": 968,
+     "enter_frame": 12518,
      "exit_frame": 12568,
      "style": "cc",
      "animation": "none",
      "words": [
-      12539
+      12518,
+      12530,
+      12541
      ]
     }
    ]
@@ -8353,7 +9978,7 @@
   {
    "id": "c10b01",
    "start_frame": 12568,
-   "end_frame": 13063,
+   "end_frame": 13064,
    "background": "town",
    "sky": "dusk",
    "fx": [],
@@ -8374,6 +9999,67 @@
    "camera_frames": [
     12568,
     12688
+   ],
+   "shots": [
+    {
+     "start_frame": 12568,
+     "shot": "establishing",
+     "camera": {
+      "x": -86.2,
+      "y": 7.6,
+      "zoom": 1.12,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -86.2,
+      "y": -0.0,
+      "zoom": 1.0,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      12568,
+      12688
+     ]
+    },
+    {
+     "start_frame": 12713,
+     "shot": "tracking",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -172.5,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      12713,
+      12719
+     ]
+    },
+    {
+     "start_frame": 12807,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
    ],
    "characters": [
     {
@@ -8983,127 +10669,127 @@
      "x": 960.0,
      "y": 400,
      "enter_frame": 12568,
-     "exit_frame": 12653,
+     "exit_frame": 12654,
      "style": "title",
      "animation": "slam"
     },
     {
      "text": "Most books say the last sighting came",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12629,
-     "exit_frame": 12689,
+     "y": 968,
+     "enter_frame": 12628,
+     "exit_frame": 12690,
      "style": "cc",
      "animation": "none",
      "words": [
-      12629,
+      12628,
       12637,
-      12643,
-      12652,
-      12657,
-      12664,
+      12644,
+      12653,
+      12658,
+      12665,
       12679
      ]
     },
     {
      "text": "in nineteen oh four,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12689,
+     "y": 968,
+     "enter_frame": 12690,
      "exit_frame": 12716,
      "style": "cc",
      "animation": "none",
      "words": [
-      12689,
-      12694,
-      12701,
-      12708
+      12690,
+      12695,
+      12702,
+      12709
      ]
     },
     {
      "text": "in Everton, Liverpool.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 12716,
-     "exit_frame": 12800,
+     "exit_frame": 12793,
      "style": "cc",
      "animation": "none",
      "words": [
       12716,
       12739,
-      12767
+      12768
      ]
     },
     {
      "text": "Crowds said they watched a figure leap",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12811,
-     "exit_frame": 12872,
+     "y": 968,
+     "enter_frame": 12810,
+     "exit_frame": 13019,
      "style": "cc",
      "animation": "none",
      "words": [
-      12811,
+      12810,
       12829,
       12833,
-      12838,
-      12846,
-      12853,
-      12864
+      13019,
+      13019,
+      13019,
+      13019
      ]
     },
     {
      "text": "up and down William Henry Street,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12872,
-     "exit_frame": 12943,
+     "y": 968,
+     "enter_frame": 13019,
+     "exit_frame": 13019,
      "style": "cc",
      "animation": "none",
      "words": [
-      12872,
-      12882,
-      12889,
-      12895,
-      12904,
-      12917
+      13019,
+      13019,
+      13019,
+      13019,
+      13019,
+      13019
      ]
     },
     {
      "text": "clearing whole houses,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12947,
-     "exit_frame": 12981,
+     "y": 968,
+     "enter_frame": 13019,
+     "exit_frame": 13019,
      "style": "cc",
      "animation": "none",
      "words": [
-      12947,
-      12956,
-      12963
+      13019,
+      13019,
+      13019
      ]
     },
     {
      "text": "before he vanished for good.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 12981,
+     "y": 968,
+     "enter_frame": 13019,
      "exit_frame": 13051,
      "style": "cc",
      "animation": "none",
      "words": [
-      12981,
-      13006,
-      13012,
-      13018,
-      13031
+      13019,
+      13019,
+      13019,
+      13027,
+      13033
      ]
     }
    ]
   },
   {
    "id": "c10b02",
-   "start_frame": 13063,
+   "start_frame": 13064,
    "end_frame": 13272,
    "background": "town",
    "sky": "night",
@@ -9145,47 +10831,47 @@
     {
      "text": "After that, nothing.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13068,
+     "y": 968,
+     "enter_frame": 13066,
      "exit_frame": 13105,
      "style": "cc",
      "animation": "none",
      "words": [
-      13068,
-      13072,
-      13078
+      13066,
+      13073,
+      13081
      ]
     },
     {
      "text": "Spring-heeled Jack was never caught,",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 13109,
-     "exit_frame": 13180,
+     "exit_frame": 13181,
      "style": "cc",
      "animation": "none",
      "words": [
       13109,
-      13132,
-      13141,
-      13150,
+      13133,
+      13142,
+      13151,
       13159
      ]
     },
     {
      "text": "never unmasked, and never explained.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13186,
-     "exit_frame": 13254,
+     "y": 968,
+     "enter_frame": 13185,
+     "exit_frame": 13255,
      "style": "cc",
      "animation": "none",
      "words": [
-      13186,
+      13185,
       13190,
       13220,
-      13221,
-      13229
+      13222,
+      13230
      ]
     }
    ]
@@ -9200,7 +10886,7 @@
     "mist"
    ],
    "transition": "cut",
-   "shot": "push",
+   "shot": "full",
    "camera": {
     "x": 0.0,
     "y": 80.0,
@@ -9208,14 +10894,85 @@
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -260.0,
-    "y": 150.8,
-    "zoom": 1.9,
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
     "easing": "easeInOutCubic"
    },
-   "camera_frames": [
-    13569,
-    13650
+   "shots": [
+    {
+     "start_frame": 13272,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 13346,
+     "shot": "medium",
+     "camera": {
+      "x": -244.8,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -275.2,
+      "y": 150.8,
+      "zoom": 1.938,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 13412,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 13519,
+     "shot": "push",
+     "camera": {
+      "x": -260.0,
+      "y": 150.8,
+      "zoom": 1.9,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -260.0,
+      "y": 81.6,
+      "zoom": 4.2,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      13570,
+      13651
+     ],
+     "focus": true
+    }
    ],
    "characters": [
     {
@@ -9277,11 +11034,11 @@
        "ease": 5
       },
       {
-       "frame": 13575,
+       "frame": 13576,
        "expression": "shocked"
       },
       {
-       "frame": 13575,
+       "frame": 13576,
        "pose": {
         "arm_left": 84.6,
         "forearm_left": -84.6,
@@ -9292,7 +11049,7 @@
        "ease": 5
       },
       {
-       "frame": 13620,
+       "frame": 13621,
        "pose": {
         "arm_left": 0.0,
         "forearm_left": 0.0,
@@ -9301,6 +11058,10 @@
         "head": 0.0
        },
        "ease": 5
+      },
+      {
+       "frame": 13651,
+       "expression": "neutral"
       },
       {
        "frame": 13692,
@@ -9404,113 +11165,113 @@
     {
      "text": "he was a cruel aristocrat.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13277,
-     "exit_frame": 13327,
+     "y": 968,
+     "enter_frame": 13278,
+     "exit_frame": 13337,
      "style": "cc",
      "animation": "none",
      "words": [
-      13277,
+      13278,
       13286,
       13291,
-      13293,
+      13294,
       13303
      ]
     },
     {
      "text": "Maybe a dozen copycats.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 13349,
-     "exit_frame": 13408,
+     "exit_frame": 13409,
      "style": "cc",
      "animation": "none",
      "words": [
       13349,
-      13355,
+      13356,
       13363,
-      13373
+      13374
      ]
     },
     {
      "text": "Maybe a story that grew every time",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 13415,
      "exit_frame": 13482,
      "style": "cc",
      "animation": "none",
      "words": [
       13415,
-      13423,
+      13424,
       13429,
       13439,
-      13450,
-      13457,
-      13468
+      13451,
+      13458,
+      13469
      ]
     },
     {
      "text": "it was told.",
      "x": 960.0,
-     "y": 1010,
+     "y": 968,
      "enter_frame": 13482,
-     "exit_frame": 13510,
+     "exit_frame": 13512,
      "style": "cc",
      "animation": "none",
      "words": [
       13482,
-      13486,
+      13487,
       13490
      ]
     },
     {
      "text": "But the strangest part is that a",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13523,
-     "exit_frame": 13575,
+     "y": 968,
+     "enter_frame": 13522,
+     "exit_frame": 13576,
      "style": "cc",
      "animation": "none",
      "words": [
-      13523,
-      13523,
-      13527,
+      13522,
+      13524,
+      13528,
       13547,
-      13556,
-      13564,
+      13557,
+      13565,
       13570
      ]
     },
     {
      "text": "terrified city slowly turned its nightmare into",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13575,
-     "exit_frame": 13676,
+     "y": 968,
+     "enter_frame": 13576,
+     "exit_frame": 13678,
      "style": "cc",
      "animation": "none",
      "words": [
-      13575,
+      13576,
       13593,
-      13613,
+      13615,
       13628,
-      13644,
-      13652,
-      13660
+      13645,
+      13653,
+      13661
      ]
     },
     {
      "text": "a hero.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13676,
-     "exit_frame": 13702,
+     "y": 968,
+     "enter_frame": 13678,
+     "exit_frame": 13705,
      "style": "cc",
      "animation": "none",
      "words": [
-      13676,
-      13681
+      13678,
+      13682
      ]
     }
    ]
@@ -9518,90 +11279,275 @@
   {
    "id": "c10b04",
    "start_frame": 13717,
-   "end_frame": 14009,
+   "end_frame": 14010,
    "background": "town",
    "sky": "night",
-   "fx": [],
+   "fx": [
+    "mist"
+   ],
    "transition": "cut",
-   "shot": "pan",
+   "shot": "full",
    "camera": {
-    "x": 100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -100.2,
-    "y": 30.0,
-    "zoom": 1.15,
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
     "easing": "easeInOutCubic"
    },
-   "characters": [],
-   "props": [],
+   "shots": [
+    {
+     "start_frame": 13717,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    },
+    {
+     "start_frame": 13783,
+     "shot": "tracking",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 86.2,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack",
+     "camera_frames": [
+      13832,
+      13872
+     ]
+    },
+    {
+     "start_frame": 13923,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 80.0,
+      "zoom": 1.315,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "jack"
+    }
+   ],
+   "characters": [
+    {
+     "id": "c10b04-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 700.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 13737,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13832,
+       "ease": 40,
+       "transform": {
+        "x": 872.5
+       },
+       "gait": "walk"
+      },
+      {
+       "frame": 13897,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13977,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c10b04-c1-herojack",
+     "asset": "herojack",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1220.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 13748,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13828,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 13908,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13988,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c10b04-c2-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.02,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    },
+    {
+     "id": "c10b04-c3-fire",
+     "asset": "fire",
+     "flip": false,
+     "z": 850.03,
+     "transform": {
+      "x": 1620.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
    "text": [
     {
      "text": "If you like true stories like this,",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13720,
-     "exit_frame": 13783,
+     "y": 968,
+     "enter_frame": 13719,
+     "exit_frame": 13786,
      "style": "cc",
      "animation": "none",
      "words": [
-      13720,
-      13722,
-      13726,
-      13732,
-      13741,
+      13719,
+      13723,
+      13727,
+      13733,
+      13742,
       13759,
-      13766
+      13768
      ]
     },
     {
      "text": "the forgotten legends that came before the",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13783,
-     "exit_frame": 13855,
+     "y": 968,
+     "enter_frame": 13786,
+     "exit_frame": 13856,
      "style": "cc",
      "animation": "none",
      "words": [
-      13783,
+      13786,
       13792,
       13802,
-      13818,
-      13831,
-      13839,
-      13850
+      13817,
+      13832,
+      13840,
+      13851
      ]
     },
     {
      "text": "comics, subscribe.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13855,
-     "exit_frame": 13900,
+     "y": 968,
+     "enter_frame": 13856,
+     "exit_frame": 13907,
      "style": "cc",
      "animation": "none",
      "words": [
-      13855,
-      13877
+      13856,
+      13868
      ]
     },
     {
      "text": "The next one is waiting.",
      "x": 960.0,
-     "y": 1010,
-     "enter_frame": 13908,
+     "y": 968,
+     "enter_frame": 13926,
      "exit_frame": 13965,
      "style": "cc",
      "animation": "none",
      "words": [
-      13908,
       13926,
+      13927,
       13931,
       13940,
-      13944
+      13945
      ]
     }
    ]

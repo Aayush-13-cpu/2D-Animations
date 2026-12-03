@@ -134,6 +134,9 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Units:** art uses the paper engine's grid (figure ~190 tall at s=1, horizon 760, ground 850) so the repos' cast x/y/s place it directly; Shorts map in at K=0.5625 and are filmed at zoom 1/K.
 - **Themes:** the manifest's `theme` (gospel / zen / lore / war) sets fonts, text colours, chapter dip colour, vignette;
   adapt.py picks it from the content repo (`THEMES`). A new channel = a THEMES entry in stage.html + adapt.py.
-- **Directing rules (adapt.py `plan_shot`):** camera moves only when motivated (new place, walk, emotional word,
-  speech); default is a still full shot. Never step-key legs: mark x moves with `gait` and stage.html cycles them.
+- **Directing rules (adapt.py `plan_coverage`):** each beat is cut into shots at sentences/quotes (PACE per theme);
+  shot type comes from the words (speech = close-up on the speaker, object = insert, action = medium, emotion =
+  push); camera moves only when motivated; no jump cuts. Never step-key legs: mark x moves with `gait`.
+- **Voices:** quotes are voiced per character (narrate.py VOICES); `adapt.quote_speakers` decides the speaker for
+  both the voice and the lip-sync, so change attribution only there.
 - **Prototype:** `videos/monroe-doctrine/` (war explainer, talking host, hand-choreographed by its build_manifest.py).

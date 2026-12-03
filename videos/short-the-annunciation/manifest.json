@@ -31,6 +31,46 @@
     0,
     120
    ],
+   "shots": [
+    {
+     "start_frame": 0,
+     "shot": "establishing",
+     "camera": {
+      "x": 28.1,
+      "y": 85.7,
+      "zoom": 2.684,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 28.1,
+      "y": 85.7,
+      "zoom": 2.396,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "camera_frames": [
+      0,
+      120
+     ]
+    },
+    {
+     "start_frame": 157,
+     "shot": "full",
+     "camera": {
+      "x": -67.5,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -67.5,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    }
+   ],
    "characters": [
     {
      "id": "c01b01-c1-woman",
@@ -243,19 +283,39 @@
     "rays"
    ],
    "transition": "cut",
-   "shot": "medium",
+   "shot": "close",
    "camera": {
-    "x": 9.7,
-    "y": 72.5,
-    "zoom": 2.264,
+    "x": 123.8,
+    "y": 213.8,
+    "zoom": 7.467,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": 24.0,
-    "y": 72.5,
-    "zoom": 2.309,
+    "x": 123.8,
+    "y": 213.8,
+    "zoom": 7.765,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 283,
+     "shot": "close",
+     "camera": {
+      "x": 123.8,
+      "y": 213.8,
+      "zoom": 7.467,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 123.8,
+      "y": 213.8,
+      "zoom": 7.765,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "angel",
+     "focus": true
+    }
+   ],
    "characters": [
     {
      "id": "c01b02-c0-angel",
@@ -274,6 +334,60 @@
      },
      "beats": [
       {
+       "frame": 293,
+       "mouth": "B"
+      },
+      {
+       "frame": 293,
+       "mouth": "B"
+      },
+      {
+       "frame": 293,
+       "ease": 10,
+       "pose": {
+        "arm_left": 30.8,
+        "forearm_left": -17.6,
+        "arm_right": -52.9,
+        "forearm_right": -26.4
+       }
+      },
+      {
+       "frame": 296,
+       "mouth": "E"
+      },
+      {
+       "frame": 300,
+       "mouth": "B"
+      },
+      {
+       "frame": 303,
+       "mouth": "B"
+      },
+      {
+       "frame": 306,
+       "mouth": "D"
+      },
+      {
+       "frame": 310,
+       "mouth": "D"
+      },
+      {
+       "frame": 313,
+       "mouth": "B"
+      },
+      {
+       "frame": 317,
+       "mouth": "B"
+      },
+      {
+       "frame": 320,
+       "mouth": "C"
+      },
+      {
+       "frame": 323,
+       "mouth": "B"
+      },
+      {
        "frame": 325,
        "pose": {
         "arm_left": 0.0,
@@ -285,15 +399,89 @@
        "ease": 10
       },
       {
-       "frame": 407,
-       "mouth": "A"
+       "frame": 326,
+       "mouth": "H"
       },
       {
-       "frame": 407,
+       "frame": 329,
+       "mouth": "G"
+      },
+      {
+       "frame": 332,
        "mouth": "D"
       },
       {
-       "frame": 407,
+       "frame": 335,
+       "mouth": "E"
+      },
+      {
+       "frame": 338,
+       "mouth": "F"
+      },
+      {
+       "frame": 338,
+       "ease": 10,
+       "pose": {
+        "arm_left": 13.2,
+        "forearm_left": -61.7,
+        "arm_right": -13.2,
+        "forearm_right": 61.7
+       }
+      },
+      {
+       "frame": 341,
+       "mouth": "C"
+      },
+      {
+       "frame": 343,
+       "mouth": "X"
+      },
+      {
+       "frame": 352,
+       "mouth": "B"
+      },
+      {
+       "frame": 355,
+       "mouth": "H"
+      },
+      {
+       "frame": 358,
+       "mouth": "B"
+      },
+      {
+       "frame": 361,
+       "mouth": "C"
+      },
+      {
+       "frame": 364,
+       "mouth": "C"
+      },
+      {
+       "frame": 367,
+       "mouth": "B"
+      },
+      {
+       "frame": 370,
+       "mouth": "F"
+      },
+      {
+       "frame": 374,
+       "mouth": "B"
+      },
+      {
+       "frame": 377,
+       "mouth": "B"
+      },
+      {
+       "frame": 380,
+       "mouth": "C"
+      },
+      {
+       "frame": 382,
+       "mouth": "X"
+      },
+      {
+       "frame": 383,
        "ease": 10,
        "pose": {
         "arm_left": 30.8,
@@ -301,6 +489,14 @@
         "arm_right": -52.9,
         "forearm_right": -26.4
        }
+      },
+      {
+       "frame": 407,
+       "mouth": "A"
+      },
+      {
+       "frame": 407,
+       "mouth": "D"
       },
       {
        "frame": 410,
@@ -329,6 +525,16 @@
       {
        "frame": 428,
        "mouth": "D"
+      },
+      {
+       "frame": 428,
+       "ease": 10,
+       "pose": {
+        "arm_left": 13.2,
+        "forearm_left": -61.7,
+        "arm_right": -13.2,
+        "forearm_right": 61.7
+       }
       },
       {
        "frame": 431,
@@ -388,6 +594,13 @@
       }
      },
      "beats": [
+      {
+       "frame": 297,
+       "ease": 14,
+       "pose": {
+        "head": -6.1
+       }
+      },
       {
        "frame": 313,
        "pose": {
@@ -524,19 +737,55 @@
     "sparkle"
    ],
    "transition": "cut",
-   "shot": "full",
+   "shot": "medium",
    "camera": {
-    "x": -90.0,
+    "x": -85.9,
     "y": 172.5,
     "zoom": 3.911,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
-    "x": -90.0,
+    "x": -94.1,
     "y": 172.5,
-    "zoom": 3.911,
+    "zoom": 3.989,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 472,
+     "shot": "medium",
+     "camera": {
+      "x": -85.9,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -94.1,
+      "y": 172.5,
+      "zoom": 3.989,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 575,
+     "shot": "full",
+     "camera": {
+      "x": -90.0,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -90.0,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    }
+   ],
    "characters": [
     {
      "id": "c01b03-c1-woman",
@@ -690,19 +939,73 @@
     "rays"
    ],
    "transition": "cut",
-   "shot": "full",
+   "shot": "close",
    "camera": {
     "x": 0.0,
-    "y": 172.5,
-    "zoom": 3.911,
+    "y": 248.0,
+    "zoom": 7.467,
     "easing": "easeInOutCubic"
    },
    "camera_end": {
     "x": 0.0,
-    "y": 172.5,
-    "zoom": 3.911,
+    "y": 248.0,
+    "zoom": 7.765,
     "easing": "easeInOutCubic"
    },
+   "shots": [
+    {
+     "start_frame": 662,
+     "shot": "close",
+     "camera": {
+      "x": 0.0,
+      "y": 248.0,
+      "zoom": 7.467,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 248.0,
+      "zoom": 7.765,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman",
+     "focus": true
+    },
+    {
+     "start_frame": 778,
+     "shot": "medium",
+     "camera": {
+      "x": 4.1,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": -4.1,
+      "y": 172.5,
+      "zoom": 3.989,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    },
+    {
+     "start_frame": 862,
+     "shot": "full",
+     "camera": {
+      "x": 0.0,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "camera_end": {
+      "x": 0.0,
+      "y": 172.5,
+      "zoom": 3.911,
+      "easing": "easeInOutCubic"
+     },
+     "subject": "woman"
+    }
+   ],
    "characters": [
     {
      "id": "c01b04-c0-woman",
@@ -734,6 +1037,58 @@
        "ease": 8
       },
       {
+       "frame": 663,
+       "mouth": "A"
+      },
+      {
+       "frame": 666,
+       "mouth": "E"
+      },
+      {
+       "frame": 668,
+       "mouth": "B"
+      },
+      {
+       "frame": 671,
+       "mouth": "B"
+      },
+      {
+       "frame": 674,
+       "mouth": "C"
+      },
+      {
+       "frame": 676,
+       "mouth": "B"
+      },
+      {
+       "frame": 679,
+       "mouth": "D"
+      },
+      {
+       "frame": 682,
+       "mouth": "B"
+      },
+      {
+       "frame": 685,
+       "mouth": "A"
+      },
+      {
+       "frame": 688,
+       "mouth": "C"
+      },
+      {
+       "frame": 692,
+       "mouth": "E"
+      },
+      {
+       "frame": 695,
+       "mouth": "G"
+      },
+      {
+       "frame": 697,
+       "mouth": "B"
+      },
+      {
        "frame": 698,
        "pose": {
         "arm_left": 0.0,
@@ -751,6 +1106,38 @@
        "ease": 8
       },
       {
+       "frame": 701,
+       "mouth": "H"
+      },
+      {
+       "frame": 704,
+       "mouth": "E"
+      },
+      {
+       "frame": 707,
+       "mouth": "B"
+      },
+      {
+       "frame": 709,
+       "mouth": "X"
+      },
+      {
+       "frame": 727,
+       "mouth": "A"
+      },
+      {
+       "frame": 727,
+       "mouth": "C"
+      },
+      {
+       "frame": 730,
+       "mouth": "B"
+      },
+      {
+       "frame": 733,
+       "mouth": "F"
+      },
+      {
        "frame": 734,
        "pose": {
         "arm_left": 153.8,
@@ -762,11 +1149,84 @@
        "ease": 8
       },
       {
-       "frame": 762,
-       "ease": 20,
+       "frame": 736,
+       "mouth": "A"
+      },
+      {
+       "frame": 739,
+       "mouth": "A"
+      },
+      {
+       "frame": 742,
+       "mouth": "C"
+      },
+      {
+       "frame": 745,
+       "mouth": "D"
+      },
+      {
+       "frame": 748,
+       "mouth": "E"
+      },
+      {
+       "frame": 751,
+       "mouth": "C"
+      },
+      {
+       "frame": 753,
+       "ease": 10,
        "pose": {
-        "head": 3.1,
-        "torso": 1.2
+        "arm_left": 35.9,
+        "forearm_left": -20.5,
+        "arm_right": -61.5,
+        "forearm_right": -30.8
+       }
+      },
+      {
+       "frame": 755,
+       "mouth": "B"
+      },
+      {
+       "frame": 758,
+       "mouth": "B"
+      },
+      {
+       "frame": 761,
+       "mouth": "E"
+      },
+      {
+       "frame": 765,
+       "mouth": "B"
+      },
+      {
+       "frame": 768,
+       "mouth": "B"
+      },
+      {
+       "frame": 771,
+       "mouth": "F"
+      },
+      {
+       "frame": 774,
+       "mouth": "E"
+      },
+      {
+       "frame": 777,
+       "mouth": "B"
+      },
+      {
+       "frame": 781,
+       "mouth": "X"
+      },
+      {
+       "frame": 787,
+       "ease": 10,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
        }
       },
       {

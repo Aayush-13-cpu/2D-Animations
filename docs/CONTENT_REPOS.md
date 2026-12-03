@@ -23,7 +23,9 @@ touches them. One command makes the next long video and Short for every channel:
 `art missing for: …`. Acts the engine performs: walk, run, climb (`to` = height), fly, drift, glide, roll, raise,
 reach, bless, lower, stand, kneel, bow, sit, lie, collapse, rock, dance, whirl, sink, grow, appear, vanish, breathe,
 flicker. Narration verbs (knelt, wept, said, pointed…) add gestures by themselves; quoted speech lip-syncs on the
-speaker, so name the speaker in the sentence ("Jesus said: …") or the line before.
+speaker in that character's own voice, so name the speaker in the sentence ("Jesus said: …", "… asked Peter.")
+or the line before. Speech the engine hears: quote marks, a colon after a speech verb (said, asked, taught,
+saying…), King James *thou/thee/ye* lines, and "I …, he says." A colon after anything else stays narration.
 
 **Lore.** A legend video = a `Videos` row with `method = legend` + its `Scenes` rows + one `Shorts` row. Per scene the
 engine reads `narration` (spoken, word for word), `visual` (staging: place, light, who and what is in the shot),

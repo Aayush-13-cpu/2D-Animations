@@ -6,23 +6,23 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c01b01",
    "start": 0.0,
-   "end": 9.09,
+   "end": 9.1,
    "say": "London. February, eighteen thirty eight. Late at night, someone rings the bell at a quiet house in Old Ford.",
+   "id": "c01b01",
    "place": "garden/night",
    "cast": [],
    "props": [],
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
+   "shot": "medium",
+   "why": "woman acts: on the action",
    "subject": "woman",
+   "start": 9.1,
+   "end": 15.73,
+   "say": "An eighteen year old girl named Jane Alsop opens the door.",
    "id": "c02b01",
-   "start": 9.09,
-   "end": 19.27,
-   "say": "An eighteen year old girl named Jane Alsop opens the door. A man in a long cloak is standing in the dark.",
    "place": "town/night",
    "cast": [
     "jane",
@@ -35,26 +35,89 @@
    "transition": "dip"
   },
   {
-   "shot": "pan",
-   "why": "no one in shot: travel across the scenery",
-   "subject": null,
-   "id": "c02b02",
-   "start": 19.27,
-   "end": 26.95,
-   "say": "I am a policeman, he says. For God's sake, bring me a light. We have caught Spring-heeled Jack, here in the lane.",
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 15.73,
+   "end": 19.27,
+   "say": "A man in a long cloak is standing in the dark.",
+   "id": "c02b01.2",
    "place": "town/night",
-   "cast": [],
-   "props": [],
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "close",
+   "why": "jack speaks: on the speaker",
+   "subject": "jack",
+   "start": 19.27,
+   "end": 21.3,
+   "say": "I am a policeman, he says.",
+   "id": "c02b02",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 21.3,
+   "end": 23.43,
+   "say": "For God's sake, bring me a light.",
+   "id": "c02b02.2",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
    "transition": "cut"
   },
   {
    "shot": "full",
-   "why": "the people in the scene, held still",
-   "subject": "jane",
+   "why": "jack acts: on the action (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 23.43,
+   "end": 26.93,
+   "say": "We have caught Spring-heeled Jack, here in the lane.",
+   "id": "c02b02.3",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "insert",
+   "why": "the words name the candle: cut in on it",
+   "subject": "candle",
+   "start": 26.93,
+   "end": 28.97,
+   "say": "She hurries back with a candle.",
    "id": "c02b03",
-   "start": 26.95,
-   "end": 33.01,
-   "say": "She hurries back with a candle. And the moment she hands it to him, he throws off his cloak.",
    "place": "town/night",
    "cast": [
     "jane",
@@ -66,13 +129,61 @@
    "transition": "cut"
   },
   {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jane",
+   "start": 28.97,
+   "end": 33.0,
+   "say": "And the moment she hands it to him, he throws off his cloak.",
+   "id": "c02b03.2",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "woman"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 33.0,
+   "end": 36.33,
+   "say": "For almost seventy years, this thing haunted England.",
+   "id": "c02b04",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "jack acts: on the action (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 36.33,
+   "end": 41.1,
+   "say": "It leapt over walls no man could climb. Soldiers shot at it.",
+   "id": "c02b04.2",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
    "shot": "push",
    "why": "emotional beat on jack: move in on the word",
    "subject": "jack",
-   "id": "c02b04",
-   "start": 33.01,
+   "start": 41.1,
    "end": 43.23,
-   "say": "For almost seventy years, this thing haunted England. It leapt over walls no man could climb. Soldiers shot at it. It laughed and vanished.",
+   "say": "It laughed and vanished.",
+   "id": "c02b04.3",
    "place": "town/night",
    "cast": [
     "jack"
@@ -84,10 +195,40 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "herojack",
-   "id": "c02b05",
    "start": 43.23,
+   "end": 45.87,
+   "say": "And then something even stranger happened.",
+   "id": "c02b05",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "herojack",
+   "start": 45.87,
+   "end": 48.07,
+   "say": "The monster became a hero.",
+   "id": "c02b05.2",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "herojack",
+   "start": 48.07,
    "end": 51.23,
-   "say": "And then something even stranger happened. The monster became a hero. This is the true story of Spring-heeled Jack.",
+   "say": "This is the true story of Spring-heeled Jack.",
+   "id": "c02b05.3",
    "place": "town/night",
    "cast": [
     "herojack"
@@ -99,10 +240,10 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c03b01",
    "start": 51.23,
-   "end": 61.71,
+   "end": 61.7,
    "say": "It started in the autumn of eighteen thirty seven, in the villages on the edge of London. Barnes. Clapham. Peckham.",
+   "id": "c03b01",
    "place": "hills/dusk",
    "cast": [],
    "props": [],
@@ -112,10 +253,10 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "jack",
+   "start": 61.7,
+   "end": 68.43,
+   "say": "People reported a strange figure on the commons at night. Tall. Thin. Wrapped in a cloak.",
    "id": "c03b02",
-   "start": 61.71,
-   "end": 71.5,
-   "say": "People reported a strange figure on the commons at night. Tall. Thin. Wrapped in a cloak. And able to clear a hedge in a single bound.",
    "place": "hills/night",
    "cast": [
     "jack"
@@ -126,13 +267,46 @@
    "transition": "cut"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 68.43,
+   "end": 71.5,
+   "say": "And able to clear a hedge in a single bound.",
+   "id": "c03b02.2",
+   "place": "hills/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "lamp"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "woman acts: on the action",
    "subject": "woman",
-   "id": "c03b03",
    "start": 71.5,
+   "end": 79.33,
+   "say": "According to later accounts, a servant girl named Mary Stevens was crossing Barnes Common when it sprang at her from the dark,",
+   "id": "c03b03",
+   "place": "hills/night",
+   "cast": [
+    "jack",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 79.33,
    "end": 84.5,
-   "say": "According to later accounts, a servant girl named Mary Stevens was crossing Barnes Common when it sprang at her from the dark, grabbed her with cold, clawed hands, and tore at her clothes.",
+   "say": "grabbed her with cold, clawed hands, and tore at her clothes.",
+   "id": "c03b03.2",
    "place": "hills/night",
    "cast": [
     "jack",
@@ -145,10 +319,10 @@
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c03b04",
    "start": 84.5,
-   "end": 92.69,
+   "end": 92.7,
    "say": "Her screams brought people running. By the time they arrived, the attacker was gone. He had not run. He had jumped.",
+   "id": "c03b04",
    "place": "hills/night",
    "cast": [],
    "props": [
@@ -160,10 +334,10 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c03b05",
-   "start": 92.69,
+   "start": 92.7,
    "end": 98.9,
    "say": "The newspapers gave him a name. Because of the impossible leaps, he became Spring-heeled Jack.",
+   "id": "c03b05",
    "place": "town/day",
    "cast": [],
    "props": [],
@@ -173,10 +347,10 @@
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c04b01",
    "start": 98.9,
-   "end": 111.68,
+   "end": 111.67,
    "say": "On the ninth of January eighteen thirty eight, the Lord Mayor of London, Sir John Cowan, stood up at the Mansion House and read out an anonymous letter.",
+   "id": "c04b01",
    "place": "town/night",
    "cast": [],
    "props": [],
@@ -186,10 +360,25 @@
    "shot": "drift-in",
    "why": "no one in shot, after a pan: ease in on the scenery",
    "subject": null,
-   "id": "c04b02",
-   "start": 111.68,
-   "end": 127.71,
+   "start": 111.67,
+   "end": 127.7,
    "say": "The writer, a resident of Peckham, claimed that a group of wealthy young gentlemen had made a bet: one of them would roam the villages around London in disguise, as a ghost, a bear, or a devil, and terrify the people living there.",
+   "id": "c04b02",
+   "place": "town/night",
+   "cast": [],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "drift-out",
+   "why": "no one in shot, after a drift-in: ease back from the scenery",
+   "subject": null,
+   "start": 127.7,
+   "end": 132.9,
+   "say": "The Mayor thought it sounded exaggerated. Then the letters started arriving.",
+   "id": "c04b03",
    "place": "town/night",
    "cast": [],
    "props": [
@@ -201,23 +390,10 @@
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c04b03",
-   "start": 127.71,
-   "end": 132.91,
-   "say": "The Mayor thought it sounded exaggerated. Then the letters started arriving.",
-   "place": "town/night",
-   "cast": [],
-   "props": [],
-   "transition": "cut"
-  },
-  {
-   "shot": "drift-in",
-   "why": "no one in shot, after a pan: ease in on the scenery",
-   "subject": null,
-   "id": "c04b04",
-   "start": 132.91,
+   "start": 132.9,
    "end": 142.07,
    "say": "Dozens of them. Women frightened into fits. Servants too scared to walk home. Whole neighbourhoods locking their doors at sunset.",
+   "id": "c04b04",
    "place": "town/night",
    "cast": [],
    "props": [
@@ -230,10 +406,44 @@
    "shot": "tracking",
    "why": "man walks: follow the move",
    "subject": "man",
-   "id": "c04b05",
    "start": 142.07,
+   "end": 146.37,
+   "say": "Men formed patrols and went hunting with lanterns and clubs.",
+   "id": "c04b05",
+   "place": "town/night",
+   "cast": [
+    "man"
+   ],
+   "props": [
+    "lamp"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "man",
+   "start": 146.37,
+   "end": 151.7,
+   "say": "According to legend, even the Duke of Wellington, the hero of Waterloo,",
+   "id": "c04b05.2",
+   "place": "town/night",
+   "cast": [
+    "man"
+   ],
+   "props": [
+    "lamp"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "man",
+   "start": 151.7,
    "end": 155.47,
-   "say": "Men formed patrols and went hunting with lanterns and clubs. According to legend, even the Duke of Wellington, the hero of Waterloo, then in his late sixties, rode out armed to look for him.",
+   "say": "then in his late sixties, rode out armed to look for him.",
+   "id": "c04b05.3",
    "place": "town/night",
    "cast": [
     "man"
@@ -247,10 +457,10 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c05b01",
    "start": 155.47,
-   "end": 167.56,
+   "end": 167.57,
    "say": "Six weeks later came the most famous attack of all. The one that opened this video. Jane Alsop, at her father's house in Bearbinder Lane.",
+   "id": "c05b01",
    "place": "town/night",
    "cast": [],
    "props": [
@@ -263,16 +473,17 @@
    "shot": "tracking",
    "why": "jack walks: follow the move",
    "subject": "jack",
+   "start": 167.57,
+   "end": 173.23,
+   "say": "When the cloak came off, she later told the court, she saw a hideous figure. A large helmet.",
    "id": "c05b02",
-   "start": 167.56,
-   "end": 179.62,
-   "say": "When the cloak came off, she later told the court, she saw a hideous figure. A large helmet. A tight suit that looked like white oilskin. And eyes like red balls of fire.",
    "place": "town/night",
    "cast": [
     "jack"
    ],
    "props": [
-    "candle"
+    "candle",
+    "blue_fire"
    ],
    "transition": "cut"
   },
@@ -280,27 +491,82 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "jack",
-   "id": "c05b03",
-   "start": 179.62,
+   "start": 173.23,
+   "end": 176.57,
+   "say": "A tight suit that looked like white oilskin.",
+   "id": "c05b02.2",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "candle",
+    "blue_fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "insert",
+   "why": "the words name the blue_fire: cut in on it",
+   "subject": "blue_fire",
+   "start": 176.57,
+   "end": 179.63,
+   "say": "And eyes like red balls of fire.",
+   "id": "c05b02.3",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "candle",
+    "blue_fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 179.63,
    "end": 185.0,
    "say": "Then, she said, he vomited a mass of blue and white flame into her face.",
+   "id": "c05b03",
    "place": "town/day",
    "cast": [
     "jack",
     "jane",
     "woman"
    ],
+   "props": [
+    "blue_fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jane acts: on the action",
+   "subject": "jane",
+   "start": 185.0,
+   "end": 190.17,
+   "say": "He grabbed her by the neck and tore at her dress with claws she said felt like metal.",
+   "id": "c05b04",
+   "place": "town/day",
+   "cast": [
+    "jane",
+    "jack",
+    "woman"
+   ],
    "props": [],
    "transition": "cut"
   },
   {
-   "shot": "tracking",
-   "why": "jane walks: follow the move",
+   "shot": "full",
+   "why": "jane acts: on the action (size changed: no jump cut)",
    "subject": "jane",
-   "id": "c05b04",
-   "start": 185.0,
-   "end": 193.24,
-   "say": "He grabbed her by the neck and tore at her dress with claws she said felt like metal. She broke free and ran for the house.",
+   "start": 190.17,
+   "end": 193.23,
+   "say": "She broke free and ran for the house.",
+   "id": "c05b04.2",
    "place": "town/day",
    "cast": [
     "jane",
@@ -314,10 +580,42 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "woman",
+   "start": 193.23,
+   "end": 195.33,
+   "say": "He caught her again on the steps.",
    "id": "c05b05",
-   "start": 193.24,
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "woman acts: on the action",
+   "subject": "woman",
+   "start": 195.33,
+   "end": 198.23,
+   "say": "Her sister screamed from an upstairs window,",
+   "id": "c05b05.2",
+   "place": "town/night",
+   "cast": [
+    "jane",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jane acts: on the action",
+   "subject": "jane",
+   "start": 198.23,
    "end": 202.43,
-   "say": "He caught her again on the steps. Her sister screamed from an upstairs window, and the family dragged Jane inside and slammed the door.",
+   "say": "and the family dragged Jane inside and slammed the door.",
+   "id": "c05b05.3",
    "place": "town/night",
    "cast": [
     "jane",
@@ -330,10 +628,10 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": "jack",
-   "id": "c05b06",
    "start": 202.43,
    "end": 208.73,
    "say": "Through the window, they watched the figure stand there, for a moment, in the dark. Then he was gone.",
+   "id": "c05b06",
    "place": "garden/night",
    "cast": [
     "jack"
@@ -345,10 +643,42 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "jane",
-   "id": "c05b07",
    "start": 208.73,
-   "end": 221.44,
-   "say": "On the second of March, The Times reported the case. A man was arrested, but Jane insisted her attacker had breathed fire. No ordinary man could do that. He was never convicted.",
+   "end": 212.33,
+   "say": "On the second of March, The Times reported the case.",
+   "id": "c05b07",
+   "place": "town/day",
+   "cast": [
+    "jane",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jane acts: on the action",
+   "subject": "jane",
+   "start": 212.33,
+   "end": 217.5,
+   "say": "A man was arrested, but Jane insisted her attacker had breathed fire.",
+   "id": "c05b07.2",
+   "place": "town/day",
+   "cast": [
+    "jane",
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jane",
+   "start": 217.5,
+   "end": 221.43,
+   "say": "No ordinary man could do that. He was never convicted.",
+   "id": "c05b07.3",
    "place": "town/day",
    "cast": [
     "jane",
@@ -361,23 +691,23 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c06b01",
-   "start": 221.44,
-   "end": 233.39,
+   "start": 221.43,
+   "end": 233.4,
    "say": "Days later, a few miles away in Limehouse, an eighteen year old named Lucy Scales was walking home with her sister after visiting their brother.",
+   "id": "c06b01",
    "place": "sea/night",
    "cast": [],
    "props": [],
    "transition": "dip"
   },
   {
-   "shot": "full",
-   "why": "the people in the scene, held still",
+   "shot": "medium",
+   "why": "jack acts: on the action",
    "subject": "jack",
+   "start": 233.4,
+   "end": 237.43,
+   "say": "As they passed a narrow passage called Green Dragon Alley,",
    "id": "c06b02",
-   "start": 233.39,
-   "end": 240.97,
-   "say": "As they passed a narrow passage called Green Dragon Alley, a tall figure in a cloak stepped out of the shadows.",
    "place": "town/night",
    "cast": [
     "jack"
@@ -388,13 +718,60 @@
    "transition": "cut"
   },
   {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 237.43,
+   "end": 240.97,
+   "say": "a tall figure in a cloak stepped out of the shadows.",
+   "id": "c06b02.2",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "lamp"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still",
+   "subject": "woman",
+   "start": 240.97,
+   "end": 244.43,
+   "say": "He spurted a blue flame straight into Lucy's face.",
+   "id": "c06b03",
+   "place": "town/day",
+   "cast": [
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "woman acts: on the action (size changed: no jump cut)",
+   "subject": "woman",
+   "start": 244.43,
+   "end": 246.97,
+   "say": "She collapsed into violent fits.",
+   "id": "c06b03.2",
+   "place": "town/day",
+   "cast": [
+    "woman"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
    "shot": "tracking",
    "why": "woman walks: follow the move",
    "subject": "woman",
-   "id": "c06b03",
-   "start": 240.97,
-   "end": 251.34,
-   "say": "He spurted a blue flame straight into Lucy's face. She collapsed into violent fits. When her sister looked up, the figure had walked calmly away.",
+   "start": 246.97,
+   "end": 251.33,
+   "say": "When her sister looked up, the figure had walked calmly away.",
+   "id": "c06b03.3",
    "place": "town/day",
    "cast": [
     "woman"
@@ -406,10 +783,10 @@
    "shot": "drift-in",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c06b04",
-   "start": 251.34,
-   "end": 259.89,
+   "start": 251.33,
+   "end": 259.9,
    "say": "Two young women. Two attacks. The same impossible details. Fire from the mouth. Claws. A cloak. London was terrified.",
+   "id": "c06b04",
    "place": "town/night",
    "cast": [],
    "props": [
@@ -421,23 +798,25 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c07b01",
-   "start": 259.89,
-   "end": 267.94,
+   "start": 259.9,
+   "end": 267.93,
    "say": "So who was Spring-heeled Jack? Remember the letter about rich young gentlemen and a bet.",
+   "id": "c07b01",
    "place": "town/night",
    "cast": [],
-   "props": [],
+   "props": [
+    "lamp"
+   ],
    "transition": "dip"
   },
   {
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c07b02",
-   "start": 267.94,
-   "end": 280.42,
+   "start": 267.93,
+   "end": 280.43,
    "say": "Rumour pointed at one man in particular. Henry Beresford, the Marquess of Waterford. A wild young aristocrat famous for drunken pranks, brawls, and cruel jokes.",
+   "id": "c07b02",
    "place": "town/night",
    "cast": [],
    "props": [],
@@ -447,23 +826,74 @@
    "shot": "drift-in",
    "why": "no one in shot, after a pan: ease in on the scenery",
    "subject": null,
-   "id": "c07b03",
-   "start": 280.42,
+   "start": 280.43,
    "end": 291.77,
    "say": "Legend says that in eighteen thirty seven he and his friends painted a town red, literally, which many people believe gave us the expression paint the town red.",
+   "id": "c07b03",
    "place": "town/night",
    "cast": [],
    "props": [],
    "transition": "cut"
   },
   {
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 291.77,
+   "end": 294.63,
+   "say": "Was he Spring-heeled Jack? It was never proven.",
+   "id": "c07b04",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "tree"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "jack",
-   "id": "c07b04",
-   "start": 291.77,
-   "end": 303.68,
-   "say": "Was he Spring-heeled Jack? It was never proven. And there is one problem. The sightings did not stop when he married and settled down. They did not even stop when he died.",
+   "start": 294.63,
+   "end": 297.13,
+   "say": "And there is one problem.",
+   "id": "c07b04.2",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "tree"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 297.13,
+   "end": 300.97,
+   "say": "The sightings did not stop when he married and settled down.",
+   "id": "c07b04.3",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "tree"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "jack acts: on the action (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 300.97,
+   "end": 303.67,
+   "say": "They did not even stop when he died.",
+   "id": "c07b04.4",
    "place": "town/night",
    "cast": [
     "jack"
@@ -477,10 +907,10 @@
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c07b05",
-   "start": 303.68,
-   "end": 312.75,
+   "start": 303.67,
+   "end": 312.73,
    "say": "Others blamed copycats, pranksters in masks, or plain mass panic. And some people simply believed it was the Devil himself.",
+   "id": "c07b05",
    "place": "town/day",
    "cast": [],
    "props": [],
@@ -490,10 +920,10 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": "jack",
+   "start": 312.73,
+   "end": 321.67,
+   "say": "Over the next decades, reports came from all over England. Sheffield. Norfolk. The Midlands.",
    "id": "c08b01",
-   "start": 312.75,
-   "end": 326.66,
-   "say": "Over the next decades, reports came from all over England. Sheffield. Norfolk. The Midlands. Always the same story: a figure who leapt over walls and vanished.",
    "place": "town/night",
    "cast": [
     "jack"
@@ -505,10 +935,70 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "jack",
+   "start": 321.67,
+   "end": 326.67,
+   "say": "Always the same story: a figure who leapt over walls and vanished.",
+   "id": "c08b01.2",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 326.67,
+   "end": 328.73,
+   "say": "In August eighteen seventy seven,",
    "id": "c08b02",
-   "start": 326.66,
-   "end": 341.66,
-   "say": "In August eighteen seventy seven, it was reported at the army camp at Aldershot. Sentries on night duty said a figure sprang out of the dark, leapt over them, and slapped their faces with a cold, clammy hand.",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 328.73,
+   "end": 332.33,
+   "say": "it was reported at the army camp at Aldershot.",
+   "id": "c08b02.2",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 332.33,
+   "end": 337.57,
+   "say": "Sentries on night duty said a figure sprang out of the dark, leapt over them,",
+   "id": "c08b02.3",
+   "place": "town/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 337.57,
+   "end": 341.67,
+   "say": "and slapped their faces with a cold, clammy hand.",
+   "id": "c08b02.4",
    "place": "town/night",
    "cast": [
     "jack"
@@ -520,10 +1010,61 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": "jack",
+   "start": 341.67,
+   "end": 345.17,
+   "say": "According to the stories, the soldiers opened fire.",
    "id": "c08b03",
-   "start": 341.66,
-   "end": 350.02,
-   "say": "According to the stories, the soldiers opened fire. The figure did not fall. It simply bounded away into the night.",
+   "place": "hills/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "blue_fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 345.17,
+   "end": 347.1,
+   "say": "The figure did not fall.",
+   "id": "c08b03.2",
+   "place": "hills/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "blue_fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 347.1,
+   "end": 350.03,
+   "say": "It simply bounded away into the night.",
+   "id": "c08b03.3",
+   "place": "hills/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [
+    "blue_fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 350.03,
+   "end": 353.27,
+   "say": "The army never caught anyone. And by then,",
+   "id": "c08b04",
    "place": "hills/night",
    "cast": [
     "jack"
@@ -532,15 +1073,32 @@
    "transition": "cut"
   },
   {
-   "shot": "pan",
-   "why": "no one in shot: travel across the scenery",
-   "subject": null,
-   "id": "c08b04",
-   "start": 350.02,
-   "end": 360.09,
-   "say": "The army never caught anyone. And by then, Spring-heeled Jack had already escaped into another world entirely. The world of the penny dreadfuls.",
-   "place": "town/night",
-   "cast": [],
+   "shot": "medium",
+   "why": "jack acts: on the action",
+   "subject": "jack",
+   "start": 353.27,
+   "end": 357.93,
+   "say": "Spring-heeled Jack had already escaped into another world entirely.",
+   "id": "c08b04.2",
+   "place": "hills/night",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 357.93,
+   "end": 360.1,
+   "say": "The world of the penny dreadfuls.",
+   "id": "c08b04.3",
+   "place": "hills/night",
+   "cast": [
+    "jack"
+   ],
    "props": [],
    "transition": "cut"
   },
@@ -548,10 +1106,10 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": null,
-   "id": "c09b01",
-   "start": 360.09,
+   "start": 360.1,
    "end": 374.43,
    "say": "Penny dreadfuls were cheap illustrated serials sold to working boys for a penny an issue. Murder, ghosts, highwaymen. They were the comic books of the Victorian age.",
+   "id": "c09b01",
    "place": "town/night",
    "cast": [],
    "props": [
@@ -563,10 +1121,10 @@
    "shot": "drift-in",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c09b02",
    "start": 374.43,
-   "end": 383.61,
+   "end": 383.63,
    "say": "And from the eighteen sixties onward, Spring-heeled Jack became one of their stars. But the writers did something nobody expected.",
+   "id": "c09b02",
    "place": "town/night",
    "cast": [],
    "props": [
@@ -578,10 +1136,25 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "herojack",
+   "start": 383.63,
+   "end": 385.47,
+   "say": "They made him the good guy.",
    "id": "c09b03",
-   "start": 383.61,
-   "end": 397.5,
-   "say": "They made him the good guy. In the later serials, Jack is a wronged young aristocrat who puts on a devil costume and spring-loaded boots, and hunts down criminals who are too rich or too powerful for the law.",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "herojack",
+   "start": 385.47,
+   "end": 392.13,
+   "say": "In the later serials, Jack is a wronged young aristocrat who puts on a devil costume and spring-loaded boots,",
+   "id": "c09b03.2",
    "place": "town/night",
    "cast": [
     "herojack"
@@ -593,10 +1166,25 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "herojack",
+   "start": 392.13,
+   "end": 397.53,
+   "say": "and hunts down criminals who are too rich or too powerful for the law.",
+   "id": "c09b03.3",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "herojack",
+   "start": 397.53,
+   "end": 399.73,
+   "say": "He rescues women in danger.",
    "id": "c09b04",
-   "start": 397.5,
-   "end": 405.26,
-   "say": "He rescues women in danger. He terrifies corrupt men. He leaps across the rooftops of London at night.",
    "place": "town/night",
    "cast": [
     "herojack"
@@ -608,10 +1196,85 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "herojack",
+   "start": 399.73,
+   "end": 402.0,
+   "say": "He terrifies corrupt men.",
+   "id": "c09b04.2",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "herojack acts: on the action",
+   "subject": "herojack",
+   "start": 402.0,
+   "end": 405.3,
+   "say": "He leaps across the rooftops of London at night.",
+   "id": "c09b04.3",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "herojack",
+   "start": 405.3,
+   "end": 409.33,
+   "say": "A secret identity. A costume. Gadgets.",
    "id": "c09b05",
-   "start": 405.26,
-   "end": 418.92,
-   "say": "A secret identity. A costume. Gadgets. A mission to punish the wicked. Some historians call him one of the earliest superheroes, decades before the first comic book ever existed.",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "herojack",
+   "start": 409.33,
+   "end": 411.63,
+   "say": "A mission to punish the wicked.",
+   "id": "c09b05.2",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "herojack",
+   "start": 411.63,
+   "end": 414.47,
+   "say": "Some historians call him one of the earliest superheroes,",
+   "id": "c09b05.3",
+   "place": "town/night",
+   "cast": [
+    "herojack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "herojack",
+   "start": 414.47,
+   "end": 418.93,
+   "say": "decades before the first comic book ever existed.",
+   "id": "c09b05.4",
    "place": "town/night",
    "cast": [
     "herojack"
@@ -623,10 +1286,10 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": "jack",
+   "start": 418.93,
+   "end": 423.77,
+   "say": "Most books say the last sighting came in nineteen oh four,",
    "id": "c10b01",
-   "start": 418.92,
-   "end": 435.43,
-   "say": "Most books say the last sighting came in nineteen oh four, in Everton, Liverpool. Crowds said they watched a figure leap up and down William Henry Street, clearing whole houses, before he vanished for good.",
    "place": "town/dusk",
    "cast": [
     "jack"
@@ -635,13 +1298,43 @@
    "transition": "dip"
   },
   {
+   "shot": "tracking",
+   "why": "jack walks: follow the move",
+   "subject": "jack",
+   "start": 423.77,
+   "end": 426.9,
+   "say": "in Everton, Liverpool.",
+   "id": "c10b01.2",
+   "place": "town/dusk",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 426.9,
+   "end": 435.47,
+   "say": "Crowds said they watched a figure leap up and down William Henry Street, clearing whole houses, before he vanished for good.",
+   "id": "c10b01.3",
+   "place": "town/dusk",
+   "cast": [
+    "jack"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
    "shot": "drift-in",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c10b02",
-   "start": 435.43,
-   "end": 442.39,
+   "start": 435.47,
+   "end": 442.4,
    "say": "After that, nothing. Spring-heeled Jack was never caught, never unmasked, and never explained.",
+   "id": "c10b02",
    "place": "town/night",
    "cast": [],
    "props": [
@@ -650,13 +1343,13 @@
    "transition": "cut"
   },
   {
-   "shot": "push",
-   "why": "emotional beat on jack: move in on the word",
+   "shot": "full",
+   "why": "the people in the scene, held still",
    "subject": "jack",
+   "start": 442.4,
+   "end": 444.87,
+   "say": "Maybe he was a cruel aristocrat.",
    "id": "c10b03",
-   "start": 442.39,
-   "end": 457.22,
-   "say": "Maybe he was a cruel aristocrat. Maybe a dozen copycats. Maybe a story that grew every time it was told. But the strangest part is that a terrified city slowly turned its nightmare into a hero.",
    "place": "town/night",
    "cast": [
     "jack",
@@ -669,16 +1362,117 @@
    "transition": "cut"
   },
   {
-   "shot": "pan",
-   "why": "no one in shot: travel across the scenery",
-   "subject": null,
-   "id": "c10b04",
-   "start": 457.22,
-   "end": 466.97,
-   "say": "If you like true stories like this, the forgotten legends that came before the comics, subscribe. The next one is waiting.",
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 444.87,
+   "end": 447.07,
+   "say": "Maybe a dozen copycats.",
+   "id": "c10b03.2",
    "place": "town/night",
-   "cast": [],
-   "props": [],
+   "cast": [
+    "jack",
+    "herojack"
+   ],
+   "props": [
+    "lamp",
+    "fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "jack acts: on the action (size changed: no jump cut)",
+   "subject": "jack",
+   "start": 447.07,
+   "end": 450.63,
+   "say": "Maybe a story that grew every time it was told.",
+   "id": "c10b03.3",
+   "place": "town/night",
+   "cast": [
+    "jack",
+    "herojack"
+   ],
+   "props": [
+    "lamp",
+    "fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "push",
+   "why": "emotional beat on jack: move in on the word",
+   "subject": "jack",
+   "start": 450.63,
+   "end": 457.23,
+   "say": "But the strangest part is that a terrified city slowly turned its nightmare into a hero.",
+   "id": "c10b03.4",
+   "place": "town/night",
+   "cast": [
+    "jack",
+    "herojack"
+   ],
+   "props": [
+    "lamp",
+    "fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 457.23,
+   "end": 459.43,
+   "say": "If you like true stories like this,",
+   "id": "c10b04",
+   "place": "town/night",
+   "cast": [
+    "jack",
+    "herojack"
+   ],
+   "props": [
+    "lamp",
+    "fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "tracking",
+   "why": "jack walks: follow the move",
+   "subject": "jack",
+   "start": 459.43,
+   "end": 464.1,
+   "say": "the forgotten legends that came before the comics, subscribe.",
+   "id": "c10b04.2",
+   "place": "town/night",
+   "cast": [
+    "jack",
+    "herojack"
+   ],
+   "props": [
+    "lamp",
+    "fire"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "jack",
+   "start": 464.1,
+   "end": 467.0,
+   "say": "The next one is waiting.",
+   "id": "c10b04.3",
+   "place": "town/night",
+   "cast": [
+    "jack",
+    "herojack"
+   ],
+   "props": [
+    "lamp",
+    "fire"
+   ],
    "transition": "cut"
   }
  ]

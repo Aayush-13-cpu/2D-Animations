@@ -6,10 +6,48 @@
    "shot": "establishing",
    "why": "new place: show where we are",
    "subject": "rabbi",
-   "id": "c01b01",
    "start": 0.0,
+   "end": 3.17,
+   "say": "There was one rule.",
+   "id": "c01b01",
+   "place": "town/night",
+   "cast": [
+    "rabbi",
+    "golem"
+   ],
+   "props": [
+    "candle",
+    "scroll"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "insert",
+   "why": "the words name the scroll: cut in on it",
+   "subject": "scroll",
+   "start": 3.17,
+   "end": 9.17,
+   "say": "Every Friday, before the Sabbath began, the rabbi took the scroll out of the golem's mouth,",
+   "id": "c01b01.2",
+   "place": "town/night",
+   "cast": [
+    "rabbi",
+    "golem"
+   ],
+   "props": [
+    "candle",
+    "scroll"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "rabbi",
+   "start": 9.17,
    "end": 12.7,
-   "say": "There was one rule. Every Friday, before the Sabbath began, the rabbi took the scroll out of the golem's mouth, and it lay still until the holy day was over.",
+   "say": "and it lay still until the holy day was over.",
+   "id": "c01b01.3",
    "place": "town/night",
    "cast": [
     "rabbi",
@@ -25,23 +63,57 @@
    "shot": "pan",
    "why": "no one in shot: travel across the scenery",
    "subject": null,
-   "id": "c01b02",
    "start": 12.7,
    "end": 15.13,
    "say": "Then one Friday, he forgot.",
+   "id": "c01b02",
    "place": "town/night",
    "cast": [],
    "props": [],
    "transition": "cut"
   },
   {
+   "shot": "medium",
+   "why": "rabbi acts: on the action",
+   "subject": "rabbi",
+   "start": 15.13,
+   "end": 19.1,
+   "say": "The rabbi was already in the synagogue, leading the prayers.",
+   "id": "c01b03",
+   "place": "town/night",
+   "cast": [
+    "rabbi"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "rabbi",
-   "id": "c01b03",
-   "start": 15.13,
-   "end": 24.69,
-   "say": "The rabbi was already in the synagogue, leading the prayers. Back at the house, the golem stood alone in the dark. And it started to move.",
+   "start": 19.1,
+   "end": 22.43,
+   "say": "Back at the house, the golem stood alone in the dark.",
+   "id": "c01b03.2",
+   "place": "town/night",
+   "cast": [
+    "rabbi"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "rabbi",
+   "start": 22.43,
+   "end": 24.7,
+   "say": "And it started to move.",
+   "id": "c01b03.3",
    "place": "town/night",
    "cast": [
     "rabbi"
@@ -55,10 +127,40 @@
    "shot": "full",
    "why": "the people in the scene, held still",
    "subject": "golem",
+   "start": 24.7,
+   "end": 28.03,
+   "say": "It ripped the door off its hinges. It smashed furniture,",
    "id": "c01b04",
-   "start": 24.69,
+   "place": "town/night",
+   "cast": [
+    "golem"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "the people in the scene, held still (size changed: no jump cut)",
+   "subject": "golem",
+   "start": 28.03,
+   "end": 31.63,
+   "say": "uprooted trees, threw carts into the walls.",
+   "id": "c01b04.2",
+   "place": "town/night",
+   "cast": [
+    "golem"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "golem",
+   "start": 31.63,
    "end": 34.03,
-   "say": "It ripped the door off its hinges. It smashed furniture, uprooted trees, threw carts into the walls. People fled from the streets.",
+   "say": "People fled from the streets.",
+   "id": "c01b04.3",
    "place": "town/night",
    "cast": [
     "golem"
@@ -70,10 +172,27 @@
    "shot": "tracking",
    "why": "man walks: follow the move",
    "subject": "man",
-   "id": "c01b05",
    "start": 34.03,
-   "end": 38.92,
-   "say": "Someone ran into the synagogue, screaming. The golem has gone mad.",
+   "end": 36.73,
+   "say": "Someone ran into the synagogue, screaming.",
+   "id": "c01b05",
+   "place": "town/night",
+   "cast": [
+    "man"
+   ],
+   "props": [
+    "candle"
+   ],
+   "transition": "cut"
+  },
+  {
+   "shot": "full",
+   "why": "the people in the scene, held still",
+   "subject": "man",
+   "start": 36.73,
+   "end": 38.93,
+   "say": "The golem has gone mad.",
+   "id": "c01b05.2",
    "place": "town/night",
    "cast": [
     "man"
@@ -87,10 +206,26 @@
    "shot": "tracking",
    "why": "rabbi walks: follow the move",
    "subject": "rabbi",
+   "start": 38.93,
+   "end": 41.57,
+   "say": "The rabbi ran out into the street.",
    "id": "c01b06",
-   "start": 38.92,
-   "end": 46.71,
-   "say": "The rabbi ran out into the street. The giant turned toward him, towering over the old man.",
+   "place": "town/night",
+   "cast": [
+    "rabbi",
+    "golem"
+   ],
+   "props": [],
+   "transition": "cut"
+  },
+  {
+   "shot": "medium",
+   "why": "golem acts: on the action",
+   "subject": "golem",
+   "start": 41.57,
+   "end": 46.7,
+   "say": "The giant turned toward him, towering over the old man.",
+   "id": "c01b06.2",
    "place": "town/night",
    "cast": [
     "rabbi",

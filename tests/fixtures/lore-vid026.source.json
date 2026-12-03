@@ -9,7 +9,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "Prague. A Friday evening, more than four hundred years ago. In the Jewish Town, the Sabbath is about to begin.",
+     "say": "Prague. A Friday evening, more than four hundred years ago.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -25,6 +25,25 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "In the Jewish Town, the Sabbath is about to begin.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -50,7 +69,7 @@
      ]
     },
     {
-     "say": "It smashes through the door. It tears through the streets. People run screaming. Only one man in Prague can stop it. The man who made it.",
+     "say": "It smashes through the door.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -67,7 +86,61 @@
      ]
     },
     {
-     "say": "This is the legend of the Golem of Prague. And at the end, I will tell you the strangest part. It is probably not four hundred years old at all.",
+     "say": "It tears through the streets. People run screaming.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Only one man in Prague can stop it.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The man who made it.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "This is the legend of the Golem of Prague.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -77,6 +150,32 @@
        "x": 960
       }
      ]
+    },
+    {
+     "say": "And at the end, I will tell you the strangest part.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "It is probably not four hundred years old at all.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -85,7 +184,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "The man at the centre of the story was real. Rabbi Judah Loew, known as the Maharal. A towering scholar of the sixteenth century, and the chief rabbi of Prague.",
+     "say": "The man at the centre of the story was real.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -107,7 +206,80 @@
      ]
     },
     {
-     "say": "He wrote books on philosophy, ethics and mysticism. In fifteen ninety two, he was even received by the Emperor, Rudolf the Second, a ruler obsessed with alchemy and the occult.",
+     "say": "Rabbi Judah Loew, known as the Maharal.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "A towering scholar of the sixteenth century, and the chief rabbi of Prague.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "He wrote books on philosophy, ethics and mysticism.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 700
+      },
+      {
+       "k": "man",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "In fifteen ninety two, he was even received by the Emperor, Rudolf the Second, a ruler obsessed with alchemy and the occult.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -126,10 +298,11 @@
        "x": 300,
        "s": 1.2
       }
-     ]
+     ],
+     "cont": true
     },
     {
-     "say": "But for the people of the Jewish Town, life was dangerous. They lived crowded behind walls, and they were often blamed when anything went wrong.",
+     "say": "But for the people of the Jewish Town, life was dangerous.",
      "land": "town",
      "sky": "dusk",
      "fx": [],
@@ -142,7 +315,21 @@
      ]
     },
     {
-     "say": "Again and again, they faced a vicious lie: false accusations of terrible crimes, spread to turn the city against them. One accusation could end in a riot.",
+     "say": "They lived crowded behind walls, and they were often blamed when anything went wrong.",
+     "land": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Again and again, they faced a vicious lie: false accusations of terrible crimes, spread to turn the city against them.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -160,7 +347,26 @@
      ]
     },
     {
-     "say": "According to the legend, the rabbi decided his people needed a protector. Not a soldier. Something no mob could hurt.",
+     "say": "One accusation could end in a riot.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "fire",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "According to the legend, the rabbi decided his people needed a protector. Not a soldier.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -170,6 +376,19 @@
        "x": 960
       }
      ]
+    },
+    {
+     "say": "Something no mob could hurt.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -206,7 +425,7 @@
      ]
     },
     {
-     "say": "In the dark, they dug up wet river clay and shaped it, with their bare hands, into the figure of a man. A giant. Lying on its back in the mud.",
+     "say": "In the dark, they dug up wet river clay and shaped it, with their bare hands, into the figure of a man. A giant.",
      "land": "river",
      "sky": "night",
      "fx": [],
@@ -230,6 +449,33 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "Lying on its back in the mud.",
+     "land": "river",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 600
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "man",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     },
     {
      "say": "They walked around it seven times, reciting secret combinations of letters from the holy books, the way the old mystical texts described.",
@@ -256,11 +502,16 @@
        "k": "lamp",
        "x": 300,
        "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
       }
      ]
     },
     {
-     "say": "The clay grew hot. It glowed like an oven. Steam rose from the body.",
+     "say": "The clay grew hot.",
      "land": "river",
      "sky": "night",
      "fx": [
@@ -274,7 +525,37 @@
      ]
     },
     {
-     "say": "Then the rabbi placed a small scroll in its mouth, written with the secret name of God. And the giant opened its eyes.",
+     "say": "It glowed like an oven.",
+     "land": "river",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Steam rose from the body.",
+     "land": "river",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Then the rabbi placed a small scroll in its mouth, written with the secret name of God.",
      "land": "river",
      "sky": "night",
      "fx": [],
@@ -296,7 +577,30 @@
      ]
     },
     {
-     "say": "In other versions, the word emet, Hebrew for truth, was carved into its forehead. Either way, the golem was alive.",
+     "say": "And the giant opened its eyes.",
+     "land": "river",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "rabbi",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "In other versions, the word emet, Hebrew for truth, was carved into its forehead.",
      "land": "river",
      "sky": "night",
      "fx": [],
@@ -318,7 +622,30 @@
      ]
     },
     {
-     "say": "It could not speak. It could not think for itself. But it was stronger than ten men, and it obeyed every command. The rabbi dressed it as a servant and called it Yossele.",
+     "say": "Either way, the golem was alive.",
+     "land": "river",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "man",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "It could not speak.",
      "land": "town",
      "sky": "day",
      "fx": [],
@@ -333,6 +660,60 @@
        "flip": true
       }
      ]
+    },
+    {
+     "say": "It could not think for itself.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "rabbi",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "But it was stronger than ten men, and it obeyed every command.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "rabbi",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The rabbi dressed it as a servant and called it Yossele.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "rabbi",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -341,19 +722,42 @@
    "ref": "",
    "beats": [
     {
-     "say": "By day, Yossele chopped wood and carried water. By night, the rabbi sent him out to walk the streets of the Jewish Town.",
+     "say": "By day, Yossele chopped wood and carried water.",
      "land": "town",
      "sky": "day",
      "fx": [],
      "cast": [
       {
        "k": "golem",
-       "x": 960
+       "x": 700
+      },
+      {
+       "k": "child",
+       "x": 1220,
+       "flip": true
       }
      ]
     },
     {
-     "say": "In the most famous version of the tale, he caught men sneaking in after dark to plant false evidence, and dragged them straight to the authorities. The lie collapsed. The town was saved.",
+     "say": "By night, the rabbi sent him out to walk the streets of the Jewish Town.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "child",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "In the most famous version of the tale, he caught men sneaking in after dark to plant false evidence, and dragged them straight to the authorities. The lie collapsed.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -365,7 +769,20 @@
      ]
     },
     {
-     "say": "The people of the Jewish Town slept a little easier. Somewhere out in the dark, the clay giant was watching over them.",
+     "say": "The town was saved.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The people of the Jewish Town slept a little easier.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -382,7 +799,25 @@
      ]
     },
     {
-     "say": "But the golem was getting bigger. Every day, the story says, it grew a little taller. And a little harder to control.",
+     "say": "Somewhere out in the dark, the clay giant was watching over them.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "But the golem was getting bigger.",
      "land": "town",
      "sky": "day",
      "fx": [],
@@ -397,6 +832,42 @@
        "flip": true
       }
      ]
+    },
+    {
+     "say": "Every day, the story says, it grew a little taller.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "rabbi",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And a little harder to control.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "golem",
+       "x": 700
+      },
+      {
+       "k": "rabbi",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -405,7 +876,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "There was one rule. Every Friday, before the Sabbath began, the rabbi took the scroll out of the golem's mouth, and it lay still until the holy day was over.",
+     "say": "There was one rule.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -430,6 +901,34 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "Every Friday, before the Sabbath began, the rabbi took the scroll out of the golem's mouth, and it lay still until the holy day was over.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 700
+      },
+      {
+       "k": "golem",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     },
     {
      "say": "Then one Friday, he forgot.",
@@ -459,7 +958,7 @@
      ]
     },
     {
-     "say": "The rabbi was already in the synagogue, leading the prayers. Back at the house, the golem stood alone in the dark. And it started to move.",
+     "say": "The rabbi was already in the synagogue, leading the prayers.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -476,7 +975,43 @@
      ]
     },
     {
-     "say": "It ripped the door off its hinges. It smashed furniture, uprooted trees, threw carts into the walls. People fled from the streets.",
+     "say": "Back at the house, the golem stood alone in the dark.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And it started to move.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "It ripped the door off its hinges.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -493,7 +1028,43 @@
      ]
     },
     {
-     "say": "Someone ran into the synagogue, screaming. The golem has gone mad.",
+     "say": "It smashed furniture, uprooted trees, threw carts into the walls.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "People fled from the streets.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Someone ran into the synagogue, screaming.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -515,7 +1086,30 @@
      ]
     },
     {
-     "say": "The rabbi ran out into the street. The giant turned toward him, towering over the old man.",
+     "say": "The golem has gone mad.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The rabbi ran out into the street.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -532,7 +1126,25 @@
      ]
     },
     {
-     "say": "He reached up, and pulled the scroll from its mouth. In the versions with the word on its forehead, he rubbed out the first letter, and emet, truth, became met. Dead.",
+     "say": "The giant turned toward him, towering over the old man.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 700
+      },
+      {
+       "k": "golem",
+       "x": 1220,
+       "flip": true
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "He reached up, and pulled the scroll from its mouth.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -552,6 +1164,29 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "In the versions with the word on its forehead, he rubbed out the first letter, and emet, truth, became met. Dead.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 700
+      },
+      {
+       "k": "golem",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     },
     {
      "say": "The golem froze. Then it crumbled into a heap of clay at his feet.",
@@ -584,7 +1219,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "The rabbi did not destroy the clay. The story says he carried it up into the attic of the Old-New Synagogue, one of the oldest synagogues in Europe, and forbade anyone to go up there ever again.",
+     "say": "The rabbi did not destroy the clay.",
      "land": "town",
      "sky": "night",
      "fx": [
@@ -593,13 +1228,43 @@
      "cast": []
     },
     {
-     "say": "That building is real. It still stands in Prague today. And on its outside wall, there really is a ladder leading up to a small door, high above the street.",
+     "say": "The story says he carried it up into the attic of the Old-New Synagogue, one of the oldest synagogues in Europe, and forbade anyone to go up there ever again.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [],
+     "cont": true
+    },
+    {
+     "say": "That building is real.",
      "land": "town",
      "sky": "night",
      "fx": [
       "mist"
      ],
      "cast": []
+    },
+    {
+     "say": "It still stands in Prague today.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [],
+     "cont": true
+    },
+    {
+     "say": "And on its outside wall, there really is a ladder leading up to a small door, high above the street.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [],
+     "cont": true
     },
     {
      "say": "For generations, people whispered that the golem was still up there, waiting under a pile of old prayer books, for the day someone would bring it back.",
@@ -631,6 +1296,11 @@
        "k": "lamp",
        "x": 300,
        "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
       }
      ]
     }
@@ -641,7 +1311,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "Now the strangest part. Rabbi Loew wrote many books. So did his students. Not one of them ever mentions a golem.",
+     "say": "Now the strangest part.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -664,7 +1334,79 @@
      ]
     },
     {
-     "say": "Historians think the story was attached to him much later, between the late sixteen hundreds and the eighteen hundreds. In eighteen thirty eight, a journalist named Franz Klutschak published one of the first golem stories about the rabbi in a popular magazine.",
+     "say": "Rabbi Loew wrote many books.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "So did his students.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Not one of them ever mentions a golem.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Historians think the story was attached to him much later, between the late sixteen hundreds and the eighteen hundreds.",
      "land": "town",
      "sky": "day",
      "fx": [],
@@ -676,7 +1418,20 @@
      ]
     },
     {
-     "say": "And many of the details people know today, the false accusations, the giant guardian, come from a book published in nineteen oh nine by Yudl Rosenberg, who presented it as an old manuscript. Researchers believe he wrote it himself.",
+     "say": "In eighteen thirty eight, a journalist named Franz Klutschak published one of the first golem stories about the rabbi in a popular magazine.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And many of the details people know today, the false accusations, the giant guardian, come from a book published in nineteen oh nine by Yudl Rosenberg, who presented it as an old manuscript.",
      "land": "town",
      "sky": "day",
      "fx": [],
@@ -703,7 +1458,35 @@
      ]
     },
     {
-     "say": "But the idea itself is truly ancient. The Talmud already tells of a sage who created an artificial man, and medieval mystics wrote instructions for bringing clay to life. The golem is old. Its Prague address is new.",
+     "say": "Researchers believe he wrote it himself.",
+     "land": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "But the idea itself is truly ancient.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -728,6 +1511,90 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "The Talmud already tells of a sage who created an artificial man, and medieval mystics wrote instructions for bringing clay to life.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "The golem is old.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Its Prague address is new.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      },
+      {
+       "k": "table",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     }
    ]
   },
@@ -736,7 +1603,7 @@
    "ref": "",
    "beats": [
     {
-     "say": "And the story kept growing. In nineteen twenty, a German silent film turned the golem into a movie monster, years before the most famous Frankenstein film.",
+     "say": "And the story kept growing.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -753,7 +1620,25 @@
      ]
     },
     {
-     "say": "A powerful being, created to protect people, who becomes too strong to control. A gentle giant made of stone or clay, fighting for the weak. If that sounds familiar, it is because the comics never stopped telling this story.",
+     "say": "In nineteen twenty, a German silent film turned the golem into a movie monster, years before the most famous Frankenstein film.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "man",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "A powerful being, created to protect people, who becomes too strong to control.",
      "land": "town",
      "sky": "night",
      "fx": [
@@ -772,7 +1657,47 @@
      ]
     },
     {
-     "say": "And maybe that is the real lesson of the golem. Make something powerful enough to save you, and one day you may have to find the courage to stop it.",
+     "say": "A gentle giant made of stone or clay, fighting for the weak.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "If that sounds familiar, it is because the comics never stopped telling this story.",
+     "land": "town",
+     "sky": "night",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "And maybe that is the real lesson of the golem.",
      "land": "town",
      "sky": "dawn",
      "fx": [],
@@ -789,7 +1714,25 @@
      ]
     },
     {
-     "say": "If you love the forgotten legends behind the comics, subscribe. The next one is waiting.",
+     "say": "Make something powerful enough to save you, and one day you may have to find the courage to stop it.",
+     "land": "town",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "If you love the forgotten legends behind the comics, subscribe.",
      "land": "town",
      "sky": "dawn",
      "fx": [],
@@ -804,6 +1747,24 @@
        "s": 1.2
       }
      ]
+    },
+    {
+     "say": "The next one is waiting.",
+     "land": "town",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
     }
    ]
   }
