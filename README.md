@@ -41,13 +41,40 @@ To redo only the picture after changing the engine or art, run **2 - Render Vide
   like *knelt, prayed, wept, laughed, pointed, said* make the character the sentence is about do it on that word,
   quoted lines lip-sync on the speaker, and everyone keeps small idle movements. It also adds chapter title cards
   and captions (the script's own words, timed by Whisper).
+- It also **directs** each beat (`plan_shot`): a new place opens on a wide establishing shot with a slow pull-back,
+  a walk is followed by a tracking shot, quoted speech holds a medium on the speaker (the one lip-synced), an
+  emotional word (*wept, afraid, suddenly…*) starts a push-in on that word, everything else is a still full shot.
+  The plan is written to `videos/<id>/storyboard.json` (shot, why, subject, narration, cast, transition) for review.
+- Characters perform to a **profile**: Jesus, the Master and elders gesture smaller and slower, a child bigger and
+  quicker, and every figure gets its own seeded variation, so no two move in lockstep.
+- The **look follows the channel** (`theme` in the manifest, from the content repo): `gospel` (serif titles, gold),
+  `zen` (serif, saffron, chapters dip through rice-paper white), `war` (the prototype).
 - **`engine/stage.html`** draws any frame on demand (`window.renderFrame(frame)`); open
   `engine/stage.html?video=<id>&frame=300` through `python3 -m http.server` to inspect a frame locally.
+
+## Motion (stage.html)
+
+Walks and runs are a procedural gait (legs, arm swing, body bob, lean into the move, strength following the actual
+speed); gestures use an anticipation-and-overshoot curve while legs and camera ease plainly; forearms and the head
+trail their parent joint by 2 frames (follow-through); blinks are irregular with occasional double blinks; pupils
+look where a figure walks or at the nearest other figure, with glances to camera; every figure has a contact shadow
+that stays on the ground and fades as it rises; the world layer casts a soft cut-paper shadow on the scenery.
+Captions light up each word as it is spoken. Everything is computed from the frame number (deterministic).
+
+## Quality loop
+
+1. `python engine/qa.py <id>`: flags figures sliding without walking, gestures in lockstep, repeated camera moves,
+   subjects out of frame, empty or dead shots, broken caption timing (ERROR fails the render).
+2. `python -m unittest discover tests`: regression tests on every committed video (both run in workflow 2 first).
+3. **2 - Render Video** with *preview* ticked: one frame per shot tiled into contact sheets + `storyboard.json`
+   (artifact `storyboard-<id>`, no audio needed). Then *test_mode* for 10 s of motion, then the full render.
 
 ## Art
 
 `assets/build_cutout.py` generates every character, prop and landscape (original designs in a flat
-construction-paper cutout style). Edit it and run `python3 assets/build_cutout.py`, then look at
+construction-paper cutout style, cel-shaded heads and robes, catchlights, blush). It also writes the character
+registry (`style_guide.json` → `cutout.characters`: version hash, palette, joints and pivots, expressions,
+mouths); a test fails if any character file drifts from it. Edit it and run `python3 assets/build_cutout.py`, then look at
 `assets/preview_assets.html`. Units match the content repos' paper engine (figure ~190 units tall at scale 1,
 ground at y=850), so their coordinates place this art directly. `adapt.py` stops with
 "art missing for: …" if a script uses something not drawn yet.

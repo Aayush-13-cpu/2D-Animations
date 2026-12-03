@@ -24,16 +24,25 @@ const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
 const OVERLAY_PROPS = new Set(["lower_third", "stamp_classified", "bar_chart", "campaign_map"]);  // screen-space, ignore camera
 const FACE = { neutral: ["neutral", "neutral"], angry: ["angry", "angry"], shocked: ["shocked", "worried"], worried: ["neutral", "worried"], calm: ["closed", "neutral"] };
 const JOINTS = ["torso", "head", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
-const POSE_EASE = 8, ENTER = 12, EXIT = 8, BLINK_PERIOD = 97, BLINK_LEN = 4;
-const DISPLAY = "'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif";
+const POSE_EASE = 8, ENTER = 12, EXIT = 8, DIP = 10;
+const LAG = { forearm_left: 2, forearm_right: 2, head: 2 };  // follow-through: these trail their parent joint (frames)
+const COND = "'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif";
+const SERIF = "'Liberation Serif', 'DejaVu Serif', serif";
 const BODY = "'DejaVu Sans', 'Liberation Sans', sans-serif";
-const TEXT_STYLES = {
-  title:    { size: 104, fill: "#EDE6D6", spacing: 4, max: 1500, family: DISPLAY },
-  subtitle: { size: 60,  fill: "#D9A441", spacing: 3, max: 1400, family: DISPLAY },
-  date:     { size: 120, fill: "#D9A441", spacing: 2, max: 520,  family: DISPLAY },
-  caption:  { size: 54,  fill: "#EDE6D6", spacing: 2, max: 1050, family: DISPLAY },
-  quote:    { size: 60,  fill: "#EDE6D6", spacing: 1, max: 1150, family: DISPLAY },
-  cc:       { size: 46,  fill: "#FFFDF6", spacing: 0, max: 1700, family: BODY },
+// Look of each channel: title font, text colours (fill/accent/cc), outline ink, title plate, chapter-dip colour, vignette.
+const THEMES = {
+  war:    { display: COND,  fill: "#EDE6D6", accent: "#D9A441", cc: "#FFFDF6", ink: "#0E1116", plate: "#12151C", dip: "#0E1116", vignette: ["#000000", 0.35], shadow: 0.28 },
+  gospel: { display: SERIF, fill: "#FFF6E2", accent: "#F2C14E", cc: "#FFFDF6", ink: "#2A1A0E", plate: "#2A1A0E", dip: "#1A120B", vignette: ["#2A1606", 0.38], shadow: 0.26 },
+  zen:    { display: SERIF, fill: "#FBF7EE", accent: "#F08A2E", cc: "#FFFDF6", ink: "#1E1A17", plate: "#1E1A17", dip: "#F4EEE2", vignette: ["#1E1A17", 0.3], shadow: 0.22 },
+};
+let TH = THEMES.war;
+const TEXT_STYLES = {  // fill names a theme colour
+  title:    { size: 104, fill: "fill",   spacing: 4, max: 1500, display: true },
+  subtitle: { size: 60,  fill: "accent", spacing: 3, max: 1400, display: true },
+  date:     { size: 120, fill: "accent", spacing: 2, max: 520,  display: true },
+  caption:  { size: 54,  fill: "fill",   spacing: 2, max: 1050, display: true },
+  quote:    { size: 60,  fill: "fill",   spacing: 1, max: 1150, display: true },
+  cc:       { size: 46,  fill: "cc",     spacing: 0, max: 1700, display: false },
 };
 // Sky gradient top/bottom, sun or moon, and the colour wash laid over the whole world for that light.
 const SKIES = {
@@ -49,11 +58,14 @@ const EASE = {
   easeOutCubic: t => 1 - Math.pow(1 - t, 3),
   easeOutBack: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
   spring: t => (t >= 1 ? 1 : 1 - Math.exp(-6 * t) * Math.cos(12 * t)),
+  // gestures: a little anticipation and a ~5% overshoot, so limbs land instead of stopping dead
+  gesture: t => { const c = 1.525; return t < 0.5 ? (4 * t * t * ((c + 1) * 2 * t - c)) / 2 : ((2 * t - 2) ** 2 * ((c + 1) * (2 * t - 2) + c) + 2) / 2; },
 };
 let W = 1920, H = 1080;  // output frame, set from the manifest (Shorts are 1080 wide)
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 1000; };
+const rand = (a, b) => ((Math.imul(a + 1, 2654435761) ^ Math.imul(b + 7, 40503)) >>> 0) % 10007 / 10007;  // deterministic 0..1
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1103515245 + 12345) >>> 0) / 4294967296); }
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
@@ -98,16 +110,16 @@ function animate(type, p) {
   return a;
 }
 // Value of one animated channel at frame f: each beat eases (over its own `ease` frames) from wherever the channel is.
-function track(beats, pick, initial, f) {
+function track(beats, pick, initial, f, ease = EASE.easeInOutCubic) {
   let from = initial, to = initial, t0 = -Infinity, len = POSE_EASE;
   for (const b of beats) {
     if (b.frame > f) break;
     const target = pick(b);
     if (target === undefined || target === null) continue;
-    from = lerp(from, to, EASE.easeInOutCubic(clamp01((b.frame - t0) / len)));
+    from = lerp(from, to, ease(clamp01((b.frame - t0) / len)));
     to = target; t0 = b.frame; len = Math.max(1, b.ease ?? POSE_EASE);
   }
-  return lerp(from, to, EASE.easeInOutCubic(clamp01((f - t0) / len)));
+  return lerp(from, to, ease(clamp01((f - t0) / len)));
 }
 function transformAt(d, base, f) {
   const tr = {};
@@ -127,7 +139,14 @@ function show(nodes, id) { for (const n of nodes) n.setAttribute("display", n.id
 function hide(g) { g.setAttribute("display", "none"); }
 
 // ---------- actors ----------
-async function buildCharacter(d, parent) {
+function blinkAt(f, seed) {  // irregular blinks, every 2-3.5 s, sometimes a double blink
+  const n = Math.floor((f + seed) / 80), o = (f + seed) % 80, r = rand(n, seed);
+  if (r < 0.15) return false;
+  const at = Math.floor(r * 60);
+  return (o >= at && o < at + 4) || (r > 0.82 && o >= at + 7 && o < at + 10);
+}
+async function buildCharacter(d, parent, scene) {
+  const shadow = d.shadow === false ? null : el("ellipse", { rx: 44, ry: 8, fill: "#000" }, parent);
   const g = el("g", {}, parent);
   const svg = await loadSvg(`characters/${d.asset}.svg`);
   g.append(svg);
@@ -137,6 +156,12 @@ async function buildCharacter(d, parent) {
     if (n) joints[j] = { n, pivot: n.getAttribute("data-pivot") };
   }
   const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
+  const pupils = [...svg.querySelectorAll(".pupil")];
+  // who to look at: the nearest other figure in the shot (screen direction), else straight ahead
+  const myX = d.rig.transform?.x ?? 0;
+  const others = scene.characters.filter(o => o !== d).map(o => o.rig?.transform?.x ?? 0);
+  const nearest = others.sort((a, b) => Math.abs(a - myX) - Math.abs(b - myX))[0];
+  const lookDir = nearest === undefined || Math.abs(nearest - myX) < 1 ? 0 : Math.sign(nearest - myX);
   const [rx, ry] = (svg.querySelector("#char_root")?.getAttribute("data-pivot") || "250 786").split(" ").map(Number);
   const ox = rx - svg.vb.x, oy = ry - svg.vb.y;
   (d.beats ||= []).sort((a, b) => a.frame - b.frame);
@@ -146,23 +171,48 @@ async function buildCharacter(d, parent) {
       const life = lifetime(d, s, f);
       if (!life || d.rig.visible === false) return hide(g);
       g.setAttribute("display", "inline");
-      const an = animate(d.animation, life.pIn), tr = transformAt(d, d.rig.transform || {}, f), flip = d.flip ? -1 : 1;
-      g.setAttribute("transform", `translate(${tr.x} ${tr.y + an.dy}) rotate(${tr.rotation}) scale(${flip * tr.scale * an.s * an.sx} ${tr.scale * an.s}) translate(${-ox} ${-oy})`);
+      const base = d.rig.transform || {};
+      const an = animate(d.animation, life.pIn), tr = transformAt(d, base, f), flip = d.flip ? -1 : 1;
+      // Gait: while a move marked walk/run is under way, legs and arms cycle in time, the body bobs and leans into
+      // the move. Stride strength follows the actual speed, so steps ease in and out with the move itself.
+      let gait = null;
+      for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) gait = b.gait ? b : null; }
+      let swing = 0, bob = 0, lean = 0, moveDir = 0;
+      if (gait) {
+        const run = gait.gait === "run", dx = tr.x - transformAt(d, base, f - 1).x;
+        const k = EASE.easeInOutCubic(clamp01(Math.abs(dx) / tr.scale / (run ? 1.6 : 0.7)));
+        const ph = ((f - gait.frame) / (run ? 12 : 18)) * 2 * Math.PI;
+        swing = (run ? 34 : 24) * k * Math.sin(ph);
+        bob = (run ? 9 : 5) * tr.scale * k * Math.abs(Math.sin(ph));
+        moveDir = Math.sign(dx); lean = (run ? 7 : 3) * k * moveDir;
+      }
+      g.setAttribute("transform", `translate(${tr.x} ${tr.y + an.dy - bob}) rotate(${tr.rotation + lean}) scale(${flip * tr.scale * an.s * an.sx} ${tr.scale * an.s}) translate(${-ox} ${-oy})`);
       g.setAttribute("opacity", an.o * life.pOut);
+      if (shadow) {  // contact shadow stays on the ground: shrinks at the top of each step, fades as the figure rises
+        const groundY = base.y ?? 0, lift = Math.max(0, groundY - tr.y) + bob, k = 1 / (1 + lift / (60 * tr.scale));
+        shadow.setAttribute("transform", `translate(${tr.x} ${Math.max(tr.y, groundY) + an.dy}) scale(${tr.scale * an.s * k})`);
+        shadow.setAttribute("opacity", (TH.shadow * an.o * life.pOut * k).toFixed(3));
+      }
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
       const torso = track(d.beats, b => b.pose?.torso, 0, f) + 0.6 * Math.sin((f / 90) * 2 * Math.PI + phase);
+      const cycle = { leg_left: swing, leg_right: -swing, arm_left: -0.6 * swing, arm_right: -0.6 * swing, head: -0.12 * swing };
       for (const [j, { n, pivot }] of Object.entries(joints)) {
         if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
-        let deg = track(d.beats, b => b.pose?.[j], 0, f);
+        const legs = j.startsWith("leg");
+        let deg = track(d.beats, b => b.pose?.[j], 0, f - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
         if (j === "head") {
           deg += 1.2 * Math.sin((f / 70) * 2 * Math.PI + phase * 1.3);
           n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
         } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
       }
+      // Eyes: look where they walk, else mostly at the nearest figure with glances to camera; saccades are instant.
+      const slot = Math.floor((f + phase) / 75), glance = rand(slot, phase + 3);
+      const look = moveDir || (glance < 0.3 ? 0 : glance > 0.9 ? -lookDir : lookDir);
+      for (const pp of pupils) pp.setAttribute("transform", `translate(${(3.5 * look * flip).toFixed(2)} ${glance > 0.95 ? -2 : 0})`);
       let expr = d.rig.expression || "neutral", mouth = "X";
       for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; }
       const [eyes, brows] = FACE[expr];
-      const blinking = (f + phase) % BLINK_PERIOD < BLINK_LEN;
+      const blinking = blinkAt(f, phase);
       show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`);
       show(groups.eyebrows, `eyebrows_${brows}`);
       show(groups.mouth, `mouth_${d.talking ? mouthAt(t) : mouth}`);
@@ -204,14 +254,18 @@ async function buildProp(d, parent) {
   };
 }
 function buildText(d, parent) {
-  const st = TEXT_STYLES[d.style];
+  const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   const g = el("g", {}, parent);
   const n = el("text", {
-    "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.family, "font-weight": 700,
-    "font-size": st.size, "letter-spacing": st.spacing, fill: st.fill, stroke: "#0E1116",
+    "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.display ? TH.display : BODY, "font-weight": 700,
+    "font-size": st.size, "letter-spacing": st.spacing, fill, stroke: TH.ink,
     "stroke-width": Math.round(st.size / 8), "stroke-linejoin": "round", "paint-order": "stroke",
   }, g);
-  n.textContent = d.text;
+  // karaoke: with per-word start frames, the word being spoken lights up in the theme accent
+  const words = d.words && d.words.length === d.text.split(" ").length
+    ? d.text.split(" ").map((w, k) => { const t = el("tspan", {}, n); t.textContent = (k ? " " : "") + w; return t; }) : null;
+  if (!words) n.textContent = d.text;
+  let lit = -2;
   return {
     g, fit() {  // shrink long lines to the style's max width (needs layout, so runs while visible)
       const len = n.getComputedTextLength();
@@ -219,7 +273,7 @@ function buildText(d, parent) {
       if (len > max) n.setAttribute("font-size", (st.size * max / len).toFixed(1));
       if (d.style === "title" || d.style === "subtitle") {
         const bb = n.getBBox();
-        g.insertBefore(el("rect", { x: bb.x - 28, y: bb.y - 8, width: bb.width + 56, height: bb.height + 16, rx: 14, fill: "#12151C", opacity: 0.55 }), n);
+        g.insertBefore(el("rect", { x: bb.x - 28, y: bb.y - 8, width: bb.width + 56, height: bb.height + 16, rx: 14, fill: TH.plate, opacity: 0.55 }), n);
       }
     },
     render(s, f) {
@@ -229,6 +283,11 @@ function buildText(d, parent) {
       const an = animate(d.animation, life.pIn);
       g.setAttribute("transform", `translate(${d.x} ${d.y + an.dy}) scale(${an.s * an.sx} ${an.s})`);
       g.setAttribute("opacity", an.o * life.pOut);
+      if (words) {
+        let k = -1;
+        while (k + 1 < words.length && d.words[k + 1] <= f) k++;
+        if (k !== lit) { words.forEach((t, j) => t.setAttribute("fill", j === k ? TH.accent : fill)); lit = k; }
+      }
     },
   };
 }
@@ -292,17 +351,23 @@ const FX_BUILDERS = {
 };
 
 // ---------- stage ----------
-let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, current = -1;
+let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, current = -1;
 async function init() {
   const video = PARAMS.get("video");
   if (!video || !/^[a-z0-9-]+$/.test(video)) throw new Error("open stage.html?video=<video-id>");
   M = JSON.parse(await getText(`../videos/${video}/manifest.json`));
   if (M.lipsync) CUES = JSON.parse(await getText("../" + M.lipsync)).mouthCues;
-  W = M.width; H = M.height;
+  W = M.width; H = M.height; TH = THEMES[M.theme || "war"];
   const stage = document.getElementById("stage");
   for (const [a, v] of [["width", W], ["height", H], ["viewBox", `0 0 ${W} ${H}`]]) stage.setAttribute(a, v);
   for (const n of [document.documentElement, document.body]) { n.style.width = `${W}px`; n.style.height = `${H}px`; }
   document.getElementById("base").setAttribute("width", W); document.getElementById("base").setAttribute("height", H);
+  const defs = el("defs", {}, stage);
+  // cut-paper depth: everything in the world layer casts a soft shadow onto the scenery behind it
+  el("feDropShadow", { dx: 0, dy: 4, stdDeviation: 2.5, "flood-color": "#000", "flood-opacity": 0.3 }, el("filter", { id: "paper", x: "-10%", y: "-10%", width: "120%", height: "130%" }, defs));
+  const vig = el("radialGradient", { id: "vignette", cx: 0.5, cy: 0.5, r: 0.75 }, defs);
+  el("stop", { offset: 0.55, "stop-color": TH.vignette[0], "stop-opacity": 0 }, vig);
+  el("stop", { offset: 1, "stop-color": TH.vignette[0], "stop-opacity": TH.vignette[1] }, vig);
   const world = el("g", {}, stage);
   const sets = [...new Set(M.scenes.map(s => s.background))];
   for (const [name, k] of PARALLAX) {
@@ -319,16 +384,19 @@ async function init() {
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
   TINT = el("rect", { width: W, height: H, opacity: 0 }, stage);  // light/mood wash over the world, under fx and text
-  const fxLayer = el("g", {}, stage), overlay = el("g", {}, stage);
+  el("rect", { width: W, height: H, fill: "url(#vignette)" }, stage);
+  const fxLayer = el("g", {}, stage);
+  DIPR = el("rect", { width: W, height: H, fill: TH.dip, opacity: 0 }, stage);  // chapter change: dip through the theme colour
+  const overlay = el("g", {}, stage);
   for (const s of M.scenes) {
-    const sc = { d: s, world: el("g", {}, near), fx: el("g", {}, fxLayer), overlay: el("g", {}, overlay), actors: [], texts: [], fxs: [] };
+    const sc = { d: s, world: el("g", { filter: "url(#paper)" }, near), fx: el("g", {}, fxLayer), overlay: el("g", {}, overlay), actors: [], texts: [], fxs: [] };
     // world draw order: explicit z (adapter: by y, farther first); default keeps props < extras < cast
     const isExtra = c => c.asset.includes("silhouette");
     const items = [
       ...s.props.filter(p => !OVERLAY_PROPS.has(p.asset)).map(d => ({ d, z: d.z ?? 0, prop: true })),
       ...s.characters.map(d => ({ d, z: d.z ?? (isExtra(d) ? 1 : 2), prop: false })),
     ].sort((a, b) => a.z - b.z);
-    for (const it of items) sc.actors.push(it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world));
+    for (const it of items) sc.actors.push(it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s));
     for (const p of s.props.filter(p => OVERLAY_PROPS.has(p.asset))) sc.actors.push(await buildProp(p, sc.overlay));
     for (const name of s.fx || []) sc.fxs.push(FX_BUILDERS[name](el("g", {}, sc.fx)));
     for (const t of s.text) sc.texts.push(buildText(t, sc.overlay));
@@ -352,12 +420,17 @@ function renderFrame(frameNumber, fps = 30) {
     current = i;
   }
   const c0 = s.camera, c1 = s.camera_end || s.camera;
-  const e = EASE[c1.easing || "easeInOutCubic"](clamp01((f - s.start_frame) / (s.end_frame - s.start_frame)));
+  const [ca, cb] = s.camera_frames || [s.start_frame, s.end_frame];
+  const e = EASE[c1.easing || "easeInOutCubic"](clamp01((f - ca) / Math.max(1, cb - ca)));
   const cam = { x: lerp(c0.x, c1.x, e), y: lerp(c0.y, c1.y, e), zoom: lerp(c0.zoom, c1.zoom, e) };
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   for (const a of sc.actors) a.render(s, f, t);
   for (const fx of sc.fxs) fx((f - s.start_frame) / M.fps);
   for (const a of sc.texts) a.render(s, f, t);
+  const next = SCENES[i + 1]?.d;
+  let dip = s.transition === "dip" ? 1 - (f - s.start_frame) / DIP : 0;
+  if (next?.transition === "dip") dip = Math.max(dip, 1 - (s.end_frame - 1 - f) / DIP);
+  DIPR.setAttribute("opacity", EASE.easeInOutCubic(clamp01(dip)).toFixed(3));
   return f;
 }
 window.renderFrame = renderFrame;

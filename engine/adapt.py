@@ -24,8 +24,14 @@ FRAMES = {"long": dict(W=1920, H=1080, GF=850, S0=1.5, CY=-20, CS=0.8, K=1.0, cc
 PEOPLE = {"jesus", "mary", "man", "woman", "elder", "child", "shepherd", "angel", "master", "monk", "seeker",
           "samurai", "nun", "nasruddin", "farmer", "dancer", "widow"}
 SIZES = {"child": 0.62, "master": 1.06, "jesus": 1.06}
+# performance: (gesture size, tempo) per character. Holy figures and elders move less and slower, a child bigger and
+# quicker; every instance also gets a seeded +-8% so two figures of one kind never gesture identically.
+PROFILE = {"jesus": (0.85, 1.5), "master": (0.75, 1.6), "angel": (0.9, 1.3), "elder": (0.85, 1.3), "monk": (0.8, 1.4),
+           "nun": (0.85, 1.3), "widow": (0.85, 1.3), "child": (1.15, 0.75), "nasruddin": (1.15, 0.9), "dancer": (1.1, 0.8)}
+GESTURE_JOINTS = {"arm_left", "forearm_left", "arm_right", "forearm_right", "head"}
 SKY_OBJECTS = {"star", "moon", "cloud", "dove", "birds", "eagle"}  # never framed by the camera
 FLICKER = {"lamp", "candle", "fire"}
+THEMES = {"life-of-jesus-video": "gospel", "osho-video": "zen"}  # content repo -> stage.html theme
 POSES = {
     "rest": {"arm_left": 0, "forearm_left": 0, "arm_right": 0, "forearm_right": 0, "head": 0},
     "raise": {"arm_left": 150, "forearm_left": 0, "arm_right": -150, "forearm_right": 0, "head": -3},
@@ -91,13 +97,14 @@ def act_beats(c: dict, kind: str, t0: float, t1: float, x: float, y: float, s: f
         dur = a.get("dur", 1.5 if do == "run" else 3.0)
         f = F(at)
         if do in ("walk", "run", "climb", "fly", "drift", "glide", "roll"):
-            tx, ty = to_world(a.get("to"), a.get("toy"))
+            tx, ty = to_world(None, a["to"]) if do == "climb" and "to" in a else to_world(a.get("to"), a.get("toy"))  # climb's "to" is a height
             tx, ty = x if tx is None else tx, y if ty is None else ty
-            tr = {"x": tx, "y": ty}
+            tr = {"y": ty} if do == "climb" else {"x": tx, "y": ty}
             if do == "roll":
                 tr["rotation"] = -math.degrees((tx - x) / (60 * s))
-            beats.append({"frame": f, "ease": F(dur), "transform": tr})
-            if do in ("walk", "run", "climb") and kind in PEOPLE:
+            gait = {"gait": do} if do in ("walk", "run") and kind in PEOPLE else {}  # stage.html cycles the legs
+            beats.append({"frame": f, "ease": F(dur), "transform": tr, **gait})
+            if do == "climb" and kind in PEOPLE:
                 k = 0
                 for g in range(f, F(at + dur), 8):  # waddle: legs and arms swing, body bobs, every 8 frames
                     sw = 18 if k % 2 else -18
@@ -164,10 +171,12 @@ def rest_arms(p: str) -> dict:
     return {"stand": POSES["rest"], "sit": POSES["sit_arms"], "kneel": POSES["pray"]}[p]
 
 
-def script_motion(people: list[dict], crowd: list[dict], words: list[dict], start_f: int, end_f: int) -> None:
+def script_motion(people: list[dict], crowd: list[dict], words: list[dict], start_f: int, end_f: int, carry: list[str] = ()) -> None:
     """Add gestures, expressions and lip movement driven by the narration, timed to the spoken words.
 
-    people: dicts with item (manifest character), kind, x, y (standing feet), s. Adds beats in place."""
+    people: dicts with item (manifest character), kind, x, y (standing feet), s. Adds beats in place.
+    carry: characters named in earlier beats, most recent last; "he"/"she" or an unattributed quote at the start of
+    this beat means the most recent of them who is in the shot."""
     if not people and not crowd:
         return
     main = next((p for p in people if p["kind"] not in HOLY), people[0] if people else None)
@@ -179,6 +188,8 @@ def script_motion(people: list[dict], crowd: list[dict], words: list[dict], star
         hit = next((p for p in people if p["kind"] == kind), None)
         if not hit and kind in ("man", "woman", "child"):  # "a man" may be any figure of that sex in the shot
             hit = next((p for p in people if (p["kind"] in FEMALE) == (kind == "woman") and p["kind"] not in HOLY), None)
+        if not hit and kind in HOLY:  # "the Master" / "the Lord" in a Jesus story is the holy figure in the shot
+            hit = next((p for p in people if p["kind"] in HOLY), None)
         return hit
 
     def add(p, f, **b):
@@ -200,6 +211,9 @@ def script_motion(people: list[dict], crowd: list[dict], words: list[dict], star
         legs = {"stand": LEGS_STAND, "sit": LEGS_SIT, "kneel": LEGS_KNEEL}[new]
         add(p, f, ease=12, pose={**legs, **rest_arms(new)}, transform={"y": p["y"] + SINK[new] * p["s"]})
 
+    first = next((h for k in reversed(carry) if (h := find(k)) and h != "crowd"), None)
+    if first and first != "crowd":
+        last["f" if first["kind"] in FEMALE else "m"] = first
     # who each word names (names and he/she), then the sentence subject = the first character a sentence names
     named = []
     for w in words:
@@ -226,7 +240,8 @@ def script_motion(people: list[dict], crowd: list[dict], words: list[dict], star
         q0 = min(q0, len(words) - 1)  # a beat may end on "said:" with the quote in the next beat
         before = [named[k] for k in range(q0) if sentence_of[k] == sentence_of[q0] and named[k] not in (None, "crowd")]
         after = [named[k] for k in range(q1 + 1, min(len(words), q1 + 6)) if named[k] not in (None, "crowd")]
-        return (before[-1] if before else after[0] if after else subject_of.get(sentence_of[q0])) or main
+        return (before[-1] if before else after[0] if after else subject_of.get(sentence_of[q0])) or \
+            first or main
 
     quote, spoken, stepped, q0, subject = False, [], set(), 0, main
     for i, w in enumerate(words):
@@ -287,11 +302,7 @@ def script_motion(people: list[dict], crowd: list[dict], words: list[dict], star
             stepped.add(id(who))
             dur = 40 if act == "step" else 24
             dx = (100 if act == "step" else 200) * who["s"] * (1 if who["x"] < 960 else -1)
-            add(who, f, ease=dur, transform={"x": who["x"] + dx})
-            for k, g in enumerate(range(f, f + dur, 8)):
-                sw = 18 if k % 2 else -18
-                add(who, g, pose={"leg_left": sw, "leg_right": -sw, "arm_left": -sw / 2, "arm_right": -sw / 2})
-            add(who, f + dur, pose={**LEGS_STAND, "arm_left": 0, "arm_right": 0})
+            add(who, f, ease=dur, transform={"x": who["x"] + dx}, gait="walk" if act == "step" else "run")
         elif act == "speak":
             transient(who, f, POSES["open"], 30)
 
@@ -324,7 +335,8 @@ def script_motion(people: list[dict], crowd: list[dict], words: list[dict], star
             c["beats"].append({"frame": g, "ease": 20, "pose": {"head": 4 if (n + k) % 2 else -4}})
 
 
-def build_cast(beat: dict, t0: float, t1: float, start_f: int, end_f: int, words: list[dict], sid: str, fr: dict):
+def build_cast(beat: dict, t0: float, t1: float, start_f: int, end_f: int, words: list[dict], sid: str, fr: dict,
+               carry: list[str] = ()):
     cast, characters, props, focus = beat.get("cast", []), [], [], []
     people, crowd = [], []
     K = fr["K"]
@@ -361,6 +373,8 @@ def build_cast(beat: dict, t0: float, t1: float, start_f: int, end_f: int, words
                 z += 2000
         beats, extra = act_beats(c, kind, t0, t1, x, y, s, to_world)
         item = {"id": f"{sid}-c{j}-{kind}", "asset": kind, "flip": bool(c.get("flip")), "z": z}
+        if kind == "angel" or z >= 2000:  # flying or perched: no shadow on the ground
+            item["shadow"] = False
         if "enter_frame" in extra:
             item["enter_frame"] = min(max(extra["enter_frame"], start_f), end_f)
             item["animation"] = "fade"
@@ -380,29 +394,109 @@ def build_cast(beat: dict, t0: float, t1: float, start_f: int, end_f: int, words
             props.append(item)
         if kind not in SKY_OBJECTS:
             focus += [x] + [b["transform"]["x"] for b in beats if "x" in b.get("transform", {})]
-    script_motion(people, crowd, words, start_f, end_f)
+    script_motion(people, crowd, words, start_f, end_f, carry)
     for c in characters:
         c["beats"].sort(key=lambda b: b["frame"])
+        if c["asset"] in PEOPLE:
+            amp, tempo = PROFILE.get(c["asset"], (1.0, 1.0))
+            amp *= 0.92 + 0.16 * (sum(map(ord, c["id"])) % 101) / 100
+            for b in c["beats"]:
+                if b.get("pose") and not b.get("gait"):
+                    b["pose"] = {j: round(v * amp, 1) if j in GESTURE_JOINTS else v for j, v in b["pose"].items()}
+                    b.setdefault("ease", max(4, round(8 * tempo)))
     focus += [b["transform"]["x"] for p in people for b in p["item"]["beats"] if "x" in b.get("transform", {})]
     return characters, props, focus
 
 
-def camera(focus: list[float], i: int, fr: dict) -> tuple[dict, dict]:
-    W, H, base = fr["W"], fr["H"], 1 / fr["K"]  # shorts: zoom 1/K shows exactly the paper frame's 1080 width
-    if focus:
-        lo, hi = min(focus), max(focus)
-        z = base if fr["K"] < 1 else max(1.0, min(1.45, 1920 / (hi - lo + 560)))
-        cx = (lo + hi) / 2 - 960
-    else:
-        z, cx = base, 0.0
-    z0, z1 = (z, z * 1.07) if i % 2 == 0 else (z * 1.07, z)  # alternate slow push-in / pull-out
+EMOTION = {"sad", "fear", "anger", "surprise", "joy"}
 
-    def clamp(zz: float) -> dict:
-        # keep the 2400x1080 backdrop covering the frame (margin absorbs rounding)
-        mx, my = max(0.0, 1200 - W / (2 * zz) - 0.5), max(0.0, 540 - H / (2 * zz) - 0.5)
-        return {"x": round(max(-mx, min(mx, cx)), 1), "y": round(max(-my, min(my, 150)), 1), "zoom": round(zz, 3),
-                "easing": "easeInOutCubic"}
-    return clamp(z0), clamp(z1)
+
+def plan_shot(chars: list, props: list, focus: list[float], said: list[dict], new_place: bool, prev: dict | None,
+              i: int, sf: int, ef: int, fr: dict) -> tuple[dict, dict, list | None, dict]:
+    """Pick a shot for the beat from what the narration does, and a camera move only when something motivates it.
+
+    establishing  new place: wide on everything, a slow pull-back reveal
+    tracking      someone walks: follow them for the length of the walk
+    push          an emotional/reveal word: push from full to medium on the subject, starting on that word
+    medium        quoted speech: hold on the speaker (and listener), a barely moving hold
+    full          otherwise: the people framed full-figure, static (stillness is a choice)
+    Returns camera, camera_end, camera_frames ([from, to] or None = whole shot) and storyboard notes."""
+    W, H, K = fr["W"], fr["H"], fr["K"]
+    base, zmax = 1 / K, (2.2 if K < 1 else 1.9) / K
+    people = [c for c in chars if c["asset"] in PEOPLE]
+    at = lambda c: (c["rig"]["transform"]["x"], c["rig"]["transform"]["y"], c["rig"]["transform"]["scale"])
+
+    def fit(group: list[tuple], fill: float, xs_extra=()) -> tuple[float, float, float]:
+        """zoom and centre so the group fills `fill` of the frame height and fits its width, feet ~78% down."""
+        xs = [g[0] for g in group] + list(xs_extra)
+        smax = max([g[2] for g in group] or [K * 1.5])
+        width = max(xs) - min(xs) + 220 * smax if xs else 2400
+        z = max(base, min(zmax, W * 0.85 / width, fill * H / (200 * smax)))
+        feet = max([g[1] for g in group] or [GF])
+        return z, (max(xs) + min(xs)) / 2 if xs else 960, feet - 0.28 * H / z
+
+    def cam(z: float, cx: float, cy: float) -> dict:  # keep the 2400x1080 backdrop covering the frame
+        mx, my = max(0.0, 1200 - W / (2 * z) - 0.5), max(0.0, 540 - H / (2 * z) - 0.5)
+        return {"x": round(max(-mx, min(mx, cx - 960)), 1), "y": round(max(-my, min(my, cy - 540)), 1),
+                "zoom": round(z, 3), "easing": "easeInOutCubic"}
+
+    lw = [re.sub(r"[^a-z]", "", w["word"].lower()) for w in said]
+    named = [NAMES[w] for w in lw if w in NAMES]
+    subject = next((c for k in named for c in people if c["asset"] == k), None) or \
+        next((c for c in people if c["asset"] not in HOLY), None) or \
+        next(iter(people), None)
+    emotion = next((F(w["start"]) for w, x in zip(said, lw) for rx, a in VERBS if a in EMOTION and rx.match(x)), None)
+    quoted = any(w["word"][:1] in "\"“" or w["word"].endswith(":") for w in said)
+    walk = next(((b["frame"], b["frame"] + (b.get("ease") or 8), c, b["transform"]["x"])
+                 for c in people for b in c["beats"] if b.get("gait") and "x" in (b.get("transform") or {})), None)
+    leads = [at(c) for c in people]
+    kind, frames, why = "full", None, "the people in the scene, held still"
+    if new_place and (not prev or prev["shot"] != "establishing"):
+        kind, why = "establishing", "new place: show where we are"
+    elif walk and walk[1] - walk[0] >= 12:
+        kind, why = "tracking", f"{walk[2]['asset']} walks: follow the move"
+    elif emotion is not None and subject and (not prev or prev["shot"] != "push") and ef - emotion > 20:
+        kind, why = "push", f"emotional beat on {subject['asset']}: move in on the word"
+    elif quoted and subject:
+        # the speaker is whoever script_motion lip-synced the quote onto
+        subject = max(people, key=lambda c: sum("mouth" in b for b in c["beats"]))
+        kind, why = "medium", f"{subject['asset']} speaks: hold on the speaker"
+
+    if kind == "establishing":
+        z, cx, cy = fit(leads, 0.3, focus)
+        c0, c1, frames = cam(z * 1.12, cx, cy), cam(z, cx, cy), [sf, min(ef, sf + 120)]
+    elif kind == "tracking":
+        f0, f1, mover, x1 = walk
+        x0, y0, s0 = at(mover)
+        z, _, cy = fit([(x0, y0, s0)], 0.42, [x1])
+        c0, c1, frames = cam(z, x0, cy), cam(z, x1, cy), [f0, f1]
+    elif kind == "push":
+        sx, sy, ss = at(subject)
+        z0, cx0, cy0 = fit(leads, 0.42)
+        z1, _, cy1 = fit([(sx, sy, ss)], 0.62)
+        c0, c1, frames = cam(z0, cx0, cy0), cam(max(z1, z0 * 1.15), sx, cy1), [max(sf, emotion - 6), min(ef, emotion + 75)]
+    elif kind == "medium":
+        sx, sy, ss = at(subject)
+        partner = min((at(c) for c in people if c is not subject),
+                      key=lambda p: abs(p[0] - sx), default=None)
+        z, cx, cy = fit([(sx, sy, ss)] + ([partner] if partner and abs(partner[0] - sx) < 500 * K else []), 0.55)
+        drift = (1 if i % 2 else -1) * 0.015 * W / z  # moving hold: alive, never a "move"
+        c0, c1 = cam(z, cx - drift, cy), cam(z * 1.02, cx + drift, cy)
+    elif leads:
+        z, cx, cy = fit(leads, 0.42)
+        c0 = c1 = cam(z, cx, cy)
+    else:  # scenery or objects only: move across them so the shot is not a still picture; alternate pan / push
+        z, cx, cy = fit([], 0.3, focus or [960])
+        z = max(z, base * 1.15)  # room to move inside the backdrop
+        if prev and prev["shot"] == "pan":
+            kind, why = "drift-in", "no one in shot, after a pan: ease in on the scenery"
+            c0, c1 = cam(z, cx, cy), cam(z * 1.12, cx, cy)
+        else:
+            kind, why = "pan", "no one in shot: travel across the scenery"
+            span = (1 if i % 2 else -1) * 0.06 * W / z
+            c0, c1 = cam(z, cx - span, cy), cam(z, cx + span, cy)
+    note = {"shot": kind, "why": why, "subject": subject["asset"] if subject else None}
+    return c0, c1, frames, note
 
 
 def align(say: str, heard: list[dict], t0: float, t1: float) -> list[dict]:
@@ -451,11 +545,13 @@ def captions(words: list[dict], t0: float, t1: float, fr: dict) -> list[dict]:
         nxt = F(blocks[k + 1][0]["start"]) if k + 1 < len(blocks) else end
         exit_ = min(max(F(b[-1]["end"] + 0.4), enter + 6), nxt, end)
         out.append({"text": " ".join(x["word"] for x in b), "x": fr["W"] / 2, "y": fr["cc_y"], "enter_frame": enter,
-                    "exit_frame": exit_, "style": "cc", "animation": "none"})
+                    "exit_frame": exit_, "style": "cc", "animation": "none",
+                    "words": [max(F(x["start"]) for x in b[:k + 1]) for k in range(len(b))]})  # never step backwards
     return out
 
 
-def build(video: str) -> dict:
+def build(video: str) -> tuple[dict, list[dict]]:
+    """(manifest, storyboard): the storyboard is one reviewable line of intent per shot."""
     vdir = ROOT / "videos" / video
     src = json.loads((vdir / "source.json").read_text(encoding="utf-8"))
     timing = json.loads((vdir / "beats.json").read_text(encoding="utf-8"))
@@ -472,7 +568,7 @@ def build(video: str) -> dict:
         starts.append(prev_end if bi == 0 else t["start"])
         prev_end = t["end"]
     starts[0] = 0.0
-    scenes = []
+    scenes, notes, carry = [], [], []
     for i, ((ci, bi, beat), t) in enumerate(zip(flat, spoken)):
         s0 = starts[i]
         s1 = starts[i + 1] if i + 1 < len(flat) else timing["duration"]
@@ -480,8 +576,16 @@ def build(video: str) -> dict:
         sid = f"c{ci + 1:02d}b{bi + 1:02d}"
         heard = [w for w in words if t["start"] - 0.3 <= w["start"] < t["end"] + 0.3]
         said = align(beat["say"], heard, t["start"], t["end"])
-        chars, props, focus = build_cast(beat, t["start"], s1, sf, ef, said, sid, fr)
-        cam0, cam1 = camera(focus, i, fr)
+        chars, props, focus = build_cast(beat, t["start"], s1, sf, ef, said, sid, fr, carry)
+        for x in (NAMES.get(re.sub(r"[^a-z]", "", w["word"].lower())) for w in said):
+            if x in PEOPLE:
+                carry = [k for k in carry if k != x] + [x]
+        new_place = i == 0 or bi == 0 or beat["land"] != flat[i - 1][2]["land"]
+        cam0, cam1, cam_frames, note = plan_shot(chars, props, focus, said, new_place, notes[-1] if notes else None, i, sf, ef, fr)
+        note.update(id=sid, start=round(s0, 2), end=round(s1, 2), say=beat["say"], place=f"{beat['land']}/{beat.get('sky') or '-'}",
+                    cast=[c["asset"] for c in chars if not c["asset"].startswith("crowd")], props=[p["asset"] for p in props],
+                    transition="dip" if bi == 0 and ci > 0 else "cut")
+        notes.append(note)
         texts = captions(said, s0, s1, fr)
         if bi == 0:
             ch = src["chapters"][ci]
@@ -491,17 +595,24 @@ def build(video: str) -> dict:
             texts.insert(0, {"text": title, "x": fr["W"] / 2, "y": fr["title_y"], "enter_frame": sf, "exit_frame": card_end, "style": "title", "animation": "slam" if sf else "none"})
             if sub:
                 texts.insert(1, {"text": sub, "x": fr["W"] / 2, "y": fr["title_y"] + 100, "enter_frame": sf, "exit_frame": card_end, "style": "subtitle", "animation": "fade" if sf else "none"})
+        if fr["K"] < 1:  # Shorts: keep the story title in the empty sky above the action (after the opening card)
+            hs = min(F(t["start"] + 0.8), ef) if ci == 0 and bi == 0 else sf
+            if hs < ef:
+                texts.append({"text": src["title"], "x": fr["W"] / 2, "y": 330, "enter_frame": hs, "exit_frame": ef,
+                              "style": "subtitle", "animation": "fade" if hs > sf else "none"})
         scenes.append({"id": sid, "start_frame": sf, "end_frame": ef, "background": beat["land"], "sky": beat.get("sky"),
-                       "fx": beat.get("fx", []), "camera": cam0, "camera_end": cam1, "characters": chars,
+                       "fx": beat.get("fx", []), "transition": "dip" if bi == 0 and ci > 0 else "cut", "shot": note["shot"], "camera": cam0, "camera_end": cam1,
+                       **({"camera_frames": cam_frames} if cam_frames else {}), "characters": chars,
                        "props": props, "text": texts})
-    return {"title": src["title"], "fps": FPS, "width": fr["W"], "height": fr["H"], "lipsync": None, "scenes": scenes}
+    theme = src.get("theme") or THEMES.get(src.get("channel", "").split("/")[-1], "gospel")
+    return {"title": src["title"], "theme": theme, "fps": FPS, "width": fr["W"], "height": fr["H"], "lipsync": None, "scenes": scenes}, notes
 
 
 def main() -> int:
     if len(sys.argv) != 2 or not re.fullmatch(r"[a-z0-9-]+", sys.argv[1]):
         print("usage: python engine/adapt.py <video_id>", file=sys.stderr)
         return 2
-    manifest = build(sys.argv[1])
+    manifest, storyboard = build(sys.argv[1])
     unknown = sorted({c["asset"] for s in manifest["scenes"] for c in s["characters"] if not (ROOT / f"assets/characters/{c['asset']}.svg").exists()}
                      | {p["asset"] for s in manifest["scenes"] for p in s["props"] if not (ROOT / f"assets/props/{p['asset']}.svg").exists()}
                      | {s["background"] for s in manifest["scenes"] if not (ROOT / f"assets/backgrounds/{s['background']}").is_dir()})
@@ -510,6 +621,8 @@ def main() -> int:
         return 1
     out = ROOT / "videos" / sys.argv[1] / "manifest.json"
     out.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    (out.parent / "storyboard.json").write_text(json.dumps({"title": manifest["title"], "theme": manifest["theme"], "shots": storyboard},
+                                                           indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     sc = manifest["scenes"]
     print(f"{out.relative_to(ROOT)}: {len(sc)} scenes, {sc[-1]['end_frame']} frames ({sc[-1]['end_frame'] / FPS / 60:.1f} min)")
     return 0

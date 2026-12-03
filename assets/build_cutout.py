@@ -8,8 +8,10 @@ construction-paper cutout style: big round heads, touching eyes, stubby bodies, 
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent
@@ -55,15 +57,23 @@ def svg(view_box: str, body: str, anchor: str | None = None, extra: str = "") ->
 
 
 # ---------------------------------------------------------------- characters
+def darken(hex_: str, k: float) -> str:
+    return "#" + "".join(f"{round(int(hex_[i:i + 2], 16) * (1 - k)):02x}" for i in (1, 3, 5))
+
+
+def pupil(px: float, py: float, pr: float) -> str:  # class="pupil": stage.html shifts these for eye direction
+    return (f'<g class="pupil"><circle cx="{px}" cy="{py}" r="{pr}" fill="{INK}" stroke="none"/>'
+            f'<circle cx="{px + pr * 0.35:.1f}" cy="{py - pr * 0.4:.1f}" r="{max(1.0, pr * 0.38):.1f}" fill="{WHITE}" stroke="none"/></g>')
+
+
 def face_groups() -> str:
-    eye = lambda cx, rx, ry, px, pr: (f'<ellipse cx="{cx}" cy="-142" rx="{rx}" ry="{ry}" fill="{WHITE}"/>'
-                                      f'<circle cx="{px}" cy="-141" r="{pr}" fill="{INK}" stroke="none"/>')
+    eye = lambda cx, rx, ry, px, pr: f'<ellipse cx="{cx}" cy="-142" rx="{rx}" ry="{ry}" fill="{WHITE}"/>' + pupil(px, -141, pr)
     eyes = {
-        "neutral": eye(-12, 12, 14, -8, 3.2) + eye(12, 12, 14, 8, 3.2),
-        "shocked": eye(-13, 13.5, 17, -12, 2) + eye(13, 13.5, 17, 12, 2),
+        "neutral": eye(-12, 12, 14, -9, 5) + eye(12, 12, 14, 9, 5),
+        "shocked": eye(-13, 13.5, 17, -12, 2.6) + eye(13, 13.5, 17, 12, 2.6),
         "angry": (f'<path d="M-24 -150 L0 -142 Q0 -128 -12 -128 Q-24 -128 -24 -140 Z" fill="{WHITE}"/>'
                   f'<path d="M24 -150 L0 -142 Q0 -128 12 -128 Q24 -128 24 -140 Z" fill="{WHITE}"/>'
-                  f'<circle cx="-8" cy="-137" r="3" fill="{INK}" stroke="none"/><circle cx="8" cy="-137" r="3" fill="{INK}" stroke="none"/>'),
+                  + pupil(-9, -137, 4) + pupil(9, -137, 4)),
         "closed": '<path d="M-22 -141 Q-12 -134 -2 -141" fill="none"/><path d="M2 -141 Q12 -134 22 -141" fill="none"/>',
     }
     brows = {
@@ -145,7 +155,11 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         top.append(f'<ellipse cx="0" cy="-196" rx="26" ry="7" fill="none" stroke="{PAL["gold"]}" stroke-width="5"/>'
                    f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q30 -166 0 -162 Q-30 -166 -46 -146 Z" fill="#e8c060"/>')
     hem = "-6" if length == "long" else "-26"
-    body = f'<path d="M-30 -98 Q0 -106 30 -98 L{44 if length == "long" else 38} {hem} Q0 {int(hem) + 8} -{44 if length == "long" else 38} {hem} Z" fill="{robe}"/>'
+    hx = 44 if length == "long" else 38
+    outline = f'M-30 -98 Q0 -106 30 -98 L{hx} {hem} Q0 {int(hem) + 8} -{hx} {hem} Z'
+    body = (f'<path d="{outline}" fill="{robe}"/>'
+            f'<path d="M12 -101 Q22 -101 30 -98 L{hx} {hem} Q{hx - 12} {int(hem) + 4} {hx - 20} {int(hem) + 5} Z" fill="{darken(robe, 0.14)}" stroke="none"/>'
+            f'<path d="{outline}" fill="none"/>')
     if kind in ("jesus", "master", "monk", "dancer"):
         body += f'<path d="M-18 -100 L-6 -104 L30 -14 L18 -8 Z" fill="{acc}"/>'
     elif kind in ("man", "child", "seeker", "samurai", "shepherd"):
@@ -160,10 +174,12 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
             f'<ellipse cx="-13" cy="-4" rx="11" ry="5" fill="{INK}"/></g>'
             f'<g id="leg_right" data-pivot="11 -34"><path d="M5 -36 L17 -36 L17 -6 L5 -6 Z" fill="{shade}"/>'
             f'<ellipse cx="13" cy="-4" rx="11" ry="5" fill="{INK}"/></g></g>')
-    torso = (f'<g id="torso" data-pivot="0 -30"><path d="M-8 -104 L8 -104 L8 -90 L-8 -90 Z" fill="{skin}"/>{body}{waist}'
+    torso = (f'<g id="torso" data-pivot="0 -30"><path d="M-8 -104 L8 -104 L8 -90 L-8 -90 Z" fill="{darken(skin, 0.18)}"/>{body}{waist}'
              f'{arm(-1)}{arm(1)}</g>')
     head = (f'<g id="head" data-pivot="0 -96">{"".join(back)}'
-            f'<ellipse cx="0" cy="-138" rx="46" ry="42" fill="{skin}"/>{beard}{"".join(top)}{face_groups()}</g>')
+            f'<ellipse cx="0" cy="-138" rx="46" ry="42" fill="{darken(skin, 0.13)}"/>'
+            f'<ellipse cx="-2.5" cy="-139.5" rx="42" ry="38" fill="{skin}" stroke="none"/>'
+            f'<g fill="#e8806e" opacity="0.4" stroke="none"><ellipse cx="-29" cy="-121" rx="8" ry="5"/><ellipse cx="29" cy="-121" rx="8" ry="5"/></g>{beard}{"".join(top)}{face_groups()}</g>')
     return svg("-130 -240 260 250",
                f'<g id="char_root" data-pivot="0 0" stroke="{INK}" stroke-width="{SW}" stroke-linecap="round" stroke-linejoin="round">'
                f'{legs}{torso}{head}</g>')
@@ -341,14 +357,26 @@ LANDS["forest"] = (
 )
 
 
+def registry_entry(art: str, colours: dict) -> dict:
+    """Model-sheet facts for one character, read back from its SVG: what every shot must keep the same."""
+    return {"version": hashlib.sha1(art.encode()).hexdigest()[:10], **colours,
+            "joints": dict(re.findall(r'id="(\w+)" data-pivot="([^"]+)"', art)),
+            "expressions": sorted(set(re.findall(r'id="eyes_(\w+)"', art))),
+            "mouths": sorted(set(re.findall(r'id="mouth_(\w)"', art)))}
+
+
 def main() -> None:
-    written = 0
+    written, registry = 0, {}
     for kind, (robe, shade, acc, skin, length) in PEOPLE.items():
-        (ASSETS / "characters" / f"{kind}.svg").write_text(character(kind, robe, shade, acc, skin, length))
+        art = character(kind, robe, shade, acc, skin, length)
+        (ASSETS / "characters" / f"{kind}.svg").write_text(art)
+        registry[kind] = registry_entry(art, {"robe": robe, "shade": shade, "accent": acc, "skin": skin, "length": length})
         written += 1
     for i, (base, robe, shade) in enumerate(CROWD, 1):
         _, _, acc, skin, length = PEOPLE[base]
-        (ASSETS / "characters" / f"crowd_{i}.svg").write_text(character(base, robe, shade, acc, skin, length))
+        art = character(base, robe, shade, acc, skin, length)
+        (ASSETS / "characters" / f"crowd_{i}.svg").write_text(art)
+        registry[f"crowd_{i}"] = registry_entry(art, {"base": base, "robe": robe, "shade": shade, "skin": skin})
         written += 1
     for name, (vb, body, anchor) in PROPS.items():
         (ASSETS / "props" / f"{name}.svg").write_text(svg(vb, body, anchor))
@@ -361,7 +389,7 @@ def main() -> None:
             written += 1
     guide = ASSETS.parent / "style_guide.json"
     data = json.loads(guide.read_text())
-    data["cutout"] = {"palette": PAL, "people": {k: v[:4] for k, v in PEOPLE.items()}, "outline": SW,
+    data["cutout"] = {"palette": PAL, "characters": registry, "outline": SW,
                       "units": "paper-engine units: figure ~190 tall, feet at (0,0); horizon 760, ground 850"}
     guide.write_text(json.dumps(data, indent=2) + "\n")
     print(f"wrote {written} SVGs")

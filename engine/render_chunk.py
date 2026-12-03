@@ -1,10 +1,12 @@
 """Render frames [start, end) of engine/stage.html to an MP4 (runs on GitHub Actions, not locally).
 
 python engine/render_chunk.py --video the-life-of-jesus --start-frame 0 --end-frame 300 --fps 30 --output chunk_0.mp4
+python engine/render_chunk.py --video the-life-of-jesus --frames 15,400,910 --output stills/   (one PNG per frame)
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import functools
 import http.server
 import json
@@ -33,13 +35,14 @@ def serve_repo() -> http.server.ThreadingHTTPServer:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--video", required=True, help="folder under videos/ holding manifest.json")
-    parser.add_argument("--start-frame", type=int, required=True)
-    parser.add_argument("--end-frame", type=int, required=True, help="exclusive")
+    parser.add_argument("--start-frame", type=int, default=0)
+    parser.add_argument("--end-frame", type=int, default=0, help="exclusive")
+    parser.add_argument("--frames", default="", help="comma-separated frames: write PNG stills into --output (a folder)")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--output", required=True)
     args = parser.parse_args(argv)
-    if args.start_frame < 0 or args.end_frame <= args.start_frame or args.fps <= 0:
-        parser.error("need 0 <= start-frame < end-frame and fps > 0")
+    if not args.frames and (args.start_frame < 0 or args.end_frame <= args.start_frame or args.fps <= 0):
+        parser.error("need 0 <= start-frame < end-frame and fps > 0, or --frames")
     if not (ROOT / "videos" / args.video / "manifest.json").is_file():
         parser.error(f"videos/{args.video}/manifest.json not found")
     return args
@@ -49,7 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     server = serve_repo()
     url = f"http://127.0.0.1:{server.server_address[1]}/engine/stage.html?video={args.video}"
-    ffmpeg = subprocess.Popen(
+    stills = [int(f) for f in args.frames.split(",") if f.strip()]
+    ffmpeg = None if stills else subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error",
          "-f", "image2pipe", "-vcodec", "png", "-r", str(args.fps), "-i", "-",
          "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(args.fps),
@@ -57,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         stdin=subprocess.PIPE,
     )
     errors: list[str] = []
-    total = args.end_frame - args.start_frame
+    frames = stills or list(range(args.start_frame, args.end_frame))
     started = time.time()
     try:
         with sync_playwright() as p:
@@ -69,18 +73,34 @@ def main(argv: list[str] | None = None) -> int:
             page.on("requestfailed", lambda req: errors.append(f"request failed: {req.url}"))
             page.goto(url, wait_until="load")
             page.evaluate("window.stageReady")
-            for frame in range(args.start_frame, args.end_frame):
+            cdp = page.context.new_cdp_session(page)
+
+            def shoot(frame: int) -> bytes:
                 page.evaluate("([f, fps]) => window.renderFrame(f, fps)", [frame, args.fps])
                 if errors:
                     raise RuntimeError("; ".join(errors))
-                ffmpeg.stdin.write(page.screenshot(type="png"))
-                done = frame - args.start_frame + 1
-                if done % 150 == 0 or done == total:
-                    print(f"{done}/{total} frames ({done / (time.time() - started):.1f} fps)", flush=True)
+                # the capture Playwright's page.screenshot() makes, minus its per-call setup; fast PNG encoder (lossless)
+                return base64.b64decode(cdp.send("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})["data"])
+
+            first = None
+            for k, frame in enumerate(frames):
+                png = shoot(frame)
+                first = first or png
+                if stills:
+                    Path(args.output).mkdir(parents=True, exist_ok=True)
+                    (Path(args.output) / f"frame_{frame:06d}.png").write_bytes(png)
+                else:
+                    ffmpeg.stdin.write(png)
+                if (k + 1) % 150 == 0 or k + 1 == len(frames):
+                    print(f"{k + 1}/{len(frames)} frames ({(k + 1) / (time.time() - started):.1f} fps)", flush=True)
+            if shoot(frames[0]) != first:  # same frame after hundreds of others must be identical: deterministic engine
+                print(f"::warning::frame {frames[0]} rendered differently the second time (non-deterministic stage)", flush=True)
             browser.close()
     finally:
-        ffmpeg.stdin.close()
-        code = ffmpeg.wait()
+        code = 0
+        if ffmpeg:
+            ffmpeg.stdin.close()
+            code = ffmpeg.wait()
         server.shutdown()
     if code != 0:
         print(f"ffmpeg exited with {code}", file=sys.stderr)

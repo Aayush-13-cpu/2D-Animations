@@ -50,6 +50,7 @@ class CharacterBeat(BaseModel):
     mouth: Literal["A", "B", "C", "D", "E", "F", "G", "H", "X"] | None = None  # lip shape from this frame on
     pose: dict[Joint, float] | None = None
     transform: Transform | None = None
+    gait: Literal["walk", "run"] | None = None  # with a transform x: legs cycle while the move is under way
 
 
 class Character(BaseModel):
@@ -62,6 +63,7 @@ class Character(BaseModel):
     enter_frame: int | None = None
     exit_frame: int | None = None
     animation: Animation = "slide_up"
+    shadow: bool = True  # contact shadow at the feet (off for flying or perched figures)
     beats: list[CharacterBeat] = Field(default_factory=list)
 
 
@@ -88,6 +90,7 @@ class KineticText(BaseModel):
     exit_frame: int | None = None
     style: Literal["title", "subtitle", "date", "caption", "quote", "cc"] = "title"
     animation: Animation = "pop"
+    words: list[int] | None = None  # start frame of each space-separated word: highlights the word being spoken
 
 
 class Scene(BaseModel):
@@ -98,8 +101,11 @@ class Scene(BaseModel):
     background: str
     sky: Sky | None = None
     fx: list[Fx] = Field(default_factory=list)
+    transition: Literal["cut", "dip"] = "cut"  # dip: fade through the theme colour into this scene
     camera: Camera = Field(default_factory=Camera)
     camera_end: Camera | None = None
+    camera_frames: tuple[int, int] | None = None  # camera eases between these frames (holds before/after); default: whole scene
+    shot: str | None = None  # storyboard shot type (establishing, tracking, push, medium, full): for QA and review
     characters: list[Character] = Field(default_factory=list)
     props: list[Prop] = Field(default_factory=list)
     text: list[KineticText] = Field(default_factory=list)
@@ -130,6 +136,7 @@ class Manifest(BaseModel):
     width: int = Field(default=1920, ge=1)
     height: int = Field(default=1080, ge=1)
     title: str
+    theme: Literal["war", "gospel", "zen"] = "war"  # look of titles, captions, transitions (engine/stage.html THEMES)
     lipsync: str | None = None
     scenes: list[Scene] = Field(min_length=1)
 

@@ -4,7 +4,7 @@ so both generate.py (on your machine) and workflow 1 (on a runner) use it.
 python engine/fetch_source.py list <owner/repo>                       long and short ids, in library order
 python engine/fetch_source.py get <owner/repo> <long|short> <id> <out>  normalised source.json for one video
 
-Normalised shape: {"id", "title", "frame": "long"|"short", "chapters": [{"title", "ref", "beats": [...]}]}, every
+Normalised shape: {"id", "title", "frame": "long"|"short", "channel": "<owner/repo>", "chapters": [{"title", "ref", "beats": [...]}]}, every
 beat with a "land" key (Shorts call it "ground"). Long videos keep their chapters; a Short is one chapter.
 """
 from __future__ import annotations
@@ -57,11 +57,11 @@ def get(repo: str, kind: str, vid: str) -> dict:
             raise SystemExit(f"{repo}: no long video '{vid}'")
         src = read_json(repo, f"longform/videos/{name}")
         chapters = [dict(ch, beats=normalise_beats(ch["beats"])) for ch in src["chapters"]]
-        return {"id": vid, "title": src["title"], "frame": "long", "chapters": chapters}
+        return {"id": vid, "title": src["title"], "frame": "long", "channel": repo, "chapters": chapters}
     story = next((s for s in short_stories(repo) if s["id"] == vid), None)
     if not story:
         raise SystemExit(f"{repo}: no short '{vid}'")
-    return {"id": vid, "title": story["title"], "frame": "short",
+    return {"id": vid, "title": story["title"], "frame": "short", "channel": repo,
             "chapters": [{"title": story["title"], "ref": story.get("ref", ""), "beats": normalise_beats(story["beats"])}]}
 
 

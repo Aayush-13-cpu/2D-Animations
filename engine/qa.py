@@ -1,0 +1,80 @@
+"""Animation QA on a built manifest: catches the mechanical failures a render would show, before paying for one.
+
+python engine/qa.py <video_id>      prints a report; exit 1 if any ERROR
+
+ERROR  breaks the video (empty frame, caption timing that cannot render)
+WARN   reads as automated (figures sliding without walking, gestures in lockstep, the same camera move again and
+       again, the subject out of frame, a long shot with nothing happening)
+It checks the plan, not pixels: look at the contact sheet (workflow 2, preview) for composition and style.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FLYERS = {"angel"}  # move through the air on purpose: no legs needed
+
+
+def check(m: dict) -> list[tuple[str, str, str]]:
+    out, fps, W = [], m["fps"], m["width"]
+    moves = []
+    for s in m["scenes"]:
+        sid, dur = s["id"], (s["end_frame"] - s["start_frame"]) / fps
+        people = [c for c in s["characters"] if not c["asset"].startswith(("crowd", "silhouette"))]
+        if not (s["characters"] or s["props"] or s["text"]):
+            out.append(("ERROR", sid, "empty frame: no characters, props or text"))
+        for t in s["text"]:
+            if t.get("words") and len(t["words"]) != len(t["text"].split(" ")):
+                out.append(("ERROR", sid, f"caption '{t['text'][:30]}': {len(t['words'])} word times for {len(t['text'].split(' '))} words"))
+        for c in people:
+            x0 = c["rig"]["transform"].get("x", 0)
+            for b in c["beats"]:
+                x = (b.get("transform") or {}).get("x")
+                if x is not None and abs(x - x0) > 30 * c["rig"]["transform"].get("scale", 1) and not b.get("gait") \
+                        and c["asset"] not in FLYERS:
+                    out.append(("WARN", sid, f"{c['id']} slides {abs(x - x0):.0f} units without walking (frame {b['frame']})"))
+                if x is not None:
+                    x0 = x
+        poses = Counter((b["frame"], json.dumps(b["pose"], sort_keys=True)) for c in people for b in c["beats"]
+                        if b.get("pose") and len(b["pose"]) > 2)
+        for (f, _), n in poses.items():
+            if n > 1:
+                out.append(("WARN", sid, f"{n} figures hit the same pose on the same frame {f} (lockstep)"))
+        cam, end = s["camera"], s.get("camera_end") or s["camera"]
+        moving = any(abs(cam[k] - end[k]) > 1e-3 for k in ("x", "y", "zoom"))
+        moves.append((s.get("shot"), moving))
+        for c in people if s.get("shot") not in ("medium", "push") else []:  # singles leave others out on purpose
+            if c.get("shadow") is False:  # flying or perched figures may sit outside a ground-level frame
+                continue
+            x = c["rig"]["transform"].get("x", 0)
+            seen = [abs(x - 960 - k["x"]) <= W / (2 * k["zoom"]) for k in (cam, end)]
+            if not any(seen):
+                out.append(("WARN", sid, f"{c['id']} stays out of frame for the whole shot"))
+        if not moving and not s["characters"] and dur > 8:
+            out.append(("WARN", sid, f"{dur:.0f} s static shot with no one in it"))
+    for k in range(2, len(moves)):
+        shot, moving = moves[k]
+        if moving and moves[k - 1] == moves[k - 2] == moves[k] and shot not in ("tracking", "establishing"):
+            out.append(("WARN", m["scenes"][k]["id"], f"third '{shot}' camera move in a row"))
+    return out
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print(__doc__, file=sys.stderr)
+        return 2
+    m = json.loads((ROOT / "videos" / sys.argv[1] / "manifest.json").read_text(encoding="utf-8"))
+    issues = check(m)
+    for sev, sid, msg in issues:
+        print(f"{sev:5} {sid}  {msg}")
+    n = Counter(sev for sev, _, _ in issues)
+    shots = Counter(s.get("shot") or "-" for s in m["scenes"])
+    print(f"{sys.argv[1]}: {n['ERROR']} errors, {n['WARN']} warnings; shots {dict(shots)}")
+    return 1 if n["ERROR"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

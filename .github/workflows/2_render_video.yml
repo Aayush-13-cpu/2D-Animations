@@ -8,9 +8,14 @@ on:
         required: true
         type: string
       test_mode:
-        description: Render the first 10 seconds only
+        description: Render the first 10 seconds only (silent if the voiceover has expired)
         required: true
         default: true
+        type: boolean
+      preview:
+        description: Storyboard preview only - one frame per shot as a contact sheet (no audio needed)
+        required: false
+        default: false
         type: boolean
       audio_run_id:
         description: Optional Workflow 1 run ID (default = newest voiceover-<video> artifact)
@@ -21,6 +26,7 @@ on:
     inputs:
       video: {required: true, type: string}
       test_mode: {required: false, type: boolean, default: false}
+      preview: {required: false, type: boolean, default: false}
       audio_run_id: {required: false, type: string, default: ""}
 
 permissions:
@@ -35,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      shots: ${{ steps.plan.outputs.shots }}
       total_frames: ${{ steps.validate.outputs.total_frames }}
     steps:
       - uses: actions/checkout@v4
@@ -69,6 +76,12 @@ jobs:
               output.write(f'total_frames={validation["total_frames"]}\n')
           PY
 
+      - name: Tests and animation QA
+        run: |
+          python -m unittest discover tests
+          python engine/qa.py "$VIDEO" | tee qa.txt
+          { echo '### Animation QA'; echo '```'; cat qa.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build chunk matrix
         id: plan
         env:
@@ -82,19 +95,58 @@ jobs:
           total = int(os.environ["TOTAL_FRAMES"])
           if os.environ["TEST_MODE"].lower() == "true":
               total = min(total, 300)
-          chunk_count = 8 if total / 30 > 300 else 4
+          chunk_count = max(1, min(12, -(-total // 1500)))  # ~50 s of video per runner, at most 12 in parallel
           ranges = []
           for index in range(chunk_count):
               start = round(total * index / chunk_count)
               end = round(total * (index + 1) / chunk_count)
               ranges.append({"index": index, "start": start, "end": end})
           print(json.dumps({"include": ranges}))
+          scenes = json.load(open(f'videos/{os.environ["VIDEO"]}/manifest.json', encoding="utf-8"))["scenes"]
+          shots = ",".join(str((s["start_frame"] + s["end_frame"]) // 2) for s in scenes)  # one frame mid-shot
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("matrix=" + json.dumps({"include": ranges}) + "\n")
+              output.write(f"shots={shots}\n")
           PY
+
+  storyboard_preview:
+    needs: validate_and_plan
+    if: inputs.preview
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+          pip install --disable-pip-version-check "pydantic>=2,<3" "playwright>=1.48,<2"
+          python -m playwright install --with-deps chromium
+
+      - name: Render one frame per shot and tile a contact sheet
+        run: |
+          if [ -f "videos/$VIDEO/source.json" ]; then python engine/adapt.py "$VIDEO"; else python "videos/$VIDEO/build_manifest.py"; fi
+          python engine/render_chunk.py --video "$VIDEO" --frames "${{ needs.validate_and_plan.outputs.shots }}" --output frames
+          mkdir -p storyboard
+          ffmpeg -y -loglevel error -pattern_type glob -i 'frames/*.png' -vf "scale=480:-1,tile=4x3:padding=6:color=0x222222" storyboard/sheet_%02d.png
+          cp "videos/$VIDEO/storyboard.json" storyboard/ 2>/dev/null || true
+          ls storyboard
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storyboard-${{ inputs.video }}
+          path: storyboard/
+          retention-days: 1
 
   render_chunks:
     needs: validate_and_plan
+    if: ${{ !inputs.preview }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -164,11 +216,14 @@ jobs:
             run_id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=voiceover-$VIDEO&per_page=20" \
               --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
           fi
-          if [ -z "$run_id" ]; then
+          if [ -z "$run_id" ] && [ "${{ inputs.test_mode }}" = "true" ]; then
+            echo "::warning::no voiceover-$VIDEO artifact: test render is silent"
+          elif [ -z "$run_id" ]; then
             echo "No unexpired voiceover-$VIDEO artifact (kept 1 day): re-run workflow 1 for $VIDEO" >&2
             exit 1
+          else
+            gh run download "$run_id" --name "voiceover-$VIDEO"
           fi
-          gh run download "$run_id" --name "voiceover-$VIDEO"
 
       - name: Concatenate chunks
         run: |
@@ -176,7 +231,9 @@ jobs:
           ffmpeg -y -f concat -safe 0 -i concat.txt -c copy concatenated.mp4
 
       - name: Mux voiceover
-        run: ffmpeg -y -i concatenated.mp4 -i voiceover.m4a -c:v copy -c:a aac -b:a 192k -shortest final_video.mp4
+        run: |
+          if [ -f voiceover.m4a ]; then ffmpeg -y -i concatenated.mp4 -i voiceover.m4a -c:v copy -c:a aac -b:a 192k -shortest final_video.mp4
+          else cp concatenated.mp4 final_video.mp4; fi
 
       - name: Extract preview stills
         env:
