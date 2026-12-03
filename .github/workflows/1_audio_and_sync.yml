@@ -62,8 +62,7 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          for i in 1 2 3; do timeout 240 sudo apt-get update -q && timeout 420 sudo apt-get install -y -q ffmpeg && break; echo "apt attempt $i stalled, retrying" >&2; sleep 10; done  # a hung mirror retries
 
       - uses: actions/setup-python@v5
         with:

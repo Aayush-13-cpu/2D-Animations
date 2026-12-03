@@ -129,10 +129,9 @@ jobs:
 
       - name: Install render dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+          for i in 1 2 3; do timeout 240 sudo apt-get update -q && timeout 420 sudo apt-get install -y -q ffmpeg fonts-liberation fonts-dejavu-core && break; echo "apt attempt $i stalled, retrying" >&2; sleep 10; done  # a hung mirror retries
           pip install --disable-pip-version-check "pydantic>=2,<3" "playwright>=1.48,<2"
-          python -m playwright install --with-deps chromium
+          for i in 1 2 3; do timeout 600 python -m playwright install --with-deps chromium && break; sleep 10; done
 
       - name: Render one frame per shot and tile a contact sheet
         run: |
@@ -168,10 +167,9 @@ jobs:
 
       - name: Install render dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+          for i in 1 2 3; do timeout 240 sudo apt-get update -q && timeout 420 sudo apt-get install -y -q ffmpeg fonts-liberation fonts-dejavu-core && break; echo "apt attempt $i stalled, retrying" >&2; sleep 10; done  # a hung mirror retries
           pip install --disable-pip-version-check "pydantic>=2,<3" "playwright>=1.48,<2"
-          python -m playwright install --with-deps chromium
+          for i in 1 2 3; do timeout 600 python -m playwright install --with-deps chromium && break; sleep 10; done
 
       - name: Build manifest
         run: |
@@ -205,7 +203,7 @@ jobs:
           ref: ${{ needs.validate_and_plan.outputs.sha }}
 
       - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: for i in 1 2 3; do timeout 240 sudo apt-get update -q && timeout 420 sudo apt-get install -y -q ffmpeg && break; echo "apt attempt $i stalled, retrying" >&2; sleep 10; done
 
       - uses: actions/download-artifact@v4
         with:
