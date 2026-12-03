@@ -1,0 +1,121 @@
+{
+ "id": "lore-vid026-s1",
+ "title": "The Night the Golem of Prague Went Mad",
+ "frame": "short",
+ "channel": "Aayush-13-cpu/lore-engine",
+ "chapters": [
+  {
+   "title": "The Night the Golem of Prague Went Mad",
+   "ref": "HE FORGOT ONE RULE",
+   "beats": [
+    {
+     "say": "There was one rule. Every Friday, before the Sabbath began, the rabbi took the scroll out of the golem's mouth, and it lay still until the holy day was over.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 700
+      },
+      {
+       "k": "golem",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "Then one Friday, he forgot.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": []
+    },
+    {
+     "say": "The rabbi was already in the synagogue, leading the prayers. Back at the house, the golem stood alone in the dark. And it started to move.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "It ripped the door off its hinges. It smashed furniture, uprooted trees, threw carts into the walls. People fled from the streets.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "golem",
+       "x": 960
+      }
+     ]
+    },
+    {
+     "say": "Someone ran into the synagogue, screaming. The golem has gone mad.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 10
+      },
+      {
+       "k": "man",
+       "x": 960
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "The rabbi ran out into the street. The giant turned toward him, towering over the old man.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 700
+      },
+      {
+       "k": "golem",
+       "x": 1220,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
