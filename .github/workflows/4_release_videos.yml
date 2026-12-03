@@ -1,0 +1,50 @@
+name: 4 - Release Videos
+run-name: release ${{ inputs.tag }}
+
+# Publishes finished videos as a GitHub Release (kept until deleted, unlike 1-day artifacts). Runs on GitHub:
+# nothing is downloaded to the local machine. generate.py starts it after its renders succeed.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. videos-2026-12-03 (re-using a tag adds/replaces files in that release)
+        required: true
+        type: string
+      videos:
+        description: 'Space-separated <run id>:<video folder>:<file name> (file name without .mp4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ inputs.tag }}
+      VIDEOS: ${{ inputs.videos }}
+    steps:
+      - name: Collect the final videos from their runs
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad tag" >&2; exit 1; }
+          mkdir -p release
+          for item in $VIDEOS; do
+            IFS=: read -r run name file <<< "$item"
+            [[ "$run" =~ ^[0-9]+$ && "$name" =~ ^[a-z0-9-]+$ && "$file" =~ ^[a-z0-9-]+$ ]] || { echo "bad entry: $item" >&2; exit 1; }
+            gh run download "$run" -R "${{ github.repository }}" --name "final-$name" --dir "tmp-$name"
+            mv "tmp-$name/final_video.mp4" "release/$file.mp4"
+          done
+          ls -la release
+
+      - name: Publish the release
+        run: |
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/*.mp4 --clobber -R "${{ github.repository }}"
+          else
+            gh release create "$TAG" release/*.mp4 -R "${{ github.repository }}" --target "${{ github.sha }}" \
+              --title "2D videos $TAG" --notes "Rendered by the 2D animation engine: $(ls release | tr '\n' ' ')"
+          fi
+          echo "https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

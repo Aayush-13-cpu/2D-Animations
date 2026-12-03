@@ -24,7 +24,7 @@ live in `~/Music/live/studio/` (this repo linked as `2D-Animations`; `studio/gen
 ```text
 .
 ├── CLAUDE.md
-├── generate.py                       # ./generate.py: next long + Short per channel, all on runners, downloads to output/<date>/
+├── generate.py                       # ./generate.py: next long + Short per channel, all on runners, published as the GitHub release videos-<date>
 ├── generated.txt                     # what generate.py has made: <channel> <long|short> <id> <date>
 ├── style_guide.json                  # palettes (war + "cutout"), stroke widths, fonts, rig proportions
 ├── requirements.txt
@@ -51,7 +51,8 @@ live in `~/Music/live/studio/` (this repo linked as `2D-Animations`; `studio/gen
 └── .github/workflows/
     ├── 1_audio_and_sync.yml          # fetch script, narrate, commit timing, upload voiceover-<id>
     ├── 2_render_video.yml            # build manifest, validate, parallel chunks, assemble final-<id> + stills-<id>
-    └── 3_make_video.yml              # 1 then 2 for one video (what generate.py starts)
+    ├── 3_make_video.yml              # 1 then 2 for one video (what generate.py starts)
+    └── 4_release_videos.yml          # finished videos -> GitHub release videos-<date> (generate.py starts it)
 ```
 
 ---

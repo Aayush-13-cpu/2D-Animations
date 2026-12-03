@@ -3,13 +3,14 @@
 
 For each channel (Jesus, Osho, Lore legends) it picks the next long video and the next Short not made yet (library order, as in
 the content repos), starts one "3 - Make Video" run per pick (fetch script -> Kokoro narration -> render), waits,
-downloads the finished MP4s to output/<date>/, and records them in generated.txt.
+publishes the finished MP4s as the GitHub release videos-<date> (nothing is downloaded), and records them in
+generated.txt.
 
   ./generate.py                    1 long + 1 Short per channel (3 long videos, 3 Shorts)
   ./generate.py --long 2 --shorts 3
   ./generate.py --status           what has been made and what is next
   ./generate.py --dry-run          show the picks, start nothing
-  ./generate.py --no-wait          start the runs and exit (download later from the Actions tab)
+  ./generate.py --no-wait          start the runs and exit (release later with workflow 4)
 
 Needs git and the GitHub CLI (gh) logged in with push access to this repo. Python standard library only.
 A failed run is not recorded, so running the command again retries the same pick.
@@ -30,6 +31,7 @@ CHANNELS = {"jesus": "Aayush-13-cpu/life-of-jesus-video", "osho": "Aayush-13-cpu
             "lore": "Aayush-13-cpu/lore-engine"}  # lore: only its legend (Flow-drawn) videos; comics stay in lore-engine
 STATE = os.path.join(ROOT, "generated.txt")  # "<channel> <long|short> <id> <date>"
 WORKFLOW = "3_make_video.yml"
+RELEASE = "4_release_videos.yml"  # publishes the finished videos as the GitHub release videos-<date>
 
 
 def sh(*cmd, out=False):
@@ -117,19 +119,21 @@ def main():
         if pending:
             print(f"  ... {len(pending)} still running ({datetime.datetime.now():%H:%M})")
     day = datetime.date.today().isoformat()
-    out_dir = os.path.join(ROOT, "output", day)
-    os.makedirs(out_dir, exist_ok=True)
-    finished = []
-    for rid, (channel, _, kind, vid) in runs.items():
-        if results[rid] != "success":
-            continue
-        name = folder(kind, vid)
-        sh("gh", "run", "download", str(rid), "--name", f"final-{name}", "--dir", os.path.join(out_dir, name))
-        dest = os.path.join(out_dir, f"{channel}-{kind}-{vid}.mp4")
-        os.replace(os.path.join(out_dir, name, "final_video.mp4"), dest)
-        os.rmdir(os.path.join(out_dir, name))
-        finished.append(f"{channel} {kind} {vid} {day}")
-        print(f"  saved {os.path.relpath(dest, ROOT)}")
+    done = [(rid, p) for rid, p in runs.items() if results[rid] == "success"]
+    finished = [f"{channel} {kind} {vid} {day}" for _, (channel, _, kind, vid) in done]
+    if done:  # publish on GitHub (a release keeps them; artifacts expire in a day): nothing is downloaded here
+        tag = f"videos-{day}"
+        since = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        sh("gh", "workflow", "run", RELEASE, "--ref", "main", "-f", f"tag={tag}", "-f", "videos=" + " ".join(
+            f"{rid}:{folder(kind, vid)}:{channel}-{kind}-{vid}" for rid, (channel, _, kind, vid) in done))
+        rid = None
+        for _ in range(40):
+            time.sleep(3)
+            hit = json.loads(sh("gh", "run", "list", "--workflow", RELEASE, "--limit", "5", "--json", "databaseId,createdAt", out=True))
+            if (rid := next((r["databaseId"] for r in hit if r["createdAt"] >= since), None)):
+                break
+        ok = rid and subprocess.run(["gh", "run", "watch", str(rid), "--exit-status"], cwd=ROOT, capture_output=True).returncode == 0
+        print(f"  {'released' if ok else 'RELEASE FAILED (re-run workflow 4)'}: https://github.com/{repo}/releases/tag/{tag}")
     if finished:
         with open(STATE, "a", encoding="utf-8") as f:
             f.write("".join(line + "\n" for line in finished))

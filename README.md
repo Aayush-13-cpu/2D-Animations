@@ -17,7 +17,7 @@ downloads the results.
 ```
 
 It picks the next topics not yet listed in `generated.txt` (library order of the content repos), starts one
-**3 - Make Video** run per topic, waits, saves the MP4s to `output/<date>/`, and records them in `generated.txt`.
+**3 - Make Video** run per topic, waits, publishes the MP4s as the GitHub release `videos-<date>` (workflow 4, nothing is downloaded), and records them in `generated.txt`.
 A failed run is not recorded, so running it again retries. To remake a video, delete its line in `generated.txt`.
 
 Needs `git` and the GitHub CLI (`gh auth login`) with push access to this repo. Python standard library only.

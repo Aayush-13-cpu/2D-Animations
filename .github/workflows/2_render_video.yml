@@ -246,7 +246,7 @@ jobs:
           case "$theme" in
             lore)   bed="anoisesrc=c=brown:a=0.5:r=48000:d=$dur,lowpass=f=420,highpass=f=50,volume=0.3[w];sine=f=55:r=48000:d=$dur,volume=0.03,tremolo=f=0.15:d=0.7[s];[w][s]amix=inputs=2:normalize=0" ;;
             gospel) bed="sine=f=110:r=48000:d=$dur,volume=0.025[a];sine=f=164.81:r=48000:d=$dur,volume=0.018[b];sine=f=220:r=48000:d=$dur,volume=0.012[c];sine=f=277.18:r=48000:d=$dur,volume=0.009[e];[a][b][c][e]amix=inputs=4:normalize=0,tremolo=f=0.12:d=0.35,lowpass=f=900,aecho=0.8:0.7:180|360:0.3|0.2" ;;
-            zen)    bed="sine=f=130.81:r=48000:d=$dur,volume=0.022[a];sine=f=196:r=48000:d=$dur,volume=0.015[b];anoisesrc=c=pink:a=0.2:r=48000:d=$dur,lowpass=f=300,volume=0.3[n];[a][b][n]amix=inputs=3:normalize=0,tremolo=f=0.08:d=0.4" ;;
+            zen)    bed="sine=f=130.81:r=48000:d=$dur,volume=0.022[a];sine=f=196:r=48000:d=$dur,volume=0.015[b];anoisesrc=c=pink:a=0.2:r=48000:d=$dur,lowpass=f=300,volume=0.3[n];[a][b][n]amix=inputs=3:normalize=0,tremolo=f=0.1:d=0.4" ;;
             *)      bed="" ;;
           esac
           if [ -n "$bed" ] && ffmpeg -y -loglevel error -i concatenated.mp4 -i voiceover.m4a -filter_complex \
