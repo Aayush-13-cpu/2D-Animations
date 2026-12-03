@@ -1,0 +1,90 @@
+{
+ "id": "lore-vid025-s1",
+ "title": "She Opened the Door to Spring-Heeled Jack (1838)",
+ "frame": "short",
+ "channel": "Aayush-13-cpu/lore-engine",
+ "chapters": [
+  {
+   "title": "She Opened the Door to Spring-Heeled Jack (1838)",
+   "ref": "SHE OPENED THE DOOR",
+   "beats": [
+    {
+     "say": "London. February, eighteen thirty eight. Late at night, someone rings the bell at a quiet house in Old Ford.",
+     "land": "garden",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": []
+    },
+    {
+     "say": "An eighteen year old girl named Jane Alsop opens the door. A man in a long cloak is standing in the dark.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "I am a policeman, he says. For God's sake, bring me a light. We have caught Spring-heeled Jack, here in the lane.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": []
+    },
+    {
+     "say": "She hurries back with a candle. And the moment she hands it to him, he throws off his cloak.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 700
+      },
+      {
+       "k": "woman",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "For almost seventy years, this thing haunted England. It leapt over walls no man could climb. Soldiers shot at it. It laughed and vanished.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
