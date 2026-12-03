@@ -1,0 +1,9610 @@
+{
+ "title": "Spring-Heeled Jack: The Victorian Monster Who Became the First Superhero",
+ "theme": "lore",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "lipsync": null,
+ "scenes": [
+  {
+   "id": "c01b01",
+   "start_frame": 0,
+   "end_frame": 273,
+   "background": "garden",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "establishing",
+   "camera": {
+    "x": 0,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    0,
+    120
+   ],
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "Spring-Heeled Jack: The Victorian Monster Who Became the First Superhero",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "title",
+     "animation": "none"
+    },
+    {
+     "text": "London. February, eighteen thirty eight.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 43,
+     "exit_frame": 130,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      43,
+      69,
+      96,
+      103,
+      111
+     ]
+    },
+    {
+     "text": "Late at night,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 139,
+     "exit_frame": 170,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      139,
+      145,
+      152
+     ]
+    },
+    {
+     "text": "someone rings the bell at a quiet",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 173,
+     "exit_frame": 219,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      173,
+      178,
+      187,
+      196,
+      203,
+      211,
+      212
+     ]
+    },
+    {
+     "text": "house in Old Ford.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 219,
+     "exit_frame": 273,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      219,
+      237,
+      244,
+      250
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c02b01",
+   "start_frame": 273,
+   "end_frame": 578,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "dip",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b01-c0-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 600.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 293,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 373,
+       "ease": 20,
+       "pose": {
+        "head": 2.9,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 453,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 533,
+       "ease": 20,
+       "pose": {
+        "head": 2.9,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b01-c1-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 304,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 384,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 464,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 544,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b01-c2-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 1320.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 315,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 395,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 475,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 555,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b01-c3-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.03,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "Cold Open",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 273,
+     "exit_frame": 358,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "An eighteen year old girl named Jane",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 338,
+     "exit_frame": 401,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      338,
+      340,
+      347,
+      361,
+      370,
+      379,
+      389
+     ]
+    },
+    {
+     "text": "Alsop opens the door.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 401,
+     "exit_frame": 465,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      401,
+      415,
+      436,
+      443
+     ]
+    },
+    {
+     "text": "A man in a long cloak is",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 474,
+     "exit_frame": 523,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      474,
+      476,
+      484,
+      491,
+      494,
+      501,
+      515
+     ]
+    },
+    {
+     "text": "standing in the dark.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 523,
+     "exit_frame": 566,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      523,
+      532,
+      542,
+      546
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c02b02",
+   "start_frame": 578,
+   "end_frame": 808,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": 100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "I am a policeman,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 583,
+     "exit_frame": 611,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      583,
+      584,
+      588,
+      591
+     ]
+    },
+    {
+     "text": "he says.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 611,
+     "exit_frame": 632,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      611,
+      613
+     ]
+    },
+    {
+     "text": "For God's sake,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 641,
+     "exit_frame": 668,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      641,
+      644,
+      657
+     ]
+    },
+    {
+     "text": "bring me a light.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 668,
+     "exit_frame": 698,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      668,
+      671,
+      676,
+      680
+     ]
+    },
+    {
+     "text": "We have caught Spring-heeled Jack,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 706,
+     "exit_frame": 753,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      706,
+      709,
+      711,
+      717,
+      743
+     ]
+    },
+    {
+     "text": "here in the lane.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 753,
+     "exit_frame": 796,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      753,
+      767,
+      773,
+      776
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c02b03",
+   "start_frame": 808,
+   "end_frame": 990,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b03-c0-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 700.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 828,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 908,
+       "ease": 20,
+       "pose": {
+        "head": 2.9,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c02b03-c1-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1220.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 839,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 919,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c02b03-c2-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.02,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "She hurries back with a candle.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 809,
+     "exit_frame": 863,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      809,
+      814,
+      824,
+      833,
+      839,
+      842
+     ]
+    },
+    {
+     "text": "And the moment she hands it to",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 869,
+     "exit_frame": 913,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      869,
+      877,
+      880,
+      889,
+      895,
+      903,
+      910
+     ]
+    },
+    {
+     "text": "him, he throws off his cloak.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 913,
+     "exit_frame": 977,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      913,
+      929,
+      932,
+      939,
+      952,
+      957
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c02b04",
+   "start_frame": 990,
+   "end_frame": 1297,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "push",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 150.8,
+    "zoom": 1.9,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    1235,
+    1297
+   ],
+   "characters": [
+    {
+     "id": "c02b04-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 1010,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1090,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 1170,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1241,
+       "expression": "neutral"
+      },
+      {
+       "frame": 1241,
+       "pose": {
+        "arm_left": 181.8,
+        "forearm_left": 0.0,
+        "arm_right": -181.8,
+        "forearm_right": 0.0,
+        "head": -3.6
+       },
+       "ease": 5
+      },
+      {
+       "frame": 1271,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "almost seventy years,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 994,
+     "exit_frame": 1033,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      994,
+      1002,
+      1019
+     ]
+    },
+    {
+     "text": "this thing haunted England.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1033,
+     "exit_frame": 1079,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1033,
+      1040,
+      1047,
+      1056
+     ]
+    },
+    {
+     "text": "It leapt over walls no man could",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1091,
+     "exit_frame": 1148,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1091,
+      1096,
+      1100,
+      1109,
+      1120,
+      1130,
+      1141
+     ]
+    },
+    {
+     "text": "climb.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1148,
+     "exit_frame": 1169,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1148
+     ]
+    },
+    {
+     "text": "Soldiers shot at it.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1196,
+     "exit_frame": 1236,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1196,
+      1196,
+      1208,
+      1221
+     ]
+    },
+    {
+     "text": "It laughed and vanished.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1236,
+     "exit_frame": 1284,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1236,
+      1241,
+      1249,
+      1259
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c02b05",
+   "start_frame": 1297,
+   "end_frame": 1537,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c02b05-c0-herojack",
+     "asset": "herojack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 1317,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1397,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 1477,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "And then something even stranger happened.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1297,
+     "exit_frame": 1371,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1297,
+      1302,
+      1306,
+      1314,
+      1327,
+      1337
+     ]
+    },
+    {
+     "text": "The monster became a hero.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1379,
+     "exit_frame": 1435,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1379,
+      1382,
+      1391,
+      1404,
+      1412
+     ]
+    },
+    {
+     "text": "This is the true story of Spring-heeled",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1445,
+     "exit_frame": 1516,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1445,
+      1451,
+      1451,
+      1462,
+      1469,
+      1486,
+      1492
+     ]
+    },
+    {
+     "text": "Jack.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1516,
+     "exit_frame": 1537,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1516
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c03b01",
+   "start_frame": 1537,
+   "end_frame": 1851,
+   "background": "hills",
+   "sky": "dusk",
+   "fx": [
+    "mist"
+   ],
+   "transition": "dip",
+   "shot": "establishing",
+   "camera": {
+    "x": 0,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    1537,
+    1657
+   ],
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "The Leaping Man",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 1537,
+     "exit_frame": 1622,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "It started in the autumn of eighteen",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1601,
+     "exit_frame": 1652,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1601,
+      1606,
+      1615,
+      1624,
+      1627,
+      1637,
+      1644
+     ]
+    },
+    {
+     "text": "thirty seven, in the villages on the",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1652,
+     "exit_frame": 1714,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1652,
+      1660,
+      1667,
+      1684,
+      1687,
+      1696,
+      1710
+     ]
+    },
+    {
+     "text": "edge of London.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1714,
+     "exit_frame": 1747,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1714,
+      1721,
+      1726
+     ]
+    },
+    {
+     "text": "Barnes.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1759,
+     "exit_frame": 1779,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1759
+     ]
+    },
+    {
+     "text": "Clapham. Peckham.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1792,
+     "exit_frame": 1841,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1792,
+      1817
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c03b02",
+   "start_frame": 1851,
+   "end_frame": 2145,
+   "background": "hills",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b02-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 1871,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1951,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 2031,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 2111,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c03b02-c1-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "reported a strange figure on the commons",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1856,
+     "exit_frame": 1925,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1856,
+      1870,
+      1879,
+      1888,
+      1902,
+      1911,
+      1915
+     ]
+    },
+    {
+     "text": "at night.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1925,
+     "exit_frame": 1953,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1925,
+      1934
+     ]
+    },
+    {
+     "text": "Tall.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1962,
+     "exit_frame": 1976,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1962
+     ]
+    },
+    {
+     "text": "Thin.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 1994,
+     "exit_frame": 2006,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1994
+     ]
+    },
+    {
+     "text": "Wrapped in a cloak.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2013,
+     "exit_frame": 2040,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2013,
+      2018,
+      2029,
+      2032
+     ]
+    },
+    {
+     "text": "And able to clear a hedge in",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2040,
+     "exit_frame": 2099,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2040,
+      2058,
+      2062,
+      2068,
+      2077,
+      2082,
+      2092
+     ]
+    },
+    {
+     "text": "a single bound.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2099,
+     "exit_frame": 2132,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2099,
+      2101,
+      2108
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c03b03",
+   "start_frame": 2145,
+   "end_frame": 2535,
+   "background": "hills",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b03-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 700.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 2165,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 2245,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 2325,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 2405,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 2485,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c03b03-c1-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1220.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 2176,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 2256,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 2336,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 2416,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 2496,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "According to later accounts,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2149,
+     "exit_frame": 2194,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2149,
+      2154,
+      2162,
+      2171
+     ]
+    },
+    {
+     "text": "a servant girl named Mary Stevens was",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2204,
+     "exit_frame": 2273,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2204,
+      2207,
+      2215,
+      2225,
+      2238,
+      2246,
+      2258
+     ]
+    },
+    {
+     "text": "crossing Barnes Common when it sprang at",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2273,
+     "exit_frame": 2344,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2273,
+      2284,
+      2306,
+      2312,
+      2323,
+      2326,
+      2333
+     ]
+    },
+    {
+     "text": "her from the dark,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2344,
+     "exit_frame": 2377,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2344,
+      2347,
+      2352,
+      2356
+     ]
+    },
+    {
+     "text": "grabbed her with cold,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2386,
+     "exit_frame": 2429,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2386,
+      2392,
+      2403,
+      2407
+     ]
+    },
+    {
+     "text": "clawed hands, and tore at her clothes.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2440,
+     "exit_frame": 2516,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2440,
+      2453,
+      2462,
+      2474,
+      2482,
+      2492,
+      2495
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c03b04",
+   "start_frame": 2535,
+   "end_frame": 2781,
+   "background": "hills",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": -364.7,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -229.8,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c03b04-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 745.1505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2535,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2625,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2715,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 787.5340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2552,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2642,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2732,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 829.9175257731958,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2569,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2659,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2749,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 892.3010309278351,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2586,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2676,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2766,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 934.6845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2603,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2693,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 977.0680412371133,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2620,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2710,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 1039.4515463917526,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2547,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2637,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2727,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1081.8350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2564,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2654,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2744,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1124.2185567010308,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2581,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2671,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2761,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b04-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1186.6020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2598,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2688,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "c03b04-c1-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "Her screams brought people running.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2537,
+     "exit_frame": 2597,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2537,
+      2540,
+      2551,
+      2563,
+      2575
+     ]
+    },
+    {
+     "text": "By the time they arrived,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2608,
+     "exit_frame": 2639,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2608,
+      2609,
+      2613,
+      2620,
+      2626
+     ]
+    },
+    {
+     "text": "the attacker was gone.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2639,
+     "exit_frame": 2690,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2639,
+      2649,
+      2659,
+      2670
+     ]
+    },
+    {
+     "text": "He had not run.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2696,
+     "exit_frame": 2731,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2696,
+      2700,
+      2703,
+      2709
+     ]
+    },
+    {
+     "text": "He had jumped.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2738,
+     "exit_frame": 2766,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2738,
+      2742,
+      2746
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c03b05",
+   "start_frame": 2781,
+   "end_frame": 2967,
+   "background": "town",
+   "sky": "day",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "establishing",
+   "camera": {
+    "x": 0.0,
+    "y": 30.0,
+    "zoom": 1.21,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 30.0,
+    "zoom": 1.08,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    2781,
+    2901
+   ],
+   "characters": [
+    {
+     "id": "c03b05-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 745.1505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2781,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2871,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 787.5340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2798,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2888,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 829.9175257731958,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2815,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2905,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 892.3010309278351,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2832,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2922,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 934.6845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2849,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2939,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 977.0680412371133,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2866,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2956,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 1039.4515463917526,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2793,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2883,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1081.8350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2810,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2900,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1124.2185567010308,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2827,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 2917,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c03b05-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1186.6020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 2844,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 2934,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The newspapers gave him a name.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2782,
+     "exit_frame": 2840,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2782,
+      2783,
+      2791,
+      2810,
+      2816,
+      2818
+     ]
+    },
+    {
+     "text": "Because of the impossible leaps,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2852,
+     "exit_frame": 2905,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2852,
+      2852,
+      2859,
+      2863,
+      2877
+     ]
+    },
+    {
+     "text": "he became Spring-heeled Jack.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 2909,
+     "exit_frame": 2967,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      2909,
+      2911,
+      2920,
+      2946
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c04b01",
+   "start_frame": 2967,
+   "end_frame": 3350,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "dip",
+   "shot": "pan",
+   "camera": {
+    "x": -100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "The Lord Mayor",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 2967,
+     "exit_frame": 3052,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "On the ninth of January eighteen thirty",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3028,
+     "exit_frame": 3093,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3028,
+      3034,
+      3037,
+      3049,
+      3049,
+      3077,
+      3085
+     ]
+    },
+    {
+     "text": "eight, the Lord Mayor of London,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3093,
+     "exit_frame": 3176,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3093,
+      3119,
+      3126,
+      3134,
+      3143,
+      3155
+     ]
+    },
+    {
+     "text": "Sir John Cowan,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3178,
+     "exit_frame": 3224,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3178,
+      3184,
+      3193
+     ]
+    },
+    {
+     "text": "stood up at the Mansion House and",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3224,
+     "exit_frame": 3278,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3224,
+      3233,
+      3239,
+      3243,
+      3246,
+      3254,
+      3269
+     ]
+    },
+    {
+     "text": "read out an anonymous letter.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3278,
+     "exit_frame": 3340,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3278,
+      3284,
+      3295,
+      3300,
+      3310
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c04b02",
+   "start_frame": 3350,
+   "end_frame": 3831,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "drift-in",
+   "camera": {
+    "x": -364.7,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -454.2,
+    "y": 30.0,
+    "zoom": 1.288,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c04b02-c0-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "writer, a resident of Peckham,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3353,
+     "exit_frame": 3422,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3353,
+      3374,
+      3379,
+      3391,
+      3398
+     ]
+    },
+    {
+     "text": "claimed that a group of wealthy young",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3422,
+     "exit_frame": 3482,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3422,
+      3433,
+      3443,
+      3446,
+      3455,
+      3461,
+      3469
+     ]
+    },
+    {
+     "text": "gentlemen had made a bet:",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3482,
+     "exit_frame": 3537,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3482,
+      3499,
+      3508,
+      3515,
+      3520
+     ]
+    },
+    {
+     "text": "one of them would roam the villages",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3548,
+     "exit_frame": 3593,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3548,
+      3553,
+      3557,
+      3562,
+      3567,
+      3574,
+      3582
+     ]
+    },
+    {
+     "text": "around London in disguise,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3593,
+     "exit_frame": 3641,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3593,
+      3608,
+      3623,
+      3632
+     ]
+    },
+    {
+     "text": "as a ghost,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3641,
+     "exit_frame": 3694,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3641,
+      3670,
+      3673
+     ]
+    },
+    {
+     "text": "a bear, or a devil,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3703,
+     "exit_frame": 3752,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3703,
+      3704,
+      3713,
+      3727,
+      3731
+     ]
+    },
+    {
+     "text": "and terrify the people living there.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3754,
+     "exit_frame": 3824,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3754,
+      3761,
+      3776,
+      3784,
+      3793,
+      3803
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c04b03",
+   "start_frame": 3831,
+   "end_frame": 3987,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": -100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "Mayor thought it sounded exaggerated.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3834,
+     "exit_frame": 3893,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3834,
+      3840,
+      3851,
+      3857,
+      3868
+     ]
+    },
+    {
+     "text": "Then the letters started arriving.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3902,
+     "exit_frame": 3975,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3902,
+      3922,
+      3928,
+      3938,
+      3947
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c04b04",
+   "start_frame": 3987,
+   "end_frame": 4262,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "drift-in",
+   "camera": {
+    "x": 0.0,
+    "y": 7.6,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 7.6,
+    "zoom": 1.288,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c04b04-c0-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    },
+    {
+     "id": "c04b04-c1-table",
+     "asset": "table",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 1620.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "Dozens of them.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 3989,
+     "exit_frame": 4025,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      3989,
+      3997,
+      4007
+     ]
+    },
+    {
+     "text": "Women frightened into fits.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4025,
+     "exit_frame": 4083,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4025,
+      4036,
+      4050,
+      4060
+     ]
+    },
+    {
+     "text": "Servants too scared to walk home.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4087,
+     "exit_frame": 4157,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4087,
+      4102,
+      4110,
+      4120,
+      4127,
+      4133
+     ]
+    },
+    {
+     "text": "Whole neighbourhoods locking their doors at sunset.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4162,
+     "exit_frame": 4247,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4162,
+      4168,
+      4184,
+      4198,
+      4210,
+      4217,
+      4228
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c04b05",
+   "start_frame": 4262,
+   "end_frame": 4664,
+   "background": "town",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "tracking",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -150.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    4309,
+    4349
+   ],
+   "characters": [
+    {
+     "id": "c04b05-c0-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 4282,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 4309,
+       "ease": 40,
+       "transform": {
+        "x": 810.0
+       },
+       "gait": "walk"
+      },
+      {
+       "frame": 4362,
+       "ease": 20,
+       "pose": {
+        "head": 3.0,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 4442,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 4522,
+       "ease": 20,
+       "pose": {
+        "head": 3.0,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 4602,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c04b05-c1-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "formed patrols and went hunting with lanterns",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4267,
+     "exit_frame": 4358,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4267,
+      4280,
+      4294,
+      4309,
+      4314,
+      4325,
+      4335
+     ]
+    },
+    {
+     "text": "and clubs.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4358,
+     "exit_frame": 4379,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4358,
+      4360
+     ]
+    },
+    {
+     "text": "According to legend,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4393,
+     "exit_frame": 4438,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4393,
+      4406,
+      4414
+     ]
+    },
+    {
+     "text": "even the Duke of Wellington,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4440,
+     "exit_frame": 4486,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4440,
+      4448,
+      4453,
+      4459,
+      4465
+     ]
+    },
+    {
+     "text": "the hero of Waterloo,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4496,
+     "exit_frame": 4546,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4496,
+      4498,
+      4511,
+      4520
+     ]
+    },
+    {
+     "text": "then in his late sixties,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4555,
+     "exit_frame": 4601,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4555,
+      4558,
+      4562,
+      4565,
+      4572
+     ]
+    },
+    {
+     "text": "rode out armed to look for him.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4605,
+     "exit_frame": 4664,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4605,
+      4611,
+      4621,
+      4631,
+      4640,
+      4646,
+      4652
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05b01",
+   "start_frame": 4664,
+   "end_frame": 5027,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "dip",
+   "shot": "establishing",
+   "camera": {
+    "x": 0.0,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    4664,
+    4784
+   ],
+   "characters": [],
+   "props": [
+    {
+     "id": "c05b01-c0-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    },
+    {
+     "id": "c05b01-c1-tree",
+     "asset": "tree",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 1620.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "The Night at Old Ford",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 4664,
+     "exit_frame": 4749,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "Six weeks later came the most famous",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4724,
+     "exit_frame": 4786,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4724,
+      4732,
+      4739,
+      4751,
+      4759,
+      4765,
+      4770
+     ]
+    },
+    {
+     "text": "attack of all.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4786,
+     "exit_frame": 4824,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4786,
+      4797,
+      4804
+     ]
+    },
+    {
+     "text": "The one that opened this video.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4832,
+     "exit_frame": 4890,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4832,
+      4835,
+      4840,
+      4845,
+      4854,
+      4864
+     ]
+    },
+    {
+     "text": "Jane Alsop, at her father's house in",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4900,
+     "exit_frame": 4972,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4900,
+      4906,
+      4915,
+      4932,
+      4941,
+      4957,
+      4966
+     ]
+    },
+    {
+     "text": "Bearbinder Lane.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 4972,
+     "exit_frame": 5012,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      4972,
+      4990
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05b02",
+   "start_frame": 5027,
+   "end_frame": 5389,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "tracking",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -172.5,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    5039,
+    5079
+   ],
+   "characters": [
+    {
+     "id": "c05b02-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 5039,
+       "ease": 40,
+       "transform": {
+        "x": 787.5
+       },
+       "gait": "walk"
+      },
+      {
+       "frame": 5070,
+       "pose": {
+        "arm_left": 42.5,
+        "forearm_left": -24.3,
+        "arm_right": -72.8,
+        "forearm_right": -36.4
+       },
+       "ease": 5
+      },
+      {
+       "frame": 5100,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      },
+      {
+       "frame": 5127,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 5207,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5287,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 5367,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c05b02-c1-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "the cloak came off,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5030,
+     "exit_frame": 5062,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5030,
+      5033,
+      5039,
+      5048
+     ]
+    },
+    {
+     "text": "she later told the court,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5062,
+     "exit_frame": 5091,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5062,
+      5065,
+      5070,
+      5078,
+      5084
+     ]
+    },
+    {
+     "text": "she saw a hideous figure.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5091,
+     "exit_frame": 5149,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5091,
+      5104,
+      5111,
+      5116,
+      5125
+     ]
+    },
+    {
+     "text": "A large helmet.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5159,
+     "exit_frame": 5197,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5159,
+      5163,
+      5175
+     ]
+    },
+    {
+     "text": "A tight suit that looked like white",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5203,
+     "exit_frame": 5259,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5203,
+      5210,
+      5217,
+      5228,
+      5237,
+      5243,
+      5251
+     ]
+    },
+    {
+     "text": "oilskin. And eyes like red balls of",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5259,
+     "exit_frame": 5354,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5259,
+      5283,
+      5303,
+      5312,
+      5326,
+      5333,
+      5344
+     ]
+    },
+    {
+     "text": "fire.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5354,
+     "exit_frame": 5379,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5354
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05b03",
+   "start_frame": 5389,
+   "end_frame": 5550,
+   "background": "town",
+   "sky": "day",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b03-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 600.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 5409,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5489,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c05b03-c1-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5400,
+       "pose": {
+        "arm_left": 34.4,
+        "forearm_left": -19.6,
+        "arm_right": -58.9,
+        "forearm_right": -29.5
+       },
+       "ease": 8
+      },
+      {
+       "frame": 5430,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
+      },
+      {
+       "frame": 5500,
+       "ease": 20,
+       "pose": {
+        "head": 2.9,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c05b03-c2-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 1320.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5431,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5511,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Then, she said,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5389,
+     "exit_frame": 5410,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5389,
+      5394,
+      5400
+     ]
+    },
+    {
+     "text": "he vomited a mass of blue and",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5410,
+     "exit_frame": 5483,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5410,
+      5430,
+      5445,
+      5450,
+      5459,
+      5466,
+      5475
+     ]
+    },
+    {
+     "text": "white flame into her face.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5483,
+     "exit_frame": 5539,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5483,
+      5491,
+      5503,
+      5512,
+      5517
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05b04",
+   "start_frame": 5550,
+   "end_frame": 5797,
+   "background": "town",
+   "sky": "day",
+   "fx": [],
+   "transition": "cut",
+   "shot": "tracking",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 150.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    5746,
+    5770
+   ],
+   "characters": [
+    {
+     "id": "c05b04-c0-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 600.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5570,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5654,
+       "pose": {
+        "arm_left": 34.4,
+        "forearm_left": -19.6,
+        "arm_right": -58.9,
+        "forearm_right": -29.5
+       },
+       "ease": 8
+      },
+      {
+       "frame": 5684,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
+      },
+      {
+       "frame": 5716,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": -78.6,
+        "forearm_right": -9.8,
+        "head": -3.9
+       },
+       "ease": 8
+      },
+      {
+       "frame": 5746,
+       "ease": 24,
+       "transform": {
+        "x": 900.0
+       },
+       "gait": "run"
+      },
+      {
+       "frame": 5758,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 8
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c05b04-c1-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 5581,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5661,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 5741,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c05b04-c2-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 1320.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5592,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5672,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 5752,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "He grabbed her by the neck and",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5551,
+     "exit_frame": 5594,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5551,
+      5554,
+      5561,
+      5569,
+      5574,
+      5579,
+      5587
+     ]
+    },
+    {
+     "text": "tore at her dress with claws she",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5594,
+     "exit_frame": 5654,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5594,
+      5603,
+      5612,
+      5615,
+      5624,
+      5632,
+      5642
+     ]
+    },
+    {
+     "text": "said felt like metal.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5654,
+     "exit_frame": 5702,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5654,
+      5662,
+      5671,
+      5681
+     ]
+    },
+    {
+     "text": "She broke free and ran for the",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5710,
+     "exit_frame": 5765,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5710,
+      5716,
+      5722,
+      5734,
+      5746,
+      5752,
+      5762
+     ]
+    },
+    {
+     "text": "house.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5765,
+     "exit_frame": 5786,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5765
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05b05",
+   "start_frame": 5797,
+   "end_frame": 6073,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b05-c0-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 700.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5817,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5897,
+       "ease": 20,
+       "pose": {
+        "head": 3.0,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 5977,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c05b05-c1-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1220.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 5828,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 5908,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 5988,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "caught her again on the steps.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5800,
+     "exit_frame": 5851,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5800,
+      5805,
+      5811,
+      5819,
+      5827,
+      5831
+     ]
+    },
+    {
+     "text": "Her sister screamed from an upstairs window,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5863,
+     "exit_frame": 5934,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5863,
+      5867,
+      5878,
+      5887,
+      5903,
+      5906,
+      5912
+     ]
+    },
+    {
+     "text": "and the family dragged Jane inside and",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 5934,
+     "exit_frame": 6023,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      5934,
+      5956,
+      5959,
+      5969,
+      5979,
+      5994,
+      6010
+     ]
+    },
+    {
+     "text": "slammed the door.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6023,
+     "exit_frame": 6064,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6023,
+      6031,
+      6043
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05b06",
+   "start_frame": 6073,
+   "end_frame": 6262,
+   "background": "garden",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "establishing",
+   "camera": {
+    "x": 0.0,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    6073,
+    6193
+   ],
+   "characters": [
+    {
+     "id": "c05b06-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 6093,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 6173,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "the window, they watched the figure stand",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6079,
+     "exit_frame": 6142,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6079,
+      6084,
+      6092,
+      6106,
+      6114,
+      6122,
+      6129
+     ]
+    },
+    {
+     "text": "there, for a moment,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6142,
+     "exit_frame": 6169,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6142,
+      6150,
+      6157,
+      6161
+     ]
+    },
+    {
+     "text": "in the dark.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6169,
+     "exit_frame": 6203,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6169,
+      6179,
+      6182
+     ]
+    },
+    {
+     "text": "Then he was gone.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6214,
+     "exit_frame": 6248,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6214,
+      6218,
+      6223,
+      6227
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05b07",
+   "start_frame": 6262,
+   "end_frame": 6643,
+   "background": "town",
+   "sky": "day",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c05b07-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 745.1505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6262,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6352,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6442,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6532,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6622,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 787.5340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6279,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6369,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6459,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6549,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 829.9175257731958,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6296,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6386,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6476,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6566,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 892.3010309278351,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6313,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6403,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6493,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6583,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 934.6845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6330,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6420,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6510,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6600,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 977.0680412371133,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6347,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6437,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6527,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6617,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 1039.4515463917526,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6274,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6364,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6454,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6544,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1081.8350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6291,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6381,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6471,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6561,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1124.2185567010308,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6308,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6398,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6488,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6578,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1186.6020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 6325,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6415,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 6505,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 6595,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c05b07-c1-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 700.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 6282,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 6362,
+       "ease": 20,
+       "pose": {
+        "head": 3.0,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 6442,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 6522,
+       "ease": 20,
+       "pose": {
+        "head": 3.0,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 6602,
+       "ease": 20,
+       "pose": {
+        "head": -3.0,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c05b07-c2-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 1220.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 6293,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 6373,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 6453,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 6533,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 6613,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "On the second of March,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6265,
+     "exit_frame": 6304,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6265,
+      6268,
+      6271,
+      6279,
+      6283
+     ]
+    },
+    {
+     "text": "The Times reported the case.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6306,
+     "exit_frame": 6361,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6306,
+      6309,
+      6317,
+      6334,
+      6342
+     ]
+    },
+    {
+     "text": "A man was arrested,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6372,
+     "exit_frame": 6401,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6372,
+      6374,
+      6383,
+      6389
+     ]
+    },
+    {
+     "text": "but Jane insisted her attacker had breathed",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6401,
+     "exit_frame": 6488,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6401,
+      6417,
+      6427,
+      6445,
+      6456,
+      6468,
+      6480
+     ]
+    },
+    {
+     "text": "fire.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6488,
+     "exit_frame": 6519,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6488
+     ]
+    },
+    {
+     "text": "No ordinary man could do that.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6528,
+     "exit_frame": 6599,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6528,
+      6533,
+      6546,
+      6568,
+      6572,
+      6579
+     ]
+    },
+    {
+     "text": "He was never convicted.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6603,
+     "exit_frame": 6642,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6603,
+      6605,
+      6608,
+      6616
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c06b01",
+   "start_frame": 6643,
+   "end_frame": 7002,
+   "background": "sea",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "dip",
+   "shot": "establishing",
+   "camera": {
+    "x": 0,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    6643,
+    6763
+   ],
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "Green Dragon Alley",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 6643,
+     "exit_frame": 6729,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "Days later, a few miles away in",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6705,
+     "exit_frame": 6766,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6705,
+      6709,
+      6730,
+      6735,
+      6740,
+      6748,
+      6759
+     ]
+    },
+    {
+     "text": "Limehouse,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6766,
+     "exit_frame": 6794,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6766
+     ]
+    },
+    {
+     "text": "an eighteen year old named Lucy Scales",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6805,
+     "exit_frame": 6873,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6805,
+      6805,
+      6816,
+      6826,
+      6835,
+      6845,
+      6855
+     ]
+    },
+    {
+     "text": "was walking home with her sister after",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6873,
+     "exit_frame": 6945,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6873,
+      6880,
+      6892,
+      6907,
+      6914,
+      6919,
+      6927
+     ]
+    },
+    {
+     "text": "visiting their brother.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 6945,
+     "exit_frame": 6990,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      6945,
+      6961,
+      6971
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c06b02",
+   "start_frame": 7002,
+   "end_frame": 7229,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c06b02-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 7022,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 7057,
+       "pose": {
+        "arm_left": 42.6,
+        "forearm_left": -24.3,
+        "arm_right": -73.0,
+        "forearm_right": -36.5
+       },
+       "ease": 5
+      },
+      {
+       "frame": 7087,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      },
+      {
+       "frame": 7182,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c06b02-c1-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "As they passed a narrow passage called",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7003,
+     "exit_frame": 7067,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7003,
+      7007,
+      7011,
+      7021,
+      7028,
+      7037,
+      7057
+     ]
+    },
+    {
+     "text": "Green Dragon Alley,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7067,
+     "exit_frame": 7118,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7067,
+      7080,
+      7090
+     ]
+    },
+    {
+     "text": "a tall figure in a cloak stepped",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7127,
+     "exit_frame": 7178,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7127,
+      7129,
+      7135,
+      7151,
+      7158,
+      7160,
+      7167
+     ]
+    },
+    {
+     "text": "out of the shadows.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7178,
+     "exit_frame": 7213,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7178,
+      7187,
+      7190,
+      7192
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c06b03",
+   "start_frame": 7229,
+   "end_frame": 7540,
+   "background": "town",
+   "sky": "day",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "tracking",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -150.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    7480,
+    7520
+   ],
+   "characters": [
+    {
+     "id": "c06b03-c0-woman",
+     "asset": "woman",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 7249,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 7329,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 7409,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 7480,
+       "ease": 40,
+       "transform": {
+        "x": 810.0
+       },
+       "gait": "walk"
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "spurted a blue flame straight into Lucy's",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7232,
+     "exit_frame": 7308,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7232,
+      7244,
+      7248,
+      7253,
+      7267,
+      7281,
+      7292
+     ]
+    },
+    {
+     "text": "face.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7308,
+     "exit_frame": 7326,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7308
+     ]
+    },
+    {
+     "text": "She collapsed into violent fits.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7337,
+     "exit_frame": 7401,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7337,
+      7341,
+      7350,
+      7360,
+      7375
+     ]
+    },
+    {
+     "text": "When her sister looked up,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7409,
+     "exit_frame": 7457,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7409,
+      7415,
+      7418,
+      7430,
+      7438
+     ]
+    },
+    {
+     "text": "the figure had walked calmly away.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7457,
+     "exit_frame": 7526,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7457,
+      7462,
+      7473,
+      7480,
+      7488,
+      7500
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c06b04",
+   "start_frame": 7540,
+   "end_frame": 7797,
+   "background": "town",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "drift-in",
+   "camera": {
+    "x": -364.7,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -454.2,
+    "y": 30.0,
+    "zoom": 1.288,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c06b04-c0-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "young women. Two attacks.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7543,
+     "exit_frame": 7597,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7543,
+      7550,
+      7561,
+      7571
+     ]
+    },
+    {
+     "text": "The same impossible details.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7604,
+     "exit_frame": 7646,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7604,
+      7607,
+      7614,
+      7629
+     ]
+    },
+    {
+     "text": "Fire from the mouth.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7646,
+     "exit_frame": 7704,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7646,
+      7673,
+      7682,
+      7685
+     ]
+    },
+    {
+     "text": "Claws. A cloak.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7704,
+     "exit_frame": 7742,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7704,
+      7721,
+      7723
+     ]
+    },
+    {
+     "text": "London was terrified.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7750,
+     "exit_frame": 7788,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7750,
+      7757,
+      7766
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c07b01",
+   "start_frame": 7797,
+   "end_frame": 8038,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "dip",
+   "shot": "establishing",
+   "camera": {
+    "x": 0,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    7797,
+    7917
+   ],
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "Who Was He",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 7797,
+     "exit_frame": 7882,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "So who was Spring-heeled Jack?",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7858,
+     "exit_frame": 7917,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7858,
+      7863,
+      7867,
+      7871,
+      7893
+     ]
+    },
+    {
+     "text": "Remember the letter about rich young gentlemen",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7924,
+     "exit_frame": 7999,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7924,
+      7933,
+      7940,
+      7948,
+      7958,
+      7970,
+      7981
+     ]
+    },
+    {
+     "text": "and a bet.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 7999,
+     "exit_frame": 8028,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      7999,
+      8007,
+      8009
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c07b02",
+   "start_frame": 8038,
+   "end_frame": 8413,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": 100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "Rumour pointed at one man in particular.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8039,
+     "exit_frame": 8108,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8039,
+      8048,
+      8058,
+      8066,
+      8072,
+      8081,
+      8086
+     ]
+    },
+    {
+     "text": "Henry Beresford, the Marquess of Waterford.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8127,
+     "exit_frame": 8218,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8127,
+      8129,
+      8162,
+      8166,
+      8182,
+      8188
+     ]
+    },
+    {
+     "text": "A wild young aristocrat famous for drunken",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8221,
+     "exit_frame": 8312,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8221,
+      8231,
+      8241,
+      8254,
+      8278,
+      8289,
+      8303
+     ]
+    },
+    {
+     "text": "pranks, brawls, and cruel jokes.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8312,
+     "exit_frame": 8396,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8312,
+      8330,
+      8362,
+      8365,
+      8372
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c07b03",
+   "start_frame": 8413,
+   "end_frame": 8753,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "drift-in",
+   "camera": {
+    "x": 0.0,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 30.0,
+    "zoom": 1.288,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "Legend says that in eighteen thirty seven",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8414,
+     "exit_frame": 8491,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8414,
+      8423,
+      8435,
+      8446,
+      8454,
+      8462,
+      8470
+     ]
+    },
+    {
+     "text": "he and his friends painted a town",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8506,
+     "exit_frame": 8553,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8506,
+      8507,
+      8510,
+      8514,
+      8523,
+      8542,
+      8545
+     ]
+    },
+    {
+     "text": "red, literally, which many people believe gave",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8553,
+     "exit_frame": 8663,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8553,
+      8582,
+      8611,
+      8622,
+      8629,
+      8642,
+      8654
+     ]
+    },
+    {
+     "text": "us the expression paint the town red.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8663,
+     "exit_frame": 8743,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8663,
+      8671,
+      8677,
+      8690,
+      8701,
+      8710,
+      8717
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c07b04",
+   "start_frame": 8753,
+   "end_frame": 9110,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c07b04-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 8773,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 8853,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 8933,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 9013,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c07b04-c1-tree",
+     "asset": "tree",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "Was he Spring-heeled Jack?",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8755,
+     "exit_frame": 8808,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8755,
+      8761,
+      8765,
+      8786
+     ]
+    },
+    {
+     "text": "It was never proven.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8814,
+     "exit_frame": 8842,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8814,
+      8819,
+      8822,
+      8831
+     ]
+    },
+    {
+     "text": "And there is one problem.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8842,
+     "exit_frame": 8906,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8842,
+      8863,
+      8867,
+      8872,
+      8879
+     ]
+    },
+    {
+     "text": "The sightings did not stop when he",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8917,
+     "exit_frame": 8972,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8917,
+      8920,
+      8931,
+      8941,
+      8948,
+      8960,
+      8969
+     ]
+    },
+    {
+     "text": "married and settled down.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 8972,
+     "exit_frame": 9026,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      8972,
+      8982,
+      8991,
+      8999
+     ]
+    },
+    {
+     "text": "They did not even stop when he",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9031,
+     "exit_frame": 9075,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9031,
+      9035,
+      9039,
+      9045,
+      9052,
+      9063,
+      9072
+     ]
+    },
+    {
+     "text": "died.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9075,
+     "exit_frame": 9096,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9075
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c07b05",
+   "start_frame": 9110,
+   "end_frame": 9382,
+   "background": "town",
+   "sky": "day",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": -100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c07b05-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 745.1505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9110,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9200,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9290,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 787.5340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9127,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9217,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9307,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 829.9175257731958,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9144,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9234,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9324,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 892.3010309278351,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9161,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9251,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9341,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 934.6845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9178,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9268,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9358,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 977.0680412371133,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9195,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9285,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 1039.4515463917526,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9122,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9212,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9302,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1081.8350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9139,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9229,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9319,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1124.2185567010308,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9156,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9246,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9336,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c07b05-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1186.6020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 9173,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 9263,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 9353,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "Others blamed copycats,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9112,
+     "exit_frame": 9169,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9112,
+      9120,
+      9131
+     ]
+    },
+    {
+     "text": "pranksters in masks,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9170,
+     "exit_frame": 9210,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9170,
+      9184,
+      9191
+     ]
+    },
+    {
+     "text": "or plain mass panic.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9214,
+     "exit_frame": 9276,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9214,
+      9224,
+      9236,
+      9249
+     ]
+    },
+    {
+     "text": "And some people simply believed it was",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9283,
+     "exit_frame": 9342,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9283,
+      9288,
+      9294,
+      9305,
+      9313,
+      9332,
+      9337
+     ]
+    },
+    {
+     "text": "the Devil himself.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9342,
+     "exit_frame": 9376,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9342,
+      9347,
+      9355
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c08b01",
+   "start_frame": 9382,
+   "end_frame": 9800,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "dip",
+   "shot": "establishing",
+   "camera": {
+    "x": -86.2,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -86.2,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    9382,
+    9502
+   ],
+   "characters": [
+    {
+     "id": "c08b01-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 9402,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 9492,
+       "ease": 40,
+       "transform": {
+        "x": 787.5
+       },
+       "gait": "walk"
+      },
+      {
+       "frame": 9562,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 9642,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 9706,
+       "mouth": "D"
+      },
+      {
+       "frame": 9706,
+       "ease": 10,
+       "pose": {
+        "arm_left": 42.6,
+        "forearm_left": -24.4,
+        "arm_right": -73.1,
+        "forearm_right": -36.5
+       }
+      },
+      {
+       "frame": 9708,
+       "mouth": "G"
+      },
+      {
+       "frame": 9711,
+       "mouth": "B"
+      },
+      {
+       "frame": 9714,
+       "mouth": "B"
+      },
+      {
+       "frame": 9718,
+       "mouth": "F"
+      },
+      {
+       "frame": 9721,
+       "mouth": "B"
+      },
+      {
+       "frame": 9724,
+       "mouth": "E"
+      },
+      {
+       "frame": 9728,
+       "mouth": "H"
+      },
+      {
+       "frame": 9731,
+       "mouth": "D"
+      },
+      {
+       "frame": 9733,
+       "mouth": "E"
+      },
+      {
+       "frame": 9736,
+       "mouth": "G"
+      },
+      {
+       "frame": 9739,
+       "mouth": "C"
+      },
+      {
+       "frame": 9742,
+       "mouth": "F"
+      },
+      {
+       "frame": 9745,
+       "mouth": "D"
+      },
+      {
+       "frame": 9748,
+       "mouth": "H"
+      },
+      {
+       "frame": 9751,
+       "mouth": "H"
+      },
+      {
+       "frame": 9751,
+       "ease": 10,
+       "pose": {
+        "arm_left": 18.3,
+        "forearm_left": -85.3,
+        "arm_right": -18.3,
+        "forearm_right": 85.3
+       }
+      },
+      {
+       "frame": 9754,
+       "mouth": "D"
+      },
+      {
+       "frame": 9757,
+       "mouth": "B"
+      },
+      {
+       "frame": 9760,
+       "mouth": "B"
+      },
+      {
+       "frame": 9764,
+       "mouth": "G"
+      },
+      {
+       "frame": 9767,
+       "mouth": "B"
+      },
+      {
+       "frame": 9771,
+       "mouth": "X"
+      },
+      {
+       "frame": 9777,
+       "ease": 10,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The Return",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 9382,
+     "exit_frame": 9468,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "Over the next decades,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9441,
+     "exit_frame": 9479,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9441,
+      9452,
+      9456,
+      9461
+     ]
+    },
+    {
+     "text": "reports came from all over England.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9479,
+     "exit_frame": 9553,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9479,
+      9492,
+      9505,
+      9512,
+      9521,
+      9530
+     ]
+    },
+    {
+     "text": "Sheffield. Norfolk.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9565,
+     "exit_frame": 9613,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9565,
+      9592
+     ]
+    },
+    {
+     "text": "The Midlands.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9625,
+     "exit_frame": 9644,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9625,
+      9625
+     ]
+    },
+    {
+     "text": "Always the same story:",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9656,
+     "exit_frame": 9704,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9656,
+      9662,
+      9670,
+      9678
+     ]
+    },
+    {
+     "text": "a figure who leapt over walls and",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9706,
+     "exit_frame": 9764,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9706,
+      9708,
+      9718,
+      9728,
+      9733,
+      9742,
+      9754
+     ]
+    },
+    {
+     "text": "vanished.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9764,
+     "exit_frame": 9783,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9764
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c08b02",
+   "start_frame": 9800,
+   "end_frame": 10250,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c08b02-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 9820,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 9900,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 9980,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 10016,
+       "pose": {
+        "arm_left": 42.7,
+        "forearm_left": -24.4,
+        "arm_right": -73.2,
+        "forearm_right": -36.6
+       },
+       "ease": 5
+      },
+      {
+       "frame": 10046,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      },
+      {
+       "frame": 10140,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 10220,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "In August eighteen seventy seven,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9800,
+     "exit_frame": 9865,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9800,
+      9803,
+      9813,
+      9826,
+      9840
+     ]
+    },
+    {
+     "text": "it was reported at the army camp",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9866,
+     "exit_frame": 9922,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9866,
+      9871,
+      9874,
+      9887,
+      9896,
+      9901,
+      9911
+     ]
+    },
+    {
+     "text": "at Aldershot. Sentries on night duty said",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 9922,
+     "exit_frame": 10028,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      9922,
+      9930,
+      9961,
+      9991,
+      9998,
+      10006,
+      10016
+     ]
+    },
+    {
+     "text": "a figure sprang out of the dark,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10028,
+     "exit_frame": 10090,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10028,
+      10031,
+      10042,
+      10051,
+      10063,
+      10066,
+      10069
+     ]
+    },
+    {
+     "text": "leapt over them,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10095,
+     "exit_frame": 10131,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10095,
+      10101,
+      10113
+     ]
+    },
+    {
+     "text": "and slapped their faces with a cold,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10131,
+     "exit_frame": 10192,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10131,
+      10137,
+      10145,
+      10155,
+      10166,
+      10177,
+      10180
+     ]
+    },
+    {
+     "text": "clammy hand.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10192,
+     "exit_frame": 10239,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10192,
+      10217
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c08b03",
+   "start_frame": 10250,
+   "end_frame": 10501,
+   "background": "hills",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "establishing",
+   "camera": {
+    "x": 0.0,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    10250,
+    10370
+   ],
+   "characters": [
+    {
+     "id": "c08b03-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 10270,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 10350,
+       "ease": 20,
+       "pose": {
+        "head": 3.7,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 10430,
+       "ease": 20,
+       "pose": {
+        "head": -3.7,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "According to the stories,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10250,
+     "exit_frame": 10291,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10250,
+      10258,
+      10268,
+      10271
+     ]
+    },
+    {
+     "text": "the soldiers opened fire.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10291,
+     "exit_frame": 10348,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10291,
+      10294,
+      10307,
+      10321
+     ]
+    },
+    {
+     "text": "The figure did not fall.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10358,
+     "exit_frame": 10410,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10358,
+      10361,
+      10372,
+      10379,
+      10387
+     ]
+    },
+    {
+     "text": "It simply bounded away into the night.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10418,
+     "exit_frame": 10492,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10418,
+      10420,
+      10426,
+      10441,
+      10456,
+      10467,
+      10472
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c08b04",
+   "start_frame": 10501,
+   "end_frame": 10803,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": -100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "army never caught anyone.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10504,
+     "exit_frame": 10556,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10504,
+      10512,
+      10522,
+      10531
+     ]
+    },
+    {
+     "text": "And by then,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10569,
+     "exit_frame": 10597,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10569,
+      10573,
+      10577
+     ]
+    },
+    {
+     "text": "Spring-heeled Jack had already escaped into another",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10597,
+     "exit_frame": 10685,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10597,
+      10622,
+      10630,
+      10641,
+      10651,
+      10664,
+      10673
+     ]
+    },
+    {
+     "text": "world entirely.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10685,
+     "exit_frame": 10725,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10685,
+      10697
+     ]
+    },
+    {
+     "text": "The world of the penny dreadfuls.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10741,
+     "exit_frame": 10803,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10741,
+      10743,
+      10752,
+      10762,
+      10765,
+      10772
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c09b01",
+   "start_frame": 10803,
+   "end_frame": 11233,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "dip",
+   "shot": "establishing",
+   "camera": {
+    "x": -330.0,
+    "y": 30.0,
+    "zoom": 1.21,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -310.6,
+    "y": 30.0,
+    "zoom": 1.08,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    10803,
+    10923
+   ],
+   "characters": [
+    {
+     "id": "c09b01-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 745.1505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10803,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 10893,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 10983,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11073,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11163,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 787.5340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10820,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 10910,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11000,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11090,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11180,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 829.9175257731958,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10837,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 10927,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11017,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11107,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11197,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 892.3010309278351,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10854,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 10944,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11034,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11124,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11214,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 934.6845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10871,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 10961,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11051,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11141,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 977.0680412371133,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10888,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 10978,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11068,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11158,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 1039.4515463917526,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10815,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 10905,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 10995,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11085,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11175,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1081.8350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10832,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 10922,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11012,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11102,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11192,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1124.2185567010308,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10849,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 10939,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11029,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11119,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11209,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c09b01-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1186.6020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 10866,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 10956,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 11046,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 11136,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "c09b01-c1-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "The Monster Becomes a Hero",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 10803,
+     "exit_frame": 10888,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "Penny dreadfuls were cheap illustrated serials sold",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10864,
+     "exit_frame": 10954,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10864,
+      10870,
+      10890,
+      10894,
+      10910,
+      10928,
+      10944
+     ]
+    },
+    {
+     "text": "to working boys for a penny an",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 10954,
+     "exit_frame": 11011,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      10954,
+      10961,
+      10969,
+      10979,
+      10993,
+      10996,
+      11004
+     ]
+    },
+    {
+     "text": "issue.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11011,
+     "exit_frame": 11033,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11011
+     ]
+    },
+    {
+     "text": "Murder, ghosts,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11041,
+     "exit_frame": 11087,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11041,
+      11068
+     ]
+    },
+    {
+     "text": "highwaymen. They were the comic books of",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11098,
+     "exit_frame": 11173,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11098,
+      11130,
+      11137,
+      11140,
+      11143,
+      11150,
+      11164
+     ]
+    },
+    {
+     "text": "the Victorian age.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11173,
+     "exit_frame": 11218,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11173,
+      11177,
+      11192
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c09b02",
+   "start_frame": 11233,
+   "end_frame": 11508,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "drift-in",
+   "camera": {
+    "x": -364.7,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -454.2,
+    "y": 30.0,
+    "zoom": 1.288,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c09b02-c0-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "And from the eighteen sixties onward,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11235,
+     "exit_frame": 11300,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11235,
+      11239,
+      11243,
+      11247,
+      11263,
+      11279
+     ]
+    },
+    {
+     "text": "Spring-heeled Jack became one of their stars.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11311,
+     "exit_frame": 11390,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11311,
+      11330,
+      11340,
+      11351,
+      11363,
+      11365,
+      11370
+     ]
+    },
+    {
+     "text": "But the writers did something nobody expected.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11405,
+     "exit_frame": 11492,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11405,
+      11411,
+      11414,
+      11423,
+      11435,
+      11445,
+      11459
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c09b03",
+   "start_frame": 11508,
+   "end_frame": 11925,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b03-c0-herojack",
+     "asset": "herojack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 11528,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 11608,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 11688,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 11768,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 11848,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "made him the good guy.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11510,
+     "exit_frame": 11557,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11510,
+      11516,
+      11524,
+      11529,
+      11535
+     ]
+    },
+    {
+     "text": "In the later serials,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11570,
+     "exit_frame": 11611,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11570,
+      11572,
+      11575,
+      11582
+     ]
+    },
+    {
+     "text": "Jack is a wronged young aristocrat who",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11611,
+     "exit_frame": 11684,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11611,
+      11619,
+      11629,
+      11632,
+      11649,
+      11653,
+      11676
+     ]
+    },
+    {
+     "text": "puts on a devil costume and spring-loaded",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11684,
+     "exit_frame": 11756,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11684,
+      11690,
+      11696,
+      11698,
+      11707,
+      11720,
+      11735
+     ]
+    },
+    {
+     "text": "boots, and hunts down criminals who are",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11756,
+     "exit_frame": 11835,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11756,
+      11783,
+      11790,
+      11796,
+      11806,
+      11816,
+      11831
+     ]
+    },
+    {
+     "text": "too rich or too powerful for the",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11835,
+     "exit_frame": 11895,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11835,
+      11842,
+      11854,
+      11859,
+      11866,
+      11881,
+      11891
+     ]
+    },
+    {
+     "text": "law.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11895,
+     "exit_frame": 11915,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11895
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c09b04",
+   "start_frame": 11925,
+   "end_frame": 12158,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b04-c0-herojack",
+     "asset": "herojack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 11945,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 12025,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 12105,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "He rescues women in danger.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11925,
+     "exit_frame": 11980,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11925,
+      11927,
+      11941,
+      11952,
+      11959
+     ]
+    },
+    {
+     "text": "He terrifies corrupt men.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 11991,
+     "exit_frame": 12053,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      11991,
+      11996,
+      12013,
+      12026
+     ]
+    },
+    {
+     "text": "He leaps across the rooftops of London",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12064,
+     "exit_frame": 12120,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12064,
+      12065,
+      12069,
+      12079,
+      12088,
+      12104,
+      12112
+     ]
+    },
+    {
+     "text": "at night.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12120,
+     "exit_frame": 12148,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12120,
+      12128
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c09b05",
+   "start_frame": 12158,
+   "end_frame": 12568,
+   "background": "town",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0.0,
+    "y": 110.0,
+    "zoom": 1.512,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c09b05-c0-herojack",
+     "asset": "herojack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 12178,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 12258,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 12338,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 12418,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 12498,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "A secret identity.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12161,
+     "exit_frame": 12198,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12161,
+      12163,
+      12171
+     ]
+    },
+    {
+     "text": "A costume.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12211,
+     "exit_frame": 12236,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12211,
+      12213
+     ]
+    },
+    {
+     "text": "Gadgets.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12255,
+     "exit_frame": 12274,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12255
+     ]
+    },
+    {
+     "text": "A mission to punish the wicked.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12285,
+     "exit_frame": 12336,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12285,
+      12285,
+      12292,
+      12301,
+      12307,
+      12318
+     ]
+    },
+    {
+     "text": "Some historians call him one of the",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12350,
+     "exit_frame": 12408,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12350,
+      12355,
+      12377,
+      12386,
+      12397,
+      12401,
+      12404
+     ]
+    },
+    {
+     "text": "earliest superheroes,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12408,
+     "exit_frame": 12451,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12408,
+      12419
+     ]
+    },
+    {
+     "text": "decades before the first comic book ever",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12464,
+     "exit_frame": 12539,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12464,
+      12475,
+      12492,
+      12497,
+      12508,
+      12517,
+      12530
+     ]
+    },
+    {
+     "text": "existed.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12539,
+     "exit_frame": 12568,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12539
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c10b01",
+   "start_frame": 12568,
+   "end_frame": 13063,
+   "background": "town",
+   "sky": "dusk",
+   "fx": [],
+   "transition": "dip",
+   "shot": "establishing",
+   "camera": {
+    "x": -86.2,
+    "y": 7.6,
+    "zoom": 1.12,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -86.2,
+    "y": -0.0,
+    "zoom": 1.0,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    12568,
+    12688
+   ],
+   "characters": [
+    {
+     "id": "c10b01-crowd0-0",
+     "asset": "crowd_1",
+     "z": 812.8453608247422,
+     "rig": {
+      "transform": {
+       "x": 745.1505154639175,
+       "y": 842.8453608247422,
+       "scale": 0.8635051546391752
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12568,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12658,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12748,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12838,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12928,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 13018,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-1",
+     "asset": "crowd_2",
+     "z": 807.7938144329897,
+     "rig": {
+      "transform": {
+       "x": 787.5340206185567,
+       "y": 837.7938144329897,
+       "scale": 0.7913402061855671
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12585,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12675,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12765,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12855,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12945,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 13035,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-2",
+     "asset": "crowd_3",
+     "z": 802.7422680412371,
+     "rig": {
+      "transform": {
+       "x": 829.9175257731958,
+       "y": 832.7422680412371,
+       "scale": 0.7191752577319588
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12602,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12692,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12782,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12872,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12962,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 13052,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-3",
+     "asset": "crowd_4",
+     "z": 811.6907216494845,
+     "rig": {
+      "transform": {
+       "x": 892.3010309278351,
+       "y": 841.6907216494845,
+       "scale": 0.8470103092783505
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12619,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12709,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12799,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12889,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12979,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-4",
+     "asset": "crowd_5",
+     "z": 806.639175257732,
+     "rig": {
+      "transform": {
+       "x": 934.6845360824743,
+       "y": 836.639175257732,
+       "scale": 0.7748453608247423
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12636,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12726,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12816,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12906,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12996,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-5",
+     "asset": "crowd_6",
+     "z": 801.5876288659794,
+     "rig": {
+      "transform": {
+       "x": 977.0680412371133,
+       "y": 831.5876288659794,
+       "scale": 0.7026804123711341
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12653,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12743,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12833,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12923,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 13013,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-6",
+     "asset": "crowd_1",
+     "z": 810.5360824742268,
+     "rig": {
+      "transform": {
+       "x": 1039.4515463917526,
+       "y": 840.5360824742268,
+       "scale": 0.8305154639175257
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12580,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12670,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12760,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12850,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12940,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 13030,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-7",
+     "asset": "crowd_2",
+     "z": 805.4845360824743,
+     "rig": {
+      "transform": {
+       "x": 1081.8350515463917,
+       "y": 835.4845360824743,
+       "scale": 0.7583505154639175
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12597,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12687,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12777,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12867,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12957,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 13047,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-8",
+     "asset": "crowd_3",
+     "z": 800.4329896907217,
+     "rig": {
+      "transform": {
+       "x": 1124.2185567010308,
+       "y": 830.4329896907217,
+       "scale": 0.6861855670103093
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12614,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12704,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12794,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12884,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12974,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-crowd0-9",
+     "asset": "crowd_4",
+     "z": 809.3814432989691,
+     "rig": {
+      "transform": {
+       "x": 1186.6020618556702,
+       "y": 839.3814432989691,
+       "scale": 0.814020618556701
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 12631,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12721,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12811,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 12901,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 12991,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10b01-c1-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 960.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 12588,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 12679,
+       "ease": 40,
+       "transform": {
+        "x": 787.5
+       },
+       "gait": "walk"
+      },
+      {
+       "frame": 12748,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 12828,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 12908,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 12988,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The Last Leap",
+     "x": 960.0,
+     "y": 400,
+     "enter_frame": 12568,
+     "exit_frame": 12653,
+     "style": "title",
+     "animation": "slam"
+    },
+    {
+     "text": "Most books say the last sighting came",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12629,
+     "exit_frame": 12689,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12629,
+      12637,
+      12643,
+      12652,
+      12657,
+      12664,
+      12679
+     ]
+    },
+    {
+     "text": "in nineteen oh four,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12689,
+     "exit_frame": 12716,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12689,
+      12694,
+      12701,
+      12708
+     ]
+    },
+    {
+     "text": "in Everton, Liverpool.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12716,
+     "exit_frame": 12800,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12716,
+      12739,
+      12767
+     ]
+    },
+    {
+     "text": "Crowds said they watched a figure leap",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12811,
+     "exit_frame": 12872,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12811,
+      12829,
+      12833,
+      12838,
+      12846,
+      12853,
+      12864
+     ]
+    },
+    {
+     "text": "up and down William Henry Street,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12872,
+     "exit_frame": 12943,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12872,
+      12882,
+      12889,
+      12895,
+      12904,
+      12917
+     ]
+    },
+    {
+     "text": "clearing whole houses,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12947,
+     "exit_frame": 12981,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12947,
+      12956,
+      12963
+     ]
+    },
+    {
+     "text": "before he vanished for good.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 12981,
+     "exit_frame": 13051,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      12981,
+      13006,
+      13012,
+      13018,
+      13031
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c10b02",
+   "start_frame": 13063,
+   "end_frame": 13272,
+   "background": "town",
+   "sky": "night",
+   "fx": [
+    "rain"
+   ],
+   "transition": "cut",
+   "shot": "drift-in",
+   "camera": {
+    "x": -364.7,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -454.2,
+    "y": 30.0,
+    "zoom": 1.288,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [
+    {
+     "id": "c10b02-c0-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.0,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "After that, nothing.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13068,
+     "exit_frame": 13105,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13068,
+      13072,
+      13078
+     ]
+    },
+    {
+     "text": "Spring-heeled Jack was never caught,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13109,
+     "exit_frame": 13180,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13109,
+      13132,
+      13141,
+      13150,
+      13159
+     ]
+    },
+    {
+     "text": "never unmasked, and never explained.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13186,
+     "exit_frame": 13254,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13186,
+      13190,
+      13220,
+      13221,
+      13229
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c10b03",
+   "start_frame": 13272,
+   "end_frame": 13717,
+   "background": "town",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "push",
+   "camera": {
+    "x": 0.0,
+    "y": 80.0,
+    "zoom": 1.315,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -260.0,
+    "y": 150.8,
+    "zoom": 1.9,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    13569,
+    13650
+   ],
+   "characters": [
+    {
+     "id": "c10b03-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 700.0,
+       "y": 850.0,
+       "scale": 1.7249999999999999
+      }
+     },
+     "beats": [
+      {
+       "frame": 13292,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13372,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 13452,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13490,
+       "pose": {
+        "arm_left": 42.3,
+        "forearm_left": -24.2,
+        "arm_right": -72.5,
+        "forearm_right": -36.2
+       },
+       "ease": 5
+      },
+      {
+       "frame": 13520,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      },
+      {
+       "frame": 13575,
+       "expression": "shocked"
+      },
+      {
+       "frame": 13575,
+       "pose": {
+        "arm_left": 84.6,
+        "forearm_left": -84.6,
+        "arm_right": -84.6,
+        "forearm_right": 84.6,
+        "head": -4.8
+       },
+       "ease": 5
+      },
+      {
+       "frame": 13620,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      },
+      {
+       "frame": 13692,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c10b03-c1-herojack",
+     "asset": "herojack",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1220.0,
+       "y": 850.0,
+       "scale": 1.5
+      }
+     },
+     "beats": [
+      {
+       "frame": 13303,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13383,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 13463,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 13543,
+       "ease": 20,
+       "pose": {
+        "head": 3.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 13623,
+       "ease": 20,
+       "pose": {
+        "head": -3.5,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c10b03-c2-lamp",
+     "asset": "lamp",
+     "flip": false,
+     "z": 850.02,
+     "transform": {
+      "x": 300.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    },
+    {
+     "id": "c10b03-c3-fire",
+     "asset": "fire",
+     "flip": false,
+     "z": 850.03,
+     "transform": {
+      "x": 1620.0,
+      "y": 850.0,
+      "scale": 1.2
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "he was a cruel aristocrat.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13277,
+     "exit_frame": 13327,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13277,
+      13286,
+      13291,
+      13293,
+      13303
+     ]
+    },
+    {
+     "text": "Maybe a dozen copycats.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13349,
+     "exit_frame": 13408,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13349,
+      13355,
+      13363,
+      13373
+     ]
+    },
+    {
+     "text": "Maybe a story that grew every time",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13415,
+     "exit_frame": 13482,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13415,
+      13423,
+      13429,
+      13439,
+      13450,
+      13457,
+      13468
+     ]
+    },
+    {
+     "text": "it was told.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13482,
+     "exit_frame": 13510,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13482,
+      13486,
+      13490
+     ]
+    },
+    {
+     "text": "But the strangest part is that a",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13523,
+     "exit_frame": 13575,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13523,
+      13523,
+      13527,
+      13547,
+      13556,
+      13564,
+      13570
+     ]
+    },
+    {
+     "text": "terrified city slowly turned its nightmare into",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13575,
+     "exit_frame": 13676,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13575,
+      13593,
+      13613,
+      13628,
+      13644,
+      13652,
+      13660
+     ]
+    },
+    {
+     "text": "a hero.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13676,
+     "exit_frame": 13702,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13676,
+      13681
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c10b04",
+   "start_frame": 13717,
+   "end_frame": 14009,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": 100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -100.2,
+    "y": 30.0,
+    "zoom": 1.15,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "If you like true stories like this,",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13720,
+     "exit_frame": 13783,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13720,
+      13722,
+      13726,
+      13732,
+      13741,
+      13759,
+      13766
+     ]
+    },
+    {
+     "text": "the forgotten legends that came before the",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13783,
+     "exit_frame": 13855,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13783,
+      13792,
+      13802,
+      13818,
+      13831,
+      13839,
+      13850
+     ]
+    },
+    {
+     "text": "comics, subscribe.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13855,
+     "exit_frame": 13900,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13855,
+      13877
+     ]
+    },
+    {
+     "text": "The next one is waiting.",
+     "x": 960.0,
+     "y": 1010,
+     "enter_frame": 13908,
+     "exit_frame": 13965,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      13908,
+      13926,
+      13931,
+      13940,
+      13944
+     ]
+    }
+   ]
+  }
+ ]
+}

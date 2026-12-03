@@ -1,0 +1,942 @@
+{
+ "title": "She Opened the Door to Spring-Heeled Jack (1838)",
+ "theme": "lore",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "lipsync": null,
+ "scenes": [
+  {
+   "id": "c01b01",
+   "start_frame": 0,
+   "end_frame": 286,
+   "background": "garden",
+   "sky": "night",
+   "fx": [
+    "mist"
+   ],
+   "transition": "cut",
+   "shot": "establishing",
+   "camera": {
+    "x": 0,
+    "y": 7.6,
+    "zoom": 1.991,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 0,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    0,
+    120
+   ],
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "She Opened the Door to Spring-Heeled Jack (1838)",
+     "x": 540.0,
+     "y": 560,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "title",
+     "animation": "none"
+    },
+    {
+     "text": "SHE OPENED THE DOOR",
+     "x": 540.0,
+     "y": 660,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "subtitle",
+     "animation": "none"
+    },
+    {
+     "text": "London. February, eighteen thirty",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 43,
+     "exit_frame": 111,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      43,
+      68,
+      95,
+      103
+     ]
+    },
+    {
+     "text": "eight.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 111,
+     "exit_frame": 130,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      111
+     ]
+    },
+    {
+     "text": "Late at night,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 145,
+     "exit_frame": 170,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      145,
+      145,
+      152
+     ]
+    },
+    {
+     "text": "someone rings the bell",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 173,
+     "exit_frame": 203,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      173,
+      178,
+      187,
+      196
+     ]
+    },
+    {
+     "text": "at a quiet house",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 203,
+     "exit_frame": 236,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      203,
+      211,
+      212,
+      219
+     ]
+    },
+    {
+     "text": "in Old Ford.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 236,
+     "exit_frame": 276,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      236,
+      244,
+      250
+     ]
+    },
+    {
+     "text": "She Opened the Door to Spring-Heeled Jack (1838)",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 72,
+     "exit_frame": 286,
+     "style": "subtitle",
+     "animation": "fade"
+    }
+   ]
+  },
+  {
+   "id": "c01b02",
+   "start_frame": 286,
+   "end_frame": 530,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 236.2,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 236.2,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b02-c0-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 993.75,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 306,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 386,
+       "ease": 20,
+       "pose": {
+        "head": 2.9,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 466,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b02-c1-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1196.25,
+       "y": 850.0,
+       "scale": 1.035
+      }
+     },
+     "beats": [
+      {
+       "frame": 317,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 397,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 477,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b02-c2-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.02,
+     "rig": {
+      "transform": {
+       "x": 1398.75,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 328,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 408,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 488,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b02-c3-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.03,
+     "transform": {
+      "x": 825.0,
+      "y": 850.0,
+      "scale": 0.6749999999999999
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "An eighteen year old",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 291,
+     "exit_frame": 322,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      291,
+      292,
+      301,
+      313
+     ]
+    },
+    {
+     "text": "girl named Jane Alsop",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 322,
+     "exit_frame": 367,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      322,
+      332,
+      341,
+      353
+     ]
+    },
+    {
+     "text": "opens the door.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 367,
+     "exit_frame": 416,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      367,
+      387,
+      396
+     ]
+    },
+    {
+     "text": "A man in a",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 426,
+     "exit_frame": 446,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      426,
+      428,
+      436,
+      443
+     ]
+    },
+    {
+     "text": "long cloak is standing",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 446,
+     "exit_frame": 483,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      446,
+      453,
+      467,
+      475
+     ]
+    },
+    {
+     "text": "in the dark.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 483,
+     "exit_frame": 518,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      483,
+      494,
+      498
+     ]
+    },
+    {
+     "text": "She Opened the Door to Spring-Heeled Jack (1838)",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 286,
+     "exit_frame": 530,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b03",
+   "start_frame": 530,
+   "end_frame": 760,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": 19.0,
+    "y": 152.5,
+    "zoom": 3.413,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": -19.0,
+    "y": 152.5,
+    "zoom": 3.413,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "I am a policeman,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 535,
+     "exit_frame": 563,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      535,
+      536,
+      540,
+      543
+     ]
+    },
+    {
+     "text": "he says.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 563,
+     "exit_frame": 584,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      563,
+      565
+     ]
+    },
+    {
+     "text": "For God's sake,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 595,
+     "exit_frame": 620,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      595,
+      596,
+      609
+     ]
+    },
+    {
+     "text": "bring me a light.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 620,
+     "exit_frame": 651,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      620,
+      623,
+      628,
+      632
+     ]
+    },
+    {
+     "text": "We have caught Spring-heeled",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 658,
+     "exit_frame": 695,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      658,
+      661,
+      663,
+      669
+     ]
+    },
+    {
+     "text": "Jack, here in the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 695,
+     "exit_frame": 728,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      695,
+      703,
+      718,
+      724
+     ]
+    },
+    {
+     "text": "lane.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 728,
+     "exit_frame": 746,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      728
+     ]
+    },
+    {
+     "text": "She Opened the Door to Spring-Heeled Jack (1838)",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 530,
+     "exit_frame": 760,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b04",
+   "start_frame": 760,
+   "end_frame": 942,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 236.2,
+    "y": 22.8,
+    "zoom": 1.872,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 236.2,
+    "y": 22.8,
+    "zoom": 1.872,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b04-c0-jane",
+     "asset": "jane",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1050.0,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 780,
+       "ease": 20,
+       "pose": {
+        "head": -2.9,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 860,
+       "ease": 20,
+       "pose": {
+        "head": 2.9,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b04-c1-woman",
+     "asset": "woman",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1342.5,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 791,
+       "ease": 20,
+       "pose": {
+        "head": -3.1,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 871,
+       "ease": 20,
+       "pose": {
+        "head": 3.1,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b04-c2-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.02,
+     "transform": {
+      "x": 825.0,
+      "y": 850.0,
+      "scale": 0.6749999999999999
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "She hurries back with",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 761,
+     "exit_frame": 791,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      761,
+      765,
+      776,
+      785
+     ]
+    },
+    {
+     "text": "a candle.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 791,
+     "exit_frame": 814,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      791,
+      794
+     ]
+    },
+    {
+     "text": "And the moment she",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 824,
+     "exit_frame": 847,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      824,
+      828,
+      832,
+      841
+     ]
+    },
+    {
+     "text": "hands it to him,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 847,
+     "exit_frame": 872,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      847,
+      855,
+      862,
+      865
+     ]
+    },
+    {
+     "text": "he throws off his",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 872,
+     "exit_frame": 909,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      872,
+      884,
+      892,
+      904
+     ]
+    },
+    {
+     "text": "cloak.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 909,
+     "exit_frame": 929,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      909
+     ]
+    },
+    {
+     "text": "She Opened the Door to Spring-Heeled Jack (1838)",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 760,
+     "exit_frame": 942,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b05",
+   "start_frame": 942,
+   "end_frame": 1279,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "push",
+   "camera": {
+    "x": 236.2,
+    "y": 172.0,
+    "zoom": 3.896,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 236.2,
+    "y": 172.5,
+    "zoom": 4.48,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    1187,
+    1268
+   ],
+   "characters": [
+    {
+     "id": "c01b05-c0-jack",
+     "asset": "jack",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1196.25,
+       "y": 850.0,
+       "scale": 1.035
+      }
+     },
+     "beats": [
+      {
+       "frame": 962,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1042,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 1122,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1193,
+       "expression": "neutral"
+      },
+      {
+       "frame": 1193,
+       "pose": {
+        "arm_left": 181.8,
+        "forearm_left": 0.0,
+        "arm_right": -181.8,
+        "forearm_right": 0.0,
+        "head": -3.6
+       },
+       "ease": 5
+      },
+      {
+       "frame": 1223,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 5
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "almost seventy years,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 946,
+     "exit_frame": 985,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      946,
+      955,
+      971
+     ]
+    },
+    {
+     "text": "this thing haunted England.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 985,
+     "exit_frame": 1032,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      985,
+      992,
+      1000,
+      1007
+     ]
+    },
+    {
+     "text": "It leapt over walls",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1046,
+     "exit_frame": 1072,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1046,
+      1048,
+      1052,
+      1061
+     ]
+    },
+    {
+     "text": "no man could climb.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1072,
+     "exit_frame": 1121,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1072,
+      1083,
+      1093,
+      1100
+     ]
+    },
+    {
+     "text": "Soldiers shot at it.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1148,
+     "exit_frame": 1189,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1148,
+      1148,
+      1160,
+      1174
+     ]
+    },
+    {
+     "text": "It laughed and vanished.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1189,
+     "exit_frame": 1234,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1189,
+      1193,
+      1201,
+      1211
+     ]
+    },
+    {
+     "text": "She Opened the Door to Spring-Heeled Jack (1838)",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 942,
+     "exit_frame": 1279,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  }
+ ]
+}

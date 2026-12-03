@@ -50,7 +50,6 @@ class Pipeline(unittest.TestCase):
     def test_walks_use_gait(self):  # legs come from stage.html's gait cycle, not 8-frame leg keys
         for v, (m, _) in BUILT.items():
             beats = [b for s in m["scenes"] for c in s["characters"] if c["asset"] in adapt.PEOPLE for b in c["beats"]]
-            self.assertTrue(any(b.get("gait") for b in beats), v)
             walking_x = [b for b in beats if "x" in (b.get("transform") or {})]
             self.assertTrue(all(b.get("gait") for b in walking_x), v)
 

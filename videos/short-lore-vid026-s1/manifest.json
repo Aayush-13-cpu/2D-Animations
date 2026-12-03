@@ -1,0 +1,1757 @@
+{
+ "title": "The Night the Golem of Prague Went Mad",
+ "theme": "lore",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "lipsync": null,
+ "scenes": [
+  {
+   "id": "c01b01",
+   "start_frame": 0,
+   "end_frame": 381,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "establishing",
+   "camera": {
+    "x": 236.2,
+    "y": 7.6,
+    "zoom": 1.991,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 236.2,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    0,
+    120
+   ],
+   "characters": [
+    {
+     "id": "c01b01-c0-rabbi",
+     "asset": "rabbi",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1050.0,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 20,
+       "ease": 20,
+       "pose": {
+        "head": -2.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 100,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 190,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": -65.7,
+        "forearm_right": -8.2,
+        "head": -3.3
+       },
+       "ease": 10
+      },
+      {
+       "frame": 232,
+       "pose": {
+        "arm_left": 0.0,
+        "forearm_left": 0.0,
+        "arm_right": 0.0,
+        "forearm_right": 0.0,
+        "head": 0.0
+       },
+       "ease": 10
+      },
+      {
+       "frame": 260,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 340,
+       "ease": 20,
+       "pose": {
+        "head": -2.5,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b01-c1-golem",
+     "asset": "golem",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1342.5,
+       "y": 850.0,
+       "scale": 1.53
+      }
+     },
+     "beats": [
+      {
+       "frame": 31,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 111,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 191,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 271,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 351,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b01-c2-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.02,
+     "transform": {
+      "x": 825.0,
+      "y": 850.0,
+      "scale": 0.6749999999999999
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    },
+    {
+     "id": "c01b01-c3-scroll",
+     "asset": "scroll",
+     "flip": false,
+     "z": 850.03,
+     "transform": {
+      "x": 1567.5,
+      "y": 850.0,
+      "scale": 0.6749999999999999
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": null
+    }
+   ],
+   "text": [
+    {
+     "text": "The Night the Golem of Prague Went Mad",
+     "x": 540.0,
+     "y": 560,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "title",
+     "animation": "none"
+    },
+    {
+     "text": "HE FORGOT ONE RULE",
+     "x": 540.0,
+     "y": 660,
+     "enter_frame": 0,
+     "exit_frame": 72,
+     "style": "subtitle",
+     "animation": "none"
+    },
+    {
+     "text": "There was one rule.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 48,
+     "exit_frame": 86,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      48,
+      52,
+      56,
+      64
+     ]
+    },
+    {
+     "text": "Every Friday, before the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 98,
+     "exit_frame": 140,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      98,
+      103,
+      122,
+      132
+     ]
+    },
+    {
+     "text": "Sabbath began,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 140,
+     "exit_frame": 174,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      140,
+      147
+     ]
+    },
+    {
+     "text": "the rabbi took the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 184,
+     "exit_frame": 208,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      184,
+      184,
+      190,
+      203
+     ]
+    },
+    {
+     "text": "scroll out of the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 208,
+     "exit_frame": 236,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      208,
+      217,
+      230,
+      233
+     ]
+    },
+    {
+     "text": "golem's mouth,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 236,
+     "exit_frame": 271,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      236,
+      251
+     ]
+    },
+    {
+     "text": "and it lay still",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 278,
+     "exit_frame": 301,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      278,
+      281,
+      284,
+      289
+     ]
+    },
+    {
+     "text": "until the holy day",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 301,
+     "exit_frame": 341,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      301,
+      310,
+      320,
+      328
+     ]
+    },
+    {
+     "text": "was over.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 341,
+     "exit_frame": 371,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      341,
+      348
+     ]
+    },
+    {
+     "text": "The Night the Golem of Prague Went Mad",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 72,
+     "exit_frame": 381,
+     "style": "subtitle",
+     "animation": "fade"
+    }
+   ]
+  },
+  {
+   "id": "c01b02",
+   "start_frame": 381,
+   "end_frame": 454,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "pan",
+   "camera": {
+    "x": -19.0,
+    "y": 152.5,
+    "zoom": 3.413,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 19.0,
+    "y": 152.5,
+    "zoom": 3.413,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [],
+   "props": [],
+   "text": [
+    {
+     "text": "Then one Friday,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 385,
+     "exit_frame": 403,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      385,
+      385,
+      391
+     ]
+    },
+    {
+     "text": "he forgot.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 403,
+     "exit_frame": 434,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      403,
+      414
+     ]
+    },
+    {
+     "text": "The Night the Golem of Prague Went Mad",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 381,
+     "exit_frame": 454,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b03",
+   "start_frame": 454,
+   "end_frame": 741,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 236.2,
+    "y": 172.5,
+    "zoom": 3.911,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 236.2,
+    "y": 172.5,
+    "zoom": 3.911,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b03-c0-rabbi",
+     "asset": "rabbi",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1196.25,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 474,
+       "ease": 20,
+       "pose": {
+        "head": -2.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 554,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 634,
+       "ease": 20,
+       "pose": {
+        "head": -2.5,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 714,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b03-c1-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.01,
+     "transform": {
+      "x": 825.0,
+      "y": 850.0,
+      "scale": 0.6749999999999999
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "The rabbi was already",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 457,
+     "exit_frame": 493,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      457,
+      457,
+      465,
+      479
+     ]
+    },
+    {
+     "text": "in the synagogue,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 493,
+     "exit_frame": 519,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      493,
+      499,
+      502
+     ]
+    },
+    {
+     "text": "leading the prayers.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 519,
+     "exit_frame": 557,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      519,
+      530,
+      538
+     ]
+    },
+    {
+     "text": "Back at the house,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 576,
+     "exit_frame": 610,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      576,
+      580,
+      585,
+      589
+     ]
+    },
+    {
+     "text": "the golem stood alone",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 610,
+     "exit_frame": 641,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      610,
+      613,
+      626,
+      635
+     ]
+    },
+    {
+     "text": "in the dark.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 641,
+     "exit_frame": 676,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      641,
+      654,
+      658
+     ]
+    },
+    {
+     "text": "And it started to",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 676,
+     "exit_frame": 707,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      676,
+      688,
+      690,
+      697
+     ]
+    },
+    {
+     "text": "move.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 707,
+     "exit_frame": 727,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      707
+     ]
+    },
+    {
+     "text": "The Night the Golem of Prague Went Mad",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 454,
+     "exit_frame": 741,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b04",
+   "start_frame": 741,
+   "end_frame": 1021,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "full",
+   "camera": {
+    "x": 236.2,
+    "y": 106.0,
+    "zoom": 2.635,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 236.2,
+    "y": 106.0,
+    "zoom": 2.635,
+    "easing": "easeInOutCubic"
+   },
+   "characters": [
+    {
+     "id": "c01b04-crowd0-0",
+     "asset": "crowd_1",
+     "z": 810.3453608247422,
+     "rig": {
+      "transform": {
+       "x": 1063.3567654639173,
+       "y": 840.3453608247422,
+       "scale": 0.546436855670103
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 741,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 831,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 921,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-1",
+     "asset": "crowd_2",
+     "z": 805.2938144329897,
+     "rig": {
+      "transform": {
+       "x": 1087.5277706185566,
+       "y": 835.2938144329897,
+       "scale": 0.5007699742268041
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 758,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 848,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 938,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-2",
+     "asset": "crowd_3",
+     "z": 800.2422680412371,
+     "rig": {
+      "transform": {
+       "x": 1111.6987757731958,
+       "y": 830.2422680412371,
+       "scale": 0.45510309278350514
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 775,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 865,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 955,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-3",
+     "asset": "crowd_4",
+     "z": 809.1907216494845,
+     "rig": {
+      "transform": {
+       "x": 1155.869780927835,
+       "y": 839.1907216494845,
+       "scale": 0.5359987113402062
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 792,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 882,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 972,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-4",
+     "asset": "crowd_5",
+     "z": 804.139175257732,
+     "rig": {
+      "transform": {
+       "x": 1180.0407860824744,
+       "y": 834.139175257732,
+       "scale": 0.4903318298969072
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 809,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 899,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 989,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-5",
+     "asset": "crowd_6",
+     "z": 799.0876288659794,
+     "rig": {
+      "transform": {
+       "x": 1204.2117912371134,
+       "y": 829.0876288659794,
+       "scale": 0.4446649484536082
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 826,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 916,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 1006,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-6",
+     "asset": "crowd_1",
+     "z": 808.0360824742268,
+     "rig": {
+      "transform": {
+       "x": 1248.3827963917524,
+       "y": 838.0360824742268,
+       "scale": 0.5255605670103092
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 753,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 843,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 933,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-7",
+     "asset": "crowd_2",
+     "z": 802.9845360824743,
+     "rig": {
+      "transform": {
+       "x": 1272.5538015463917,
+       "y": 832.9845360824743,
+       "scale": 0.4798936855670103
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 770,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 860,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 950,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-8",
+     "asset": "crowd_3",
+     "z": 797.9329896907217,
+     "rig": {
+      "transform": {
+       "x": 1296.724806701031,
+       "y": 827.9329896907217,
+       "scale": 0.4342268041237113
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 787,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 877,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 967,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-crowd0-9",
+     "asset": "crowd_4",
+     "z": 806.8814432989691,
+     "rig": {
+      "transform": {
+       "x": 1340.8958118556702,
+       "y": 836.8814432989691,
+       "scale": 0.5151224226804123
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 804,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 894,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 984,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b04-c1-golem",
+     "asset": "golem",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1196.25,
+       "y": 850.0,
+       "scale": 1.53
+      }
+     },
+     "beats": [
+      {
+       "frame": 761,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 841,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 921,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "It ripped the door",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 744,
+     "exit_frame": 765,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      744,
+      746,
+      751,
+      758
+     ]
+    },
+    {
+     "text": "off its hinges.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 765,
+     "exit_frame": 788,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      765,
+      775,
+      779
+     ]
+    },
+    {
+     "text": "It smashed furniture,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 788,
+     "exit_frame": 844,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      788,
+      803,
+      824
+     ]
+    },
+    {
+     "text": "uprooted trees, threw carts",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 844,
+     "exit_frame": 907,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      844,
+      871,
+      883,
+      896
+     ]
+    },
+    {
+     "text": "into the walls.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 907,
+     "exit_frame": 942,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      907,
+      914,
+      920
+     ]
+    },
+    {
+     "text": "People fled from the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 952,
+     "exit_frame": 985,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      952,
+      961,
+      971,
+      981
+     ]
+    },
+    {
+     "text": "streets.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 985,
+     "exit_frame": 1006,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      985
+     ]
+    },
+    {
+     "text": "The Night the Golem of Prague Went Mad",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 741,
+     "exit_frame": 1021,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b05",
+   "start_frame": 1021,
+   "end_frame": 1168,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "tracking",
+   "camera": {
+    "x": 236.2,
+    "y": 144.2,
+    "zoom": 2.429,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 56.2,
+    "y": 144.2,
+    "zoom": 2.429,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    1029,
+    1053
+   ],
+   "characters": [
+    {
+     "id": "c01b05-crowd0-0",
+     "asset": "crowd_1",
+     "z": 810.3453608247422,
+     "rig": {
+      "transform": {
+       "x": 1063.3567654639173,
+       "y": 840.3453608247422,
+       "scale": 0.546436855670103
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1021,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 1111,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-1",
+     "asset": "crowd_2",
+     "z": 805.2938144329897,
+     "rig": {
+      "transform": {
+       "x": 1087.5277706185566,
+       "y": 835.2938144329897,
+       "scale": 0.5007699742268041
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1038,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 1128,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-2",
+     "asset": "crowd_3",
+     "z": 800.2422680412371,
+     "rig": {
+      "transform": {
+       "x": 1111.6987757731958,
+       "y": 830.2422680412371,
+       "scale": 0.45510309278350514
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1055,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 1145,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-3",
+     "asset": "crowd_4",
+     "z": 809.1907216494845,
+     "rig": {
+      "transform": {
+       "x": 1155.869780927835,
+       "y": 839.1907216494845,
+       "scale": 0.5359987113402062
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1072,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-4",
+     "asset": "crowd_5",
+     "z": 804.139175257732,
+     "rig": {
+      "transform": {
+       "x": 1180.0407860824744,
+       "y": 834.139175257732,
+       "scale": 0.4903318298969072
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1089,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-5",
+     "asset": "crowd_6",
+     "z": 799.0876288659794,
+     "rig": {
+      "transform": {
+       "x": 1204.2117912371134,
+       "y": 829.0876288659794,
+       "scale": 0.4446649484536082
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1106,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-6",
+     "asset": "crowd_1",
+     "z": 808.0360824742268,
+     "rig": {
+      "transform": {
+       "x": 1248.3827963917524,
+       "y": 838.0360824742268,
+       "scale": 0.5255605670103092
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1033,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 1123,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-7",
+     "asset": "crowd_2",
+     "z": 802.9845360824743,
+     "rig": {
+      "transform": {
+       "x": 1272.5538015463917,
+       "y": 832.9845360824743,
+       "scale": 0.4798936855670103
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1050,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      },
+      {
+       "frame": 1140,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-8",
+     "asset": "crowd_3",
+     "z": 797.9329896907217,
+     "rig": {
+      "transform": {
+       "x": 1296.724806701031,
+       "y": 827.9329896907217,
+       "scale": 0.4342268041237113
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1067,
+       "ease": 20,
+       "pose": {
+        "head": -4
+       }
+      },
+      {
+       "frame": 1157,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-crowd0-9",
+     "asset": "crowd_4",
+     "z": 806.8814432989691,
+     "rig": {
+      "transform": {
+       "x": 1340.8958118556702,
+       "y": 836.8814432989691,
+       "scale": 0.5151224226804123
+      }
+     },
+     "animation": "none",
+     "beats": [
+      {
+       "frame": 1084,
+       "ease": 20,
+       "pose": {
+        "head": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "c01b05-c1-man",
+     "asset": "man",
+     "flip": false,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1196.25,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 1029,
+       "ease": 24,
+       "transform": {
+        "x": 1016.25
+       },
+       "gait": "run"
+      },
+      {
+       "frame": 1121,
+       "ease": 20,
+       "pose": {
+        "head": 3.0,
+        "torso": 1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [
+    {
+     "id": "c01b05-c2-candle",
+     "asset": "candle",
+     "flip": false,
+     "z": 850.02,
+     "transform": {
+      "x": 825.0,
+      "y": 850.0,
+      "scale": 0.6749999999999999
+     },
+     "beats": [],
+     "animation": "none",
+     "idle": "flicker"
+    }
+   ],
+   "text": [
+    {
+     "text": "ran into the synagogue,",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1029,
+     "exit_frame": 1063,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1029,
+      1039,
+      1047,
+      1051
+     ]
+    },
+    {
+     "text": "screaming.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1063,
+     "exit_frame": 1091,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1063
+     ]
+    },
+    {
+     "text": "The golem has gone",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1105,
+     "exit_frame": 1133,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1105,
+      1106,
+      1118,
+      1125
+     ]
+    },
+    {
+     "text": "mad.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1133,
+     "exit_frame": 1157,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1133
+     ]
+    },
+    {
+     "text": "The Night the Golem of Prague Went Mad",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 1021,
+     "exit_frame": 1168,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  },
+  {
+   "id": "c01b06",
+   "start_frame": 1168,
+   "end_frame": 1401,
+   "background": "town",
+   "sky": "night",
+   "fx": [],
+   "transition": "cut",
+   "shot": "tracking",
+   "camera": {
+    "x": 236.2,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_end": {
+    "x": 146.2,
+    "y": -0.0,
+    "zoom": 1.778,
+    "easing": "easeInOutCubic"
+   },
+   "camera_frames": [
+    1180,
+    1204
+   ],
+   "characters": [
+    {
+     "id": "c01b06-c0-rabbi",
+     "asset": "rabbi",
+     "flip": false,
+     "z": 850.0,
+     "rig": {
+      "transform": {
+       "x": 1050.0,
+       "y": 850.0,
+       "scale": 0.9
+      }
+     },
+     "beats": [
+      {
+       "frame": 1180,
+       "ease": 24,
+       "transform": {
+        "x": 870.0
+       },
+       "gait": "run"
+      },
+      {
+       "frame": 1268,
+       "ease": 20,
+       "pose": {
+        "head": 2.5,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 1348,
+       "ease": 20,
+       "pose": {
+        "head": -2.5,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    },
+    {
+     "id": "c01b06-c1-golem",
+     "asset": "golem",
+     "flip": true,
+     "z": 850.01,
+     "rig": {
+      "transform": {
+       "x": 1342.5,
+       "y": 850.0,
+       "scale": 1.53
+      }
+     },
+     "beats": [
+      {
+       "frame": 1199,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      },
+      {
+       "frame": 1279,
+       "ease": 20,
+       "pose": {
+        "head": 3.6,
+        "torso": 1.2
+       }
+      },
+      {
+       "frame": 1359,
+       "ease": 20,
+       "pose": {
+        "head": -3.6,
+        "torso": -1.2
+       }
+      }
+     ],
+     "animation": "none"
+    }
+   ],
+   "props": [],
+   "text": [
+    {
+     "text": "The rabbi ran out",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1171,
+     "exit_frame": 1207,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1171,
+      1172,
+      1180,
+      1196
+     ]
+    },
+    {
+     "text": "into the street.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1207,
+     "exit_frame": 1239,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1207,
+      1213,
+      1218
+     ]
+    },
+    {
+     "text": "The giant turned toward",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1250,
+     "exit_frame": 1285,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1250,
+      1252,
+      1261,
+      1273
+     ]
+    },
+    {
+     "text": "him, towering over the",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1285,
+     "exit_frame": 1331,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1285,
+      1304,
+      1313,
+      1327
+     ]
+    },
+    {
+     "text": "old man.",
+     "x": 540.0,
+     "y": 1580,
+     "enter_frame": 1331,
+     "exit_frame": 1359,
+     "style": "cc",
+     "animation": "none",
+     "words": [
+      1331,
+      1337
+     ]
+    },
+    {
+     "text": "The Night the Golem of Prague Went Mad",
+     "x": 540.0,
+     "y": 330,
+     "enter_frame": 1168,
+     "exit_frame": 1401,
+     "style": "subtitle",
+     "animation": "none"
+    }
+   ]
+  }
+ ]
+}
