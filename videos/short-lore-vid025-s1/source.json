@@ -48,7 +48,26 @@
      "land": "town",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
     },
     {
      "say": "She hurries back with a candle. And the moment she hands it to him, he throws off his cloak.",
