@@ -92,5 +92,56 @@ class Pipeline(unittest.TestCase):
                 self.assertEqual(len(keys), len(set(keys)), f"{v} {s['id']}")
 
 
+class Lore(unittest.TestCase):
+    """lore-engine legend videos (fixtures: real scripts via fetch_source) with synthetic narration timing."""
+
+    def build(self, name):
+        import shutil
+        import tempfile
+        src = json.loads((ROOT / "tests/fixtures" / f"{name}.source.json").read_text())
+        beats, words, t = [], [], 0.0
+        for ci, ch in enumerate(src["chapters"]):
+            for bi, b in enumerate(ch["beats"]):
+                t0 = t
+                for w in b["say"].split():  # ~2.6 words a second, like the narrator
+                    words.append({"word": w, "start": t, "end": t + 0.35})
+                    t += 0.38
+                beats.append({"chapter": ci, "beat": bi, "start": t0, "end": t})
+                t += 0.5
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        (tmp / "videos" / name).mkdir(parents=True)
+        for f, d in (("source.json", src), ("beats.json", {"beats": beats, "duration": t}), ("timestamps.json", {"words": words})):
+            (tmp / "videos" / name / f).write_text(json.dumps(d))
+        root, adapt.ROOT = adapt.ROOT, tmp
+        try:
+            return adapt.build(name)
+        finally:
+            adapt.ROOT = root
+
+    def test_legends_build_clean(self):
+        for name in ("lore-vid026", "lore-vid025", "lore-vid026-s1"):
+            with self.subTest(name):
+                m, board = self.build(name)
+                self.assertEqual(m["theme"], "lore")
+                self.assertEqual(qa.check(m), [])
+                assets = {c["asset"] for s in m["scenes"] for c in s["characters"]} | {p["asset"] for s in m["scenes"] for p in s["props"]}
+                missing = [a for a in assets if not (ROOT / "assets/characters" / f"{a}.svg").exists()
+                           and not (ROOT / "assets/props" / f"{a}.svg").exists()]
+                self.assertEqual(missing, [])
+                self.assertTrue(all((ROOT / "assets/backgrounds" / s["background"]).is_dir() for s in m["scenes"]))
+                try:
+                    from schemas.manifest_schema import Manifest
+                    Manifest.model_validate(m)
+                except ImportError:
+                    pass
+
+    def test_golem_cast(self):
+        m, board = self.build("lore-vid026")
+        kinds = {c["asset"] for s in m["scenes"] for c in s["characters"]}
+        self.assertTrue({"golem", "rabbi"} <= kinds)
+        self.assertIn("river", {s["background"] for s in m["scenes"]})  # the Vltava clay scenes
+
+
 if __name__ == "__main__":
     unittest.main()

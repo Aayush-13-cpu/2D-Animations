@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""One command: make the next 2D videos for both channels, entirely on GitHub's runners (nothing renders here).
+"""One command: make the next 2D videos for all three channels, entirely on GitHub's runners (nothing renders here).
 
-For each channel (Jesus, Osho) it picks the next long video and the next Short not made yet (library order, as in
+For each channel (Jesus, Osho, Lore legends) it picks the next long video and the next Short not made yet (library order, as in
 the content repos), starts one "3 - Make Video" run per pick (fetch script -> Kokoro narration -> render), waits,
 downloads the finished MP4s to output/<date>/, and records them in generated.txt.
 
-  ./generate.py                    1 long + 1 Short per channel (2 long videos, 2 Shorts)
+  ./generate.py                    1 long + 1 Short per channel (3 long videos, 3 Shorts)
   ./generate.py --long 2 --shorts 3
   ./generate.py --status           what has been made and what is next
   ./generate.py --dry-run          show the picks, start nothing
@@ -26,7 +26,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "engine"))
 from fetch_source import library  # noqa: E402
 
-CHANNELS = {"jesus": "Aayush-13-cpu/life-of-jesus-video", "osho": "Aayush-13-cpu/osho-video"}
+CHANNELS = {"jesus": "Aayush-13-cpu/life-of-jesus-video", "osho": "Aayush-13-cpu/osho-video",
+            "lore": "Aayush-13-cpu/lore-engine"}  # lore: only its legend (Flow-drawn) videos; comics stay in lore-engine
 STATE = os.path.join(ROOT, "generated.txt")  # "<channel> <long|short> <id> <date>"
 WORKFLOW = "3_make_video.yml"
 

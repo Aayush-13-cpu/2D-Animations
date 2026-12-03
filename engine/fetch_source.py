@@ -1,4 +1,4 @@
-"""Read videos from the content repos (life-of-jesus-video, osho-video) via the GitHub CLI. Standard library only,
+"""Read videos from the content repos (life-of-jesus-video, osho-video, lore-engine's legend videos) via the GitHub CLI. Standard library only,
 so both generate.py (on your machine) and workflow 1 (on a runner) use it.
 
 python engine/fetch_source.py list <owner/repo>                       long and short ids, in library order
@@ -14,6 +14,8 @@ import json
 import re
 import subprocess
 import sys
+
+import lore_source
 
 SHORT_SETS = ["stories_library.json", "stories.json"]  # then any other shorts/stories_*.json, by name (same order as the repos' generate.py)
 
@@ -42,7 +44,19 @@ def short_stories(repo: str) -> list[dict]:
     return stories
 
 
+def lore_sheets(repo: str) -> dict:  # lore-engine keeps its scripts in an Excel sheet, not JSON
+    raw = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{repo}/contents/content/lore_content.xlsx"],
+                         check=True, capture_output=True).stdout
+    return lore_source.read_xlsx(raw)
+
+
+def is_lore(repo: str) -> bool:
+    return repo.endswith("/lore-engine")
+
+
 def library(repo: str) -> dict:
+    if is_lore(repo):
+        return lore_source.library(lore_sheets(repo))
     return {"long": [i for _, i in long_files(repo)], "short": [s["id"] for s in short_stories(repo)]}
 
 
@@ -51,6 +65,8 @@ def normalise_beats(beats: list[dict]) -> list[dict]:
 
 
 def get(repo: str, kind: str, vid: str) -> dict:
+    if is_lore(repo):
+        return lore_source.get(lore_sheets(repo), repo, kind, vid)
     if kind == "long":
         name = next((n for n, i in long_files(repo) if i == vid), None)
         if not name:

@@ -136,7 +136,7 @@ class Manifest(BaseModel):
     width: int = Field(default=1920, ge=1)
     height: int = Field(default=1080, ge=1)
     title: str
-    theme: Literal["war", "gospel", "zen"] = "war"  # look of titles, captions, transitions (engine/stage.html THEMES)
+    theme: Literal["war", "gospel", "zen", "lore"] = "war"  # look of titles, captions, transitions (engine/stage.html THEMES)
     lipsync: str | None = None
     scenes: list[Scene] = Field(min_length=1)
 

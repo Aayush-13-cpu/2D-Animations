@@ -1,14 +1,16 @@
 # 2D Animations
 
-Turns the scripts in [life-of-jesus-video](https://github.com/Aayush-13-cpu/life-of-jesus-video) and
-[osho-video](https://github.com/Aayush-13-cpu/osho-video) into 2D cutout-style animated videos: long videos
-(1920×1080) and Shorts (1080×1920). Everything heavy runs on GitHub Actions; your computer only starts runs and
+Turns the scripts in [life-of-jesus-video](https://github.com/Aayush-13-cpu/life-of-jesus-video),
+[osho-video](https://github.com/Aayush-13-cpu/osho-video) and the legend videos of
+[lore-engine](https://github.com/Aayush-13-cpu/lore-engine) into 2D cutout-style animated videos: long videos
+(1920×1080) and Shorts (1080×1920), each channel in its own look. How the four repos fit together, and prompts
+to keep the content repos compatible: [docs/CONTENT_REPOS.md](docs/CONTENT_REPOS.md). Everything heavy runs on GitHub Actions; your computer only starts runs and
 downloads the results.
 
 ## Make videos
 
 ```bash
-./generate.py              # next long video + next Short for each channel (4 videos)
+./generate.py              # next long video + next Short for each channel (6 videos)
 ./generate.py --status     # what has been made, what is next
 ./generate.py --dry-run    # show the picks, start nothing
 ./generate.py --long 2 --shorts 3
@@ -34,7 +36,9 @@ To redo only the picture after changing the engine or art, run **2 - Render Vide
 
 ## How a script becomes animation
 
-- **`engine/fetch_source.py`** reads `longform/videos/*.json` or `shorts/stories*.json` and normalises them.
+- **`engine/fetch_source.py`** reads `longform/videos/*.json` or `shorts/stories*.json` and normalises them;
+  for lore-engine, **`engine/lore_source.py`** reads the Excel sheet (standard library) and stages each legend
+  scene from its visual prompt (place, light, cast, props).
 - **`engine/narrate.py`** voices each beat and records when it is spoken.
 - **`engine/adapt.py`** turns each beat into a scene: its `land`/`sky`/`fx`, the `cast` at the repo's x/y/s, the
   cast's `acts` (walk, kneel, sit, bless, …) as eased motion, plus motion read from the narration itself: verbs

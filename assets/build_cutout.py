@@ -43,6 +43,12 @@ PEOPLE = {
     "farmer": ("#6aa84f", "#4f8a3a", "#e8c068", "#d9a070", "short"),
     "dancer": ("#c8408c", "#a02e6e", "#f4c542", "#e2b088", "long"),
     "widow": ("#4a3a5a", "#382a46", "#6a5a7a", "#d29a6e", "long"),
+    # lore-engine legends (Prague, Victorian London)
+    "rabbi": ("#2c2c38", "#20202a", "#f2efe8", "#e2b48a", "long"),
+    "golem": ("#6e5236", "#55402a", "#b08d5a", "#8f7a62", "short"),
+    "jack": ("#1d1d24", "#2a2a33", "#a52a2a", "#d9d2c8", "long"),
+    "herojack": ("#1d1d24", "#2a2a33", "#b8202a", "#e8c0a0", "short"),
+    "jane": ("#4f6d8f", "#3c5672", "#f2efe8", "#f0c8a0", "long"),
 }
 CROWD = [("man", "#4f7fc0", "#3a62a0"), ("woman", "#d6587e", "#b0405f"), ("man", "#6aa84f", "#4f8a3a"),
          ("woman", "#e8a33a", "#c9862a"), ("man", "#8a77b8", "#6c5a98"), ("woman", "#a0703a", "#7d5528")]
@@ -104,7 +110,7 @@ def face_groups() -> str:
 
 def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str) -> str:
     hair = HAIR["brown"] if kind in ("jesus", "shepherd") else HAIR["dark"]
-    back, top, beard, held, waist = [], [], "", "", ""
+    back, top, beard, held, waist, behind = [], [], "", "", "", ""  # behind: drawn first inside the torso (capes)
     if kind in ("jesus", "master", "angel"):  # sunburst aureole behind the head
         rays = "".join(f'<path d="M0 -138 L{70 * math.cos(a - .1):.1f} {-138 + 70 * math.sin(a - .1):.1f} '
                        f'L{70 * math.cos(a + .1):.1f} {-138 + 70 * math.sin(a + .1):.1f} Z"/>'
@@ -149,6 +155,27 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         top.append(f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q24 -160 0 -158 Q-24 -160 -46 -146 Z" fill="{hair}"/>'
                    f'<path d="M-6 -186 Q0 -204 6 -186 Z" fill="{hair}"/><circle cx="0" cy="-200" r="7" fill="{hair}"/>')
         waist = f'<path d="M-40 -40 L44 -64" stroke="{acc}" stroke-width="7"/><path d="M-40 -40 L-30 -43" stroke="{INK}" stroke-width="8"/>'
+    if kind == "rabbi":  # broad black hat, long white beard, prayer shawl
+        top.append(f'<ellipse cx="0" cy="-176" rx="58" ry="9" fill="{robe}"/><path d="M-34 -178 Q-32 -212 0 -212 Q32 -212 34 -178 Z" fill="{robe}"/>')
+        beard = f'<path d="M-40 -126 Q-38 -70 0 -56 Q38 -70 40 -126 Q22 -106 0 -106 Q-22 -106 -40 -126 Z" fill="{HAIR["white"]}"/>'
+        waist = (f'<path d="M-31 -98 Q0 -90 31 -98 L34 -80 Q0 -72 -34 -80 Z" fill="{acc}"/>'
+                 '<path d="M-33 -86 Q0 -78 33 -86" fill="none" stroke="#3a5a9a" stroke-width="3"/>')
+    if kind == "golem":  # river clay: no hair, a heavy brow, cracks, rope belt
+        top.append(f'<path d="M-36 -160 Q0 -172 36 -160 L34 -152 Q0 -162 -34 -152 Z" fill="{darken(skin, 0.2)}"/>'
+                   f'<path d="M-28 -176 L-18 -164 L-22 -154 M30 -118 L20 -112 L24 -102" fill="none" stroke="{darken(skin, 0.35)}" stroke-width="2.4"/>')
+        waist = f'<path d="M-38 -40 L38 -40" stroke="{acc}" stroke-width="6"/><path d="M14 -40 L18 -22 M18 -40 L26 -24" stroke="{acc}" stroke-width="4"/>'
+    if kind == "jack":  # Spring-heeled Jack: high red-lined collar, pointed ears
+        back.insert(0, f'<path d="M-62 -96 L-74 -186 L-30 -120 Z M62 -96 L74 -186 L30 -120 Z" fill="{acc}"/>')
+        top.append(f'<path d="M-44 -150 L-58 -194 L-30 -168 Z M44 -150 L58 -194 L30 -168 Z" fill="{skin}"/>'
+                   f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q24 -166 0 -162 Q-24 -166 -46 -146 Z" fill="{robe}"/>')
+    if kind == "herojack":  # the penny-dreadful hero: domino mask, scarlet cape
+        behind = f'<path d="M-34 -100 Q-70 -40 -56 -4 L56 -4 Q70 -40 34 -100 Z" fill="{acc}"/>'
+        top.append(f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q30 -164 0 -160 Q-30 -164 -46 -146 Z" fill="{HAIR["dark"]}"/>'
+                   f'<path d="M-42 -156 Q0 -162 42 -156 L40 -128 Q0 -122 -40 -128 Z" fill="{robe}"/>')
+    if kind == "jane":  # centre-parted dark hair with a bun, white collar
+        back.append(f'<circle cx="0" cy="-168" r="20" fill="{HAIR["brown"]}"/><path d="M-48 -140 Q-52 -176 0 -186 Q52 -176 48 -140 L44 -116 L-44 -116 Z" fill="{HAIR["brown"]}"/>')
+        top.append(f'<path d="M-46 -150 Q-40 -182 0 -184 Q40 -182 46 -150 Q22 -170 0 -172 Q-22 -170 -46 -150 Z" fill="{HAIR["brown"]}"/>')
+        waist = f'<path d="M-16 -100 L0 -88 L16 -100 Z" fill="{acc}"/>'
     if kind == "angel":
         back.insert(0, f'<g fill="{WHITE}"><path d="M-20 -90 C-110 -170 -150 -80 -120 -20 C-90 -60 -50 -70 -20 -60 Z"/>'
                        f'<path d="M20 -90 C110 -170 150 -80 120 -20 C90 -60 50 -70 20 -60 Z"/></g>')
@@ -174,7 +201,7 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
             f'<ellipse cx="-13" cy="-4" rx="11" ry="5" fill="{INK}"/></g>'
             f'<g id="leg_right" data-pivot="11 -34"><path d="M5 -36 L17 -36 L17 -6 L5 -6 Z" fill="{shade}"/>'
             f'<ellipse cx="13" cy="-4" rx="11" ry="5" fill="{INK}"/></g></g>')
-    torso = (f'<g id="torso" data-pivot="0 -30"><path d="M-8 -104 L8 -104 L8 -90 L-8 -90 Z" fill="{darken(skin, 0.18)}"/>{body}{waist}'
+    torso = (f'<g id="torso" data-pivot="0 -30">{behind}<path d="M-8 -104 L8 -104 L8 -90 L-8 -90 Z" fill="{darken(skin, 0.18)}"/>{body}{waist}'
              f'{arm(-1)}{arm(1)}</g>')
     head = (f'<g id="head" data-pivot="0 -96">{"".join(back)}'
             f'<ellipse cx="0" cy="-138" rx="46" ry="42" fill="{darken(skin, 0.13)}"/>'
@@ -349,6 +376,29 @@ PROPS.update({  # the rest of the content repos' cast vocabulary
     "bridge": ("-210 -110 420 112", g(f'<path d="M-200 0 Q0 -150 200 0 L200 -14 Q0 -164 -200 -14 Z" fill="{P["wood"]}"/><path d="M-170 -40 Q0 -170 170 -40" fill="none" stroke="#c0392b" stroke-width="7"/>' + "".join(f'<path d="M{x} {-int(150 * (1 - (x / 200) ** 2)) + 10} L{x} {-int(150 * (1 - (x / 200) ** 2)) - 26}" stroke="#c0392b" stroke-width="5"/>' for x in range(-150, 160, 50))), "0 0"),
 })
 PROPS["bodhi"] = ("-272 -528 544 534", PROPS["tree"][1].replace(P["leaf"], "#4f8a3a").replace(P["leaf_dark"], "#2f6a2a").replace('Q-110 -210', 'Q-130 -250').replace('Q114 -210', 'Q134 -250').replace(' -262 ', ' -310 '), "0 0")
+
+def gothic_houses(xs, y: float, seed: int) -> str:
+    r, out = rng(seed), []
+    for x in xs:
+        w, h, roof = 150 + 70 * r(), 170 + 90 * r(), 90 + 70 * r()
+        wall = ["#b8a68a", "#a8977c", "#c4b293", "#9c8a70"][int(r() * 4)]
+        out.append(f'<path d="M{x - w / 2:.0f} {y} L{x - w / 2:.0f} {y - h:.0f} L{x:.0f} {y - h - roof:.0f} L{x + w / 2:.0f} {y - h:.0f} L{x + w / 2:.0f} {y} Z" fill="{wall}"/>'
+                   f'<path d="M{x - w / 2 - 10:.0f} {y - h + 6:.0f} L{x:.0f} {y - h - roof - 8:.0f} L{x + w / 2 + 10:.0f} {y - h + 6:.0f}" fill="none" stroke="#5a3a2e" stroke-width="12"/>'
+                   f'<path d="M{x + w / 4:.0f} {y - h - roof * 0.3:.0f} l0 -50 l18 0 l0 40" fill="#7a5a4a"/>'
+                   + "".join(f'<rect x="{x + dx - 14:.0f}" y="{y - h + 40 + k * 70:.0f}" width="28" height="40" rx="12" fill="{"#f4c95d" if r() > 0.4 else "#3a3030"}"/>'
+                             for dx in (-w / 4, w / 4) for k in range(int(h // 90))))
+    return f'<g stroke="{INK}" stroke-width="3" stroke-linejoin="round">{"".join(out)}</g>'
+
+
+LANDS["town"] = (
+    ridge(720, 40, 10, 28, "#7d8aa8") + "".join(
+        f'<path d="M{x - 30} 720 L{x - 30} {720 - h} L{x} {720 - h - 120} L{x + 30} {720 - h} L{x + 30} 720 Z" fill="#6f7c9c"/>'
+        for x, h in ((380, 150), (1250, 220), (1330, 170), (2050, 130))),
+    gothic_houses(range(60, 2480, 250), 850, 29),
+    f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#8c8478" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M{x + (y // 40 % 2) * 40} {y} q30 -10 60 0" fill="none" stroke="#6e675c" stroke-width="3"/>'
+              for y in range(880, 1080, 40) for x in range(0, 2400, 80)),
+)
 
 LANDS["forest"] = (
     ridge(700, 60, 12, 25, "#4f7a4a"),

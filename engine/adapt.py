@@ -22,16 +22,17 @@ FPS, GF = 30, 850  # frame rate, world ground line
 FRAMES = {"long": dict(W=1920, H=1080, GF=850, S0=1.5, CY=-20, CS=0.8, K=1.0, cc_y=1010, cc_words=7, title_y=400),
           "short": dict(W=1080, H=1920, GF=1390, S0=1.6, CY=-40, CS=0.9, K=1080 / 1920, cc_words=4, cc_y=1580, title_y=560)}
 PEOPLE = {"jesus", "mary", "man", "woman", "elder", "child", "shepherd", "angel", "master", "monk", "seeker",
-          "samurai", "nun", "nasruddin", "farmer", "dancer", "widow"}
-SIZES = {"child": 0.62, "master": 1.06, "jesus": 1.06}
+          "samurai", "nun", "nasruddin", "farmer", "dancer", "widow", "rabbi", "golem", "jack", "herojack", "jane"}
+SIZES = {"child": 0.62, "master": 1.06, "jesus": 1.06, "golem": 1.7, "jack": 1.15}
 # performance: (gesture size, tempo) per character. Holy figures and elders move less and slower, a child bigger and
 # quicker; every instance also gets a seeded +-8% so two figures of one kind never gesture identically.
 PROFILE = {"jesus": (0.85, 1.5), "master": (0.75, 1.6), "angel": (0.9, 1.3), "elder": (0.85, 1.3), "monk": (0.8, 1.4),
-           "nun": (0.85, 1.3), "widow": (0.85, 1.3), "child": (1.15, 0.75), "nasruddin": (1.15, 0.9), "dancer": (1.1, 0.8)}
+           "nun": (0.85, 1.3), "widow": (0.85, 1.3), "child": (1.15, 0.75), "nasruddin": (1.15, 0.9), "dancer": (1.1, 0.8),
+           "golem": (1.2, 1.7), "rabbi": (0.85, 1.3), "jack": (1.25, 0.65), "herojack": (1.15, 0.75)}  # golem: big and heavy
 GESTURE_JOINTS = {"arm_left", "forearm_left", "arm_right", "forearm_right", "head"}
 SKY_OBJECTS = {"star", "moon", "cloud", "dove", "birds", "eagle"}  # never framed by the camera
 FLICKER = {"lamp", "candle", "fire"}
-THEMES = {"life-of-jesus-video": "gospel", "osho-video": "zen"}  # content repo -> stage.html theme
+THEMES = {"life-of-jesus-video": "gospel", "osho-video": "zen", "lore-engine": "lore"}  # content repo -> stage.html theme
 POSES = {
     "rest": {"arm_left": 0, "forearm_left": 0, "arm_right": 0, "forearm_right": 0, "head": 0},
     "raise": {"arm_left": 150, "forearm_left": 0, "arm_right": -150, "forearm_right": 0, "head": -3},
@@ -60,9 +61,10 @@ NAMES = {
     "son": "man", "king": "man", "soldier": "man", "brother": "man", "thief": "man", "professor": "man",
     "fisherman": "man", "fishermen": "man", "child": "child", "boy": "child", "children": "child", "elder": "elder",
     "priest": "elder", "pharisee": "elder", "crowd": "crowd", "crowds": "crowd", "people": "crowd", "everyone": "crowd",
-    "villagers": "crowd",
+    "villagers": "crowd", "rabbi": "rabbi", "maharal": "rabbi", "loew": "rabbi", "golem": "golem", "yossele": "golem",
+    "giant": "golem", "jack": "jack", "jane": "jane", "mob": "crowd", "townspeople": "crowd",
 }
-FEMALE = {"mary", "woman", "nun", "widow", "dancer"}
+FEMALE = {"mary", "woman", "nun", "widow", "dancer", "jane"}
 HOLY = {"jesus", "master", "angel"}  # stay serene unless a sentence is about them
 VERBS = [  # spoken word (whole, lower case) -> what the character the sentence is about does at that moment
     (r"pray|prays|prayed|praying", "pray"), (r"knelt|kneel|kneels|kneeling", "kneel"), (r"bow|bows|bowed|bowing", "bow"),
@@ -466,10 +468,10 @@ def plan_shot(chars: list, props: list, focus: list[float], said: list[dict], ne
         z, cx, cy = fit(leads, 0.3, focus)
         c0, c1, frames = cam(z * 1.12, cx, cy), cam(z, cx, cy), [sf, min(ef, sf + 120)]
     elif kind == "tracking":
-        f0, f1, mover, x1 = walk
-        x0, y0, s0 = at(mover)
-        z, _, cy = fit([(x0, y0, s0)], 0.42, [x1])
-        c0, c1, frames = cam(z, x0, cy), cam(z, x1, cy), [f0, f1]
+        f0, f1, mover, x1 = walk  # keep everyone in the shot; the frame follows the mover half way
+        x0 = at(mover)[0]
+        z, cx, cy = fit(leads, 0.42, [x1])
+        c0, c1, frames = cam(z, cx, cy), cam(z, cx + (x1 - x0) / 2, cy), [f0, f1]
     elif kind == "push":
         sx, sy, ss = at(subject)
         z0, cx0, cy0 = fit(leads, 0.42)
@@ -495,6 +497,8 @@ def plan_shot(chars: list, props: list, focus: list[float], said: list[dict], ne
             kind, why = "pan", "no one in shot: travel across the scenery"
             span = (1 if i % 2 else -1) * 0.06 * W / z
             c0, c1 = cam(z, cx - span, cy), cam(z, cx + span, cy)
+            if c0 == c1:  # pinned at the edge of the backdrop: ease in instead
+                kind, c1 = "drift-in", cam(z * 1.12, cx, cy)
     note = {"shot": kind, "why": why, "subject": subject["asset"] if subject else None}
     return c0, c1, frames, note
 
