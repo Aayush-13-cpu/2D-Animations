@@ -7,6 +7,7 @@
 <style>
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #12151C; }
   svg { display: block; }
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/Inter.ttf"); font-weight: 100 900; }
   @font-face { font-family: "Cinzel"; src: url("../assets/fonts/Cinzel.ttf"); font-weight: 400 900; }
   @font-face { font-family: "IM Fell English SC"; src: url("../assets/fonts/IMFellEnglishSC.ttf"); }
   @font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond.ttf"); font-weight: 300 700; }
@@ -32,7 +33,7 @@ const POSE_EASE = 8, ENTER = 12, EXIT = 8, DIP = 10;
 const LAG = { forearm_left: 2, forearm_right: 2, head: 2 };  // follow-through: these trail their parent joint (frames)
 const COND = "'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif";
 const SERIF = "'Liberation Serif', 'DejaVu Serif', serif";
-const BODY = "'DejaVu Sans', 'Liberation Sans', sans-serif";
+const BODY = "'Inter', 'DejaVu Sans', 'Liberation Sans', sans-serif";  // bundled: captions never depend on system fonts
 // Look of each channel, made for its genre: title font and weight, text colours (fill/accent/cc), outline ink, title
 // plate, chapter-dip colour, vignette, contact-shadow strength; and the film look: colour grade (blend layers over the
 // world), letterbox bars (long videos), title decoration, handheld camera drift (px), lore's old-film flicker and
@@ -445,7 +446,8 @@ async function init() {
     for (const t of s.text) sc.texts.push(buildText(t, sc.overlay));
     SCENES.push(sc);
   }
-  await document.fonts.load(`${TH.weight} 60px ${TH.display.split(",")[0]}`);  // web fonts load on first use: before measuring
+  await document.fonts.load(`${TH.weight} 60px ${TH.display.split(",")[0]}`);
+  await document.fonts.load("700 46px 'Inter'");  // web fonts load on first use: before measuring
   await document.fonts.ready;
   for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.fx); hide(sc.overlay); }
 }

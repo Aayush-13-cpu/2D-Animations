@@ -129,9 +129,7 @@ jobs:
 
       - name: Install render dependencies
         run: |
-          for i in 1 2 3; do timeout 240 sudo apt-get update -q && timeout 420 sudo apt-get install -y -q ffmpeg fonts-liberation fonts-dejavu-core && break; echo "apt attempt $i stalled, retrying" >&2; sleep 10; done  # a hung mirror retries
-          pip install --disable-pip-version-check "pydantic>=2,<3" "playwright>=1.48,<2"
-          for i in 1 2 3; do timeout 600 python -m playwright install --with-deps chromium && break; sleep 10; done
+          BROWSER=1 bash engine/setup_runner.sh "pydantic>=2,<3" "playwright>=1.48,<2"  # no apt: hung mirrors stalled chunks
 
       - name: Render one frame per shot and tile a contact sheet
         run: |
@@ -167,9 +165,7 @@ jobs:
 
       - name: Install render dependencies
         run: |
-          for i in 1 2 3; do timeout 240 sudo apt-get update -q && timeout 420 sudo apt-get install -y -q ffmpeg fonts-liberation fonts-dejavu-core && break; echo "apt attempt $i stalled, retrying" >&2; sleep 10; done  # a hung mirror retries
-          pip install --disable-pip-version-check "pydantic>=2,<3" "playwright>=1.48,<2"
-          for i in 1 2 3; do timeout 600 python -m playwright install --with-deps chromium && break; sleep 10; done
+          BROWSER=1 bash engine/setup_runner.sh "pydantic>=2,<3" "playwright>=1.48,<2"  # no apt: hung mirrors stalled chunks
 
       - name: Build manifest
         run: |
@@ -202,8 +198,12 @@ jobs:
         with:
           ref: ${{ needs.validate_and_plan.outputs.sha }}
 
-      - name: Install FFmpeg
-        run: for i in 1 2 3; do timeout 240 sudo apt-get update -q && timeout 420 sudo apt-get install -y -q ffmpeg && break; echo "apt attempt $i stalled, retrying" >&2; sleep 10; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg (from PyPI, no apt)
+        run: bash engine/setup_runner.sh
 
       - uses: actions/download-artifact@v4
         with:
@@ -237,10 +237,10 @@ jobs:
       - name: Mux voiceover over the genre's ambience bed
         run: |
           if [ ! -f voiceover.m4a ]; then cp concatenated.mp4 final_video.mp4; exit 0; fi
-          python3 engine/adapt.py "$VIDEO" >/dev/null 2>&1 || true
-          theme=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['theme'])" "videos/$VIDEO/manifest.json" 2>/dev/null || echo none)
-          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 concatenated.mp4)
-          out=$(python3 -c "print(max(0.0, $dur - 4))")
+          python engine/adapt.py "$VIDEO" >/dev/null 2>&1 || true
+          theme=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['theme'])" "videos/$VIDEO/manifest.json" 2>/dev/null || echo none)
+          dur=$(ffmpeg -hide_banner -i concatenated.mp4 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1 | awk -F: '{print $1*3600+$2*60+$3}')
+          out=$(python -c "print(max(0.0, $dur - 4))")
           # quiet beds (about -32 dBFS) generated here, ducked under the narration by a sidechain compressor
           case "$theme" in
             lore)   bed="anoisesrc=c=brown:a=0.5:r=48000:d=$dur,lowpass=f=420,highpass=f=50,volume=0.3[w];sine=f=55:r=48000:d=$dur,volume=0.03,tremolo=f=0.15:d=0.7[s];[w][s]amix=inputs=2:normalize=0" ;;
