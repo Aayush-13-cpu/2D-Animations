@@ -469,9 +469,9 @@ def plan_shot(chars: list, props: list, focus: list[float], said: list[dict], ne
         c0, c1, frames = cam(z * 1.12, cx, cy), cam(z, cx, cy), [sf, min(ef, sf + 120)]
     elif kind == "tracking":
         f0, f1, mover, x1 = walk  # keep everyone in the shot; the frame follows the mover half way
-        x0 = at(mover)[0]
-        z, cx, cy = fit(leads, 0.42, [x1])
-        c0, c1, frames = cam(z, cx, cy), cam(z, cx + (x1 - x0) / 2, cy), [f0, f1]
+        moved = [(x1, p[1], p[2]) if c is mover else p for c, p in ((c, at(c)) for c in people)]
+        z, cx, cy = fit(leads + moved, 0.42)  # one zoom that holds everyone at both ends of the move
+        c0, c1, frames = cam(z, *fit(leads, 0.42)[1:]), cam(z, *fit(moved, 0.42)[1:]), [f0, f1]
     elif kind == "push":
         sx, sy, ss = at(subject)
         z0, cx0, cy0 = fit(leads, 0.42)

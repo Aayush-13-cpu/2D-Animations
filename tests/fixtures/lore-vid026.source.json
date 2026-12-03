@@ -436,7 +436,27 @@
      "land": "town",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 700
+      },
+      {
+       "k": "golem",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "scroll",
+       "x": 1620,
+       "s": 1.2
+      }
+     ]
     },
     {
      "say": "The rabbi was already in the synagogue, leading the prayers. Back at the house, the golem stood alone in the dark. And it started to move.",
@@ -576,7 +596,9 @@
      "say": "That building is real. It still stands in Prague today. And on its outside wall, there really is a ladder leading up to a small door, high above the street.",
      "land": "town",
      "sky": "night",
-     "fx": [],
+     "fx": [
+      "mist"
+     ],
      "cast": []
     },
     {
@@ -769,9 +791,19 @@
     {
      "say": "If you love the forgotten legends behind the comics, subscribe. The next one is waiting.",
      "land": "town",
-     "sky": "night",
+     "sky": "dawn",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "rabbi",
+       "x": 960
+      },
+      {
+       "k": "scroll",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
     }
    ]
   }

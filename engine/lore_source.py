@@ -69,9 +69,12 @@ def read_xlsx(data: bytes) -> dict[str, list[dict]]:
     return out
 
 
-def stage(row: dict) -> dict:
-    """One narrated Scenes row -> a beat: say + land/sky/fx/cast read from its visual prompt."""
+def stage(row: dict, prev: dict | None = None) -> dict:
+    """One narrated Scenes row -> a beat: say + land/sky/fx/cast read from its visual prompt.
+    A row with no visual of its own holds on the previous shot (same place and cast) instead of cutting away."""
     v = (row.get("visual") or "").lower()
+    if not v and prev:
+        return {**prev, "say": row["narration"].strip()}
     land = next((l for rx, l in LANDS if re.search(rx, v)), "town")  # Prague lanes, London streets, rooms
     sky = next((s for rx, s in SKIES if re.search(rx, v)), "day" if v else "night")
     fx = [FX[row["fx"]]] if row.get("fx") in FX else []
@@ -90,6 +93,13 @@ def stage(row: dict) -> dict:
     for k, p in enumerate(dict.fromkeys(props)):  # beside the action, never on top of the leads
         cast.append({"k": p, "x": 300 + 1320 * (k % 2), "s": 1.2})
     return {"say": row["narration"].strip(), "land": land, "sky": sky, "fx": fx, "cast": cast}
+
+
+def held(rows: list[dict]) -> list[dict]:
+    out = []
+    for r in rows:
+        out.append(stage(r, out[-1] if out else None))
+    return out
 
 
 def library(sheets: dict) -> dict:
@@ -117,15 +127,16 @@ def get(sheets: dict, repo: str, kind: str, vid: str) -> dict:
     if kind == "short":
         sh = next(s for s in sheets["Shorts"] if s["video_id"] == code and s["short_no"] == m.group(2))
         lo, hi = int(sh["from_scene"]), int(sh["to_scene"])
-        beats = [stage(r) for r in rows if lo <= int(r["scene"]) <= hi and r.get("narration", "").strip()]
+        beats = held([r for r in rows if lo <= int(r["scene"]) <= hi and r.get("narration", "").strip()])
         return {"id": vid, "title": sh["title"], "frame": "short", "channel": repo,
                 "chapters": [{"title": sh["title"], "ref": sh.get("hook_text", ""), "beats": beats}]}
-    chapters = []
+    chapters, prev = [], None
     for r in rows:
         if not chapters or (r.get("chapter") and r["chapter"] != chapters[-1]["title"]):
             chapters.append({"title": video["title"] if not chapters else r["chapter"], "ref": "", "beats": []})
         if r.get("narration", "").strip():
-            chapters[-1]["beats"].append(stage(r))
+            prev = stage(r, prev)
+            chapters[-1]["beats"].append(prev)
     return {"id": vid, "title": video["title"], "frame": "long", "channel": repo,
             "chapters": [c for c in chapters if c["beats"]]}
 
@@ -138,4 +149,5 @@ if __name__ == "__main__":  # self-check on tiny synthetic rows
     b = stage({"narration": "x", "visual": "Three men walking down to a misty river bank at night carrying lanterns",
                "characters": "RABBI"})
     assert b["land"] == "river" and [c["k"] for c in b["cast"]][:3] == ["rabbi", "man", "man"] and "lamp" in [c["k"] for c in b["cast"]], b
+    assert stage({"narration": "Then he forgot.", "visual": ""}, b) == {**b, "say": "Then he forgot."}
     print("lore_source ok")

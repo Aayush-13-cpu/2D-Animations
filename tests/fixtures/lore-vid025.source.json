@@ -54,7 +54,26 @@
      "land": "town",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
     },
     {
      "say": "She hurries back with a candle. And the moment she hands it to him, he throws off his cloak.",
@@ -219,7 +238,13 @@
      "land": "town",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
     },
     {
      "say": "Dozens of them. Women frightened into fits. Servants too scared to walk home. Whole neighbourhoods locking their doors at sunset.",
@@ -465,8 +490,16 @@
      "say": "So who was Spring-heeled Jack? Remember the letter about rich young gentlemen and a bet.",
      "land": "town",
      "sky": "night",
-     "fx": [],
-     "cast": []
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      }
+     ]
     },
     {
      "say": "Rumour pointed at one man in particular. Henry Beresford, the Marquess of Waterford. A wild young aristocrat famous for drunken pranks, brawls, and cruel jokes.",
@@ -556,10 +589,15 @@
     },
     {
      "say": "The army never caught anyone. And by then, Spring-heeled Jack had already escaped into another world entirely. The world of the penny dreadfuls.",
-     "land": "town",
+     "land": "hills",
      "sky": "night",
      "fx": [],
-     "cast": []
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ]
     }
    ]
   },
@@ -707,8 +745,30 @@
      "say": "If you like true stories like this, the forgotten legends that came before the comics, subscribe. The next one is waiting.",
      "land": "town",
      "sky": "night",
-     "fx": [],
-     "cast": []
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 700
+      },
+      {
+       "k": "herojack",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "lamp",
+       "x": 300,
+       "s": 1.2
+      },
+      {
+       "k": "fire",
+       "x": 1620,
+       "s": 1.2
+      }
+     ]
     }
    ]
   }
