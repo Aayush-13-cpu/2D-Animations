@@ -9,16 +9,36 @@
    "ref": "SHE OPENED THE DOOR",
    "beats": [
     {
-     "say": "London. February, eighteen thirty eight. Late at night, someone rings the bell at a quiet house in Old Ford.",
+     "say": "London. February, eighteen thirty eight.",
      "land": "garden",
      "sky": "night",
      "fx": [
       "mist"
      ],
-     "cast": []
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ]
     },
     {
-     "say": "An eighteen year old girl named Jane Alsop opens the door. A man in a long cloak is standing in the dark.",
+     "say": "Late at night, someone rings the bell at a quiet house in Old Ford.",
+     "land": "garden",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "An eighteen year old girl named Jane Alsop opens the door.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -44,7 +64,34 @@
      ]
     },
     {
-     "say": "I am a policeman, he says. For God's sake, bring me a light. We have caught Spring-heeled Jack, here in the lane.",
+     "say": "A man in a long cloak is standing in the dark.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "I am a policeman, he says.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -70,7 +117,61 @@
      ]
     },
     {
-     "say": "She hurries back with a candle. And the moment she hands it to him, he throws off his cloak.",
+     "say": "For God's sake, bring me a light.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "We have caught Spring-heeled Jack, here in the lane.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 600
+      },
+      {
+       "k": "jack",
+       "x": 960
+      },
+      {
+       "k": "woman",
+       "x": 1320,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "She hurries back with a candle.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -92,7 +193,30 @@
      ]
     },
     {
-     "say": "For almost seventy years, this thing haunted England. It leapt over walls no man could climb. Soldiers shot at it. It laughed and vanished.",
+     "say": "And the moment she hands it to him, he throws off his cloak.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jane",
+       "x": 700
+      },
+      {
+       "k": "woman",
+       "x": 1220,
+       "flip": true
+      },
+      {
+       "k": "candle",
+       "x": 300,
+       "s": 1.2
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "For almost seventy years, this thing haunted England.",
      "land": "town",
      "sky": "night",
      "fx": [],
@@ -102,6 +226,45 @@
        "x": 960
       }
      ]
+    },
+    {
+     "say": "It leapt over walls no man could climb.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "Soldiers shot at it.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
+    },
+    {
+     "say": "It laughed and vanished.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "jack",
+       "x": 960
+      }
+     ],
+     "cont": true
     }
    ]
   }
