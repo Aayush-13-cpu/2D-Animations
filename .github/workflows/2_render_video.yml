@@ -100,7 +100,7 @@ jobs:
           total = int(os.environ["TOTAL_FRAMES"])
           if os.environ["TEST_MODE"].lower() == "true":
               total = min(total, 300)
-          chunk_count = max(1, min(12, -(-total // 1500)))  # ~50 s of video per runner, at most 12 in parallel
+          chunk_count = max(1, min(20, -(-total // 900)))  # ~30 s of video per runner, up to 20 in parallel
           ranges = []
           for index in range(chunk_count):
               start = round(total * index / chunk_count)
@@ -152,7 +152,7 @@ jobs:
     needs: validate_and_plan
     if: ${{ !inputs.preview }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # a chunk takes 5-10 min; a stuck browser fails fast instead of holding the run for hours
+    timeout-minutes: 55  # a chunk takes 10-25 min; a stuck browser fails instead of holding the run for 6 hours
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.validate_and_plan.outputs.matrix) }}
