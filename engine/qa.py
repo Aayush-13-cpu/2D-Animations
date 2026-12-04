@@ -23,7 +23,7 @@ def check(m: dict) -> list[tuple[str, str, str]]:
     moves = []
     for s in m["scenes"]:
         sid, dur = s["id"], (s["end_frame"] - s["start_frame"]) / fps
-        people = [c for c in s["characters"] if not c["asset"].startswith(("crowd", "silhouette"))]
+        people = [c for c in s["characters"] if not c["asset"].startswith("crowd")]
         if not (s["characters"] or s["props"] or s["text"]):
             out.append(("ERROR", sid, "empty frame: no characters, props or text"))
         for t in s["text"]:

@@ -1,0 +1,3059 @@
+{
+ "format": "zen/1",
+ "id": "nasruddin-the-holy-fool",
+ "title": "Mulla Nasruddin, the Holy Fool",
+ "channel": "osho",
+ "order": 3,
+ "logline": "The wise fool of a thousand jokes searches for his key under the lamp, rides his donkey backwards and lets his coat eat the soup; Osho loved him because every one of his follies holds up a mirror to the way our own minds work.",
+ "style": "philosophical ink and paper animation",
+ "characters": {
+  "nasruddin": {
+   "name": "Nasruddin",
+   "art": "nasruddin",
+   "role": "The holy fool",
+   "description": "Mulla Nasruddin, the wise fool of Turkish, Persian and Arab folklore, said to have lived in thirteenth-century Anatolia; part teacher, part clown, part everyman.",
+   "look": "Purple robe, a huge white turban, grey beard, bright eyes.",
+   "personality": "Lazy, cunning, absurd, innocent, occasionally profound; never quite fool and never quite sage.",
+   "acting": "Big theatrical gestures, rides his donkey backwards, searches on hands and knees, shrugs magnificently.",
+   "aliases": [
+    "Mulla",
+    "Mulla Nasruddin",
+    "the Mulla",
+    "Hodja"
+   ],
+   "default_emotion": "amused",
+   "voice": "am_puck",
+   "speed": 0.98,
+   "archetype": "fool",
+   "teaching": "That the mind's absurdities become visible when someone acts them out."
+  },
+  "wife": {
+   "name": "Wife",
+   "art": "woman",
+   "role": "Nasruddin's long-suffering wife",
+   "description": "The Mulla's wife, the only person in the village who is never fooled by him.",
+   "look": "Pink robe, golden head scarf.",
+   "personality": "Sharp, practical, exasperated, secretly fond.",
+   "acting": "Hands on hips, rolls her eyes, points to the door.",
+   "aliases": [
+    "his wife",
+    "the Mulla's wife"
+   ],
+   "default_emotion": "worried",
+   "voice": "af_bella",
+   "speed": 0.95,
+   "archetype": "everyman",
+   "teaching": "That good sense lives in the kitchen, not in the pulpit."
+  },
+  "son": {
+   "name": "Son",
+   "art": "child",
+   "role": "Nasruddin's young son",
+   "description": "The Mulla's son, who rides and walks beside him on the road to market.",
+   "look": "Yellow tunic, short dark hair.",
+   "personality": "Obedient, curious, puzzled.",
+   "acting": "Trots beside the donkey, climbs on and off, looks from one critic to another.",
+   "aliases": [
+    "his son",
+    "the boy"
+   ],
+   "default_emotion": "curious",
+   "voice": "af_sky",
+   "speed": 1.05,
+   "archetype": "child",
+   "teaching": "That the child sees the absurdity the adults have stopped noticing."
+  },
+  "neighbour": {
+   "name": "Neighbour",
+   "art": "man",
+   "role": "The neighbour who lends a pot",
+   "description": "A neighbour in the village who lends Nasruddin a cooking pot and lives to regret it.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Greedy, gullible, indignant.",
+   "acting": "Rubs his hands at good news, explodes at bad news.",
+   "aliases": [
+    "the neighbour"
+   ],
+   "default_emotion": "cunning",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "That whoever accepts a lie when it pays must accept it when it costs."
+  },
+  "scholar": {
+   "name": "Scholar",
+   "art": "professor",
+   "role": "The pompous scholar in the ferry",
+   "description": "A learned grammarian who hires Nasruddin to row him across a river.",
+   "look": "Dark scholar's robes, round spectacles, neat hair, small moustache.",
+   "personality": "Arrogant, pedantic, then terrified.",
+   "acting": "Lectures with a raised finger, looks down his nose, clings to the boat in a panic.",
+   "aliases": [
+    "the scholar",
+    "the grammarian",
+    "the learned man"
+   ],
+   "default_emotion": "pride",
+   "voice": "bm_lewis",
+   "speed": 0.97,
+   "archetype": "skeptic",
+   "teaching": "That learning which cannot swim is no use in a storm."
+  },
+  "host": {
+   "name": "Host",
+   "art": "householder",
+   "role": "The rich man who gives the feast",
+   "description": "A wealthy man of the town who judges his guests by their clothes.",
+   "look": "Wine-dark robe, white turban banded in gold, full dark beard, gold sash.",
+   "personality": "Snobbish, hospitable to the rich, embarrassed when exposed.",
+   "acting": "Bows to fine clothes, ignores rags, gapes when the coat is fed.",
+   "aliases": [
+    "the host",
+    "the rich man"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_adam",
+   "speed": 0.95,
+   "archetype": "king",
+   "teaching": "That the world honours the coat and not the man."
+  },
+  "officer": {
+   "name": "Customs officer",
+   "art": "elder",
+   "role": "The border guard who searches Nasruddin for years",
+   "description": "An inspector at a frontier post who is sure the Mulla is smuggling something.",
+   "look": "Lavender robe, white head cloth, long white beard.",
+   "personality": "Suspicious, methodical, obsessed.",
+   "acting": "Searches every saddlebag, sniffs, scratches his head.",
+   "aliases": [
+    "the customs officer",
+    "the guard",
+    "the inspector"
+   ],
+   "default_emotion": "cunning",
+   "voice": "bm_daniel",
+   "speed": 0.92,
+   "archetype": "other",
+   "teaching": "That the thing we look for blinds us to the thing in front of us."
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Key Under the Lamp",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "neighbour",
+       "x": 1450.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 960.0,
+       "y": 700.0
+      },
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "One night a neighbour found Mulla Nasruddin on his hands and knees in the street, under a lamp, searching the ground.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "look"
+       }
+      },
+      {
+       "say": "Mulla, what have you lost?",
+       "by": "neighbour",
+       "to": "nasruddin",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "curious",
+        "nasruddin": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "My key.",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "worried",
+        "neighbour": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The neighbour knelt down to help, and they searched together for a long time.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "neighbour": "kneel"
+       }
+      },
+      {
+       "say": "They searched every crack between the stones and every patch of dust around the lamp post.",
+       "by": "narrator",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "happy",
+        "nasruddin": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mulla, are you sure you dropped it here? Where exactly did you lose it?",
+       "by": "neighbour",
+       "to": "nasruddin",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "weary",
+        "nasruddin": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In my house.",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "calm",
+        "neighbour": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "point"
+       }
+      },
+      {
+       "say": "In your house? Then why are we looking for it out here?",
+       "by": "neighbour",
+       "to": "nasruddin",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "shocked",
+        "nasruddin": "calm"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Because there is more light here.",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "amused",
+        "neighbour": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "raise"
+       }
+      },
+      {
+       "say": "It is the most famous of all the Nasruddin stories, and Osho told it many times.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "We laugh, and then we notice that we do exactly the same thing.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "We have lost something inside: peace, meaning, joy, ourselves.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And we search for it outside, in money, success, other people's approval, because outside is where the light is.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Lost in the house, searched for in the street, because there is more light outside.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who Was the Mulla",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "donkey",
+       "x": 1350.0
+      },
+      {
+       "art": "rock",
+       "x": 400.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Who was Nasruddin?",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In Turkey he is Nasreddin Hodja, and the town of Aksehir in Anatolia claims his tomb, with a locked gate standing alone in an open field.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In Iran and Afghanistan he is Mulla Nasruddin, in the Arab world often Juha, and in Central Asia a dozen other names.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He may have been a real teacher who lived in the thirteenth century, or he may be a character who simply collected every good joke for seven hundred years.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Either way, there are now thousands of Nasruddin stories.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Aksehir still holds a festival in his honour every summer, with actors riding donkeys backwards through the streets.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "UNESCO once declared an international Nasreddin Hodja year, an honour few jokers have ever received.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And travellers say that the gate of his tomb is locked, though there is no wall around it, so anyone may walk in from the sides.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Even in death, the Mulla is still telling a joke.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 3,
+       "pause": 1.0
+      },
+      {
+       "say": "Children hear them as jokes, preachers use them as sermons, and Sufis say each one can be understood on seven levels.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Sometimes he is the fool, sometimes the wise man, and often both in the same breath.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Osho said that Nasruddin was not one man but all of us, the human mind with its pretensions stripped away.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When we laugh at him, we are laughing at ourselves, and that laughter, Osho said, can be a kind of meditation.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Donkey and the Critics",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 700.0
+      },
+      {
+       "who": "son",
+       "x": 950.0
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "donkey",
+       "x": 820.0
+      },
+      {
+       "art": "rock",
+       "x": 300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "One day the Mulla and his son set off for the market with their donkey.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "son"
+       ],
+       "emotion": {
+        "nasruddin": "happy",
+        "son": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:900",
+        "son": "walk:1150"
+       }
+      },
+      {
+       "say": "Nasruddin rode, and the boy walked beside him.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They passed some villagers by the road.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Look at that, they said, the strong man rides and the poor little child has to walk.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So Nasruddin got down and put his son on the donkey.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:1000"
+       }
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 700.0
+      },
+      {
+       "who": "son",
+       "x": 950.0
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "donkey",
+       "x": 950.0
+      },
+      {
+       "art": "tree",
+       "x": 1800.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "At the next village, people pointed and muttered.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Shameful, they said, the young boy rides while his old father walks in the dust.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So they both climbed onto the donkey.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "son"
+       ],
+       "emotion": {
+        "nasruddin": "worried",
+        "son": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At the third village, people were outraged.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Cruel, they cried, two people on one little donkey, they will break its back.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So they both got off and walked beside the donkey.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "son"
+       ],
+       "emotion": {
+        "nasruddin": "worried",
+        "son": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:1100",
+        "son": "walk:1300"
+       }
+      },
+      {
+       "say": "At the fourth village, everyone laughed.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Look at those fools, walking in the heat, when they have a perfectly good donkey to ride.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 760.0
+      },
+      {
+       "who": "son",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "donkey",
+       "x": 960.0,
+       "y": 760.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "So, the story goes, they ended up carrying the donkey between them into town.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "son"
+       ],
+       "emotion": {
+        "nasruddin": "despair",
+        "son": "curious"
+       },
+       "intensity": 3,
+       "action": {
+        "nasruddin": "carry",
+        "son": "carry"
+       }
+      },
+      {
+       "say": "And the whole market laughed harder than ever.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "laugh"
+       }
+      },
+      {
+       "say": "Father, what should we have done?",
+       "by": "son",
+       "to": "nasruddin",
+       "actors": [
+        "son",
+        "nasruddin"
+       ],
+       "emotion": {
+        "son": "curious",
+        "nasruddin": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "My son, whatever you do, someone will criticise you. So do what you think is right.",
+       "by": "nasruddin",
+       "to": "son",
+       "actors": [
+        "nasruddin",
+        "son"
+       ],
+       "emotion": {
+        "nasruddin": "serene",
+        "son": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "raise"
+       }
+      },
+      {
+       "say": "The donkey story is about a mind that lives in other people's eyes.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Each critic was right from his own point of view, and each one pulled the Mulla in a different direction.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Whatever you do, someone will criticise you; so do what you know is right.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Pot That Died",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 760.0
+      },
+      {
+       "who": "neighbour",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "jar",
+       "x": 960.0,
+       "s": 0.7
+      },
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Nasruddin once borrowed a large cooking pot from his neighbour.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "cunning",
+        "neighbour": "shocked"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A few days later he returned it, and inside the big pot was a small one.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "reach"
+       }
+      },
+      {
+       "say": "What is this?",
+       "by": "neighbour",
+       "to": "nasruddin",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "curious",
+        "nasruddin": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Congratulations! Your pot gave birth while it was at my house.",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "happy",
+        "neighbour": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The neighbour thought the Mulla had gone mad, but he was happy to keep the extra pot.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "neighbour": "laugh"
+       }
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 760.0
+      },
+      {
+       "who": "neighbour",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Some weeks later, Nasruddin borrowed the big pot again.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "happy",
+        "neighbour": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "This time, days passed, and he did not bring it back.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mulla, where is my pot?",
+       "by": "neighbour",
+       "to": "nasruddin",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "worried",
+        "nasruddin": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "neighbour": "reach"
+       }
+      },
+      {
+       "say": "I am very sorry to tell you that your pot has died.",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "sad",
+        "neighbour": "worried"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Died? How can a pot die? Are you mad?",
+       "by": "neighbour",
+       "to": "nasruddin",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "rage",
+        "nasruddin": "sad"
+       },
+       "intensity": 3,
+       "action": {
+        "neighbour": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "You believed it could give birth; why can you not believe that it could die?",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "amused",
+        "neighbour": "rage"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The neighbour had accepted the absurd when it brought him a profit.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "shame"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "We all do this, believing what we want to believe while it pays, and discovering logic only when it costs us.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eat, My Coat",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 600.0
+      },
+      {
+       "who": "host",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 1000.0
+      },
+      {
+       "art": "bread",
+       "x": 1000.0,
+       "y": 770.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "One evening Nasruddin went to a grand feast in his everyday clothes, which were old and patched.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:850"
+       }
+      },
+      {
+       "say": "Nobody greeted him, and the host seated him at the far end, where the food never arrived.",
+       "by": "narrator",
+       "actors": [
+        "host"
+       ],
+       "emotion": {
+        "host": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "host": "shake"
+       }
+      },
+      {
+       "say": "So he slipped out, hurried home, and put on his finest coat, a magnificent fur-trimmed robe.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:200"
+       }
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 700.0
+      },
+      {
+       "who": "host",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 900.0
+      },
+      {
+       "art": "bread",
+       "x": 900.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "cup",
+       "x": 960.0,
+       "y": 770.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "When he returned, the host rushed to welcome him, and led him to the seat of honour.",
+       "by": "narrator",
+       "actors": [
+        "host"
+       ],
+       "emotion": {
+        "host": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "host": "bow"
+       }
+      },
+      {
+       "say": "Dish after dish was set before him, and the host himself served the soup.",
+       "by": "narrator",
+       "actors": [
+        "host"
+       ],
+       "emotion": {
+        "host": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Nasruddin took the bowl of soup and poured it slowly over the sleeve of his coat.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "reach"
+       }
+      },
+      {
+       "say": "Eat, my coat, eat.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "eat"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The host stared in horror.",
+       "by": "narrator",
+       "actors": [
+        "host"
+       ],
+       "emotion": {
+        "host": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Mulla, what are you doing?",
+       "by": "host",
+       "to": "nasruddin",
+       "actors": [
+        "host",
+        "nasruddin"
+       ],
+       "emotion": {
+        "host": "shocked",
+        "nasruddin": "amused"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "It was my coat you invited, not me. It is only right that it should eat.",
+       "by": "nasruddin",
+       "to": "host",
+       "actors": [
+        "nasruddin",
+        "host"
+       ],
+       "emotion": {
+        "nasruddin": "calm",
+        "host": "shocked"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The coat, the title, the money, the reputation: this is what the world feeds.",
+       "by": "narrator",
+       "actors": [
+        "host"
+       ],
+       "emotion": {
+        "host": "shame"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Eat, my coat; it was you they invited.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Learned Man in the Boat",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "river",
+     "sky": "day",
+     "fx": [
+      "ripples"
+     ],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 900.0,
+       "y": 800.0
+      },
+      {
+       "who": "scholar",
+       "x": 1200.0,
+       "y": 800.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "hull",
+       "x": 1050.0,
+       "y": 870.0,
+       "s": 2.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Nasruddin sometimes worked as a ferryman, rowing travellers across a wide river.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "scholar"
+       ],
+       "emotion": {
+        "nasruddin": "calm",
+        "scholar": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One day his passenger was a pompous scholar, a famous grammarian.",
+       "by": "narrator",
+       "actors": [
+        "scholar"
+       ],
+       "emotion": {
+        "scholar": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Tell me, ferryman, have you ever studied grammar?",
+       "by": "scholar",
+       "to": "nasruddin",
+       "actors": [
+        "scholar",
+        "nasruddin"
+       ],
+       "emotion": {
+        "scholar": "pride",
+        "nasruddin": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "scholar": "raise"
+       }
+      },
+      {
+       "say": "No, sir.",
+       "by": "nasruddin",
+       "to": "scholar",
+       "actors": [
+        "nasruddin",
+        "scholar"
+       ],
+       "emotion": {
+        "nasruddin": "calm",
+        "scholar": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "work"
+       }
+      },
+      {
+       "say": "Then half your life has been wasted.",
+       "by": "scholar",
+       "to": "nasruddin",
+       "actors": [
+        "scholar",
+        "nasruddin"
+       ],
+       "emotion": {
+        "scholar": "contempt",
+        "nasruddin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Nasruddin said nothing, and rowed on.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "work"
+       }
+      }
+     ]
+    },
+    {
+     "place": "river",
+     "sky": "storm",
+     "fx": [
+      "rain",
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 900.0,
+       "y": 800.0
+      },
+      {
+       "who": "scholar",
+       "x": 1200.0,
+       "y": 800.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "hull",
+       "x": 1050.0,
+       "y": 870.0,
+       "s": 2.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Halfway across, a fierce storm blew up, and the little boat began to fill with water.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "scholar"
+       ],
+       "emotion": {
+        "nasruddin": "calm",
+        "scholar": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Tell me, sir, have you ever learned to swim?",
+       "by": "nasruddin",
+       "to": "scholar",
+       "actors": [
+        "nasruddin",
+        "scholar"
+       ],
+       "emotion": {
+        "nasruddin": "curious",
+        "scholar": "fear"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "No!",
+       "by": "scholar",
+       "to": "nasruddin",
+       "actors": [
+        "scholar",
+        "nasruddin"
+       ],
+       "emotion": {
+        "scholar": "fear",
+        "nasruddin": "curious"
+       },
+       "intensity": 3,
+       "action": {
+        "scholar": "cower"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "Then, sir, all your life has been wasted, for we are sinking.",
+       "by": "nasruddin",
+       "to": "scholar",
+       "actors": [
+        "nasruddin",
+        "scholar"
+       ],
+       "emotion": {
+        "nasruddin": "amused",
+        "scholar": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "stand"
+       }
+      },
+      {
+       "say": "It is an old joke, told in many versions, and it cuts both ways.",
+       "by": "narrator",
+       "actors": [
+        "scholar"
+       ],
+       "emotion": {
+        "scholar": "despair"
+       },
+       "intensity": 3,
+       "pause": 2.0
+      },
+      {
+       "say": "Knowledge about life is not the same as the capacity to live.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Osho put it as the difference between knowing about swimming and actually swimming.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "You can read every book about water and still drown in the first storm.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Riding Backwards",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 900.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "donkey",
+       "x": 900.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Nasruddin was a teacher, a mulla, and his students followed him through the streets.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One day he rode through town sitting backwards on his donkey, facing the students walking behind him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "laugh"
+       }
+      },
+      {
+       "say": "People laughed and asked why he was riding the wrong way.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "If I faced forward, my back would be to my students, which is rude.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "raise"
+       }
+      },
+      {
+       "say": "If they walked in front of me, their backs would be to their teacher, which is worse.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "This is the only solution that respects everybody.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Ridiculous, and perfectly logical.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "The mind is very good at building logical solutions to problems that only exist because of its own rules.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Once someone asked the Mulla which was more useful, the sun or the moon.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "crowd"
+       ],
+       "emotion": {
+        "nasruddin": "joy",
+        "crowd": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The moon, of course. It shines at night, when it is dark and we need it. The sun shines in the daytime, when it is light anyway.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Perfectly logical, and perfectly upside down.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "pride"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Smuggler",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 600.0
+      },
+      {
+       "who": "officer",
+       "x": 1250.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "donkey",
+       "x": 800.0
+      },
+      {
+       "art": "basket",
+       "x": 850.0,
+       "y": 780.0,
+       "s": 0.7
+      },
+      {
+       "art": "gate",
+       "x": 1050.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Year after year, Nasruddin crossed a frontier with a donkey loaded with straw.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "officer"
+       ],
+       "emotion": {
+        "nasruddin": "pride",
+        "officer": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The customs officer was certain he was a smuggler, because he was obviously growing richer.",
+       "by": "narrator",
+       "actors": [
+        "officer"
+       ],
+       "emotion": {
+        "officer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "officer": "look"
+       }
+      },
+      {
+       "say": "Every time, the officer searched the straw, the saddlebags, even the Mulla's own clothes.",
+       "by": "narrator",
+       "actors": [
+        "officer"
+       ],
+       "emotion": {
+        "officer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "officer": "work"
+       }
+      },
+      {
+       "say": "Every time, he found nothing but straw, and had to let him through.",
+       "by": "narrator",
+       "actors": [
+        "officer"
+       ],
+       "emotion": {
+        "officer": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And every time, Nasruddin crossed the border, and came home more prosperous.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:1400"
+       }
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 700.0
+      },
+      {
+       "who": "officer",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 920.0
+      },
+      {
+       "art": "cup",
+       "x": 920.0,
+       "y": 770.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Many years later, both men retired, and they met by chance in a teahouse in another country.",
+       "by": "narrator",
+       "actors": [
+        "officer",
+        "nasruddin"
+       ],
+       "emotion": {
+        "officer": "weary",
+        "nasruddin": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mulla, I am no longer an officer, I cannot harm you now. Tell me, what were you smuggling all those years?",
+       "by": "officer",
+       "to": "nasruddin",
+       "actors": [
+        "officer",
+        "nasruddin"
+       ],
+       "emotion": {
+        "officer": "curious",
+        "nasruddin": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "officer": "reach"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Donkeys.",
+       "by": "nasruddin",
+       "to": "officer",
+       "actors": [
+        "nasruddin",
+        "officer"
+       ],
+       "emotion": {
+        "nasruddin": "amused",
+        "officer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "raise"
+       }
+      },
+      {
+       "say": "The officer had searched everything except the thing standing right in front of him.",
+       "by": "narrator",
+       "actors": [
+        "officer"
+       ],
+       "emotion": {
+        "officer": "shocked"
+       },
+       "intensity": 3,
+       "pause": 2.0
+      },
+      {
+       "say": "He searched every bag for years, and never looked at the donkey.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do You Know What I Will Say",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 760.0
+      },
+      {
+       "who": "crowd",
+       "x": 1350.0,
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "cushion",
+       "x": 760.0,
+       "y": 880.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "The villagers once invited Nasruddin to give a sermon at the mosque.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "crowd"
+       ],
+       "emotion": {
+        "nasruddin": "cunning",
+        "crowd": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He climbed into the pulpit and looked out over the crowd.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "stand"
+       }
+      },
+      {
+       "say": "O people, do you know what I am going to tell you?",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "point"
+       }
+      },
+      {
+       "say": "No, Mulla, they said, we do not know.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then I have nothing to say to such ignorant people.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "wave"
+       }
+      },
+      {
+       "say": "And he climbed down and went home.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:200"
+       }
+      },
+      {
+       "say": "The next week they invited him again, and he asked the same question.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "This time they were ready: yes, Mulla, they said, we know.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then you do not need me to tell you, and he went home again.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "wave"
+       }
+      },
+      {
+       "say": "The third week, the villagers made a plan.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When he asked his question, half of them said yes, and half of them said no.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Excellent! Then those who know can tell those who do not.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "nasruddin": "raise"
+       }
+      },
+      {
+       "say": "And he went home.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:200"
+       },
+       "pause": 2.0
+      },
+      {
+       "say": "Osho enjoyed this story as a joke about preachers, but also about listeners.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Whether we think we know or think we do not, we are waiting for someone else to do the work.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "You Are Right",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "neighbour",
+       "x": 600.0
+      },
+      {
+       "who": "host",
+       "x": 1350.0,
+       "flip": true
+      },
+      {
+       "who": "wife",
+       "x": 1650.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 960.0
+      },
+      {
+       "art": "scroll",
+       "x": 960.0,
+       "y": 770.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Once Nasruddin was asked to sit as a judge in the village court.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "neighbour",
+        "host"
+       ],
+       "emotion": {
+        "nasruddin": "calm",
+        "neighbour": "shame",
+        "host": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The first man stood up and told his side of a quarrel with his neighbour, passionately and at length.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "neighbour": "point"
+       }
+      },
+      {
+       "say": "You are right.",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "serene",
+        "neighbour": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "nod"
+       }
+      },
+      {
+       "say": "The second man leapt up and gave his side, just as passionately.",
+       "by": "narrator",
+       "actors": [
+        "host"
+       ],
+       "emotion": {
+        "host": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "host": "point"
+       }
+      },
+      {
+       "say": "You are right.",
+       "by": "nasruddin",
+       "to": "host",
+       "actors": [
+        "nasruddin",
+        "host"
+       ],
+       "emotion": {
+        "nasruddin": "serene",
+        "host": "rage"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "nod"
+       }
+      },
+      {
+       "say": "They cannot both be right, husband!",
+       "by": "wife",
+       "to": "nasruddin",
+       "actors": [
+        "wife",
+        "nasruddin"
+       ],
+       "emotion": {
+        "wife": "angry",
+        "nasruddin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "wife": "walk:1300"
+       }
+      },
+      {
+       "say": "You are right too.",
+       "by": "nasruddin",
+       "to": "wife",
+       "actors": [
+        "nasruddin",
+        "wife"
+       ],
+       "emotion": {
+        "nasruddin": "amused",
+        "wife": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The joke is about indecision, but it hides something truer.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Every quarrel looks right from inside each person's story.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Nasruddin, for a moment, stood in all three stories at once, and saw that each of them made sense.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do You Believe Me or the Donkey",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 760.0
+      },
+      {
+       "who": "neighbour",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 0.9
+      },
+      {
+       "art": "fold",
+       "x": 1600.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "A neighbour came to borrow Nasruddin's donkey.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "neighbour": "walk:1000"
+       }
+      },
+      {
+       "say": "I am sorry, the donkey is not here; I lent it to someone else.",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "cunning",
+        "neighbour": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "shake"
+       }
+      },
+      {
+       "say": "At that very moment, from the stable behind the house, the donkey brayed loudly.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mulla, I can hear your donkey in the stable!",
+       "by": "neighbour",
+       "to": "nasruddin",
+       "actors": [
+        "neighbour",
+        "nasruddin"
+       ],
+       "emotion": {
+        "neighbour": "angry",
+        "nasruddin": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "neighbour": "point"
+       }
+      },
+      {
+       "say": "What kind of man are you, that you believe a donkey rather than me?",
+       "by": "nasruddin",
+       "to": "neighbour",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "pride",
+        "neighbour": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "We do the same whenever we defend our story against the plain evidence braying behind the wall.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Soup of the Soup",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 600.0
+      },
+      {
+       "who": "neighbour",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 850.0
+      },
+      {
+       "art": "cup",
+       "x": 850.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "jar",
+       "x": 350.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "A villager once brought Nasruddin a hare as a gift, and the Mulla cooked it and they shared a wonderful hare soup.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin",
+        "neighbour"
+       ],
+       "emotion": {
+        "nasruddin": "happy",
+        "neighbour": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The next week, a stranger knocked on the door.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "I am a friend of the man who brought you the hare, he said, and Nasruddin gave him soup.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The week after, more strangers came: we are the friends of the friend of the man who brought you the hare.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Nasruddin smiled, and set before them a bowl of hot water.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "reach"
+       }
+      },
+      {
+       "say": "What is this, they asked?",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "This is the soup of the soup of the soup of the hare.",
+       "by": "nasruddin",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Experience passed from mouth to mouth becomes thinner at every step.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Osho used this story about religions: a few drops of the original taste, and centuries of hot water.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Fool's Mirror",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 700.0,
+       "y": 850.0,
+       "s": 0.8
+      },
+      {
+       "art": "donkey",
+       "x": 1450.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Why would a spiritual teacher like Osho fill his talks with jokes about a man and a donkey?",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Partly because he believed seriousness was a disease.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A religion that cannot laugh, he said, becomes heavy, solemn and full of itself, another full cup.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Laughter breaks the cup open for a moment.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When you laugh at the Mulla searching under the lamp, for one moment you see the trick your own mind plays.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And you see it without guilt or lecture, which is why it can actually change you.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Look again at the stories.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The key under the lamp is our search for happiness outside ourselves.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The donkey carried into town is our slavery to other people's opinions.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The pot that died is our convenient logic, and the coat that eats is a world that feeds appearances.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The drowning scholar is knowledge without experience, and the donkeys at the border are the obvious truth we search past every day.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The sermon is our wish to be told, the judge is every quarrel seen from inside, and the soup of the soup is borrowed wisdom gone thin.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Even his tomb in Aksehir is said to be a joke.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It has a heavy gate with an enormous padlock, but the gate stands alone, with no wall around it.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Anyone can walk round it; only the gate is locked.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Most of our prisons, the Mulla seems to say, are like that gate: impressive locks, and no walls at all.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "The fool turns out to be holding up a mirror.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "nasruddin": "laugh"
+       },
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nasruddin",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 960.0,
+       "y": 700.0
+      },
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "And so we return to the street at night, and the Mulla on his knees under the lamp.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "look"
+       }
+      },
+      {
+       "say": "The key is still in the house, in the dark, where he dropped it.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Osho's point was not that the search is foolish.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It is that we are searching in the wrong place, because it is the comfortable place.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The house is dark only because we have not gone inside and lit a lamp there.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "hope"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "So, the next time you find yourself searching under the streetlight, remember the Mulla.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "nasruddin": "stand"
+       }
+      },
+      {
+       "say": "Laugh, and then go home and look for the key where you lost it.",
+       "by": "narrator",
+       "actors": [
+        "nasruddin"
+       ],
+       "emotion": {
+        "nasruddin": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "nasruddin": "walk:300"
+       },
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

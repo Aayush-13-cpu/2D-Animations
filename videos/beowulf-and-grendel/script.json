@@ -1,0 +1,3049 @@
+{
+ "format": "lore/1",
+ "id": "beowulf-and-grendel",
+ "title": "Beowulf: The Monster in the Mead-Hall",
+ "channel": "lore",
+ "order": 1,
+ "logline": "For twelve winters a monster from the fens has murdered the warriors of the Danish king's golden hall; a young hero sails from Geatland to fight it bare-handed, and then must follow its vengeful mother to the bottom of a haunted lake.",
+ "style": "motion comic animation",
+ "characters": {
+  "beowulf": {
+   "name": "Beowulf",
+   "art": "beowulf",
+   "role": "The hero from across the sea",
+   "description": "A young warrior of the Geats of southern Sweden, nephew of King Hygelac, said to have the strength of thirty men in his handgrip.",
+   "look": "Leather jerkin over mail, red cloak, long blond hair and braided beard.",
+   "personality": "Fearless, proud, boastful in the old warrior way, generous, loyal to his word.",
+   "acting": "Stands square, chest out; moves in bursts; grapples rather than strikes; raises his fist to the sky in triumph.",
+   "aliases": [
+    "the Geat",
+    "the hero",
+    "son of Ecgtheow"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "universe": "Old English epic, Denmark, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "strength of thirty men in his handgrip",
+    "swimming for days in armour",
+    "fearlessness"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "grendel": {
+   "name": "Grendel",
+   "art": "grendel",
+   "role": "The monster of the fens",
+   "description": "A man-shaped monster who haunts the moors near Heorot; the poem calls him a descendant of Cain, an outcast from God, tormented by the sound of joy from the hall.",
+   "look": "Green-grey hide, heavy brow, glowing yellow eyes, fangs, long clawed hands.",
+   "personality": "Lonely, resentful, savage; feeds on hatred of human happiness.",
+   "acting": "Hunched, prowling, then sudden lunges; tears doors from hinges; recoils screaming.",
+   "aliases": [
+    "the monster",
+    "the fiend",
+    "the beast",
+    "the shadow-walker"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_onyx",
+   "speed": 0.8,
+   "universe": "Old English epic, Denmark, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "immune to blades",
+    "enormous strength",
+    "walks in darkness and mist"
+   ],
+   "balloon": {
+    "shape": "shout",
+    "fill": "#2A3020",
+    "border": "#0B0B0D",
+    "color": "#E8F0A0"
+   }
+  },
+  "hrothgar": {
+   "name": "Hrothgar",
+   "art": "hrothgar",
+   "role": "The old king of the Danes",
+   "description": "King of the Danes, builder of the great hall Heorot; once a mighty war-leader, now old and helpless against Grendel.",
+   "look": "Blue royal robe, gold circlet, long white beard.",
+   "personality": "Generous, wise, grieving, ashamed of his helplessness.",
+   "acting": "Sits heavily on his throne, rises slowly, embraces warmly, weeps for his dead.",
+   "aliases": [
+    "the king",
+    "the old king",
+    "lord of the Danes"
+   ],
+   "default_emotion": "weary",
+   "voice": "bm_george",
+   "speed": 0.88,
+   "universe": "Old English epic, Denmark, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "ring-giver",
+    "wisdom",
+    "the treasure of the Scyldings"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "wealhtheow": {
+   "name": "Wealhtheow",
+   "art": "wealhtheow",
+   "role": "Hrothgar's queen",
+   "description": "Queen of the Danes, who carries the mead-cup through the hall and speaks with grace and political care for her sons.",
+   "look": "Wine-red gown, gold circlet, long blonde braids.",
+   "personality": "Dignified, gracious, watchful.",
+   "acting": "Moves slowly through the hall with the cup, bows her head, speaks clearly.",
+   "aliases": [
+    "the queen",
+    "lady of the Danes"
+   ],
+   "default_emotion": "calm",
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "universe": "Old English epic, Denmark, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "hospitality",
+    "diplomacy"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFF8E6",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "unferth": {
+   "name": "Unferth",
+   "art": "unferth",
+   "role": "The jealous challenger",
+   "description": "A thane who sits at Hrothgar's feet and resents any man who wins more glory than himself; he mocks Beowulf at the feast.",
+   "look": "Dark tunic, dark hair, thin moustache.",
+   "personality": "Envious, sharp-tongued, later gracious.",
+   "acting": "Leans back with a sneer, points, then hands over his sword with a bow.",
+   "aliases": [
+    "Hrothgar's spokesman",
+    "the jealous thane"
+   ],
+   "default_emotion": "contempt",
+   "voice": "am_puck",
+   "speed": 0.95,
+   "universe": "Old English epic, Denmark, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "the sword Hrunting"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "mother": {
+   "name": "Grendel's mother",
+   "art": "grendel_mother",
+   "role": "The avenging mother",
+   "description": "A water-monster who lives in a hall at the bottom of a haunted lake, mother of Grendel, who comes for blood-vengeance.",
+   "look": "Dark teal skin, stringy weed-black hair, claws, pale glowing eyes.",
+   "personality": "Grieving, furious, terrible; her vengeance is the same law the warriors live by.",
+   "acting": "Rises from water, seizes, drags down, grapples.",
+   "aliases": [
+    "the mother",
+    "the mere-wife",
+    "the monster-woman",
+    "the she-wolf of the deep"
+   ],
+   "default_emotion": "rage",
+   "voice": "af_nicole",
+   "speed": 0.85,
+   "universe": "Old English epic, Denmark, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "lives underwater",
+    "immune to ordinary blades",
+    "great strength"
+   ],
+   "balloon": {
+    "shape": "shout",
+    "fill": "#1F3330",
+    "border": "#0B0B0D",
+    "color": "#D8F0A0"
+   }
+  },
+  "thane": {
+   "name": "Aeschere",
+   "art": "thane",
+   "role": "The king's trusted counsellor",
+   "description": "Hrothgar's dearest friend and adviser, a veteran warrior of the hall.",
+   "look": "Conical steel helmet with a nose guard, brown beard, a spear.",
+   "personality": "Loyal, steady, brave.",
+   "acting": "Stands guard with his spear, drinks with the others, falls in the night.",
+   "aliases": [
+    "Hrothgar's counsellor",
+    "a thane",
+    "the warriors"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "universe": "Old English epic, Denmark, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "wisdom in council",
+    "the spear"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "wiglaf": {
+   "name": "Wiglaf",
+   "art": "thane",
+   "role": "The one companion who stays",
+   "description": "A young kinsman of Beowulf, the only one of his chosen warriors who does not flee from the dragon.",
+   "look": "Conical steel helmet with a nose guard, brown beard, a spear and a linden shield.",
+   "personality": "Loyal, brave, ashamed of his comrades.",
+   "acting": "Hesitates, then charges into the fire; kneels beside his dying lord.",
+   "aliases": [
+    "the young warrior",
+    "Weohstan's son"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_liam",
+   "speed": 0.95,
+   "universe": "Old English epic, Geatland, 6th century",
+   "first_appearance": "Beowulf, Old English poem, c. AD 700-1000",
+   "powers": [
+    "courage",
+    "the ancient sword of his father"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "Heorot",
+   "ref": "Beowulf, lines 1-114",
+   "scenes": [
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "hrothgar",
+       "x": 760.0
+      },
+      {
+       "who": "thane",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 400.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Long ago, in the land of the Danes, there was a king named Hrothgar.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He had won battle after battle, and gold flowed into his hands.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So he built a hall, the greatest hall the world had ever seen.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "hrothgar": "raise"
+       }
+      },
+      {
+       "say": "Its gables were high and its roof was covered in gold, and he named it Heorot, the Hart.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Every night the hall was full of warriors, mead and song.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "The king handed out rings and treasure to his men, as a good lord should.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "hrothgar": "reach"
+       }
+      },
+      {
+       "say": "A harpist sang of how the world was made, the sun and moon set in the sky, the earth made green.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The noise of joy rolled out of Heorot every night across the dark moors.",
+       "by": "narrator",
+       "actors": [
+        "thane"
+       ],
+       "emotion": {
+        "thane": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "thane": "laugh"
+       }
+      },
+      {
+       "say": "And out on the moors, something was listening.",
+       "by": "narrator",
+       "actors": [
+        "thane"
+       ],
+       "emotion": {
+        "thane": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "thane": "look"
+       }
+      }
+     ]
+    },
+    {
+     "place": "fen",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "grendel",
+       "x": 960.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In the fens lived a creature called Grendel.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "menace"
+       },
+       "intensity": 2,
+       "sfx": "GRRRR"
+      },
+      {
+       "say": "The poet says he was one of the kin of Cain, the first murderer, cast out from God and from all humankind.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "menace"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Every night the songs from Heorot drifted over the marsh, and every night his hatred grew.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "rage"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The joy of men was a torment to him.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "rage"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One night, when the warriors slept after the feast, Grendel came.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "grendel": "walk:1500"
+       },
+       "focus": true,
+       "offscreen": [
+        "thane"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Twelve Winters",
+   "ref": "Beowulf, lines 115-193",
+   "scenes": [
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "grendel",
+       "x": 400.0
+      },
+      {
+       "who": "thane",
+       "x": 1200.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 1000.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He tore open the great door with his bare hands.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "grendel": "walk:800"
+       },
+       "sfx": "CRASH"
+      },
+      {
+       "say": "He seized thirty sleeping warriors, and carried them back to his lair.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "grendel": "strike"
+       },
+       "focus": true
+      },
+      {
+       "say": "At dawn the Danes woke to blood on the floor, and a howl of grief went up from the hall.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "hrothgar",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 500.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Hrothgar sat on his throne and wept.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And the next night, Grendel came again.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "grief"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel"
+       ]
+      },
+      {
+       "say": "And the night after that.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "No warrior could stand against him, because no blade could cut his skin.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Soon the hall stood empty after dark; men slept anywhere else.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "For twelve winters, Grendel ruled Heorot by night.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "shame"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel"
+       ]
+      },
+      {
+       "say": "Twelve years, the poet says, of grief for the friend of the Scyldings.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The Danes prayed to their old gods at heathen shrines, and nothing changed.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Grendel would not make peace, and would not accept payment for the dead, as the law of feud allowed.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "shame"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel"
+       ]
+      },
+      {
+       "say": "He lurked in the mist and ambushed young and old alike, a dark death-shadow on the moors.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "News of the terror spread across the seas, in sad songs.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "despair"
+       },
+       "intensity": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Geat",
+   "ref": "Beowulf, lines 194-490",
+   "scenes": [
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 760.0,
+       "y": 800.0
+      },
+      {
+       "who": "thane",
+       "x": 1050.0,
+       "y": 800.0
+      }
+     ],
+     "props": [
+      {
+       "art": "boat",
+       "x": 900.0,
+       "y": 870.0,
+       "s": 2.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Across the sea, in the land of the Geats, a young warrior heard the songs.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "His name was Beowulf, son of Ecgtheow.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He was, the poem says, the strongest man alive in those days.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He chose fourteen companions, and they launched a ship.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "raise"
+       }
+      },
+      {
+       "say": "The ship flew over the waves like a bird, the poet says, foam at its neck.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Hoist the sail! We go to the Danes!",
+       "by": "beowulf",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "point"
+       },
+       "delivery": "shout"
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 700.0
+      },
+      {
+       "who": "thane",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "On the Danish cliffs a coast-guard saw the shields flashing on the beach.",
+       "by": "narrator",
+       "actors": [
+        "thane"
+       ],
+       "emotion": {
+        "thane": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "thane": "point"
+       }
+      },
+      {
+       "say": "Who are you, in armour, coming over the sea roads? Speak!",
+       "by": "thane",
+       "to": "beowulf",
+       "actors": [
+        "thane",
+        "beowulf"
+       ],
+       "emotion": {
+        "thane": "determined",
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "We are Geats, hearth-companions of King Hygelac. We come to help your lord against this terror in the night.",
+       "by": "beowulf",
+       "to": "thane",
+       "actors": [
+        "beowulf",
+        "thane"
+       ],
+       "emotion": {
+        "beowulf": "calm",
+        "thane": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The guard looked at Beowulf's size and bearing, and let them pass.",
+       "by": "narrator",
+       "actors": [
+        "thane"
+       ],
+       "emotion": {
+        "thane": "awe"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 600.0
+      },
+      {
+       "who": "hrothgar",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 1600.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Hrothgar knew the name; he had known Beowulf's father.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "hrothgar": "stand"
+       }
+      },
+      {
+       "say": "Hail, Hrothgar! I have heard of the monster. Let me cleanse Heorot.",
+       "by": "beowulf",
+       "to": "hrothgar",
+       "actors": [
+        "beowulf",
+        "hrothgar"
+       ],
+       "emotion": {
+        "beowulf": "pride",
+        "hrothgar": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "bow"
+       }
+      },
+      {
+       "say": "And since he scorns weapons, so will I. I will fight him with my bare hands, grip against grip.",
+       "by": "beowulf",
+       "to": "hrothgar",
+       "actors": [
+        "beowulf",
+        "hrothgar"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "hrothgar": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The old king's heart lifted for the first time in twelve years.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "hrothgar": "embrace"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Feast and the Insult",
+   "ref": "Beowulf, lines 491-661",
+   "scenes": [
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 700.0
+      },
+      {
+       "who": "unferth",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "wealhtheow",
+       "x": 1500.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 300.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 950.0
+      },
+      {
+       "art": "cup",
+       "x": 950.0,
+       "y": 770.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "That night there was a feast, and the hall was full again.",
+       "by": "narrator",
+       "actors": [
+        "beowulf",
+        "unferth"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "unferth": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But one man was not happy: Unferth, who sat at the king's feet.",
+       "by": "narrator",
+       "actors": [
+        "unferth"
+       ],
+       "emotion": {
+        "unferth": "contempt"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "hrothgar"
+       ]
+      },
+      {
+       "say": "Are you the Beowulf who lost a swimming race to Breca, risking your life for vanity?",
+       "by": "unferth",
+       "to": "beowulf",
+       "actors": [
+        "unferth",
+        "beowulf"
+       ],
+       "emotion": {
+        "unferth": "contempt",
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "unferth": "point"
+       }
+      },
+      {
+       "say": "He beat you. I expect worse for you against Grendel.",
+       "by": "unferth",
+       "to": "beowulf",
+       "actors": [
+        "unferth",
+        "beowulf"
+       ],
+       "emotion": {
+        "unferth": "cunning",
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The hall went quiet.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "angry"
+       },
+       "intensity": 3,
+       "focus": true
+      },
+      {
+       "say": "You are drunk, Unferth! I did not lose.",
+       "by": "beowulf",
+       "to": "unferth",
+       "actors": [
+        "beowulf",
+        "unferth"
+       ],
+       "emotion": {
+        "beowulf": "angry",
+        "unferth": "cunning"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "Five nights we swam in armour, and sea-monsters dragged me down. I killed nine of them with my sword.",
+       "by": "beowulf",
+       "to": "unferth",
+       "actors": [
+        "beowulf",
+        "unferth"
+       ],
+       "emotion": {
+        "beowulf": "pride",
+        "unferth": "cunning"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "storm",
+     "fx": [
+      "rain",
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 760.0,
+       "y": 850.0
+      }
+     ],
+     "props": [
+      {
+       "art": "cetus",
+       "x": 1350.0,
+       "y": 880.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "The truth, Beowulf said, was this: he and Breca were boys who boasted they would swim the open sea.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "work"
+       }
+      },
+      {
+       "say": "They swam with drawn swords in their hands, to fight off whales, for five nights side by side.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then a storm split them apart, and the waves rose cold and black.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "A spotted sea-beast dragged him to the bottom, holding him tight.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "fear"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But he drove his sword into it, and killed it, and then another, and another, nine in all.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "beowulf": "strike"
+       },
+       "sfx": "SHHUNK",
+       "focus": true
+      },
+      {
+       "say": "At dawn their bodies lay on the beach, and the sea-lanes were safe for sailors ever after.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The current carried him to the land of the Finns, and he walked home.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 700.0
+      },
+      {
+       "who": "unferth",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "wealhtheow",
+       "x": 1500.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 300.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 950.0
+      },
+      {
+       "art": "cup",
+       "x": 950.0,
+       "y": 770.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "And if you were as fierce as you talk, Grendel would never have done such slaughter in this hall.",
+       "by": "beowulf",
+       "to": "unferth",
+       "actors": [
+        "beowulf",
+        "unferth"
+       ],
+       "emotion": {
+        "beowulf": "contempt",
+        "unferth": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "point"
+       }
+      },
+      {
+       "say": "The warriors roared with laughter.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "laugh"
+       }
+      },
+      {
+       "say": "Then Queen Wealhtheow carried the mead-cup around the hall, and came at last to Beowulf.",
+       "by": "narrator",
+       "actors": [
+        "wealhtheow"
+       ],
+       "emotion": {
+        "wealhtheow": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wealhtheow": "walk:950"
+       }
+      },
+      {
+       "say": "I will do what your people hope for, or die in this hall.",
+       "by": "beowulf",
+       "to": "wealhtheow",
+       "actors": [
+        "beowulf",
+        "wealhtheow"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "wealhtheow": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "bow"
+       }
+      },
+      {
+       "say": "The queen was pleased with his words.",
+       "by": "narrator",
+       "actors": [
+        "wealhtheow"
+       ],
+       "emotion": {
+        "wealhtheow": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Grip",
+   "ref": "Beowulf, lines 662-836",
+   "scenes": [
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "When the feast was over, the Danes left the hall to the Geats.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Beowulf took off his mail and his helmet, and gave his sword to a servant.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He lay down, and waited in the dark.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "grendel",
+       "x": 300.0
+      },
+      {
+       "who": "beowulf",
+       "x": 1150.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Out of the mist, down from the moors, came Grendel.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "grendel": "walk:700"
+       }
+      },
+      {
+       "say": "The iron-bound door burst open at a touch of his hand.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "menace"
+       },
+       "intensity": 2,
+       "sfx": "KRAAAK"
+      },
+      {
+       "say": "His eyes glowed with a light like fire, and he laughed at the sleeping men.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He seized one of the Geats and devoured him whole.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then he reached for Beowulf.",
+       "by": "narrator",
+       "actors": [
+        "grendel",
+        "beowulf"
+       ],
+       "emotion": {
+        "grendel": "joy",
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "grendel": "reach"
+       }
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "grendel",
+       "x": 800.0
+      },
+      {
+       "who": "beowulf",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Beowulf sat up, and seized Grendel's arm.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "stand"
+       },
+       "focus": true,
+       "offscreen": [
+        "mother"
+       ]
+      },
+      {
+       "say": "Grendel had never felt a grip like that in all the world.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "At once, he wanted to flee to his fen, but he could not break free.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "They crashed through the hall, smashing the mead-benches, and the walls shook.",
+       "by": "narrator",
+       "actors": [
+        "beowulf",
+        "grendel"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "grendel": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "strike"
+       },
+       "sfx": "SLAM"
+      },
+      {
+       "say": "The Geats hacked at Grendel with their swords, but no blade could bite his skin.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "AAARGH!",
+       "by": "grendel",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "fear"
+       },
+       "intensity": 3,
+       "delivery": "shout"
+      },
+      {
+       "say": "The Danes outside heard a terrible wailing, the song of a monster in defeat.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "fear"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Grendel's shoulder burst open, the sinews snapped, and his arm tore from his body.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "rage"
+       },
+       "intensity": 3,
+       "sfx": "RRRIIP",
+       "focus": true,
+       "offscreen": [
+        "mother"
+       ]
+      },
+      {
+       "say": "Grendel fled into the night, mortally wounded, to die in his fen.",
+       "by": "narrator",
+       "actors": [
+        "grendel"
+       ],
+       "emotion": {
+        "grendel": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "grendel": "run:100"
+       }
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 760.0
+      },
+      {
+       "who": "hrothgar",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Beowulf hung Grendel's whole arm, claw and shoulder, from the rafters of Heorot.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "raise"
+       },
+       "offscreen": [
+        "grendel",
+        "mother"
+       ]
+      },
+      {
+       "say": "In the morning, people came from far and wide to see it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Hrothgar wept with joy, and adopted Beowulf in his heart as a son.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "hrothgar": "embrace"
+       }
+      },
+      {
+       "say": "He gave him a golden banner, a helmet, a mail-coat, a famous sword, and eight horses with golden bridles.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "hrothgar": "reach"
+       }
+      },
+      {
+       "say": "That night the hall rang with song.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The king's poet sang of Sigemund the dragon-slayer, comparing Beowulf to the greatest heroes of old.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He sang too of the fight at Finnsburg, a feast that turned to slaughter, a tale of feud and grief.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Even in the middle of their joy, the Danes sang about how quickly joy can end.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "worried"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "wealhtheow",
+       "x": 900.0
+      },
+      {
+       "who": "beowulf",
+       "x": 1250.0,
+       "flip": true
+      },
+      {
+       "who": "hrothgar",
+       "x": 500.0
+      }
+     ],
+     "props": [
+      {
+       "art": "cup",
+       "x": 900.0,
+       "y": 780.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Queen Wealhtheow brought Beowulf a gift of her own, a magnificent golden neck-ring.",
+       "by": "narrator",
+       "actors": [
+        "wealhtheow"
+       ],
+       "emotion": {
+        "wealhtheow": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wealhtheow": "reach"
+       }
+      },
+      {
+       "say": "Wear this with good luck, Beowulf. Be kind in deeds to my sons.",
+       "by": "wealhtheow",
+       "to": "beowulf",
+       "actors": [
+        "wealhtheow",
+        "beowulf"
+       ],
+       "emotion": {
+        "wealhtheow": "hope",
+        "beowulf": "pride"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Her words carried a hidden worry: that Hrothgar might choose this foreign hero over her own young sons.",
+       "by": "narrator",
+       "actors": [
+        "wealhtheow"
+       ],
+       "emotion": {
+        "wealhtheow": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The poem hints that dark days of feud were coming to the house of Hrothgar, and Heorot itself would one day burn.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar",
+        "beowulf"
+       ],
+       "emotion": {
+        "hrothgar": "serene",
+        "beowulf": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But that night, the warriors slept in Heorot once more, safe at last.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "thane"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Mother",
+   "ref": "Beowulf, lines 1251-1382",
+   "scenes": [
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "mother",
+       "x": 400.0
+      },
+      {
+       "who": "thane",
+       "x": 1200.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 1600.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "But in the fen, someone was grieving.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Grendel had a mother, a monster-woman who lived at the bottom of a dark lake.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "grief"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel"
+       ]
+      },
+      {
+       "say": "By the law the warriors themselves lived by, a death demanded vengeance.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "mother": "walk:900"
+       }
+      },
+      {
+       "say": "She burst into Heorot in the night, snatched Grendel's arm from the rafters, and seized Aeschere, the king's dearest friend.",
+       "by": "narrator",
+       "actors": [
+        "mother",
+        "thane"
+       ],
+       "emotion": {
+        "mother": "rage",
+        "thane": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "mother": "strike"
+       },
+       "sfx": "SHRIEK",
+       "focus": true,
+       "offscreen": [
+        "grendel",
+        "hrothgar"
+       ]
+      },
+      {
+       "say": "She dragged him away to the fen before anyone could stop her.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "rage"
+       },
+       "intensity": 2,
+       "action": {
+        "mother": "run:100"
+       }
+      }
+     ]
+    },
+    {
+     "place": "meadhall",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "hrothgar",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "beowulf",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In the morning, Hrothgar was broken again.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Aeschere is dead, my counsellor, my shoulder-companion in battle.",
+       "by": "hrothgar",
+       "to": "beowulf",
+       "actors": [
+        "hrothgar",
+        "beowulf"
+       ],
+       "emotion": {
+        "hrothgar": "grief",
+        "beowulf": "calm"
+       },
+       "intensity": 3,
+       "delivery": "slow"
+      },
+      {
+       "say": "Not far from here is a lake where at night fire burns on the water. No one knows its bottom.",
+       "by": "hrothgar",
+       "to": "beowulf",
+       "actors": [
+        "hrothgar",
+        "beowulf"
+       ],
+       "emotion": {
+        "hrothgar": "fear",
+        "beowulf": "calm"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "A hunted stag would rather die on the shore than plunge into that water.",
+       "by": "hrothgar",
+       "to": "beowulf",
+       "actors": [
+        "hrothgar",
+        "beowulf"
+       ],
+       "emotion": {
+        "hrothgar": "despair",
+        "beowulf": "calm"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Do not grieve, wise king. It is better to avenge a friend than to mourn him too much.",
+       "by": "beowulf",
+       "to": "hrothgar",
+       "actors": [
+        "beowulf",
+        "hrothgar"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "hrothgar": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "point"
+       }
+      },
+      {
+       "say": "Each of us must come to the end of life; let whoever can, win glory before death!",
+       "by": "beowulf",
+       "to": "hrothgar",
+       "actors": [
+        "beowulf",
+        "hrothgar"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "hrothgar": "despair"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Haunted Lake",
+   "ref": "Beowulf, lines 1383-1590",
+   "scenes": [
+    {
+     "place": "fen",
+     "sky": "dusk",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 700.0
+      },
+      {
+       "who": "unferth",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "hrothgar",
+       "x": 1450.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "They rode to the lake, and at the cliff's edge they found Aeschere's head.",
+       "by": "narrator",
+       "actors": [
+        "beowulf",
+        "unferth"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "unferth": "shame"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "thane"
+       ]
+      },
+      {
+       "say": "Unferth, who had mocked Beowulf at the feast, now offered him his own famous sword, Hrunting.",
+       "by": "narrator",
+       "actors": [
+        "unferth"
+       ],
+       "emotion": {
+        "unferth": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "unferth": "reach"
+       }
+      },
+      {
+       "say": "It has never failed any man who held it.",
+       "by": "unferth",
+       "to": "beowulf",
+       "actors": [
+        "unferth",
+        "beowulf"
+       ],
+       "emotion": {
+        "unferth": "shame",
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "If I do not return, send my treasures to my lord Hygelac.",
+       "by": "beowulf",
+       "to": "hrothgar",
+       "actors": [
+        "beowulf",
+        "hrothgar"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "hrothgar": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And without waiting for an answer, he dived into the dark water.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "jump"
+       },
+       "sfx": "SPLASH",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 700.0
+      },
+      {
+       "who": "mother",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "He sank for most of a day before he saw the bottom, the poem says.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Grendel's mother sensed him, seized him in her claws, and dragged him into her hall beneath the water.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "mother": "reach"
+       },
+       "offscreen": [
+        "grendel"
+       ]
+      },
+      {
+       "say": "Beowulf swung Hrunting at her head with all his might.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "strike"
+       },
+       "sfx": "CLANG"
+      },
+      {
+       "say": "For the first time in its history, the sword failed: it would not bite.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He threw it aside and grappled with her bare-handed.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "beowulf": "strike"
+       }
+      },
+      {
+       "say": "She threw him to the floor, sat on him and drew her knife.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "mother": "strike"
+       },
+       "sfx": "THUD",
+       "focus": true
+      },
+      {
+       "say": "Only his mail-shirt saved him from the blade.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "fear"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 900.0
+      },
+      {
+       "who": "mother",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "sword_stone",
+       "x": 500.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then, among the weapons on the wall, he saw an ancient sword forged by giants, too heavy for any other man to lift.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "look"
+       }
+      },
+      {
+       "say": "He seized it and swung it in a great arc.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "beowulf": "raise"
+       },
+       "sfx": "SHHHING"
+      },
+      {
+       "say": "It broke through her neck, and she fell dead to the floor.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "shocked"
+       },
+       "intensity": 3,
+       "sfx": "KRAKK",
+       "focus": true
+      },
+      {
+       "say": "A light blazed up in the hall, as bright as the sun.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In the corner lay Grendel's body, and Beowulf cut off his head to bring back to Hrothgar.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "awe"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel",
+        "hrothgar"
+       ]
+      },
+      {
+       "say": "The monster's blood was so hot that the giant blade melted like ice, until only the golden hilt remained.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "awe"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Return",
+   "ref": "Beowulf, lines 1591-1887",
+   "scenes": [
+    {
+     "place": "fen",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 900.0
+      },
+      {
+       "who": "hrothgar",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "On the shore, the Danes had watched blood boil up through the water and given Beowulf up for dead.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Then he burst out of the lake, carrying Grendel's head and the golden hilt.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "beowulf": "appear"
+       },
+       "offscreen": [
+        "grendel",
+        "mother"
+       ]
+      },
+      {
+       "say": "Hrothgar wept and embraced him.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "hrothgar": "embrace"
+       }
+      },
+      {
+       "say": "Your strength is in its flower now, but soon sickness or the sword or old age will take it.",
+       "by": "hrothgar",
+       "to": "beowulf",
+       "actors": [
+        "hrothgar",
+        "beowulf"
+       ],
+       "emotion": {
+        "hrothgar": "serene",
+        "beowulf": "joy"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Guard against pride, dear Beowulf. Choose what is eternal.",
+       "by": "hrothgar",
+       "to": "beowulf",
+       "actors": [
+        "hrothgar",
+        "beowulf"
+       ],
+       "emotion": {
+        "hrothgar": "love",
+        "beowulf": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was the old king's last gift: not gold, but wisdom.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He told Beowulf of a king named Heremod, who was strong and rich but grew greedy and cruel, and gave no rings to his men.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Heremod died alone, hated by his people, a warning to every man who thinks his power will last.",
+       "by": "narrator",
+       "actors": [
+        "hrothgar"
+       ],
+       "emotion": {
+        "hrothgar": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Beowulf listened, and the poem tells us that in all his long reign, he never once turned his strength against his own people.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then Beowulf sailed home to the Geats, his ship heavy with treasure.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "walk:1800"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Dragon",
+   "ref": "Beowulf, lines 2200-2820",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 600.0
+      },
+      {
+       "who": "wiglaf",
+       "x": 900.0
+      }
+     ],
+     "props": [
+      {
+       "art": "cetus",
+       "x": 1500.0,
+       "s": 1.2
+      },
+      {
+       "art": "chest",
+       "x": 1250.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Fifty winters later, Beowulf was an old king of the Geats.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A thief stole a golden cup from a dragon's hoard in a barrow, and the dragon woke in fury.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It flew by night, burning homes, and burned down Beowulf's own hall.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The old king took eleven men and went to fight it, with an iron shield made specially against fire.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "walk:900"
+       }
+      },
+      {
+       "say": "The dragon came out breathing flame, and Beowulf's sword failed him once more.",
+       "by": "narrator",
+       "actors": [
+        "beowulf",
+        "wiglaf"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "wiglaf": "fear"
+       },
+       "intensity": 3,
+       "sfx": "FWOOOSH",
+       "focus": true
+      },
+      {
+       "say": "His warriors ran into the woods to save themselves, all but one: young Wiglaf.",
+       "by": "narrator",
+       "actors": [
+        "wiglaf"
+       ],
+       "emotion": {
+        "wiglaf": "fear"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "I will stand with my lord!",
+       "by": "wiglaf",
+       "actors": [
+        "wiglaf"
+       ],
+       "emotion": {
+        "wiglaf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "wiglaf": "run:1100"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "Together they killed the dragon, but its fangs had pierced Beowulf's neck, and the poison burned through him.",
+       "by": "narrator",
+       "actors": [
+        "beowulf",
+        "wiglaf"
+       ],
+       "emotion": {
+        "beowulf": "determined",
+        "wiglaf": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "beowulf": "strike",
+        "wiglaf": "strike"
+       },
+       "sfx": "KRAKA-THOOM"
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "wiglaf",
+       "x": 1150.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 1500.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Let me see the gold I have won for my people.",
+       "by": "beowulf",
+       "to": "wiglaf",
+       "actors": [
+        "beowulf",
+        "wiglaf"
+       ],
+       "emotion": {
+        "beowulf": "serene",
+        "wiglaf": "determined"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Build me a barrow on the headland, high above the sea, so sailors will call it Beowulf's barrow.",
+       "by": "beowulf",
+       "to": "wiglaf",
+       "actors": [
+        "beowulf",
+        "wiglaf"
+       ],
+       "emotion": {
+        "beowulf": "love",
+        "wiglaf": "determined"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
+       "say": "And the old king died.",
+       "by": "narrator",
+       "actors": [
+        "wiglaf"
+       ],
+       "emotion": {
+        "wiglaf": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "wiglaf": "weep"
+       },
+       "offscreen": [
+        "hrothgar"
+       ]
+      },
+      {
+       "say": "The Geats burned him on a great pyre hung with helmets and shields, and a woman sang a song of mourning.",
+       "by": "narrator",
+       "actors": [
+        "wiglaf",
+        "beowulf"
+       ],
+       "emotion": {
+        "wiglaf": "grief",
+        "beowulf": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Twelve warriors rode around his barrow, praising him: of all the kings of the world, the mildest and the gentlest, the kindest to his people, and the most eager for fame.",
+       "by": "narrator",
+       "actors": [
+        "wiglaf"
+       ],
+       "emotion": {
+        "wiglaf": "grief"
+       },
+       "intensity": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Poem",
+   "ref": "Beowulf manuscript, Cotton Vitellius A.xv",
+   "scenes": [
+    {
+     "place": "meadhall",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "beowulf",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "scroll",
+       "x": 1250.0,
+       "s": 0.8
+      },
+      {
+       "art": "chest",
+       "x": 500.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "His story survived in a single manuscript, written in Old English about a thousand years ago.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In 1731 that manuscript was nearly destroyed when fire swept through the Cotton library in London.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Its pages are still scorched at the edges.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In 1939, archaeologists at Sutton Hoo in England uncovered the grave of an Anglo-Saxon king, buried in a ship under a mound.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They found a great iron helmet with a mask, gold buckles, swords and drinking horns, exactly the world the poem describes.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And in 1936 a young Oxford professor named J. R. R. Tolkien gave a famous lecture arguing that the monsters were the heart of the poem, not a childish distraction.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Grendel, the dragon and the hoard of gold would later echo through his own books.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "awe"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel"
+       ]
+      },
+      {
+       "say": "The author is unknown, a Christian poet looking back at a pagan world of halls, gold and feuds.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Grendel is a monster, but a strangely human one, an outsider tormented by other people's joy.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel"
+       ]
+      },
+      {
+       "say": "His mother's vengeance follows the same code of blood that the heroes live by.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And Beowulf himself is fearless, but not invulnerable; the poem never forgets that every hero dies.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It has been translated hundreds of times, from scholarly prose to the version by the Irish poet Seamus Heaney, which became a bestseller in 2000.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It has been retold in novels, films, comics and games, sometimes from Grendel's side.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel",
+        "mother"
+       ]
+      },
+      {
+       "say": "That may be why, after a thousand years, the story of the monster in the mead-hall still grips us.",
+       "by": "narrator",
+       "actors": [
+        "beowulf"
+       ],
+       "emotion": {
+        "beowulf": "determined"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grendel"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

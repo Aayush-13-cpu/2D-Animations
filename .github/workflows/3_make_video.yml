@@ -1,25 +1,15 @@
 name: 3 - Make Video (narrate + render)
-run-name: make ${{ inputs.kind }} ${{ inputs.video }}
+run-name: make ${{ inputs.video }}
 
-# One video end to end on GitHub's runners: fetch the script, narrate (Kokoro), render (Playwright + FFmpeg).
+# One video end to end on GitHub's runners: narrate the script.json (Kokoro), render (Playwright + FFmpeg).
 # generate.py starts one of these per pick; the result is the artifact final-<video> (kept 1 day).
 on:
   workflow_dispatch:
     inputs:
       video:
-        description: Folder under videos/ (long = story id, short = short-<story id>)
+        description: Folder under videos/ holding script.json
         required: true
         type: string
-      source:
-        description: Content repo (owner/name) holding the script, or "local" for videos/<video>/script.txt
-        required: true
-        type: string
-      kind:
-        description: long or short
-        required: true
-        default: long
-        type: choice
-        options: [long, short]
       voice:
         description: Kokoro voice
         default: am_michael
@@ -38,8 +28,6 @@ jobs:
     uses: ./.github/workflows/1_audio_and_sync.yml
     with:
       video: ${{ inputs.video }}
-      source: ${{ inputs.source }}
-      kind: ${{ inputs.kind }}
       voice: ${{ inputs.voice }}
       speed: ${{ inputs.speed }}
 

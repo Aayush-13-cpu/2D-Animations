@@ -57,6 +57,7 @@ def main(argv: list[str] | None = None) -> int:
         ["ffmpeg", "-y", "-loglevel", "error",
          "-f", "image2pipe", "-vcodec", "png", "-r", str(args.fps), "-i", "-",
          "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(args.fps),
+         "-profile:v", "high", "-level:v", "4.1", "-g", str(2 * args.fps), "-movflags", "+faststart",
          args.output],
         stdin=subprocess.PIPE,
     )

@@ -1,0 +1,2816 @@
+{
+ "format": "gospel/1",
+ "id": "the-raising-of-lazarus",
+ "title": "The Raising of Lazarus",
+ "channel": "jesus",
+ "order": 5,
+ "logline": "Jesus arrives in Bethany four days too late to save his friend; he weeps at the tomb, calls Lazarus out of death, and the miracle sets in motion the plot that will lead to the cross.",
+ "style": "classical cel animation",
+ "characters": {
+  "jesus": {
+   "name": "Jesus",
+   "art": "jesus",
+   "role": "The friend who comes late on purpose",
+   "description": "Jesus of Nazareth, hiding across the Jordan from those who tried to stone him, weeks before his last Passover.",
+   "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
+   "personality": "Deeply loving and deeply troubled; weeps openly; commands death with total authority.",
+   "acting": "Slow and deliberate; listens to each sister in turn; weeps with his head bowed; then stands tall and calls with a great voice.",
+   "aliases": [
+    "the teacher",
+    "the Lord",
+    "the rabbi"
+   ],
+   "default_emotion": "calm",
+   "scripture": "John 11:1-44; 12:1-11",
+   "era": "Judea, c. AD 30"
+  },
+  "martha": {
+   "name": "Martha",
+   "art": "martha",
+   "role": "The sister who goes out to meet him",
+   "description": "The capable older sister who runs the household in Bethany; in Luke she is the one busy serving while Mary sits listening.",
+   "look": "Orange robe, white head cloth banded in gold, a white apron.",
+   "personality": "Practical, direct, honest to the point of rebuke, and full of a hard-won faith.",
+   "acting": "Walks quickly, gestures with both hands, stands her ground, wipes her eyes and lifts her chin.",
+   "aliases": [
+    "the sister",
+    "the elder sister"
+   ],
+   "default_emotion": "worried",
+   "voice": "af_bella",
+   "speed": 0.95,
+   "scripture": "John 11:20-40; Luke 10:38-42",
+   "era": "Bethany, c. AD 30"
+  },
+  "mary": {
+   "name": "Mary",
+   "art": "woman",
+   "role": "The sister who stays and weeps",
+   "description": "Martha's younger sister, the one who sat at Jesus' feet to listen; later she anoints his feet with costly perfume.",
+   "look": "Pink robe, golden head scarf, dark hair.",
+   "personality": "Contemplative, emotional, devoted, extravagant in love.",
+   "acting": "Stays seated in grief, falls at his feet, weeps freely; later kneels to anoint him.",
+   "aliases": [
+    "Mary of Bethany",
+    "the younger sister"
+   ],
+   "default_emotion": "grief",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "scripture": "John 11:28-33; 12:3",
+   "era": "Bethany, c. AD 30"
+  },
+  "lazarus": {
+   "name": "Lazarus",
+   "art": "lazarus",
+   "role": "The friend who dies and is called back",
+   "description": "The sisters' brother, the one the message calls he whom you love; he never speaks a word in the gospels.",
+   "look": "White grave linens wound in strips, dark hair and short beard.",
+   "personality": "Quiet; the story happens to him and through him.",
+   "acting": "Lies still, then stands stiffly in the doorway of the tomb, bound hand and foot, and is unwrapped.",
+   "aliases": [
+    "their brother",
+    "the dead man"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_adam",
+   "speed": 0.95,
+   "scripture": "John 11:1-44; 12:1-2",
+   "era": "Bethany, c. AD 30"
+  },
+  "thomas": {
+   "name": "Thomas",
+   "art": "man",
+   "role": "The disciple ready to die",
+   "description": "Thomas called the Twin, later remembered for doubting, here the one who says they should go and die with Jesus.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Blunt, pessimistic, fiercely loyal.",
+   "acting": "Shrugs, squares his shoulders, steps forward first.",
+   "aliases": [
+    "the disciples",
+    "the twin",
+    "Didymus"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "scripture": "John 11:16",
+   "era": "Judea, c. AD 30"
+  },
+  "caiaphas": {
+   "name": "Caiaphas",
+   "art": "priest",
+   "role": "The high priest who decides Jesus must die",
+   "description": "Joseph Caiaphas, high priest in Jerusalem, son-in-law of Annas, who kept his office for eighteen years by keeping peace with Rome.",
+   "look": "White linen robe, blue sash, turban with a gold plate, grey beard.",
+   "personality": "Cool, political, certain that one death is a fair price for peace.",
+   "acting": "Still, measured; taps one finger; never raises his voice.",
+   "aliases": [
+    "the high priest",
+    "the council",
+    "the chief priests"
+   ],
+   "default_emotion": "menace",
+   "voice": "bm_george",
+   "speed": 0.9,
+   "scripture": "John 11:47-53",
+   "era": "Jerusalem, c. AD 30"
+  }
+ },
+ "chapters": [
+  {
+   "title": "The House in Bethany",
+   "ref": "John 11:1-3; Luke 10:38-42",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "martha",
+       "x": 700.0
+      },
+      {
+       "who": "mary",
+       "x": 1000.0
+      },
+      {
+       "who": "lazarus",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1650.0,
+       "s": 0.9
+      },
+      {
+       "art": "tree",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Two miles east of Jerusalem, on the far slope of the Mount of Olives, lay a village called Bethany.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary",
+        "lazarus"
+       ],
+       "emotion": {
+        "martha": "happy",
+        "mary": "happy",
+        "lazarus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In Bethany lived a family of three: two sisters, Martha and Mary, and their brother Lazarus.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary",
+        "lazarus"
+       ],
+       "emotion": {
+        "martha": "happy",
+        "mary": "happy",
+        "lazarus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Their house was one of the few places in Judea where Jesus could rest among friends.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary",
+        "lazarus"
+       ],
+       "emotion": {
+        "martha": "happy",
+        "mary": "happy",
+        "lazarus": "happy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Luke tells of a visit when Martha rushed about preparing the meal, while Mary sat at Jesus' feet, listening.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "martha": "carry"
+       },
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "When Martha complained, Jesus told her gently that Mary had chosen the better part.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "worried"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "The two sisters were very different, and the story of Lazarus will show us both of them.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "John's gospel says something remarkable about this family.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus loved Martha, and her sister, and Lazarus.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary",
+        "lazarus"
+       ],
+       "emotion": {
+        "martha": "worried",
+        "mary": "love",
+        "lazarus": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "It is one of the very few times the gospels name the people Jesus loved.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "lazarus",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "martha",
+       "x": 1250.0,
+       "flip": true
+      },
+      {
+       "who": "mary",
+       "x": 600.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 1150.0,
+       "y": 700.0
+      },
+      {
+       "art": "jar",
+       "x": 1500.0
+      },
+      {
+       "art": "mat",
+       "x": 900.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "And now Lazarus was ill.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The sisters watched his fever rise, day after day.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary"
+       ],
+       "emotion": {
+        "martha": "worried",
+        "mary": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Jesus was far away, on the other side of the Jordan river, where John the Baptist had once baptised.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "worried"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "He had gone there because, in Jerusalem, men had picked up stones to kill him.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So the sisters sent a messenger with a short message.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "martha": "stand"
+       }
+      },
+      {
+       "say": "Lord, he whom you love is ill.",
+       "by": "martha",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "worried"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 11:3"
+      },
+      {
+       "say": "They did not ask him to come.",
+       "by": "narrator",
+       "actors": [
+        "mary",
+        "martha"
+       ],
+       "emotion": {
+        "mary": "fear",
+        "martha": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They did not need to; they simply told him, and trusted that he would.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Days Later",
+   "ref": "John 11:4-16",
+   "scenes": [
+    {
+     "place": "river",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "thomas",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Jesus heard the message, he said something strange.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "listen"
+       }
+      },
+      {
+       "say": "This illness does not lead to death. It is for the glory of God.",
+       "by": "jesus",
+       "to": "thomas",
+       "actors": [
+        "jesus",
+        "thomas"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "thomas": "determined"
+       },
+       "intensity": 2,
+       "verse": "John 11:4"
+      },
+      {
+       "say": "And then John writes a sentence that seems to contradict itself.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus loved Martha and her sister and Lazarus, so, when he heard that Lazarus was ill, he stayed where he was two more days.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "martha",
+        "lazarus"
+       ]
+      },
+      {
+       "say": "Because he loved them, he waited.",
+       "by": "narrator",
+       "actors": [
+        "thomas"
+       ],
+       "emotion": {
+        "thomas": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It is a hard verse, and the story will not explain it until the end.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "After two days, he turned to his disciples.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "stand"
+       }
+      },
+      {
+       "say": "Let us go to Judea again.",
+       "by": "jesus",
+       "to": "thomas",
+       "actors": [
+        "jesus",
+        "thomas"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "thomas": "curious"
+       },
+       "intensity": 2,
+       "verse": "John 11:7"
+      },
+      {
+       "say": "Rabbi, the people there were just trying to stone you, and you are going back?",
+       "by": "thomas",
+       "to": "jesus",
+       "actors": [
+        "thomas",
+        "jesus"
+       ],
+       "emotion": {
+        "thomas": "fear",
+        "jesus": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "thomas": "shake"
+       }
+      },
+      {
+       "say": "Our friend Lazarus has fallen asleep, but I go to awaken him.",
+       "by": "jesus",
+       "to": "thomas",
+       "actors": [
+        "jesus",
+        "thomas"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "thomas": "fear"
+       },
+       "intensity": 2,
+       "verse": "John 11:11"
+      },
+      {
+       "say": "Lord, if he has fallen asleep, he will recover.",
+       "by": "thomas",
+       "to": "jesus",
+       "actors": [
+        "thomas",
+        "jesus"
+       ],
+       "emotion": {
+        "thomas": "hope",
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Lazarus has died.",
+       "by": "jesus",
+       "to": "thomas",
+       "actors": [
+        "jesus",
+        "thomas"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "thomas": "hope"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "John 11:14"
+      },
+      {
+       "say": "And for your sake I am glad I was not there, so that you may believe.",
+       "by": "jesus",
+       "to": "thomas",
+       "actors": [
+        "jesus",
+        "thomas"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "thomas": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then Thomas, the one called the Twin, spoke up.",
+       "by": "narrator",
+       "actors": [
+        "thomas"
+       ],
+       "emotion": {
+        "thomas": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "thomas": "walk:1000"
+       }
+      },
+      {
+       "say": "Let us also go, that we may die with him.",
+       "by": "thomas",
+       "actors": [
+        "thomas"
+       ],
+       "emotion": {
+        "thomas": "determined"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "John 11:16"
+      },
+      {
+       "say": "It is gloomy and brave at once, and it is the first thing Thomas ever says in the gospel.",
+       "by": "narrator",
+       "actors": [
+        "thomas"
+       ],
+       "emotion": {
+        "thomas": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He fully expected the trip to Bethany to end in their deaths, and he went anyway.",
+       "by": "narrator",
+       "actors": [
+        "thomas",
+        "jesus"
+       ],
+       "emotion": {
+        "thomas": "determined",
+        "jesus": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why Did He Wait",
+   "ref": "John 11:4-6, 11:40",
+   "scenes": [
+    {
+     "place": "river",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 960.0
+      },
+      {
+       "who": "thomas",
+       "x": 1350.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 400.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Looking back, the delay of two days is the question at the heart of the story.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "thomas"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "thomas": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "If Jesus had left at once, he could have arrived while Lazarus was still alive.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
+       ]
+      },
+      {
+       "say": "He had healed people from a distance before, with a single word, without even seeing them.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He could have done the same for Lazarus, and spared the sisters four days of grief.",
+       "by": "narrator",
+       "actors": [
+        "thomas"
+       ],
+       "emotion": {
+        "thomas": "curious"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
+       ]
+      },
+      {
+       "say": "John's answer is that Jesus was not aiming at less suffering, but at a greater sign.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Healing a sick man would have shown that he could stop death from coming.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Raising a man four days dead would show that death itself must give back what it had taken.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And yet John never pretends the waiting was painless.",
+       "by": "narrator",
+       "actors": [
+        "thomas"
+       ],
+       "emotion": {
+        "thomas": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The same Jesus who waited on purpose also wept at the tomb.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The story holds both together: a purpose too large to see from inside the grief, and a God who is not ashamed to cry inside it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Four Days in the Tomb",
+   "ref": "John 11:17-19",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "crowd",
+       "x": 1100.0,
+       "n": 8
+      },
+      {
+       "who": "martha",
+       "x": 500.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1650.0
+      },
+      {
+       "art": "stone",
+       "x": 1450.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "By the time Jesus reached Bethany, Lazarus had been in the tomb for four days.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "crowd"
+       ],
+       "emotion": {
+        "martha": "grief",
+        "crowd": "neutral"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "jesus",
+        "lazarus"
+       ]
+      },
+      {
+       "say": "In that climate, the dead were buried on the day they died.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The body was washed, anointed with spices and wrapped in linen strips, with a cloth over the face.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was laid in a tomb cut into the rock, and a heavy stone was rolled across the entrance.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Four days is a pointed detail.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Some Jewish teachers of the period said that the soul stayed near the body for three days, hoping to return.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "On the fourth day, when decay set in, it departed for good.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "By the fourth day, there was no hope left at all, not even the faintest.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The house was full of mourners, many of them friends who had come out from Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mourning lasted seven days, with wailing, torn clothes, and professional mourners and flute players.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Even the poorest family, the rabbis said, should hire at least two flute players and one wailing woman for a funeral.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Martha and Mary sat on the floor of their house, receiving visitors, as custom required.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "weary"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "mary"
+       ]
+      },
+      {
+       "say": "Every visitor brought the same comfort, and every one of them was a reminder of who was not there.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "weary"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "I Am the Resurrection",
+   "ref": "John 11:20-27",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "martha",
+       "x": 1300.0,
+       "flip": true
+      },
+      {
+       "who": "jesus",
+       "x": 600.0
+      },
+      {
+       "who": "thomas",
+       "x": 300.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Martha heard that Jesus was coming, she went out to meet him, while Mary stayed in the house.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "martha": "walk:1000"
+       },
+       "verse": "John 11:20",
+       "offscreen": [
+        "mary"
+       ]
+      },
+      {
+       "say": "Martha the doer could not sit still; she went out to the road.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "jesus"
+       ],
+       "emotion": {
+        "martha": "grief",
+        "jesus": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Lord, if you had been here, my brother would not have died.",
+       "by": "martha",
+       "to": "jesus",
+       "actors": [
+        "martha",
+        "jesus"
+       ],
+       "emotion": {
+        "martha": "grief",
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "martha": "point"
+       },
+       "verse": "John 11:21"
+      },
+      {
+       "say": "It is an honest, painful sentence, half faith and half accusation.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But even now I know that whatever you ask from God, God will give you.",
+       "by": "martha",
+       "to": "jesus",
+       "actors": [
+        "martha",
+        "jesus"
+       ],
+       "emotion": {
+        "martha": "hope",
+        "jesus": "grief"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 11:22"
+      },
+      {
+       "say": "Your brother will rise again.",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "martha": "hope"
+       },
+       "intensity": 2,
+       "verse": "John 11:23"
+      },
+      {
+       "say": "I know that he will rise again in the resurrection on the last day.",
+       "by": "martha",
+       "to": "jesus",
+       "actors": [
+        "martha",
+        "jesus"
+       ],
+       "emotion": {
+        "martha": "weary",
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was the belief of the Pharisees and many ordinary Jews, that the dead would be raised at the end of time.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was true, and it was very little comfort four days after a funeral.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "I am the resurrection and the life.",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "martha": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "John 11:25"
+      },
+      {
+       "say": "Whoever believes in me, though he die, yet shall he live.",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "martha": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And everyone who lives and believes in me shall never die. Do you believe this?",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "martha": "sad"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "John 11:26"
+      },
+      {
+       "say": "Jesus did not say, there will be a resurrection one day.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "martha": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He said, I am the resurrection, here, now, standing in the road in front of you.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Yes, Lord; I believe that you are the Christ, the Son of God, who is coming into the world.",
+       "by": "martha",
+       "to": "jesus",
+       "actors": [
+        "martha",
+        "jesus"
+       ],
+       "emotion": {
+        "martha": "awe",
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "verse": "John 11:27"
+      },
+      {
+       "say": "It is one of the great confessions of faith in the gospels, and it comes from Martha, the busy sister.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Jesus Wept",
+   "ref": "John 11:28-37",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "mary",
+       "x": 1400.0,
+       "flip": true
+      },
+      {
+       "who": "jesus",
+       "x": 700.0
+      },
+      {
+       "who": "martha",
+       "x": 400.0
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1800.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Martha went back and whispered to her sister that the Teacher was here and was calling for her.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary"
+       ],
+       "emotion": {
+        "martha": "hope",
+        "mary": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "martha": "wave"
+       }
+      },
+      {
+       "say": "Mary rose quickly and went out, and the mourners followed her, thinking she was going to the tomb to weep.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "mary": "run:950"
+       },
+       "verse": "John 11:29"
+      },
+      {
+       "say": "When she came to Jesus, she fell at his feet.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "mary": "kneel"
+       },
+       "verse": "John 11:32"
+      },
+      {
+       "say": "Lord, if you had been here, my brother would not have died.",
+       "by": "mary",
+       "to": "jesus",
+       "actors": [
+        "mary",
+        "jesus"
+       ],
+       "emotion": {
+        "mary": "despair",
+        "jesus": "love"
+       },
+       "intensity": 3,
+       "delivery": "soft",
+       "verse": "John 11:32"
+      },
+      {
+       "say": "The same words as her sister, but Mary said nothing more.",
+       "by": "narrator",
+       "actors": [
+        "mary",
+        "martha"
+       ],
+       "emotion": {
+        "mary": "despair",
+        "martha": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "She simply wept, and the mourners around her wept too.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "mary": "weep"
+       }
+      },
+      {
+       "say": "When Jesus saw her weeping, he was deeply moved in his spirit and greatly troubled.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "verse": "John 11:33"
+      },
+      {
+       "say": "The Greek word John uses is fierce; it means to snort with anger, like a horse.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus was not only sad; he was angry, angry at death itself, the great enemy, and what it does to those he loves.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Where have you laid him?",
+       "by": "jesus",
+       "to": "mary",
+       "actors": [
+        "jesus",
+        "mary"
+       ],
+       "emotion": {
+        "jesus": "grief",
+        "mary": "grief"
+       },
+       "intensity": 3,
+       "delivery": "soft",
+       "verse": "John 11:34"
+      },
+      {
+       "say": "Lord, come and see.",
+       "by": "mary",
+       "to": "jesus",
+       "actors": [
+        "mary",
+        "jesus"
+       ],
+       "emotion": {
+        "mary": "grief",
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "delivery": "soft"
+      },
+      {
+       "say": "Jesus wept.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "weep"
+       },
+       "verse": "John 11:35"
+      },
+      {
+       "say": "It is the shortest verse in most English Bibles, and one of the deepest.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He knew what he was about to do; in a few minutes, Lazarus would be alive.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
+       ]
+      },
+      {
+       "say": "And still he wept, standing with his friends in their grief, rather than above it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Some of the mourners were touched.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "See how he loved him, they said.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Others were bitter: could not he who opened the eyes of the blind man have kept this man from dying?",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Take Away the Stone",
+   "ref": "John 11:38-41",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "dusk",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "martha",
+       "x": 1000.0
+      },
+      {
+       "who": "mary",
+       "x": 450.0
+      },
+      {
+       "who": "crowd",
+       "x": 250.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1550.0
+      },
+      {
+       "art": "stone",
+       "x": 1350.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Deeply moved again, Jesus came to the tomb.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "walk:950"
+       },
+       "verse": "John 11:38"
+      },
+      {
+       "say": "It was a cave, and a stone lay against it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Take away the stone.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "delivery": "shout",
+       "verse": "John 11:39"
+      },
+      {
+       "say": "Martha, practical to the last, protested.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "martha": "reach"
+       }
+      },
+      {
+       "say": "Lord, by this time there will be an odour, for he has been dead four days.",
+       "by": "martha",
+       "to": "jesus",
+       "actors": [
+        "martha",
+        "jesus"
+       ],
+       "emotion": {
+        "martha": "fear",
+        "jesus": "determined"
+       },
+       "intensity": 3,
+       "delivery": "fast",
+       "verse": "John 11:39"
+      },
+      {
+       "say": "Did I not tell you that if you believed you would see the glory of God?",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "martha": "fear"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 11:40"
+      },
+      {
+       "say": "So they rolled the stone away.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "Everyone braced for the smell of death.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Jesus lifted up his eyes and prayed out loud.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "John 11:41"
+      },
+      {
+       "say": "Father, I thank you that you have heard me.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "verse": "John 11:41"
+      },
+      {
+       "say": "I knew that you always hear me, but I said this for the sake of the people standing here, that they may believe that you sent me.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lazarus, Come Out",
+   "ref": "John 11:43-44",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "martha",
+       "x": 1000.0
+      },
+      {
+       "who": "mary",
+       "x": 450.0
+      },
+      {
+       "who": "crowd",
+       "x": 250.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1550.0
+      },
+      {
+       "art": "stone",
+       "x": 1350.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then he cried out with a loud voice.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "John 11:43"
+      },
+      {
+       "say": "Lazarus, come out!",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "An old preacher once said it was a good thing he used the name.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "If he had only said, come out, every grave in the world might have opened.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "For a long moment there was silence at the mouth of the cave.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary",
+        "crowd"
+       ],
+       "emotion": {
+        "martha": "fear",
+        "mary": "fear",
+        "crowd": "fear"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "dusk",
+     "fx": [
+      "rays",
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "lazarus",
+       "x": 1500.0,
+       "flip": true
+      },
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "martha",
+       "x": 1050.0
+      },
+      {
+       "who": "mary",
+       "x": 500.0
+      },
+      {
+       "who": "crowd",
+       "x": 250.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1550.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "And the man who had died came out.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "lazarus": "appear"
+       },
+       "verse": "John 11:44"
+      },
+      {
+       "say": "His hands and feet were bound with linen strips, and his face was wrapped with a cloth.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The crowd stood frozen, staring at a figure in grave clothes, shuffling into the light.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary",
+        "crowd"
+       ],
+       "emotion": {
+        "martha": "shocked",
+        "mary": "shocked",
+        "crowd": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Unbind him, and let him go.",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "martha": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "John 11:44"
+      },
+      {
+       "say": "The sisters ran to him, tearing at the strips of cloth.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary"
+       ],
+       "emotion": {
+        "martha": "joy",
+        "mary": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "mary": "run:1350",
+        "martha": "run:1400"
+       }
+      },
+      {
+       "say": "The face under the cloth was the face of their brother, alive.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "lazarus": "embrace"
+       }
+      },
+      {
+       "say": "John does not describe the joy; perhaps it was beyond describing.",
+       "by": "narrator",
+       "actors": [
+        "lazarus",
+        "mary",
+        "martha"
+       ],
+       "emotion": {
+        "lazarus": "joy",
+        "mary": "joy",
+        "martha": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He only tells us that the command of Jesus was, set him free.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "joy"
+       },
+       "intensity": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "One Man Should Die",
+   "ref": "John 11:45-53",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "caiaphas",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 500.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 800.0,
+       "y": 700.0
+      },
+      {
+       "art": "lamp",
+       "x": 1500.0,
+       "y": 700.0
+      },
+      {
+       "art": "scroll",
+       "x": 1100.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Many of the mourners who saw it believed in him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But some went straight to Jerusalem and told the Pharisees what had happened.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The chief priests and Pharisees gathered the council.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas",
+        "crowd"
+       ],
+       "emotion": {
+        "caiaphas": "worried",
+        "crowd": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "This man performs many signs, they said; if we let him go on like this, everyone will believe in him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the Romans will come and take away both our place and our nation.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Then Caiaphas, who was high priest that year, spoke.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "caiaphas": "stand"
+       },
+       "verse": "John 11:49"
+      },
+      {
+       "say": "You know nothing at all.",
+       "by": "caiaphas",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "contempt"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "John 11:49"
+      },
+      {
+       "say": "It is better for you that one man should die for the people, not that the whole nation should perish.",
+       "by": "caiaphas",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "caiaphas": "point"
+       }
+      },
+      {
+       "say": "It was cold political arithmetic: sacrifice one troublemaker, and keep the peace with Rome.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "menace"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But John sees a deeper irony in the words.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Without knowing it, John says, the high priest prophesied that Jesus would die for the nation.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "cunning"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "And not for the nation only, but to gather into one the scattered children of God.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So from that day on, they made plans to put him to death.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "menace"
+       },
+       "intensity": 2,
+       "verse": "John 11:53"
+      },
+      {
+       "say": "The greatest of Jesus' signs became the reason for his death.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "menace"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "To give life to his friend, Jesus had signed his own death warrant.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "menace"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A House Filled with Perfume",
+   "ref": "John 12:1-11",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "lazarus",
+       "x": 1050.0,
+       "flip": true
+      },
+      {
+       "who": "martha",
+       "x": 1400.0,
+       "flip": true
+      },
+      {
+       "who": "mary",
+       "x": 500.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 900.0
+      },
+      {
+       "art": "bread",
+       "x": 900.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "cup",
+       "x": 1000.0,
+       "y": 770.0,
+       "s": 0.5
+      },
+      {
+       "art": "jar",
+       "x": 420.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Six days before Passover, Jesus came back to Bethany, and they gave a dinner in his honour.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "lazarus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "lazarus": "happy",
+        "martha": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Martha served, of course.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "martha": "carry"
+       }
+      },
+      {
+       "say": "And Lazarus, the man who had been dead, reclined at the table with Jesus.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "lazarus": "eat"
+       }
+      },
+      {
+       "say": "Then Mary took a pound of expensive ointment made from pure nard, and anointed the feet of Jesus.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "mary": "reach"
+       },
+       "verse": "John 12:3"
+      },
+      {
+       "say": "She wiped his feet with her hair, and the house was filled with the fragrance.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The perfume was worth about three hundred denarii, close to a year's wages for a labourer.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When one of the disciples complained of the waste, Jesus defended her.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "thomas"
+       ]
+      },
+      {
+       "say": "Leave her alone, so that she may keep it for the day of my burial.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 12:7"
+      },
+      {
+       "say": "Perfume and spices were for the dead; Mary was anointing him for his tomb, while he was still alive.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And John adds a chilling note: the chief priests made plans to kill Lazarus as well.",
+       "by": "narrator",
+       "actors": [
+        "lazarus",
+        "jesus"
+       ],
+       "emotion": {
+        "lazarus": "happy",
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "caiaphas"
+       ]
+      },
+      {
+       "say": "Because of him, many were leaving them and believing in Jesus.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The man who came out of the grave was now a living sign, and a wanted man.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Man Who Came Back",
+   "ref": "John 12:9-11",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "lazarus",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1600.0,
+       "s": 0.9
+      },
+      {
+       "art": "tomb",
+       "x": 300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The gospels never tell us what Lazarus said about the four days, or what he remembered.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He never speaks a single word in the whole story.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Later legends filled the silence.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One tradition says that after the plot against him, he fled to Cyprus, and became the first bishop of the town of Kition.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The church of Saint Lazarus still stands in Larnaca, built over a tomb that is said to be his second, and final, grave.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Another old story says that he never smiled again, except once.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the village of Bethany itself took his name.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Today it is called al-Eizariya, the place of Lazarus, and visitors still climb down narrow steps into a rock tomb shown as his.",
+       "by": "narrator",
+       "actors": [
+        "lazarus"
+       ],
+       "emotion": {
+        "lazarus": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Last Sign",
+   "ref": "John 11:25",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1550.0
+      },
+      {
+       "art": "stone",
+       "x": 1350.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "In John's gospel, Jesus performs seven signs, and the raising of Lazarus is the last and the greatest.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
+       ]
+      },
+      {
+       "say": "It is a preview of what is coming.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Within a few weeks, there would be another tomb in a garden near Jerusalem, another stone, and more linen cloths.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But there would be a difference.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Lazarus came out still bound in his grave clothes, because he would need them again; one day he would die once more.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
+       ]
+      },
+      {
+       "say": "On Easter morning, John says, the linen cloths were left lying in the empty tomb, and the face cloth folded up by itself.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Whoever rose from that tomb would not need them again.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The story of Lazarus holds both halves of the faith together.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
+       ]
+      },
+      {
+       "say": "A God who weeps at a graveside, and a God who calls the dead by name.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Martha's words, if you had been here, are the words of every grieving person.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "martha"
+       ]
+      },
+      {
+       "say": "Where were you, God, when the person I loved was dying?",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The story does not scold Martha or Mary for asking it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "martha",
+        "mary"
+       ]
+      },
+      {
+       "say": "Jesus answers Martha with a promise, Mary with tears, and both of them with their brother.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "martha",
+        "mary",
+        "lazarus"
+       ]
+      },
+      {
+       "say": "And the answer in this story is not an argument, but a presence, and a voice: I am the resurrection and the life.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

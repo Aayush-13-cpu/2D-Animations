@@ -1,0 +1,2636 @@
+{
+ "format": "gospel/1",
+ "id": "zacchaeus-and-the-blind-man",
+ "title": "Jericho: The Blind Beggar and the Tax Collector",
+ "channel": "jesus",
+ "order": 4,
+ "logline": "On his last journey to Jerusalem, Jesus passes through Jericho, where a blind beggar refuses to be silenced and a hated tax collector climbs a tree to see him; both are found, and the whole town is shaken.",
+ "style": "classical cel animation",
+ "characters": {
+  "jesus": {
+   "name": "Jesus",
+   "art": "jesus",
+   "role": "The one passing through",
+   "description": "Jesus of Nazareth on his final journey up to Jerusalem for Passover, days before his death, surrounded by pilgrims.",
+   "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
+   "personality": "Resolute, attentive to the one person everyone else ignores.",
+   "acting": "Walks with purpose, stops dead for a single voice, looks up, calls by name.",
+   "aliases": [
+    "the teacher",
+    "the rabbi",
+    "the Son of David"
+   ],
+   "default_emotion": "calm",
+   "scripture": "Mark 10:46-52; Luke 18:35-19:10",
+   "era": "Jericho, c. AD 30"
+  },
+  "bartimaeus": {
+   "name": "Bartimaeus",
+   "art": "blind",
+   "role": "The blind beggar who will not be quiet",
+   "description": "A blind man who begs every day beside the Jericho road, where Passover pilgrims pass by in their thousands.",
+   "look": "Worn robe, grey hair and beard, a cloth bound over his eyes, a staff, a beggar's cloak spread for coins.",
+   "personality": "Persistent, bold, quick-witted, full of a faith nobody expected from him.",
+   "acting": "Sits by the road, turns his head toward sounds, shouts with his whole body, springs up and throws off his cloak.",
+   "aliases": [
+    "the blind man",
+    "the beggar",
+    "the son of Timaeus"
+   ],
+   "default_emotion": "hope",
+   "voice": "bm_daniel",
+   "speed": 0.95,
+   "scripture": "Mark 10:46-52",
+   "era": "Jericho, c. AD 30"
+  },
+  "zacchaeus": {
+   "name": "Zacchaeus",
+   "art": "zacchaeus",
+   "role": "The rich little man in the tree",
+   "description": "The chief tax collector of Jericho, a Jew who collected taxes for Rome and grew rich on the difference; a short man in every sense.",
+   "look": "Rich purple robe, gold sash and coin purse, balding with dark side hair, a pointed little beard.",
+   "personality": "Clever, lonely, defensive, secretly hungry for something money cannot buy; generous once changed.",
+   "acting": "Quick, fidgety, standing on tiptoe; scrambles up the tree; later throws his arms wide and gives things away.",
+   "aliases": [
+    "the tax collector",
+    "the chief tax collector",
+    "the little man"
+   ],
+   "default_emotion": "cunning",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "scripture": "Luke 19:1-10",
+   "era": "Jericho, c. AD 30"
+  },
+  "peter": {
+   "name": "Peter",
+   "art": "peter",
+   "role": "The disciple who tries to keep order",
+   "description": "Simon Peter, leading the disciples who walk ahead with Jesus and try to keep the road clear.",
+   "look": "Rust fisherman's tunic, rope belt, curly greying brown hair and beard.",
+   "personality": "Loyal, protective, impatient with interruptions.",
+   "acting": "Waves people back, scolds, then helps.",
+   "aliases": [
+    "the disciples"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "scripture": "Mark 10:46-52",
+   "era": "Jericho, c. AD 30"
+  },
+  "grumbler": {
+   "name": "Grumbler",
+   "art": "pharisee",
+   "role": "The voice of the grumbling crowd",
+   "description": "A respectable man of Jericho who knows exactly what Zacchaeus has done to his neighbours.",
+   "look": "Blue robe, striped prayer shawl, dark cap, long grey beard.",
+   "personality": "Righteous, scandalised.",
+   "acting": "Arms folded, shakes his head, points.",
+   "aliases": [
+    "the grumblers",
+    "the crowd",
+    "the Pharisee"
+   ],
+   "default_emotion": "contempt",
+   "scripture": "Luke 19:7",
+   "era": "Jericho, c. AD 30"
+  }
+ },
+ "chapters": [
+  {
+   "title": "The City of Palms",
+   "ref": "Mark 10:46; Luke 19:1",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 500.0
+      },
+      {
+       "who": "peter",
+       "x": 800.0
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1700.0
+      },
+      {
+       "art": "tree",
+       "x": 200.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Jericho sits in the Jordan valley, about seven miles from the Dead Sea.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "peter": "determined",
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It may be the oldest continually inhabited city in the world, with walls and towers older than the pyramids.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It lies more than eight hundred feet below sea level, an oasis of springs in the desert.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In the time of Jesus it was called the city of palms, famous for its date groves and its balsam gardens.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Herod the Great had built himself a winter palace there, with pools and gardens.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was rich, warm and busy, and it sat on the main road from Galilee to Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In the spring, that road filled with pilgrims going up to Jerusalem for Passover.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "walk:800"
+       }
+      },
+      {
+       "say": "Among them, in the last weeks of his life, was Jesus of Nazareth.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He had already told his disciples three times what would happen in Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He would be handed over, mocked, flogged and killed, and on the third day he would rise.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They did not understand, and they walked behind him amazed and afraid.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jericho would be the last town he passed through before the climb up to the city.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And there, on a single day, two people would meet him who had both been written off.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "crowd",
+       "x": 960.0,
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "stones",
+       "x": 500.0
+      },
+      {
+       "art": "stones",
+       "x": 1500.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Jericho was also a city full of memories for every Jewish pilgrim.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was the first city the Israelites took when they crossed the Jordan into the promised land.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The book of Joshua tells how they marched around its walls for seven days, blew their trumpets, and the walls fell down.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Only one household was spared: that of Rahab, a woman of the city, who had hidden the Israelite spies.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Centuries later, the prophet Elisha healed Jericho's bitter spring by throwing salt into it, and it still flows today.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And Herod the Great, the king who had tried to kill the infant Jesus, died in his palace there in great agony.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "It was a city where outsiders had been saved before, and where walls had come down.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Beggar by the Road",
+   "ref": "Mark 10:46-47",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "bartimaeus",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1400.0
+      },
+      {
+       "art": "coin",
+       "x": 1000.0,
+       "y": 850.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Just outside the city gate, a blind man sat by the side of the road.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mark gives his name: Bartimaeus, which means son of Timaeus.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It is unusual for the gospels to name the people Jesus heals, which suggests that the early Christians knew him.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "weary"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "In that world, a blind man had almost no way of earning a living.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Many people believed blindness was a punishment for sin, his own or his parents'.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So he sat where the most people would pass, and he spread his cloak on the ground to catch coins.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "bartimaeus": "reach"
+       }
+      },
+      {
+       "say": "Passover season was his best time of year, with crowds of pilgrims eager to give alms.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He could not see the road, but he could hear it.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "bartimaeus": "listen"
+       }
+      },
+      {
+       "say": "And on this day, he heard something different: a crowd larger and louder than usual, and a name.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Who is passing by?",
+       "by": "bartimaeus",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "curious"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Jesus of Nazareth, someone said.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "shocked"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Bartimaeus had heard the stories.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "shocked"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Blind men in Galilee who could see, lepers made clean, the dead raised.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Son of David",
+   "ref": "Mark 10:47-48",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "bartimaeus",
+       "x": 500.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "jesus",
+       "x": 1000.0
+      },
+      {
+       "who": "peter",
+       "x": 1250.0
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "And he began to shout.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "bartimaeus": "raise"
+       }
+      },
+      {
+       "say": "Jesus, Son of David, have mercy on me!",
+       "by": "bartimaeus",
+       "to": "jesus",
+       "actors": [
+        "bartimaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined",
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "delivery": "shout",
+       "verse": "Mark 10:47"
+      },
+      {
+       "say": "Son of David was not a polite greeting.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was a royal title, the name of the promised king who would come from David's line.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A blind beggar was shouting, in a crowd of pilgrims, that this man was the Messiah.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Many people rebuked him and told him to be quiet.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "crowd"
+       ],
+       "emotion": {
+        "peter": "angry",
+        "crowd": "neutral"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       }
+      },
+      {
+       "say": "Be quiet, he has no time for you!",
+       "by": "peter",
+       "to": "bartimaeus",
+       "actors": [
+        "peter",
+        "bartimaeus"
+       ],
+       "emotion": {
+        "peter": "angry",
+        "bartimaeus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "wave"
+       },
+       "delivery": "fast"
+      },
+      {
+       "say": "Perhaps they were embarrassed, or nervous of the Roman soldiers, or simply annoyed.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A beggar should not hold up a great teacher on his way to Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But Bartimaeus only shouted louder.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Son of David, have mercy on me!",
+       "by": "bartimaeus",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "bartimaeus": "raise"
+       },
+       "delivery": "shout",
+       "verse": "Mark 10:48"
+      },
+      {
+       "say": "He had one chance, one day, one moment as the teacher passed by, and he was not going to waste it.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And Jesus stopped.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       },
+       "verse": "Mark 10:49"
+      },
+      {
+       "say": "In the middle of the road, with a crowd pressing on every side, he stood still.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Call him.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Mark 10:49"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Take Heart, He Is Calling You",
+   "ref": "Mark 10:49-52",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "bartimaeus",
+       "x": 500.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "jesus",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "peter",
+       "x": 800.0
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The same people who had told him to be quiet now went to fetch him.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "walk:650"
+       }
+      },
+      {
+       "say": "Take heart. Get up, he is calling you.",
+       "by": "peter",
+       "to": "bartimaeus",
+       "actors": [
+        "peter",
+        "bartimaeus"
+       ],
+       "emotion": {
+        "peter": "happy",
+        "bartimaeus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "reach"
+       },
+       "verse": "Mark 10:49"
+      },
+      {
+       "say": "Throwing off his cloak, he sprang up and came to Jesus.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "bartimaeus": "stand"
+       },
+       "verse": "Mark 10:50"
+      },
+      {
+       "say": "It is a small detail that says everything.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The cloak was the most valuable thing he owned, his bed at night and his begging bowl by day.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A blind man who throws it away cannot easily find it again.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He threw it off anyway, as if he already knew he would not need it.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then he came, feeling his way through the crowd toward the voice.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "bartimaeus": "walk:900"
+       },
+       "offscreen": [
+        "grumbler"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays",
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "bartimaeus",
+       "x": 800.0
+      },
+      {
+       "who": "jesus",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "What do you want me to do for you?",
+       "by": "jesus",
+       "to": "bartimaeus",
+       "actors": [
+        "jesus",
+        "bartimaeus"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "bartimaeus": "hope"
+       },
+       "intensity": 2,
+       "verse": "Mark 10:51"
+      },
+      {
+       "say": "It seems an obvious question, asked to a blind man.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But Jesus asked it anyway, and treated him not as a case to fix but as a man with a voice and a will.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Only a few verses earlier, Jesus had asked James and John the very same question, and they had asked for thrones.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Teacher, let me recover my sight.",
+       "by": "bartimaeus",
+       "to": "jesus",
+       "actors": [
+        "bartimaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "bartimaeus": "hope",
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Mark 10:51"
+      },
+      {
+       "say": "Go your way; your faith has made you well.",
+       "by": "jesus",
+       "to": "bartimaeus",
+       "actors": [
+        "jesus",
+        "bartimaeus"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "bartimaeus": "hope"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "Mark 10:52"
+      },
+      {
+       "say": "And immediately he received his sight.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "awe"
+       },
+       "intensity": 3,
+       "action": {
+        "bartimaeus": "raise"
+       }
+      },
+      {
+       "say": "The first face he ever saw clearly was the face of the man who had stopped for him.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Jesus had told him to go his way, and Bartimaeus chose his way.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy",
+        "jesus": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "bartimaeus": "walk:1300"
+       }
+      },
+      {
+       "say": "Mark says he followed Jesus on the road.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Luke adds that he followed, glorifying God.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And all the people, when they saw it, gave praise to God, the same people who had told him to be quiet.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The road led up to Jerusalem, to the cross, and he walked it with his eyes open.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Chief Tax Collector",
+   "ref": "Luke 19:1-2",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "zacchaeus",
+       "x": 960.0
+      },
+      {
+       "who": "grumbler",
+       "x": 1500.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "coin",
+       "x": 800.0,
+       "y": 780.0,
+       "s": 0.6
+      },
+      {
+       "art": "table",
+       "x": 800.0
+      },
+      {
+       "art": "scroll",
+       "x": 850.0,
+       "y": 770.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Inside the city lived another man who was, in his own way, just as stuck as Bartimaeus.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "read"
+       },
+       "offscreen": [
+        "bartimaeus"
+       ]
+      },
+      {
+       "say": "His name was Zacchaeus, and Luke says he was a chief tax collector, and he was rich.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Rome did not collect most of its taxes directly.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It sold the right to collect them to local men, who paid in advance and then took whatever they could get.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Anything above the official amount was theirs to keep.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "There were taxes on land and harvests, a tax on every person, and tolls on goods carried along the roads.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A merchant bringing dates or balsam through Jericho might be stopped, assessed, and charged whatever the collector thought he could bear.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Few could argue, because behind the tax collector stood the soldiers of Rome.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jericho, with its trade in dates and balsam and its busy road, was one of the richest tax districts in the land.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Zacchaeus was not just a tax collector; he was the boss of the others, taking a cut from all of them.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "To his neighbours, he was a traitor who had sold his own people to the occupiers.",
+       "by": "narrator",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "grumbler": "shake"
+       }
+      },
+      {
+       "say": "Tax collectors were lumped together with robbers and prostitutes.",
+       "by": "narrator",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Their money was considered unclean, and some teachers said they could not even serve as witnesses in court.",
+       "by": "narrator",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Zacchaeus had a fine house and plenty of money.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "What he did not have was a single friend in the city who would eat at his table.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And today, the whole city was going out to see a teacher who, people said, ate with tax collectors.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Up a Sycamore Tree",
+   "ref": "Luke 19:3-4",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "zacchaeus",
+       "x": 500.0
+      },
+      {
+       "who": "crowd",
+       "x": 1000.0,
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1650.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "Zacchaeus was trying to see who Jesus was, but he could not, because of the crowd.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "curious"
+       },
+       "intensity": 2,
+       "verse": "Luke 19:3",
+       "offscreen": [
+        "jesus",
+        "grumbler"
+       ]
+      },
+      {
+       "say": "He was small of stature, Luke says, and the crowd was a wall of backs.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "jump"
+       },
+       "offscreen": [
+        "grumbler"
+       ]
+      },
+      {
+       "say": "It is easy to imagine that nobody was eager to let him through.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A few elbows in the ribs would have been the least they owed the man who took their money.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So he ran ahead and climbed up into a sycamore tree.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "run:1500"
+       },
+       "verse": "Luke 19:4"
+      },
+      {
+       "say": "A sycamore in that land is a sycamore fig, a broad tree with low, wide branches, easy to climb.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But grown men of standing did not run, and they certainly did not climb trees.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "To do it, he had to hitch up his fine robe, and make himself look ridiculous in front of the whole town.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He did not care; he wanted to see.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "zacchaeus",
+       "x": 1580.0,
+       "y": 640.0,
+       "s": 1.1
+      },
+      {
+       "who": "jesus",
+       "x": 900.0
+      },
+      {
+       "who": "crowd",
+       "x": 500.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1600.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "He found a place among the leaves, where he could look down on the road without being seen.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "look"
+       }
+      },
+      {
+       "say": "The crowd came along the street, with Jesus at its centre.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "crowd": "neutral"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "walk:1250"
+       }
+      },
+      {
+       "say": "And when Jesus came to the place, he stopped, and looked up.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       },
+       "verse": "Luke 19:5"
+      },
+      {
+       "say": "Of all the people lining the road, he looked at the little man hiding in the tree.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Zacchaeus, hurry and come down, for I must stay at your house today.",
+       "by": "jesus",
+       "to": "zacchaeus",
+       "actors": [
+        "jesus",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "jesus": "happy",
+        "zacchaeus": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "wave"
+       },
+       "delivery": "shout",
+       "verse": "Luke 19:5"
+      },
+      {
+       "say": "He called him by name.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And he did not say, I would like to, or may I; he said, I must.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "As if staying in the house of the most hated man in Jericho was part of what he had come to do.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "happy"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "He Has Gone to Be the Guest of a Sinner",
+   "ref": "Luke 19:6-7",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "zacchaeus",
+       "x": 1100.0
+      },
+      {
+       "who": "jesus",
+       "x": 800.0
+      },
+      {
+       "who": "grumbler",
+       "x": 1500.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 300.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1650.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "So he hurried and came down, and received him joyfully.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "zacchaeus": "jump"
+       },
+       "verse": "Luke 19:6"
+      },
+      {
+       "say": "For perhaps the first time in years, someone wanted to sit at his table.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "zacchaeus": "joy",
+        "jesus": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "zacchaeus": "laugh"
+       }
+      },
+      {
+       "say": "But when the crowd saw it, they all began to grumble.",
+       "by": "narrator",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "grumbler": "point"
+       }
+      },
+      {
+       "say": "He has gone in to be the guest of a man who is a sinner!",
+       "by": "grumbler",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "contempt"
+       },
+       "intensity": 2,
+       "delivery": "fast",
+       "verse": "Luke 19:7"
+      },
+      {
+       "say": "All of them, Luke says, not just the Pharisees.",
+       "by": "narrator",
+       "actors": [
+        "grumbler",
+        "crowd"
+       ],
+       "emotion": {
+        "grumbler": "contempt",
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The same pilgrims who had praised Jesus a moment ago were scandalised.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In that culture, to eat in someone's house was to accept them, to share their honour and their shame.",
+       "by": "narrator",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Of all the respectable homes in Jericho, the prophet had chosen the one that everyone despised.",
+       "by": "narrator",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "There were priests in Jericho, and pious families, and they had been passed over.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Behold, Half of My Goods",
+   "ref": "Luke 19:8",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "zacchaeus",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      },
+      {
+       "who": "grumbler",
+       "x": 1550.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 900.0
+      },
+      {
+       "art": "bread",
+       "x": 900.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "cup",
+       "x": 980.0,
+       "y": 770.0,
+       "s": 0.5
+      },
+      {
+       "art": "chest",
+       "x": 1350.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "We are not told what Jesus said at that meal, or how long they talked.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "zacchaeus": "happy",
+        "jesus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Luke only tells us what Zacchaeus did.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He stood up in front of everyone.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "stand"
+       },
+       "verse": "Luke 19:8"
+      },
+      {
+       "say": "Look, Lord, half of my possessions I give to the poor.",
+       "by": "zacchaeus",
+       "to": "jesus",
+       "actors": [
+        "zacchaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "zacchaeus": "determined",
+        "jesus": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "raise"
+       },
+       "verse": "Luke 19:8"
+      },
+      {
+       "say": "And if I have cheated anyone of anything, I will pay back four times as much.",
+       "by": "zacchaeus",
+       "to": "jesus",
+       "actors": [
+        "zacchaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "zacchaeus": "shame",
+        "jesus": "happy"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "It was an astonishing promise.",
+       "by": "narrator",
+       "actors": [
+        "grumbler"
+       ],
+       "emotion": {
+        "grumbler": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The Law of Moses required a thief to repay what he took plus a fifth.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Fourfold was the penalty for the worst kind of theft, for stealing a sheep and killing it.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Zacchaeus was judging himself by the harshest standard in the Law, and he was doing it gladly.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Half his wealth to the poor, and then fourfold to everyone he had cheated.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "reach"
+       }
+      },
+      {
+       "say": "It might leave him with almost nothing.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus had not demanded it, and had not even mentioned his money.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "zacchaeus": "love",
+        "jesus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Being welcomed had done what years of hatred and shaming never could.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "joy"
+       },
+       "intensity": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Today Salvation Has Come",
+   "ref": "Luke 19:9-10",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "night",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "zacchaeus",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "grumbler",
+       "x": 1550.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 900.0
+      },
+      {
+       "art": "cup",
+       "x": 980.0,
+       "y": 770.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Today salvation has come to this house, since he also is a son of Abraham.",
+       "by": "jesus",
+       "to": "zacchaeus",
+       "actors": [
+        "jesus",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "zacchaeus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "Luke 19:9"
+      },
+      {
+       "say": "The crowd had called him a sinner, an outsider, a traitor.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "grumbler"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "grumbler": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus called him a son of Abraham, a member of the family, a man with a place among God's people.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "For the Son of Man came to seek and to save the lost.",
+       "by": "jesus",
+       "to": "grumbler",
+       "actors": [
+        "jesus",
+        "grumbler"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "grumbler": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "Luke 19:10"
+      },
+      {
+       "say": "Seek and save the lost: it is the line many call the heart of Luke's whole gospel.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It echoes the parables of the lost sheep, the lost coin and the lost son.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And there is a quiet joke in the story.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Zacchaeus climbed the tree because he was seeking to see Jesus.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But it turned out that Jesus had come to Jericho seeking him.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Luke says that while they were still listening, Jesus went on to tell them a parable.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "zacchaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The crowd supposed that the kingdom of God was about to appear at once, as soon as he reached Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So he told them of a nobleman who went to a far country to receive a kingdom, and left his servants money to trade with until he came back.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The kingdom, he was telling them, would not arrive as they expected, with a crown and a throne in a week.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was arriving already, quietly, in a tax collector's dining room.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Kinds of Blindness",
+   "ref": "Luke 18:35-19:10",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "bartimaeus",
+       "x": 650.0
+      },
+      {
+       "who": "zacchaeus",
+       "x": 1250.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1650.0,
+       "s": 1.1
+      },
+      {
+       "art": "rock",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Luke places these two stories side by side, and they mirror each other.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "serene",
+        "zacchaeus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One man was poor, the other rich.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One sat at the bottom of society, by the road, and the other sat on top of it, in a fine house.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Yet both were outsiders, both were shut out by the crowd, and the crowd tried to keep both of them away.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grumbler"
+       ]
+      },
+      {
+       "say": "Bartimaeus could not see because of his eyes.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Zacchaeus could not see because of the crowd, and perhaps because of his own life.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "grumbler"
+       ]
+      },
+      {
+       "say": "Both refused to give up: one shouted, the other climbed.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "love",
+        "zacchaeus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And to both of them Jesus stopped, and spoke, and changed everything.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Bartimaeus threw away his cloak, the one thing he had.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Zacchaeus gave away his fortune, the thing he had lived for.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Both did it with joy.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy",
+        "zacchaeus": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Later Christian tradition did not forget either of them.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus",
+        "bartimaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "joy",
+        "bartimaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One old story says Zacchaeus became a leader of the church in Caesarea, by the sea.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In Jericho today, visitors are still shown an ancient sycamore fig, called the tree of Zacchaeus.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And Bartimaeus is remembered whenever Christians pray the ancient words, Lord Jesus, Son of David, have mercy on me.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "peter",
+       "x": 1050.0
+      },
+      {
+       "who": "bartimaeus",
+       "x": 1300.0
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The next morning, Jesus left Jericho and began the long climb up through the desert to Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter",
+        "bartimaeus"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "peter": "happy",
+        "bartimaeus": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "walk:1300"
+       }
+      },
+      {
+       "say": "Within days, the crowds there would wave palm branches and shout the same words Bartimaeus had shouted: Son of David.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Within a week, he would be crucified outside the city walls.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But in Jericho, in his last days, he still had time to stop.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Time for a beggar nobody wanted to hear, and a rich man nobody wanted to eat with.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Two lost people, found on the same day, by someone who was looking for them.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Today, he said, salvation has come to this house.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

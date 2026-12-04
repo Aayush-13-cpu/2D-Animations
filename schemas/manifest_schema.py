@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
 Easing = Literal["linear", "easeInOutCubic", "easeOutBack", "spring"]
-Expression = Literal["neutral", "angry", "shocked", "worried", "calm", "happy"]
+from script_schema import EMOTIONS  # noqa: E402  (the feelings a script can give a character)
+
+Expression = Literal[EMOTIONS]  # type: ignore[valid-type]
 Sky = Literal["dawn", "day", "dusk", "night", "storm"]
 Fx = Literal["rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals"]
 Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"]
@@ -57,7 +59,6 @@ class Character(BaseModel):
     id: str
     asset: str
     rig: RigState = Field(default_factory=RigState)
-    talking: bool = False  # drive mouth_* from the manifest's lipsync file
     flip: bool = False
     z: float | None = None  # draw order in the world (higher = in front)
     enter_frame: int | None = None
@@ -88,7 +89,12 @@ class KineticText(BaseModel):
     y: float
     enter_frame: int
     exit_frame: int | None = None
-    style: Literal["title", "subtitle", "date", "caption", "quote", "cc"] = "title"
+    style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus"] = "title"
+    speaker: str | None = None  # balloon / sfx: the character id it belongs to (follows them on screen)
+    kind: Literal["speech", "shout", "whisper", "thought"] | None = None  # balloon shape
+    fill: str | None = None  # balloon colours
+    border: str | None = None
+    color: str | None = None
     card: bool = False  # a full-frame chapter card behind this title (long videos)
     animation: Animation = "pop"
     words: list[int] | None = None  # start frame of each space-separated word: highlights the word being spoken
@@ -153,8 +159,7 @@ class Manifest(BaseModel):
     width: int = Field(default=1920, ge=1)
     height: int = Field(default=1080, ge=1)
     title: str
-    theme: Literal["war", "gospel", "zen", "lore"] = "war"  # look of titles, captions, transitions (engine/stage.html THEMES)
-    lipsync: str | None = None
+    theme: Literal["gospel", "zen", "lore"]  # animation style, titles, captions, transitions (engine/stage.html THEMES)
     scenes: list[Scene] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -174,8 +179,6 @@ class Manifest(BaseModel):
             missing += [f"characters/{c.asset}.svg" for c in scene.characters]
             missing += [f"props/{p.asset}.svg" for p in scene.props]
         missing = sorted({path for path in missing if not (ASSETS / path).is_file()})
-        if self.lipsync and not (ROOT / self.lipsync).is_file():
-            missing.append(self.lipsync)
         if missing:
             raise ValueError(f"Missing asset files: {missing}")
         return self

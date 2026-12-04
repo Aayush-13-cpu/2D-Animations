@@ -1,0 +1,305 @@
+"""The script format: videos/<id>/script.json, one per video, the only file a writer authors.
+
+Each genre has its own format (gospel/1, zen/1, lore/1): a character bible (who everyone is, how they look, move and
+sound) and the story as chapters -> scenes -> lines. A line is one sentence (or one spoken utterance) and says who
+speaks it (`by`), who acts it out (`actors`), how each of them feels (`emotion`, with `intensity` 1-3) and what they
+do (`action`). narrate.py voices the lines, adapt.py stages them; nothing is guessed from the wording.
+
+python schemas/script_schema.py <video_id>...   validate and print each script's size and running time
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+WPM = 150  # narration pace (Kokoro x0.95 measured ~155 words a minute)
+
+# Feelings a face and body can show. stage.html FACE and adapt.EMOTION_BODY draw each one (a test keeps them in step).
+EMOTIONS = ("neutral", "calm", "serene", "happy", "joy", "love", "hope", "awe", "curious", "amused", "surprise",
+            "shocked", "fear", "worried", "sad", "grief", "shame", "weary", "despair", "angry", "rage", "contempt",
+            "pride", "cunning", "determined", "menace")
+Emotion = Literal[EMOTIONS]  # type: ignore[valid-type]
+# What a character does on a line, at its first word ("walk:900" / "run:300" = to that x)
+ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "bless", "embrace", "nod", "shake", "look",
+           "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
+           "run", "appear", "vanish", "lie", "laugh", "weep", "meditate")
+# Timed staging moves on a cast member, `at` seconds into the scene
+MOVES = ("walk", "run", "climb", "fly", "drift", "glide", "roll", "raise", "reach", "bless", "lower", "stand", "kneel",
+         "bow", "sit", "lie", "collapse", "rock", "dance", "whirl", "sink", "grow", "appear", "vanish", "breathe", "flicker")
+SKIES = ("dawn", "day", "dusk", "night", "storm")
+FX = ("rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals")
+CHANNELS = {"jesus": "gospel", "osho": "zen", "lore": "lore"}  # channel -> genre (= stage.html theme)
+STYLES = {"gospel": "classical cel animation", "zen": "philosophical ink and paper animation", "lore": "motion comic animation"}
+QUOTES = re.compile(r"[\"“”]")
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+# ---------------------------------------------------------------- characters
+class Character(Strict):
+    name: str  # as the story names them
+    art: str  # assets/characters/<art>.svg
+    role: str  # one line: who they are in this story
+    description: str  # who they are, what the story needs of them
+    look: str  # costume, colours, silhouette, what sets them apart
+    personality: str
+    acting: str  # how they move and gesture: size, tempo, habits
+    aliases: list[str] = Field(default_factory=list)  # other names the narration uses for them
+    voice: str | None = None  # Kokoro voice for their lines (default: by art, narrate.VOICES)
+    speed: float | None = Field(default=None, gt=0.5, lt=1.5)
+    default_emotion: Emotion = "neutral"  # how they look when no line says otherwise
+
+    @field_validator("art")
+    @classmethod
+    def art_exists(cls, v: str) -> str:
+        if not (ASSETS / "characters" / f"{v}.svg").exists():
+            raise ValueError(f"no art assets/characters/{v}.svg (draw it in assets/build_cutout.py)")
+        return v
+
+
+class GospelCharacter(Character):
+    scripture: str  # where they appear, e.g. "Luke 15:11-32"
+    era: str  # time and place, e.g. "Galilee, c. AD 30"
+
+
+class ZenCharacter(Character):
+    archetype: Literal["master", "seeker", "fool", "monk", "skeptic", "everyman", "child", "lover", "king", "other"]
+    teaching: str  # what this figure embodies or learns
+
+
+class Balloon(Strict):  # how this character's speech is lettered in the motion comic
+    shape: Literal["speech", "shout", "whisper", "thought"] = "speech"
+    fill: str = "#FFFFFF"
+    border: str = "#111111"
+    color: str = "#141414"
+
+
+class LoreCharacter(Character):
+    universe: str  # e.g. "Earth-616", "folklore, Prague 1580"
+    first_appearance: str  # first published appearance or earliest account
+    powers: list[str] = Field(default_factory=list)
+    balloon: Balloon = Field(default_factory=Balloon)
+
+
+# ---------------------------------------------------------------- scenes and lines
+class Move(Strict):
+    do: Literal[MOVES]  # type: ignore[valid-type]
+    at: float = Field(default=0, ge=0)  # seconds into the scene
+    to: float | None = None  # walk/run/fly...: target x; climb: target height
+    toy: float | None = None
+    dur: float | None = Field(default=None, gt=0)
+
+
+class CastMember(Strict):
+    who: str  # a character id, or "crowd"
+    x: float = Field(ge=-200, le=2120)
+    y: float | None = None  # feet (ground is 850)
+    s: float | None = Field(default=None, gt=0)
+    flip: bool = False  # face left
+    n: int | None = Field(default=None, ge=1, le=40)  # crowd size
+    acts: list[Move] = Field(default_factory=list)
+
+
+class Prop(Strict):
+    art: str  # assets/props/<art>.svg
+    x: float
+    y: float | None = None
+    s: float | None = Field(default=None, gt=0)
+    flip: bool = False
+    acts: list[Move] = Field(default_factory=list)
+
+    @field_validator("art")
+    @classmethod
+    def art_exists(cls, v: str) -> str:
+        if not (ASSETS / "props" / f"{v}.svg").exists():
+            raise ValueError(f"no prop art assets/props/{v}.svg")
+        return v
+
+
+ACTION_RX = re.compile(rf"^({'|'.join(ACTIONS)})(:-?\d+)?$")
+
+
+class Line(Strict):
+    say: str  # one sentence or utterance, without quote marks
+    by: str = "narrator"  # who speaks it: "narrator" or a character in the scene
+    to: str | None = None  # who it is said to (they listen; the speaker faces them)
+    actors: list[str] = Field(default_factory=list)  # who acts it out on screen
+    emotion: dict[str, Emotion] = Field(default_factory=dict)  # character -> feeling from this line on
+    intensity: int = Field(default=2, ge=1, le=3)  # 1 face only, 2 face and body, 3 a full reaction
+    action: dict[str, str] = Field(default_factory=dict)  # character -> ACTIONS entry, at the line's first word
+    delivery: Literal["normal", "soft", "whisper", "shout", "slow", "fast"] = "normal"
+    offscreen: list[str] = Field(default_factory=list)  # characters the narration names here but rightly not drawn
+
+    @field_validator("say")
+    @classmethod
+    def plain(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not v or QUOTES.search(v):
+            raise ValueError(f"line must be plain text without quote marks (speech is its own line): {v[:60]!r}")
+        return v
+
+    @field_validator("action")
+    @classmethod
+    def actions(cls, v: dict[str, str]) -> dict[str, str]:
+        bad = [a for a in v.values() if not ACTION_RX.match(a)]
+        if bad:
+            raise ValueError(f"unknown action {bad}; use one of {', '.join(ACTIONS)} (walk/run may add :x)")
+        return v
+
+    def people(self) -> set[str]:
+        return ({self.by} - {"narrator"}) | ({self.to} - {None}) | set(self.actors) | set(self.emotion) | set(self.action)
+
+
+class GospelLine(Line):
+    verse: str | None = None  # the scripture this line tells or quotes, e.g. "Luke 15:20"
+
+
+class ZenLine(Line):
+    pause: float = Field(default=0, ge=0, le=4)  # silence after the line, to let it land (seconds)
+    teaching: bool = False  # a saying to hold on screen as a quote card
+
+
+class LoreLine(Line):
+    balloon: Literal["speech", "shout", "whisper", "thought"] | None = None  # default: the speaker's own, or by delivery
+    sfx: str | None = Field(default=None, max_length=14)  # a sound effect lettered into the panel ("KRAKOOM!")
+    focus: bool = False  # comic focus lines behind a moment of shock
+
+
+class Scene(Strict):
+    place: str  # assets/backgrounds/<place>
+    sky: Literal[SKIES] = "day"  # type: ignore[valid-type]
+    fx: list[Literal[FX]] = Field(default_factory=list)  # type: ignore[valid-type]
+    era: Literal["victorian", "prague"] | None = None  # period dress for the crowd
+    cast: list[CastMember] = Field(default_factory=list)
+    props: list[Prop] = Field(default_factory=list)
+    lines: list[Line] = Field(min_length=1)
+
+    @field_validator("place")
+    @classmethod
+    def place_exists(cls, v: str) -> str:
+        if not (ASSETS / "backgrounds" / v / "bg_far.svg").exists():
+            raise ValueError(f"no backdrop assets/backgrounds/{v}")
+        return v
+
+
+class Chapter(Strict):
+    title: str
+    ref: str = ""  # subtitle under the chapter title (a scripture reference, a source)
+    scenes: list[Scene] = Field(min_length=1)
+
+
+class Script(Strict):
+    format: str
+    id: str = Field(pattern=r"^[a-z0-9-]+$")
+    title: str
+    channel: Literal["jesus", "osho", "lore"]
+    order: int = 0  # place in the channel's queue (generate.py)
+    logline: str  # the video in one or two sentences
+    style: str  # the genre's animation style (fixed per format)
+    characters: dict[str, Character]
+    chapters: list[Chapter] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def consistent(self) -> "Script":
+        genre = CHANNELS[self.channel]
+        if self.format != f"{genre}/1":
+            raise ValueError(f"channel {self.channel} uses format {genre}/1, not {self.format}")
+        if self.style != STYLES[genre]:
+            raise ValueError(f"style must be {STYLES[genre]!r}")
+        errs = []
+        names = {cid: [c.name.split()[0]] + c.aliases for cid, c in self.characters.items()}
+        for ci, ch in enumerate(self.chapters, 1):
+            for si, sc in enumerate(ch.scenes, 1):
+                here = {m.who for m in sc.cast}
+                where = f"chapter {ci} scene {si}"
+                errs += [f"{where}: cast '{w}' is not in characters" for w in here - set(self.characters) - {"crowd"}]
+                for li, ln in enumerate(sc.lines, 1):
+                    missing = ln.people() - here
+                    if missing:
+                        errs.append(f"{where} line {li}: {sorted(missing)} not in the scene's cast ({ln.say[:50]!r})")
+                    if ln.by == "narrator":  # someone the narration names must be on screen (or marked offscreen)
+                        for cid, words in names.items():
+                            if cid not in here and cid not in ln.offscreen and any(re.search(rf"\b{re.escape(w)}\b", ln.say) for w in words):
+                                errs.append(f"{where} line {li}: names {cid} who is not drawn (add to cast or offscreen)")
+        if errs:
+            raise ValueError("\n" + "\n".join(errs))
+        return self
+
+
+def _genre(base: str, line: type, char: type) -> type:
+    """A genre's Script: its own character and line fields throughout."""
+    scene = type(f"{base}Scene", (Scene,), {"__annotations__": {"lines": list[line]}, "lines": Field(min_length=1)})
+    chapter = type(f"{base}Chapter", (Chapter,), {"__annotations__": {"scenes": list[scene]}, "scenes": Field(min_length=1)})
+    return type(f"{base}Script", (Script,), {"__annotations__": {"characters": dict[str, char], "chapters": list[chapter]},
+                                             "chapters": Field(min_length=1)})
+
+
+FORMATS = {"gospel/1": _genre("Gospel", GospelLine, GospelCharacter), "zen/1": _genre("Zen", ZenLine, ZenCharacter),
+           "lore/1": _genre("Lore", LoreLine, LoreCharacter)}
+
+
+def load(video: str, root: Path = ROOT) -> Script:
+    """videos/<video>/script.json, validated against its genre's format."""
+    data = json.loads((root / "videos" / video / "script.json").read_text(encoding="utf-8"))
+    model = FORMATS.get(data.get("format"))
+    if model is None:
+        raise ValueError(f"{video}: format must be one of {', '.join(FORMATS)}")
+    s = model.model_validate(data)
+    if s.id != video:
+        raise ValueError(f"{video}: script id is {s.id!r}")
+    return s
+
+
+def beats(s: Script) -> list[dict]:
+    """The script flattened: one beat per scene, with each line's word range in the joined narration ("say", where
+    spoken lines are quoted for the captions)."""
+    out = []
+    for ci, ch in enumerate(s.chapters):
+        for si, sc in enumerate(ch.scenes):
+            lines, words = [], 0
+            for ln in sc.lines:
+                n = len(ln.say.split())
+                lines.append({**ln.model_dump(), "w0": words, "w1": words + n - 1,
+                              "art": s.characters[ln.by].art if ln.by != "narrator" else None})
+                words += n
+            say = " ".join(ln.say if ln.by == "narrator" else f'"{ln.say}"' for ln in sc.lines)
+            out.append({"chapter": ci, "beat": si, "say": say, "lines": lines, "place": sc.place, "sky": sc.sky,
+                        "fx": list(sc.fx), "era": sc.era, "cast": [m.model_dump() for m in sc.cast],
+                        "props": [p.model_dump() for p in sc.props]})
+    return out
+
+
+def minutes(s: Script) -> float:
+    lines = [ln for ch in s.chapters for sc in ch.scenes for ln in sc.lines]
+    words = sum(len(ln.say.split()) for ln in lines)
+    pauses = sum(getattr(ln, "pause", 0) for ln in lines) + 0.12 * len(lines) + 0.45 * sum(len(ch.scenes) for ch in s.chapters) + 1.6 * len(s.chapters)
+    return words / WPM + pauses / 60
+
+
+def main(argv: list[str]) -> int:
+    bad = 0
+    for video in argv:
+        try:
+            s = load(video)
+        except (ValueError, OSError) as e:
+            print(f"{video}: INVALID {e}")
+            bad += 1
+            continue
+        n = sum(len(sc.lines) for ch in s.chapters for sc in ch.scenes)
+        words = sum(len(ln.say.split()) for ch in s.chapters for sc in ch.scenes for ln in sc.lines)
+        print(f"{video}: {s.format}, {len(s.characters)} characters, {len(s.chapters)} chapters, "
+              f"{sum(len(ch.scenes) for ch in s.chapters)} scenes, {n} lines, {words} words, ~{minutes(s):.1f} min")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

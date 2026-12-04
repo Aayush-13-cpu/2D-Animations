@@ -9,9 +9,12 @@
   svg { display: block; }
   @font-face { font-family: "Inter"; src: url("../assets/fonts/Inter.ttf"); font-weight: 100 900; }
   @font-face { font-family: "Cinzel"; src: url("../assets/fonts/Cinzel.ttf"); font-weight: 400 900; }
-  @font-face { font-family: "IM Fell English SC"; src: url("../assets/fonts/IMFellEnglishSC.ttf"); }
   @font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond.ttf"); font-weight: 300 700; }
+  @font-face { font-family: "Bangers"; src: url("../assets/fonts/Bangers.ttf"); }
+  @font-face { font-family: "Comic Neue"; src: url("../assets/fonts/ComicNeue.ttf"); font-weight: 700; }
   .blend-multiply { mix-blend-mode: multiply; } .blend-soft-light { mix-blend-mode: soft-light; } .blend-saturation { mix-blend-mode: saturation; }
+  .blend-overlay { mix-blend-mode: overlay; }
+  .cel .bgset * { stroke-opacity: 0.3; }  /* cel: painted backgrounds carry no ink lines, only the figures do */
   #error { position: absolute; top: 20px; left: 20px; color: #E2572B; font: 28px sans-serif; white-space: pre-wrap; }
 </style>
 </head>
@@ -26,36 +29,60 @@
 const NS = "http://www.w3.org/2000/svg";
 const PARAMS = new URLSearchParams(location.search);
 const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
-const OVERLAY_PROPS = new Set(["lower_third", "stamp_classified", "bar_chart", "campaign_map"]);  // screen-space, ignore camera
-const FACE = { neutral: ["neutral", "neutral"], angry: ["angry", "angry"], shocked: ["shocked", "worried"], worried: ["neutral", "worried"], calm: ["closed", "neutral"], happy: ["happy", "neutral"] };
+// emotion -> [eyes, eyebrows, resting mouth]; the same names as adapt.EMOTION_BODY and manifest_schema.Expression
+const FACE = {
+  neutral: ["neutral", "neutral", "X"], calm: ["closed", "neutral", "X"], serene: ["neutral", "neutral", "X"], happy: ["happy", "neutral", "S"],
+  joy: ["happy", "raised", "S"], love: ["happy", "worried", "X"], hope: ["neutral", "raised", "X"], awe: ["shocked", "raised", "E"],
+  curious: ["neutral", "raised", "X"], amused: ["happy", "neutral", "smirk"], surprise: ["shocked", "raised", "E"], shocked: ["shocked", "worried", "X"],
+  fear: ["shocked", "worried", "frown"], worried: ["neutral", "worried", "frown"], sad: ["sad", "worried", "frown"], grief: ["closed", "worried", "frown"],
+  shame: ["sad", "worried", "frown"], weary: ["sad", "neutral", "X"], despair: ["sad", "worried", "E"], angry: ["angry", "angry", "frown"],
+  rage: ["angry", "angry", "grit"], contempt: ["narrow", "neutral", "smirk"], pride: ["neutral", "raised", "smirk"], cunning: ["narrow", "angry", "smirk"],
+  determined: ["narrow", "angry", "grit"], menace: ["narrow", "angry", "X"],
+};
 const JOINTS = ["torso", "head", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
 const POSE_EASE = 8, ENTER = 12, EXIT = 8, DIP = 10;
 const LAG = { forearm_left: 2, forearm_right: 2, head: 2 };  // follow-through: these trail their parent joint (frames)
-const COND = "'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif";
 const SERIF = "'Liberation Serif', 'DejaVu Serif', serif";
 const BODY = "'Inter', 'DejaVu Sans', 'Liberation Sans', sans-serif";  // bundled: captions never depend on system fonts
-// Look of each channel, made for its genre: title font and weight, text colours (fill/accent/cc), outline ink, title
-// plate, chapter-dip colour, vignette, contact-shadow strength; and the film look: colour grade (blend layers over the
-// world), letterbox bars (long videos), title decoration, handheld camera drift (px), lore's old-film flicker and
-// specks, gospel's motes of light in the air.
-const THEMES = {
-  war:    { display: COND, weight: 700, fill: "#EDE6D6", accent: "#D9A441", cc: "#FFFDF6", ink: "#0E1116", plate: "#12151C", dip: "#0E1116", vignette: ["#000000", 0.35], shadow: 0.28, grade: [], deco: "plate" },
-  // the gospels: warm golden light, engraved Roman capitals, gold rules, slow dissolves through umber
-  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#FFF4DC", accent: "#E9B949", cc: "#FFFDF6", ink: "#24160A", plate: "#24160A", dip: "#140D07", vignette: ["#2A1606", 0.45], shadow: 0.26,
-            grade: [["#ffcf8a", 0.16, "soft-light"]], letterbox: true, motes: true, deco: "rules" },
-  // folk-horror legends: cold moonlit grade, drained colour, broadsheet type, blood-red rules, old film, a camera that breathes
-  lore:   { display: "'IM Fell English SC', " + SERIF, weight: 400, fill: "#EFE6D0", accent: "#C0392B", cc: "#F3EEE2", ink: "#0B0B0D", plate: "#0B0B0D", dip: "#000000", vignette: ["#000000", 0.62], shadow: 0.4,
-            grade: [["#8a9ab5", 0.36, "multiply"], ["#808080", 0.35, "saturation"]], letterbox: true, film: true, handheld: 5, deco: "rules" },
-  // zen parables: muted rice-paper warmth, calm serif, an ink ensō behind titles, stillness
-  zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 600, fill: "#FBF7EE", accent: "#E0782A", cc: "#FFFDF6", ink: "#1E1A17", plate: "#1E1A17", dip: "#F4EEE2", vignette: ["#1E1A17", 0.3], shadow: 0.22,
-            grade: [["#efe2c8", 0.25, "multiply"], ["#808080", 0.2, "saturation"]], letterbox: true, deco: "enso" },
+const BANG = "'Bangers', 'DejaVu Sans Condensed', sans-serif", LETTER = "'Comic Neue', 'DejaVu Sans', sans-serif";  // comic titles / lettering
+// ink style: the sky is a wash on the paper, the sun a vermilion disc (drawn over the grade, so it keeps its colour)
+const INK_SKIES = {
+  dawn:  { top: "#e2d8c6", bottom: "#f2eadc", orb: [1700, 600, 64, "#b5352a"], tint: ["#000000", 0] },
+  day:   { top: "#e8e0cf", bottom: "#f4eee2", orb: [1650, 220, 56, "#b5352a"], tint: ["#000000", 0] },
+  dusk:  { top: "#d6cab4", bottom: "#eee4d1", orb: [520, 620, 74, "#b5352a"], tint: ["#000000", 0] },
+  night: { top: "#8e877b", bottom: "#c8bfae", orb: [1680, 180, 46, "#f4eee2"], tint: ["#2a2620", 0.12] },
+  storm: { top: "#9a9488", bottom: "#cec6b6", orb: null, tint: ["#2a2620", 0.1] },
 };
-let TH = THEMES.war;
+// Look of each channel, made for its genre: title font and weight, text colours (fill/accent/cc), text outline, title
+// plate, chapter-dip colour, vignette, contact-shadow strength; then the animation style:
+//   style    class on the stage (CSS above), filter  how the figures are inked (defs in init), grade  blend layers over
+//   the world, letterbox/bars, deco  title decoration, and each style's texture: paper (ink), grain + gouache (cel),
+//   halftone + panel (comic), motes (gospel's dust in the light), film (old-film flicker), handheld (camera drift, px).
+const THEMES = {
+  // the gospels as classical cel animation: clean inked figures with one hard shadow tone over soft painted
+  // backgrounds (no lines), warm light, 35 mm grain, engraved Roman capitals, slow dissolves through umber
+  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#FFF4DC", accent: "#E9B949", cc: "#FFFDF6", ink: "#24160A", plate: "#24160A", dip: "#140D07", vignette: ["#2A1606", 0.4], shadow: 0.3,
+            grade: [["#ffcf8a", 0.14, "soft-light"]], letterbox: true, motes: true, deco: "rules", style: "cel", filter: "cel", grain: 0.08, gouache: true },
+  // the legends as a motion comic: inked outlines, spot-black shading, halftone dots, panel borders, caption boxes,
+  // speech balloons and sound effects; the camera moves across still-held panels
+  lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#000000", 0.28], shadow: 0.4,
+            grade: [], deco: "burst", style: "comic", filter: "inks", halftone: true, panel: true },
+  // zen parables as philosophical ink and paper: everything in ink wash on rice paper, distance fading into the
+  // paper, one vermilion sun and seal, dark ink lettering, stillness
+  zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 600, fill: "#1E1A17", accent: "#B5352A", cc: "#1E1A17", ink: "#F4EEE2", plate: "#EFE6D3", dip: "#EFE6D3", vignette: ["#5a4630", 0.3], shadow: 0.16,
+            grade: [["#808080", 1, "saturation"]], letterbox: true, bars: "#2e251d", deco: "enso", style: "ink", filter: null, paper: true,
+            base: "#EFE6D3", layerAlpha: [0.42, 0.75, 1], skies: INK_SKIES, sun: true },
+};
+let TH = THEMES.gospel;
 const TEXT_STYLES = {  // fill names a theme colour
   title:    { size: 104, fill: "fill",   spacing: 4, max: 1500, display: true },
   subtitle: { size: 60,  fill: "accent", spacing: 3, max: 1400, display: true },
   date:     { size: 120, fill: "accent", spacing: 2, max: 520,  display: true },
   caption:  { size: 54,  fill: "fill",   spacing: 2, max: 1050, display: true },
+  box:      { size: 34,  fill: "cc",     spacing: 1, max: 720,  display: false },  // comic narration caption
+  balloon:  { size: 36,  fill: "cc",     spacing: 1, max: 520,  display: false },  // comic speech balloon
+  sfx:      { size: 132, fill: "fill",   spacing: 3, max: 900,  display: true },   // comic sound effect
+  ref:      { size: 36,  fill: "accent", spacing: 2, max: 520,  display: true },   // a verse reference under the frame
   quote:    { size: 60,  fill: "fill",   spacing: 1, max: 1150, display: true },
   cc:       { size: 46,  fill: "cc",     spacing: 0, max: 1700, display: false },
 };
@@ -141,16 +168,12 @@ function transformAt(d, base, f) {
   for (const [k, def] of [["x", 0], ["y", 0], ["scale", 1], ["rotation", 0]]) tr[k] = track(d.beats || [], b => b.transform?.[k], base[k] ?? def, f);
   return tr;
 }
-let CUES = [];
-function mouthAt(t) {  // binary search Rhubarb cues
-  let lo = 0, hi = CUES.length - 1;
-  while (lo <= hi) {
-    const m = (lo + hi) >> 1, c = CUES[m];
-    if (t < c.start) hi = m - 1; else if (t >= c.end) lo = m + 1; else return c.value;
-  }
-  return "X";
+function show(nodes, id, fallback) {  // art without that part (an older or special face) shows its fallback
+  const pick = nodes.some(n => n.id === id) ? id : fallback;
+  for (const n of nodes) n.setAttribute("display", n.id === pick ? "inline" : "none");
 }
-function show(nodes, id) { for (const n of nodes) n.setAttribute("display", n.id === id ? "inline" : "none"); }
+let CAM = { x: 0, y: 0, zoom: 1 };  // this frame's camera (world -> screen for balloons and sound effects)
+const toScreen = (x, y) => [W / 2 + CAM.zoom * (x - 960 - CAM.x), H / 2 + CAM.zoom * (y - 540 - CAM.y)];
 function hide(g) { g.setAttribute("display", "none"); }
 
 // ---------- actors ----------
@@ -181,9 +204,10 @@ async function buildCharacter(d, parent, scene) {
   const ox = rx - svg.vb.x, oy = ry - svg.vb.y;
   (d.beats ||= []).sort((a, b) => a.frame - b.frame);
   const phase = hash(d.id);
-  return {
-    g, render(s, f, t) {
+  const self = {
+    g, id: d.id, at: null, render(s, f, t) {
       const life = lifetime(d, s, f);
+      self.at = null;
       if (!life || d.rig.visible === false) return hide(g);
       g.setAttribute("display", "inline");
       const base = d.rig.transform || {};
@@ -202,6 +226,7 @@ async function buildCharacter(d, parent, scene) {
         moveDir = Math.sign(dx); lean = (run ? 7 : 3) * k * moveDir;
       }
       g.setAttribute("transform", `translate(${tr.x} ${tr.y + an.dy - bob}) rotate(${tr.rotation + lean}) scale(${flip * tr.scale * an.s * an.sx} ${tr.scale * an.s}) translate(${-ox} ${-oy})`);
+      self.at = { x: tr.x, y: tr.y - bob, s: tr.scale * an.s, lying: Math.abs(tr.rotation) > 45 };
       g.setAttribute("opacity", an.o * life.pOut);
       if (shadow) {  // contact shadow stays on the ground: shrinks at the top of each step, fades as the figure rises
         const groundY = base.y ?? 0, lift = Math.max(0, groundY - tr.y) + bob, k = 1 / (1 + lift / (60 * tr.scale));
@@ -226,13 +251,14 @@ async function buildCharacter(d, parent, scene) {
       for (const pp of pupils) pp.setAttribute("transform", `translate(${(3.5 * look * flip).toFixed(2)} ${glance > 0.95 ? -2 : 0})`);
       let expr = d.rig.expression || "neutral", mouth = "X";
       for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; }
-      const [eyes, brows] = FACE[expr];
+      const [eyes, brows, rest] = FACE[expr] || FACE.neutral;
       const blinking = blinkAt(f, phase);
-      show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`);
-      show(groups.eyebrows, `eyebrows_${brows}`);
-      show(groups.mouth, `mouth_${d.talking ? mouthAt(t) : mouth === "X" && expr === "happy" ? "S" : mouth}`);
+      show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`, "eyes_neutral");
+      show(groups.eyebrows, `eyebrows_${brows}`, "eyebrows_neutral");
+      show(groups.mouth, `mouth_${mouth === "X" ? rest : mouth}`, "mouth_X");
     },
   };
+  return self;
 }
 async function buildProp(d, parent) {
   const g = el("g", {}, parent);
@@ -268,7 +294,12 @@ async function buildProp(d, parent) {
     },
   };
 }
-function buildText(d, parent) {
+function buildText(d, parent, sc) {
+  if (d.style === "box") return buildBox(d, parent);
+  if (d.style === "balloon") return buildBalloon(d, parent, sc);
+  if (d.style === "sfx") return buildSfx(d, parent, sc);
+  if (d.style === "focus") return buildFocus(d, parent);
+  if (d.style === "cc" && TH.style === "comic") return buildBox({ ...d, style: "box" }, parent);  // comics letter narration in boxes
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   // chapter card: the title on a full frame of the theme's ink with a soft vignette, not over the action
   const card = d.card ? el("rect", { width: W, height: H, fill: TH.plate, display: "none" }, parent) : null;
@@ -289,13 +320,25 @@ function buildText(d, parent) {
       const max = Math.min(st.max, W * 0.9);
       if (len > max) n.setAttribute("font-size", (st.size * max / len).toFixed(1));
       const bb = (d.style === "title" || d.style === "subtitle") ? n.getBBox() : null;
-      if (bb && TH.deco === "plate") g.insertBefore(el("rect", { x: bb.x - 28, y: bb.y - 8, width: bb.width + 56, height: bb.height + 16, rx: 14, fill: TH.plate, opacity: 0.55 }), n);
       if (bb && d.style === "title" && TH.deco === "rules") {  // thin accent rules above and below, like an engraved card
         for (const y of [bb.y - 14, bb.y + bb.height + 10]) g.insertBefore(el("rect", { x: bb.x + bb.width * 0.15, y, width: bb.width * 0.7, height: 3, fill: TH.accent, stroke: TH.ink, "stroke-width": 1 }), n);
       }
-      if (bb && d.style === "title" && TH.deco === "enso") {  // an open ink circle behind the title
+      if (bb && d.style === "title" && TH.deco === "enso") {  // an open ink circle behind the title, a vermilion seal beside it
         const r = bb.height * 1.25, a0 = -1.2, a1 = a0 + 2 * Math.PI * 0.92;
-        g.insertBefore(el("path", { d: `M${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 1 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)}`, fill: "none", stroke: TH.accent, "stroke-width": 12, "stroke-linecap": "round", opacity: 0.55 }), n);
+        g.insertBefore(el("path", { d: `M${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 1 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)}`, fill: "none", stroke: TH.style === "ink" ? "#2a241e" : TH.accent, "stroke-width": 14, "stroke-linecap": "round", opacity: 0.35 }), n);
+        if (TH.style === "ink") {
+          const sx = bb.x + bb.width + 34, sy = bb.y + bb.height * 0.15, k = 46;
+          const seal = el("g", { transform: `translate(${sx} ${sy}) rotate(3)` }, g);
+          el("rect", { width: k, height: k * 1.25, rx: 4, fill: TH.accent, opacity: 0.9 }, seal);
+          el("path", { d: `M${k * 0.25} ${k * 0.3} h${k * 0.5} M${k * 0.5} ${k * 0.3} v${k * 0.7} M${k * 0.22} ${k * 0.68} h${k * 0.56} M${k * 0.3} ${k * 1.02} h${k * 0.4}`, stroke: "#f4eee2", "stroke-width": 4, "stroke-linecap": "round", fill: "none" }, seal);
+        }
+      }
+      if (bb && d.style === "title" && TH.deco === "burst") {  // comic cover: a red starburst behind the title, the title tilted
+        const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, rx = bb.width * 0.62, ry = bb.height * 1.1, pts = [];
+        for (let k = 0; k < 36; k++) { const a = (k / 36) * 2 * Math.PI, r = k % 2 ? 0.84 : 1; pts.push(`${(cx + rx * r * Math.cos(a)).toFixed(1)} ${(cy + ry * r * Math.sin(a)).toFixed(1)}`); }
+        g.insertBefore(el("path", { d: `M${pts.join(" L")} Z`, fill: TH.accent, stroke: TH.ink, "stroke-width": 8, "stroke-linejoin": "round" }), n);
+        n.setAttribute("stroke-width", Math.round(st.size / 5));
+        g.setAttribute("data-tilt", -3);
       }
     },
     render(s, f) {
@@ -304,7 +347,7 @@ function buildText(d, parent) {
       if (!life) return hide(g);
       g.setAttribute("display", "inline");
       const an = animate(d.animation, life.pIn);
-      g.setAttribute("transform", `translate(${d.x} ${d.y + an.dy}) scale(${an.s * an.sx} ${an.s})`);
+      g.setAttribute("transform", `translate(${d.x} ${d.y + an.dy}) rotate(${g.getAttribute("data-tilt") || 0}) scale(${an.s * an.sx} ${an.s})`);
       g.setAttribute("opacity", an.o * life.pOut);
       if (words) {
         let k = -1;
@@ -315,14 +358,208 @@ function buildText(d, parent) {
   };
 }
 
+// ---------- comic lettering: caption boxes, speech balloons, sound effects, focus lines ----------
+let BOXBOTTOM = 0, PANEL_G = 0;  // per frame: lowest edge of the caption box on screen, panel gutter width
+function wrapText(n, text, maxW) {  // greedy line breaks by measured width (needs the text laid out: runs in fit())
+  const lines = [];
+  let cur = "";
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    const t = cur ? cur + " " + w : w;
+    n.textContent = t;
+    if (cur && n.getComputedTextLength() > maxW) { lines.push(cur); cur = w; } else cur = t;
+  }
+  if (cur) lines.push(cur);
+  n.textContent = "";
+  return lines;
+}
+function letter(n, lines, lh, anchorX = 0) {  // one tspan per line, the block centred on y=0
+  return lines.map((ln, k) => { const t = el("tspan", { x: anchorX, dy: k ? lh : -((lines.length - 1) * lh) / 2 }, n); t.textContent = ln; return t; });
+}
+const lettering = () => Math.min(1, (W / 1920) * 1.3);  // Shorts letter a little larger than a plain scale-down
+function buildBox(d, parent) {  // narration: a yellow caption box in the panel's top-left corner
+  const size = TEXT_STYLES.box.size * lettering(), lh = size * 1.2, pad = 18;
+  const g = el("g", {}, parent);
+  const rect = el("rect", { fill: "#F6E27F", stroke: "#111111", "stroke-width": 4 }, g);
+  const n = el("text", { "font-family": LETTER, "font-weight": 700, "font-size": size, fill: "#141414", "dominant-baseline": "central", "letter-spacing": 1 }, g);
+  let bw = 0, bh = 0;
+  return {
+    g, box: true, fit() {
+      const spans = letter(n, wrapText(n, d.text.toUpperCase(), Math.min(TEXT_STYLES.box.max, W * 0.62)), lh, pad);
+      bw = Math.max(...spans.map(t => t.getComputedTextLength())) + 2 * pad;
+      bh = spans.length * lh + 2 * pad - 6;
+      for (const [a, v] of [["x", 0], ["y", -bh / 2], ["width", bw], ["height", bh]]) rect.setAttribute(a, v);
+    },
+    render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline");
+      const x = PANEL_G + 30, y = PANEL_G + 28 + bh / 2;
+      g.setAttribute("transform", `translate(${x} ${y})`);
+      g.setAttribute("opacity", (clamp01((f - d.enter_frame + 1) / 5) * life.pOut).toFixed(3));
+      BOXBOTTOM = Math.max(BOXBOTTOM, y + bh / 2);
+    },
+  };
+}
+function ellipsePts(rx, ry, n, jag, seed) {  // points round an ellipse; jag > 0 alternates in and out (bursts)
+  const r = rng(seed), pts = [];
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * 2 * Math.PI, m = jag ? (k % 2 ? 1 - jag * (0.7 + 0.6 * r()) : 1 + 0.08 * r()) : 1;
+    pts.push([rx * m * Math.cos(a), ry * m * Math.sin(a)]);
+  }
+  return pts;
+}
+function buildBalloon(d, parent, sc) {  // a character's line: balloon over (or beside) the speaker, tail to the mouth
+  const kind = d.kind || "speech", size = TEXT_STYLES.balloon.size * lettering() * (kind === "shout" ? 1.1 : kind === "whisper" ? 0.9 : 1);
+  const lh = size * 1.16, fill = d.fill || "#FFFFFF", border = d.border || "#111111";
+  const g = el("g", {}, parent);
+  const attrs = { fill, stroke: border, "stroke-width": 4, "stroke-linejoin": "round" };
+  const tail = el("path", attrs, g);
+  const bubbles = kind === "thought" ? [0, 1].map(() => el("ellipse", attrs, g)) : [];
+  const body = el("path", { ...attrs, ...(kind === "whisper" ? { "stroke-dasharray": "12 9" } : {}) }, g);
+  const seam = el("path", { fill, stroke: "none" }, g);  // the tail's fill over the body outline where they join
+  const n = el("text", { "font-family": LETTER, "font-weight": 700, "font-size": size, fill: d.color || "#141414", "text-anchor": "middle", "dominant-baseline": "central", "letter-spacing": 1 }, g);
+  let ex = 0, ey = 0;
+  return {
+    g, fit() {
+      const spans = letter(n, wrapText(n, d.text.toUpperCase(), Math.min(TEXT_STYLES.balloon.max, W * 0.6)), lh);
+      const a = Math.max(...spans.map(t => t.getComputedTextLength())) / 2 + size * 0.35, b = (spans.length * lh) / 2 + size * 0.25;
+      ex = a * 1.22 + 14; ey = b * 1.32 + 12;
+      let path;
+      if (kind === "shout") { ex *= 1.18; ey *= 1.3; path = "M" + ellipsePts(ex, ey, 30, 0.16, hash(d.text)).map(p => p.map(v => v.toFixed(1)).join(" ")).join(" L") + " Z"; }
+      else if (kind === "thought") {  // a cloud: arcs bulging out between points on the ellipse
+        const p = ellipsePts(ex, ey, 14, 0, 1);
+        path = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}` + p.map((q, k) => { const o = p[(k + 1) % p.length], c = Math.hypot(o[0] - q[0], o[1] - q[1]); return ` A${(c * 0.58).toFixed(1)} ${(c * 0.58).toFixed(1)} 0 0 1 ${o[0].toFixed(1)} ${o[1].toFixed(1)}`; }).join("") + " Z";
+      } else path = `M${-ex} 0 A${ex} ${ey} 0 1 1 ${ex} 0 A${ex} ${ey} 0 1 1 ${-ex} 0 Z`;
+      body.setAttribute("d", path);
+    },
+    render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline");
+      const a = sc.byId[d.speaker]?.at, G = PANEL_G + 24, top = Math.max(G, BOXBOTTOM + 16);
+      let hx = W / 2, hy = -H, hr = 0;  // the speaker's head on screen (unknown: above the frame)
+      if (a) { [hx, hy] = toScreen(a.x, a.y - (a.lying ? 30 : 138) * a.s); hr = 46 * a.s * CAM.zoom; }
+      const clampX = x => Math.min(W - G - ex, Math.max(G + ex, x));
+      let cx = clampX(hx), cy = hy - hr - 46 - ey;
+      if (cy - ey < top) {  // no room above the head: beside it, on the roomier side
+        const side = hx > W / 2 ? -1 : 1;
+        cx = clampX(hx + side * (hr + 36 + ex));
+        cy = Math.max(top + ey, Math.min(H * 0.58, hy - hr * 0.4));
+      }
+      // the tail points at the mouth; a speaker outside the panel gets a tail toward that edge
+      const mx = Math.min(W - G, Math.max(G, hx)) - cx, my = Math.min(H - G, Math.max(G, hy + hr * 0.5)) - cy;
+      const th = Math.atan2(my / ey, mx / ex), bx = ex * Math.cos(th), by = ey * Math.sin(th);
+      const dist = Math.hypot(mx - bx, my - by), ux = (mx - bx) / (dist || 1), uy = (my - by) / (dist || 1);
+      const len = Math.min(120, Math.max(0, dist - hr * 0.5)), w = 15, px = -uy, py = ux;
+      const show_ = len > 14;
+      tail.setAttribute("display", show_ && kind !== "thought" ? "inline" : "none");
+      seam.setAttribute("display", show_ && kind !== "thought" ? "inline" : "none");
+      bubbles.forEach((e, k) => { e.setAttribute("display", show_ ? "inline" : "none"); const t = len * (0.35 + 0.45 * k), r = 13 - 5 * k; for (const [q, v] of [["cx", bx + ux * t], ["cy", by + uy * t], ["rx", r * 1.3], ["ry", r]]) e.setAttribute(q, v.toFixed(1)); });
+      if (show_) {
+        const B = [bx - ux * 10, by - uy * 10], T = [bx + ux * len, by + uy * len];
+        tail.setAttribute("d", `M${(B[0] + px * w).toFixed(1)} ${(B[1] + py * w).toFixed(1)} L${T[0].toFixed(1)} ${T[1].toFixed(1)} L${(B[0] - px * w).toFixed(1)} ${(B[1] - py * w).toFixed(1)} Z`);
+        const B2 = [bx - ux * 12, by - uy * 12], T2 = [bx + ux * 14, by + uy * 14];
+        seam.setAttribute("d", `M${(B2[0] + px * (w - 5)).toFixed(1)} ${(B2[1] + py * (w - 5)).toFixed(1)} L${T2[0].toFixed(1)} ${T2[1].toFixed(1)} L${(B2[0] - px * (w - 5)).toFixed(1)} ${(B2[1] - py * (w - 5)).toFixed(1)} Z`);
+      }
+      const p = clamp01((f - d.enter_frame + 1) / 6), k = 0.6 + 0.4 * EASE.easeOutBack(p);
+      g.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${k.toFixed(3)})`);
+      g.setAttribute("opacity", (clamp01(p * 2) * life.pOut).toFixed(3));
+    },
+  };
+}
+function buildSfx(d, parent, sc) {  // a sound effect: big tilted letters on a jagged burst beside the actor
+  const size = TEXT_STYLES.sfx.size * lettering(), g = el("g", {}, parent);
+  const burst = el("path", { fill: TH.accent, stroke: "#111111", "stroke-width": 6, "stroke-linejoin": "round" }, g);
+  const n = el("text", { "font-family": BANG, "font-size": size, fill: "#FFE14D", stroke: "#111111", "stroke-width": size / 9, "paint-order": "stroke", "stroke-linejoin": "round", "text-anchor": "middle", "dominant-baseline": "central", "letter-spacing": 3 }, g);
+  n.textContent = d.text.toUpperCase();
+  const tilt = (hash(d.text + d.enter_frame) % 2 ? 1 : -1) * (5 + (hash(d.text) % 7));
+  return {
+    g, fit() {
+      const bb = n.getBBox();
+      burst.setAttribute("d", "M" + ellipsePts(bb.width * 0.66 + 30, bb.height * 0.95 + 20, 26, 0.3, hash(d.text) + 5).map(p => p.map(v => v.toFixed(1)).join(" ")).join(" L") + " Z");
+    },
+    render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline");
+      const a = sc.byId[d.speaker]?.at;
+      let x = W * 0.64, y = H * 0.3;
+      if (a) { const [hx, hy] = toScreen(a.x, a.y - 150 * a.s); x = hx + (hx > W / 2 ? -1 : 1) * W * 0.16; y = hy - 40; }
+      x = Math.min(W * 0.8, Math.max(W * 0.2, x)); y = Math.min(H * 0.6, Math.max(H * 0.2, y));
+      const p = clamp01((f - d.enter_frame + 1) / 7), k = Math.max(0.05, EASE.easeOutBack(p)) * (1 + 0.03 * Math.sin(f * 1.3));
+      g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt}) scale(${k.toFixed(3)})`);
+      g.setAttribute("opacity", life.pOut.toFixed(3));
+    },
+  };
+}
+function buildFocus(d, parent) {  // comic focus lines: dark wedges from the panel edges toward the subject, flickering
+  const g = el("g", {}, parent), R = Math.hypot(W, H);
+  const sets = [0, 1].map(k => {
+    const r = rng(31 + k), p = [];
+    for (let i = 0; i < 70; i++) {
+      const a = r() * 2 * Math.PI, w = 0.004 + r() * 0.012, r0 = Math.min(W, H) * (0.38 + r() * 0.16);
+      const pt = (rad, ang) => `${(W / 2 + rad * Math.cos(ang)).toFixed(0)} ${(H / 2 + rad * Math.sin(ang)).toFixed(0)}`;
+      p.push(`M${pt(r0, a)} L${pt(R, a - w)} L${pt(R, a + w)} Z`);
+    }
+    return el("path", { d: p.join(" "), fill: "#111111" }, g);
+  });
+  return {
+    g, fit() {}, render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline");
+      const k = Math.floor(f / 3) % 2;
+      sets[0].setAttribute("display", k ? "none" : "inline"); sets[1].setAttribute("display", k ? "inline" : "none");
+      g.setAttribute("opacity", (0.7 * Math.min(life.pIn, life.pOut)).toFixed(3));
+    },
+  };
+}
+
+// ---------- style textures (drawn once into canvases at init; deterministic) ----------
+function canvasUrl(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); return c.toDataURL("image/png"); }
+function blobs(x, w, h, r, n, rad, dark, light) {
+  for (let i = 0; i < n; i++) {
+    const cx = r() * w, cy = r() * h, rr = rad[0] + r() * rad[1], gr = x.createRadialGradient(cx, cy, 0, cx, cy, rr);
+    gr.addColorStop(0, r() < 0.55 ? dark : light); gr.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = gr; x.fillRect(cx - rr, cy - rr, 2 * rr, 2 * rr);
+  }
+}
+const paperUrl = () => canvasUrl(W, H, (x, w, h) => {  // rice paper: warm ground, soft mottling, short fibres
+  const r = rng(41);
+  x.fillStyle = "#f4ecdc"; x.fillRect(0, 0, w, h);
+  blobs(x, w, h, r, 80, [80, 260], "rgba(150,128,96,0.08)", "rgba(255,252,244,0.12)");
+  x.lineCap = "round";
+  for (let i = 0; i < 2800; i++) {
+    const px = r() * w, py = r() * h, a = r() * Math.PI, l = 3 + r() * 16;
+    x.strokeStyle = `rgba(120,100,70,${(0.05 + r() * 0.1).toFixed(3)})`; x.lineWidth = 0.5 + r() * 0.8;
+    x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + l * 0.5 * Math.cos(a + 0.4), py + l * 0.5 * Math.sin(a + 0.4), px + l * Math.cos(a), py + l * Math.sin(a)); x.stroke();
+  }
+});
+const grainUrl = () => canvasUrl(256, 256, (x, w, h) => {  // film grain tile
+  const r = rng(43), img = x.createImageData(w, h);
+  for (let i = 0; i < w * h; i++) { const v = 128 + (r() - 0.5) * 140; img.data.set([v, v, v, 255], i * 4); }
+  x.putImageData(img, 0, 0);
+});
+const gouacheUrl = () => canvasUrl(1200, 540, (x, w, h) => {  // painted backgrounds: soft blotches and brush strokes
+  const r = rng(47);
+  blobs(x, w, h, r, 120, [30, 140], "rgba(40,24,10,0.16)", "rgba(255,248,228,0.2)");
+  x.lineCap = "round";
+  for (let i = 0; i < 520; i++) {
+    const px = r() * w, py = r() * h, a = (r() - 0.5) * 0.6, l = 20 + r() * 60;
+    x.strokeStyle = r() < 0.5 ? "rgba(40,24,10,0.07)" : "rgba(255,248,228,0.09)"; x.lineWidth = 4 + r() * 10;
+    x.beginPath(); x.moveTo(px, py); x.lineTo(px + l * Math.cos(a), py + l * Math.sin(a)); x.stroke();
+  }
+});
+
 // ---------- sky and full-frame effects (screen space, driven only by frame number) ----------
+const skyOf = name => (TH.skies || SKIES)[name];
 function buildSky(name, parent) {
-  const sk = SKIES[name], g = el("g", { display: "none" }, parent);
+  const sk = skyOf(name), g = el("g", { display: "none" }, parent);
   const grad = el("linearGradient", { id: `sky_${name}`, x1: 0, y1: 0, x2: 0, y2: 1 }, el("defs", {}, g));
   el("stop", { offset: 0, "stop-color": sk.top }, grad); el("stop", { offset: 1, "stop-color": sk.bottom }, grad);
   el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: `url(#sky_${name})` }, g);
   if (sk.stars) { const r = rng(7); for (let i = 0; i < 90; i++) el("circle", { cx: -240 + r() * 2400, cy: r() * 620, r: 1 + r() * 2.2, fill: "#f6efd2", opacity: 0.5 + r() * 0.5 }, g); }
-  if (sk.orb) { const [x, y, rad, c] = sk.orb; el("circle", { cx: x, cy: y, r: rad * 1.8, fill: c, opacity: 0.25 }, g); el("circle", { cx: x, cy: y, r: rad, fill: c }, g); }
+  if (sk.orb && !(TH.sun && name !== "night")) { const [x, y, rad, c] = sk.orb; el("circle", { cx: x, cy: y, r: rad * 1.8, fill: c, opacity: 0.25 }, g); el("circle", { cx: x, cy: y, r: rad, fill: c }, g); }
   if (name === "storm") { const r = rng(3); for (let i = 0; i < 6; i++) el("ellipse", { cx: -240 + r() * 2400, cy: 80 + r() * 260, rx: 260 + r() * 200, ry: 60 + r() * 40, fill: "#5a6472", opacity: 0.8 }, g); }
   return g;
 }
@@ -375,19 +612,52 @@ const FX_BUILDERS = {
 
 // ---------- stage ----------
 let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, LOOK = [], current = -1;
+let SUN = null, PANEL = null;  // ink: the vermilion sun over the grade; comic: the panel border and gutters
 async function init() {
   const video = PARAMS.get("video");
   if (!video || !/^[a-z0-9-]+$/.test(video)) throw new Error("open stage.html?video=<video-id>");
   M = JSON.parse(await getText(`../videos/${video}/manifest.json`));
-  if (M.lipsync) CUES = JSON.parse(await getText("../" + M.lipsync)).mouthCues;
-  W = M.width; H = M.height; TH = THEMES[M.theme || "war"];
+  W = M.width; H = M.height; TH = THEMES[M.theme];
+  if (!TH) throw new Error(`unknown theme ${M.theme}`);
   const stage = document.getElementById("stage");
   for (const [a, v] of [["width", W], ["height", H], ["viewBox", `0 0 ${W} ${H}`]]) stage.setAttribute(a, v);
   for (const n of [document.documentElement, document.body]) { n.style.width = `${W}px`; n.style.height = `${H}px`; }
-  document.getElementById("base").setAttribute("width", W); document.getElementById("base").setAttribute("height", H);
+  const base = document.getElementById("base");
+  base.setAttribute("width", W); base.setAttribute("height", H); base.setAttribute("fill", TH.base || "#12151C");
+  stage.classList.add(TH.style);
   const defs = el("defs", {}, stage);
-  // cut-paper depth: everything in the world layer casts a soft shadow onto the scenery behind it
+  // how each style inks the figures (the filter goes on each scene's world group):
+  // paper  cut-paper depth: a soft shadow onto the scenery behind
   el("feDropShadow", { dx: 0, dy: 4, stdDeviation: 2.5, "flood-color": "#000", "flood-opacity": 0.3 }, el("filter", { id: "paper", x: "-10%", y: "-10%", width: "120%", height: "130%" }, defs));
+  // cel    one hard-edged shadow tone on the side away from the light (upper left) and a thin highlight on the lit side
+  const cel = el("filter", { id: "cel", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
+  el("feOffset", { in: "SourceAlpha", dx: -6, dy: -3, result: "o1" }, cel);
+  el("feComposite", { in: "SourceAlpha", in2: "o1", operator: "out", result: "rim" }, cel);
+  el("feFlood", { "flood-color": "#2a1405", "flood-opacity": 0.3, result: "c1" }, cel);
+  el("feComposite", { in: "c1", in2: "rim", operator: "in", result: "shade" }, cel);
+  el("feOffset", { in: "SourceAlpha", dx: 3, dy: 3, result: "o2" }, cel);
+  el("feComposite", { in: "SourceAlpha", in2: "o2", operator: "out", result: "lit" }, cel);
+  el("feFlood", { "flood-color": "#fff6dc", "flood-opacity": 0.22, result: "c2" }, cel);
+  el("feComposite", { in: "c2", in2: "lit", operator: "in", result: "hi" }, cel);
+  const m1 = el("feMerge", {}, cel); for (const n of ["SourceGraphic", "shade", "hi"]) el("feMergeNode", { in: n }, m1);
+  // inks   comic inking: a heavy black contour round every figure, and a spot-black shadow edge
+  const inks = el("filter", { id: "inks", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
+  el("feMorphology", { in: "SourceAlpha", operator: "dilate", radius: 2.2, result: "fat" }, inks);
+  el("feFlood", { "flood-color": "#0b0b0d", result: "k" }, inks);
+  el("feComposite", { in: "k", in2: "fat", operator: "in", result: "line" }, inks);
+  el("feOffset", { in: "SourceAlpha", dx: -7, dy: -4, result: "o3" }, inks);
+  el("feComposite", { in: "SourceAlpha", in2: "o3", operator: "out", result: "rim3" }, inks);
+  el("feFlood", { "flood-color": "#0b0b0d", "flood-opacity": 0.42, result: "k2" }, inks);
+  el("feComposite", { in: "k2", in2: "rim3", operator: "in", result: "spot" }, inks);
+  const m2 = el("feMerge", {}, inks); for (const n of ["line", "SourceGraphic", "spot"]) el("feMergeNode", { in: n }, m2);
+  if (TH.halftone) {  // printed comic: a Ben-Day dot screen, strongest toward the panel edges
+    const pat = el("pattern", { id: "dots", width: 11, height: 11, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("circle", { cx: 5.5, cy: 5.5, r: 2.4, fill: "#141414" }, pat);
+    const hm = el("radialGradient", { id: "dotfade", cx: 0.5, cy: 0.45, r: 0.75 }, defs);
+    el("stop", { offset: 0.35, "stop-color": "#fff", "stop-opacity": 0 }, hm); el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 1 }, hm);
+    el("rect", { width: W, height: H, fill: "url(#dotfade)" }, el("mask", { id: "dotmask", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs));
+  }
+  if (TH.grain) el("image", { href: grainUrl(), width: 256, height: 256 }, el("pattern", { id: "grain", width: 256, height: 256, patternUnits: "userSpaceOnUse" }, defs));
   const vig = el("radialGradient", { id: "vignette", cx: 0.5, cy: 0.5, r: 0.75 }, defs);
   el("stop", { offset: 0.55, "stop-color": TH.vignette[0], "stop-opacity": 0 }, vig);
   el("stop", { offset: 1, "stop-color": TH.vignette[0], "stop-opacity": TH.vignette[1] }, vig);
@@ -395,23 +665,36 @@ async function init() {
   const sets = [...new Set(M.scenes.map(s => s.background))];
   for (const [name, k] of PARALLAX) {
     if (name === "bg_near") HAZE = el("rect", { width: W, height: H, opacity: 0 }, world);  // depth: air between backdrop and actors
-    const g = el("g", {}, world);
+    const g = el("g", TH.layerAlpha ? { opacity: TH.layerAlpha[LAYERS.length] } : {}, world);  // ink: distance fades into the paper
     LAYERS.push({ g, k });
     if (name === "bg_far") for (const sky of new Set(M.scenes.map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
     for (const set of sets) {
-      const holder = el("g", { display: "none" }, g);
+      const holder = el("g", { display: "none", class: "bgset" }, g);
       const svg = await loadSvg(`backgrounds/${set}/${name}.svg`);
       for (const [a, v] of [["x", -240], ["y", 0], ["width", 2400], ["height", 1080]]) svg.setAttribute(a, v);
       holder.append(svg);
       (BG[set] ||= []).push(holder);
     }
+    if (TH.gouache && name !== "bg_near") el("image", { href: gouacheUrl(), x: -240, y: 0, width: 2400, height: 1080, preserveAspectRatio: "none", class: "blend-soft-light", opacity: 0.6 }, g);  // cel: painted, not inked
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
   TINT = el("rect", { width: W, height: H, opacity: 0 }, stage);  // light/mood wash over the world, under fx and text
   el("rect", { width: W, height: H, fill: "url(#vignette)" }, stage);
   const fxLayer = el("g", {}, stage);
   for (const [color, alpha, mode] of TH.grade) el("rect", { width: W, height: H, fill: color, opacity: alpha, class: `blend-${mode}` }, stage);
+  if (TH.sun) {  // ink: a vermilion sun painted over the wash (after the grade, so it keeps its colour), riding the far layer
+    SUN = el("g", { class: "blend-multiply" }, stage);
+    for (const [name, sk] of Object.entries(TH.skies)) if (name !== "night" && sk.orb) { const [x, y, r, c] = sk.orb; el("circle", { cx: x, cy: y, r, fill: c, opacity: 0.88, "data-sky": name }, SUN); }
+  }
+  if (TH.paper) el("image", { href: paperUrl(), width: W, height: H, preserveAspectRatio: "none", class: "blend-multiply" }, stage);  // the sheet it is all painted on
   const look = el("g", {}, stage);  // film texture of the theme (screen space, frame-driven)
+  if (TH.halftone) el("rect", { width: W, height: H, fill: "url(#dots)", mask: "url(#dotmask)", opacity: 0.22, class: "blend-multiply" }, look);
+  if (TH.grain) {  // 35 mm grain, a new patch of it every frame
+    const gr = el("rect", { width: W, height: H, fill: "url(#grain)", opacity: TH.grain, class: "blend-overlay" }, look);
+    const pat = defs.querySelector("#grain");
+    LOOK.push(f => pat.setAttribute("patternTransform", `translate(${(rand(f, 5) * 256).toFixed(0)} ${(rand(f, 6) * 256).toFixed(0)})`));
+    void gr;
+  }
   if (TH.film) {  // old film: exposure flicker, dust specks, the odd scratch
     const flick = el("rect", { width: W, height: H, fill: "#000" }, look);
     const specks = [...Array(7)].map(() => el("circle", { fill: "#111" }, look));
@@ -429,25 +712,29 @@ async function init() {
   DIPR = el("rect", { width: W, height: H, fill: TH.dip, opacity: 0 }, stage);  // chapter change: dip through the theme colour
   if (TH.letterbox && W > H) {  // cinema bars on long videos; captions sit just above the lower one
     const bar = Math.round(H * 0.06);
-    el("rect", { width: W, height: bar, fill: "#000" }, stage); el("rect", { y: H - bar, width: W, height: bar, fill: "#000" }, stage);
+    el("rect", { width: W, height: bar, fill: TH.bars || "#000" }, stage); el("rect", { y: H - bar, width: W, height: bar, fill: TH.bars || "#000" }, stage);
+  }
+  if (TH.panel) {  // comic: the frame is a panel on a page - paper gutters round it, a heavy border
+    const pg = el("g", {}, stage);
+    PANEL = { gutter: el("path", { fill: "#F3EEE2", "fill-rule": "evenodd" }, pg), border: el("path", { fill: "none", stroke: "#111111", "stroke-width": 7, "stroke-linejoin": "miter" }, pg) };
   }
   const overlay = el("g", {}, stage);
   for (const s of M.scenes) {
-    const sc = { d: s, world: el("g", { filter: "url(#paper)" }, near), fx: el("g", {}, fxLayer), overlay: el("g", {}, overlay), actors: [], texts: [], fxs: [] };
-    // world draw order: explicit z (adapter: by y, farther first); default keeps props < extras < cast
-    const isExtra = c => c.asset.includes("silhouette");
+    const sc = { d: s, world: el("g", TH.filter ? { filter: `url(#${TH.filter})` } : {}, near), fx: el("g", {}, fxLayer), overlay: el("g", {}, overlay), actors: [], texts: [], fxs: [], byId: {} };
+    // world draw order: explicit z (adapter: by y, farther first); default keeps props behind the cast
     const items = [
-      ...s.props.filter(p => !OVERLAY_PROPS.has(p.asset)).map(d => ({ d, z: d.z ?? 0, prop: true })),
-      ...s.characters.map(d => ({ d, z: d.z ?? (isExtra(d) ? 1 : 2), prop: false })),
+      ...s.props.map(d => ({ d, z: d.z ?? 0, prop: true })),
+      ...s.characters.map(d => ({ d, z: d.z ?? 2, prop: false })),
     ].sort((a, b) => a.z - b.z);
-    for (const it of items) sc.actors.push(it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s));
-    for (const p of s.props.filter(p => OVERLAY_PROPS.has(p.asset))) sc.actors.push(await buildProp(p, sc.overlay));
+    for (const it of items) { const a = it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s); sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a; }
     for (const name of s.fx || []) sc.fxs.push(FX_BUILDERS[name](el("g", {}, sc.fx)));
-    for (const t of s.text) sc.texts.push(buildText(t, sc.overlay));
+    for (const t of s.text) sc.texts.push(buildText(t, sc.overlay, sc));
+    sc.texts.sort((a, b) => (b.box ? 1 : 0) - (a.box ? 1 : 0));  // caption boxes first: balloons keep clear of them
     SCENES.push(sc);
   }
   await document.fonts.load(`${TH.weight} 60px ${TH.display.split(",")[0]}`);
   await document.fonts.load("700 46px 'Inter'");  // web fonts load on first use: before measuring
+  if (TH.style === "comic") { await document.fonts.load("700 36px 'Comic Neue'"); await document.fonts.load("130px 'Bangers'"); }
   await document.fonts.ready;
   for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.fx); hide(sc.overlay); }
 }
@@ -461,7 +748,8 @@ function renderFrame(frameNumber, fps = 30) {
     SCENES.forEach((o, j) => { for (const k of ["world", "fx", "overlay"]) o[k].setAttribute("display", j === i ? "inline" : "none"); });
     for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === s.background ? "inline" : "none"));
     for (const [name, g] of Object.entries(SKY)) g.setAttribute("display", name === s.sky ? "inline" : "none");
-    const [color, alpha] = s.sky ? SKIES[s.sky].tint : ["#000", 0];
+    const [color, alpha] = s.sky ? skyOf(s.sky).tint : ["#000", 0];
+    if (SUN) for (const c of SUN.children) c.setAttribute("display", c.getAttribute("data-sky") === s.sky ? "inline" : "none");
     TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);
     current = i;
   }
@@ -478,13 +766,26 @@ function renderFrame(frameNumber, fps = 30) {
     cam.x += TH.handheld * (0.6 * Math.sin(f * 0.031 + 1.3) + 0.4 * Math.sin(f * 0.077)) / cam.zoom;
     cam.y += TH.handheld * (0.6 * Math.sin(f * 0.023 + 0.4) + 0.4 * Math.sin(f * 0.061 + 2.1)) / cam.zoom;
   }
-  // the paper drop shadow is drawn at zoom scale over the whole cast: past 2x it costs seconds a frame and is not
+  // the figure filter is drawn at zoom scale over the whole cast: past 2x it costs seconds a frame and is not
   // visible in a close-up anyway, so close shots go without it
-  const paper = cam.zoom > 2 ? "none" : "url(#paper)";
-  if (sc.world.getAttribute("filter") !== paper) sc.world.setAttribute("filter", paper);
-  HAZE.setAttribute("fill", s.sky ? SKIES[s.sky].bottom : TH.dip);
+  if (TH.filter) {
+    const ink = cam.zoom > 2 ? "none" : `url(#${TH.filter})`;
+    if (sc.world.getAttribute("filter") !== ink) sc.world.setAttribute("filter", ink);
+  }
+  HAZE.setAttribute("fill", s.sky ? skyOf(s.sky).bottom : TH.dip);
   HAZE.setAttribute("opacity", sh.focus ? 0.32 : 0);
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
+  if (SUN) SUN.setAttribute("transform", LAYERS[0].g.getAttribute("transform"));
+  CAM = cam; BOXBOTTOM = 0;
+  if (PANEL) {  // each new shot lands as a new panel: the gutter closes in over 7 frames; some panels cut on a slant
+    const g0 = Math.round(20 * Math.min(W, H) / 1080), p = EASE.easeOutCubic(clamp01((f - sh.start_frame) / 7));
+    const gg = lerp(g0 * 3.5, g0, p), v = sh.shot === "establishing" ? 0 : hash(`${s.id}:${k}`) % 4, sl = 0.04 * W;
+    PANEL_G = gg;
+    const pts = [[gg + (v === 1 ? sl : 0), gg], [W - gg, gg], [W - gg - (v === 2 ? sl : 0), H - gg], [gg, H - gg]];
+    const poly = `M${pts.map(q => q.map(n => n.toFixed(1)).join(" ")).join(" L")} Z`;
+    PANEL.gutter.setAttribute("d", `M0 0 H${W} V${H} H0 Z ${poly}`);
+    PANEL.border.setAttribute("d", poly);
+  }
   for (const a of sc.actors) a.render(s, f, t);
   for (const fx of sc.fxs) fx((f - s.start_frame) / M.fps);
   for (const a of sc.texts) a.render(s, f, t);

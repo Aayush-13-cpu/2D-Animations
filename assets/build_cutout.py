@@ -88,6 +88,53 @@ PEOPLE = {
     "werner": ("#5a4030", "#4a3426", "#c9a640", "#c98a5e", "short"),  # Romani healer: brown coat, dark beard
     "mephisto": ("#1a0f12", "#8a1a1e", "#c0282c", "#c4302c", "long"),  # red skin, black and crimson, high collar
     "strange": ("#24357a", "#1d2a62", "#b8242c", "#f0c8a0", "short"),  # blue tunic, red cloak, the gold amulet
+    # the new gospel stories (Luke 10, 19; Mark 4; John 11)
+    "priest": ("#f2efe8", "#d8d2c4", "#2f6fc0", "#e0ac7e", "long"),  # temple priest: white linen, blue sash, turban with a gold plate
+    "levite": ("#b89a6a", "#9a7e50", "#3a62a0", "#d29a6e", "long"),  # temple Levite: tan robe banded in blue, small cap
+    "samaritan": ("#2f8a7a", "#236a5e", "#e8a33a", "#c98a5e", "long"),  # Samaritan trader: teal robe, striped orange head cloth
+    "robber": ("#4a3e32", "#352c24", "#1e1e22", "#c98a5e", "short"),  # bandit of the Jericho road: black head wrap, stubble, scar
+    "innkeeper": ("#a85a2a", "#86461f", "#f2e6c8", "#e0ac7e", "short"),  # innkeeper: bald with a fringe, moustache, white apron
+    "peter": ("#b0562e", "#8e4424", "#e8d8b0", "#c98a5e", "short"),  # Simon Peter: rust fisherman's tunic, curly greying hair and beard
+    "john": ("#c0504d", "#9e3e3c", "#f2d6a8", "#e8b88e", "long"),  # John: the youngest disciple, beardless, wavy hair
+    "zacchaeus": ("#7a2a6e", "#5e1f55", "#e0b040", "#e0ac7e", "long"),  # chief tax collector: rich purple, gold purse, balding
+    "martha": ("#b8613a", "#964d2c", "#f2e6c8", "#d29a6e", "long"),  # Martha of Bethany: orange robe, white head cloth, apron
+    "lazarus": ("#f2efe8", "#d8d2c4", "#e8dcc4", "#d8b090", "long"),  # Lazarus: grave linen wound in strips, dark hair
+    # zen parables
+    "professor": ("#3a3a4a", "#2c2c3a", "#8a8a9a", "#e8b88e", "long"),  # Meiji professor: dark kimono and hakama, round spectacles
+    "buddha": ("#d9822b", "#b86a1f", "#f4c542", "#d9a070", "long"),  # the Buddha: saffron robe, hair in curls and a topknot
+    "lion": ("#d9a040", "#b8862e", "#8a4a1f", "#e0b060", "short"),  # the young lion raised by sheep: golden coat, brown mane
+    "old_lion": ("#c09040", "#9a7430", "#d8d0c0", "#d8b070", "short"),  # the old lion: greying coat, white mane
+    # lore: Beowulf (Heorot, Denmark, 6th century)
+    "beowulf": ("#7a5a3a", "#9aa2aa", "#b22222", "#e8b88e", "short"),  # Geat hero: leather over mail, red cloak, blond braids
+    "grendel": ("#4a5a3a", "#3a4a2e", "#2a3020", "#7a8a5a", "short"),  # the fen-stalker: green-grey hide, heavy brow, claws
+    "hrothgar": ("#2f4a8a", "#243a6e", "#e0b040", "#e8c0a0", "long"),  # old Danish king: blue robe, gold circlet, white beard
+    "wealhtheow": ("#8a2a4a", "#6e203a", "#e0b040", "#f0c8a0", "long"),  # the queen: wine-red gown, gold circlet, blonde braids
+    "unferth": ("#4a4a3a", "#3a3a2e", "#8a6a3a", "#e0ac7e", "short"),  # Hrothgar's sneering spokesman: dark hair, thin moustache
+    "grendel_mother": ("#2e4a4a", "#22383a", "#1a2a2a", "#5a7a72", "long"),  # the mere-wife: dark teal, weed hair, claws
+    "thane": ("#6b5a45", "#9aa2aa", "#4a3a2e", "#e0ac7e", "short"),  # a Danish warrior: conical helmet, brown beard
+    # lore: the sword in the stone (Malory, Le Morte d'Arthur)
+    "arthur": ("#3a5a9a", "#2e4a80", "#e0b040", "#f0c8a0", "short"),  # young Arthur: blue squire's tunic, fair hair
+    "merlin": ("#3a2a6e", "#2e2058", "#c0c4cc", "#e6b48a", "long"),  # Merlin: purple starred robe, pointed hat, long white beard
+    "kay": ("#8a2a2a", "#9aa2aa", "#e0b040", "#e8b88e", "short"),  # Sir Kay: red surcoat over mail, dark hair, moustache
+    "ector": ("#4a6a3a", "#3a5a2e", "#c9a640", "#e6b48a", "long"),  # Sir Ector: green robe, grey hair and beard
+    "knight": ("#e8e4da", "#9aa2aa", "#b22222", "#e8b88e", "short"),  # a knight: white surcoat with a red cross, steel helm
+    "lady_lake": ("#7ab8de", "#5a9ac0", "#f2efe8", "#f0dcc8", "long"),  # the Lady of the Lake: pale blue, long silver hair
+    # lore: Perseus and Medusa
+    "perseus": ("#f2efe8", "#c98a4a", "#b22222", "#d9a070", "short"),  # white chiton, bronze arms, red cloak, winged cap
+    "medusa": ("#4a7a4a", "#3a6a3a", "#c9a640", "#8ab07a", "long"),  # the gorgon: green skin, hair of snakes
+    "athena": ("#f2efe8", "#d8d2c4", "#c9a640", "#f0c8a0", "long"),  # Athena: white peplos, crested bronze helmet
+    "polydectes": ("#6e2a6e", "#561f56", "#e0b040", "#e0ac7e", "long"),  # king of Seriphos: purple, gold wreath, black beard
+    "danae": ("#d8a8b8", "#b88a9a", "#f2efe8", "#f0c8a0", "long"),  # Danae: rose dress, dark hair in a bun
+    "andromeda": ("#f2e6c8", "#d8ccae", "#c9a640", "#9a6a46", "long"),  # Aethiopian princess: cream, gold, dark curls
+    # lore: Theseus and the Minotaur
+    "theseus": ("#f2efe8", "#c98a4a", "#2f6fc0", "#e0ac7e", "short"),  # white chiton, blue cloak, headband
+    "minotaur": ("#5a3a2a", "#46301f", "#8a6a3a", "#7a5a3e", "short"),  # bull head on a man's body: horns, nose ring
+    "ariadne": ("#2f8a9a", "#236e7a", "#e0b040", "#f0c8a0", "long"),  # Cretan princess: teal dress, long auburn hair
+    "minos": ("#4a2a5a", "#3a2048", "#e0b040", "#d9a070", "long"),  # king of Crete: dark purple, horned gold crown
+    "aegeus": ("#3a6a8a", "#2e5670", "#f2efe8", "#e6b48a", "long"),  # king of Athens: sea-blue robe, white beard
+    # lore: the Pied Piper of Hamelin (1284)
+    "piper": ("#c8402c", "#e8c040", "#2f8a4a", "#f0c090", "short"),  # the pied piper: red and yellow motley, feathered cap
+    "lame_boy": ("#7a6a5a", "#5e5040", "#c9b89a", "#f0c090", "short"),  # the lame boy left behind: patched jacket, crutch
 }
 DOOMS = ("doom", "doombot", "doom_ultimate", "doom_1602", "doom_god", "doom_iron", "doom_2099", "doom_6160")
 DOOM_EYES = {"doombot": "#ff3b1f", "doom_ultimate": "#ff3b1f", "doom_god": "#ffe9a8", "doom_2099": "#7dff9a"}  # else pale steel
@@ -127,11 +174,19 @@ def face_groups(white: str = WHITE, ink: str = INK) -> str:
                   + pupil(-9, -137, 4, ink) + pupil(9, -137, 4, ink)),
         "happy": '<path d="M-22 -138 Q-12 -152 -2 -138" fill="none" stroke-width="3.4"/><path d="M2 -138 Q12 -152 22 -138" fill="none" stroke-width="3.4"/>',
         "closed": '<path d="M-22 -141 Q-12 -134 -2 -141" fill="none"/><path d="M2 -141 Q12 -134 22 -141" fill="none"/>',
+        # sad: lids droop at the outer corners, looking down; narrow: level half-closed lids (sly, scornful, resolved)
+        "sad": (f'<path d="M-24 -139 L-1 -149 Q1 -128 -12 -128 Q-25 -128 -24 -139 Z" fill="{white}"/>'
+                f'<path d="M24 -139 L1 -149 Q-1 -128 12 -128 Q25 -128 24 -139 Z" fill="{white}"/>'
+                + pupil(-11, -134, 4.2, ink) + pupil(11, -134, 4.2, ink)),
+        "narrow": (f'<path d="M-24 -142 L0 -142 Q0 -130 -12 -130 Q-24 -130 -24 -142 Z" fill="{white}"/>'
+                   f'<path d="M24 -142 L0 -142 Q0 -130 12 -130 Q24 -130 24 -142 Z" fill="{white}"/>'
+                   + pupil(-10, -136, 4, ink) + pupil(10, -136, 4, ink)),
     }
     brows = {
         "neutral": '<path d="M-22 -161 Q-12 -165 -4 -161" fill="none"/><path d="M4 -161 Q12 -165 22 -161" fill="none"/>',
         "angry": '<path d="M-23 -166 L-3 -157" fill="none"/><path d="M23 -166 L3 -157" fill="none"/>',
         "worried": '<path d="M-22 -158 L-4 -166" fill="none"/><path d="M22 -158 L4 -166" fill="none"/>',
+        "raised": '<path d="M-23 -165 Q-13 -176 -3 -168" fill="none"/><path d="M3 -168 Q13 -176 23 -165" fill="none"/>',
     }
     mouths = {  # Rhubarb shapes: A=MBP B=most consonants C=EH D=AA E=AO F=UW G=F/V H=L X=rest
         "A": '<path d="M-9 -114 L9 -114" fill="none"/>',
@@ -148,6 +203,10 @@ def face_groups(white: str = WHITE, ink: str = INK) -> str:
              f'<path d="M-5 -110 Q0 -117 5 -110 Z" fill="{PAL["tongue"]}" stroke="none"/>',
         "X": '<path d="M-8 -115 Q0 -110 8 -115" fill="none"/>',
         "S": f'<path d="M-13 -118 Q0 -116 13 -118 Q8 -105 0 -105 Q-8 -105 -13 -118 Z" fill="{PAL["mouth"]}"/>',  # smile (happy, at rest)
+        # resting mouths for emotions (stage.html picks them when the character is not speaking)
+        "frown": '<path d="M-9 -109 Q0 -117 9 -109" fill="none"/>',
+        "smirk": '<path d="M-8 -114 Q3 -112 11 -119" fill="none"/>',
+        "grit": f'<path d="M-11 -118 L11 -118 L10 -108 L-10 -108 Z" fill="{WHITE}"/><path d="M-10 -113 L10 -113 M-4 -118 L-4 -108 M4 -118 L4 -108" fill="none" stroke-width="1.4"/>',
     }
     out = [f'<g id="eyes_{k}"{"" if k == "neutral" else " display=\"none\""}>{v}</g>' for k, v in eyes.items()]
     out += [f'<g id="eyebrows_{k}" stroke-width="3.4"{"" if k == "neutral" else " display=\"none\""}>{v}</g>' for k, v in brows.items()]
@@ -159,8 +218,8 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     hair = HAIR["brown"] if kind in ("jesus", "shepherd") else HAIR["dark"]
     back, top, beard, held, waist, behind = [], [], "", "", "", ""  # behind: drawn first inside the torso (capes)
     front, hand_r, claws, wide, eyes, rest, pants = "", 8, False, 1.0, (WHITE, INK), None, shade
-    hooves, blush_off = False, kind in DOOMS or kind in ("golem", "jack", "ben", "johnny", "mephisto")
-    if kind in ("jesus", "master", "angel", "doom_god"):  # sunburst aureole behind the head
+    hooves, blush_off = False, kind in DOOMS or kind in ("golem", "jack", "ben", "johnny", "mephisto", "grendel", "grendel_mother", "medusa", "minotaur", "lion", "old_lion")
+    if kind in ("jesus", "master", "angel", "doom_god", "buddha"):  # sunburst aureole behind the head
         rays = "".join(f'<path d="M0 -138 L{70 * math.cos(a - .1):.1f} {-138 + 70 * math.sin(a - .1):.1f} '
                        f'L{70 * math.cos(a + .1):.1f} {-138 + 70 * math.sin(a + .1):.1f} Z"/>'
                        for a in (i * math.pi / 8 for i in range(16)))
@@ -416,6 +475,216 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         beard = f'<path d="M-38 -126 Q-36 -90 0 -82 Q36 -90 38 -126 Q20 -108 0 -108 Q-20 -108 -38 -126 Z" fill="{HAIR["grey"]}"/>'
         front = f'<path d="M-47 -156 Q0 -164 47 -156 L47 -132 Q0 -140 -47 -132 Z" fill="{acc}"/><path d="M44 -150 L58 -128 L50 -126 Z" fill="{acc}"/>'
         held = f'<path d="M39 -2 L39 -160" fill="none" stroke="{PAL["wood"]}" stroke-width="6"/>'
+    SH = lambda col: f'<path d="M-46 -146 Q-46 -186 0 -186 Q46 -186 46 -146 Q24 -164 0 -160 Q-24 -164 -46 -146 Z" fill="{col}"/>'
+    BEARD = lambda col, low=-76: f'<path d="M-40 -128 Q-38 {low - 8} 0 {low} Q38 {low - 8} 40 -128 Q22 -108 0 -108 Q-22 -108 -40 -128 Z" fill="{col}"/>'
+    LONG = lambda col: f'<path d="M-50 -150 Q-56 -198 0 -198 Q56 -198 50 -150 L56 -84 L-56 -84 Z" fill="{col}"/>'
+    CLOTH = lambda col, band: (f'<path d="M-50 -150 Q-48 -196 0 -196 Q48 -196 50 -150 Q24 -166 0 -164 Q-24 -166 -50 -150 Z" fill="{col}"/>'
+                               f'<path d="M-50 -158 Q0 -174 50 -158" fill="none" stroke="{band}" stroke-width="4"/>')
+    CIRCLET = lambda col: f'<path d="M-44 -160 Q0 -176 44 -160" fill="none" stroke="{col}" stroke-width="6"/>'
+    BLOND, AUBURN, SILVER = "#e0b850", "#9a4a24", "#d8dce4"
+    if kind == "priest":
+        top.append(f'<path d="M-46 -152 Q-50 -204 0 -206 Q50 -204 46 -152 Q24 -164 0 -164 Q-24 -164 -46 -152 Z" fill="{WHITE}"/>'
+                   f'<path d="M-46 -164 Q0 -150 46 -164 M-42 -184 Q0 -170 42 -184" fill="none" stroke="#d8d2c4" stroke-width="3"/>'
+                   f'<rect x="-12" y="-176" width="24" height="10" rx="2" fill="{PAL["gold"]}"/>')
+        beard = BEARD(HAIR["grey"], -70)
+        waist = f'<path d="M-34 -50 L34 -50 L34 -40 L-34 -40 Z" fill="{acc}"/><path d="M14 -40 L18 -8 M22 -40 L28 -10" stroke="{acc}" stroke-width="5"/>'
+    if kind == "levite":
+        top.append(f'<path d="M-44 -156 Q-40 -192 0 -192 Q40 -192 44 -156 Q0 -168 -44 -156 Z" fill="{WHITE}"/>')
+        beard = BEARD(HAIR["dark"], -80)
+        waist = f'<path d="M-36 -60 L36 -60 M-38 -48 L38 -48" stroke="{acc}" stroke-width="5"/>'
+    if kind == "samaritan":
+        top.append(CLOTH(acc, "#b0402c") + f'<path d="M-50 -166 Q0 -182 50 -166 M-48 -178 Q0 -194 48 -178" fill="none" stroke="#b0402c" stroke-width="3"/>')
+        back.append(f'<path d="M-52 -150 L-56 -96 L-40 -100 Z M52 -150 L56 -96 L40 -100 Z" fill="{acc}"/>')
+        beard = BEARD(HAIR["dark"], -90)
+        waist = f'<path d="M-36 -48 L36 -48" stroke="{acc}" stroke-width="7"/><circle cx="26" cy="-38" r="9" fill="#8a5a34"/>'
+    if kind == "robber":
+        top.append(f'<path d="M-48 -146 Q-48 -192 0 -192 Q48 -192 48 -146 Q24 -166 0 -164 Q-24 -166 -48 -146 Z" fill="{acc}"/>'
+                   f'<path d="M44 -160 L66 -140 L58 -136 L46 -150 Z" fill="{acc}"/><path d="M22 -152 L32 -128" stroke="#8a3a2a" stroke-width="2.4"/>')
+        beard = f'<path d="M-38 -126 Q-36 -102 0 -98 Q36 -102 38 -126 Q20 -110 0 -110 Q-20 -110 -38 -126 Z" fill="#4a3a30" opacity="0.75"/>'
+        held = f'<path d="M5 -40 L5 -120" stroke="#c8ccd2" stroke-width="5"/><path d="M-3 -44 L13 -44" stroke="{PAL["wood_dark"]}" stroke-width="6"/>'
+        waist = f'<path d="M-36 -40 L36 -40" stroke="#2a2018" stroke-width="6"/>'
+    if kind == "innkeeper":
+        top.append(f'<path d="M-46 -146 Q-48 -166 -40 -170 L-36 -150 Z M46 -146 Q48 -166 40 -170 L36 -150 Z" fill="{HAIR["dark"]}"/>')
+        beard = f'<path d="M-20 -122 Q0 -130 20 -122 L18 -114 Q0 -120 -18 -114 Z" fill="{HAIR["dark"]}"/>'
+        waist = f'<path d="M-26 -84 L26 -84 L32 -20 L-32 -20 Z" fill="{acc}"/><path d="M-30 -86 L30 -86" stroke="{acc}" stroke-width="4"/>'
+    if kind == "peter":
+        top.append(f'<path d="M-48 -146 Q-52 -190 0 -190 Q52 -190 48 -146 L40 -158 L30 -150 L18 -162 L4 -154 L-10 -164 L-24 -152 L-36 -162 Z" fill="#6a5a4a"/>')
+        beard = BEARD("#6a5a4a", -78)
+        waist = f'<path d="M-38 -40 L38 -40" stroke="{acc}" stroke-width="5"/><path d="M-10 -40 L-14 -18 M-4 -40 L-4 -20" stroke="{acc}" stroke-width="3"/>'
+    if kind == "john":
+        back.append(f'<path d="M-50 -150 Q-54 -192 0 -192 Q54 -192 50 -150 L52 -110 L-52 -110 Z" fill="{HAIR["brown"]}"/>')
+        top.append(f'<path d="M-46 -146 Q-44 -188 0 -188 Q44 -188 46 -146 Q30 -168 6 -162 Q-24 -172 -46 -146 Z" fill="{HAIR["brown"]}"/>')
+        waist = f'<path d="M-18 -100 L-6 -104 L30 -14 L18 -8 Z" fill="{acc}"/>'
+    if kind == "zacchaeus":
+        top.append(f'<path d="M-46 -146 Q-48 -168 -40 -174 L-34 -150 Z M46 -146 Q48 -168 40 -174 L34 -150 Z" fill="{HAIR["dark"]}"/>'
+                   f'<path d="M-44 -156 Q0 -168 44 -156" fill="none" stroke="{acc}" stroke-width="4"/>')
+        beard = f'<path d="M-22 -116 Q0 -88 22 -116 Q10 -108 0 -108 Q-10 -108 -22 -116 Z" fill="{HAIR["dark"]}"/>'
+        waist = f'<path d="M-34 -52 L34 -52" stroke="{acc}" stroke-width="6"/><path d="M14 -50 Q30 -50 30 -32 Q30 -20 14 -22 Q2 -24 4 -38 Z" fill="{acc}"/>'
+    if kind == "martha":
+        top.append(CLOTH(acc, "#c9a640"))
+        back.append(f'<path d="M-52 -150 L-56 -96 L-40 -100 Z M52 -150 L56 -96 L40 -100 Z" fill="{acc}"/>')
+        waist = f'<path d="M-24 -80 L24 -80 L30 -12 L-30 -12 Z" fill="#efe6d0"/>'
+    if kind == "lazarus":
+        top.append(SH(HAIR["dark"]))
+        beard = BEARD(HAIR["dark"], -88)
+        waist = "".join(f'<path d="M-34 {y} Q0 {y + 8} 34 {y - 6}" fill="none" stroke="#c9c0ae" stroke-width="2.4"/>' for y in range(-90, -10, 14))
+    if kind == "professor":
+        top.append(f'<path d="M-46 -146 Q-46 -188 0 -188 Q46 -188 46 -146 Q30 -174 -10 -172 Q-34 -168 -46 -146 Z" fill="{HAIR["dark"]}"/>')
+        front = (f'<g fill="none" stroke="{INK}" stroke-width="2.4"><circle cx="-18" cy="-140" r="13"/><circle cx="18" cy="-140" r="13"/>'
+                 f'<path d="M-5 -141 L5 -141 M-31 -142 L-44 -146 M31 -142 L44 -146"/></g>')
+        beard = f'<path d="M-18 -122 Q0 -128 18 -122 L16 -116 Q0 -120 -16 -116 Z" fill="{HAIR["dark"]}"/>'
+        waist = f'<path d="M-20 -100 L0 -76 L20 -100" fill="none" stroke="{acc}" stroke-width="5"/><path d="M-36 -50 L36 -50" stroke="#1e1e28" stroke-width="7"/>'
+    if kind == "buddha":
+        top.append("".join(f'<circle cx="{x}" cy="{y}" r="8" fill="#2a2a34"/>' for x, y in
+                           ((-36, -160), (-24, -172), (-10, -178), (6, -179), (20, -174), (34, -162), (-40, -148), (40, -150)))
+                   + f'<ellipse cx="0" cy="-188" rx="18" ry="14" fill="#2a2a34"/><circle cx="0" cy="-150" r="3" fill="{PAL["gold"]}"/>')
+        front = f'<path d="M-46 -140 Q-54 -126 -48 -106 L-44 -108 M46 -140 Q54 -126 48 -106 L44 -108" fill="{skin}" stroke-width="2"/>'
+        waist = f'<path d="M-30 -98 L36 -98 L44 -6 L20 -6 Z" fill="{darken(robe, 0.1)}"/><path d="M-30 -98 L40 -20" stroke="{acc}" stroke-width="3"/>'
+    if kind in ("lion", "old_lion"):  # an upright storybook lion: a ruff of mane round the face, round ears, a muzzle
+        mane = acc
+        back.append("".join(f'<circle cx="{58 * math.cos(a):.1f}" cy="{-138 + 54 * math.sin(a):.1f}" r="24" fill="{mane}"/>' for a in (i * math.pi / 7 for i in range(14))))
+        top.append(f'<circle cx="-34" cy="-170" r="11" fill="{skin}"/><circle cx="34" cy="-170" r="11" fill="{skin}"/>'
+                   f'<circle cx="-34" cy="-170" r="5" fill="{darken(skin, 0.3)}" stroke="none"/><circle cx="34" cy="-170" r="5" fill="{darken(skin, 0.3)}" stroke="none"/>')
+        front = (f'<ellipse cx="0" cy="-116" rx="20" ry="13" fill="{WHITE if kind == "old_lion" else "#f2dca8"}" stroke-width="2"/>'
+                 f'<path d="M-7 -126 L7 -126 L0 -118 Z" fill="#5a3020" stroke-width="2"/>')
+        waist = f'<path d="M-16 -98 L0 -82 L16 -98 Z" fill="{mane}"/>'
+        behind = f'<path d="M20 -40 Q70 -40 74 -90 Q76 -106 88 -104" fill="none" stroke="{robe}" stroke-width="8"/><circle cx="90" cy="-104" r="9" fill="{mane}"/>'
+    if kind == "beowulf":
+        back.append(f'<path d="M-50 -150 Q-56 -196 0 -196 Q56 -196 50 -150 L54 -100 L-54 -100 Z" fill="{BLOND}"/>')
+        top.append(SH(BLOND) + f'<path d="M-50 -132 L-54 -86 M50 -132 L54 -86" stroke="{darken(BLOND, 0.25)}" stroke-width="9"/>')
+        beard = BEARD(BLOND, -82)
+        behind = f'<path d="M-36 -100 L-60 -4 L60 -4 L36 -100 Z" fill="{acc}"/>'
+        waist = f'<path d="M-36 -44 L36 -44" stroke="#3a2a1e" stroke-width="8"/><rect x="-7" y="-50" width="14" height="12" fill="{PAL["gold"]}"/>'
+    if kind == "grendel":
+        top.append(f'<path d="M-42 -156 Q0 -176 42 -156 L40 -144 Q0 -160 -40 -144 Z" fill="{darken(skin, 0.25)}"/>'
+                   f'<path d="M-30 -176 L-36 -194 M-10 -180 L-12 -200 M12 -180 L14 -198 M30 -176 L38 -192" stroke="{darken(skin, 0.4)}" stroke-width="5"/>')
+        claws, wide, eyes = True, 1.14, ("#f0e070", "#3a0a0a")
+        rest = ('<path d="M-14 -112 Q0 -106 14 -112" fill="none"/><path d="M-9 -111 L-7 -102 L-5 -110 M5 -110 L7 -102 L9 -111" '
+                f'fill="{WHITE}" stroke-width="1.4"/>')
+        waist = f'<path d="M-40 -40 L40 -40 L34 -28 L-34 -28 Z" fill="{acc}"/>'
+    if kind == "hrothgar":
+        top.append(SH(HAIR["white"]) + CIRCLET(acc))
+        beard = BEARD(HAIR["white"], -60)
+        waist = f'<path d="M-30 -99 Q0 -80 30 -99 L32 -92 Q0 -70 -32 -92 Z" fill="#7a5a3a"/>'
+    if kind == "wealhtheow":
+        back.append(LONG(BLOND))
+        top.append(SH(BLOND) + CIRCLET(acc) + f'<path d="M-48 -130 L-52 -60 M48 -130 L52 -60" stroke="{darken(BLOND, 0.2)}" stroke-width="10"/>')
+        waist = f'<path d="M-30 -60 L30 -60" stroke="{acc}" stroke-width="5"/><circle cx="0" cy="-92" r="6" fill="{acc}"/>'
+    if kind == "unferth":
+        top.append(f'<path d="M-46 -146 Q-46 -190 0 -190 Q46 -190 46 -146 L40 -168 Q0 -178 -40 -168 Z" fill="{HAIR["dark"]}"/>')
+        beard = f'<path d="M-22 -120 Q-14 -126 0 -122 Q14 -126 22 -120 L26 -104 L18 -116 Q0 -116 -18 -116 L-26 -104 Z" fill="{HAIR["dark"]}"/>'
+        waist = f'<path d="M-36 -44 L36 -44" stroke="{acc}" stroke-width="6"/>'
+    if kind == "grendel_mother":
+        back.append(f'<path d="M-52 -150 Q-60 -200 0 -200 Q60 -200 52 -150 L60 -40 L44 -60 L40 -30 L24 -70 L-24 -70 L-40 -30 L-44 -60 L-60 -40 Z" fill="#1f3330"/>')
+        top.append(f'<path d="M-48 -146 Q-46 -192 0 -192 Q46 -192 48 -146 L36 -160 L24 -146 L10 -164 L-6 -148 L-20 -164 L-34 -148 Z" fill="#1f3330"/>')
+        claws, eyes = True, ("#d8f0a0", "#1a1a10")
+        rest = '<path d="M-14 -110 Q0 -116 14 -110" fill="none"/>'
+    if kind == "thane":
+        top.append(f'<path d="M-44 -150 Q-44 -206 0 -214 Q44 -206 44 -150 Z" fill="#9aa2aa"/><path d="M-46 -150 L46 -150" stroke="#6e767e" stroke-width="7"/>'
+                   f'<path d="M-4 -150 L4 -150 L3 -126 L-3 -126 Z" fill="#9aa2aa"/>')
+        beard = BEARD(HAIR["brown"], -80)
+        waist = f'<path d="M-36 -44 L36 -44" stroke="#3a2a1e" stroke-width="7"/>'
+        held = f'<path d="M5 -40 L5 -230" stroke="{PAL["wood_dark"]}" stroke-width="5"/><path d="M5 -230 L-3 -250 L5 -264 L13 -250 Z" fill="#c8ccd2"/>'
+    if kind == "arthur":
+        top.append(f'<path d="M-46 -146 Q-46 -190 0 -190 Q46 -190 46 -146 Q34 -170 8 -164 Q-22 -174 -46 -146 Z" fill="{BLOND}"/>')
+        waist = f'<path d="M-38 -44 L38 -44" stroke="#5a3a24" stroke-width="6"/><path d="M-30 -98 L30 -98" stroke="{acc}" stroke-width="4"/>'
+    if kind == "merlin":
+        top.append(f'<path d="M-52 -162 L0 -290 L56 -164 Q0 -176 -52 -162 Z" fill="{robe}"/><ellipse cx="0" cy="-163" rx="58" ry="10" fill="{robe}"/>'
+                   + "".join(f'<path d="{star_path(x, y, 7, 3, 5)}" fill="{acc}" stroke="none"/>' for x, y in ((-10, -200), (12, -232), (-2, -256))))
+        beard = BEARD(HAIR["white"], -40) + f'<path d="M-34 -132 Q-20 -138 0 -130 Q20 -138 34 -132" fill="none" stroke="{HAIR["white"]}" stroke-width="7"/>'
+        held = f'<path d="M5 -40 L5 -240" stroke="{PAL["wood"]}" stroke-width="7"/><circle cx="5" cy="-248" r="12" fill="#9fd8ff"/>'
+    if kind == "kay":
+        top.append(f'<path d="M-46 -146 Q-46 -190 0 -190 Q46 -190 46 -146 Q30 -174 0 -170 Q-30 -174 -46 -146 Z" fill="{HAIR["dark"]}"/>')
+        beard = f'<path d="M-22 -120 Q0 -128 22 -120 L20 -112 Q0 -118 -20 -112 Z" fill="{HAIR["dark"]}"/>'
+        waist = f'<path d="M-38 -44 L38 -44" stroke="#2a2018" stroke-width="6"/><path d="M-12 -88 L12 -88 M0 -96 L0 -60" stroke="{acc}" stroke-width="5"/>'
+    if kind == "ector":
+        top.append(SH(HAIR["grey"]))
+        beard = BEARD(HAIR["grey"], -72)
+        waist = f'<path d="M-34 -50 L34 -50" stroke="{acc}" stroke-width="6"/>'
+    if kind == "knight":
+        top.append(f'<path d="M-48 -140 Q-50 -200 0 -202 Q50 -200 48 -140 L40 -142 Q40 -184 0 -186 Q-40 -184 -40 -142 Z" fill="#9aa2aa"/>'
+                   f'<path d="M-4 -186 L4 -186 L3 -128 L-3 -128 Z" fill="#9aa2aa"/>')
+        waist = f'<path d="M-12 -86 L12 -86 M0 -96 L0 -50" stroke="{acc}" stroke-width="7"/><path d="M-38 -40 L38 -40" stroke="#2a2018" stroke-width="6"/>'
+        held = f'<path d="M5 -40 L5 -150" stroke="#c8ccd2" stroke-width="6"/><path d="M-9 -46 L19 -46" stroke="{PAL["gold"]}" stroke-width="5"/>'
+    if kind == "lady_lake":
+        back.append(LONG(SILVER) + f'<path d="M-56 -84 Q-60 -20 -44 10 M56 -84 Q60 -20 44 10" stroke="{SILVER}" stroke-width="14" fill="none"/>')
+        top.append(SH(SILVER) + f'<circle cx="0" cy="-176" r="6" fill="#9fd8ff"/>')
+        waist = f'<path d="M-30 -60 Q0 -50 30 -60" fill="none" stroke="{acc}" stroke-width="4"/>'
+    if kind == "perseus":
+        top.append(f'<path d="M-48 -146 Q-50 -196 0 -196 Q50 -196 48 -146 Q30 -170 0 -168 Q-30 -170 -48 -146 Z" fill="#c98a4a"/>'
+                   f'<path d="M-46 -170 Q-80 -190 -74 -160 Q-66 -168 -46 -160 Z M46 -170 Q80 -190 74 -160 Q66 -168 46 -160 Z" fill="{WHITE}"/>')
+        behind = f'<path d="M-32 -100 L-56 -6 L56 -6 L32 -100 Z" fill="{acc}"/>'
+        waist = f'<path d="M-36 -44 L36 -44" stroke="#8a5a2a" stroke-width="6"/>'
+        held = f'<path d="M5 -40 L5 -140" stroke="#c8ccd2" stroke-width="6"/><path d="M-5 -46 L15 -46" stroke="#8a5a2a" stroke-width="5"/>'
+    if kind == "medusa":
+        snakes = "".join(f'<path d="M{x} -170 q{d * 12} -20 {d * 4} -34 q{-d * 10} -14 {d * 6} -26" fill="none" stroke="#3f7a3a" stroke-width="7"/>'
+                         f'<circle cx="{x + d * 10}" cy="-230" r="6" fill="#3f7a3a"/>' for x, d in ((-40, -1), (-22, 1), (0, -1), (22, 1), (40, -1)))
+        back.append(snakes + f'<path d="M-50 -150 Q-70 -120 -60 -90 M50 -150 Q70 -120 60 -90" stroke="#3f7a3a" stroke-width="8" fill="none"/>')
+        top.append(f'<path d="M-46 -150 Q-44 -186 0 -186 Q44 -186 46 -150 Q24 -166 0 -164 Q-24 -166 -46 -150 Z" fill="#3f7a3a"/>')
+        eyes, rest = ("#f4e04a", "#1a1a10"), ('<path d="M-12 -112 Q0 -106 12 -112" fill="none"/><path d="M-6 -111 L-4 -104 L-2 -110 M2 -110 L4 -104 L6 -111" '
+                                                f'fill="{WHITE}" stroke-width="1.4"/>')
+        claws = True
+        waist = f'<path d="M-30 -96 L30 -96" stroke="{acc}" stroke-width="5"/>'
+    if kind == "athena":
+        top.append(f'<path d="M-48 -146 Q-50 -204 0 -206 Q50 -204 48 -146 L36 -146 L36 -170 L-36 -170 L-36 -146 Z" fill="#c9a640"/>'
+                   f'<path d="M-30 -206 Q0 -270 40 -232 Q10 -230 0 -206 Z" fill="#b22222"/>')
+        back.append(LONG(HAIR["dark"]))
+        waist = f'<path d="M-28 -96 Q0 -70 28 -96 L30 -82 Q0 -56 -30 -82 Z" fill="{acc}"/><circle cx="0" cy="-80" r="7" fill="#3f7a3a"/>'
+        held = f'<path d="M5 -10 L5 -250" stroke="{PAL["wood"]}" stroke-width="6"/><path d="M5 -250 L-4 -270 L5 -292 L14 -270 Z" fill="#c9a640"/>'
+    if kind == "polydectes":
+        top.append(SH(HAIR["dark"]) + "".join(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="5" fill="{acc}" transform="rotate({r} {x} {y})"/>'
+                                               for x, y, r in ((-38, -166, -40), (-22, -178, -20), (0, -182, 0), (22, -178, 20), (38, -166, 40))))
+        beard = BEARD(HAIR["dark"], -78)
+        waist = f'<path d="M-30 -96 L34 -40 L26 -34 L-36 -88 Z" fill="{acc}"/>'
+    if kind == "danae":
+        top.append(SH(HAIR["dark"]) + f'<circle cx="0" cy="-192" r="16" fill="{HAIR["dark"]}"/>')
+        waist = f'<path d="M-30 -60 Q0 -50 30 -60" fill="none" stroke="{acc}" stroke-width="5"/>'
+    if kind == "andromeda":
+        back.append("".join(f'<circle cx="{x}" cy="{y}" r="16" fill="#2a2020"/>' for x, y in
+                            ((-48, -150), (-50, -122), (-46, -96), (48, -150), (50, -122), (46, -96), (-30, -184), (0, -192), (30, -184))))
+        top.append(SH("#2a2020") + CIRCLET(acc))
+        waist = f'<path d="M-30 -60 Q0 -50 30 -60" fill="none" stroke="{acc}" stroke-width="5"/>'
+    if kind == "theseus":
+        top.append(f'<path d="M-46 -146 Q-48 -192 0 -192 Q48 -192 46 -146 L38 -160 L26 -150 L12 -164 L-4 -152 L-20 -164 L-34 -150 Z" fill="{HAIR["dark"]}"/>'
+                   f'<path d="M-46 -158 Q0 -172 46 -158" fill="none" stroke="{acc}" stroke-width="5"/>')
+        behind = f'<path d="M-32 -100 L-56 -6 L56 -6 L32 -100 Z" fill="{acc}"/>'
+        waist = f'<path d="M-36 -44 L36 -44" stroke="#8a5a2a" stroke-width="6"/>'
+        held = f'<path d="M5 -40 L5 -130" stroke="#c8ccd2" stroke-width="6"/><path d="M-5 -46 L15 -46" stroke="#8a5a2a" stroke-width="5"/>'
+    if kind == "minotaur":
+        top.append(f'<path d="M-40 -168 Q-90 -176 -96 -224 Q-74 -196 -36 -186 Z M40 -168 Q90 -176 96 -224 Q74 -196 36 -186 Z" fill="#efe6d0"/>'
+                   f'<ellipse cx="-50" cy="-150" rx="14" ry="8" fill="{skin}" transform="rotate(-20 -50 -150)"/>'
+                   f'<ellipse cx="50" cy="-150" rx="14" ry="8" fill="{skin}" transform="rotate(20 50 -150)"/>'
+                   f'<path d="M-30 -180 Q0 -196 30 -180 Q0 -170 -30 -180 Z" fill="{darken(skin, 0.3)}"/>')
+        front = (f'<ellipse cx="0" cy="-114" rx="26" ry="16" fill="#b08a6a" stroke-width="2.4"/><circle cx="-9" cy="-114" r="3" fill="{INK}"/>'
+                 f'<circle cx="9" cy="-114" r="3" fill="{INK}"/><circle cx="0" cy="-100" r="7" fill="none" stroke="{PAL["gold"]}" stroke-width="3"/>')
+        wide, eyes = 1.12, ("#f0d0a0", "#2a0a0a")
+        waist = f'<path d="M-40 -40 L40 -40 L34 -26 L-34 -26 Z" fill="{acc}"/>'
+    if kind == "ariadne":
+        back.append(LONG(AUBURN))
+        top.append(SH(AUBURN))
+        waist = f'<path d="M-30 -60 Q0 -50 30 -60" fill="none" stroke="{acc}" stroke-width="5"/>'
+        held = f'<circle cx="5" cy="-36" r="11" fill="#c0282c"/><path d="M-2 -40 Q5 -30 12 -40 M-3 -34 Q5 -26 13 -34" fill="none" stroke="#8a1a1e" stroke-width="1.6"/>'
+    if kind == "minos":
+        top.append(SH(HAIR["dark"]) + f'<path d="M-32 -172 L-36 -202 L-16 -186 L0 -206 L16 -186 L36 -202 L32 -172 Z" fill="{acc}"/>'
+                   f'<path d="M-34 -196 Q-56 -206 -52 -230 Q-44 -210 -30 -204 Z M34 -196 Q56 -206 52 -230 Q44 -210 30 -204 Z" fill="{acc}"/>')
+        beard = BEARD(HAIR["dark"], -70)
+        waist = f'<path d="M-30 -99 Q0 -80 30 -99 L32 -92 Q0 -70 -32 -92 Z" fill="{acc}"/>'
+    if kind == "aegeus":
+        top.append(SH(HAIR["white"]) + CIRCLET(PAL["gold"]))
+        beard = BEARD(HAIR["white"], -66)
+        waist = f'<path d="M-30 -99 Q0 -80 30 -99 L32 -92 Q0 -70 -32 -92 Z" fill="{acc}"/>'
+    if kind == "piper":
+        top.append(SH(AUBURN) + f'<path d="M-50 -164 Q-40 -206 10 -204 Q52 -200 50 -164 Q0 -178 -50 -164 Z" fill="{acc}"/>'
+                   f'<path d="M30 -196 Q70 -250 96 -236 Q60 -226 38 -190 Z" fill="#c8402c"/>')
+        beard = f'<path d="M-20 -114 Q0 -86 20 -114 Q10 -106 0 -106 Q-10 -106 -20 -114 Z" fill="{AUBURN}"/>'
+        waist = (f'<path d="M0 -102 L-30 -98 L-44 -26 L0 -18 Z" fill="{shade}" stroke-width="2"/>'
+                 f'<path d="M-38 -40 L38 -40" stroke="#5a3a24" stroke-width="5"/>')
+        held = f'<path d="M-30 -50 L40 -36" stroke="#8a5a2a" stroke-width="7"/>' + "".join(f'<circle cx="{x}" cy="{-48 + (x + 30) * 0.2:.0f}" r="1.6" fill="{INK}"/>' for x in (-14, -2, 10, 22))
+    if kind == "lame_boy":
+        top.append(SH(HAIR["brown"]))
+        waist = (f'<path d="M-24 -80 L-8 -80 L-8 -64 L-24 -64 Z" fill="#6e5a3a" stroke-width="1.6" stroke-dasharray="3 2"/>'
+                 f'<path d="M-38 -40 L38 -40" stroke="{acc}" stroke-width="4"/>')
+        held = f'<path d="M39 -2 L39 -118 M26 -118 L52 -118" fill="none" stroke="{PAL["wood_dark"]}" stroke-width="6"/>'
     if kind == "angel":
         back.insert(0, f'<g fill="{WHITE}"><path d="M-20 -90 C-110 -170 -150 -80 -120 -20 C-90 -60 -50 -70 -20 -60 Z"/>'
                        f'<path d="M20 -90 C110 -170 150 -80 120 -20 C90 -60 50 -70 20 -60 Z"/></g>')
@@ -488,6 +757,8 @@ PROPS: dict[str, tuple[str, str, str]] = {  # name: (viewBox, body, anchor)
     "stone": ("-70 -136 140 138", g(f'<circle cx="0" cy="-66" r="64" fill="{P["stone"]}"/><path d="M-30 -96 Q-10 -110 14 -100 M-40 -50 Q-20 -40 0 -46" fill="none" stroke="{P["stone_dark"]}" stroke-width="3"/>'), "0 0"),
     "rock": ("-90 -96 180 98", g(f'<path d="M-82 0 Q-90 -50 -50 -74 Q-10 -96 40 -80 Q84 -60 84 0 Z" fill="{P["stone"]}"/><path d="M-40 -50 Q-10 -64 20 -56" fill="none" stroke="{P["stone_dark"]}" stroke-width="3"/>'), "0 0"),
     "boat": ("-170 -190 340 194", g(f'<path d="M-6 -60 L-6 -180" stroke="{P["wood_dark"]}" stroke-width="7"/><path d="M0 -176 L80 -72 L0 -72 Z" fill="#f2e8d0"/><path d="M-160 -60 L160 -60 Q130 0 0 0 Q-130 0 -160 -60 Z" fill="{P["wood"]}"/><path d="M-150 -44 L150 -44" stroke="{P["wood_dark"]}" stroke-width="4"/>'), "0 0"),
+    "hull": ("-170 -56 340 60", g(f'<path d="M-160 -48 L160 -48 L138 -6 Q0 2 -138 -6 Z" fill="{P["wood"]}"/><path d="M-150 -32 L150 -32 M-120 -16 L120 -16" stroke="{P["wood_dark"]}" stroke-width="3"/>'
+                                  f'<path d="M-160 -48 L160 -48" stroke="{P["wood_dark"]}" stroke-width="6"/>'), "0 0"),  # a boat with people in it: no mast to hide their faces
     "net": ("-66 -56 132 58", g(f'<path d="M-60 0 Q-40 -54 0 -50 Q40 -54 60 0 Z" fill="#d9c79a" fill-opacity="0.6"/>' + "".join(f'<path d="M{x} 0 L{x // 2} -50" stroke="#8c7a55" stroke-width="2"/>' for x in range(-50, 60, 20)) + "".join(f'<path d="M-{56 - y} -{y} L{56 - y} -{y}" stroke="#8c7a55" stroke-width="2"/>' for y in range(10, 50, 12))), "0 0"),
     "tree": ("-192 -416 384 422", '<g transform="scale(1.6)">' + g(f'<path d="M-14 0 L-10 -110 Q-30 -140 -50 -150 M14 0 L10 -110 Q30 -130 46 -150 M-10 -110 L10 -110" stroke="{P["wood_dark"]}" stroke-width="3" fill="none"/><path d="M-16 0 L-10 -120 L10 -120 L16 0 Z" fill="{P["wood"]}"/><path d="M-100 -150 Q-110 -210 -50 -226 Q0 -262 56 -226 Q114 -210 100 -150 Q60 -110 0 -124 Q-60 -110 -100 -150 Z" fill="{P["leaf"]}"/><path d="M-60 -180 Q-30 -196 0 -184 M20 -200 Q46 -206 62 -186" fill="none" stroke="{P["leaf_dark"]}" stroke-width="3"/>') + "</g>", "0 0"),
     "house": ("-140 -214 280 216", g(f'<path d="M-124 0 L-124 -170 L124 -170 L124 0 Z" fill="#e4cfa6"/><path d="M-134 -170 L134 -170 L134 -190 L-134 -190 Z" fill="#c9b08a"/><path d="M-30 0 L-30 -80 Q0 -104 30 -80 L30 0 Z" fill="#6e4a28"/><path d="M60 -130 L96 -130 L96 -100 L60 -100 Z M-96 -130 L-60 -130 L-60 -100 L-96 -100 Z" fill="#4a3526"/>'), "0 0"),
@@ -827,6 +1098,94 @@ PROPS.update({
 })
 
 
+def pillars(xs, y0: int, y1: int, fill: str, cap: str, minoan: bool = False) -> str:  # minoan: wider at the top, red
+    out = []
+    for x in xs:
+        top, bot = (34, 24) if minoan else (28, 28)
+        out.append(f'<path d="M{x - top} {y0} L{x + top} {y0} L{x + bot} {y1} L{x - bot} {y1} Z" fill="{fill}" stroke="{INK}" stroke-width="4"/>'
+                   f'<rect x="{x - 46}" y="{y0 - 30}" width="92" height="30" rx="6" fill="{cap}" stroke="{INK}" stroke-width="4"/>'
+                   f'<rect x="{x - 40}" y="{y1}" width="80" height="16" fill="{cap}" stroke="{INK}" stroke-width="4"/>')
+    return "".join(out)
+
+
+def meander(y: int, col: str) -> str:  # a Greek key band
+    return (f'<rect y="{y}" width="2400" height="40" fill="#2a2020"/>'
+            + "".join(f'<path d="M{x} {y + 34} L{x} {y + 6} L{x + 28} {y + 6} L{x + 28} {y + 26} L{x + 12} {y + 26} L{x + 12} {y + 16}" '
+                      f'fill="none" stroke="{col}" stroke-width="5"/>' for x in range(0, 2400, 40)))
+
+
+LANDS["meadhall"] = (  # Heorot: a Danish timber hall, carved beams, round shields on the walls, the long hearth
+    f'<rect width="2400" height="860" fill="#5a3a24"/>' + "".join(f'<path d="M{x} 0 L{x} 860" stroke="#46301f" stroke-width="10"/>' for x in range(0, 2400, 120))
+    + f'<path d="M0 150 L2400 150" stroke="#c9a640" stroke-width="10"/><path d="M0 130 L2400 130 L2400 170 L0 170 Z" fill="none" stroke="{INK}" stroke-width="3"/>'
+    + "".join(f'<g transform="translate({x} 420)" stroke="{INK}" stroke-width="4"><circle r="62" fill="{c}"/><circle r="16" fill="#c9a640"/>'
+              f'<path d="M0 -62 L0 62 M-62 0 L62 0" stroke="{darken(c, 0.3)}" stroke-width="6"/></g>'
+              for x, c in zip(range(160, 2400, 320), ("#b22222", "#2f4a8a", "#e0b040", "#2f6b3a") * 3)),
+    "".join(f'<g stroke="{INK}" stroke-width="4"><rect x="{x - 30}" y="120" width="60" height="740" fill="#6e4a28"/>'
+            f'<path d="M{x - 30} 300 Q{x} 280 {x + 30} 300 M{x - 30} 600 Q{x} 580 {x + 30} 600" fill="none" stroke="#c9a640" stroke-width="5"/></g>' for x in (420, 1200, 1980))
+    + f'<rect x="700" y="800" width="1000" height="60" rx="10" fill="#6a5a4a" stroke="{INK}" stroke-width="4"/>'
+    + "".join(f'<path d="M{x} 805 Q{x - 24} 740 {x} 690 Q{x + 24} 740 {x} 805 Z" fill="#f4a63a" stroke="#c0502a" stroke-width="3"/>' for x in range(760, 1680, 90)),
+    f'<rect y="850" width="2400" height="230" fill="#6e5a40" stroke="{INK}" stroke-width="{BG_SW}"/>' + tufts(880, 1060, 70, 51, "#a8946e"),
+)
+LANDS["fen"] = (  # Grendel's moors: mist over dark hills, dead trees, black water
+    ridge(660, 90, 5, 52, "#3e4a52") + ridge(720, 60, 6, 53, "#33404a"),
+    ridge(800, 40, 6, 54, "#2e3a30", True) + "".join(
+        f'<g stroke="{INK}" stroke-width="4" fill="none"><path d="M{x} 820 L{x + 6} 560 M{x + 4} 660 L{x - 50} 600 M{x + 5} 620 L{x + 60} 570 M{x - 30} 612 L{x - 54} 640" stroke="#1e2420" stroke-width="12"/></g>'
+        for x in (300, 1150, 1900)) + f'<path d="M500 820 Q900 800 1300 820 Q900 840 500 820 Z" fill="#141c20" stroke="{INK}" stroke-width="3"/>',
+    f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#2a3428" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + f'<path d="M200 930 Q700 900 1200 940 Q1700 980 2200 930 L2200 980 Q1200 1010 200 980 Z" fill="#10181c"/>' + tufts(860, 1060, 80, 55, "#4a5a3a"),
+)
+LANDS["isle"] = (  # a Greek island: wine-dark sea, a far island, white houses among olives on the rocks
+    f'<path d="M0 640 L2400 640 L2400 1080 L0 1080 Z" fill="#2f6fa8"/>' + ridge(650, 70, 3, 56, "#7a9a8a", bottom=652)
+    + "".join(f'<path d="M{x} {y} q30 -12 60 0" fill="none" stroke="#a8d0ec" stroke-width="4"/>' for x, y in ((r * 233 % 2400, 690 + r * 41 % 120) for r in range(1, 30))),
+    ridge(780, 120, 4, 57, "#c9b48e", True) + "".join(
+        f'<g transform="translate({x} {y})" stroke="{INK}" stroke-width="4"><rect x="-60" y="-80" width="120" height="80" fill="{WHITE}"/>'
+        f'<rect x="-14" y="-46" width="28" height="46" fill="#2f6fa8"/><path d="M-66 -80 L66 -80 L60 -96 L-60 -96 Z" fill="#e8e0cc"/></g>' for x, y in ((520, 740), (720, 700), (1620, 720)))
+    + olive_tree(1000, 760, 0.8) + olive_tree(1900, 770, 0.9),
+    f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#d8c08a" stroke="{INK}" stroke-width="{BG_SW}"/>' + scatter("rock", (240, 2160), 880, 0.9) + tufts(880, 1060, 30, 58, "#a8925a"),
+)
+LANDS["palace"] = (  # a Greek palace hall (Crete's red pillars serve Seriphos and Athens too): painted walls, key frieze
+    f'<rect width="2400" height="860" fill="#e8d4a8"/>' + meander(140, "#e0b040") + meander(700, "#e0b040")
+    + "".join(f'<path d="M{x} 420 q40 -60 90 -20 q-20 10 -30 30 q30 10 40 30 q-60 20 -100 -40 Z" fill="#3a7ab8" stroke="{INK}" stroke-width="3"/>' for x in range(200, 2400, 400)),
+    pillars(range(200, 2400, 500), 240, 790, "#b22222", "#2a2020", minoan=True) + f'<rect x="1000" y="640" width="400" height="150" fill="#c9a640" stroke="{INK}" stroke-width="4"/>'
+    + f'<path d="M1040 640 L1040 520 Q1200 470 1360 520 L1360 640 Z" fill="#b22222" stroke="{INK}" stroke-width="4"/>',
+    f'<rect y="850" width="2400" height="230" fill="#d8c8a8" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M{x} 850 L{x - 60} 1080" stroke="#b8a888" stroke-width="3"/>' for x in range(0, 2600, 160)) + '<path d="M0 950 L2400 950" stroke="#b8a888" stroke-width="3"/>',
+)
+LANDS["labyrinth"] = (  # the labyrinth: dark stone walls, passages turning off into black
+    f'<rect width="2400" height="860" fill="#1a1612"/>' + "".join(
+        f'<path d="M{x} 860 L{x} 200 L{x + 260} 300 L{x + 260} 860 Z" fill="#5a4e40" stroke="{INK}" stroke-width="4"/>' for x in range(0, 2400, 600)),
+    "".join(f'<g stroke="{INK}" stroke-width="4"><rect x="{x}" y="160" width="300" height="700" fill="#7a6a54"/>'
+            + "".join(f'<path d="M{x} {y} L{x + 300} {y}" stroke="#5a4e40" stroke-width="3"/>' for y in range(220, 860, 70))
+            + "".join(f'<path d="M{x + (40 if (y // 70) % 2 else 120)} {y} l0 70" stroke="#5a4e40" stroke-width="3"/>' for y in range(220, 800, 70)) + '</g>'
+            for x in (80, 1020, 1960)) + "".join(f'<path d="M{x} 300 l0 30" stroke="#f4a63a" stroke-width="10"/><circle cx="{x}" cy="292" r="12" fill="#f4c542" stroke="none"/>' for x in (230, 1170, 2110)),
+    f'<rect y="850" width="2400" height="230" fill="#3e352c" stroke="{INK}" stroke-width="{BG_SW}"/>' + scatter("stones", (500, 1500, 2200), 900, 0.8),
+)
+LANDS["cave"] = (  # the gorgons' cave: dark rock, hanging stalactites, warriors turned to stone
+    f'<rect width="2400" height="860" fill="#2a2a30"/>' + ridge(300, 120, 8, 59, "#38383f", bottom=0),
+    "".join(f'<path d="M{x} 0 L{x + 40} {h} L{x + 80} 0 Z" fill="#4a4a52" stroke="{INK}" stroke-width="4"/>' for x, h in ((100, 260), (520, 180), (900, 300), (1400, 220), (1800, 280), (2200, 200)))
+    + "".join(f'<g transform="translate({x} 850) scale(0.9)" stroke="{INK}" stroke-width="4" fill="#8c8c90"><rect x="-26" y="-110" width="52" height="110"/>'
+              f'<circle cx="0" cy="-150" r="40"/><path d="M26 -100 L70 -150 L60 -158 L22 -116 Z"/></g>' for x in (420, 1700, 2100)),
+    f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#3a3a40" stroke="{INK}" stroke-width="{BG_SW}"/>' + scatter("stones", (300, 1200, 2000), 900, 0.9),
+)
+PROPS.update({
+    "sword_stone": ("-130 -330 260 334", g(f'<path d="M-110 0 Q-120 -80 -70 -110 Q0 -140 70 -110 Q120 -80 110 0 Z" fill="{P["stone"]}"/>'
+                                            f'<path d="M-60 -112 L60 -112 L50 -150 L-50 -150 Z" fill="#5a5c62"/>'
+                                            f'<path d="M-6 -150 L-6 -280 L0 -296 L6 -280 L6 -150 Z" fill="#dfe3e8"/><path d="M-34 -280 L34 -280" stroke="{P["gold"]}" stroke-width="9"/>'
+                                            f'<path d="M0 -284 L0 -320" stroke="#6e4a28" stroke-width="9"/><circle cx="0" cy="-322" r="8" fill="{P["gold"]}"/>'
+                                            f'<path d="M-70 -60 Q-40 -50 -20 -70 M30 -40 Q60 -50 80 -30" fill="none" stroke="{P["stone_dark"]}" stroke-width="3"/>'), "0 0"),
+    "rats": ("-160 -50 320 54", g("".join(f'<g transform="translate({x} 0) scale({s})"><path d="M-26 -2 Q-30 -26 0 -28 Q20 -28 28 -12 L40 -10 L28 -2 Z" fill="#6e6460"/>'
+                                          f'<circle cx="2" cy="-28" r="7" fill="#8a7e78"/><circle cx="24" cy="-14" r="2" fill="{INK}"/>'
+                                          f'<path d="M-26 -6 Q-50 -6 -56 -24" fill="none" stroke="#b88a8a" stroke-width="3"/></g>'
+                                          for x, s in ((-110, 0.9), (-40, 1.1), (30, 0.8), (100, 1.0))), 2.6), "0 0"),
+    "cetus": ("-260 -380 520 384", g(f'<path d="M-240 0 Q-200 -120 -120 -60 Q-60 -10 -40 -120 Q-20 -300 80 -340 Q180 -360 220 -280 Q240 -230 190 -220 '
+                                      f'Q150 -210 110 -240 Q60 -200 70 -120 Q90 -20 240 0 Z" fill="#3a6a72"/>'
+                                      f'<path d="M120 -300 L150 -330 L140 -296 Z M60 -330 L70 -372 L90 -334 Z M10 -300 L0 -340 L30 -312 Z" fill="#2a4a52"/>'
+                                      f'<circle cx="170" cy="-290" r="12" fill="#f4e04a"/><circle cx="172" cy="-290" r="5" fill="{INK}"/>'
+                                      f'<path d="M190 -248 L200 -232 L210 -246 L220 -232" fill="none" stroke="{WHITE}" stroke-width="4"/>'
+                                      f'<path d="M-40 -100 Q-10 -90 10 -110 M-30 -60 Q0 -50 30 -70" fill="none" stroke="#2a4a52" stroke-width="4"/>'), "0 0"),
+})
+
+
 def registry_entry(art: str, colours: dict) -> dict:
     """Model-sheet facts for one character, read back from its SVG: what every shot must keep the same."""
     return {"version": hashlib.sha1(art.encode()).hexdigest()[:10], **colours,
@@ -866,7 +1225,7 @@ def main() -> None:
             written += 1
     guide = ASSETS.parent / "style_guide.json"
     data = json.loads(guide.read_text())
-    data["cutout"] = {"palette": PAL, "characters": registry, "outline": SW,
+    data["cutout"] = {"palette": PAL, "characters": registry, "outline": SW, "props": sorted(PROPS), "lands": sorted(LANDS),
                       "units": "paper-engine units: figure ~190 tall, feet at (0,0); horizon 760, ground 850"}
     guide.write_text(json.dumps(data, indent=2) + "\n")
     print(f"wrote {written} SVGs")

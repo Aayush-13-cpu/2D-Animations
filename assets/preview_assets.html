@@ -2,259 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asset Preview — 2D War Explainer</title>
+<title>Asset preview</title>
 <style>
-  body { margin: 0; padding: 24px; background: #12151C; color: #EDE6D6; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; }
-  h1, h2 { font-family: "Liberation Sans Narrow", "DejaVu Sans Condensed", sans-serif; letter-spacing: 1px; }
-  h2 { border-bottom: 2px solid #E2572B; padding-bottom: 6px; margin-top: 40px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  figure { margin: 0; background: #1E2229; border: 1px solid #2C323C; border-radius: 8px; padding: 12px; }
-  figure img { width: 100%; height: 200px; object-fit: contain; display: block; }
-  figcaption { font-size: 13px; color: #8F98A6; margin-top: 8px; word-break: break-all; }
-  .stage { position: relative; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #2C323C; border-radius: 8px; }
-  .stage img { position: absolute; top: 0; height: 100%; left: -12.5%; width: 125%; }
-  .rigs { display: flex; flex-wrap: wrap; gap: 24px; }
-  .rig { background: #1E2229; border: 1px solid #2C323C; border-radius: 8px; padding: 12px; width: 340px; }
-  .rig .svgbox svg { width: 100%; height: auto; background: #2C323C; border-radius: 6px; }
-  label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin: 6px 0; }
-  select, button { background: #2C323C; color: #EDE6D6; border: 1px solid #7C8696; border-radius: 4px; padding: 4px 8px; font: inherit; }
-  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #D9A441; outline-offset: 2px; }
-  code { background: #2C323C; padding: 2px 6px; border-radius: 4px; }
-  .note { color: #D9A441; }
+  body { font: 14px system-ui, sans-serif; margin: 20px; background: #f4f1ea; color: #222; }
+  h2 { margin: 28px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .grid.lands { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  figure { margin: 0; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 6px; text-align: center; }
+  figure img { width: 100%; height: 160px; object-fit: contain; }
+  .land { position: relative; aspect-ratio: 2400 / 1080; overflow: hidden; }
+  .land img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { font-size: 12px; margin-top: 4px; }
 </style>
 </head>
 <body>
-<h1>Asset Preview</h1>
-<p>Static gallery works by double-clicking this file. Interactive rig controls need a local server:
-  <code>python3 -m http.server</code> in the repo folder, then open
+<h1>Asset preview</h1>
+<p>Everything <code>assets/build_cutout.py</code> draws. Serve the repo root (<code>python3 -m http.server</code>) and open
   <code>http://localhost:8000/assets/preview_assets.html</code>.</p>
-
-<h2>Parallax test</h2>
-<label style="max-width:960px">Background set
-  <select id="bgSet"><option>battlefield</option><option>war_room</option></select>
-</label>
-<label style="max-width:960px">Camera X (far 0.2x · mid 0.6x · near 1.0x)
-  <input id="camX" type="range" min="-240" max="240" value="0" style="flex:1">
-</label>
-<div class="stage" id="parallax">
-  <img data-layer="bg_far" data-k="0.2" alt="far layer">
-  <img data-layer="bg_mid" data-k="0.6" alt="mid layer">
-  <img data-layer="bg_near" data-k="1.0" alt="near layer">
-  <img src="characters/host.svg" alt="host" style="left:30%;width:auto;height:62%;top:30%">
-  <img src="characters/rival.svg" alt="rival" style="left:58%;width:auto;height:62%;top:30%">
-</div>
-
-<h2>Rig controls</h2>
-<p id="rigNote" class="note">Loading rigs…</p>
-<div class="rigs" id="rigs"></div>
-
-<h2>All assets</h2>
-<div class="grid" id="gallery"></div>
-
+<h2>Characters</h2><div class="grid" id="characters"></div>
+<h2>Props</h2><div class="grid" id="props"></div>
+<h2>Landscapes (far + mid + near)</h2><div class="grid lands" id="lands"></div>
 <script>
-const ASSETS = [
-  "backgrounds/battlefield/bg_far.svg",
-  "backgrounds/battlefield/bg_mid.svg",
-  "backgrounds/battlefield/bg_near.svg",
-  "backgrounds/city/bg_far.svg",
-  "backgrounds/city/bg_mid.svg",
-  "backgrounds/city/bg_near.svg",
-  "backgrounds/desert/bg_far.svg",
-  "backgrounds/desert/bg_mid.svg",
-  "backgrounds/desert/bg_near.svg",
-  "backgrounds/field/bg_far.svg",
-  "backgrounds/field/bg_mid.svg",
-  "backgrounds/field/bg_near.svg",
-  "backgrounds/forest/bg_far.svg",
-  "backgrounds/forest/bg_mid.svg",
-  "backgrounds/forest/bg_near.svg",
-  "backgrounds/garden/bg_far.svg",
-  "backgrounds/garden/bg_mid.svg",
-  "backgrounds/garden/bg_near.svg",
-  "backgrounds/hills/bg_far.svg",
-  "backgrounds/hills/bg_mid.svg",
-  "backgrounds/hills/bg_near.svg",
-  "backgrounds/mountain/bg_far.svg",
-  "backgrounds/mountain/bg_mid.svg",
-  "backgrounds/mountain/bg_near.svg",
-  "backgrounds/river/bg_far.svg",
-  "backgrounds/river/bg_mid.svg",
-  "backgrounds/river/bg_near.svg",
-  "backgrounds/sea/bg_far.svg",
-  "backgrounds/sea/bg_mid.svg",
-  "backgrounds/sea/bg_near.svg",
-  "backgrounds/war_room/bg_far.svg",
-  "backgrounds/war_room/bg_mid.svg",
-  "backgrounds/war_room/bg_near.svg",
-  "backgrounds/zen/bg_far.svg",
-  "backgrounds/zen/bg_mid.svg",
-  "backgrounds/zen/bg_near.svg",
-  "characters/angel.svg",
-  "characters/child.svg",
-  "characters/crowd_1.svg",
-  "characters/crowd_2.svg",
-  "characters/crowd_3.svg",
-  "characters/crowd_4.svg",
-  "characters/crowd_5.svg",
-  "characters/crowd_6.svg",
-  "characters/dancer.svg",
-  "characters/elder.svg",
-  "characters/farmer.svg",
-  "characters/host.svg",
-  "characters/jesus.svg",
-  "characters/man.svg",
-  "characters/mary.svg",
-  "characters/master.svg",
-  "characters/monk.svg",
-  "characters/nasruddin.svg",
-  "characters/nun.svg",
-  "characters/rival.svg",
-  "characters/samurai.svg",
-  "characters/seeker.svg",
-  "characters/shepherd.svg",
-  "characters/silhouette_soldier.svg",
-  "characters/widow.svg",
-  "characters/woman.svg",
-  "props/arrow.svg",
-  "props/bamboo.svg",
-  "props/bar_chart.svg",
-  "props/basket.svg",
-  "props/bell.svg",
-  "props/birds.svg",
-  "props/boat.svg",
-  "props/bodhi.svg",
-  "props/bread.svg",
-  "props/bridge.svg",
-  "props/bucket.svg",
-  "props/bush.svg",
-  "props/butterfly.svg",
-  "props/cage.svg",
-  "props/campaign_map.svg",
-  "props/candle.svg",
-  "props/chest.svg",
-  "props/cloud.svg",
-  "props/coin.svg",
-  "props/cross.svg",
-  "props/cup.svg",
-  "props/cushion.svg",
-  "props/donkey.svg",
-  "props/dove.svg",
-  "props/drum.svg",
-  "props/eagle.svg",
-  "props/explosion.svg",
-  "props/fire.svg",
-  "props/fish.svg",
-  "props/flag_host.svg",
-  "props/flag_rival.svg",
-  "props/fold.svg",
-  "props/frog.svg",
-  "props/gate.svg",
-  "props/hen.svg",
-  "props/house.svg",
-  "props/hut.svg",
-  "props/jar.svg",
-  "props/lamp.svg",
-  "props/lily.svg",
-  "props/lotus.svg",
-  "props/lower_third.svg",
-  "props/manger.svg",
-  "props/mat.svg",
-  "props/mirror.svg",
-  "props/moon.svg",
-  "props/net.svg",
-  "props/oxen.svg",
-  "props/pagoda.svg",
-  "props/pig.svg",
-  "props/plane.svg",
-  "props/plant.svg",
-  "props/rock.svg",
-  "props/rope.svg",
-  "props/scroll.svg",
-  "props/seed.svg",
-  "props/sheep.svg",
-  "props/stamp_classified.svg",
-  "props/star.svg",
-  "props/stone.svg",
-  "props/stones.svg",
-  "props/table.svg",
-  "props/tank.svg",
-  "props/teapot.svg",
-  "props/thorns.svg",
-  "props/tomb.svg",
-  "props/tree.svg",
-  "props/vine.svg",
-  "props/well.svg",
-  "props/wolf.svg",
-];
-const gallery = document.getElementById("gallery");
-for (const src of ASSETS) {
-  gallery.insertAdjacentHTML("beforeend", `<figure><img src="${src}" alt="${src}"><figcaption>${src}</figcaption></figure>`);
-}
-
-// Parallax: <img> works on file://, so this section never needs a server.
-const layers = [...document.querySelectorAll("#parallax img[data-layer]")];
-const bgSet = document.getElementById("bgSet"), camX = document.getElementById("camX");
-function updateParallax() {
-  const stageW = document.getElementById("parallax").clientWidth;
-  for (const img of layers) {
-    img.src = `backgrounds/${bgSet.value}/${img.dataset.layer}.svg`;
-    img.style.transform = `translateX(${-camX.value * img.dataset.k * stageW / 1920}px)`;
-  }
-}
-bgSet.onchange = camX.oninput = updateParallax;
-window.onresize = updateParallax;
-updateParallax();
-
-// Rigs: inline the SVG so groups can be toggled/rotated. Same logic stage.html will use.
-const JOINTS = ["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
-const MOUTHS = ["X", "A", "B", "C", "D", "E", "F", "G", "H"];
-function show(svg, prefix, name) {
-  svg.querySelectorAll(`[id^="${prefix}_"]`).forEach(g => g.setAttribute("display", g.id === `${prefix}_${name}` ? "inline" : "none"));
-}
-function rotate(svg, id, deg) {
-  const g = svg.querySelector(`#${id}`);
-  g.setAttribute("transform", `rotate(${deg} ${g.dataset.pivot})`);
-}
-async function buildRig(name) {
-  const text = await (await fetch(`characters/${name}.svg`)).text();
-  const card = document.createElement("div");
-  card.className = "rig";
-  card.innerHTML = `<h3>${name}</h3><div class="svgbox">${text}</div>`;
-  document.getElementById("rigs").append(card);
-  const svg = card.querySelector("svg");
-  const select = (label, prefix, options) => {
-    const l = document.createElement("label");
-    l.textContent = label;
-    const s = document.createElement("select");
-    s.innerHTML = options.map(o => `<option>${o}</option>`).join("");
-    s.onchange = () => show(svg, prefix, s.value);
-    l.append(s); card.append(l);
-    return s;
-  };
-  const eyes = select("Eyes", "eyes", ["neutral", "angry", "shocked", "closed"]);
-  select("Eyebrows", "eyebrows", ["neutral", "angry", "worried"]);
-  const mouth = select("Mouth (Rhubarb)", "mouth", MOUTHS);
-  for (const id of JOINTS) {
-    const l = document.createElement("label");
-    l.textContent = id;
-    const r = Object.assign(document.createElement("input"), { type: "range", min: -60, max: 60, value: 0 });
-    r.setAttribute("aria-label", `${name} ${id} rotation`);
-    r.oninput = () => rotate(svg, id, r.value);
-    l.append(r); card.append(l);
-  }
-  const talk = Object.assign(document.createElement("button"), { textContent: "Talk demo" });
-  talk.onclick = () => {  // preview only; the render engine is frame-deterministic, never timers
-    let i = 0;
-    const t = setInterval(() => { mouth.value = MOUTHS[1 + (i % 8)]; show(svg, "mouth", mouth.value); if (++i > 24) { clearInterval(t); show(svg, "mouth", "X"); mouth.value = "X"; } }, 90);
-  };
-  const blink = Object.assign(document.createElement("button"), { textContent: "Blink" });
-  blink.onclick = () => { show(svg, "eyes", "closed"); setTimeout(() => show(svg, "eyes", eyes.value), 150); };
-  card.append(talk, " ", blink);
-}
-Promise.all(["host", "rival"].map(buildRig))
-  .then(() => { document.getElementById("rigNote").textContent = "Rigs loaded: change expressions, mouths and joint angles below."; })
-  .catch(() => { document.getElementById("rigNote").textContent = "Rig controls need the local server (see top of page). The gallery below still works."; });
+const card = (box, name, inner) => {
+  const f = document.createElement("figure");
+  f.innerHTML = `${inner}<figcaption>${name}</figcaption>`;
+  document.getElementById(box).append(f);
+};
+fetch("../style_guide.json").then(r => r.json()).then(({ cutout }) => {
+  Object.keys(cutout.characters).sort().forEach(n => card("characters", n, `<img src="characters/${n}.svg" alt="${n}">`));
+  cutout.props.forEach(n => card("props", n, `<img src="props/${n}.svg" alt="${n}">`));
+  cutout.lands.forEach(n => card("lands", n, `<div class="land">${["bg_far", "bg_mid", "bg_near"]
+    .map(l => `<img src="backgrounds/${n}/${l}.svg" alt="">`).join("")}</div>`));
+});
 </script>
 </body>
 </html>

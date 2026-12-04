@@ -4,18 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: Video id (a longform/videos/*.json id in the content repo, or a folder under videos/)
+        description: Folder under videos/ holding script.json
         required: true
         type: string
-      source:
-        description: Where the script lives
-        required: true
-        default: Aayush-13-cpu/life-of-jesus-video
-        type: choice
-        options:
-          - Aayush-13-cpu/life-of-jesus-video
-          - Aayush-13-cpu/osho-video
-          - local
       voice:
         description: Kokoro voice
         default: am_michael
@@ -24,16 +15,9 @@ on:
         description: Speaking speed (1.0 = Kokoro default)
         default: "0.95"
         type: string
-      kind:
-        description: long video or Short (Shorts use folder short-<story id>)
-        default: long
-        type: choice
-        options: [long, short]
   workflow_call:  # used by 3_make_video.yml
     inputs:
       video: {required: true, type: string}
-      source: {required: true, type: string}
-      kind: {required: false, type: string, default: long}
       voice: {required: false, type: string, default: am_michael}
       speed: {required: false, type: string, default: "0.95"}
 
@@ -46,10 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VIDEO: ${{ inputs.video }}
-      SOURCE: ${{ inputs.source }}
       VOICE: ${{ inputs.voice }}
       SPEED: ${{ inputs.speed }}
-      KIND: ${{ inputs.kind }}
     steps:
       - uses: actions/checkout@v4
 
@@ -58,7 +40,6 @@ jobs:
           [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
           [[ "$VOICE" =~ ^[a-z_]+$ ]] || { echo "bad voice name" >&2; exit 1; }
           [[ "$SPEED" =~ ^[0-9.]+$ ]] || { echo "bad speed" >&2; exit 1; }
-          [[ "$KIND" =~ ^(long|short)$ ]] || { echo "kind: long or short" >&2; exit 1; }
 
       - uses: actions/setup-python@v5
         with:
@@ -66,7 +47,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies (no apt, ffmpeg from PyPI)
-        run: bash engine/setup_runner.sh kokoro-onnx soundfile numpy faster-whisper
+        run: bash engine/setup_runner.sh "pydantic>=2,<3" kokoro-onnx soundfile numpy faster-whisper
 
       - uses: actions/cache@v4
         with:
@@ -80,32 +61,17 @@ jobs:
           [ -f models/kokoro-v1.0.onnx ] || curl -fsSL --retry 5 -o models/kokoro-v1.0.onnx $base/kokoro-v1.0.onnx
           [ -f models/voices-v1.0.bin ] || curl -fsSL --retry 5 -o models/voices-v1.0.bin $base/voices-v1.0.bin
 
-      - name: Fetch script from content repo
-        if: inputs.source != 'local'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mkdir -p "videos/$VIDEO"
-          python engine/fetch_source.py get "$SOURCE" "$KIND" "${VIDEO#short-}" "videos/$VIDEO/source.json"
+      - name: Validate the script
+        run: python schemas/script_schema.py "$VIDEO"
 
       - name: Narrate (Kokoro) and time every word (faster-whisper)
         run: python engine/narrate.py "$VIDEO" --voice "$VOICE" --speed "$SPEED"
-
-      - name: Lip-sync cues for a talking host (plain local scripts only)
-        if: inputs.source == 'local' && hashFiles(format('videos/{0}/script.txt', inputs.video)) != ''
-        run: |
-          curl -L --fail https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip -o rhubarb.zip
-          unzip -q rhubarb.zip -d rhubarb
-          # zip contains a versioned subfolder; the binary needs its sibling res/ dir
-          RHUBARB=$(find "$PWD/rhubarb" -type f -name rhubarb | head -1)
-          chmod +x "$RHUBARB"
-          "$RHUBARB" -f json --dialogFile "videos/$VIDEO/script.txt" -o "videos/$VIDEO/lipsync.json" "videos/$VIDEO/voice.wav"
 
       - name: Commit timings
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in source.json beats.json timestamps.json lipsync.json; do
+          for f in beats.json timestamps.json; do
             [ -f "videos/$VIDEO/$f" ] && git add "videos/$VIDEO/$f"
           done
           git diff --cached --quiet || git commit -m "Narrate $VIDEO ($VOICE x$SPEED)"

@@ -1,0 +1,2773 @@
+{
+ "format": "lore/1",
+ "id": "perseus-and-medusa",
+ "title": "Perseus and Medusa",
+ "channel": "lore",
+ "order": 3,
+ "logline": "A baby cast into the sea in a wooden chest grows up to make a rash promise, and with gifts from the gods he flies to the edge of the world to bring back the head of the Gorgon whose gaze turns men to stone.",
+ "style": "motion comic animation",
+ "characters": {
+  "perseus": {
+   "name": "Perseus",
+   "art": "perseus",
+   "role": "The hero who slays Medusa",
+   "description": "Son of Zeus and the princess Danae, raised on the island of Seriphos, who promises a king the head of the Gorgon.",
+   "look": "Young, curly dark hair, short blue tunic, bronze breastplate, winged sandals, a curved sword.",
+   "personality": "Proud, brave, loyal to his mother, quick to boast and quicker to act.",
+   "acting": "Leaps, strikes downward, walks backwards with eyes on his shield, holds a prize aloft.",
+   "aliases": [
+    "the hero",
+    "the son of Zeus"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "universe": "Greek mythology, Argos and Seriphos",
+   "first_appearance": "Hesiod, Theogony, c. 700 BC; Apollodorus, Library 2.4",
+   "powers": [
+    "winged sandals",
+    "the cap of invisibility",
+    "the head of Medusa"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "medusa": {
+   "name": "Medusa",
+   "art": "medusa",
+   "role": "The Gorgon whose gaze turns men to stone",
+   "description": "The only mortal one of three Gorgon sisters; in Ovid, a young woman cursed by Athena after Poseidon violated her in the goddess's temple.",
+   "look": "Green skin, a crown of living snakes, golden wings, bronze hands, burning eyes.",
+   "personality": "Terrible, lonely, wronged, dangerous.",
+   "acting": "Coils, hisses, sleeps in her cave among stone statues.",
+   "aliases": [
+    "the Gorgon"
+   ],
+   "default_emotion": "menace",
+   "voice": "af_nicole",
+   "speed": 0.9,
+   "universe": "Greek mythology, the edge of the western world",
+   "first_appearance": "Hesiod, Theogony, c. 700 BC; Ovid, Metamorphoses IV, 8 AD",
+   "powers": [
+    "a gaze that turns flesh to stone",
+    "snakes for hair"
+   ],
+   "balloon": {
+    "shape": "shout",
+    "fill": "#D8F5C8",
+    "border": "#2E5A1E",
+    "color": "#102010"
+   }
+  },
+  "athena": {
+   "name": "Athena",
+   "art": "athena",
+   "role": "Goddess of wisdom who guides Perseus",
+   "description": "Daughter of Zeus, goddess of wisdom and of war, who gives Perseus a mirror-bright shield and later wears Medusa's head on her own.",
+   "look": "Tall, grey-eyed, crested bronze helmet, white peplos, an owl brooch, a round shield.",
+   "personality": "Wise, cool, just and unforgiving.",
+   "acting": "Appears in light, points the way, lays a hand on the hero's arm.",
+   "aliases": [
+    "the goddess",
+    "Pallas"
+   ],
+   "default_emotion": "serene",
+   "voice": "bf_isabella",
+   "speed": 0.92,
+   "universe": "Greek mythology, Mount Olympus",
+   "first_appearance": "Homer, Iliad, c. 750 BC",
+   "powers": [
+    "wisdom",
+    "strategy",
+    "the aegis"
+   ],
+   "balloon": {
+    "shape": "whisper",
+    "fill": "#FFF8E0",
+    "border": "#B08A30",
+    "color": "#2A2010"
+   }
+  },
+  "polydectes": {
+   "name": "Polydectes",
+   "art": "polydectes",
+   "role": "The king who sends Perseus to his death",
+   "description": "King of Seriphos, who wants to force Danae into marriage and tricks her son into a deadly quest to be rid of him.",
+   "look": "Purple robe, gold circlet, heavy black beard, rings on every finger.",
+   "personality": "Greedy, scheming, mocking, cowardly.",
+   "acting": "Lounges, smirks, waves his goblet, points from his throne.",
+   "aliases": [
+    "the tyrant"
+   ],
+   "default_emotion": "cunning",
+   "voice": "bm_george",
+   "speed": 0.9,
+   "universe": "Greek mythology, Seriphos",
+   "first_appearance": "Pherecydes, 5th century BC; Apollodorus, Library 2.4",
+   "powers": [
+    "royal power"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "danae": {
+   "name": "Danae",
+   "art": "danae",
+   "role": "Perseus's mother",
+   "description": "Daughter of King Acrisius, locked in a bronze chamber by her father, visited by Zeus as golden rain, and cast into the sea with her baby.",
+   "look": "Long auburn hair, rose-coloured gown, a simple veil.",
+   "personality": "Loving, steadfast, brave under fear.",
+   "acting": "Cradles, shields with her arms, stands tall to refuse a king.",
+   "aliases": [
+    "his mother",
+    "the princess of Argos"
+   ],
+   "default_emotion": "love",
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "universe": "Greek mythology, Argos and Seriphos",
+   "first_appearance": "Simonides, fragment 543, c. 500 BC",
+   "powers": [
+    "none but courage"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "andromeda": {
+   "name": "Andromeda",
+   "art": "andromeda",
+   "role": "The princess chained to the rock",
+   "description": "Daughter of King Cepheus and Queen Cassiopeia, offered to a sea monster to pay for her mother's boast.",
+   "look": "Dark skin, long black hair, white gown, gold armbands, chains at her wrists.",
+   "personality": "Modest, frightened, dignified, loving.",
+   "acting": "Pulls at chains, turns her face away, reaches for her rescuer.",
+   "aliases": [
+    "the princess of Ethiopia"
+   ],
+   "default_emotion": "fear",
+   "voice": "af_bella",
+   "speed": 0.95,
+   "universe": "Greek mythology, Ethiopia",
+   "first_appearance": "Euripides, Andromeda, 412 BC (lost); Ovid, Metamorphoses IV",
+   "powers": [
+    "none"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "acrisius": {
+   "name": "Acrisius",
+   "art": "king",
+   "role": "Perseus's grandfather",
+   "description": "King of Argos, told by an oracle that his daughter's son would kill him, who spends his life running from the prophecy.",
+   "look": "Scarlet robe, gold crown, grey beard, a worried old face.",
+   "personality": "Fearful, harsh, ruled by the prophecy.",
+   "acting": "Wrings his hands, points in anger, flees.",
+   "aliases": [
+    "his grandfather",
+    "the king of Argos"
+   ],
+   "default_emotion": "fear",
+   "voice": "bm_daniel",
+   "speed": 0.9,
+   "universe": "Greek mythology, Argos",
+   "first_appearance": "Pherecydes, 5th century BC; Apollodorus, Library 2.4",
+   "powers": [
+    "royal power"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Prophecy",
+   "ref": "Apollodorus, Library 2.4",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "acrisius",
+       "x": 800.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 4
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In the Greek city of Argos there was a king named Acrisius, who had a daughter but no son.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He travelled to the oracle at Delphi to ask whether he would ever have a son to rule after him.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The answer chilled him: he would have no son, and his daughter's son would kill him.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "fear"
+       },
+       "intensity": 3,
+       "sfx": "DOOM"
+      },
+      {
+       "say": "He could have accepted it. Instead, like so many kings in Greek stories, he tried to outwit the gods.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then my daughter shall never have a son. No man shall ever come near her.",
+       "by": "acrisius",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "fear"
+       },
+       "intensity": 3,
+       "delivery": "whisper"
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "danae",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "candle",
+       "x": 700.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "So Acrisius shut his daughter Danae in a chamber of bronze built under the ground, with only a small opening to the sky.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "sad"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "acrisius"
+       ]
+      },
+      {
+       "say": "No man could reach her there, and guards watched the door day and night.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But no wall can keep out a god. Zeus, king of the gods, looked down and loved her.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "danae": "look"
+       }
+      },
+      {
+       "say": "He came down through the opening as a shower of golden rain, and fell into her lap.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "awe"
+       },
+       "intensity": 2,
+       "sfx": "SHIMMER",
+       "focus": true
+      },
+      {
+       "say": "In time Danae gave birth to a son, and named him Perseus.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "perseus"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "palace",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "acrisius",
+       "x": 700.0
+      },
+      {
+       "who": "danae",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 1500.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Acrisius heard a baby crying in the bronze room, he was furious, and afraid.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "acrisius": "point"
+       }
+      },
+      {
+       "say": "Who is the father of this child?",
+       "by": "acrisius",
+       "to": "danae",
+       "actors": [
+        "acrisius",
+        "danae"
+       ],
+       "emotion": {
+        "acrisius": "rage",
+        "danae": "love"
+       },
+       "intensity": 3,
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "Zeus himself.",
+       "by": "danae",
+       "to": "acrisius",
+       "actors": [
+        "danae",
+        "acrisius"
+       ],
+       "emotion": {
+        "danae": "determined",
+        "acrisius": "rage"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Acrisius did not believe her, but he did not dare to kill his own daughter and grandson with his own hands.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Instead he had a wooden chest built, shut mother and baby inside, and threw it into the sea.",
+       "by": "narrator",
+       "actors": [
+        "acrisius",
+        "danae"
+       ],
+       "emotion": {
+        "acrisius": "contempt",
+        "danae": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "acrisius": "point"
+       }
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "storm",
+     "fx": [
+      "rain",
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "danae",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 960.0,
+       "y": 900.0,
+       "s": 1.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "The chest tossed on the waves for days and nights, while Danae held her baby and prayed.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "My child, what sorrow I have. And yet you sleep, warm and peaceful, in this dark wooden box.",
+       "by": "danae",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "fear"
+       },
+       "intensity": 3,
+       "delivery": "soft"
+      },
+      {
+       "say": "Those words come from a poem by Simonides, written about five hundred years before Christ.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At last the waves carried the chest to the shore of a small island called Seriphos.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "isle",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "danae",
+       "x": 800.0
+      },
+      {
+       "who": "crowd",
+       "x": 1450.0,
+       "n": 2
+      }
+     ],
+     "props": [
+      {
+       "art": "net",
+       "x": 1150.0
+      },
+      {
+       "art": "chest",
+       "x": 550.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "A kind fisherman named Dictys found it tangled in his net, opened it, and found a woman and a child alive inside.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Dictys took them into his home and cared for them as family.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And there, by the sea, Perseus grew up strong, brave and proud.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "perseus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Rash Promise",
+   "ref": "Apollodorus, Library 2.4.2",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "polydectes",
+       "x": 700.0
+      },
+      {
+       "who": "danae",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "The island's king was Polydectes, brother of the fisherman, and he was nothing like him.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He fell in love with Danae and wanted to marry her, whether she wished it or not.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "polydectes": "reach"
+       }
+      },
+      {
+       "say": "Danae refused him.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "danae": "shake"
+       }
+      },
+      {
+       "say": "And her son, now a young man, stood always at her side, so the king could not force her.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "angry"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "palace",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "polydectes",
+       "x": 960.0
+      },
+      {
+       "who": "perseus",
+       "x": 500.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 960.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "So Polydectes made a plan. He held a great feast and announced that he would marry a princess called Hippodamia.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Every guest must bring a wedding gift. Horses, I think. Each of you, a horse.",
+       "by": "polydectes",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "polydectes": "raise"
+       }
+      },
+      {
+       "say": "The rich men promised fine horses.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Perseus had no horse, and no money to buy one.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Proud and stung, he said something foolish.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "stand"
+       }
+      },
+      {
+       "say": "I have no horse. But name any gift and I will bring it. Even the head of the Gorgon!",
+       "by": "perseus",
+       "to": "polydectes",
+       "actors": [
+        "perseus",
+        "polydectes"
+       ],
+       "emotion": {
+        "perseus": "pride",
+        "polydectes": "cunning"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "The king smiled. It was exactly what he had hoped to hear.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "cunning"
+       },
+       "intensity": 3,
+       "focus": true
+      },
+      {
+       "say": "Then bring me the head of Medusa. And do not come back without it.",
+       "by": "polydectes",
+       "to": "perseus",
+       "actors": [
+        "polydectes",
+        "perseus"
+       ],
+       "emotion": {
+        "polydectes": "cunning",
+        "perseus": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "polydectes": "point"
+       }
+      },
+      {
+       "say": "The hall went silent. Everyone knew that no one ever came back from the Gorgons.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "sfx": "GASP!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Medusa",
+   "ref": "Hesiod and Ovid",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "medusa",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "stone",
+       "x": 600.0,
+       "s": 1.1
+      },
+      {
+       "art": "stone",
+       "x": 1350.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Far to the west, at the edge of the world, lived three sisters called the Gorgons.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "menace"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Two of them, Stheno and Euryale, were immortal. The third, Medusa, could die.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "menace"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Their hair was living snakes, and they had wings of gold and hands of bronze.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "menace"
+       },
+       "intensity": 3,
+       "sfx": "HSSSSS!",
+       "focus": true
+      },
+      {
+       "say": "Anyone who looked into Medusa's face was turned instantly to stone.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "menace"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The Roman poet Ovid tells a sadder version: that Medusa had once been a beautiful young woman with lovely hair.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Poseidon attacked her inside the temple of Athena, and the goddess, furious that her temple was defiled, punished Medusa and not the god.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "shame"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "athena"
+       ]
+      },
+      {
+       "say": "Her hair became serpents, and her face became a curse to everyone who saw it.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "despair"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "palace",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "medusa",
+       "x": 700.0
+      },
+      {
+       "who": "athena",
+       "x": 1250.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In Ovid's telling, she ran to Athena's temple for help, and the goddess turned on her instead.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "I did nothing! I came to your altar for safety!",
+       "by": "medusa",
+       "to": "athena",
+       "actors": [
+        "medusa",
+        "athena"
+       ],
+       "emotion": {
+        "medusa": "despair",
+        "athena": "serene"
+       },
+       "intensity": 3,
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "My temple is defiled. No one who looks at you will ever desire you again.",
+       "by": "athena",
+       "to": "medusa",
+       "actors": [
+        "athena",
+        "medusa"
+       ],
+       "emotion": {
+        "athena": "contempt",
+        "medusa": "despair"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "The goddess raised her hand, and the curse fell.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "athena": "point"
+       },
+       "sfx": "KRAK!",
+       "focus": true
+      },
+      {
+       "say": "Medusa fled to the far west, where her sisters lived, and hid from every human eye.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "medusa": "cower"
+       }
+      },
+      {
+       "say": "Let them come. Let them all come, and look at me.",
+       "by": "medusa",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "menace"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "medusa",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "stone",
+       "x": 600.0,
+       "s": 1.1
+      },
+      {
+       "art": "stone",
+       "x": 1350.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Around her cave stood the stone figures of men who had come to kill her, frozen with their swords still raised.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "sad"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gifts of the Gods",
+   "ref": "Apollodorus, Library 2.4.2",
+   "scenes": [
+    {
+     "place": "isle",
+     "sky": "dawn",
+     "fx": [
+      "rays",
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 600.0
+      },
+      {
+       "who": "athena",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "mirror",
+       "x": 1250.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Perseus went down to the shore in despair. He did not even know where the Gorgons lived.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "But two gods had been watching him: Athena, goddess of wisdom, and Hermes, the messenger of the gods.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "athena": "appear"
+       }
+      },
+      {
+       "say": "Do not despair, son of Zeus. You will not go alone.",
+       "by": "athena",
+       "to": "perseus",
+       "actors": [
+        "athena",
+        "perseus"
+       ],
+       "emotion": {
+        "athena": "calm",
+        "perseus": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Athena gave him a bronze shield polished as bright as a mirror.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "athena": "reach"
+       }
+      },
+      {
+       "say": "Never look at her face. Look only at her reflection in this shield.",
+       "by": "athena",
+       "to": "perseus",
+       "actors": [
+        "athena",
+        "perseus"
+       ],
+       "emotion": {
+        "athena": "determined",
+        "perseus": "despair"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Hermes gave him a curved sword of adamant, sharp enough to cut through the Gorgon's scales.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "awe"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "medusa"
+       ]
+      },
+      {
+       "say": "But he still needed three more things, and only certain nymphs had them.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "To find the nymphs, he must first find the Graeae, the Grey Sisters.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 700.0,
+       "s": 1.2
+      },
+      {
+       "art": "fire",
+       "x": 850.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The Grey Sisters were three old women, sisters of the Gorgons, who were born already grey.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "walk:1100"
+       }
+      },
+      {
+       "say": "Between them they had only one eye and one tooth, and they passed them from hand to hand.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Perseus crept close, and as one sister passed the eye to another, he snatched it.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "reach"
+       },
+       "focus": true
+      },
+      {
+       "say": "I have your eye. Tell me the way to the nymphs, and you shall have it back.",
+       "by": "perseus",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "Their names were Deino, Enyo and Pemphredo: Dread, Horror and Alarm.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They groped for the eye, each blaming the others, until they understood that a stranger had it.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The blind sisters wailed and cursed, but in the end they told him.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1250.0
+      },
+      {
+       "art": "basket",
+       "x": 1000.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The nymphs welcomed him and gave him three gifts.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Winged sandals, so that he could fly.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "reach"
+       }
+      },
+      {
+       "say": "A magic bag called the kibisis, strong enough to hold the Gorgon's head.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "joy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "medusa"
+       ]
+      },
+      {
+       "say": "And the cap of Hades, god of the dead, which made whoever wore it invisible.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Perseus fastened the sandals to his feet and rose into the air.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "jump"
+       },
+       "sfx": "WHOOSH!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Head of the Gorgon",
+   "ref": "Ovid, Metamorphoses IV",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 700.0,
+       "y": 620.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Perseus flew west for days, over seas and mountains and the burning sands of Libya.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He passed the place where the Titan Atlas holds up the sky, and lands where no Greek had ever been.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The further he went, the colder and darker the world became, until he reached the stream of Ocean that circles the earth.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "fear"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 450.0
+      },
+      {
+       "who": "medusa",
+       "x": 1250.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "stone",
+       "x": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "stone",
+       "x": 1650.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He flew west to the edge of the world and found the Gorgons' cave.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "It was night, and the three sisters lay asleep.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "All around stood statues of men and animals: everyone who had ever looked at Medusa.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Perseus walked backwards towards her, watching only the shining shield.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "walk:900"
+       }
+      },
+      {
+       "say": "In it he saw the snakes on her head stirring in their sleep.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Athena guided his hand, and with one stroke he cut off Medusa's head.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "perseus": "strike"
+       },
+       "sfx": "SHHKK!",
+       "focus": true,
+       "offscreen": [
+        "athena"
+       ]
+      },
+      {
+       "say": "Without looking, he pushed the head into the bag and pulled the cord tight.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "perseus": "reach"
+       }
+      },
+      {
+       "say": "From Medusa's neck sprang two children of Poseidon: Pegasus, the winged horse, and Chrysaor, a warrior with a golden sword.",
+       "by": "narrator",
+       "actors": [
+        "medusa"
+       ],
+       "emotion": {
+        "medusa": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "medusa": "vanish"
+       }
+      },
+      {
+       "say": "Pegasus shook out his white wings and flew away into the sky; later, another hero named Bellerophon would ride him.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Ovid adds that as Perseus flew home over the deserts of Libya, drops of blood fell from the bag, and every drop became a snake.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "stone",
+       "x": 400.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The other two Gorgons woke, screamed, and flew after him.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "perseus": "run:1500"
+       },
+       "sfx": "SHRIEEK!"
+      },
+      {
+       "say": "But Perseus put on the cap of Hades and vanished, and they could not find him.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "vanish"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Andromeda",
+   "ref": "Ovid, Metamorphoses IV",
+   "scenes": [
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "ripples"
+     ],
+     "cast": [
+      {
+       "who": "andromeda",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 960.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "Flying home over Ethiopia, Perseus saw a young woman chained to a rock at the edge of the sea.",
+       "by": "narrator",
+       "actors": [
+        "andromeda"
+       ],
+       "emotion": {
+        "andromeda": "fear"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "perseus"
+       ]
+      },
+      {
+       "say": "At first he thought she was a statue; only the wind in her hair and the tears on her face showed she was alive.",
+       "by": "narrator",
+       "actors": [
+        "andromeda"
+       ],
+       "emotion": {
+        "andromeda": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "She was Andromeda, daughter of King Cepheus and Queen Cassiopeia.",
+       "by": "narrator",
+       "actors": [
+        "andromeda"
+       ],
+       "emotion": {
+        "andromeda": "fear"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "ripples"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 500.0
+      },
+      {
+       "who": "andromeda",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1100.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "Why are you chained here?",
+       "by": "perseus",
+       "to": "andromeda",
+       "actors": [
+        "perseus",
+        "andromeda"
+       ],
+       "emotion": {
+        "perseus": "curious",
+        "andromeda": "fear"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At first she would not answer. Then, afraid he would think she had done something wrong, she told him.",
+       "by": "narrator",
+       "actors": [
+        "andromeda"
+       ],
+       "emotion": {
+        "andromeda": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "My mother boasted that she was more beautiful than the daughters of the sea. Poseidon sent a flood and a monster.",
+       "by": "andromeda",
+       "to": "perseus",
+       "actors": [
+        "andromeda",
+        "perseus"
+       ],
+       "emotion": {
+        "andromeda": "grief",
+        "perseus": "curious"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The oracle said only my death would save the kingdom. So my own father chained me here.",
+       "by": "andromeda",
+       "to": "perseus",
+       "actors": [
+        "andromeda",
+        "perseus"
+       ],
+       "emotion": {
+        "andromeda": "despair",
+        "perseus": "curious"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "On the shore, her parents stood weeping, holding each other, but doing nothing.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "I am Perseus, son of Zeus, who killed the Gorgon. If I save her, will you give her to me as my wife?",
+       "by": "perseus",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "Cepheus and Cassiopeia promised at once, and threw in their whole kingdom as a dowry.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Before they had finished speaking, the sea boiled, and a huge monster rose out of the waves.",
+       "by": "narrator",
+       "actors": [
+        "andromeda"
+       ],
+       "emotion": {
+        "andromeda": "fear"
+       },
+       "intensity": 3,
+       "sfx": "ROARRR!",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "storm",
+     "fx": [
+      "ripples",
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 500.0,
+       "y": 640.0
+      },
+      {
+       "who": "andromeda",
+       "x": 1600.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "cetus",
+       "x": 1150.0,
+       "s": 1.4
+      },
+      {
+       "art": "rock",
+       "x": 1600.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Perseus rose into the air on his winged sandals.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "jump"
+       }
+      },
+      {
+       "say": "He dived like an eagle and drove his sword into the monster's shoulder.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "strike"
+       },
+       "sfx": "SHHKK!"
+      },
+      {
+       "say": "The beast twisted and snapped; Perseus struck again and again between its scales.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "strike"
+       },
+       "sfx": "KRAKK!"
+      },
+      {
+       "say": "At last the monster sank, spouting blood, beneath the waves.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "joy"
+       },
+       "intensity": 3,
+       "sfx": "SPLASH!",
+       "focus": true
+      },
+      {
+       "say": "The people on the shore cheered, and Andromeda was set free.",
+       "by": "narrator",
+       "actors": [
+        "andromeda"
+       ],
+       "emotion": {
+        "andromeda": "joy"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "palace",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 700.0
+      },
+      {
+       "who": "andromeda",
+       "x": 1050.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 900.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Perseus asked to marry Andromeda, and her parents gladly agreed.",
+       "by": "narrator",
+       "actors": [
+        "perseus",
+        "andromeda"
+       ],
+       "emotion": {
+        "perseus": "love",
+        "andromeda": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But at the wedding feast a man named Phineus burst in with armed followers. Andromeda had been promised to him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Phineus had done nothing to save her, yet now he wanted her back.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Outnumbered, Perseus shouted to his friends to turn away, and pulled out Medusa's head.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "raise"
+       },
+       "sfx": "FWOOM!",
+       "focus": true,
+       "offscreen": [
+        "medusa"
+       ]
+      },
+      {
+       "say": "Phineus and his men froze where they stood, turned to stone in the middle of the feast.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Return",
+   "ref": "Apollodorus, Library 2.4.3",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "danae",
+       "x": 700.0
+      },
+      {
+       "who": "polydectes",
+       "x": 1250.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "candle",
+       "x": 500.0,
+       "s": 0.9
+      },
+      {
+       "art": "candle",
+       "x": 900.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "While Perseus was away, Polydectes no longer had to pretend.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "fear"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "perseus"
+       ]
+      },
+      {
+       "say": "He came for Danae with his guards, meaning to take her by force.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "polydectes": "walk:1050"
+       }
+      },
+      {
+       "say": "She ran to the altar of the gods, where by sacred law no one could lay hands on her.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "danae": "kneel"
+       }
+      },
+      {
+       "say": "You cannot stay there forever. Your son is dead, turned to stone at the end of the world.",
+       "by": "polydectes",
+       "to": "danae",
+       "actors": [
+        "polydectes",
+        "danae"
+       ],
+       "emotion": {
+        "polydectes": "cunning",
+        "danae": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then I will stay until I die too. I will never be your wife.",
+       "by": "danae",
+       "to": "polydectes",
+       "actors": [
+        "danae",
+        "polydectes"
+       ],
+       "emotion": {
+        "danae": "determined",
+        "polydectes": "cunning"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "The good fisherman Dictys hid at the altar with her, bringing her food, and together they waited, month after month.",
+       "by": "narrator",
+       "actors": [
+        "danae"
+       ],
+       "emotion": {
+        "danae": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "palace",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 500.0
+      },
+      {
+       "who": "polydectes",
+       "x": 1300.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1650.0,
+       "n": 4
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Meanwhile on Seriphos, Polydectes had been hounding Danae, who had taken refuge at an altar to escape him.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "amused"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "danae"
+       ]
+      },
+      {
+       "say": "When Perseus walked into his hall, the king laughed.",
+       "by": "narrator",
+       "actors": [
+        "polydectes"
+       ],
+       "emotion": {
+        "polydectes": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So, the boaster returns! And where is my gift?",
+       "by": "polydectes",
+       "to": "perseus",
+       "actors": [
+        "polydectes",
+        "perseus"
+       ],
+       "emotion": {
+        "polydectes": "contempt",
+        "perseus": "determined"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "Here it is!",
+       "by": "perseus",
+       "to": "polydectes",
+       "actors": [
+        "perseus",
+        "polydectes"
+       ],
+       "emotion": {
+        "perseus": "rage",
+        "polydectes": "contempt"
+       },
+       "intensity": 3,
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "He drew out the Gorgon's head and held it high.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "rage"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "raise"
+       },
+       "sfx": "FWOOM!",
+       "focus": true,
+       "offscreen": [
+        "medusa"
+       ]
+      },
+      {
+       "say": "Polydectes and all his friends were turned to stone where they sat.",
+       "by": "narrator",
+       "actors": [
+        "polydectes",
+        "crowd"
+       ],
+       "emotion": {
+        "polydectes": "shocked",
+        "crowd": "shocked"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "isle",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 700.0
+      },
+      {
+       "who": "danae",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "athena",
+       "x": 1500.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "mirror",
+       "x": 1400.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Perseus found his mother safe, and made the kind fisherman Dictys king of the island.",
+       "by": "narrator",
+       "actors": [
+        "perseus",
+        "danae"
+       ],
+       "emotion": {
+        "perseus": "love",
+        "danae": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "perseus": "embrace"
+       }
+      },
+      {
+       "say": "Then he gave back the gods' gifts: the sandals, the bag and the cap went to Hermes.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "athena": "appear"
+       }
+      },
+      {
+       "say": "And he gave Medusa's head to Athena, who set it in the centre of her shield, the aegis.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "athena": "reach"
+       },
+       "offscreen": [
+        "medusa"
+       ]
+      },
+      {
+       "say": "Ever after, the Gorgon's face stared out from the goddess's armour, terrifying her enemies.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "pride"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "medusa"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Prophecy Fulfilled",
+   "ref": "Apollodorus, Library 2.4.4",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "perseus",
+       "x": 600.0
+      },
+      {
+       "who": "acrisius",
+       "x": 1300.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1650.0,
+       "n": 4
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "And what of old King Acrisius?",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "When he heard that his grandson was coming home, he fled to the city of Larissa.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "acrisius": "walk:1500"
+       }
+      },
+      {
+       "say": "Perseus went to Larissa too; not for revenge, but to compete in the funeral games held there.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He threw the discus.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "perseus": "raise"
+       }
+      },
+      {
+       "say": "A gust of wind caught it, and it struck an old man in the crowd and killed him.",
+       "by": "narrator",
+       "actors": [
+        "acrisius"
+       ],
+       "emotion": {
+        "acrisius": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "acrisius": "fall"
+       },
+       "sfx": "THUNK!",
+       "focus": true
+      },
+      {
+       "say": "The old man was Acrisius. The prophecy had come true after all.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "perseus": "kneel"
+       }
+      },
+      {
+       "say": "Perseus was so ashamed that he would not rule Argos. He traded kingdoms with his cousin, and founded the city of Mycenae instead.",
+       "by": "narrator",
+       "actors": [
+        "perseus"
+       ],
+       "emotion": {
+        "perseus": "shame"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stars and Shields",
+   "ref": "Myth to Constellation",
+   "scenes": [
+    {
+     "place": "sea",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "athena",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "moon",
+       "x": 1500.0,
+       "y": 300.0,
+       "s": 0.8
+      },
+      {
+       "art": "star",
+       "x": 500.0,
+       "y": 250.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "The Greeks said that the gods placed Perseus, Andromeda, her parents and the sea monster among the stars.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "perseus",
+        "andromeda"
+       ]
+      },
+      {
+       "say": "Look north on an autumn night and you can still find them, with Perseus holding up the Gorgon's head.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "perseus",
+        "medusa"
+       ]
+      },
+      {
+       "say": "One bright star in that head dims and brightens every three days. Astronomers call it Algol, from the Arabic for the demon's head.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The story is very old. Hesiod knew it around 700 BC, and Greek vase painters loved it.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Medusa's face was painted on shields, carved over doorways and worn on jewellery, to scare away evil.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "medusa"
+       ]
+      },
+      {
+       "say": "Perseus's descendants became the great royal family of Mycenae, and his great-grandson was Heracles, the strongest of all heroes.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "perseus"
+       ]
+      },
+      {
+       "say": "In 1554, the Florentine sculptor Benvenuto Cellini cast a bronze Perseus holding up Medusa's head; it still stands in a public square in Florence.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "perseus",
+        "medusa"
+       ]
+      },
+      {
+       "say": "Caravaggio painted Medusa's head on a real round shield, her mouth open in a scream at the instant of death.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "medusa"
+       ]
+      },
+      {
+       "say": "And the story has been retold in films, games and novels, from the stop-motion Clash of the Titans in 1981 to modern young-adult books.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Was she a monster or a victim? The ancient sources do not agree, and many modern artists have painted her with sympathy.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Perseus himself does not win by strength alone. He wins by the help he accepts, and by looking at danger only through a reflection.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "perseus"
+       ]
+      },
+      {
+       "say": "Perhaps that is the oldest lesson in the story: some things are too terrible to face directly, but with wisdom you can still find a way past them.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And there is one more lesson, in the first scene of all.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Acrisius locked his daughter in bronze and threw his grandson into the sea, to escape a prophecy.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "acrisius"
+       ]
+      },
+      {
+       "say": "Everything he did to avoid his fate only carried him, step by step, towards a stray discus on a windy day.",
+       "by": "narrator",
+       "actors": [
+        "athena"
+       ],
+       "emotion": {
+        "athena": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

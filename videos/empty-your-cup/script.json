@@ -1,0 +1,2794 @@
+{
+ "format": "zen/1",
+ "id": "empty-your-cup",
+ "title": "Empty Your Cup",
+ "channel": "osho",
+ "order": 2,
+ "logline": "A professor comes to a Zen master to learn about Zen and is served tea until it overflows; four old stories of Japanese masters show what happens when the mind is too full to receive anything new.",
+ "style": "philosophical ink and paper animation",
+ "characters": {
+  "nanin": {
+   "name": "Nan-in",
+   "art": "master",
+   "role": "The master who pours the tea",
+   "description": "A Japanese Zen master of the Meiji era, remembered for a single cup of tea.",
+   "look": "Saffron robe, grey beard and brows, bare feet.",
+   "personality": "Quiet, courteous, merciless in his simplicity.",
+   "acting": "Kneels with perfect stillness; pours slowly and keeps pouring; looks up with a gentle smile.",
+   "aliases": [
+    "the master",
+    "the old master"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "archetype": "master",
+   "teaching": "That a mind full of opinions cannot receive anything new."
+  },
+  "professor": {
+   "name": "Professor",
+   "art": "professor",
+   "role": "The university professor who has come to learn",
+   "description": "A learned professor from a Tokyo university who has read everything about Zen and wants to add it to his knowledge.",
+   "look": "Dark kimono and hakama, round spectacles, neat parted hair, small moustache.",
+   "personality": "Brilliant, talkative, eager, used to being the cleverest man in the room.",
+   "acting": "Talks with his hands, adjusts his spectacles, leans forward to make a point; jumps back when the tea spills.",
+   "aliases": [
+    "the professor",
+    "the scholar",
+    "the visitor"
+   ],
+   "default_emotion": "pride",
+   "voice": "bm_lewis",
+   "speed": 0.97,
+   "archetype": "skeptic",
+   "teaching": "That knowledge can become the very thing that blocks understanding."
+  },
+  "tanzan": {
+   "name": "Tanzan",
+   "art": "monk",
+   "role": "The monk who carries the girl",
+   "description": "A Zen monk of the nineteenth century, known for his freedom from rules for their own sake.",
+   "look": "Dark red monk's robe with an orange sash, shaved head.",
+   "personality": "Relaxed, kind, practical, amused.",
+   "acting": "Walks easily through mud, lifts without hesitation, sets down without looking back.",
+   "aliases": [
+    "the older monk"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_daniel",
+   "speed": 0.92,
+   "archetype": "monk",
+   "teaching": "That the mind can put down what the body has put down."
+  },
+  "ekido": {
+   "name": "Ekido",
+   "art": "seeker",
+   "role": "The monk who cannot put her down",
+   "description": "Tanzan's younger companion, a strict monk who keeps every rule, including the one against touching women.",
+   "look": "Teal tunic, short dark hair.",
+   "personality": "Serious, scrupulous, silently stewing.",
+   "acting": "Walks stiffly, glances sideways, opens his mouth and closes it, finally bursts out.",
+   "aliases": [
+    "the younger monk"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_liam",
+   "speed": 0.97,
+   "archetype": "seeker",
+   "teaching": "That the rule kept outwardly can be broken a thousand times inwardly."
+  },
+  "girl": {
+   "name": "Girl",
+   "art": "dancer",
+   "role": "The girl at the muddy crossing",
+   "description": "A young woman in a silk kimono who cannot cross a flooded road without ruining her clothes.",
+   "look": "Pink silk kimono, gold sash, dark hair in a bun.",
+   "personality": "Shy, grateful.",
+   "acting": "Hesitates at the mud's edge, bows, is carried, bows again.",
+   "aliases": [
+    "the girl",
+    "the young woman"
+   ],
+   "default_emotion": "worried",
+   "voice": "af_bella",
+   "speed": 1.0,
+   "archetype": "other",
+   "teaching": "That help given freely leaves no debt."
+  },
+  "hakuin": {
+   "name": "Hakuin",
+   "art": "elder",
+   "role": "The master falsely accused",
+   "description": "Hakuin Ekaku, one of the greatest Japanese Zen masters of the eighteenth century, admired by his neighbours for a pure life.",
+   "look": "Lavender robe, white head cloth, long white beard.",
+   "personality": "Imperturbable, tender, unconcerned with reputation.",
+   "acting": "Receives insults and praise with the same small bow; cradles the baby with great care.",
+   "aliases": [
+    "the master",
+    "the old monk"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_daniel",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "That one's own peace cannot depend on what others say."
+  },
+  "parent": {
+   "name": "Father",
+   "art": "man",
+   "role": "The angry father of the accused",
+   "description": "A grocer of the village whose unmarried daughter becomes pregnant.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Proud of his family name, explosive, then ashamed.",
+   "acting": "Storms in, shouts, points; later bows to the ground.",
+   "aliases": [
+    "the parents",
+    "the girl's father"
+   ],
+   "default_emotion": "angry",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "That anger which follows a rumour must one day apologise."
+  },
+  "ryokan": {
+   "name": "Ryokan",
+   "art": "shepherd",
+   "role": "The poor hermit who gives the thief his clothes",
+   "description": "Ryokan Taigu, an eccentric Zen monk and poet of the early nineteenth century who lived alone in a hut and played with village children.",
+   "look": "Brown patched tunic, cream head cloth, a staff, a short beard.",
+   "personality": "Childlike, poor by choice, endlessly generous.",
+   "acting": "Moves slowly, gives everything away with both hands, sits gazing at the moon.",
+   "aliases": [
+    "the hermit",
+    "the old monk"
+   ],
+   "default_emotion": "serene",
+   "voice": "am_eric",
+   "speed": 0.92,
+   "archetype": "fool",
+   "teaching": "That what is truly ours can never be stolen."
+  },
+  "thief": {
+   "name": "Thief",
+   "art": "robber",
+   "role": "The thief who finds nothing to steal",
+   "description": "A small-time burglar who breaks into Ryokan's hut and finds nothing worth taking.",
+   "look": "Black head wrap, dark tunic, stubble.",
+   "personality": "Nervous, embarrassed, thoroughly confused.",
+   "acting": "Creeps, searches frantically, freezes when caught, runs off clutching the clothes.",
+   "aliases": [
+    "the thief",
+    "the burglar"
+   ],
+   "default_emotion": "fear",
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "archetype": "other",
+   "teaching": "That poverty can be a kind of wealth."
+  },
+  "joshu": {
+   "name": "Joshu",
+   "art": "elder",
+   "role": "The master who answers everything with tea",
+   "description": "Zhaozhou Congshen, a Chinese Chan master of the ninth century, Joshu in Japanese, who taught until the age of one hundred and twenty.",
+   "look": "Lavender robe, white head cloth, long white beard.",
+   "personality": "Plain, dry, playful, impossible to argue with.",
+   "acting": "Sits by the kettle, answers without looking up, pours.",
+   "aliases": [
+    "Zhaozhou",
+    "the old master"
+   ],
+   "default_emotion": "amused",
+   "voice": "bm_daniel",
+   "speed": 0.88,
+   "archetype": "master",
+   "teaching": "That enlightenment is not elsewhere; it is this cup of tea."
+  },
+  "banzo": {
+   "name": "Banzo",
+   "art": "samurai",
+   "role": "The great swordmaster who makes his pupil wait",
+   "description": "A famous master of the sword who takes a young man as his servant and never mentions swords.",
+   "look": "Dark blue robe, topknot, a sword at the sash.",
+   "personality": "Severe, patient, unpredictable.",
+   "acting": "Silent for long stretches; strikes without warning with a wooden sword.",
+   "aliases": [
+    "the swordmaster",
+    "the old master"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_onyx",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "That impatience is only another kind of fullness."
+  },
+  "matajuro": {
+   "name": "Matajuro",
+   "art": "farmer",
+   "role": "The impatient pupil",
+   "description": "Matajuro Yagyu, son of a famous swordsman, sent away by his father as hopeless, who goes to Banzo to learn quickly.",
+   "look": "Green tunic, wide straw hat.",
+   "personality": "Eager, anxious, ambitious, later alert and calm.",
+   "acting": "Asks too many questions, works at chores, jumps at every sound; finally moves without thinking.",
+   "aliases": [
+    "the young man",
+    "the pupil"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "archetype": "seeker",
+   "teaching": "That the student who wants it fastest learns it slowest."
+  }
+ },
+ "chapters": [
+  {
+   "title": "A Professor Comes to Tea",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "nanin",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "professor",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "teapot",
+       "x": 900.0,
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "cup",
+       "x": 1020.0,
+       "y": 860.0,
+       "s": 0.6
+      },
+      {
+       "art": "mat",
+       "x": 950.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "In Japan during the Meiji era, when the country was opening to the West and its universities were new, a professor went to visit a Zen master.",
+       "by": "narrator",
+       "actors": [
+        "nanin",
+        "professor"
+       ],
+       "emotion": {
+        "nanin": "serene",
+        "professor": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The master's name was Nan-in, and he lived in a simple temple.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "After more than two centuries of isolation, Japan was racing to learn railways, telegraphs, medicine and philosophy from the West.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "New universities were founded, and a new kind of man appeared: the professor, who studied everything, including Japan's own traditions, as objects of research.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Buddhism itself was under pressure, with temples closed and lands confiscated in the early years of the new government.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The professor had read a great deal about Zen, and he came to inquire about it, as one more subject to master.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "professor": "bow"
+       }
+      },
+      {
+       "say": "Nan-in welcomed him, and invited him to sit, and offered him tea.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nanin": "bow"
+       }
+      },
+      {
+       "say": "While the water heated, the professor talked.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "professor": "point"
+       }
+      },
+      {
+       "say": "I have studied the sutras, the records of the old masters, the histories of the schools.",
+       "by": "professor",
+       "to": "nanin",
+       "actors": [
+        "professor",
+        "nanin"
+       ],
+       "emotion": {
+        "professor": "pride",
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "delivery": "fast"
+      },
+      {
+       "say": "I have my own theories about satori, and some questions about the koans that I would like your opinion on.",
+       "by": "professor",
+       "to": "nanin",
+       "actors": [
+        "professor",
+        "nanin"
+       ],
+       "emotion": {
+        "professor": "curious",
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He talked about the Rinzai school and the Soto school, about Dogen and Bodhidharma, about Western philosophy and how it compared.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Nan-in said nothing, and listened, and when the tea was ready, he began to pour.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "nanin",
+       "x": 860.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "professor",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "teapot",
+       "x": 960.0,
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "cup",
+       "x": 1040.0,
+       "y": 860.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "He poured the professor's cup full.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nanin": "reach"
+       }
+      },
+      {
+       "say": "And then he kept on pouring.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The tea rose to the brim, spilled over into the saucer, ran across the low table.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "professor": "look"
+       }
+      },
+      {
+       "say": "The professor watched the tea overflowing, and finally could no longer restrain himself.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "surprise"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "It is overfull! No more will go in!",
+       "by": "professor",
+       "to": "nanin",
+       "actors": [
+        "professor",
+        "nanin"
+       ],
+       "emotion": {
+        "professor": "shocked",
+        "nanin": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "professor": "raise"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "Nan-in set down the pot, and looked at him.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "nanin": "look"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "Like this cup, you are full of your own opinions and speculations.",
+       "by": "nanin",
+       "to": "professor",
+       "actors": [
+        "nanin",
+        "professor"
+       ],
+       "emotion": {
+        "nanin": "calm",
+        "professor": "shocked"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "How can I show you Zen unless you first empty your cup?",
+       "by": "nanin",
+       "to": "professor",
+       "actors": [
+        "nanin",
+        "professor"
+       ],
+       "emotion": {
+        "nanin": "love",
+        "professor": "shocked"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "The professor sat, staring at the puddle of tea.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "shame"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "How can anything new be poured into a cup that is already full?",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "love"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Full Cup",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nanin",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "cup",
+       "x": 1300.0,
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "teapot",
+       "x": 600.0,
+       "y": 860.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "It is one of the shortest stories in all of Zen, and one of the best known.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Osho returned to it again and again, because, he said, it describes almost everyone.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "We think we come to new experiences with open minds, but we rarely do.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "We come already knowing what we will find, how it should look, and what we think about it.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The professor did not ask a single question and wait for the answer.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He came to Nan-in not to learn but to compare, to see whether the master would agree with what he already thought.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "hakuin"
+       ]
+      },
+      {
+       "say": "Knowledge in itself is not the problem.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The professor's learning would be useful in a library or a lecture hall.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The problem is knowledge that has become a wall, a fullness that leaves no room for surprise.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "An empty cup is not a stupid cup; it is a cup that is ready to be used.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "Notice too that Nan-in does not argue with a single thing the professor said.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "professor"
+       ]
+      },
+      {
+       "say": "He does not correct his history or debate his theories; he simply pours.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A teacher in the twentieth century, Shunryu Suzuki, put it this way: the beginner's mind sees many possibilities, the expert's mind sees few.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In the beginner's mind there are many possibilities; in the expert's, few.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Way of Tea",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "nanin",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "teapot",
+       "x": 800.0,
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "cup",
+       "x": 1100.0,
+       "y": 860.0,
+       "s": 0.6
+      },
+      {
+       "art": "bamboo",
+       "x": 1700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "It is no accident that the story is told over a cup of tea.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In Japan, tea and Zen arrived together.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In the twelfth century a monk named Eisai brought tea seeds back from China, along with the teachings of the Rinzai school.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He wrote that tea kept monks awake through the long hours of meditation, and he praised it as medicine for body and mind.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Over the centuries, the drinking of tea became an art and a discipline of its own.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "nanin": "reach"
+       }
+      },
+      {
+       "say": "The great tea master Sen no Rikyu, in the sixteenth century, made the ceremony simple and humble: a small hut, rough cups, a low door that everyone had to bow to enter.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Even a warlord had to leave his sword outside and crawl in like everyone else.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Tea people still speak of ichi-go ichi-e, one time, one meeting.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "This meeting, this cup, these people, will never happen again in exactly this way.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "To pour tea for a guest is to give them your whole attention, as if nothing else exists.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And that is exactly what the professor could not do: receive the moment in front of him.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "professor"
+       ]
+      },
+      {
+       "say": "One time, one meeting.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Muddy Road",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "storm",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "who": "tanzan",
+       "x": 500.0
+      },
+      {
+       "who": "ekido",
+       "x": 750.0
+      },
+      {
+       "who": "girl",
+       "x": 1350.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "stones",
+       "x": 1100.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The second story is about another kind of fullness.",
+       "by": "narrator",
+       "actors": [
+        "tanzan",
+        "ekido"
+       ],
+       "emotion": {
+        "tanzan": "calm",
+        "ekido": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Two monks, Tanzan and Ekido, were once travelling together down a muddy road.",
+       "by": "narrator",
+       "actors": [
+        "tanzan",
+        "ekido"
+       ],
+       "emotion": {
+        "tanzan": "calm",
+        "ekido": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tanzan": "walk:900",
+        "ekido": "walk:1100"
+       }
+      },
+      {
+       "say": "A heavy rain was still falling, and the road had turned into a river of mud.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Coming around a bend, they met a lovely girl in a silk kimono and sash, unable to cross the intersection.",
+       "by": "narrator",
+       "actors": [
+        "girl"
+       ],
+       "emotion": {
+        "girl": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "girl": "look"
+       }
+      },
+      {
+       "say": "To step into that mud would ruin her silk, and perhaps her whole family's investment in her wedding clothes.",
+       "by": "narrator",
+       "actors": [
+        "girl"
+       ],
+       "emotion": {
+        "girl": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Come on, girl.",
+       "by": "tanzan",
+       "to": "girl",
+       "actors": [
+        "tanzan",
+        "girl"
+       ],
+       "emotion": {
+        "tanzan": "happy",
+        "girl": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "tanzan": "wave"
+       }
+      },
+      {
+       "say": "Tanzan lifted her in his arms and carried her across the mud.",
+       "by": "narrator",
+       "actors": [
+        "tanzan",
+        "girl"
+       ],
+       "emotion": {
+        "tanzan": "happy",
+        "girl": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "tanzan": "carry"
+       }
+      },
+      {
+       "say": "He set her down on the dry ground on the other side, and she bowed her thanks.",
+       "by": "narrator",
+       "actors": [
+        "girl"
+       ],
+       "emotion": {
+        "girl": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "girl": "bow"
+       }
+      },
+      {
+       "say": "And Tanzan walked on, without looking back.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "tanzan": "walk:1700"
+       }
+      },
+      {
+       "say": "Ekido did not say a word.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "shocked"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tanzan",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "ekido",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 930.0,
+       "y": 850.0,
+       "s": 0.8
+      },
+      {
+       "art": "pagoda",
+       "x": 1600.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "They walked on through the afternoon in silence.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Ekido was not silent inside; inside, he was arguing all day long.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Monks were forbidden to touch women, forbidden even to look at young and lovely ones.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And Tanzan had not only touched her, he had picked her up and held her in his arms in front of everyone.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "That night, when they reached a temple to lodge, he could no longer restrain himself.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "ekido": "point"
+       }
+      },
+      {
+       "say": "We monks do not go near females, especially not young and lovely ones. It is dangerous. Why did you do that?",
+       "by": "ekido",
+       "to": "tanzan",
+       "actors": [
+        "ekido",
+        "tanzan"
+       ],
+       "emotion": {
+        "ekido": "rage",
+        "tanzan": "serene"
+       },
+       "intensity": 3,
+       "delivery": "shout"
+      },
+      {
+       "say": "Tanzan looked at him for a moment.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "tanzan": "look"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "I left the girl there. Are you still carrying her?",
+       "by": "tanzan",
+       "to": "ekido",
+       "actors": [
+        "tanzan",
+        "ekido"
+       ],
+       "emotion": {
+        "tanzan": "calm",
+        "ekido": "rage"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Ekido had no answer.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "shame"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Tanzan had carried her for a few muddy steps and put her down.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Ekido had carried her all day long, in his mind, through miles of silent argument.",
+       "by": "narrator",
+       "actors": [
+        "ekido"
+       ],
+       "emotion": {
+        "ekido": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "I left her at the crossing. Are you still carrying her?",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    },
+    {
+     "place": "zen",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tanzan",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "candle",
+       "x": 700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Osho loved this story because it exposes how we carry things that were over long ago.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "An insult from years ago, a mistake we made at school, an argument with a parent who has died.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The event lasted a moment, and we have been carrying it for decades.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The same fullness that kept the professor from hearing Nan-in kept Ekido from seeing the girl as she was.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "nanin",
+        "professor",
+        "ekido",
+        "girl"
+       ]
+      },
+      {
+       "say": "Ekido saw a rule broken; Tanzan saw a person who needed help across the mud.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "ekido"
+       ]
+      },
+      {
+       "say": "Rules have their place; but a rule held in a full mind can become a heavier burden than any girl in a kimono.",
+       "by": "narrator",
+       "actors": [
+        "tanzan"
+       ],
+       "emotion": {
+        "tanzan": "calm"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Have a Cup of Tea",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "joshu",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "teapot",
+       "x": 850.0,
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "cup",
+       "x": 950.0,
+       "y": 860.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "In China, centuries before Nan-in, an old master named Joshu answered almost everything with tea.",
+       "by": "narrator",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "nanin"
+       ]
+      },
+      {
+       "say": "A monk arrived at his monastery, and Joshu asked if he had been there before.",
+       "by": "narrator",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Yes, the monk said.",
+       "by": "narrator",
+       "actors": [
+        "joshu",
+        "crowd"
+       ],
+       "emotion": {
+        "joshu": "serene",
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Have a cup of tea.",
+       "by": "joshu",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "joshu": "reach"
+       }
+      },
+      {
+       "say": "Another monk arrived, and Joshu asked him the same question, and he said no, he had never been there before.",
+       "by": "narrator",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Have a cup of tea.",
+       "by": "joshu",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "joshu": "reach"
+       }
+      },
+      {
+       "say": "The head monk of the temple was puzzled, and asked why he gave the same answer to both.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Head monk!",
+       "by": "joshu",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "joshu": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "Yes, master?",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Have a cup of tea.",
+       "by": "joshu",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "amused"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Whether you have been here before or not, whether you are new or experienced, whether you understand or not, the tea is here, now.",
+       "by": "narrator",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "amused"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "Joshu's cup is always empty enough to be poured again.",
+       "by": "narrator",
+       "actors": [
+        "joshu"
+       ],
+       "emotion": {
+        "joshu": "amused"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Is That So",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "hakuin",
+       "x": 760.0
+      },
+      {
+       "who": "parent",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "The third story is about the Zen master Hakuin, who lived in the eighteenth century and was praised by his neighbours as one living a pure life.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Near his temple lived a family who kept a food store, and they had a beautiful daughter.",
+       "by": "narrator",
+       "actors": [
+        "hakuin",
+        "parent"
+       ],
+       "emotion": {
+        "hakuin": "serene",
+        "parent": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One day, without any warning, the parents discovered that she was pregnant.",
+       "by": "narrator",
+       "actors": [
+        "parent"
+       ],
+       "emotion": {
+        "parent": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "They were furious, and demanded to know who the father was.",
+       "by": "narrator",
+       "actors": [
+        "parent"
+       ],
+       "emotion": {
+        "parent": "rage"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "At first she would not confess, but after much harassment she named Hakuin.",
+       "by": "narrator",
+       "actors": [
+        "parent"
+       ],
+       "emotion": {
+        "parent": "rage"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In great anger the parents went to the master.",
+       "by": "narrator",
+       "actors": [
+        "parent",
+        "hakuin"
+       ],
+       "emotion": {
+        "parent": "rage",
+        "hakuin": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "parent": "walk:950"
+       },
+       "offscreen": [
+        "nanin"
+       ]
+      },
+      {
+       "say": "You! You are the father of our daughter's child!",
+       "by": "parent",
+       "to": "hakuin",
+       "actors": [
+        "parent",
+        "hakuin"
+       ],
+       "emotion": {
+        "parent": "rage",
+        "hakuin": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "parent": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "Is that so?",
+       "by": "hakuin",
+       "to": "parent",
+       "actors": [
+        "hakuin",
+        "parent"
+       ],
+       "emotion": {
+        "hakuin": "serene",
+        "parent": "rage"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "When the child was born, it was brought to Hakuin.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "By this time he had lost his reputation, which did not trouble him, but he took very good care of the child.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He obtained milk from his neighbours and everything else the little one needed.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "carry"
+       }
+      },
+      {
+       "say": "The neighbours who had praised him now whispered behind their hands as he passed.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "hakuin",
+       "x": 760.0
+      },
+      {
+       "who": "parent",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 0.9
+      },
+      {
+       "art": "basket",
+       "x": 900.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "A year later, the girl could stand it no longer.",
+       "by": "narrator",
+       "actors": [
+        "parent"
+       ],
+       "emotion": {
+        "parent": "shame"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "girl"
+       ]
+      },
+      {
+       "say": "She told her parents the truth: the real father was a young man who worked in the fish market.",
+       "by": "narrator",
+       "actors": [
+        "parent"
+       ],
+       "emotion": {
+        "parent": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The mother and father went at once to Hakuin, bowed low, asked his forgiveness, and asked to have the child back.",
+       "by": "narrator",
+       "actors": [
+        "parent"
+       ],
+       "emotion": {
+        "parent": "shame"
+       },
+       "intensity": 3,
+       "action": {
+        "parent": "kneel"
+       }
+      },
+      {
+       "say": "Hakuin was willing, and in yielding the child, all he said was this.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "reach"
+       }
+      },
+      {
+       "say": "Is that so?",
+       "by": "hakuin",
+       "to": "parent",
+       "actors": [
+        "hakuin",
+        "parent"
+       ],
+       "emotion": {
+        "hakuin": "serene",
+        "parent": "shame"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "The same two words, for disgrace and for honour.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Hakuin's cup was so empty that neither blame nor praise could find anywhere to settle.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He did not need to defend his name, because he was not living inside his name.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And what was left, with all that emptiness, was a man free to care for a baby that was not his own.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Is that so? To blame and to praise, the same answer.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "love"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ten Years, Thirty Years",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "matajuro",
+       "x": 700.0
+      },
+      {
+       "who": "banzo",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "pagoda",
+       "x": 1650.0,
+       "s": 0.9
+      },
+      {
+       "art": "bucket",
+       "x": 450.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "There is a story of a young man named Matajuro, son of a famous swordsman, whose father had given up on him.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "matajuro": "bow"
+       }
+      },
+      {
+       "say": "Determined to prove himself, he climbed the mountain to the great swordmaster Banzo.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "If I become your pupil, how many years will it take me to become a master?",
+       "by": "matajuro",
+       "to": "banzo",
+       "actors": [
+        "matajuro",
+        "banzo"
+       ],
+       "emotion": {
+        "matajuro": "worried",
+        "banzo": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "matajuro": "kneel"
+       }
+      },
+      {
+       "say": "The rest of your life.",
+       "by": "banzo",
+       "to": "matajuro",
+       "actors": [
+        "banzo",
+        "matajuro"
+       ],
+       "emotion": {
+        "banzo": "calm",
+        "matajuro": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "I cannot wait that long. If I work very hard, how long will it take?",
+       "by": "matajuro",
+       "to": "banzo",
+       "actors": [
+        "matajuro",
+        "banzo"
+       ],
+       "emotion": {
+        "matajuro": "despair",
+        "banzo": "calm"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Oh, maybe ten years.",
+       "by": "banzo",
+       "to": "matajuro",
+       "actors": [
+        "banzo",
+        "matajuro"
+       ],
+       "emotion": {
+        "banzo": "determined",
+        "matajuro": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "My father is getting old. If I work far more intensely, how long then?",
+       "by": "matajuro",
+       "to": "banzo",
+       "actors": [
+        "matajuro",
+        "banzo"
+       ],
+       "emotion": {
+        "matajuro": "determined",
+        "banzo": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Oh, maybe thirty years.",
+       "by": "banzo",
+       "to": "matajuro",
+       "actors": [
+        "banzo",
+        "matajuro"
+       ],
+       "emotion": {
+        "banzo": "menace",
+        "matajuro": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "banzo": "point"
+       }
+      },
+      {
+       "say": "Why is that? First you say ten, now thirty years?",
+       "by": "matajuro",
+       "to": "banzo",
+       "actors": [
+        "matajuro",
+        "banzo"
+       ],
+       "emotion": {
+        "matajuro": "shocked",
+        "banzo": "menace"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "A man in such a hurry seldom learns quickly.",
+       "by": "banzo",
+       "to": "matajuro",
+       "actors": [
+        "banzo",
+        "matajuro"
+       ],
+       "emotion": {
+        "banzo": "calm",
+        "matajuro": "shocked"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "The young man's cup was full of hurry.",
+       "by": "narrator",
+       "actors": [
+        "banzo",
+        "matajuro"
+       ],
+       "emotion": {
+        "banzo": "calm",
+        "matajuro": "shocked"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "Matajuro agreed to stay as a servant, and was forbidden even to speak of swords.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "matajuro": "work"
+       }
+      },
+      {
+       "say": "For three years he cooked, cleaned and tended the garden, and never touched a blade.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then one day Banzo crept up behind him and struck him with a wooden sword.",
+       "by": "narrator",
+       "actors": [
+        "banzo"
+       ],
+       "emotion": {
+        "banzo": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "banzo": "strike"
+       }
+      },
+      {
+       "say": "After that, the attacks came at any moment, day and night.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Matajuro had to be ready every second, with no room left in his mind for ambition, only attention.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He became one of the finest swordsmen in the land.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "serene"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "A man in such a hurry seldom learns quickly.",
+       "by": "narrator",
+       "actors": [
+        "matajuro"
+       ],
+       "emotion": {
+        "matajuro": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Moon Cannot Be Stolen",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "ryokan",
+       "x": 500.0
+      },
+      {
+       "who": "thief",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "hut",
+       "x": 1100.0
+      },
+      {
+       "art": "moon",
+       "x": 1600.0,
+       "y": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The fourth story belongs to Ryokan, a monk and poet who lived alone in a little hut at the foot of a mountain.",
+       "by": "narrator",
+       "actors": [
+        "ryokan"
+       ],
+       "emotion": {
+        "ryokan": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He owned almost nothing, played games with the village children, and wrote poems about falling leaves.",
+       "by": "narrator",
+       "actors": [
+        "ryokan"
+       ],
+       "emotion": {
+        "ryokan": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One evening he came home from a walk and found a thief rummaging through his hut.",
+       "by": "narrator",
+       "actors": [
+        "ryokan"
+       ],
+       "emotion": {
+        "ryokan": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ryokan": "walk:700"
+       }
+      },
+      {
+       "say": "There was nothing in it to steal.",
+       "by": "narrator",
+       "actors": [
+        "thief"
+       ],
+       "emotion": {
+        "thief": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "thief": "cower"
+       }
+      },
+      {
+       "say": "You may have come a long way to visit me, and you should not go away empty-handed.",
+       "by": "ryokan",
+       "to": "thief",
+       "actors": [
+        "ryokan",
+        "thief"
+       ],
+       "emotion": {
+        "ryokan": "love",
+        "thief": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "ryokan": "reach"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Please take my clothes as a gift.",
+       "by": "ryokan",
+       "to": "thief",
+       "actors": [
+        "ryokan",
+        "thief"
+       ],
+       "emotion": {
+        "ryokan": "happy",
+        "thief": "fear"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The thief was bewildered.",
+       "by": "narrator",
+       "actors": [
+        "thief"
+       ],
+       "emotion": {
+        "thief": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He took the clothes and slunk away into the night.",
+       "by": "narrator",
+       "actors": [
+        "thief"
+       ],
+       "emotion": {
+        "thief": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "thief": "run:1900"
+       }
+      },
+      {
+       "say": "Ryokan sat naked in the doorway, watching the moon.",
+       "by": "narrator",
+       "actors": [
+        "ryokan"
+       ],
+       "emotion": {
+        "ryokan": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ryokan": "sit"
+       }
+      },
+      {
+       "say": "Poor fellow. I wish I could have given him this beautiful moon.",
+       "by": "ryokan",
+       "actors": [
+        "ryokan"
+       ],
+       "emotion": {
+        "ryokan": "sad"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "The thief went away with the clothes, and missed the only treasure in the place.",
+       "by": "narrator",
+       "actors": [
+        "ryokan"
+       ],
+       "emotion": {
+        "ryokan": "sad"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "The thief left it behind: the moon in the window.",
+       "by": "narrator",
+       "actors": [
+        "ryokan"
+       ],
+       "emotion": {
+        "ryokan": "sad"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Art of Emptying",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "nanin",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "cup",
+       "x": 1250.0,
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "teapot",
+       "x": 700.0,
+       "y": 860.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "So many stories, and one cup.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The professor's cup was full of knowledge.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Ekido's cup was full of rules and a girl he could not put down.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "ekido"
+       ]
+      },
+      {
+       "say": "The angry parents' cup was full of reputation and rumour, while Hakuin's was empty enough to hold a child.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "hakuin"
+       ]
+      },
+      {
+       "say": "Matajuro's cup was full of hurry, until three years of chores emptied it.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "matajuro"
+       ]
+      },
+      {
+       "say": "The thief's cup was full of wanting, and Ryokan's was so empty it held the moon.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "ryokan"
+       ]
+      },
+      {
+       "say": "And old Joshu simply kept pouring tea for anyone who came.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "joshu"
+       ]
+      },
+      {
+       "say": "Emptying the cup does not mean throwing away everything you know.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Tanzan still knew the rules; he simply did not let them stop him seeing a person in the rain.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "tanzan"
+       ]
+      },
+      {
+       "say": "Hakuin still had a name; he simply did not need it to be spotless.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "hakuin"
+       ]
+      },
+      {
+       "say": "Emptiness here means space, and space is what makes anything useful.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "A room is useful because of the empty space inside its walls, and a cup because of the hollow it holds.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Osho put it simply: listen as if you are hearing something for the first time.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "With a friend, with a teacher, with the sunrise, try putting your conclusions down, just for a moment.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Notice how often the mind rushes in to say, I know this already.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And then, gently, set down the teapot of your own opinions.",
+       "by": "narrator",
+       "actors": [
+        "nanin"
+       ],
+       "emotion": {
+        "nanin": "amused"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "zen",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "professor",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "cup",
+       "x": 1150.0,
+       "y": 860.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "We are not told what happened to the professor after his tea.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Perhaps he went away offended, and wrote an article about rude Zen masters.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Or perhaps he came back the next day and said nothing at all, and simply held out his cup.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The story leaves that cup in our hands.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Empty your cup.",
+       "by": "narrator",
+       "actors": [
+        "professor"
+       ],
+       "emotion": {
+        "professor": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

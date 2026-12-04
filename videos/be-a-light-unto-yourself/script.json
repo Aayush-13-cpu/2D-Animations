@@ -1,0 +1,2507 @@
+{
+ "format": "zen/1",
+ "id": "be-a-light-unto-yourself",
+ "title": "Be a Light unto Yourself",
+ "channel": "osho",
+ "order": 5,
+ "logline": "From a prince who saw old age, sickness and death, to a dying teacher who refused to leave a successor: the stories of the Buddha, and his last instruction that no one can walk the path for you.",
+ "style": "philosophical ink and paper animation",
+ "characters": {
+  "buddha": {
+   "name": "Buddha",
+   "art": "buddha",
+   "role": "The prince who became the Awakened One",
+   "description": "Siddhartha Gautama, born a prince of the Shakya clan in the foothills of the Himalayas around the fifth century BC, who left his palace at twenty-nine and taught for forty-five years.",
+   "look": "Saffron robe over one shoulder, dark hair in tight curls with a topknot, long earlobes, a soft halo.",
+   "personality": "Calm, precise, compassionate, unhurried; never argues, always asks.",
+   "acting": "Sits still for long stretches, raises one hand gently, walks slowly with eyes lowered; touches the earth.",
+   "aliases": [
+    "Siddhartha",
+    "Gautama",
+    "the prince",
+    "the Awakened One",
+    "the Blessed One"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "archetype": "master",
+   "teaching": "That awakening is possible for anyone, and no one can do it for you."
+  },
+  "ananda": {
+   "name": "Ananda",
+   "art": "monk",
+   "role": "The devoted attendant",
+   "description": "The Buddha's cousin and personal attendant for twenty-five years, famous for his memory; he heard more teachings than anyone, yet was the last of the great disciples to awaken.",
+   "look": "Dark red monk's robe, orange sash, shaved head.",
+   "personality": "Loving, loyal, emotional, a little too attached to his teacher.",
+   "acting": "Walks one step behind, carries the bowl, weeps openly, kneels close.",
+   "aliases": [
+    "the attendant",
+    "the disciple",
+    "the cousin"
+   ],
+   "default_emotion": "love",
+   "voice": "bm_daniel",
+   "speed": 0.95,
+   "archetype": "monk",
+   "teaching": "That even love for the teacher must finally be let go."
+  },
+  "kisa": {
+   "name": "Kisa Gotami",
+   "art": "widow",
+   "role": "The mother who asks for her dead child to be healed",
+   "description": "A poor young woman of Savatthi whose only son dies as a toddler; mad with grief, she carries his body from house to house asking for medicine.",
+   "look": "Dark plum robe and head cloth.",
+   "personality": "Frantic, then exhausted, then quietly clear.",
+   "acting": "Clutches the bundle to her chest, knocks at doors, sits by the roadside, finally lays the child down.",
+   "aliases": [
+    "the young mother",
+    "the mother",
+    "the woman"
+   ],
+   "default_emotion": "grief",
+   "voice": "bf_isabella",
+   "speed": 0.92,
+   "archetype": "everyman",
+   "teaching": "That grief is not a private curse but the common lot of every house."
+  },
+  "angulimala": {
+   "name": "Angulimala",
+   "art": "robber",
+   "role": "The bandit who wears a garland of fingers",
+   "description": "A feared bandit of the Jalini forest who killed travellers and wore their fingers on a string; his name means garland of fingers.",
+   "look": "Black head wrap, dark tunic, stubble, a scar, a knife.",
+   "personality": "Violent, desperate, then astonished and reborn.",
+   "acting": "Runs with all his strength and cannot catch up; stops, drops the knife, kneels.",
+   "aliases": [
+    "the bandit",
+    "the murderer",
+    "the robber"
+   ],
+   "default_emotion": "rage",
+   "voice": "am_onyx",
+   "speed": 0.92,
+   "archetype": "other",
+   "teaching": "That no one is beyond change."
+  },
+  "sujata": {
+   "name": "Sujata",
+   "art": "woman",
+   "role": "The village woman who offers the rice milk",
+   "description": "A young woman of the village of Senani who brings an offering of rice cooked in milk to the starving ascetic under a tree.",
+   "look": "Pink robe, golden head scarf.",
+   "personality": "Devout, warm, simple.",
+   "acting": "Approaches shyly, offers the bowl with both hands, bows.",
+   "aliases": [
+    "the village girl",
+    "the young woman"
+   ],
+   "default_emotion": "happy",
+   "voice": "af_heart",
+   "speed": 0.97,
+   "archetype": "other",
+   "teaching": "That the middle way begins with a bowl of food."
+  },
+  "mara": {
+   "name": "Mara",
+   "art": "mephisto",
+   "role": "The tempter beneath the tree",
+   "description": "Mara, the lord of desire and death in Buddhist story, who tries to drive Siddhartha from his seat on the night of his awakening.",
+   "look": "Red skin, black hair swept into horns, black and crimson robes, a towering collar.",
+   "personality": "Seductive, mocking, furious, finally defeated.",
+   "acting": "Circles, sneers, gestures with sweeping arms, vanishes.",
+   "aliases": [
+    "the tempter",
+    "the lord of desire"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_fenrir",
+   "speed": 0.85,
+   "archetype": "other",
+   "teaching": "That the last obstacles to awakening are fear, desire and doubt in one's own mind."
+  },
+  "kashyapa": {
+   "name": "Mahakashyapa",
+   "art": "seeker",
+   "role": "The disciple who smiled",
+   "description": "Mahakashyapa, a senior disciple of the Buddha, remembered in the Zen tradition as the first to receive the wordless transmission.",
+   "look": "Teal robe, short dark hair.",
+   "personality": "Austere, silent, deeply perceptive.",
+   "acting": "Sits motionless at the back of the assembly; a slow, quiet smile.",
+   "aliases": [
+    "Kashyapa",
+    "the silent disciple"
+   ],
+   "default_emotion": "serene",
+   "voice": "am_liam",
+   "speed": 0.95,
+   "archetype": "monk",
+   "teaching": "That the deepest teaching passes beyond words."
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Prince and the Four Sights",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lotus",
+       "x": 500.0
+      },
+      {
+       "art": "tree",
+       "x": 1600.0
+      },
+      {
+       "art": "pagoda",
+       "x": 250.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "About two and a half thousand years ago, in the foothills of the Himalayas, a prince was born to the Shakya clan.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "His name was Siddhartha Gautama, and his father, the king, had great plans for him.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At his birth, the story says, wise men predicted he would become either a great emperor or a great holy man.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The king wanted an emperor, so he made sure his son never saw anything that might turn his mind toward the spiritual life.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Siddhartha grew up in three palaces, one for each season, surrounded by music, gardens and beauty.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He married a princess named Yashodhara, and they had a son.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Sickness, old age and death were kept out of his sight.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 600.0
+      },
+      {
+       "who": "crowd",
+       "x": 1350.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1700.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "But one day, at twenty-nine, Siddhartha went out into the city with his charioteer.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "walk:900"
+       }
+      },
+      {
+       "say": "He saw a man bent and trembling with age, and asked what had happened to him.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "This is old age, the charioteer said; it comes to everyone.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "shocked"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "On another day he saw a man burning with fever, crying out in pain: this is sickness, it comes to everyone.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And then he saw a body being carried to the burning ground, and mourners weeping behind it: this is death, it comes to everyone.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Finally, he saw a wandering monk, calm and serene, with a shaved head and a begging bowl.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "curious"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "These were the four sights, and after them, the palace could no longer hold him.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "curious"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "moon",
+       "x": 1500.0,
+       "y": 200.0
+      },
+      {
+       "art": "pagoda",
+       "x": 300.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "One night, he looked in on his sleeping wife and child for the last time.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then he rode out of the palace gates, cut off his long hair with his sword, and became a wandering seeker.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "walk:1700"
+       }
+      },
+      {
+       "say": "Buddhists call it the great going forth.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "He left behind a kingdom, a family and every comfort a man of his time could imagine.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Later Buddhists would tell the story with tenderness for Yashodhara and the child, and some with criticism of the prince.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Years afterwards, he did return home, and his son Rahula asked him for his inheritance.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The Buddha gave him the only inheritance he had left: he ordained him as a monk.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Six Years of Hunger",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 500.0
+      },
+      {
+       "art": "tree",
+       "x": 1500.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "For six years Siddhartha studied with the greatest teachers of his time.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "meditate"
+       }
+      },
+      {
+       "say": "He mastered their meditations quickly, and found that the peace they gave ended when the meditation ended.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So he turned to the hardest path of all, the path of the ascetics.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He starved himself until he ate a single grain of rice a day.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The old texts say his ribs stood out like the rafters of a ruined shed, and when he touched his belly he could feel his spine.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He nearly died, and he was no closer to freedom.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Torturing the body, he realised, was just another way of being obsessed with it.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "despair"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "river",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "sujata",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bodhi",
+       "x": 400.0
+      },
+      {
+       "art": "cup",
+       "x": 1000.0,
+       "y": 860.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "By the river Neranjara, a young woman from the village named Sujata saw the thin ascetic sitting under a tree.",
+       "by": "narrator",
+       "actors": [
+        "sujata"
+       ],
+       "emotion": {
+        "sujata": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "sujata": "walk:1050"
+       }
+      },
+      {
+       "say": "She brought him a bowl of rice cooked in milk, as an offering.",
+       "by": "narrator",
+       "actors": [
+        "sujata"
+       ],
+       "emotion": {
+        "sujata": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "sujata": "reach"
+       }
+      },
+      {
+       "say": "Siddhartha accepted it, and ate.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "eat"
+       }
+      },
+      {
+       "say": "His five companions saw him eating, decided he had given up, and left him in disgust.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But he had not given up; he had found the middle way.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Later he would describe it with a musician's lute.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "If the strings are too loose, they will not play; if they are too tight, they will snap.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Tune the string neither too tight nor too loose, and it will sing.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Under the Bodhi Tree",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "mara",
+       "x": 1500.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bodhi",
+       "x": 960.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Strengthened by the food, Siddhartha sat down beneath a great fig tree at a place now called Bodh Gaya.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "meditate"
+       }
+      },
+      {
+       "say": "Let my skin and bones and flesh dry up; I will not rise from this seat until I have awakened.",
+       "by": "buddha",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "determined"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "That night, the story says, Mara came to him, the lord of desire and death.",
+       "by": "narrator",
+       "actors": [
+        "mara"
+       ],
+       "emotion": {
+        "mara": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "mara": "appear"
+       }
+      },
+      {
+       "say": "First Mara sent his beautiful daughters to tempt him.",
+       "by": "narrator",
+       "actors": [
+        "mara"
+       ],
+       "emotion": {
+        "mara": "menace"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then he sent armies of demons, hurling rocks and flaming weapons, which turned into flowers as they fell.",
+       "by": "narrator",
+       "actors": [
+        "mara"
+       ],
+       "emotion": {
+        "mara": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "mara": "raise"
+       }
+      },
+      {
+       "say": "Who are you to claim this seat? Who will bear witness that you deserve it?",
+       "by": "mara",
+       "to": "buddha",
+       "actors": [
+        "mara",
+        "buddha"
+       ],
+       "emotion": {
+        "mara": "contempt",
+        "buddha": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mara": "point"
+       }
+      },
+      {
+       "say": "Siddhartha said nothing; he simply reached down and touched the earth with the fingers of his right hand.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "reach"
+       }
+      },
+      {
+       "say": "The earth itself, the story says, roared in answer: I bear witness.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And Mara vanished.",
+       "by": "narrator",
+       "actors": [
+        "mara"
+       ],
+       "emotion": {
+        "mara": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "mara": "vanish"
+       }
+      },
+      {
+       "say": "Many teachers read Mara not as a demon outside, but as the last voices inside the mind: desire, fear and self-doubt.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "forest",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "bodhi",
+       "x": 960.0
+      },
+      {
+       "art": "star",
+       "x": 1500.0,
+       "y": 220.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Through the night he sat, and as the morning star rose, he awoke.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "From then on, he was called the Buddha, which simply means the one who is awake.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He was thirty-five years old, and he would spend the next forty-five years walking the roads of northern India, teaching.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Deer Park",
+   "ref": "Dhammacakkappavattana Sutta",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1350.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1700.0
+      },
+      {
+       "art": "tree",
+       "x": 300.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "After his awakening, the Buddha walked to the Deer Park at Sarnath, near the holy city of Varanasi.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "crowd"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "There he found the five ascetics who had abandoned him when he ate Sujata's rice.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "contempt"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "sujata"
+       ]
+      },
+      {
+       "say": "They agreed not to stand up or greet him, but as he came closer they found themselves rising anyway.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "To them he gave his first teaching, which Buddhists call setting the wheel of the teaching in motion.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "raise"
+       }
+      },
+      {
+       "say": "There is suffering, he said; there is a cause of suffering, which is craving; there is an end to suffering; and there is a path to that end.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The path had eight parts: right view, intention, speech, action, livelihood, effort, mindfulness and concentration.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He presented it like a doctor: the illness, its cause, the cure, the medicine.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "By the end of the teaching, one of the five, Kondanna, saw it for himself, and the first community of monks was born.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Mustard Seed",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "kisa",
+       "x": 760.0
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the city of Savatthi lived a young mother named Kisa Gotami.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "She was poor and thin, and when her baby son was born, her husband's family finally began to respect her.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then, when he was just old enough to run about, the child fell ill and died.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Kisa Gotami could not accept it; she carried his little body from house to house, begging for medicine to bring him back.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "kisa": "carry"
+       }
+      },
+      {
+       "say": "People turned her away, shaking their heads; some laughed at her.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At last a kind man told her: there is one who may have medicine, go to the Buddha.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "despair"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "buddha"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 1150.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "kisa",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "bodhi",
+       "x": 1500.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Blessed One, give me medicine for my son.",
+       "by": "kisa",
+       "to": "buddha",
+       "actors": [
+        "kisa",
+        "buddha"
+       ],
+       "emotion": {
+        "kisa": "despair",
+        "buddha": "serene"
+       },
+       "intensity": 3,
+       "delivery": "soft"
+      },
+      {
+       "say": "I will. Bring me a handful of mustard seed.",
+       "by": "buddha",
+       "to": "kisa",
+       "actors": [
+        "buddha",
+        "kisa"
+       ],
+       "emotion": {
+        "buddha": "love",
+        "kisa": "despair"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Mustard seed was in every kitchen in India; it would be easy.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But it must come from a house where no one has ever died.",
+       "by": "buddha",
+       "to": "kisa",
+       "actors": [
+        "buddha",
+        "kisa"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "kisa": "hope"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "kisa",
+       "x": 600.0
+      },
+      {
+       "who": "crowd",
+       "x": 1300.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1700.0,
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "She went from door to door, asking for mustard seed.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "kisa": "walk:900"
+       }
+      },
+      {
+       "say": "At every house, they gladly offered it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But when she asked if anyone had ever died there, the answer was always the same.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "We lost my father last year; my sister died in childbirth; our son was killed in the fields.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "House after house, all day long, she could not find a single home untouched by death.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "By evening, her arms were tired, and her mind had grown strangely clear.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "calm"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "She went to the burning ground and laid her son down at last.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "kisa": "kneel"
+       }
+      },
+      {
+       "say": "Then she went back to the Buddha, and asked to become his disciple.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "offscreen": [
+        "buddha"
+       ]
+      },
+      {
+       "say": "There is no house where no one has died.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      },
+      {
+       "say": "The Buddha did not take away her grief with a miracle; he let her discover that it was not hers alone.",
+       "by": "narrator",
+       "actors": [
+        "kisa"
+       ],
+       "emotion": {
+        "kisa": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "buddha"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Garland of Fingers",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "angulimala",
+       "x": 1400.0,
+       "flip": true
+      },
+      {
+       "who": "buddha",
+       "x": 500.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 900.0
+      },
+      {
+       "art": "tree",
+       "x": 1700.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the forest of Jalini lived a bandit so feared that kings sent armies against him.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "rage"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He killed travellers and cut off their fingers, wearing them as a garland around his neck, and so they called him Angulimala.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "rage"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One morning the Buddha walked into that forest alone, though villagers begged him not to.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "walk:700"
+       }
+      },
+      {
+       "say": "Angulimala saw a lone monk and ran after him with his sword.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "angulimala": "run:1000"
+       }
+      },
+      {
+       "say": "But no matter how fast he ran, he could not catch the monk, who was only walking calmly.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Stop, monk! Stop!",
+       "by": "angulimala",
+       "to": "buddha",
+       "actors": [
+        "angulimala",
+        "buddha"
+       ],
+       "emotion": {
+        "angulimala": "rage",
+        "buddha": "serene"
+       },
+       "intensity": 3,
+       "delivery": "shout"
+      },
+      {
+       "say": "I have stopped, Angulimala. It is you who have not stopped.",
+       "by": "buddha",
+       "to": "angulimala",
+       "actors": [
+        "buddha",
+        "angulimala"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "angulimala": "rage"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "The words struck him harder than any sword.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "I have stopped harming living beings, the Buddha said; you have not stopped.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Angulimala threw his weapons into a ravine, fell at the Buddha's feet, and asked to be ordained.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "shame"
+       },
+       "intensity": 3,
+       "action": {
+        "angulimala": "kneel"
+       }
+      },
+      {
+       "say": "When the king arrived with his soldiers to capture the bandit, he found a quiet monk with a shaved head.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "shame"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "The man who had worn a garland of fingers spent the rest of his life practising harmlessness.",
+       "by": "narrator",
+       "actors": [
+        "angulimala"
+       ],
+       "emotion": {
+        "angulimala": "shame"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do Not Believe Because I Say It",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 5
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Once, the people of a town called Kesaputta, the Kalamas, came to the Buddha confused.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "crowd"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Teacher after teacher passes through, they said, each praising his own doctrine and condemning the others; whom should we believe?",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "His answer is one of the most remarkable in religious history.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "raise"
+       }
+      },
+      {
+       "say": "Do not believe something because it is reported, or because it is tradition, or because it is written in scriptures.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Do not believe it because it seems logical, or because the speaker seems impressive, or because he is your teacher.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When you know for yourselves that a thing is unwholesome and leads to harm, abandon it.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When you know for yourselves that a thing is wholesome and leads to welfare and happiness, practise it.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Do not believe because the teacher says it; know it for yourself.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      },
+      {
+       "say": "Osho admired this teaching above almost any other: a master who told his disciples not to simply believe him.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "He also told the parable of the raft.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A man crosses a dangerous river on a raft he built from branches, and reaches the far shore.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Should he now carry the raft on his head for the rest of his journey, out of gratitude?",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "No; the teaching is a raft for crossing over, not for holding on to.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Flower Sermon",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "kashyapa",
+       "x": 1250.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "lotus",
+       "x": 760.0,
+       "y": 760.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "There is one more story, which is not in the oldest texts, but which the Zen tradition treasures above all.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "crowd"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "crowd": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "One day on Vulture Peak, a great crowd gathered to hear the Buddha teach.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "raise"
+       }
+      },
+      {
+       "say": "He did not speak; he simply held up a single flower, and turned it slowly in his fingers.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "The assembly waited, puzzled, for him to explain.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Only one disciple, Mahakashyapa, looked at the flower, and smiled.",
+       "by": "narrator",
+       "actors": [
+        "kashyapa"
+       ],
+       "emotion": {
+        "kashyapa": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "I have the treasure of the true teaching, which cannot be put into words; this I have handed to Mahakashyapa.",
+       "by": "buddha",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "joy"
+       },
+       "intensity": 3,
+       "delivery": "soft"
+      },
+      {
+       "say": "Zen traces its beginning to that smile, a teaching passed from mind to mind without scriptures.",
+       "by": "narrator",
+       "actors": [
+        "kashyapa"
+       ],
+       "emotion": {
+        "kashyapa": "joy"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Osho called Mahakashyapa his favourite of all the Buddha's disciples, because he understood without needing to be told.",
+       "by": "narrator",
+       "actors": [
+        "kashyapa"
+       ],
+       "emotion": {
+        "kashyapa": "joy"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Last Journey",
+   "ref": "Mahaparinibbana Sutta",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "ananda",
+       "x": 1150.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 500.0
+      },
+      {
+       "art": "tree",
+       "x": 1400.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "At eighty, the Buddha was old and ill, walking slowly from village to village.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "weary",
+        "ananda": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At a place called Kushinagar, he lay down on his right side between two sal trees.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Ananda, his cousin and attendant for twenty-five years, went away and wept.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "ananda": "weep"
+       }
+      },
+      {
+       "say": "He had heard more teachings than anyone, and yet he was not yet awakened, and his teacher was leaving him.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The Buddha called him back.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "reach"
+       }
+      },
+      {
+       "say": "Enough, Ananda, do not grieve. Have I not told you that all things dear and beloved must change and pass away?",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "love",
+        "ananda": "grief"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "But who will guide us when you are gone? Who will be our teacher?",
+       "by": "ananda",
+       "to": "buddha",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "despair",
+        "buddha": "love"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The Buddha refused to appoint a successor.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Be a lamp unto yourselves. Be a refuge unto yourselves. Take no other refuge.",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "ananda": "despair"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Let the truth be your lamp, and your refuge.",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "ananda": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Some translate it as, be an island unto yourselves: solid ground in the flood.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "awe"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "Be a lamp unto yourselves.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    },
+    {
+     "place": "forest",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "ananda",
+       "x": 1300.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 500.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 700.0
+      },
+      {
+       "art": "tree",
+       "x": 1600.0
+      },
+      {
+       "art": "candle",
+       "x": 1150.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Three times he asked the gathered monks whether anyone had any doubt or question left.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Three times, there was silence.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "All conditioned things are subject to decay. Strive on with diligence.",
+       "by": "buddha",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
+       "say": "These were his last words.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "The man who had awakened under one tree passed away between two others.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Ananda, the story says, attained awakening shortly afterwards, on the night before the first great council where he recited the teachings from memory.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "grief"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was only when he stopped clinging to his teacher that he found what his teacher had been pointing at.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Your Own Lamp",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "candle",
+       "x": 700.0
+      },
+      {
+       "art": "lotus",
+       "x": 1250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Osho said that this last teaching is the most difficult and the most respectful a master can give.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It would have been easy for the Buddha to leave a successor, a hierarchy, an authority to obey.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Instead he handed the lamp back to each person.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Truth, he was saying, cannot be borrowed.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "Kisa Gotami had to knock on the doors herself.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "kisa"
+       ]
+      },
+      {
+       "say": "Angulimala had to stop running himself.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "angulimala"
+       ]
+      },
+      {
+       "say": "Ananda had to let go of his beloved teacher himself.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "ananda"
+       ]
+      },
+      {
+       "say": "Even Siddhartha had to find the middle way himself, after every teacher had failed him.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A teacher can point; he cannot walk for you.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the lamp is not somewhere far away.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "love"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "It is attention, awareness, the light by which you are seeing and hearing right now.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "No temple can hold it, no teacher can own it, and no one can take it away.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The Buddha's whole life was a demonstration that this light can be found by an ordinary human being.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Be a lamp unto yourself; take no other refuge.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless"
+       },
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -60,10 +60,7 @@ jobs:
       - name: Build manifest
         run: |
           [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
-          if [ -f "videos/$VIDEO/source.json" ]; then python engine/adapt.py "$VIDEO"
-          elif [ -f "videos/$VIDEO/build_manifest.py" ]; then python "videos/$VIDEO/build_manifest.py"
-          fi
-          test -f "videos/$VIDEO/manifest.json"
+          python engine/adapt.py "$VIDEO"
 
       - name: Install schema dependencies
         run: pip install --disable-pip-version-check "pydantic>=2,<3"
@@ -133,7 +130,7 @@ jobs:
 
       - name: Render one frame per shot and tile a contact sheet
         run: |
-          if [ -f "videos/$VIDEO/source.json" ]; then python engine/adapt.py "$VIDEO"; else python "videos/$VIDEO/build_manifest.py"; fi
+          python engine/adapt.py "$VIDEO"
           python engine/render_chunk.py --video "$VIDEO" --frames "${{ needs.validate_and_plan.outputs.shots }}" --output frames
           mkdir -p storyboard
           ffmpeg -y -loglevel error -pattern_type glob -i 'frames/*.png' -vf "scale=480:-1,tile=4x3:padding=6:color=0x222222" storyboard/sheet_%02d.png
@@ -170,10 +167,7 @@ jobs:
       - name: Build manifest
         run: |
           [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
-          if [ -f "videos/$VIDEO/source.json" ]; then python engine/adapt.py "$VIDEO"
-          elif [ -f "videos/$VIDEO/build_manifest.py" ]; then python "videos/$VIDEO/build_manifest.py"
-          fi
-          test -f "videos/$VIDEO/manifest.json"
+          python engine/adapt.py "$VIDEO"
 
       - name: Render chunk
         run: |
@@ -203,7 +197,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install FFmpeg (from PyPI, no apt)
-        run: bash engine/setup_runner.sh
+        run: bash engine/setup_runner.sh "pydantic>=2,<3"  # adapt.py (theme for the ambience bed) needs it
 
       - uses: actions/download-artifact@v4
         with:
@@ -232,11 +226,12 @@ jobs:
       - name: Concatenate chunks
         run: |
           printf "file '%s'\n" chunk_*.mp4 | sort -V > concat.txt
-          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy concatenated.mp4
+          # fresh timestamps across the joins: iOS refuses files whose DTS jump or go negative at a chunk boundary
+          ffmpeg -y -fflags +genpts -f concat -safe 0 -i concat.txt -c copy -avoid_negative_ts make_zero concatenated.mp4
 
       - name: Mux voiceover over the genre's ambience bed
         run: |
-          if [ ! -f voiceover.m4a ]; then cp concatenated.mp4 final_video.mp4; exit 0; fi
+          if [ ! -f voiceover.m4a ]; then ffmpeg -y -loglevel error -i concatenated.mp4 -c copy -movflags +faststart final_video.mp4; exit 0; fi
           python engine/adapt.py "$VIDEO" >/dev/null 2>&1 || true
           theme=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['theme'])" "videos/$VIDEO/manifest.json" 2>/dev/null || echo none)
           dur=$(ffmpeg -hide_banner -i concatenated.mp4 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1 | awk -F: '{print $1*3600+$2*60+$3}')
@@ -250,11 +245,11 @@ jobs:
           esac
           if [ -n "$bed" ] && ffmpeg -y -loglevel error -i concatenated.mp4 -i voiceover.m4a -filter_complex \
               "$bed,afade=t=in:d=3,afade=t=out:st=$out:d=4[bed];[1:a]aresample=48000,asplit=2[v][key];[bed][key]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=600[duck];[v][duck]amix=inputs=2:normalize=0:duration=first[a]" \
-              -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest final_video.mp4; then
+              -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -ar 48000 -shortest -movflags +faststart -tag:v avc1 final_video.mp4; then
             echo "ambience bed: $theme"
           else
             echo "::warning::no ambience bed (theme '$theme'): voice only"
-            ffmpeg -y -i concatenated.mp4 -i voiceover.m4a -c:v copy -c:a aac -b:a 192k -shortest final_video.mp4
+            ffmpeg -y -i concatenated.mp4 -i voiceover.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ac 2 -ar 48000 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
           fi
 
       - name: Extract preview stills

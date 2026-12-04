@@ -2,29 +2,28 @@
 
 python engine/narrate.py <video_id> [--voice am_michael] [--speed 0.95]
 
-Reads videos/<id>/source.json (chapters -> beats -> "say", from a content repo) or videos/<id>/script.txt
-(one beat per line). Writes videos/<id>/voice.wav (not committed), beats.json (when each beat is spoken, and who
-voiced each quote) and timestamps.json (Whisper word timings).
-
-Quoted speech is spoken in the character's own voice (VOICES). Who says a quote is decided by adapt.quote_speakers,
-the same function the lip-sync uses, so the mouth that moves on screen is always the voice you hear.
+Reads videos/<id>/script.json. The narrator reads the narration lines; every spoken line is voiced by the character
+the script says speaks it (their own `voice`, else VOICES by their art), with its delivery. Writes voice.wav (not
+committed), beats.json (when each scene is spoken and when each spoken line starts and ends) and timestamps.json
+(Whisper word timings).
 """
 from __future__ import annotations
 
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
 
-import adapt
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "schemas"))
+import script_schema  # noqa: E402
+
 SR = 24000  # Kokoro's output rate
-GAP, GAP_CONT, PART_GAP, TAIL = 0.45, 0.2, 0.12, 1.0  # pause between beats / before a continuing sentence /
-# between narration and a quote, hold at the very end (seconds)
-# cast kind -> (Kokoro voice, speed) for its quoted lines; b*_ voices are British English
+GAP, PART_GAP, TAIL, LEAD = 0.45, 0.12, 1.0, 1.6  # pause between scenes / between voices / hold at the end / before a chapter
+# art -> (Kokoro voice, speed) for a character's lines; b*_ voices are British English
 VOICES = {"jesus": ("bm_george", 0.92), "angel": ("bm_lewis", 0.9), "mary": ("af_heart", 0.95), "woman": ("af_bella", 0.97),
           "widow": ("bf_isabella", 0.92), "nun": ("bf_emma", 0.95), "dancer": ("af_bella", 1.0), "child": ("af_sky", 1.05),
           "man": ("am_adam", 0.97), "elder": ("bm_daniel", 0.9), "shepherd": ("am_eric", 0.97), "farmer": ("am_eric", 0.97),
@@ -34,87 +33,56 @@ VOICES = {"jesus": ("bm_george", 0.92), "angel": ("bm_lewis", 0.9), "mary": ("af
           "maid": ("bf_lily", 1.0), "constable": ("bm_daniel", 0.95), "soldier": ("am_fenrir", 0.95), "mayor": ("bm_george", 0.9),
           "duke": ("bm_fable", 0.88), "urchin": ("af_sky", 1.08), "townsman": ("am_adam", 0.95), "townswoman": ("af_bella", 0.95),
           "emperor": ("bm_george", 0.85), "householder": ("am_adam", 0.95), "servant": ("am_eric", 1.0), "king": ("bm_george", 0.9),
-          "pharisee": ("bm_daniel", 0.9), "beggar": ("am_eric", 0.95), "blind": ("bm_daniel", 0.95),
-          **{d: ("bm_george", 0.86) for d in adapt.DOOMS}, "doombot": ("am_onyx", 0.9), "victor": ("bm_lewis", 0.98),
-          "reed": ("am_liam", 1.0), "sue": ("af_sarah", 1.0), "ben": ("am_echo", 0.95), "johnny": ("am_puck", 1.05),
-          "cynthia": ("bf_isabella", 0.95), "werner": ("bm_daniel", 0.95), "mephisto": ("am_fenrir", 0.85), "strange": ("bm_lewis", 0.92)}
-LEAD_CHAPTER, LEAD_SCRIPT = 1.6, 0.3  # silence before each chapter (holds its title card) / before a plain script
+          "pharisee": ("bm_daniel", 0.9), "beggar": ("am_eric", 0.95), "blind": ("bm_daniel", 0.95), "golem": ("am_onyx", 0.8),
+          "doom": ("bm_george", 0.86), "doom_ultimate": ("bm_george", 0.86), "doom_1602": ("bm_george", 0.86),
+          "doom_god": ("bm_george", 0.84), "doom_iron": ("bm_george", 0.88), "doom_2099": ("bm_george", 0.88),
+          "doom_6160": ("am_liam", 0.9), "doombot": ("am_onyx", 0.9), "victor": ("bm_lewis", 0.98), "reed": ("am_liam", 1.0),
+          "sue": ("af_sarah", 1.0), "ben": ("am_echo", 0.95), "johnny": ("am_puck", 1.05), "cynthia": ("bf_isabella", 0.95),
+          "werner": ("bm_daniel", 0.95), "mephisto": ("am_fenrir", 0.85), "strange": ("bm_lewis", 0.92)}
+DELIVERY = {"normal": (1.0, 1.0), "soft": (0.96, 0.8), "whisper": (0.92, 0.6), "shout": (1.06, 1.0), "slow": (0.88, 1.0),
+            "fast": (1.1, 1.0)}  # speed factor, loudness
 
 
-def load_chapters(vdir: Path) -> tuple[list[list[dict]], float]:
-    """Beats grouped by chapter ({say, cast kinds, cont}), and the lead-in before each chapter."""
-    src = vdir / "source.json"
-    if src.exists():
-        chapters = [[{"say": b["say"].strip(), "cast": [c["k"] for c in b.get("cast", []) + adapt.script_cast(b)], "cont": bool(b.get("cont"))}
-                     for b in ch["beats"]] for ch in json.loads(src.read_text(encoding="utf-8"))["chapters"]]
-        lead = LEAD_CHAPTER
-    else:
-        chapters = [[{"say": line.strip(), "cast": [], "cont": False}
-                     for line in (vdir / "script.txt").read_text(encoding="utf-8").splitlines() if line.strip()]]
-        lead = LEAD_SCRIPT
-    if not any(chapters) or any(not b["say"] for ch in chapters for b in ch):
-        raise SystemExit(f"{vdir}: empty narration")
-    return chapters, lead
-
-
-def parts(say: str, cast: list[str], carry: list[str], dialogue: dict | None = None) -> tuple[list[tuple[str, str | None]], list[str | None]]:
-    """The beat as runs of (text, speaker kind or None = narrator), and the speaker of each quote in order
-    (None when the narrator reads it: no character voice, e.g. the golem, which cannot speak)."""
-    words = say.split()
-    spans = adapt.quote_spans(words)
-    who = [k if k in VOICES and k not in adapt.MUTE else None for k in adapt.quote_speakers(words, cast, carry, dialogue)]
-    runs, k = [], 0
-    for (q0, q1), sp in zip(spans, who):
-        if q0 > k:
-            runs.append((" ".join(words[k:q0]), None))
-        runs.append((" ".join(words[q0:q1 + 1]), sp))
-        k = q1 + 1
-    if k < len(words):
-        runs.append((" ".join(words[k:]), None))
-    merged = []  # a quote read by the narrator joins the narration around it
-    for text, sp in runs:
-        if merged and sp is None and merged[-1][1] is None:
-            merged[-1] = (merged[-1][0] + " " + text, None)
+def runs(beat: dict) -> list[tuple[str, str | None, str, float]]:
+    """The scene as voiced runs: (text, speaker id or None = narrator, delivery, pause after). Consecutive lines by the
+    same voice with the same delivery and no pause are read in one breath."""
+    out = []
+    for ln in beat["lines"]:
+        who = None if ln["by"] == "narrator" else ln["by"]
+        if out and out[-1][1] == who and out[-1][2] == ln["delivery"] and not out[-1][3]:
+            out[-1] = (out[-1][0] + " " + ln["say"], who, ln["delivery"], ln.get("pause", 0))
         else:
-            merged.append((text, sp))
-    return merged, who
+            out.append((ln["say"], who, ln["delivery"], ln.get("pause", 0)))
+    return out
 
 
-def assemble(chapters: list[list[dict]], lead: float, speak) -> tuple[np.ndarray, list[dict], float]:
-    """speak(text, speaker kind or None) -> float32 mono samples at SR. Returns the track, per-beat timings (with the
-    time and speaker of each quote) and total seconds."""
-    pieces, beats, t, carry, dialogue = [], [], 0.0, [], {}
-    for ci, chapter in enumerate(chapters):
-        pieces.append(np.zeros(round(lead * SR), np.float32))
-        t += lead
-        for bi, beat in enumerate(chapter):
-            if bi and beat["cont"]:  # a sentence continuing the same shot: a breath, not a full pause
-                pieces[-1] = pieces[-1][: round(GAP_CONT * SR)]
-                t -= GAP - GAP_CONT
-            runs, who = parts(beat["say"], beat["cast"], carry, dialogue)
-            t0, quotes = t, []
-            for k, (text, sp) in enumerate(runs):
-                if k:
-                    pieces.append(np.zeros(round(PART_GAP * SR), np.float32))
-                    t += PART_GAP
-                clip = np.asarray(speak(text, sp), np.float32)
-                if sp is not None:
-                    quotes.append({"speaker": sp, "start": round(t, 3), "end": round(t + len(clip) / SR, 3)})
-                pieces.append(clip)
-                t += len(clip) / SR
-            entry = {"chapter": ci, "beat": bi, "start": round(t0, 3), "end": round(t, 3)}
-            if who:  # one entry per quote (narrator-read quotes have speaker None), in quote order
-                it = iter(quotes)
-                entry["quotes"] = [next(it) if sp is not None else {"speaker": None} for sp in who]
-            beats.append(entry)
-            pieces.append(np.zeros(round(GAP * SR), np.float32))
-            t += GAP
-            for x in (adapt.NAMES.get(adapt.norm(w)) for w in beat["say"].split()):  # as adapt.build's carry
-                if x in adapt.PEOPLE:
-                    carry = [k for k in carry if k != x] + [x]
+def assemble(beats: list[dict], speak) -> tuple[np.ndarray, list[dict], float]:
+    """speak(text, speaker id or None, delivery) -> float32 mono samples at SR. Returns the track, per-scene timings
+    (with the time of each spoken run) and total seconds."""
+    pieces, timed, t = [], [], 0.0
+    for b in beats:
+        if b["beat"] == 0:
+            pieces.append(np.zeros(round(LEAD * SR), np.float32))
+            t += LEAD
+        t0, spoken = t, []
+        for k, (text, who, delivery, pause) in enumerate(runs(b)):
+            if k:
+                pieces.append(np.zeros(round(PART_GAP * SR), np.float32))
+                t += PART_GAP
+            clip = np.asarray(speak(text, who, delivery), np.float32)
+            if who:
+                spoken.append({"speaker": who, "start": round(t, 3), "end": round(t + len(clip) / SR, 3)})
+            pieces.append(clip)
+            t += len(clip) / SR
+            if pause:
+                pieces.append(np.zeros(round(pause * SR), np.float32))
+                t += pause
+        timed.append({"chapter": b["chapter"], "beat": b["beat"], "start": round(t0, 3), "end": round(t, 3), "spoken": spoken})
+        pieces.append(np.zeros(round(GAP * SR), np.float32))
+        t += GAP
     pieces.append(np.zeros(round(TAIL * SR), np.float32))
     t += TAIL
-    return np.concatenate(pieces), beats, round(t, 3)
+    return np.concatenate(pieces), timed, round(t, 3)
 
 
 def word_times(wav: Path) -> list[dict]:
@@ -135,7 +103,8 @@ def main() -> int:
     ap.add_argument("--speed", type=float, default=0.95)
     args = ap.parse_args()
     vdir = ROOT / "videos" / args.video
-    chapters, lead = load_chapters(vdir)
+    script = script_schema.load(args.video)
+    cast = script.characters
 
     import soundfile as sf
     from kokoro_onnx import Kokoro
@@ -144,15 +113,21 @@ def main() -> int:
 
     have = set(kokoro.get_voices())
 
-    def speak(text: str, who: str | None) -> np.ndarray:
-        voice, speed = VOICES.get(who, (args.voice, args.speed)) if who else (args.voice, args.speed)
+    def speak(text: str, who: str | None, delivery: str) -> np.ndarray:
+        voice, speed = (args.voice, args.speed)
+        if who:
+            c = cast[who]
+            voice, speed = VOICES.get(c.art, (args.voice, args.speed))
+            voice, speed = c.voice or voice, c.speed or speed
         if voice not in have:
+            print(f"::warning::voice {voice} not in Kokoro; {who} read by the narrator", file=sys.stderr)
             voice, speed = args.voice, args.speed
-        samples, sr = kokoro.create(text, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
+        k, gain = DELIVERY[delivery]
+        samples, sr = kokoro.create(text, voice=voice, speed=speed * k, lang="en-gb" if voice.startswith("b") else "en-us")
         assert sr == SR, f"Kokoro returned {sr} Hz"
-        return samples
+        return samples * gain
 
-    track, beats, total = assemble(chapters, lead, speak)
+    track, beats, total = assemble(script_schema.beats(script), speak)
     wav = vdir / "voice.wav"
     sf.write(wav, track, SR)
     (vdir / "beats.json").write_text(json.dumps(
