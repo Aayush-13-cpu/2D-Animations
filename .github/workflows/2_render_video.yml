@@ -57,13 +57,13 @@ jobs:
         id: pin
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"  # later pushes to main cannot split one video's chunks
 
+      - name: Install schema dependencies  # before adapt.py: it loads the script through script_schema
+        run: pip install --disable-pip-version-check "pydantic>=2,<3"
+
       - name: Build manifest
         run: |
           [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
           python engine/adapt.py "$VIDEO"
-
-      - name: Install schema dependencies
-        run: pip install --disable-pip-version-check "pydantic>=2,<3"
 
       - name: Validate manifest
         id: validate
