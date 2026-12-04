@@ -1,0 +1,1905 @@
+{
+ "id": "doctor-doom-across-the-multiverse",
+ "title": "Doctor Doom in Different Universes",
+ "frame": "long",
+ "channel": "Aayush-13-cpu/lore-engine",
+ "custom": true,
+ "order": 1,
+ "chapters": [
+  {
+   "title": "The Man in the Iron Mask",
+   "ref": "Doctor Doom",
+   "beats": [
+    {
+     "say": "He rules a small kingdom in the mountains of Eastern Europe. He is a scientist who rivals the greatest minds on Earth, and a sorcerer who has bargained with demons. And he hides his face behind a mask of iron.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "He first appeared in Fantastic Four number five, in July of nineteen sixty-two, created by Stan Lee and Jack Kirby. More than sixty years later, he is still the greatest villain Marvel has ever made.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 1150,
+       "flip": true
+      },
+      {
+       "k": "reed",
+       "x": 700
+      },
+      {
+       "k": "sue",
+       "x": 450
+      }
+     ]
+    },
+    {
+     "say": "But Marvel is not one world. It is a multiverse, an endless stack of realities. And in almost every one of them, there is a Victor von Doom.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A count in the age of Queen Elizabeth. A tyrant from the future. A god who rebuilt the universe. A villain who tried to become a hero. Today, we travel through the many faces of Doom.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_1602",
+       "x": 500
+      },
+      {
+       "k": "doom_2099",
+       "x": 960
+      },
+      {
+       "k": "doom_god",
+       "x": 1420,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A Boy From Latveria",
+   "ref": "Earth-616",
+   "beats": [
+    {
+     "say": "In the main Marvel universe, Victor von Doom was born in Latveria, among a Romani community that the ruling Baron treated with contempt.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "werner",
+       "x": 650
+      },
+      {
+       "k": "cynthia",
+       "x": 1000
+      },
+      {
+       "k": "child",
+       "x": 1300,
+       "flip": true
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "His father, Werner, was a healer, respected for his skill with medicine. His mother, Cynthia, was something else. She was a sorceress.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "werner",
+       "x": 600,
+       "acts": [
+        {
+         "do": "bless",
+         "at": 1.5
+        }
+       ]
+      },
+      {
+       "k": "cynthia",
+       "x": 950
+      },
+      {
+       "k": "child",
+       "x": 1300,
+       "flip": true
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "To protect her people from the Baron's cruelty, Cynthia reached for more power than any mortal should. She made a pact with the demon Mephisto.",
+     "land": "inferno",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "cynthia",
+       "x": 700,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "mephisto",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "The power she was given turned against her. Her magic brought ruin, and in the chaos, Cynthia von Doom was killed. Victor was still a small child.",
+     "land": "town",
+     "sky": "storm",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "cynthia",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 0.5
+        },
+        {
+         "do": "collapse",
+         "at": 4.0
+        }
+       ]
+      },
+      {
+       "k": "child",
+       "x": 450
+      },
+      {
+       "k": "crowd",
+       "x": 1500,
+       "n": 5,
+       "era": "prague"
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "Years later, the Baron's wife fell gravely ill. Werner was summoned to save her. He could not. And the Baron, in his grief and rage, ordered the healer's death.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "emperor",
+       "x": 1200,
+       "flip": true
+      },
+      {
+       "k": "werner",
+       "x": 650,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 2.0
+        }
+       ]
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "Werner fled with his son into the frozen mountains. Night after night they climbed through the snow, with soldiers somewhere behind them.",
+     "land": "mountain",
+     "sky": "storm",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "werner",
+       "x": 700,
+       "acts": [
+        {
+         "do": "walk",
+         "at": 0.3,
+         "to": 1100,
+         "dur": 6.0
+        }
+       ]
+      },
+      {
+       "k": "child",
+       "x": 450,
+       "acts": [
+        {
+         "do": "walk",
+         "at": 0.3,
+         "to": 850,
+         "dur": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Werner wrapped his coat around the boy to keep him warm. In the morning, Victor was alive. His father was not. He had frozen to death protecting his son.",
+     "land": "mountain",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "werner",
+       "x": 900,
+       "acts": [
+        {
+         "do": "collapse",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "child",
+       "x": 1150,
+       "flip": true,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 4.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Among his mother's hidden belongings, the orphan found her books of magic. And in that moment, the boy made a promise. He would take revenge on those who had wronged his family, and he would bring his mother back.",
+     "land": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "child",
+       "x": 960
+      },
+      {
+       "k": "scroll",
+       "x": 1250,
+       "s": 1.2
+      },
+      {
+       "k": "candle",
+       "x": 700,
+       "acts": [
+        {
+         "do": "flicker"
+        }
+       ]
+      }
+     ],
+     "era": "prague"
+    }
+   ]
+  },
+  {
+   "title": "The Rival",
+   "ref": "Empire State University",
+   "beats": [
+    {
+     "say": "This is the origin Stan Lee and Jack Kirby told in Fantastic Four Annual number two in nineteen sixty-four, and that Ed Brubaker retold in Books of Doom in two thousand and five. It is the root from which every other Doom grows.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      }
+     ]
+    },
+    {
+     "say": "Victor grew into a brilliant young man. His genius reached America, and the dean of Empire State University in New York offered him a scholarship.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 600,
+       "acts": [
+        {
+         "do": "walk",
+         "at": 0.5,
+         "to": 950,
+         "dur": 4.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 1500,
+       "n": 5
+      }
+     ]
+    },
+    {
+     "say": "On his first day, he met another gifted student, a friendly young man named Reed Richards. Reed hoped they could be friends, perhaps even partners.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "reed",
+       "x": 1250,
+       "flip": true,
+       "acts": [
+        {
+         "do": "reach",
+         "at": 1.5
+        }
+       ]
+      },
+      {
+       "k": "victor",
+       "x": 700
+      }
+     ]
+    },
+    {
+     "say": "Victor refused. To him, Reed was not a friend. He was the only person in the room who might be as smart as he was. And that made him a rival.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 700
+      },
+      {
+       "k": "reed",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "In secret, Victor built a machine designed to reach the netherworld itself. He wanted to speak to his mother, wherever her soul had gone.",
+     "land": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 760
+      },
+      {
+       "k": "portal",
+       "x": 1450,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "Reed looked over the calculations and saw a mistake. Reed said: \"Victor, these figures are off. If you switch this on, it could blow up in your face.\"",
+     "land": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "reed",
+       "x": 650,
+       "acts": [
+        {
+         "do": "reach",
+         "at": 1.5
+        }
+       ]
+      },
+      {
+       "k": "victor",
+       "x": 1150,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "But Victor would never accept a correction from Reed Richards. Victor said: \"My calculations are perfect. I do not need your help.\"",
+     "land": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 1150,
+       "flip": true,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "reed",
+       "x": 650
+      }
+     ]
+    },
+    {
+     "say": "He switched the machine on. It exploded. And when the smoke cleared, Victor's face was scarred.",
+     "land": "lab",
+     "sky": "storm",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 960,
+       "acts": [
+        {
+         "do": "collapse",
+         "at": 1.5
+        }
+       ]
+      },
+      {
+       "k": "portal",
+       "x": 1450,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "Some versions of the story say the scar was small, barely a line across his cheek. It did not matter. To a man as proud as Victor, it was unbearable. He was expelled, and he blamed Reed for the rest of his life.",
+     "land": "metro",
+     "sky": "storm",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 960,
+       "acts": [
+        {
+         "do": "walk",
+         "at": 0.5,
+         "to": 1500,
+         "dur": 5.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Mask",
+   "ref": "The Himalayas",
+   "beats": [
+    {
+     "say": "Victor wandered the world until he reached a remote monastery high in the mountains of Tibet. The monks there taught him their secrets, and in time, he became their master.",
+     "land": "mountain",
+     "sky": "dusk",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 500,
+       "acts": [
+        {
+         "do": "walk",
+         "at": 0.5,
+         "to": 800,
+         "dur": 4.0
+        }
+       ]
+      },
+      {
+       "k": "monk",
+       "x": 1300,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "With their help, he forged a suit of armour. And at the end, the monks brought him its final piece: a mask, still glowing from the forge.",
+     "land": "mountain",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "monk",
+       "x": 1250,
+       "flip": true,
+       "acts": [
+        {
+         "do": "bow",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "victor",
+       "x": 650
+      },
+      {
+       "k": "fire",
+       "x": 950,
+       "acts": [
+        {
+         "do": "flicker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Victor did not wait for it to cool. He pressed the burning metal onto his face. Whatever scar had been there before, now his face was truly ruined.",
+     "land": "mountain",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 700
+      },
+      {
+       "k": "mask",
+       "x": 1000,
+       "y": 760
+      },
+      {
+       "k": "monk",
+       "x": 1300,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "The man who stood up was no longer Victor von Doom the student. He was Doctor Doom.",
+     "land": "mountain",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "monk",
+       "x": 1450,
+       "flip": true,
+       "acts": [
+        {
+         "do": "bow",
+         "at": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "King of Latveria",
+   "ref": "Earth-616",
+   "beats": [
+    {
+     "say": "Doom returned to Latveria, overthrew the Baron's rule, and took the throne for himself. He would never again be at anyone's mercy.",
+     "land": "castle",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "walk",
+         "at": 0.5,
+         "to": 1150,
+         "dur": 4.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 500,
+       "n": 6,
+       "era": "prague"
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "He renamed the capital Doomstadt, after himself. His castle looms over the old town, and his face, or at least his mask, looks down from statues in every square.",
+     "land": "castle",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 600,
+       "n": 6,
+       "era": "prague"
+      },
+      {
+       "k": "doom",
+       "x": 1400,
+       "flip": true,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "He became a monarch with diplomatic immunity, a seat at the United Nations, and an army of robot duplicates called Doombots, so perfect that even his enemies could never be sure which Doom they were fighting.",
+     "land": "throne",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      },
+      {
+       "k": "doombot",
+       "x": 600
+      },
+      {
+       "k": "doombot",
+       "x": 1350,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Strangest of all, his people often seem content. In many stories, Latveria is orderly, wealthy and peaceful, as long as no one questions the man on the throne.",
+     "land": "castle",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "k": "crowd",
+       "x": 700,
+       "n": 8,
+       "era": "prague"
+      },
+      {
+       "k": "doom",
+       "x": 1400,
+       "flip": true,
+       "acts": [
+        {
+         "do": "bless",
+         "at": 2.0
+        }
+       ]
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "And then there was Reed. Reed Richards had flown into space with his friends, Sue Storm, Johnny Storm and Ben Grimm, and come back as the Fantastic Four.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "sue",
+       "x": 320
+      },
+      {
+       "k": "ben",
+       "x": 560
+      },
+      {
+       "k": "reed",
+       "x": 800
+      },
+      {
+       "k": "johnny",
+       "x": 1040
+      },
+      {
+       "k": "doom",
+       "x": 1480,
+       "flip": true,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "From then on, Doom attacked them again and again. He stole the power of the Silver Surfer. He traded minds with Reed. He trapped them in time. And every time he lost, he blamed Reed.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 1350,
+       "flip": true,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 0.5
+        }
+       ]
+      },
+      {
+       "k": "reed",
+       "x": 800
+      },
+      {
+       "k": "ben",
+       "x": 550
+      },
+      {
+       "k": "sue",
+       "x": 320
+      }
+     ]
+    },
+    {
+     "say": "Yet Doom is not a simple villain. He lives by a strict code of honour. When Doom gives his word, he keeps it. And he will never let a lesser villain destroy his greatest enemy. That pleasure belongs to him alone.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Triumph and Torment",
+   "ref": "Earth-616",
+   "beats": [
+    {
+     "say": "And every year, on Midsummer's Eve, Doom has fought the demon Mephisto for his mother's soul. And every year, he has lost.",
+     "land": "inferno",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "mephisto",
+       "x": 1250,
+       "flip": true,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "doom",
+       "x": 650
+      }
+     ]
+    },
+    {
+     "say": "Mephisto said: \"Your mother made her bargain, Victor. Her soul is mine, and it always will be.\"",
+     "land": "inferno",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "mephisto",
+       "x": 1250,
+       "flip": true
+      },
+      {
+       "k": "doom",
+       "x": 650
+      }
+     ]
+    },
+    {
+     "say": "In the nineteen eighty-nine graphic novel Triumph and Torment, Doom did something unthinkable. He asked for help. He went to Doctor Stephen Strange, the Sorcerer Supreme.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 650
+      },
+      {
+       "k": "strange",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Together they marched into Mephisto's realm. And through cunning and courage, Doom finally won. Cynthia von Doom's soul was set free.",
+     "land": "inferno",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "strange",
+       "x": 550,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "doom",
+       "x": 850,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.5
+        }
+       ]
+      },
+      {
+       "k": "cynthia",
+       "x": 1200,
+       "flip": true,
+       "acts": [
+        {
+         "do": "appear",
+         "at": 6.0
+        }
+       ]
+      },
+      {
+       "k": "mephisto",
+       "x": 1550,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Triumph and Torment, written by Roger Stern and drawn by Mike Mignola, is still one of the best Doom stories ever told. For once, the villain is the hero, and his enemy is something even worse than himself.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 650
+      },
+      {
+       "k": "strange",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Doom said: \"Go, Mother. You are free.\" And for one moment, the iron king was only a son.",
+     "land": "inferno",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "cynthia",
+       "x": 1100,
+       "flip": true,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.5
+        }
+       ]
+      },
+      {
+       "k": "doom",
+       "x": 650
+      }
+     ]
+    },
+    {
+     "say": "Doom has shown mercy in other strange moments too. When Sue Storm's second child was in danger at birth, it was Doom who saved the baby girl. He asked only one thing in return: to name her. He called her Valeria.",
+     "land": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "sue",
+       "x": 1100,
+       "flip": true
+      },
+      {
+       "k": "doom",
+       "x": 650
+      },
+      {
+       "k": "child",
+       "x": 850
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Count Otto von Doom",
+   "ref": "Marvel 1602",
+   "beats": [
+    {
+     "say": "Now let us step into another universe. In Neil Gaiman's Marvel 1602, the heroes of Marvel are born four centuries early, in the age of Queen Elizabeth the First.",
+     "land": "castle",
+     "sky": "dusk",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "k": "doom_1602",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 500,
+       "n": 6,
+       "era": "prague"
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "Here, Latveria is ruled by Count Otto von Doom, known as Otto the Handsome. He is a schemer of the Renaissance, with poisons, dungeons and spies instead of robots and rays.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_1602",
+       "x": 960
+      },
+      {
+       "k": "townsman",
+       "x": 600,
+       "acts": [
+        {
+         "do": "bow",
+         "at": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "He captures that world's version of the Fantastic Four, a band of explorers from the New World, and tries to tear their strange powers from them for himself.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_1602",
+       "x": 1100,
+       "flip": true
+      },
+      {
+       "k": "reed",
+       "x": 650
+      }
+     ]
+    },
+    {
+     "say": "But the story does not end well for his famous face. The age changes, the plans fail, and by the end, even Otto the Handsome is on the road to the iron mask. Some destinies, it seems, cannot be avoided.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom_1602",
+       "x": 960,
+       "acts": [
+        {
+         "do": "collapse",
+         "at": 3.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Victor Van Damme",
+   "ref": "The Ultimate universe",
+   "beats": [
+    {
+     "say": "In two thousand and four, Marvel launched its Ultimate universe, a modern retelling of everything. There, Doom is Victor Van Damme, a gifted student who meets a teenage Reed Richards at a government think tank in the Baxter Building.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 700
+      },
+      {
+       "k": "reed",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "When Reed's teleportation experiment goes wrong, the same accident that creates the Fantastic Four changes Victor too.",
+     "land": "lab",
+     "sky": "storm",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 960,
+       "acts": [
+        {
+         "do": "collapse",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "portal",
+       "x": 1450,
+       "s": 1.2
+      }
+     ]
+    },
+    {
+     "say": "His skin turns to metal. His legs become those of a goat, ending in hooves. He builds a hidden empire and claims to be a descendant of Vlad the Impaler, the real prince behind the legend of Dracula.",
+     "land": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_ultimate",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Ultimate Doom is crueller and stranger than the original, with less honour and more spite. And in the Ultimatum event, his story ends in blood, at the hands of Ben Grimm, the Thing.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom_ultimate",
+       "x": 1150,
+       "flip": true
+      },
+      {
+       "k": "ben",
+       "x": 600,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Doom 2099",
+   "ref": "The future",
+   "beats": [
+    {
+     "say": "In the nineteen nineties, Marvel imagined the year twenty ninety-nine. And into that neon future walked a man in armour, claiming to be Victor von Doom.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "k": "doom_2099",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 1500,
+       "n": 5
+      }
+     ]
+    },
+    {
+     "say": "Doom 2099 fought to win back a Latveria ruled by corporations, and even reached for power far beyond it, convinced he was born to rule.",
+     "land": "castle",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_2099",
+       "x": 1100,
+       "flip": true,
+       "acts": [
+        {
+         "do": "walk",
+         "at": 0.5,
+         "to": 900,
+         "dur": 3.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 500,
+       "n": 6,
+       "era": "prague"
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "His own series ran for forty-four issues, from nineteen ninety-three, and he remained one of the most popular characters of the whole twenty ninety-nine line.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "k": "doom_2099",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Was he really the original Doom, displaced through time? A robot? A clone? Even Marvel kept readers guessing for years. And that mystery is part of the legend: Doom always returns.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_2099",
+       "x": 960
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "God Emperor Doom",
+   "ref": "Secret Wars, 2015",
+   "beats": [
+    {
+     "say": "In twenty fifteen, Marvel's whole multiverse was dying. Universe after universe collided and was destroyed. Doom, Doctor Strange and the Molecule Man set out to face the beings responsible: the Beyonders.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 700,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "strange",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Doom defeated them. He took their infinite power for himself. And with it, he gathered the fragments of the dead universes and stitched them into a single world: Battleworld.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom_god",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "On Battleworld, Doom was not a king. He was God. Its people worshipped him. Doctor Strange served as his sheriff. Sue Storm was his wife, and her children called him father.",
+     "land": "cosmos",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "k": "doom_god",
+       "x": 960,
+       "acts": [
+        {
+         "do": "bless",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 700,
+       "n": 8
+      },
+      {
+       "k": "sue",
+       "x": 1450,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Battleworld was a patchwork of kingdoms, each one a fragment of a lost universe, each ruled by a baron loyal to Doom. An army of Thors kept the peace. Anyone who questioned the God Emperor was sent beyond the Shield, a great wall at the edge of the world.",
+     "land": "cosmos",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_god",
+       "x": 1250,
+       "flip": true
+      },
+      {
+       "k": "crowd",
+       "x": 650,
+       "n": 8
+      }
+     ]
+    },
+    {
+     "say": "For eight years, God Emperor Doom kept that world alive. But when Strange began to doubt him, Doom killed his oldest ally with a single blow.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom_god",
+       "x": 1250,
+       "flip": true,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "strange",
+       "x": 650,
+       "acts": [
+        {
+         "do": "collapse",
+         "at": 4.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Then a handful of survivors from the old universe arrived. Among them was Reed Richards.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "reed",
+       "x": 650
+      },
+      {
+       "k": "doom_god",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "In the final battle, Reed asked Doom one question. Could he, Reed, have done better with that power? And Doom, the proudest man in all creation, admitted the truth. Doom said: \"Yes.\"",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "reed",
+       "x": 650
+      },
+      {
+       "k": "doom_god",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "With the power of the Beyonders passing to him, Reed rebuilt the multiverse. And then he did something extraordinary. He healed Victor's face.",
+     "land": "cosmos",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "k": "reed",
+       "x": 650,
+       "acts": [
+        {
+         "do": "bless",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "victor",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Infamous Iron Man",
+   "ref": "Earth-616, 2016",
+   "beats": [
+    {
+     "say": "For the first time in decades, Victor von Doom could look in a mirror and see himself. And something in him changed.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 960
+      }
+     ]
+    },
+    {
+     "say": "Without his scars, without his rage, he no longer knew who he was. The story that followed was written by Brian Michael Bendis and drawn by Alex Maleev, and it asked a question no one expected: can Doctor Doom be good?",
+     "land": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 760
+      },
+      {
+       "k": "sue",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "With Tony Stark lying in a coma, Victor took up a new identity. He built his own armour and called himself Iron Man. The Infamous Iron Man.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_iron",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "He fought villains. He saved lives. He tried to prove, to the world and to himself, that he could be a hero. Almost nobody believed him, and it is hard to blame them.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom_iron",
+       "x": 760,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.0
+        }
+       ]
+      },
+      {
+       "k": "sue",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Doom's redemption never fully stuck. But it showed that, beneath the mask, the story of Doom has never been only about evil. It is about a man who wants to save the world, as long as the world agrees to be ruled by him.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_iron",
+       "x": 960
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Mask on Another Face",
+   "ref": "Ultimates, 2024",
+   "beats": [
+    {
+     "say": "Then came the most surprising Doom of all. In twenty twenty-three, Marvel created a brand new Ultimate universe, Earth sixty-one sixty, shaped in secret by a villain called the Maker.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_6160",
+       "x": 960
+      }
+     ]
+    },
+    {
+     "say": "In that world, it was Reed Richards who was imprisoned. Held for years in Latveria, scarred and broken, he came out wearing an iron mask and a green hood.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom_6160",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 1.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "That Reed now calls himself Doom. He leads the Ultimates in a secret war against the Maker's council. In one universe at least, Reed Richards and Doctor Doom are the same man.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom_6160",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 1500,
+       "n": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sorcerer Supreme, Emperor of Earth",
+   "ref": "2024 to 2025",
+   "beats": [
+    {
+     "say": "Back in the main universe, Doom finally won the title he had chased for decades. In twenty twenty-four he became the Sorcerer Supreme, master of the mystic arts on Earth.",
+     "land": "inferno",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "And in twenty twenty-five, in One World Under Doom, he went further still. He stood before the world and declared himself its emperor. Not by conquest, he said, but because no one else could run it better.",
+     "land": "metro",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 3.0
+        }
+       ]
+      },
+      {
+       "k": "crowd",
+       "x": 960,
+       "n": 12
+      }
+     ]
+    },
+    {
+     "say": "Doom said: \"Doom does not ask for your obedience. Doom offers you a world without war, without hunger, without want.\"",
+     "land": "throne",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      },
+      {
+       "k": "doombot",
+       "x": 600
+      },
+      {
+       "k": "doombot",
+       "x": 1350,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "The heroes knew what that promise meant. A world without war, but also without choice. And as always, it fell to Reed Richards to stand against him.",
+     "land": "metro",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "reed",
+       "x": 700
+      },
+      {
+       "k": "sue",
+       "x": 1000
+      },
+      {
+       "k": "doom",
+       "x": 1400,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Doom on Screen",
+   "ref": "The films",
+   "beats": [
+    {
+     "say": "Doom has been just as restless on screen. Julian McMahon played him in Fantastic Four in two thousand and five, and its sequel in two thousand and seven. Toby Kebbell took the role in the Fantastic Four of twenty fifteen.",
+     "land": "castle",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "And in twenty twenty-four, Marvel Studios announced that Robert Downey Junior, the actor who had played Iron Man for more than a decade, would return as Victor von Doom in Avengers: Doomsday.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The man who had been Tony Stark would now wear the iron mask. It was a casting twist almost as strange as the comics themselves.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why Doom Endures",
+   "ref": "Every universe",
+   "beats": [
+    {
+     "say": "So what do all these Dooms have in common? A count, a goat-legged tyrant, a reluctant hero, a god.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom_1602",
+       "x": 500
+      },
+      {
+       "k": "doom_ultimate",
+       "x": 960
+      },
+      {
+       "k": "doom_iron",
+       "x": 1420,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Every one of them is a genius. Every one of them is proud beyond reason. And every one of them believes, with total certainty, that the world would be better if only he were in charge.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      }
+     ]
+    },
+    {
+     "say": "And almost every one of them is defined by Reed Richards. Reed is everything Doom could have been: brilliant, but humble enough to admit a mistake.",
+     "land": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "victor",
+       "x": 700
+      },
+      {
+       "k": "reed",
+       "x": 1250,
+       "flip": true
+      }
+     ]
+    },
+    {
+     "say": "Doom's real tragedy is not the scar. It is that one small flaw in a calculation, the one Reed tried to show him, was never the problem. The flaw was his pride.",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      }
+     ]
+    },
+    {
+     "say": "When God Emperor Doom finally said that one word, yes, Reed would have done better, it was the closest he ever came to taking off the mask.",
+     "land": "cosmos",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "k": "doom_god",
+       "x": 1300,
+       "flip": true
+      },
+      {
+       "k": "reed",
+       "x": 650
+      }
+     ]
+    },
+    {
+     "say": "And that is why, in universe after universe, the mask goes back on. Because Victor von Doom would rather be a god, a tyrant, or a villain, than ever be second best.",
+     "land": "castle",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 3.0
+        }
+       ]
+      }
+     ],
+     "era": "prague"
+    },
+    {
+     "say": "Kings fall. Universes end and begin again. Heroes come and go. But somewhere, in some reality, a boy in Latveria is still holding his mother's book of spells, and promising the world that it will one day bow.",
+     "land": "cosmos",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960,
+       "acts": [
+        {
+         "do": "raise",
+         "at": 2.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Doom said: \"Doom has seen a thousand worlds. In every one of them, Doom stands alone.\"",
+     "land": "throne",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "k": "doom",
+       "x": 960
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

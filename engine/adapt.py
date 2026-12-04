@@ -27,15 +27,26 @@ PEOPLE = {"jesus", "mary", "man", "woman", "elder", "child", "shepherd", "angel"
 PERIOD = {"victorian": {"gent", "workman", "lady", "maid", "constable", "soldier", "mayor", "duke", "urchin"},
           "prague": {"townsman", "townswoman", "emperor"}}  # the legends' period dress (lore_source sets a beat's era)
 PEOPLE |= PERIOD["victorian"] | PERIOD["prague"]
-DRESS = {"victorian": {"man": "gent", "woman": "lady", "child": "urchin"}, "prague": {"man": "townsman", "woman": "townswoman"}}
-UNIQUE = {"jesus", "master", "angel", "jack", "herojack", "jane", "golem", "rabbi", "nasruddin"}  # never stand-ins
-SIZES = {"child": 0.62, "urchin": 0.7, "master": 1.06, "jesus": 1.06, "golem": 2.0, "jack": 1.15, "duke": 1.02}  # the golem: twice a man's height
+DOOMS = ("doom", "doombot", "doom_ultimate", "doom_1602", "doom_god", "doom_iron", "doom_2099", "doom_6160")
+MARVEL = set(DOOMS) | {"victor", "reed", "sue", "ben", "johnny", "cynthia", "werner", "mephisto", "strange"}
+PEOPLE |= MARVEL | {"householder", "servant", "king", "pharisee", "beggar", "blind"}
+# one person drawn several ways: "Doom" in a shot means whichever Doom (or young Victor) is in it
+ROLES = {"householder", "servant", "king", "pharisee", "beggar", "blind"}  # the parables' roles
+FAMILY = {"doom": DOOMS + ("victor",), "victor": ("victor",) + DOOMS + ("child",), "reed": ("reed", "doom_6160")}  # child: Victor as a boy
+DRESS = {"victorian": {"man": "gent", "woman": "lady", "child": "urchin", "servant": "maid"},
+         "prague": {"man": "townsman", "woman": "townswoman", "servant": "townsman"}}
+UNIQUE = {"jesus", "master", "angel", "jack", "herojack", "jane", "golem", "rabbi", "nasruddin"} | MARVEL  # never stand-ins
+SIZES = {"child": 0.62, "urchin": 0.7, "master": 1.06, "jesus": 1.06, "golem": 2.0, "jack": 1.15, "duke": 1.02,
+         "ben": 1.12, "mephisto": 1.1, "doom_god": 1.1, "king": 1.04, **{d: 1.04 for d in DOOMS if d != "doom_god"}}  # the golem: twice a man's height
 # performance: (gesture size, tempo) per character. Holy figures and elders move less and slower, a child bigger and
 # quicker; every instance also gets a seeded +-8% so two figures of one kind never gesture identically.
 PROFILE = {"jesus": (0.85, 1.5), "master": (0.75, 1.6), "angel": (0.9, 1.3), "elder": (0.85, 1.3), "monk": (0.8, 1.4),
            "nun": (0.85, 1.3), "widow": (0.85, 1.3), "child": (1.15, 0.75), "nasruddin": (1.15, 0.9), "dancer": (1.1, 0.8),
            "golem": (1.2, 1.7), "rabbi": (0.85, 1.3), "jack": (1.25, 0.65), "herojack": (1.15, 0.75),
-           "mayor": (0.8, 1.4), "duke": (0.8, 1.3), "emperor": (0.8, 1.5), "urchin": (1.15, 0.75), "soldier": (1.0, 0.85)}  # golem: big and heavy
+           "mayor": (0.8, 1.4), "duke": (0.8, 1.3), "emperor": (0.8, 1.5), "urchin": (1.15, 0.75), "soldier": (1.0, 0.85),
+           "king": (0.8, 1.4), "householder": (0.95, 1.1), "pharisee": (0.85, 1.3), "beggar": (0.9, 1.2), "blind": (0.8, 1.3),
+           "mephisto": (1.1, 0.9), "ben": (1.15, 1.2), "johnny": (1.15, 0.8), "strange": (0.9, 1.1), "cynthia": (0.95, 1.1),
+           **{d: (0.85, 1.3) for d in DOOMS}}  # Doom: regal, measured  # golem: big and heavy
 GESTURE_JOINTS = {"arm_left", "forearm_left", "arm_right", "forearm_right", "head"}
 SKY_OBJECTS = {"star", "moon", "cloud", "dove", "birds", "eagle"}  # never framed by the camera
 FLICKER = {"lamp", "candle", "fire"}
@@ -86,8 +97,18 @@ NAMES = {
     "rudolf": "emperor", "servant": "maid", "maid": "maid", "aristocrat": "gent", "aristocrats": "gent", "gentleman": "gent",
     "gentlemen": "gent", "marquess": "gent", "lucy": "woman", "sisters": "woman", "boys": "child",
     "elisabeth": "elder", "elizabeth": "elder", "simeon": "elder", "anna": "elder",  # the content repos draw the old as elder
+    # the banquet parables
+    "servants": "servant", "householder": "householder", "host": "householder", "kings": "king", "pharisees": "pharisee",
+    "lawyers": "pharisee", "beggar": "beggar", "beggars": "beggar", "lame": "beggar", "maimed": "beggar", "crippled": "beggar",
+    "poor": "beggar", "blind": "blind",
+    # Doctor Doom's multiverse ("strange" and "thing" are everyday words: Stephen and Grimm name them)
+    "doom": "doom", "doombot": "doombot", "doombots": "doombot", "victor": "victor", "von": "victor", "reed": "reed",
+    "richards": "reed", "sue": "sue", "susan": "sue", "ben": "ben", "grimm": "ben", "johnny": "johnny", "cynthia": "cynthia",
+    "werner": "werner", "mephisto": "mephisto", "stephen": "strange", "valeria": "child", "kristoff": "child",
+    "latverians": "crowd", "villagers": "crowd", "baron": "emperor",
 }
-FEMALE = {"mary", "woman", "nun", "widow", "dancer", "jane", "lady", "maid", "townswoman"}
+NAMES["servant"], NAMES["king"] = "servant", "king"  # gospel dress (a Victorian servant is still a maid: DRESS)
+FEMALE = {"mary", "woman", "nun", "widow", "dancer", "jane", "lady", "maid", "townswoman", "sue", "cynthia"}
 HOLY = {"jesus", "master", "angel"}  # stay serene unless a sentence is about them
 VERBS = [  # spoken word (whole, lower case) -> what the character the sentence is about does at that moment
     (r"pray|prays|prayed|praying", "pray"), (r"knelt|kneel|kneels|kneeling", "kneel"), (r"bow|bows|bowed|bowing", "bow"),
@@ -189,6 +210,8 @@ def resolve(kind: str, cast: list[str]) -> str | None:
     if kind == "crowd":
         return "crowd" if "crowd" in cast else None
     people = [k for k in cast if k in PEOPLE]
+    if kind in FAMILY:
+        return next((k for k in FAMILY[kind] if k in people), None)
     if kind in people:
         return kind
     if kind in ("man", "woman") or (kind in PEOPLE and kind not in UNIQUE | FEMALE | {"child", "urchin"}):
@@ -213,7 +236,8 @@ def quote_speakers(words: list[str], cast: list[str], carry: list[str] = (), dia
         return []
     people = [k for k in cast if k in PEOPLE]
     main = next((k for k in people if k not in HOLY), people[0] if people else None)
-    first = next((h for k in reversed(carry) if (h := resolve(k, cast)) and h != "crowd"), None)
+    # a role remembered from earlier ("took the place of a servant") counts only if that role is drawn here
+    first = next((h for k in reversed(carry) if (h := (k if k in cast else None) if k in ROLES else resolve(k, cast)) and h != "crowd"), None)
     last = {"m": None, "f": None}
     if first:
         last["f" if first in FEMALE else "m"] = first
@@ -597,6 +621,8 @@ def script_cast(beat: dict, fr: dict | None = None) -> list[dict]:
         kind = NAMES.get(norm(w))
         if k in inq or kind not in PEOPLE or kind in HOLY or resolve(kind, kinds) or len(out) >= 2:
             continue
+        if kind in MARVEL and not w[:1].isupper():
+            continue  # "a sense of doom" is not Doctor Doom
         if not any(rx.match(norm(v)) and a not in ("speak", "listen") for v in words[k + 1:k + 5] for rx, a in VERBS):
             continue  # only someone the sentence makes act
         if {norm(v) for v in words[max(0, k - 3):k]} & {"like", "way", "as", "than", "if"}:

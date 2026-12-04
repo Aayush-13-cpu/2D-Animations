@@ -91,8 +91,8 @@ jobs:
       - name: Narrate (Kokoro) and time every word (faster-whisper)
         run: python engine/narrate.py "$VIDEO" --voice "$VOICE" --speed "$SPEED"
 
-      - name: Lip-sync cues for a talking host (local scripts only)
-        if: inputs.source == 'local'
+      - name: Lip-sync cues for a talking host (plain local scripts only)
+        if: inputs.source == 'local' && hashFiles(format('videos/{0}/script.txt', inputs.video)) != ''
         run: |
           curl -L --fail https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip -o rhubarb.zip
           unzip -q rhubarb.zip -d rhubarb

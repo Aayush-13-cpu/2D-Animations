@@ -16,7 +16,7 @@ downloads the results.
 ./generate.py --long 2 --shorts 3
 ```
 
-It picks the next topics not yet listed in `generated.txt` (library order of the content repos), starts one
+It picks the next topics not yet listed in `generated.txt` (custom scripts in `videos/<id>/source.json` with `"custom": true` first, then library order of the content repos), starts one
 **3 - Make Video** run per topic, waits, publishes the MP4s as the GitHub release `videos-<date>` (workflow 4, nothing is downloaded), and records them in `generated.txt`.
 A failed run is not recorded, so running it again retries. To remake a video, delete its line in `generated.txt`.
 

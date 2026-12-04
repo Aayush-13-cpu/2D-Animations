@@ -131,6 +131,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 
 ## 6. CURRENT VIDEO BRIEF
 - **Channels:** Jesus (`life-of-jesus-video`) and Osho (`osho-video`): long videos (`longform/videos/`) and Shorts (`shorts/stories*.json`), redone as 2D animation instead of the repos' paper pop-up style. Lore (`lore-engine`): only `method = legend` videos + their Shorts tab rows; comic videos stay in lore-engine.
+- **Custom scripts:** `videos/<id>/source.json` with `custom: true` + `channel` + `order` jump each channel's long-video queue (generate.py `custom()`); the art they need is in build_cutout.py (gospel banquet roles, Doctor Doom's multiverse cast, hall/castle/throne/lab/inferno/cosmos/metro).
 - **Visual Style:** original construction-paper cutout look (big round heads, touching eyes, stubby bodies, mitten hands, 2.6-unit outlines); skies dawn/day/dusk/night/storm set the light. Characters are original designs, not copies of any show's characters.
 - **Units:** art uses the paper engine's grid (figure ~190 tall at s=1, horizon 760, ground 850) so the repos' cast x/y/s place it directly; Shorts map in at K=0.5625 and are filmed at zoom 1/K.
 - **Themes:** the manifest's `theme` (gospel / zen / lore / war) sets fonts, text colours, chapter dip colour, vignette;

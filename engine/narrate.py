@@ -33,7 +33,11 @@ VOICES = {"jesus": ("bm_george", 0.92), "angel": ("bm_lewis", 0.9), "mary": ("af
           "jane": ("bf_emma", 1.0), "gent": ("bm_lewis", 0.95), "workman": ("am_eric", 1.0), "lady": ("bf_isabella", 0.97),
           "maid": ("bf_lily", 1.0), "constable": ("bm_daniel", 0.95), "soldier": ("am_fenrir", 0.95), "mayor": ("bm_george", 0.9),
           "duke": ("bm_fable", 0.88), "urchin": ("af_sky", 1.08), "townsman": ("am_adam", 0.95), "townswoman": ("af_bella", 0.95),
-          "emperor": ("bm_george", 0.85)}
+          "emperor": ("bm_george", 0.85), "householder": ("am_adam", 0.95), "servant": ("am_eric", 1.0), "king": ("bm_george", 0.9),
+          "pharisee": ("bm_daniel", 0.9), "beggar": ("am_eric", 0.95), "blind": ("bm_daniel", 0.95),
+          **{d: ("bm_george", 0.86) for d in adapt.DOOMS}, "doombot": ("am_onyx", 0.9), "victor": ("bm_lewis", 0.98),
+          "reed": ("am_liam", 1.0), "sue": ("af_sarah", 1.0), "ben": ("am_echo", 0.95), "johnny": ("am_puck", 1.05),
+          "cynthia": ("bf_isabella", 0.95), "werner": ("bm_daniel", 0.95), "mephisto": ("am_fenrir", 0.85), "strange": ("bm_lewis", 0.92)}
 LEAD_CHAPTER, LEAD_SCRIPT = 1.6, 0.3  # silence before each chapter (holds its title card) / before a plain script
 
 

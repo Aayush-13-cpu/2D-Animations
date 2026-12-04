@@ -16,6 +16,8 @@ touches them. One command makes the next long video and Short for every channel:
 ~/Music/live/studio/generate --status     # what is made / next
 ```
 
+Custom long videos can also be scripted in this repo: `videos/<id>/source.json` in the same beat shape, with `"custom": true`, `"channel"` (which channel's look and queue) and `"order"`. generate makes these before that channel's library (rendered with `source=local`).
+
 ## The contract (what the engine reads)
 
 **Jesus / Osho.** A beat: `say`, `land` (or `ground`), `sky`, `fx`, `cast` [{`k`, `x`, `y`, `s`, `flip`, `acts`}]. Every

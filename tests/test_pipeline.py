@@ -27,6 +27,20 @@ class Pipeline(unittest.TestCase):
             with self.subTest(v):
                 self.assertEqual(qa.check(m), [])
 
+    def test_custom_scripts_drawn(self):  # scripts written here (generate.py makes them first): every person, prop and place has art
+        import generate
+        for path in ROOT.glob("videos/*/source.json"):
+            src = json.loads(path.read_text(encoding="utf-8"))
+            if not src.get("custom"):
+                continue
+            with self.subTest(path.parent.name):
+                self.assertIn(path.parent.name, generate.custom(next(c for c, r in generate.CHANNELS.items() if r == src["channel"])))
+                for b in (b for ch in src["chapters"] for b in ch["beats"]):
+                    self.assertTrue((ROOT / "assets/backgrounds" / b["land"]).is_dir(), b["land"])
+                    for c in b["cast"] + adapt.script_cast(b):
+                        k = c["k"]
+                        self.assertTrue(k == "crowd" or (ROOT / f"assets/characters/{k}.svg").exists() or (ROOT / f"assets/props/{k}.svg").exists(), k)
+
     def test_schema(self):
         try:
             from schemas.manifest_schema import Manifest

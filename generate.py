@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """One command: make the next 2D videos for all three channels, entirely on GitHub's runners (nothing renders here).
 
-For each channel (Jesus, Osho, Lore legends) it picks the next long video and the next Short not made yet (library order, as in
-the content repos), starts one "3 - Make Video" run per pick (fetch script -> Kokoro narration -> render), waits,
+For each channel (Jesus, Osho, Lore legends) it picks the next long video and the next Short not made yet: first any custom
+script written in this repo (videos/<id>/source.json with "custom": true and that channel), then library order as in
+the content repos, starts one "3 - Make Video" run per pick (fetch script -> Kokoro narration -> render), waits,
 publishes the finished MP4s as the GitHub release videos-<date> (nothing is downloaded), and records them in
 generated.txt.
 
@@ -17,6 +18,7 @@ A failed run is not recorded, so running the command again retries the same pick
 """
 import argparse
 import datetime
+import glob
 import json
 import os
 import subprocess
@@ -51,22 +53,38 @@ def folder(kind, vid):
     return vid if kind == "long" else f"short-{vid}"
 
 
+def custom(channel):
+    """Long videos scripted here rather than in the content repo (rendered with source=local), in "order"."""
+    found = []
+    for path in glob.glob(os.path.join(ROOT, "videos", "*", "source.json")):
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        if d.get("custom") and d.get("channel") == CHANNELS[channel]:
+            found.append((d.get("order", 0), d["id"]))
+    return [vid for _, vid in sorted(found)]
+
+
+def queue(channel, repo):
+    lib = library(repo)
+    return {"long": [("local", v) for v in custom(channel)] + [(repo, v) for v in lib["long"]], "short": [(repo, v) for v in lib["short"]]}
+
+
 def picks(n_long, n_short):
     done, out = made(), []
     for channel, repo in CHANNELS.items():
-        lib = library(repo)
+        q = queue(channel, repo)
         for kind, n in (("long", n_long), ("short", n_short)):
-            out += [(channel, repo, kind, vid) for vid in [v for v in lib[kind] if (channel, kind, v) not in done][:n]]
+            out += [(channel, src, kind, vid) for src, vid in [e for e in q[kind] if (channel, kind, e[1]) not in done][:n]]
     return out
 
 
 def status():
     done = made()
     for channel, repo in CHANNELS.items():
-        lib = library(repo)
+        q = queue(channel, repo)
         for kind in ("long", "short"):
-            left = [v for v in lib[kind] if (channel, kind, v) not in done]
-            print(f"{channel} {kind}: {len(lib[kind]) - len(left)} made, {len(left)} left" + (f"; next: {', '.join(left[:3])}" if left else ""))
+            left = [v for _, v in q[kind] if (channel, kind, v) not in done]
+            print(f"{channel} {kind}: {len(q[kind]) - len(left)} made, {len(left)} left" + (f"; next: {', '.join(left[:3])}" if left else ""))
 
 
 def start(pick, since):
