@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-WPM = 150  # narration pace (Kokoro x0.95 measured ~155 words a minute)
+WPM = 170  # narration pace incl. gaps (Kokoro x0.95 measured 161-174 words a minute on 3 videos, 2026-12-04)
 
 # Feelings a face and body can show. stage.html FACE and adapt.EMOTION_BODY draw each one (a test keeps them in step).
 EMOTIONS = ("neutral", "calm", "serene", "happy", "joy", "love", "hope", "awe", "curious", "amused", "surprise",
