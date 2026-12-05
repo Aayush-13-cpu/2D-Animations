@@ -29,7 +29,22 @@ Emotion = Literal[EMOTIONS]  # type: ignore[valid-type]
 # What a character does on a line, at its first word ("walk:900" / "run:300" = to that x)
 ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "bless", "embrace", "nod", "shake", "look",
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
-           "run", "appear", "vanish", "lie", "laugh", "weep", "meditate")
+           "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
+           "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power")
+PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
+# How someone or something comes on and goes off on a line's cue ("id" or "id:how"; first listed how is the default)
+ENTERS = {"person": ("walk", "run", "appear", "fly"), "prop": ("pop", "fade", "walk", "run", "fly")}
+EXITS = {"person": ("walk", "run", "vanish", "fly"), "prop": ("vanish", "walk", "run", "fly")}
+# Things the words name that must be on screen (a prop of one of these arts), or listed in the line's `offscreen`
+DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock"}, r"coins?|silver|purse|denarii|drachmas?": {"coin", "coins", "purse"},
+           r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "blue_fire"},
+           r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar"}, r"boats?|ships?": {"boat", "hull"},
+           r"nets?": {"net"}, r"crowns?": {"crown"}, r"scrolls?|letters?|deeds?": {"scroll"}, r"pigs?|swine|pods": {"pig", "pods"},
+           r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf"}, r"tables?|feast": {"table"}, r"bells?": {"bell"},
+           r"drums?": {"drum"}, r"mirrors?": {"mirror"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"fish": {"fish"},
+           r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup"},
+           r"lotus": {"lotus"}, r"cage": {"cage"}, r"masks?": {"mask"}, r"shields?": {"shield", "mirror"}, r"hammer": {"hammer"},
+           r"gauntlet|infinity stones?": {"gauntlet"}}
 # Timed staging moves on a cast member, `at` seconds into the scene
 MOVES = ("walk", "run", "climb", "fly", "drift", "glide", "roll", "raise", "reach", "bless", "lower", "stand", "kneel",
          "bow", "sit", "lie", "collapse", "rock", "dance", "whirl", "sink", "grow", "appear", "vanish", "breathe", "flicker")
@@ -57,6 +72,8 @@ class Character(Strict):
     voice: str | None = None  # Kokoro voice for their lines (default: by art, narrate.VOICES)
     speed: float | None = Field(default=None, gt=0.5, lt=1.5)
     default_emotion: Emotion = "neutral"  # how they look when no line says otherwise
+    fx: Literal["red", "blue", "gold", "green", "purple", "white", "bolt"] | None = None  # colour of blast/power/dash
+    beam_from: Literal["eyes", "hands"] = "hands"  # where a blast comes from (heat vision: eyes)
 
     @field_validator("art")
     @classmethod
@@ -101,6 +118,7 @@ class Move(Strict):
 
 class CastMember(Strict):
     who: str  # a character id, or "crowd"
+    art: str | None = None  # wear other art in this scene (the son in rags), default the character's own
     x: float = Field(ge=-200, le=2120)
     y: float | None = None  # feet (ground is 850)
     s: float | None = Field(default=None, gt=0)
@@ -108,8 +126,16 @@ class CastMember(Strict):
     n: int | None = Field(default=None, ge=1, le=40)  # crowd size
     acts: list[Move] = Field(default_factory=list)
 
+    @field_validator("art")
+    @classmethod
+    def costume_exists(cls, v: str | None) -> str | None:
+        if v and not (ASSETS / "characters" / f"{v}.svg").exists():
+            raise ValueError(f"no art assets/characters/{v}.svg")
+        return v
+
 
 class Prop(Strict):
+    id: str | None = None  # how lines refer to it (enter/exit/move/hold); default the art (art2, art3... for repeats)
     art: str  # assets/props/<art>.svg
     x: float
     y: float | None = None
@@ -125,7 +151,7 @@ class Prop(Strict):
         return v
 
 
-ACTION_RX = re.compile(rf"^({'|'.join(ACTIONS)})(:-?\d+)?$")
+ACTION_RX = re.compile(rf"^({'|'.join(ACTIONS)})(:-?\d+|:[a-z][a-z0-9_]*)?$")  # walk:900, hold:coin
 
 
 class Line(Strict):
@@ -137,7 +163,10 @@ class Line(Strict):
     intensity: int = Field(default=2, ge=1, le=3)  # 1 face only, 2 face and body, 3 a full reaction
     action: dict[str, str] = Field(default_factory=dict)  # character -> ACTIONS entry, at the line's first word
     delivery: Literal["normal", "soft", "whisper", "shout", "slow", "fast"] = "normal"
-    offscreen: list[str] = Field(default_factory=list)  # characters the narration names here but rightly not drawn
+    offscreen: list[str] = Field(default_factory=list)  # characters (or prop arts) named here but rightly not drawn
+    enter: list[str] = Field(default_factory=list)  # who/what comes on at this line's first word: "id" or "id:how"
+    exit: list[str] = Field(default_factory=list)  # who/what goes off at this line: "id" or "id:how"
+    move: dict[str, str] = Field(default_factory=dict)  # prop/person -> "walk:x" | "run:x" | "fly:x" | "lift:x" (carried) | "hop"
 
     @field_validator("say")
     @classmethod
@@ -157,6 +186,10 @@ class Line(Strict):
 
     def people(self) -> set[str]:
         return ({self.by} - {"narrator"}) | ({self.to} - {None}) | set(self.actors) | set(self.emotion) | set(self.action)
+
+    def staged(self) -> set[str]:  # ids this line brings on, takes off, moves or hands around
+        targets = {a.split(":")[1] for a in self.action.values() if a.split(":")[0] in PROP_ACTIONS and ":" in a}
+        return {e.split(":")[0] for e in self.enter + self.exit} | set(self.move) | targets
 
 
 class GospelLine(Line):
@@ -182,6 +215,14 @@ class Scene(Strict):
     cast: list[CastMember] = Field(default_factory=list)
     props: list[Prop] = Field(default_factory=list)
     lines: list[Line] = Field(min_length=1)
+
+    def prop_ids(self) -> list[str]:
+        seen: dict[str, int] = {}
+        out = []
+        for p in self.props:
+            seen[p.art] = seen.get(p.art, 0) + 1
+            out.append(p.id or (p.art if seen[p.art] == 1 else f"{p.art}{seen[p.art]}"))
+        return out
 
     @field_validator("place")
     @classmethod
@@ -222,7 +263,32 @@ class Script(Strict):
                 here = {m.who for m in sc.cast}
                 where = f"chapter {ci} scene {si}"
                 errs += [f"{where}: cast '{w}' is not in characters" for w in here - set(self.characters) - {"crowd"}]
+                pids = sc.prop_ids()
+                arts = {p.art for p in sc.props}
+                errs += [f"{where}: two props are called {d!r}" for d in {i for i in pids if pids.count(i) > 1}]
+                used = set().union(*(ln.people() | ln.staged() for ln in sc.lines))
+                errs += [f"{where}: {w} is in the cast but no line uses them (they would stand idle)"
+                         for w in here - used - {"crowd"}]
                 for li, ln in enumerate(sc.lines, 1):
+                    for e, kind in [(e, "enter") for e in ln.enter] + [(e, "exit") for e in ln.exit]:
+                        who, _, how = e.partition(":")
+                        sort = "person" if who in here else "prop" if who in pids else None
+                        table = ENTERS if kind == "enter" else EXITS
+                        if sort is None or (how and how not in table[sort]):
+                            errs.append(f"{where} line {li}: {kind} {e!r} (not in the scene, or not one of {table.get(sort, ())})")
+                    for who, m in ln.move.items():
+                        if who not in here | set(pids) or not re.fullmatch(r"(walk|run|fly|lift):-?\d+|hop", m):
+                            errs.append(f"{where} line {li}: move {who}={m!r} (scene id + walk:x / run:x / fly:x / lift:x / hop)")
+                    for who, a in ln.action.items():
+                        verb, _, tgt = a.partition(":")
+                        if verb in PROP_ACTIONS and tgt not in pids:
+                            errs.append(f"{where} line {li}: {who} {verb} needs a prop of this scene ({a!r})")
+                        if verb == "give" and not ln.to:
+                            errs.append(f"{where} line {li}: give needs the line's `to`")
+                    for rx, need in DEMANDS.items():  # the words name a thing: it must be in the scene
+                        if re.search(rf"\b({rx})\b", ln.say, re.I) and not (need & arts) and not (need & set(ln.offscreen)):
+                            errs.append(f"{where} line {li}: names {rx.split('|')[0]} but no {'/'.join(sorted(need))} prop "
+                                        f"(add it, or list it in offscreen) ({ln.say[:50]!r})")
                     missing = ln.people() - here
                     if missing:
                         errs.append(f"{where} line {li}: {sorted(missing)} not in the scene's cast ({ln.say[:50]!r})")
@@ -274,7 +340,7 @@ def beats(s: Script) -> list[dict]:
             say = " ".join(ln.say if ln.by == "narrator" else f'"{ln.say}"' for ln in sc.lines)
             out.append({"chapter": ci, "beat": si, "say": say, "lines": lines, "place": sc.place, "sky": sc.sky,
                         "fx": list(sc.fx), "era": sc.era, "cast": [m.model_dump() for m in sc.cast],
-                        "props": [p.model_dump() for p in sc.props]})
+                        "props": [{**p.model_dump(), "id": pid} for p, pid in zip(sc.props, sc.prop_ids())]})
     return out
 
 

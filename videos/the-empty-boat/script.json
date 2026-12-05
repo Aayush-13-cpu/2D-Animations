@@ -117,6 +117,60 @@
    "archetype": "other",
    "teaching": "That skill at its highest moves through the world without collision."
   },
+  "hurrier": {
+   "name": "Hurrying man",
+   "art": "man",
+   "role": "A man in a hurry on a crowded street",
+   "description": "A townsman late for an appointment, the kind of person anyone might be on a bad day.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Impatient, proud, decent underneath.",
+   "acting": "Strides, gets bumped, whirls round with a raised fist, then lowers it and helps.",
+   "aliases": [
+    "the man in the street",
+    "the hurrying man"
+   ],
+   "default_emotion": "angry",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "How quickly we find someone to blame."
+  },
+  "stranger": {
+   "name": "Blind stranger",
+   "art": "blind",
+   "role": "The man who bumps into him",
+   "description": "An old blind man feeling his way along a busy street with a staff.",
+   "look": "Worn robe, a cloth over the eyes, a staff.",
+   "personality": "Apologetic, frail, gentle.",
+   "acting": "Taps his staff, stumbles into people, bows in apology.",
+   "aliases": [
+    "the old man",
+    "the stranger"
+   ],
+   "default_emotion": "worried",
+   "voice": "bm_daniel",
+   "speed": 0.9,
+   "archetype": "other",
+   "teaching": "That most collisions are not attacks."
+  },
+  "sleeper": {
+   "name": "Sleeping man",
+   "art": "man",
+   "role": "The man asleep in the drifting boat",
+   "description": "A fisherman who dozed off at his oar and drifted downstream in the fog.",
+   "look": "Blue tunic, short dark hair, mouth open in sleep.",
+   "personality": "Easygoing, embarrassed, quick to laugh.",
+   "acting": "Slumps asleep, jerks awake, blinks, then laughs and waves.",
+   "aliases": [
+    "the man asleep",
+    "the other man"
+   ],
+   "default_emotion": "weary",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "That the one who hits us is usually only asleep."
+  },
   "wenhui": {
    "name": "Lord Wenhui",
    "art": "king",
@@ -138,6 +192,94 @@
  },
  "chapters": [
   {
+   "title": "Who Is in the Other Boat",
+   "ref": "Chuang Tzu, chapter 20",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "hull",
+       "x": 1500.0,
+       "y": 880.0,
+       "s": 1.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Two thousand three hundred years ago in China, an old man told a story so short you can tell it in a single breath.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "There is no hero in it, no battle and no miracle. Just a man, a river, and a boat.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       }
+      },
+      {
+       "say": "And yet that little story explains almost every argument you have ever had, and almost every grudge you are still carrying.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       },
+       "enter": [
+        "hull"
+       ]
+      },
+      {
+       "say": "Who are we really angry at, when we are angry? To find out, we have to go out onto the river with him, at dawn, in the fog.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "The Boat in the Fog",
    "ref": "Chuang Tzu, chapter 20",
    "scenes": [
@@ -150,20 +292,33 @@
      "cast": [
       {
        "who": "boatman",
-       "x": 700.0,
+       "x": -170.0,
        "y": 800.0
       }
      ],
      "props": [
       {
        "art": "hull",
-       "x": 760.0,
+       "x": -110.0,
+       "id": "b1",
        "y": 870.0,
        "s": 2.6
       },
       {
+       "art": "hull",
+       "x": 2090.0,
+       "id": "b2",
+       "y": 870.0,
+       "s": 2.2
+      },
+      {
        "art": "bamboo",
        "x": 1700.0
+      },
+      {
+       "art": "bamboo",
+       "x": 250.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -177,8 +332,9 @@
         "boatman": "calm"
        },
        "intensity": 2,
-       "action": {
-        "boatman": "work"
+       "move": {
+        "boatman": "walk:700",
+        "b1": "walk:760"
        }
       },
       {
@@ -190,7 +346,10 @@
        "emotion": {
         "boatman": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "boatman": "work"
+       }
       },
       {
        "say": "He rows slowly, carefully, listening to the water, thinking of the market on the other side.",
@@ -201,7 +360,10 @@
        "emotion": {
         "boatman": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "boatman": "listen"
+       }
       },
       {
        "say": "It is quiet, and he is at peace.",
@@ -227,6 +389,9 @@
        "intensity": 3,
        "action": {
         "boatman": "fall"
+       },
+       "move": {
+        "b2": "walk:1200"
        }
       },
       {
@@ -267,7 +432,10 @@
        "emotion": {
         "boatman": "rage"
        },
-       "intensity": 3
+       "intensity": 3,
+       "action": {
+        "boatman": "raise"
+       }
       },
       {
        "say": "His morning is ruined, his boat is scraped, his peace is gone.",
@@ -276,9 +444,12 @@
         "boatman"
        ],
        "emotion": {
-        "boatman": "rage"
+        "boatman": "angry"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "boatman": "shake"
+       }
       },
       {
        "say": "But there is no answer.",
@@ -319,7 +490,8 @@
       },
       {
        "art": "hull",
-       "x": 1350.0,
+       "x": 1150.0,
+       "id": "b2",
        "y": 870.0,
        "s": 2.2
       }
@@ -334,7 +506,10 @@
        "emotion": {
         "boatman": "shocked"
        },
-       "intensity": 3
+       "intensity": 3,
+       "action": {
+        "boatman": "look"
+       }
       },
       {
        "say": "No one is in it at all.",
@@ -343,9 +518,12 @@
         "boatman"
        ],
        "emotion": {
-        "boatman": "shocked"
+        "boatman": "surprise"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "boatman": "reach"
+       }
       },
       {
        "say": "It had simply come loose from its moorings upstream and drifted down with the current.",
@@ -354,9 +532,12 @@
         "boatman"
        ],
        "emotion": {
-        "boatman": "shocked"
+        "boatman": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "boatman": "point"
+       }
       },
       {
        "say": "And all at once, his anger has nowhere to go.",
@@ -381,7 +562,10 @@
        "emotion": {
         "boatman": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "boatman": "shake"
+       }
       },
       {
        "say": "He pushes the empty boat aside with his oar, sits down, and goes on rowing.",
@@ -395,6 +579,9 @@
        "intensity": 2,
        "action": {
         "boatman": "sit"
+       },
+       "move": {
+        "b2": "walk:2090"
        }
       },
       {
@@ -419,6 +606,9 @@
         "boatman": "serene"
        },
        "intensity": 2,
+       "action": {
+        "boatman": "work"
+       },
        "pause": 2.0,
        "teaching": true
       }
@@ -457,6 +647,11 @@
       {
        "art": "lotus",
        "x": 700.0
+      },
+      {
+       "art": "lotus",
+       "x": 1500.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -469,7 +664,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "meditate"
+       }
       },
       {
        "say": "His name was Zhuang Zhou, and he is known as Chuang Tzu, Master Zhuang.",
@@ -480,7 +678,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
       },
       {
        "say": "He lived in the Warring States period, when seven kingdoms fought each other for two centuries.",
@@ -491,7 +692,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       }
       },
       {
        "say": "Every ruler wanted clever advisers, and philosophers travelled from court to court offering their plans for order.",
@@ -502,7 +706,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "look"
+       }
       },
       {
        "say": "Chuang Tzu offered no plans at all.",
@@ -524,7 +731,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       }
       },
       {
        "say": "His most famous story is about a dream.",
@@ -547,9 +757,12 @@
         "chuang"
        ],
        "emotion": {
-        "chuang": "calm"
+        "chuang": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "enter": [
+        "butterfly:fly"
+       ]
       },
       {
        "say": "Suddenly he woke, and there he was, solidly Chuang Tzu again.",
@@ -560,10 +773,13 @@
        "emotion": {
         "chuang": "surprise"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
         "chuang": "stand"
-       }
+       },
+       "exit": [
+        "butterfly:fly"
+       ]
       },
       {
        "say": "But I do not know whether I was a man dreaming I was a butterfly, or a butterfly now dreaming I am a man.",
@@ -601,7 +817,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "listen"
+       }
       },
       {
        "say": "Here was a master who did not preach, but played.",
@@ -612,7 +831,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "reach"
+       }
       }
      ]
     }
@@ -654,7 +876,10 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "move": {
+        "chuang": "walk:900"
+       }
       },
       {
        "say": "What actually happened when the boatman got angry?",
@@ -666,6 +891,9 @@
         "chuang": "calm"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       },
        "offscreen": [
         "boatman"
        ]
@@ -679,7 +907,10 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       }
       },
       {
        "say": "He got angry because he thought someone had hit it.",
@@ -690,7 +921,10 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "look"
+       }
       },
       {
        "say": "Anger needs two things: an injury, and somebody to blame.",
@@ -712,7 +946,10 @@
        "emotion": {
         "chuang": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       }
       },
       {
        "say": "This is the first half of the parable, and it is about the other boat.",
@@ -735,7 +972,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "listen"
+       }
       },
       {
        "say": "They are drifting on their own currents of worry, hurry and habit, half lost in their own fog.",
@@ -746,7 +986,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "reach"
+       }
       },
       {
        "say": "The driver who cuts in front, the colleague who forgets your name, the stranger who is rude in a queue.",
@@ -757,7 +1000,13 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       },
+       "offscreen": [
+        "stranger"
+       ]
       },
       {
        "say": "If you look closely, many of those boats are nearly empty too.",
@@ -780,8 +1029,164 @@
         "chuang": "serene"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       },
        "pause": 2.0,
        "teaching": true
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "hurrier",
+       "x": -170.0
+      },
+      {
+       "who": "stranger",
+       "x": 1400.0
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 1.1
+      },
+      {
+       "art": "jar",
+       "x": 1000.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Picture a man hurrying through a crowded market, late, already annoyed with the day.",
+       "by": "narrator",
+       "actors": [
+        "hurrier"
+       ],
+       "emotion": {
+        "hurrier": "angry"
+       },
+       "intensity": 2,
+       "move": {
+        "hurrier": "walk:1150"
+       }
+      },
+      {
+       "say": "Someone stumbles into him from behind and knocks the jar from his hands. out=jar",
+       "by": "narrator",
+       "actors": [
+        "stranger"
+       ],
+       "emotion": {
+        "stranger": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "stranger": "walk:1250"
+       }
+      },
+      {
+       "say": "He whirls round with a curse already in his mouth.",
+       "by": "narrator",
+       "actors": [
+        "hurrier"
+       ],
+       "emotion": {
+        "hurrier": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "hurrier": "raise"
+       }
+      },
+      {
+       "say": "Are you blind?",
+       "by": "hurrier",
+       "to": "stranger",
+       "actors": [
+        "hurrier",
+        "stranger"
+       ],
+       "emotion": {
+        "hurrier": "rage",
+        "stranger": "worried"
+       },
+       "intensity": 3,
+       "delivery": "shout"
+      },
+      {
+       "say": "And then he sees the cloth over the old man's eyes, and the staff in his hand.",
+       "by": "narrator",
+       "actors": [
+        "hurrier"
+       ],
+       "emotion": {
+        "hurrier": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "hurrier": "look"
+       }
+      },
+      {
+       "say": "Forgive me, friend; the street is very crowded today.",
+       "by": "stranger",
+       "to": "hurrier",
+       "actors": [
+        "stranger",
+        "hurrier"
+       ],
+       "emotion": {
+        "stranger": "shame",
+        "hurrier": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "stranger": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "The fist opens; the curse dies; he takes the old man's arm and walks him to the corner.",
+       "by": "narrator",
+       "actors": [
+        "hurrier"
+       ],
+       "emotion": {
+        "hurrier": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "hurrier": "reach"
+       }
+      },
+      {
+       "say": "The bump was the same; only the story about it changed.",
+       "by": "narrator",
+       "actors": [
+        "hurrier",
+        "stranger"
+       ],
+       "emotion": {
+        "hurrier": "calm",
+        "stranger": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "hurrier": "walk:1450"
+       }
       }
      ]
     },
@@ -823,7 +1228,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "enter": [
+        "candle"
+       ]
       },
       {
        "say": "The real question is not who is in the other boat.",
@@ -834,7 +1242,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "look"
+       }
       },
       {
        "say": "The real question is, who is sitting in yours?",
@@ -859,7 +1270,10 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       }
       },
       {
        "say": "That someone is what Osho called the ego, the little self that takes everything personally.",
@@ -870,7 +1284,10 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "listen"
+       }
       },
       {
        "say": "It is made of our name, our reputation, our opinions, our wounds and our importance.",
@@ -881,7 +1298,10 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "reach"
+       }
       },
       {
        "say": "It is always on guard, always measuring whether it has been respected enough.",
@@ -903,7 +1323,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
       },
       {
        "say": "Chuang Tzu suggests something outrageous: that you could cross the river of the world with your own boat empty.",
@@ -915,6 +1338,9 @@
         "chuang": "amused"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       },
        "pause": 1.0
       },
       {
@@ -927,6 +1353,9 @@
         "chuang": "amused"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "look"
+       },
        "pause": 2.0,
        "teaching": true
       }
@@ -968,6 +1397,22 @@
        "art": "frog",
        "x": 900.0,
        "s": 0.6
+      },
+      {
+       "art": "scroll",
+       "x": 1200.0,
+       "s": 0.8
+      },
+      {
+       "art": "chest",
+       "x": 1450.0,
+       "s": 0.8
+      },
+      {
+       "art": "hull",
+       "x": 1750.0,
+       "y": 880.0,
+       "s": 1.6
       }
      ],
      "lines": [
@@ -994,7 +1439,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       }
       },
       {
        "say": "They bowed deeply and unrolled a message.",
@@ -1007,8 +1455,11 @@
        },
        "intensity": 2,
        "action": {
-        "envoy": "bow"
-       }
+        "envoy": "hold:scroll"
+       },
+       "enter": [
+        "scroll"
+       ]
       },
       {
        "say": "His Majesty wishes to trouble you with the care of his whole kingdom.",
@@ -1034,7 +1485,13 @@
        "emotion": {
         "envoy": "pride"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "envoy": "bow"
+       },
+       "enter": [
+        "chest"
+       ]
       },
       {
        "say": "For a minor official fishing in a river, it was an offer of wealth, power and fame beyond imagining.",
@@ -1043,9 +1500,12 @@
         "envoy"
        ],
        "emotion": {
-        "envoy": "pride"
+        "envoy": "happy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "envoy": "point"
+       }
       },
       {
        "say": "Chuang Tzu did not even put down his fishing rod.",
@@ -1071,7 +1531,7 @@
        ],
        "emotion": {
         "chuang": "curious",
-        "envoy": "pride"
+        "envoy": "happy"
        },
        "intensity": 2
       },
@@ -1085,7 +1545,7 @@
        ],
        "emotion": {
         "chuang": "amused",
-        "envoy": "pride"
+        "envoy": "happy"
        },
        "intensity": 2
       },
@@ -1099,7 +1559,7 @@
        ],
        "emotion": {
         "chuang": "curious",
-        "envoy": "pride"
+        "envoy": "happy"
        },
        "intensity": 2
       },
@@ -1135,6 +1595,37 @@
        }
       },
       {
+       "say": "And he turned back to the river and his fishing line, humming to himself.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "work"
+       }
+      },
+      {
+       "say": "The officials looked at each other, rolled up the king's letter, and climbed back up the bank in their fine shoes.",
+       "by": "narrator",
+       "actors": [
+        "envoy"
+       ],
+       "emotion": {
+        "envoy": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "envoy": "look"
+       },
+       "offscreen": [
+        "scroll"
+       ]
+      },
+      {
        "say": "The officials went home with their silk box empty.",
        "by": "narrator",
        "actors": [
@@ -1166,7 +1657,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "listen"
+       }
       }
      ]
     }
@@ -1196,6 +1690,11 @@
        "art": "tree",
        "x": 1000.0,
        "s": 2.0
+      },
+      {
+       "art": "oxen",
+       "x": 1350.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -1220,9 +1719,15 @@
         "carpenter"
        ],
        "emotion": {
-        "carpenter": "pride"
+        "carpenter": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "carpenter": "look"
+       },
+       "enter": [
+        "oxen"
+       ]
       },
       {
        "say": "Crowds came to admire it, but the carpenter walked straight past without a glance.",
@@ -1231,9 +1736,12 @@
         "carpenter"
        ],
        "emotion": {
-        "carpenter": "pride"
+        "carpenter": "contempt"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "carpenter": "walk:1350"
+       }
       },
       {
        "say": "Useless wood, he told his apprentice.",
@@ -1261,7 +1769,10 @@
        "intensity": 2,
        "action": {
         "carpenter": "point"
-       }
+       },
+       "offscreen": [
+        "boat"
+       ]
       },
       {
        "say": "That is why it has lived so long; it is good for nothing.",
@@ -1295,7 +1806,7 @@
         "carpenter"
        ],
        "emotion": {
-        "carpenter": "calm"
+        "carpenter": "worried"
        },
        "intensity": 2
       },
@@ -1306,9 +1817,9 @@
         "carpenter"
        ],
        "emotion": {
-        "carpenter": "calm"
+        "carpenter": "fear"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "I have spent a long time trying to be useless, the oak said, and now at last it has saved my life.",
@@ -1342,7 +1853,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       }
       },
       {
        "say": "The empty boat and the useless tree are the same teaching seen from two sides.",
@@ -1355,7 +1869,10 @@
         "chuang": "amused",
         "carpenter": "shame"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "boat"
+       ]
       },
       {
        "say": "Everyone knows the use of the useful; few know the use of the useless.",
@@ -1367,6 +1884,9 @@
         "chuang": "amused"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "reach"
+       },
        "pause": 2.0,
        "teaching": true
       }
@@ -1402,6 +1922,11 @@
        "art": "fire",
        "x": 400.0,
        "s": 0.8
+      },
+      {
+       "art": "oxen",
+       "x": 1050.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -1419,6 +1944,7 @@
         "cook": "work"
        },
        "offscreen": [
+        "boat",
         "chuang"
        ]
       },
@@ -1433,7 +1959,13 @@
         "cook": "serene",
         "wenhui": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "cook": "work"
+       },
+       "enter": [
+        "oxen"
+       ]
       },
       {
        "say": "Every touch of his hand, every step of his foot, every movement of his blade was in rhythm, like a dance to ancient music.",
@@ -1444,7 +1976,10 @@
        "emotion": {
         "cook": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "cook": "dance"
+       }
       },
       {
        "say": "Ah, marvellous! How can skill reach such heights?",
@@ -1572,7 +2107,10 @@
         "cook": "calm"
        },
        "intensity": 2,
-       "pause": 1.0
+       "pause": 1.0,
+       "offscreen": [
+        "boat"
+       ]
       }
      ]
     }
@@ -1599,7 +2137,7 @@
       },
       {
        "who": "huizi",
-       "x": 1250.0,
+       "x": 2090.0,
        "flip": true
       }
      ],
@@ -1637,7 +2175,10 @@
        "emotion": {
         "huizi": "sad"
        },
-       "intensity": 2
+       "intensity": 2,
+       "move": {
+        "huizi": "walk:1100"
+       }
       },
       {
        "say": "He found Chuang Tzu sitting on the floor with his legs sprawled out, drumming on a pot and singing.",
@@ -1787,9 +2328,12 @@
         "chuang"
        ],
        "emotion": {
-        "chuang": "love"
+        "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "work"
+       }
       },
       {
        "say": "Even in grief, he was not clinging to her as my wife, my loss, my tragedy.",
@@ -1798,9 +2342,12 @@
         "chuang"
        ],
        "emotion": {
-        "chuang": "love"
+        "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
       }
      ]
     }
@@ -1955,9 +2502,12 @@
         "huizi"
        ],
        "emotion": {
-        "huizi": "amused"
+        "huizi": "determined"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "huizi": "point"
+       }
       },
       {
        "say": "Chuang Tzu simply stands on the bridge and feels the joy of the fish.",
@@ -1977,9 +2527,15 @@
         "chuang"
        ],
        "emotion": {
-        "chuang": "serene"
+        "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       },
+       "offscreen": [
+        "boat"
+       ]
       },
       {
        "say": "It must win, it must be right, it must defend its position against every bump.",
@@ -1988,9 +2544,12 @@
         "chuang"
        ],
        "emotion": {
-        "chuang": "serene"
+        "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       }
       },
       {
        "say": "When Hui Shi finally died, Chuang Tzu walked past his grave and said that since his friend was gone, he had no one left to talk to.",
@@ -2000,7 +2559,7 @@
         "huizi"
        ],
        "emotion": {
-        "chuang": "serene",
+        "chuang": "calm",
         "huizi": "love"
        },
        "intensity": 2
@@ -2015,7 +2574,10 @@
         "chuang": "sad"
        },
        "intensity": 2,
-       "pause": 2.0
+       "pause": 2.0,
+       "offscreen": [
+        "boat"
+       ]
       }
      ]
     }
@@ -2053,6 +2615,12 @@
        "x": 960.0,
        "y": 880.0,
        "s": 1.2
+      },
+      {
+       "art": "hull",
+       "x": 1550.0,
+       "y": 880.0,
+       "s": 1.6
       }
      ],
      "lines": [
@@ -2076,7 +2644,10 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
       },
       {
        "say": "Osho was clear that repression only pushes the fire underground, where it burns hotter.",
@@ -2087,7 +2658,13 @@
        "emotion": {
         "chuang": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       },
+       "offscreen": [
+        "fire"
+       ]
       },
       {
        "say": "The way he pointed to was awareness: watching.",
@@ -2109,7 +2686,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "look"
+       }
       },
       {
        "say": "Pause, and look at who is standing up to shout.",
@@ -2121,6 +2701,9 @@
         "chuang": "serene"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "point"
+       },
        "pause": 1.0
       },
       {
@@ -2132,7 +2715,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "listen"
+       }
       },
       {
        "say": "Simply watch it, the way you would watch clouds crossing the sky.",
@@ -2143,7 +2729,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "reach"
+       }
       },
       {
        "say": "Something curious happens when anger is watched closely.",
@@ -2165,7 +2754,10 @@
        "emotion": {
         "chuang": "amused"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
       },
       {
        "say": "And in that small gap between the bump and the shout, the boat is already a little emptier.",
@@ -2177,6 +2769,9 @@
         "chuang": "amused"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       },
        "pause": 1.0
       },
       {
@@ -2189,8 +2784,53 @@
         "chuang": "amused"
        },
        "intensity": 2,
+       "action": {
+        "chuang": "look"
+       },
        "pause": 2.0,
        "teaching": true
+      },
+      {
+       "say": "Try it the next time someone takes your parking space, or interrupts you, or forgets your birthday.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       }
+      },
+      {
+       "say": "Notice how fast the story arrives, complete with a villain, and notice that you wrote it.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "look"
+       }
+      },
+      {
+       "say": "You do not have to stop the story; it is enough to see that it is a story.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
       },
       {
        "say": "Chuang Tzu himself warned that this is not about becoming a doormat.",
@@ -2212,7 +2852,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       }
       },
       {
        "say": "What it lacks is the passenger who takes every collision personally.",
@@ -2223,7 +2866,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "listen"
+       }
       },
       {
        "say": "Without him, there is room for something else: humour, clarity, even compassion for the other drifting boats.",
@@ -2256,6 +2902,18 @@
        "who": "boatman",
        "x": 700.0,
        "y": 800.0
+      },
+      {
+       "who": "sleeper",
+       "x": 2090.0,
+       "y": 800.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
       }
      ],
      "props": [
@@ -2267,7 +2925,8 @@
       },
       {
        "art": "hull",
-       "x": 1500.0,
+       "x": 2150.0,
+       "id": "h2",
        "y": 870.0,
        "s": 2.2
       }
@@ -2296,29 +2955,44 @@
        "emotion": {
         "boatman": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "boatman": "work"
+       }
       },
       {
        "say": "Once more a boat comes drifting out of the mist and strikes his own.",
        "by": "narrator",
        "actors": [
-        "boatman"
+        "boatman",
+        "sleeper"
        ],
        "emotion": {
-        "boatman": "surprise"
+        "boatman": "surprise",
+        "sleeper": "weary"
        },
-       "intensity": 2
+       "intensity": 2,
+       "move": {
+        "h2": "walk:1500",
+        "sleeper": "walk:1640"
+       }
       },
       {
        "say": "This time there is a man in it, asleep at his oar.",
        "by": "narrator",
        "actors": [
+        "sleeper",
         "boatman"
        ],
        "emotion": {
-        "boatman": "surprise"
+        "sleeper": "calm",
+        "boatman": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "sleeper": "sleep",
+        "boatman": "look"
+       }
       },
       {
        "say": "For a moment the old heat rises in the boatman's chest.",
@@ -2364,14 +3038,58 @@
        "say": "So the boatman pushes the other boat gently away, and calls good morning across the water.",
        "by": "narrator",
        "actors": [
-        "boatman"
+        "boatman",
+        "sleeper"
        ],
        "emotion": {
-        "boatman": "serene"
+        "boatman": "serene",
+        "sleeper": "calm"
        },
        "intensity": 2,
        "action": {
         "boatman": "wave"
+       },
+       "move": {
+        "h2": "walk:1700",
+        "sleeper": "walk:1840"
+       }
+      },
+      {
+       "say": "The sleeping man wakes with a start, sees what has happened, and waits to be shouted at.",
+       "by": "narrator",
+       "actors": [
+        "sleeper",
+        "boatman"
+       ],
+       "emotion": {
+        "sleeper": "shocked",
+        "boatman": "amused"
+       },
+       "intensity": 3,
+       "action": {
+        "sleeper": "stand",
+        "boatman": "wave"
+       }
+      },
+      {
+       "say": "Instead he hears laughter, and laughs too, and the two boats drift apart into the mist.",
+       "by": "narrator",
+       "actors": [
+        "boatman",
+        "sleeper"
+       ],
+       "emotion": {
+        "boatman": "happy",
+        "sleeper": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sleeper": "laugh",
+        "boatman": "laugh"
+       },
+       "move": {
+        "h2": "walk:2150",
+        "sleeper": "walk:2090"
        }
       },
       {
@@ -2381,7 +3099,7 @@
         "boatman"
        ],
        "emotion": {
-        "boatman": "serene"
+        "boatman": "happy"
        },
        "intensity": 2,
        "pause": 1.0
@@ -2393,9 +3111,12 @@
         "boatman"
        ],
        "emotion": {
-        "boatman": "serene"
+        "boatman": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "action": {
+        "boatman": "work"
+       }
       }
      ]
     },
@@ -2408,10 +3129,22 @@
      "cast": [
       {
        "who": "chuang",
-       "x": 960.0
+       "x": -170.0
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "art": "hull",
+       "x": 1450.0,
+       "y": 880.0,
+       "s": 1.8
+      },
+      {
+       "art": "lotus",
+       "x": 500.0,
+       "s": 0.8
+      }
+     ],
      "lines": [
       {
        "say": "Chuang Tzu never claimed this was easy, and he never claimed it was a rule.",
@@ -2422,7 +3155,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "move": {
+        "chuang": "walk:900"
+       }
       },
       {
        "say": "It is more like an invitation, offered with a smile, by a man who preferred mud to palaces.",
@@ -2433,7 +3169,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "reach"
+       }
       },
       {
        "say": "Every day the river brings collisions.",
@@ -2444,7 +3183,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
       },
       {
        "say": "Every day we can ask, is anyone really in that boat, and is anyone really in mine?",
@@ -2455,7 +3197,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       }
       },
       {
        "say": "Empty your boat, he says, and cross the river of the world in peace.",

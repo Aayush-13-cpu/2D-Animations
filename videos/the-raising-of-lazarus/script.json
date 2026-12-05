@@ -115,6 +115,41 @@
    "speed": 0.9,
    "scripture": "John 11:47-53",
    "era": "Jerusalem, c. AD 30"
+  },
+  "messenger": {
+   "name": "Messenger",
+   "art": "servant",
+   "role": "The household servant sent to find Jesus",
+   "description": "A young servant of the Bethany household who runs a day's journey across the Jordan with the sisters' message.",
+   "look": "Plain linen tunic, rope belt, head cloth, dusty feet.",
+   "personality": "Loyal, breathless, anxious.",
+   "acting": "Runs, bows low, delivers the message in one breath.",
+   "aliases": [
+    "the messenger"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_puck",
+   "speed": 1.05,
+   "scripture": "John 11:3",
+   "era": "Bethany and Perea, c. AD 30"
+  },
+  "judas": {
+   "name": "Judas",
+   "art": "seeker",
+   "role": "The disciple who objects to the perfume",
+   "description": "Judas Iscariot, the disciple who kept the common purse and would soon betray Jesus.",
+   "look": "Teal tunic, short dark hair, a money bag at his belt.",
+   "personality": "Calculating, resentful, quick with a pious reason.",
+   "acting": "Folds his arms, points at the jar, shakes his head.",
+   "aliases": [
+    "Judas Iscariot",
+    "one of the disciples"
+   ],
+   "default_emotion": "contempt",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "scripture": "John 12:4-6",
+   "era": "Bethany, c. AD 30"
   }
  },
  "chapters": [
@@ -202,48 +237,6 @@
        ]
       },
       {
-       "say": "Luke tells of a visit when Martha rushed about preparing the meal, while Mary sat at Jesus' feet, listening.",
-       "by": "narrator",
-       "actors": [
-        "martha"
-       ],
-       "emotion": {
-        "martha": "worried"
-       },
-       "intensity": 2,
-       "action": {
-        "martha": "carry"
-       },
-       "offscreen": [
-        "jesus"
-       ]
-      },
-      {
-       "say": "When Martha complained, Jesus told her gently that Mary had chosen the better part.",
-       "by": "narrator",
-       "actors": [
-        "martha"
-       ],
-       "emotion": {
-        "martha": "worried"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "jesus"
-       ]
-      },
-      {
-       "say": "The two sisters were very different, and the story of Lazarus will show us both of them.",
-       "by": "narrator",
-       "actors": [
-        "mary"
-       ],
-       "emotion": {
-        "mary": "love"
-       },
-       "intensity": 2
-      },
-      {
        "say": "John's gospel says something remarkable about this family.",
        "by": "narrator",
        "actors": [
@@ -263,8 +256,8 @@
         "lazarus"
        ],
        "emotion": {
-        "martha": "worried",
-        "mary": "love",
+        "martha": "happy",
+        "mary": "happy",
         "lazarus": "calm"
        },
        "intensity": 2,
@@ -284,6 +277,174 @@
        "intensity": 2,
        "offscreen": [
         "jesus"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 800.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "mary",
+       "x": 600.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "martha",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 1050.0
+      },
+      {
+       "art": "bread",
+       "x": 1050.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "cup",
+       "x": 1120.0,
+       "y": 770.0,
+       "s": 0.5
+      },
+      {
+       "art": "jar",
+       "x": 1500.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "Luke tells of an earlier visit, when Jesus came to their house with his disciples.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "mary",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "happy",
+        "mary": "love",
+        "martha": "happy"
+       },
+       "intensity": 2,
+       "verse": "Luke 10:38"
+      },
+      {
+       "say": "Martha rushed about preparing the meal, with a houseful of hungry guests.",
+       "by": "narrator",
+       "actors": [
+        "martha"
+       ],
+       "emotion": {
+        "martha": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "martha": "hold:bread"
+       }
+      },
+      {
+       "say": "Mary sat at Jesus's feet, listening to every word.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "mary": "listen"
+       },
+       "verse": "Luke 10:39"
+      },
+      {
+       "say": "Lord, do you not care that my sister has left me to serve alone? Tell her to help me.",
+       "by": "martha",
+       "to": "jesus",
+       "actors": [
+        "martha",
+        "jesus"
+       ],
+       "emotion": {
+        "martha": "angry",
+        "jesus": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "martha": "point"
+       },
+       "verse": "Luke 10:40"
+      },
+      {
+       "say": "Martha, Martha, you are anxious and troubled about many things.",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "martha": "angry"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Luke 10:41"
+      },
+      {
+       "say": "But one thing is necessary. Mary has chosen the good portion, and it will not be taken from her.",
+       "by": "jesus",
+       "to": "martha",
+       "actors": [
+        "jesus",
+        "martha"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "martha": "angry"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Luke 10:42"
+      },
+      {
+       "say": "The two sisters were very different, and the story of Lazarus will show us both of them.",
+       "by": "narrator",
+       "actors": [
+        "martha",
+        "mary"
+       ],
+       "emotion": {
+        "martha": "shame",
+        "mary": "happy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
        ]
       }
      ]
@@ -311,6 +472,11 @@
       {
        "who": "mary",
        "x": 600.0
+      },
+      {
+       "who": "messenger",
+       "x": 1600.0,
+       "flip": true
       }
      ],
      "props": [
@@ -380,31 +546,53 @@
        "intensity": 2
       },
       {
-       "say": "So the sisters sent a messenger with a short message.",
+       "say": "So the sisters called a servant, and gave him a short message.",
        "by": "narrator",
        "actors": [
-        "martha"
+        "martha",
+        "messenger"
        ],
        "emotion": {
-        "martha": "determined"
+        "martha": "determined",
+        "messenger": "worried"
        },
        "intensity": 2,
        "action": {
         "martha": "stand"
-       }
+       },
+       "enter": [
+        "messenger:run"
+       ]
       },
       {
-       "say": "Lord, he whom you love is ill.",
+       "say": "Tell him: Lord, he whom you love is ill.",
        "by": "martha",
+       "to": "messenger",
        "actors": [
-        "martha"
+        "martha",
+        "messenger"
        ],
        "emotion": {
-        "martha": "worried"
+        "martha": "worried",
+        "messenger": "worried"
        },
        "intensity": 2,
        "delivery": "soft",
        "verse": "John 11:3"
+      },
+      {
+       "say": "And the messenger ran out into the night.",
+       "by": "narrator",
+       "actors": [
+        "messenger"
+       ],
+       "emotion": {
+        "messenger": "determined"
+       },
+       "intensity": 2,
+       "exit": [
+        "messenger:run"
+       ]
       },
       {
        "say": "They did not ask him to come.",
@@ -456,6 +644,11 @@
        "who": "crowd",
        "x": 1550.0,
        "n": 4
+      },
+      {
+       "who": "messenger",
+       "x": 1350.0,
+       "flip": true
       }
      ],
      "props": [
@@ -465,6 +658,53 @@
       }
      ],
      "lines": [
+      {
+       "say": "Across the Jordan, Jesus was teaching the crowds that still came to him there.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "thomas",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "thomas": "determined",
+        "crowd": "neutral"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A day later, the messenger arrived, dusty and out of breath.",
+       "by": "narrator",
+       "actors": [
+        "messenger"
+       ],
+       "emotion": {
+        "messenger": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "messenger": "bow"
+       },
+       "enter": [
+        "messenger:run"
+       ]
+      },
+      {
+       "say": "Lord, he whom you love is ill.",
+       "by": "messenger",
+       "to": "jesus",
+       "actors": [
+        "messenger",
+        "jesus"
+       ],
+       "emotion": {
+        "messenger": "worried",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "delivery": "fast"
+      },
       {
        "say": "When Jesus heard the message, he said something strange.",
        "by": "narrator",
@@ -697,6 +937,17 @@
         "jesus": "serene"
        },
        "intensity": 2
+      },
+      {
+       "say": "The same Thomas would later refuse to believe in the resurrection of Jesus until he touched the wounds; then he would call him, my Lord and my God.",
+       "by": "narrator",
+       "actors": [
+        "thomas"
+       ],
+       "emotion": {
+        "thomas": "calm"
+       },
+       "intensity": 2
       }
      ]
     }
@@ -835,7 +1086,10 @@
        "emotion": {
         "jesus": "grief"
        },
-       "intensity": 3
+       "intensity": 3,
+       "offscreen": [
+        "tomb"
+       ]
       },
       {
        "say": "The story holds both together: a purpose too large to see from inside the grief, and a God who is not ashamed to cry inside it.",
@@ -997,7 +1251,10 @@
        "emotion": {
         "crowd": "sad"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "crowd": "cower"
+       }
       },
       {
        "say": "Even the poorest family, the rabbis said, should hire at least two flute players and one wailing woman for a funeral.",
@@ -1020,6 +1277,9 @@
         "martha": "weary"
        },
        "intensity": 2,
+       "action": {
+        "martha": "sit"
+       },
        "offscreen": [
         "mary"
        ]
@@ -1092,11 +1352,13 @@
        "by": "narrator",
        "actors": [
         "martha",
-        "jesus"
+        "jesus",
+        "thomas"
        ],
        "emotion": {
         "martha": "grief",
-        "jesus": "grief"
+        "jesus": "grief",
+        "thomas": "curious"
        },
        "intensity": 2
       },
@@ -1362,7 +1624,10 @@
        "action": {
         "mary": "run:950"
        },
-       "verse": "John 11:29"
+       "verse": "John 11:29",
+       "offscreen": [
+        "tomb"
+       ]
       },
       {
        "say": "When she came to Jesus, she fell at his feet.",
@@ -1716,18 +1981,37 @@
        "intensity": 2,
        "action": {
         "crowd": "raise"
+       },
+       "move": {
+        "stone": "walk:1800"
        }
       },
       {
-       "say": "Everyone braced for the smell of death.",
+       "say": "It took several men, straining against the weight, to move it.",
        "by": "narrator",
        "actors": [
         "crowd"
        ],
        "emotion": {
-        "crowd": "fear"
+        "crowd": "weary"
        },
-       "intensity": 3
+       "intensity": 2
+      },
+      {
+       "say": "Everyone braced for the smell of death.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "mary"
+       ],
+       "emotion": {
+        "crowd": "fear",
+        "mary": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "mary": "cower"
+       }
       },
       {
        "say": "Jesus lifted up his eyes and prayed out loud.",
@@ -1807,7 +2091,7 @@
       },
       {
        "art": "stone",
-       "x": 1350.0,
+       "x": 1800.0,
        "s": 0.9
       }
      ],
@@ -2007,6 +2291,36 @@
        }
       },
       {
+       "say": "Martha, who had warned about the smell of death, was laughing and crying at once.",
+       "by": "narrator",
+       "actors": [
+        "lazarus",
+        "martha"
+       ],
+       "emotion": {
+        "lazarus": "love",
+        "martha": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "martha": "laugh"
+       }
+      },
+      {
+       "say": "Mary, who had wept at the feet of Jesus, now held her brother's hands, warm again.",
+       "by": "narrator",
+       "actors": [
+        "mary"
+       ],
+       "emotion": {
+        "mary": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "mary": "embrace"
+       }
+      },
+      {
        "say": "John does not describe the joy; perhaps it was beyond describing.",
        "by": "narrator",
        "actors": [
@@ -2110,13 +2424,46 @@
        "intensity": 3
       },
       {
+       "say": "The council, the Sanhedrin, was the highest Jewish court, with seventy-one members, meeting in the precincts of the Temple.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Caiaphas had been high priest for about twelve years already, and would hold the office for eighteen, longer than any other under Roman rule.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He survived by keeping the Roman governor content.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "cunning"
+       },
+       "intensity": 2
+      },
+      {
        "say": "This man performs many signs, they said; if we let him go on like this, everyone will believe in him.",
        "by": "narrator",
        "actors": [
         "crowd"
        ],
        "emotion": {
-        "crowd": "fear"
+        "crowd": "curious"
        },
        "intensity": 2
       },
@@ -2259,6 +2606,31 @@
        "offscreen": [
         "jesus"
        ]
+      },
+      {
+       "say": "In 1990, workers building a park in Jerusalem broke into a family tomb from the first century.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "tomb"
+       ]
+      },
+      {
+       "say": "Inside was an ornate bone box inscribed with the name Joseph son of Caiaphas, very probably the high priest himself.",
+       "by": "narrator",
+       "actors": [
+        "caiaphas"
+       ],
+       "emotion": {
+        "caiaphas": "calm"
+       },
+       "intensity": 2
       }
      ]
     }
@@ -2298,6 +2670,11 @@
          "at": 0
         }
        ]
+      },
+      {
+       "who": "judas",
+       "x": 1650.0,
+       "flip": true
       }
      ],
      "props": [
@@ -2321,6 +2698,11 @@
        "art": "jar",
        "x": 420.0,
        "s": 0.6
+      },
+      {
+       "art": "purse",
+       "x": 1650.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -2378,12 +2760,12 @@
        },
        "intensity": 2,
        "action": {
-        "mary": "reach"
+        "mary": "hold:jar"
        },
        "verse": "John 12:3"
       },
       {
-       "say": "She wiped his feet with her hair, and the house was filled with the fragrance.",
+       "say": "She poured it out, and wiped his feet with her hair, and the house was filled with the fragrance.",
        "by": "narrator",
        "actors": [
         "mary"
@@ -2391,7 +2773,10 @@
        "emotion": {
         "mary": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "mary": "reach"
+       }
       },
       {
        "say": "The perfume was worth about three hundred denarii, close to a year's wages for a labourer.",
@@ -2405,7 +2790,56 @@
        "intensity": 2
       },
       {
-       "say": "When one of the disciples complained of the waste, Jesus defended her.",
+       "say": "One of the disciples, Judas Iscariot, objected.",
+       "by": "narrator",
+       "actors": [
+        "judas"
+       ],
+       "emotion": {
+        "judas": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "judas": "point"
+       },
+       "offscreen": [
+        "thomas"
+       ]
+      },
+      {
+       "say": "Why was this ointment not sold for three hundred denarii and given to the poor?",
+       "by": "judas",
+       "to": "jesus",
+       "actors": [
+        "judas",
+        "jesus"
+       ],
+       "emotion": {
+        "judas": "contempt",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "delivery": "fast",
+       "verse": "John 12:5"
+      },
+      {
+       "say": "John adds that he did not care about the poor; he kept the money bag and used to help himself to what was put in it.",
+       "by": "narrator",
+       "actors": [
+        "judas",
+        "jesus"
+       ],
+       "emotion": {
+        "judas": "cunning",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "judas": "hold:purse"
+       }
+      },
+      {
+       "say": "But Jesus defended her.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -2413,10 +2847,7 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2,
-       "offscreen": [
-        "thomas"
-       ]
+       "intensity": 2
       },
       {
        "say": "Leave her alone, so that she may keep it for the day of my burial.",
@@ -2440,7 +2871,10 @@
        "emotion": {
         "mary": "grief"
        },
-       "intensity": 3
+       "intensity": 3,
+       "offscreen": [
+        "tomb"
+       ]
       },
       {
        "say": "And John adds a chilling note: the chief priests made plans to kill Lazarus as well.",
@@ -2793,6 +3227,34 @@
         "mary",
         "lazarus"
        ]
+      },
+      {
+       "say": "To this day, Eastern Orthodox churches keep the day before Palm Sunday as Lazarus Saturday, the doorway into Holy Week.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "lazarus"
+       ]
+      },
+      {
+       "say": "They remember the friend called out of the grave, and the one who called him, who was about to walk into his own.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       }
       },
       {
        "say": "And the answer in this story is not an argument, but a presence, and a voice: I am the resurrection and the life.",

@@ -1,0 +1,3729 @@
+{
+ "format": "lore/1",
+ "id": "iron-man-is-born",
+ "title": "Iron Man Is Born: The Cave, the Suit and the Betrayal",
+ "channel": "lore",
+ "order": 1,
+ "logline": "A billionaire weapons maker is captured in a desert cave and ordered to build his deadliest missile. Instead, with a scrap-metal suit and a borrowed heartbeat, he builds a way out, and comes home to find that the most dangerous weapon in his company is the man he trusted most.",
+ "style": "motion comic animation",
+ "characters": {
+  "tony": {
+   "name": "Tony Stark",
+   "art": "tony",
+   "role": "The inventor who becomes Iron Man",
+   "description": "The head of Stark Industries, America's biggest weapons maker, a genius who built his first engine at the age of six.",
+   "look": "Dark swept hair, a neat goatee, a grey T-shirt, the arc reactor glowing blue in his chest.",
+   "personality": "Brilliant, arrogant, funny, restless; slowly learns to care.",
+   "acting": "Talks fast, waves his hands, tinkers with everything, flies like a teenager in a new car.",
+   "aliases": [
+    "Stark",
+    "Tony",
+    "the billionaire",
+    "the inventor",
+    "the genius",
+    "Iron Man"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_eric",
+   "speed": 1.03,
+   "fx": "white",
+   "universe": "Marvel Cinematic Universe, Earth-199999",
+   "first_appearance": "Tales of Suspense #39 (1963); the film Iron Man (2008)",
+   "powers": [
+    "genius engineer",
+    "powered armour",
+    "repulsor blasts",
+    "flight"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "yinsen": {
+   "name": "Yinsen",
+   "art": "yinsen",
+   "role": "The prisoner who saves Tony's life",
+   "description": "A doctor from the village of Gulmira, held prisoner in the same cave, who once met Tony at a conference in Switzerland.",
+   "look": "Round glasses, short grey hair and beard, a worn tan shirt.",
+   "personality": "Gentle, wry, brave, quietly grieving.",
+   "acting": "Moves slowly and carefully, works with steady hands, smiles with his eyes.",
+   "aliases": [
+    "Ho Yinsen",
+    "the doctor",
+    "the old man"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_daniel",
+   "speed": 0.92,
+   "universe": "Marvel Cinematic Universe, Earth-199999",
+   "first_appearance": "Tales of Suspense #39 (1963)",
+   "powers": [
+    "a surgeon's hands",
+    "a scholar's languages"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "raza": {
+   "name": "Raza",
+   "art": "robber",
+   "role": "The warlord who holds Tony prisoner",
+   "description": "The leader of the armed gang that ambushes Tony's convoy and keeps him in a cave to build missiles.",
+   "look": "Black head wrap, stubble, a scar across his cheek, a dark coat.",
+   "personality": "Cold, ambitious, patient, cruel.",
+   "acting": "Paces slowly, speaks softly, points, stares.",
+   "aliases": [
+    "the leader",
+    "the warlord",
+    "the captor"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_fenrir",
+   "speed": 0.88,
+   "universe": "Marvel Cinematic Universe, Earth-199999",
+   "first_appearance": "the film Iron Man (2008)",
+   "powers": [
+    "a private army",
+    "stolen weapons"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "abu": {
+   "name": "Abu",
+   "art": "robber",
+   "role": "Raza's guard",
+   "description": "One of the gunmen who watches the prisoners in the cave.",
+   "look": "Black head wrap, stubble, a dark coat.",
+   "personality": "Suspicious, loud, quick to threaten.",
+   "acting": "Shouts, shoves, peers at the camera, runs.",
+   "aliases": [
+    "the guard",
+    "the guards",
+    "the gunman"
+   ],
+   "default_emotion": "angry",
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "universe": "Marvel Cinematic Universe, Earth-199999",
+   "first_appearance": "the film Iron Man (2008)",
+   "powers": [
+    "none"
+   ],
+   "balloon": {
+    "shape": "shout",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "obadiah": {
+   "name": "Obadiah Stane",
+   "art": "obadiah",
+   "role": "Tony's partner, the man who betrays him",
+   "description": "The second in command at Stark Industries, who worked with Tony's father and runs the company while Tony plays.",
+   "look": "Bald head, a grey beard, a dark suit and tie; later, a hulking grey suit of armour.",
+   "personality": "Warm on the surface, greedy and ruthless underneath.",
+   "acting": "Pats shoulders, smokes a cigar, smiles too long; in the armour, stomps and swings.",
+   "aliases": [
+    "Obadiah",
+    "Stane",
+    "Obie",
+    "the old friend",
+    "Iron Monger"
+   ],
+   "default_emotion": "cunning",
+   "voice": "am_onyx",
+   "speed": 0.88,
+   "fx": "blue",
+   "universe": "Marvel Cinematic Universe, Earth-199999",
+   "first_appearance": "Iron Man #163 (1982)",
+   "powers": [
+    "money",
+    "the Iron Monger armour"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "pepper": {
+   "name": "Pepper Potts",
+   "art": "pepper",
+   "role": "Tony's assistant, the one person he trusts",
+   "description": "Virginia Potts, Tony's personal assistant, who runs his life, his calendar and most of his company.",
+   "look": "Strawberry-blonde hair, a cream office dress, sensible shoes.",
+   "personality": "Calm, sharp, loyal, braver than she thinks.",
+   "acting": "Holds a tablet, folds her arms, raises an eyebrow, runs in heels.",
+   "aliases": [
+    "Pepper",
+    "Ms. Potts",
+    "Potts",
+    "the assistant"
+   ],
+   "default_emotion": "worried",
+   "voice": "af_sarah",
+   "speed": 1.0,
+   "universe": "Marvel Cinematic Universe, Earth-199999",
+   "first_appearance": "Tales of Suspense #45 (1963)",
+   "powers": [
+    "organisation",
+    "nerve"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "rhodey": {
+   "name": "Rhodey",
+   "art": "rhodey",
+   "role": "Tony's best friend in the Air Force",
+   "description": "Lieutenant Colonel James Rhodes, the Air Force's link to Stark Industries, and Tony's oldest friend.",
+   "look": "Air Force blue uniform, ribbons, short dark hair.",
+   "personality": "Steady, honest, exasperated, loyal.",
+   "acting": "Stands straight, shakes his head at Tony, hugs hard.",
+   "aliases": [
+    "James Rhodes",
+    "Rhodes",
+    "the colonel",
+    "his friend"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_echo",
+   "speed": 0.97,
+   "universe": "Marvel Cinematic Universe, Earth-199999",
+   "first_appearance": "Iron Man #118 (1979)",
+   "powers": [
+    "a pilot's skill",
+    "a soldier's nerve"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Man in the Iron Suit",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": -170.0,
+       "art": "ironman"
+      },
+      {
+       "who": "obadiah",
+       "x": 1300.0,
+       "art": "monger",
+       "s": 1.4
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "A man in a red and gold iron suit is flying over a city at night, and the thing chasing him is twice his size.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "enter": [
+        "tony:fly"
+       ],
+       "move": {
+        "tony": "fly:700"
+       },
+       "sfx": "WHOOOSH"
+      },
+      {
+       "say": "Inside the giant is the man who taught him everything about business. Once, they were like family.",
+       "by": "narrator",
+       "actors": [
+        "obadiah"
+       ],
+       "emotion": {
+        "obadiah": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "obadiah": "point"
+       }
+      },
+      {
+       "say": "The man in red is losing. The power in his chest is running out.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fall"
+       },
+       "sfx": "KRANG"
+      },
+      {
+       "say": "A year ago, he sold weapons to anyone who could pay, and he never once asked where they would end up.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "stand"
+       }
+      },
+      {
+       "say": "So how did the merchant of death end up as the only thing standing between a city and his own deadliest invention?",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "look"
+       }
+      },
+      {
+       "say": "To answer that, we have to go back to a desert, a missile and a cave.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "power"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Merchant of Death",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 900.0
+      },
+      {
+       "who": "rhodey",
+       "x": 650.0
+      },
+      {
+       "who": "crowd",
+       "x": 250.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "missile",
+       "x": 1250.0,
+       "id": "ms",
+       "y": 820.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Tony Stark had everything. He was a genius, a billionaire and the owner of the biggest weapons company in America.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "raise"
+       }
+      },
+      {
+       "say": "He had built his first circuit board at four and his first engine at six, and finished university at seventeen.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "laugh"
+       }
+      },
+      {
+       "say": "His best friend, Colonel Rhodes, was the Air Force officer who bought his weapons, and spent half his life apologising for him.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "rhodey"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "rhodey": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "rhodey": "shake"
+       }
+      },
+      {
+       "say": "People called him the merchant of death. He did not mind. He said his weapons kept the peace.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "rhodey"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "rhodey": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "wave"
+       }
+      },
+      {
+       "say": "One morning in the deserts of Afghanistan, he stood in front of a row of generals to show them his newest weapon.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "They say the best weapon is one you never have to use. I prefer the weapon you only have to use once.",
+       "by": "tony",
+       "to": "crowd",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "pride",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "point"
+       }
+      },
+      {
+       "say": "He called the missile the Jericho, after the city whose walls came down.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "point"
+       }
+      },
+      {
+       "say": "The missile flew off over the hills, split into a dozen smaller missiles, and the whole mountain range blew apart.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "amused"
+       },
+       "intensity": 2,
+       "move": {
+        "ms": "fly:2200"
+       },
+       "sfx": "WHOOOSH"
+      },
+      {
+       "say": "The generals cheered. Tony opened a bottle of champagne and promised them all a box of the new missiles.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "raise"
+       },
+       "sfx": "KRA-KOOOM",
+       "focus": true
+      },
+      {
+       "say": "Tony, ride back with me. The convoy is no place for you.",
+       "by": "rhodey",
+       "to": "tony",
+       "actors": [
+        "rhodey",
+        "tony"
+       ],
+       "emotion": {
+        "rhodey": "worried",
+        "tony": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "rhodey": "shake"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "The fun-vee is calling, Rhodey. See you at the base.",
+       "by": "tony",
+       "to": "rhodey",
+       "actors": [
+        "tony",
+        "rhodey"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "rhodey": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "wave"
+       }
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "dusk",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 960.0
+      },
+      {
+       "who": "abu",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "impact",
+       "x": 600.0,
+       "id": "i1",
+       "y": 700.0,
+       "s": 1.2
+      },
+      {
+       "art": "impact",
+       "x": 1400.0,
+       "id": "i2",
+       "y": 650.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He rode back in the army truck, joking with the young soldiers, taking pictures with them.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "laugh"
+       }
+      },
+      {
+       "say": "Then the road exploded in front of them.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "shocked"
+       },
+       "intensity": 3,
+       "enter": [
+        "i1"
+       ],
+       "sfx": "BOOM",
+       "focus": true
+      },
+      {
+       "say": "Gunfire came from every side. Tony ran for the rocks.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "run:500"
+       },
+       "enter": [
+        "i2"
+       ],
+       "sfx": "RAT-TAT-TAT"
+      },
+      {
+       "say": "A shell landed beside him. On its side, in big red print, he saw his own name: Stark Industries.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fall"
+       },
+       "sfx": "BLAM"
+      },
+      {
+       "say": "It exploded, and pieces of metal tore into his chest. The last thing he saw was men in dark scarves running towards him.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "abu"
+       ],
+       "emotion": {
+        "tony": "fear",
+        "abu": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "lie"
+       },
+       "enter": [
+        "abu:run"
+       ],
+       "move": {
+        "abu": "run:900"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Cave",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "yinsen",
+       "x": 1250.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 1500.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      },
+      {
+       "art": "reactor",
+       "x": 1100.0,
+       "id": "rc",
+       "y": 850.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Tony woke up in a cave, with wires running out of his chest into a car battery.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "lie"
+       }
+      },
+      {
+       "say": "An old man in round glasses was sitting nearby, shaving by lamplight. His name was Yinsen.",
+       "by": "narrator",
+       "actors": [
+        "yinsen"
+       ],
+       "emotion": {
+        "yinsen": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "look"
+       }
+      },
+      {
+       "say": "I removed what I could. But there are many pieces of metal left, heading for your heart.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "calm",
+        "tony": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "point"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "That magnet in your chest holds them back. The battery keeps it running. If it stops, you die.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "calm",
+        "tony": "fear"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Tony stared down at the hole in his chest. For once in his life, he had nothing clever to say.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "stand"
+       }
+      },
+      {
+       "say": "We met before, didn't we? Switzerland. A conference.",
+       "by": "tony",
+       "to": "yinsen",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "curious",
+        "yinsen": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "You do not remember. You were too drunk to stand. You gave a lecture anyway.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "amused",
+        "tony": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 700.0
+      },
+      {
+       "who": "yinsen",
+       "x": 1000.0,
+       "flip": true
+      },
+      {
+       "who": "raza",
+       "x": -170.0
+      },
+      {
+       "who": "abu",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "missile",
+       "x": 1500.0,
+       "id": "ms",
+       "y": 840.0,
+       "s": 1.2
+      },
+      {
+       "art": "lamp",
+       "x": 300.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The door crashed open and the gunmen came in.",
+       "by": "narrator",
+       "actors": [
+        "raza",
+        "abu"
+       ],
+       "emotion": {
+        "raza": "menace",
+        "abu": "menace"
+       },
+       "intensity": 2,
+       "enter": [
+        "raza:walk",
+        "abu:walk"
+       ],
+       "move": {
+        "raza": "walk:1300",
+        "abu": "walk:1650"
+       }
+      },
+      {
+       "say": "Their leader was a soft-spoken man called Raza. Behind him the cave was full of Stark weapons, crates and crates of them.",
+       "by": "narrator",
+       "actors": [
+        "raza"
+       ],
+       "emotion": {
+        "raza": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "raza": "point"
+       }
+      },
+      {
+       "say": "You will build for me the Jericho missile. Exactly the one you showed the Americans.",
+       "by": "raza",
+       "to": "tony",
+       "actors": [
+        "raza",
+        "tony"
+       ],
+       "emotion": {
+        "raza": "menace",
+        "tony": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "raza": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Yinsen stood with his head bowed, translating every word, and every threat.",
+       "by": "narrator",
+       "actors": [
+        "yinsen"
+       ],
+       "emotion": {
+        "yinsen": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "listen"
+       }
+      },
+      {
+       "say": "Tony refused. They held his head under water until he thought he would drown, and asked him again.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "shake"
+       }
+      },
+      {
+       "say": "This time he said yes.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "nod"
+       }
+      },
+      {
+       "say": "Good. You have one week.",
+       "by": "raza",
+       "to": "tony",
+       "actors": [
+        "raza",
+        "tony"
+       ],
+       "emotion": {
+        "raza": "cunning",
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
+       "say": "As they left, Tony saw the camera on the wall. They would be watching his every move.",
+       "by": "narrator",
+       "actors": [
+        "raza",
+        "abu"
+       ],
+       "emotion": {
+        "raza": "menace",
+        "abu": "menace"
+       },
+       "intensity": 2,
+       "exit": [
+        "raza:walk",
+        "abu:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 600.0
+      },
+      {
+       "who": "yinsen",
+       "x": 1000.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "reactor",
+       "x": 800.0,
+       "id": "rc",
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "lamp",
+       "x": 1500.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      },
+      {
+       "art": "missile",
+       "x": 1400.0,
+       "id": "ms",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "They are not going to let us go. Whether I build it or not, we die in this cave.",
+       "by": "tony",
+       "to": "yinsen",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "yinsen": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "point"
+       },
+       "delivery": "whisper"
+      },
+      {
+       "say": "Then what will you do, Stark?",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "curious",
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
+       "say": "First, he built something to keep himself alive.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "work"
+       }
+      },
+      {
+       "say": "From the missiles he took the metal, and from the metal he built a tiny glowing circle of power: an arc reactor.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "hold:rc"
+       }
+      },
+      {
+       "say": "He set it into his own chest, in place of the car battery, and the cave filled with soft blue light.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "curious",
+        "yinsen": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "look"
+       },
+       "exit": [
+        "rc"
+       ]
+      },
+      {
+       "say": "That could power your heart for fifty lifetimes.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "awe",
+        "tony": "curious"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Or something big for fifteen minutes.",
+       "by": "tony",
+       "to": "yinsen",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "yinsen": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then he unrolled sheets of paper on the workbench, and drew, piece by piece, a suit of iron that a man could wear.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "work"
+       }
+      },
+      {
+       "say": "Yinsen watched him draw. He could read the plans upside down, and slowly he began to smile.",
+       "by": "narrator",
+       "actors": [
+        "yinsen"
+       ],
+       "emotion": {
+        "yinsen": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "look"
+       }
+      },
+      {
+       "say": "That is not a missile.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "amused",
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
+       "say": "No. It isn't.",
+       "by": "tony",
+       "to": "yinsen",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "yinsen": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "shake"
+       },
+       "delivery": "whisper"
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 700.0
+      },
+      {
+       "who": "yinsen",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 1500.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      },
+      {
+       "art": "missile",
+       "x": 300.0,
+       "id": "ms",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "For days they worked side by side, hammering and welding, while the camera on the wall saw only men building a missile.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "yinsen": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "work",
+        "yinsen": "work"
+       }
+      },
+      {
+       "say": "They talked as they worked. Yinsen was the first person in years who was not impressed by Tony Stark.",
+       "by": "narrator",
+       "actors": [
+        "yinsen"
+       ],
+       "emotion": {
+        "yinsen": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "laugh"
+       }
+      },
+      {
+       "say": "Do you have a family, Stark?",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "curious",
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "look"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "No.",
+       "by": "tony",
+       "to": "yinsen",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "sad",
+        "yinsen": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "shake"
+       }
+      },
+      {
+       "say": "So you are a man who has everything, and nothing.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "sad",
+        "tony": "sad"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Tony did not answer. For the first time, he looked at the stolen weapons around him and saw his name on every one.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "look"
+       }
+      },
+      {
+       "say": "Yinsen told him he had a family once, in a village called Gulmira. He would see them, he said, when he left this place.",
+       "by": "narrator",
+       "actors": [
+        "yinsen"
+       ],
+       "emotion": {
+        "yinsen": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "raise"
+       }
+      },
+      {
+       "say": "Tony promised him they would both get out.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Escape",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 900.0,
+       "art": "mk1"
+      },
+      {
+       "who": "yinsen",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "abu",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 1600.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "On the last night, a guard looked through the door and saw that the missile was not a missile at all.",
+       "by": "narrator",
+       "actors": [
+        "abu"
+       ],
+       "emotion": {
+        "abu": "angry"
+       },
+       "intensity": 2,
+       "enter": [
+        "abu:walk"
+       ],
+       "move": {
+        "abu": "walk:400"
+       }
+      },
+      {
+       "say": "What is this? What are you building?",
+       "by": "abu",
+       "to": "yinsen",
+       "actors": [
+        "abu",
+        "yinsen"
+       ],
+       "emotion": {
+        "abu": "rage",
+        "yinsen": "love"
+       },
+       "intensity": 3,
+       "action": {
+        "abu": "point"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "Inside the iron shell, Tony waited for the suit's power to rise, slowly, slowly.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "stand"
+       }
+      },
+      {
+       "say": "I will buy you time.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "determined",
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "delivery": "fast"
+      },
+      {
+       "say": "Before Tony could stop him, the old man grabbed a gun and ran out into the tunnels, firing into the air.",
+       "by": "narrator",
+       "actors": [
+        "yinsen"
+       ],
+       "emotion": {
+        "yinsen": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "yinsen": "run:200"
+       },
+       "sfx": "RAT-TAT-TAT"
+      },
+      {
+       "say": "The suit powered up. Tony took his first heavy step.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "power"
+       },
+       "sfx": "CLANK CLANK"
+      },
+      {
+       "say": "A guard stood in his way, and one iron fist sent him flying down the tunnel.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "abu"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "abu": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "punch",
+        "abu": "fall"
+       },
+       "sfx": "KLANG",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": -170.0,
+       "art": "mk1"
+      },
+      {
+       "who": "yinsen",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 300.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the next tunnel, Tony found Yinsen lying on the ground. He had been shot.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "shocked",
+        "yinsen": "determined"
+       },
+       "intensity": 3,
+       "enter": [
+        "tony:walk"
+       ],
+       "move": {
+        "tony": "walk:900"
+       }
+      },
+      {
+       "say": "We had a plan. You were going to see your family.",
+       "by": "tony",
+       "to": "yinsen",
+       "actors": [
+        "tony",
+        "yinsen"
+       ],
+       "emotion": {
+        "tony": "grief",
+        "yinsen": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "kneel"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "My family is dead, Stark. I am going to see them now. It is all right.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "serene",
+        "tony": "grief"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Thank you for saving me. Don't waste it. Don't waste your life.",
+       "by": "yinsen",
+       "to": "tony",
+       "actors": [
+        "yinsen",
+        "tony"
+       ],
+       "emotion": {
+        "yinsen": "serene",
+        "tony": "grief"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
+       "say": "Yinsen closed his eyes. Tony stayed beside him for a moment, and then he stood up.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "look"
+       }
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": -170.0,
+       "art": "mk1"
+      },
+      {
+       "who": "raza",
+       "x": 1500.0,
+       "flip": true
+      },
+      {
+       "who": "abu",
+       "x": 1700.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "fire",
+       "x": 1300.0,
+       "id": "f1",
+       "y": 850.0,
+       "s": 1.2
+      },
+      {
+       "art": "fire",
+       "x": 500.0,
+       "id": "f2",
+       "y": 850.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He walked out of the cave into the camp, and the bullets bounced off his iron chest.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "rage"
+       },
+       "intensity": 3,
+       "enter": [
+        "tony:walk"
+       ],
+       "move": {
+        "tony": "walk:900"
+       },
+       "sfx": "STOMP"
+      },
+      {
+       "say": "From his arms he sprayed fire across the crates of stolen weapons, his own weapons, and the camp went up in flames.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "raza"
+       ],
+       "emotion": {
+        "tony": "rage",
+        "raza": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "blast"
+       },
+       "sfx": "FWOOOSH",
+       "focus": true
+      },
+      {
+       "say": "Raza and his men ran for their lives.",
+       "by": "narrator",
+       "actors": [
+        "raza",
+        "abu"
+       ],
+       "emotion": {
+        "raza": "fear",
+        "abu": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "raza": "run:1900",
+        "abu": "run:2000"
+       }
+      },
+      {
+       "say": "Then Tony flipped a switch, and the suit fired him into the sky like a rocket.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "fly:1400"
+       },
+       "sfx": "KA-BOOM"
+      },
+      {
+       "say": "He flew for a few wonderful seconds, and then he fell, and crashed into the sand, and the suit broke into pieces.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fall"
+       },
+       "sfx": "CRUNCH"
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "rhodey",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "stones",
+       "x": 1200.0,
+       "id": "sh",
+       "y": 850.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He climbed out of the wreck and started walking across the empty desert, alone, under a burning sun.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "stand"
+       }
+      },
+      {
+       "say": "He walked for hours. His lips cracked. His feet bled.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "walk:1300"
+       }
+      },
+      {
+       "say": "And as he walked he kept thinking of Yinsen, and of the weapons with his name on them, and of what he would do if he ever got home.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "look"
+       },
+       "offscreen": [
+        "yinsen"
+       ]
+      },
+      {
+       "say": "Then he heard helicopters, and he raised two fingers in the air, and his friend Rhodey came running across the sand.",
+       "by": "narrator",
+       "actors": [
+        "rhodey",
+        "tony"
+       ],
+       "emotion": {
+        "rhodey": "joy",
+        "tony": "joy"
+       },
+       "intensity": 3,
+       "enter": [
+        "rhodey:run"
+       ],
+       "move": {
+        "rhodey": "run:1000"
+       }
+      },
+      {
+       "say": "How was the fun-vee?",
+       "by": "rhodey",
+       "to": "tony",
+       "actors": [
+        "rhodey",
+        "tony"
+       ],
+       "emotion": {
+        "rhodey": "amused",
+        "tony": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "rhodey": "hug"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Rhodey held him like a brother. For three months the whole world had believed Tony Stark was dead.",
+       "by": "narrator",
+       "actors": [
+        "rhodey"
+       ],
+       "emotion": {
+        "rhodey": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "rhodey": "hug"
+       }
+      },
+      {
+       "say": "Next time, you ride with me.",
+       "by": "tony",
+       "to": "rhodey",
+       "actors": [
+        "tony",
+        "rhodey"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "rhodey": "love"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "No More Weapons",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 700.0
+      },
+      {
+       "who": "pepper",
+       "x": 450.0
+      },
+      {
+       "who": "obadiah",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 6
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Tony came home to California, and instead of going to the hospital, he asked for a cheeseburger and a press conference.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point"
+       }
+      },
+      {
+       "say": "Pepper had met him at the airport, with red eyes that she said came from the wind.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "look"
+       }
+      },
+      {
+       "say": "He sat down on the floor in front of the reporters, eating, and told them to sit down too.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "sit"
+       }
+      },
+      {
+       "say": "I saw young Americans killed by the very weapons I created to defend them and protect them.",
+       "by": "tony",
+       "to": "crowd",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "sad",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "I had my eyes opened. I came to realise that I had more to offer this world than making things that blow up.",
+       "by": "tony",
+       "to": "crowd",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "stand"
+       }
+      },
+      {
+       "say": "And so, effective immediately, I am shutting down the weapons manufacturing division of Stark Industries.",
+       "by": "tony",
+       "to": "crowd",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The room exploded. Cameras flashed. Reporters shouted questions.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       },
+       "sfx": "GASP"
+      },
+      {
+       "say": "Obadiah Stane, his father's old partner, hurried onto the stage and pulled him away from the microphones.",
+       "by": "narrator",
+       "actors": [
+        "obadiah"
+       ],
+       "emotion": {
+        "obadiah": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "obadiah": "walk:850"
+       }
+      },
+      {
+       "say": "Tony, Tony. We're a team, you and me. Let me handle the board.",
+       "by": "obadiah",
+       "to": "tony",
+       "actors": [
+        "obadiah",
+        "tony"
+       ],
+       "emotion": {
+        "obadiah": "cunning",
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "obadiah": "reach"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Pepper Potts, his assistant, watched them from the side of the stage, and said nothing.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "look"
+       }
+      }
+     ]
+    },
+    {
+     "place": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 700.0
+      },
+      {
+       "who": "pepper",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "reactor",
+       "x": 1000.0,
+       "id": "rc",
+       "y": 850.0,
+       "s": 1.1
+      },
+      {
+       "art": "lamp",
+       "x": 1600.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Down in his workshop, Tony did not sleep. He built a smaller, stronger arc reactor for his chest.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "work"
+       }
+      },
+      {
+       "say": "Ms. Potts. Just in time. I need your hands.",
+       "by": "tony",
+       "to": "pepper",
+       "actors": [
+        "tony",
+        "pepper"
+       ],
+       "emotion": {
+        "tony": "happy",
+        "pepper": "worried"
+       },
+       "intensity": 2,
+       "enter": [
+        "pepper:walk"
+       ],
+       "move": {
+        "pepper": "walk:900"
+       }
+      },
+      {
+       "say": "He needed her to reach into the hole in his chest and swap the old reactor for the new one.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "shake"
+       }
+      },
+      {
+       "say": "Is this safe? Tell me this is safe.",
+       "by": "pepper",
+       "to": "tony",
+       "actors": [
+        "pepper",
+        "tony"
+       ],
+       "emotion": {
+        "pepper": "worried",
+        "tony": "happy"
+       },
+       "intensity": 2,
+       "delivery": "fast"
+      },
+      {
+       "say": "She pulled out the old device, and a wire came with it, and his heart began to stop.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "reach"
+       },
+       "sfx": "ZZZT"
+      },
+      {
+       "say": "Not that one! Put the new one in! Quickly!",
+       "by": "tony",
+       "to": "pepper",
+       "actors": [
+        "tony",
+        "pepper"
+       ],
+       "emotion": {
+        "tony": "fear",
+        "pepper": "fear"
+       },
+       "intensity": 3,
+       "delivery": "fast",
+       "balloon": "shout"
+      },
+      {
+       "say": "She clicked the new reactor into place, and Tony smiled, and the light in his chest glowed bright.",
+       "by": "narrator",
+       "actors": [
+        "pepper",
+        "tony"
+       ],
+       "emotion": {
+        "pepper": "surprise",
+        "tony": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "hold:rc"
+       }
+      },
+      {
+       "say": "What do you want me to do with the old one?",
+       "by": "pepper",
+       "to": "tony",
+       "actors": [
+        "pepper",
+        "tony"
+       ],
+       "emotion": {
+        "pepper": "worried",
+        "tony": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "hold:rc"
+       }
+      },
+      {
+       "say": "Destroy it. Incinerate it.",
+       "by": "tony",
+       "to": "pepper",
+       "actors": [
+        "tony",
+        "pepper"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "pepper": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "wave"
+       }
+      },
+      {
+       "say": "She did not. She had it put in a glass case, with words written around it: Proof that Tony Stark has a heart.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "hold:rc"
+       }
+      }
+     ]
+    },
+    {
+     "place": "lab",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 700.0,
+       "art": "ironman"
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 1600.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then he began to build a new suit, sleek and light and fast, with every circuit drawn by his computer, Jarvis.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "work"
+       }
+      },
+      {
+       "say": "He hammered and welded and tested late into every night, with music so loud the windows shook.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "work"
+       },
+       "sfx": "CLANG"
+      },
+      {
+       "say": "The first time he tested the boots, he flew straight into the ceiling.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "power"
+       },
+       "sfx": "WHIRRR"
+      },
+      {
+       "say": "The second time, he hovered, wobbling, and laughed out loud.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "fly"
+       },
+       "sfx": "FWOOSH"
+      },
+      {
+       "say": "Yeah, I can fly.",
+       "by": "tony",
+       "to": "tony",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "raise"
+       },
+       "delivery": "fast"
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 300.0,
+       "art": "ironman"
+      }
+     ],
+     "props": [
+      {
+       "art": "moon",
+       "x": 1500.0,
+       "id": "mn",
+       "y": 260.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "That night he flew out over the sea and the city, faster than any car, faster than he had ever dreamed.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fly:1400"
+       },
+       "sfx": "WHOOOSH"
+      },
+      {
+       "say": "He climbed higher and higher, to see how far the suit could go.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fly:600"
+       }
+      },
+      {
+       "say": "But up there the air was freezing, and ice formed on the suit, and its engines died. He fell like a stone.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fall"
+       },
+       "sfx": "CRACK"
+      },
+      {
+       "say": "A few hundred feet above the ground, the ice cracked, the engines roared back to life, and he swooped back up again.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "power"
+       },
+       "sfx": "FWUMP"
+      },
+      {
+       "say": "He fixed the ice problem the next day, painted the suit red and gold, and called it the Mark Three.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "land"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gulmira",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": -170.0,
+       "art": "ironman"
+      },
+      {
+       "who": "raza",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "abu",
+       "x": 1500.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1650.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "fire",
+       "x": 500.0,
+       "id": "f1",
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "house",
+       "x": 300.0,
+       "id": "h1",
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "id": "h2",
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "On the television news, Tony saw a village called Gulmira, Yinsen's village. Gunmen with Stark weapons were burning it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       },
+       "offscreen": [
+        "yinsen"
+       ]
+      },
+      {
+       "say": "Raza's men were rounding up the families and driving them out of their homes.",
+       "by": "narrator",
+       "actors": [
+        "raza",
+        "abu"
+       ],
+       "emotion": {
+        "raza": "menace",
+        "abu": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "abu": "point"
+       }
+      },
+      {
+       "say": "Tony did not wait for permission. He flew across the world, and came down in the middle of the village.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "rage"
+       },
+       "intensity": 3,
+       "enter": [
+        "tony:fly"
+       ],
+       "move": {
+        "tony": "fly:700"
+       },
+       "sfx": "WHOOOM"
+      },
+      {
+       "say": "One gunman fired at him. Tony knocked him through a wall.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "abu"
+       ],
+       "emotion": {
+        "tony": "rage",
+        "abu": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "punch",
+        "abu": "fall"
+       },
+       "sfx": "KRAK",
+       "focus": true
+      },
+      {
+       "say": "From his palms he fired small, precise blasts, one for each gunman, missing every villager.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "blast"
+       },
+       "sfx": "PEW PEW"
+      },
+      {
+       "say": "A tank fired at him. He flew over the shell, and sent one tiny missile straight back down its barrel.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "blast"
+       },
+       "sfx": "KA-BOOM"
+      },
+      {
+       "say": "The people of Gulmira ran free.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "They waved and cheered at the red and gold figure in their streets. Somewhere, Yinsen would have smiled.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       },
+       "offscreen": [
+        "yinsen"
+       ]
+      },
+      {
+       "say": "Raza's lieutenant, the man who had burned the village, tried to hide behind the crowd.",
+       "by": "narrator",
+       "actors": [
+        "raza"
+       ],
+       "emotion": {
+        "raza": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "raza": "cower"
+       }
+      },
+      {
+       "say": "He's all yours.",
+       "by": "tony",
+       "to": "raza",
+       "actors": [
+        "tony",
+        "raza"
+       ],
+       "emotion": {
+        "tony": "contempt",
+        "raza": "fear"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Tony left him to the people he had hurt, and flew off to destroy the tank and the crates of his own missiles.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point"
+       }
+      },
+      {
+       "say": "Two Air Force jets chased him across the sky. Rhodey, on the phone, could not believe who was inside the suit.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "fly:1600"
+       },
+       "sfx": "KA-BLAM",
+       "offscreen": [
+        "rhodey"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Betrayal",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "raza",
+       "x": 700.0
+      },
+      {
+       "who": "obadiah",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "fire",
+       "x": 300.0,
+       "id": "f1",
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "stones",
+       "x": 1500.0,
+       "id": "st",
+       "y": 850.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the desert, Raza and his men had gathered up the broken pieces of Tony's first iron suit.",
+       "by": "narrator",
+       "actors": [
+        "raza"
+       ],
+       "emotion": {
+        "raza": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "raza": "sit"
+       },
+       "offscreen": [
+        "tony"
+       ]
+      },
+      {
+       "say": "And a visitor came to his camp. It was Obadiah Stane.",
+       "by": "narrator",
+       "actors": [
+        "obadiah",
+        "raza"
+       ],
+       "emotion": {
+        "obadiah": "cunning",
+        "raza": "weary"
+       },
+       "intensity": 2,
+       "enter": [
+        "obadiah:walk"
+       ],
+       "move": {
+        "obadiah": "walk:1200"
+       }
+      },
+      {
+       "say": "Raza laughed. He knew who had paid for the ambush on Tony's convoy. It was this man, his partner in America.",
+       "by": "narrator",
+       "actors": [
+        "raza"
+       ],
+       "emotion": {
+        "raza": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "raza": "point"
+       },
+       "offscreen": [
+        "tony"
+       ]
+      },
+      {
+       "say": "You paid us to kill him. You did not tell us who he was.",
+       "by": "raza",
+       "to": "obadiah",
+       "actors": [
+        "raza",
+        "obadiah"
+       ],
+       "emotion": {
+        "raza": "contempt",
+        "obadiah": "cunning"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Then let me tell you something now.",
+       "by": "obadiah",
+       "to": "raza",
+       "actors": [
+        "obadiah",
+        "raza"
+       ],
+       "emotion": {
+        "obadiah": "menace",
+        "raza": "contempt"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Obadiah took the pieces of the suit, and Raza and his men never left that camp again.",
+       "by": "narrator",
+       "actors": [
+        "obadiah"
+       ],
+       "emotion": {
+        "obadiah": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "obadiah": "power"
+       },
+       "sfx": "ZZZRRT"
+      }
+     ]
+    },
+    {
+     "place": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "pepper",
+       "x": 700.0
+      },
+      {
+       "who": "obadiah",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "scroll",
+       "x": 1000.0,
+       "id": "sc",
+       "y": 820.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Back in California, Tony asked Pepper to break into the company computers and copy Obadiah's files.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "work"
+       },
+       "offscreen": [
+        "tony"
+       ]
+      },
+      {
+       "say": "There she found it all: the plans for a giant suit, and proof that Obadiah had paid for Tony's death.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "read"
+       },
+       "enter": [
+        "sc"
+       ],
+       "offscreen": [
+        "tony"
+       ]
+      },
+      {
+       "say": "Pepper. You're working late.",
+       "by": "obadiah",
+       "to": "pepper",
+       "actors": [
+        "obadiah",
+        "pepper"
+       ],
+       "emotion": {
+        "obadiah": "cunning",
+        "pepper": "shocked"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "enter": [
+        "obadiah:walk"
+       ],
+       "move": {
+        "obadiah": "walk:1100"
+       }
+      },
+      {
+       "say": "Pepper smiled, and lied, and walked out with the files in her bag and her heart in her mouth.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "hold:sc"
+       }
+      },
+      {
+       "say": "She ran to a quiet government agent who had been asking questions for weeks, and begged him for help.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "run:1900"
+       }
+      }
+     ]
+    },
+    {
+     "place": "lab",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 800.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "obadiah",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "reactor",
+       "x": 1500.0,
+       "id": "rc",
+       "y": 820.0,
+       "s": 1.0
+      },
+      {
+       "art": "lamp",
+       "x": 300.0,
+       "id": "lp",
+       "y": 840.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "At the same moment, Obadiah came to visit Tony at home, smiling, with a little device in his hand.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "sit"
+       }
+      },
+      {
+       "say": "He switched it on, and a high whine froze every muscle in Tony's body.",
+       "by": "narrator",
+       "actors": [
+        "obadiah",
+        "tony"
+       ],
+       "emotion": {
+        "obadiah": "menace",
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "enter": [
+        "obadiah:walk"
+       ],
+       "move": {
+        "obadiah": "walk:1050"
+       },
+       "sfx": "EEEEEE"
+      },
+      {
+       "say": "Did you really think that just because you had an idea, it belonged to you?",
+       "by": "obadiah",
+       "to": "tony",
+       "actors": [
+        "obadiah",
+        "tony"
+       ],
+       "emotion": {
+        "obadiah": "menace",
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "obadiah": "reach"
+       },
+       "delivery": "whisper"
+      },
+      {
+       "say": "He reached into Tony's chest and pulled out the arc reactor, and walked away with it.",
+       "by": "narrator",
+       "actors": [
+        "obadiah"
+       ],
+       "emotion": {
+        "obadiah": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "obadiah": "reach"
+       },
+       "exit": [
+        "obadiah:walk"
+       ]
+      },
+      {
+       "say": "Tony slid to the floor. Without the reactor, the metal in his chest began to move towards his heart.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fall"
+       }
+      },
+      {
+       "say": "With the last of his strength, he crawled to the workshop, to the glass case, to the old reactor that Pepper had saved.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "reach"
+       },
+       "offscreen": [
+        "pepper"
+       ]
+      },
+      {
+       "say": "Proof that Tony Stark has a heart. He smashed the glass and pushed it into his chest.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "hold:rc"
+       }
+      },
+      {
+       "say": "It was weaker than the new one. It would not last long. It would have to be enough.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "stand"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Iron Monger",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "obadiah",
+       "x": 1300.0,
+       "art": "monger",
+       "s": 1.4
+      },
+      {
+       "who": "pepper",
+       "x": 500.0
+      },
+      {
+       "who": "tony",
+       "x": -170.0,
+       "art": "ironman"
+      }
+     ],
+     "props": [
+      {
+       "art": "reactor",
+       "x": 800.0,
+       "id": "rc",
+       "y": 850.0,
+       "s": 2.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Outside Stark Industries, something huge rose up out of the factory floor: a giant grey suit of armour, twice the size of a man.",
+       "by": "narrator",
+       "actors": [
+        "obadiah"
+       ],
+       "emotion": {
+        "obadiah": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "obadiah": "power"
+       },
+       "sfx": "STOMP STOMP"
+      },
+      {
+       "say": "Obadiah had built his own iron suit from Tony's broken one. He called it the Iron Monger.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "cower"
+       }
+      },
+      {
+       "say": "Your services are no longer required, Ms. Potts.",
+       "by": "obadiah",
+       "to": "pepper",
+       "actors": [
+        "obadiah",
+        "pepper"
+       ],
+       "emotion": {
+        "obadiah": "rage",
+        "pepper": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "obadiah": "point"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "Pepper ran for her life as the giant stamped after her, cracking the road with every step.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "run:200"
+       }
+      },
+      {
+       "say": "Then Tony arrived like a red and gold bullet and crashed into the giant.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "rage"
+       },
+       "intensity": 3,
+       "enter": [
+        "tony:fly"
+       ],
+       "move": {
+        "tony": "fly:1000"
+       },
+       "sfx": "WHAM",
+       "focus": true
+      },
+      {
+       "say": "They fought across the road, throwing cars, crashing through walls, iron against iron.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "obadiah"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "obadiah": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "punch",
+        "obadiah": "punch"
+       },
+       "sfx": "KRANG"
+      },
+      {
+       "say": "I never had a taste for this kind of thing. But I have to say, I'm really enjoying this.",
+       "by": "obadiah",
+       "to": "tony",
+       "actors": [
+        "obadiah",
+        "tony"
+       ],
+       "emotion": {
+        "obadiah": "menace",
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "obadiah": "punch"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "The Iron Monger was bigger and stronger, and Tony's old reactor was running low.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "tony": "fall"
+       },
+       "sfx": "KRUNCH"
+      },
+      {
+       "say": "He flew straight up, higher and higher, and Obadiah followed him.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "fly:600"
+       }
+      },
+      {
+       "say": "How did you solve the icing problem?",
+       "by": "tony",
+       "to": "obadiah",
+       "actors": [
+        "tony",
+        "obadiah"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "obadiah": "menace"
+       },
+       "intensity": 2,
+       "delivery": "fast"
+      },
+      {
+       "say": "Obadiah had not solved it. His suit froze, and he fell out of the sky.",
+       "by": "narrator",
+       "actors": [
+        "obadiah"
+       ],
+       "emotion": {
+        "obadiah": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "obadiah": "fall"
+       },
+       "sfx": "CRASH"
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 500.0,
+       "art": "ironman"
+      },
+      {
+       "who": "pepper",
+       "x": 800.0
+      },
+      {
+       "who": "obadiah",
+       "x": 1400.0,
+       "art": "monger",
+       "s": 1.4
+      }
+     ],
+     "props": [
+      {
+       "art": "reactor",
+       "x": 1000.0,
+       "id": "rc",
+       "y": 850.0,
+       "s": 2.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "But the giant got up again. Tony landed on the roof above the great arc reactor, the big one that powered the whole factory.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "pepper"
+       ],
+       "emotion": {
+        "tony": "weary",
+        "pepper": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "land"
+       }
+      },
+      {
+       "say": "Pepper! Overload the reactor! Blow the roof!",
+       "by": "tony",
+       "to": "pepper",
+       "actors": [
+        "tony",
+        "pepper"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "pepper": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "point"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "You'll be killed!",
+       "by": "pepper",
+       "to": "tony",
+       "actors": [
+        "pepper",
+        "tony"
+       ],
+       "emotion": {
+        "pepper": "fear",
+        "tony": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "shake"
+       },
+       "delivery": "fast"
+      },
+      {
+       "say": "Just do it! Push the button!",
+       "by": "tony",
+       "to": "pepper",
+       "actors": [
+        "tony",
+        "pepper"
+       ],
+       "emotion": {
+        "tony": "determined",
+        "pepper": "fear"
+       },
+       "intensity": 2,
+       "delivery": "shout"
+      },
+      {
+       "say": "Pepper pushed the button.",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "work"
+       },
+       "sfx": "CLICK"
+      },
+      {
+       "say": "A column of blue light burst up through the roof, and the Iron Monger fell into it, and was gone.",
+       "by": "narrator",
+       "actors": [
+        "obadiah",
+        "tony"
+       ],
+       "emotion": {
+        "obadiah": "shocked",
+        "tony": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "obadiah": "fall"
+       },
+       "sfx": "KRA-KOOOOM",
+       "focus": true
+      },
+      {
+       "say": "Pepper ran out into the smoke, calling his name.",
+       "by": "narrator",
+       "actors": [
+        "pepper",
+        "tony"
+       ],
+       "emotion": {
+        "pepper": "grief",
+        "tony": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "pepper": "run:600"
+       }
+      },
+      {
+       "say": "Tony lay on the roof. The light in his chest flickered, and then glowed again.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "stand"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "I Am Iron Man",
+   "ref": "Iron Man (2008)",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "tony",
+       "x": 800.0
+      },
+      {
+       "who": "pepper",
+       "x": 450.0
+      },
+      {
+       "who": "rhodey",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "scroll",
+       "x": 960.0,
+       "id": "sc",
+       "y": 860.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The next day the reporters gathered again. The government had written Tony a story to read, about a bodyguard in a robot suit.",
+       "by": "narrator",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "weary",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point"
+       }
+      },
+      {
+       "say": "Stick to the cards, Tony. Just read the cards.",
+       "by": "rhodey",
+       "to": "tony",
+       "actors": [
+        "rhodey",
+        "tony"
+       ],
+       "emotion": {
+        "rhodey": "determined",
+        "tony": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "rhodey": "point"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Tony looked at the cards. He looked at the cameras. He looked at Pepper.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "hold:sc"
+       }
+      },
+      {
+       "say": "The truth is.",
+       "by": "tony",
+       "to": "crowd",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "drop:sc"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "I am Iron Man.",
+       "by": "tony",
+       "to": "crowd",
+       "actors": [
+        "tony",
+        "crowd"
+       ],
+       "emotion": {
+        "tony": "pride",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "raise"
+       },
+       "delivery": "slow",
+       "sfx": "FLASH",
+       "focus": true
+      },
+      {
+       "say": "The room erupted. Every superhero before him had a secret name. Tony Stark had just thrown his away.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "Rhodey put his face in his hands. Pepper only smiled. She had known he would never stick to the cards.",
+       "by": "narrator",
+       "actors": [
+        "rhodey"
+       ],
+       "emotion": {
+        "rhodey": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "rhodey": "shake"
+       }
+      },
+      {
+       "say": "The merchant of death had died in that cave. The man who came out of it would spend the rest of his life trying to protect the world.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "look"
+       }
+      },
+      {
+       "say": "And it had all begun with an old doctor in round glasses, who asked one question: are you a man who has everything, and nothing?",
+       "by": "narrator",
+       "actors": [
+        "pepper"
+       ],
+       "emotion": {
+        "pepper": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "pepper": "look"
+       }
+      },
+      {
+       "say": "Don't waste it, Yinsen had said. Don't waste your life. He didn't.",
+       "by": "narrator",
+       "actors": [
+        "tony"
+       ],
+       "emotion": {
+        "tony": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "tony": "nod"
+       },
+       "offscreen": [
+        "yinsen"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

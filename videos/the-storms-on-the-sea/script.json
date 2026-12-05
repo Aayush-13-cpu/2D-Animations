@@ -110,6 +110,41 @@
    "speed": 0.9,
    "scripture": "Mark 5:1-20",
    "era": "The Gerasene shore, c. AD 29"
+  },
+  "moshe": {
+   "name": "Moshe Lufan",
+   "art": "farmer",
+   "role": "A fisherman who found an ancient boat",
+   "description": "One of two brothers from Kibbutz Ginosar on the lake shore, fishermen and amateur archaeologists, who in 1986 spotted the outline of an ancient boat in the drought-exposed mud.",
+   "look": "Green work shirt, wide straw hat, muddy boots.",
+   "personality": "Curious, patient, careful.",
+   "acting": "Crouches, brushes mud away with his fingers, points, calls his brother over.",
+   "aliases": [
+    "the brothers",
+    "the fishermen of Ginosar"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "scripture": "Mark 4:35-41 (the kind of boat)",
+   "era": "Kibbutz Ginosar, 1986"
+  },
+  "yuval": {
+   "name": "Yuval Lufan",
+   "art": "workman",
+   "role": "Moshe's brother",
+   "description": "The second Lufan brother, who walked the mud with him and helped bring in the archaeologists.",
+   "look": "Rolled shirt sleeves, waistcoat, flat cap.",
+   "personality": "Quiet, excited, practical.",
+   "acting": "Kneels beside his brother, digs gently, waves to the experts.",
+   "aliases": [
+    "his brother"
+   ],
+   "default_emotion": "awe",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "scripture": "Mark 4:35-41 (the kind of boat)",
+   "era": "Kibbutz Ginosar, 1986"
   }
  },
  "chapters": [
@@ -164,27 +199,35 @@
         "peter": "happy",
         "andrew": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "peter": "hold:net"
+       }
       },
       {
-       "say": "It is about thirteen miles long and eight miles wide, a harp-shaped bowl of fresh water.",
+       "say": "It is about twenty-one kilometres long and twelve wide, a harp-shaped bowl of fresh water.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "andrew"
        ],
        "emotion": {
-        "peter": "happy"
+        "peter": "happy",
+        "andrew": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "andrew": "work"
+       }
       },
       {
-       "say": "Its surface lies about seven hundred feet below sea level, the lowest freshwater lake on earth.",
+       "say": "Its surface lies more than two hundred metres below sea level, the lowest freshwater lake on earth.",
        "by": "narrator",
        "actors": [
         "peter"
        ],
        "emotion": {
-        "peter": "happy"
+        "peter": "calm"
        },
        "intensity": 2
       },
@@ -196,7 +239,7 @@
         "andrew"
        ],
        "emotion": {
-        "peter": "happy",
+        "peter": "calm",
         "andrew": "calm"
        },
        "intensity": 2,
@@ -217,10 +260,13 @@
        "emotion": {
         "andrew": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "andrew": "hold:fish"
+       }
       },
       {
-       "say": "Several of Jesus' first followers were these fishermen, men who knew every mood of the water.",
+       "say": "Several of Jesus's first followers were these fishermen, men who knew every mood of the water.",
        "by": "narrator",
        "actors": [
         "peter"
@@ -229,6 +275,9 @@
         "peter": "pride"
        },
        "intensity": 2,
+       "action": {
+        "peter": "drop:net"
+       },
        "offscreen": [
         "jesus"
        ]
@@ -243,8 +292,12 @@
         "peter": "pride"
        },
        "intensity": 2,
+       "action": {
+        "peter": "nod"
+       },
        "offscreen": [
-        "jesus"
+        "jesus",
+        "yuval"
        ]
       },
       {
@@ -254,7 +307,7 @@
         "andrew"
        ],
        "emotion": {
-        "andrew": "calm"
+        "andrew": "happy"
        },
        "intensity": 2,
        "offscreen": [
@@ -263,13 +316,13 @@
        ]
       },
       {
-       "say": "And they knew the one great danger of their lake.",
+       "say": "And all of them knew the one great danger of their lake.",
        "by": "narrator",
        "actors": [
         "peter"
        ],
        "emotion": {
-        "peter": "calm"
+        "peter": "worried"
        },
        "intensity": 2,
        "action": {
@@ -281,7 +334,9 @@
     {
      "place": "sea",
      "sky": "dusk",
-     "fx": [],
+     "fx": [
+      "mist"
+     ],
      "cast": [
       {
        "who": "peter",
@@ -298,7 +353,7 @@
      ],
      "lines": [
       {
-       "say": "The Sea of Galilee is ringed with hills, and to the east rise the steep heights of the Golan.",
+       "say": "The lake is ringed with hills, and to the east rise the steep heights of the Golan.",
        "by": "narrator",
        "actors": [
         "peter"
@@ -306,7 +361,10 @@
        "emotion": {
         "peter": "worried"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
       },
       {
        "say": "In the evening, cool air can pour down through the ravines onto the warm water.",
@@ -315,7 +373,7 @@
         "peter"
        ],
        "emotion": {
-        "peter": "worried"
+        "peter": "curious"
        },
        "intensity": 2
       },
@@ -328,10 +386,10 @@
        "emotion": {
         "peter": "fear"
        },
-       "intensity": 3
+       "intensity": 2
       },
       {
-       "say": "Fishermen there still speak of storms that rise in minutes, and die as suddenly as they began.",
+       "say": "Fishermen there still speak of storms that rise in minutes and die as suddenly as they began.",
        "by": "narrator",
        "actors": [
         "peter"
@@ -339,7 +397,10 @@
        "emotion": {
         "peter": "fear"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "peter": "walk:1200"
+       }
       },
       {
        "say": "The disciples had lived with that danger all their lives.",
@@ -350,7 +411,10 @@
        "emotion": {
         "peter": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "peter": "nod"
+       }
       },
       {
        "say": "That is what makes the two stories that follow so striking.",
@@ -359,7 +423,7 @@
         "peter"
        ],
        "emotion": {
-        "peter": "calm"
+        "peter": "serene"
        },
        "intensity": 2
       }
@@ -377,10 +441,6 @@
      "fx": [],
      "cast": [
       {
-       "who": "jesus",
-       "x": 450.0
-      },
-      {
        "who": "peter",
        "x": 1000.0,
        "flip": true
@@ -389,6 +449,10 @@
        "who": "andrew",
        "x": 1250.0,
        "flip": true
+      },
+      {
+       "who": "jesus",
+       "x": 450.0
       }
      ],
      "props": [
@@ -414,16 +478,16 @@
        ],
        "emotion": {
         "peter": "weary",
-        "andrew": "calm"
+        "andrew": "happy"
        },
        "intensity": 2,
        "action": {
-        "peter": "work",
+        "peter": "hold:net",
         "andrew": "work"
        }
       },
       {
-       "say": "Jesus walked along the shore and stopped.",
+       "say": "A teacher came walking along the shore, and stopped to watch them.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -433,7 +497,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "walk:750"
+        "jesus": "walk:700"
        }
       },
       {
@@ -468,7 +532,7 @@
        "intensity": 2
       },
       {
-       "say": "Immediately, Mark says, they left their nets and followed him.",
+       "say": "Immediately, Mark says, they left their nets.",
        "by": "narrator",
        "actors": [
         "peter"
@@ -478,17 +542,35 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "stand"
+        "peter": "drop:net"
+       },
+       "verse": "Mark 1:18"
+      },
+      {
+       "say": "And they followed him.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "andrew"
+       ],
+       "emotion": {
+        "peter": "determined",
+        "andrew": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "walk:820",
+        "andrew": "walk:960"
        }
       },
       {
        "say": "A little further on, James and John were mending nets in their father's boat, and they came too.",
        "by": "narrator",
        "actors": [
-        "andrew"
+        "jesus"
        ],
        "emotion": {
-        "andrew": "curious"
+        "jesus": "happy"
        },
        "intensity": 2,
        "offscreen": [
@@ -504,8 +586,8 @@
         "andrew"
        ],
        "emotion": {
-        "peter": "determined",
-        "andrew": "curious"
+        "peter": "hope",
+        "andrew": "happy"
        },
        "intensity": 2
       },
@@ -538,6 +620,11 @@
        "x": 500.0
       },
       {
+       "who": "crowd",
+       "x": 1650.0,
+       "n": 6
+      },
+      {
        "who": "peter",
        "x": 900.0,
        "flip": true
@@ -546,11 +633,6 @@
        "who": "john",
        "x": 1250.0,
        "flip": true
-      },
-      {
-       "who": "crowd",
-       "x": 1650.0,
-       "n": 6
       }
      ],
      "props": [
@@ -573,7 +655,10 @@
         "jesus": "weary",
         "crowd": "neutral"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       }
       },
       {
        "say": "It had been a long day of teaching by the lakeside.",
@@ -587,15 +672,15 @@
        "intensity": 2
       },
       {
-       "say": "The crowd had been so large that Jesus taught from a boat pushed out a little from the shore.",
+       "say": "The crowd had been so large that Jesus taught sitting in a boat, pushed out a little from the shore.",
        "by": "narrator",
        "actors": [
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "He told them parables about seeds and soil, lamps and mustard seeds.",
@@ -604,18 +689,26 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "weary"
+        "jesus": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "offscreen": [
+        "lamp"
+       ]
       },
       {
        "say": "When evening came, he turned to his disciples.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
-        "jesus": "calm"
+        "jesus": "calm",
+        "peter": "pride"
        },
        "intensity": 2
       },
@@ -656,28 +749,34 @@
        "by": "narrator",
        "actors": [
         "peter",
-        "john"
+        "john",
+        "jesus"
        ],
        "emotion": {
         "peter": "happy",
-        "john": "awe"
+        "john": "awe",
+        "jesus": "calm"
        },
        "intensity": 2,
        "action": {
-        "peter": "walk:1150",
-        "john": "walk:1350"
+        "jesus": "walk:1150",
+        "peter": "walk:1250",
+        "john": "walk:1400"
        }
       },
       {
-       "say": "Other boats were with them too.",
+       "say": "Other boats went with them, and the crowd drifted home.",
        "by": "narrator",
        "actors": [
-        "john"
+        "crowd"
        ],
        "emotion": {
-        "john": "awe"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "exit": [
+        "crowd:walk"
+       ]
       }
      ]
     },
@@ -734,10 +833,16 @@
        "say": "Jesus went to the stern, put his head on a cushion, and fell asleep.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter",
+        "john",
+        "andrew"
        ],
        "emotion": {
-        "jesus": "weary"
+        "jesus": "weary",
+        "peter": "happy",
+        "john": "awe",
+        "andrew": "happy"
        },
        "intensity": 2,
        "action": {
@@ -751,7 +856,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "weary"
+        "jesus": "serene"
        },
        "intensity": 2
       },
@@ -759,12 +864,29 @@
        "say": "He was so tired that the rocking of the boat put him straight to sleep.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "andrew"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "serene",
+        "andrew": "amused"
        },
        "intensity": 2
+      },
+      {
+       "say": "Let him sleep. He has earned it.",
+       "by": "andrew",
+       "to": "peter",
+       "actors": [
+        "andrew",
+        "peter"
+       ],
+       "emotion": {
+        "andrew": "amused",
+        "peter": "happy"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
       },
       {
        "say": "The fishermen rowed into the dark, and the shore fell away behind them.",
@@ -775,13 +897,24 @@
        ],
        "emotion": {
         "peter": "calm",
-        "andrew": "curious"
+        "andrew": "amused"
        },
        "intensity": 2,
        "action": {
         "peter": "work",
         "andrew": "work"
        }
+      },
+      {
+       "say": "For once the fishermen were the experts, and Jesus was the passenger.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "happy"
+       },
+       "intensity": 2
       },
       {
        "say": "Then the wind began to rise.",
@@ -855,6 +988,11 @@
        "x": 1100.0,
        "y": 870.0,
        "s": 4.0
+      },
+      {
+       "art": "bucket",
+       "x": 1380.0,
+       "s": 0.6
       }
      ],
      "lines": [
@@ -890,6 +1028,20 @@
        }
       },
       {
+       "say": "The mast groaned, and the oars were wrenched in their hands.",
+       "by": "narrator",
+       "actors": [
+        "james"
+       ],
+       "emotion": {
+        "james": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "james": "work"
+       }
+      },
+      {
        "say": "Bring her head into the wind!",
        "by": "james",
        "actors": [
@@ -905,7 +1057,7 @@
        "delivery": "shout"
       },
       {
-       "say": "Water broke over the sides faster than they could bail it out.",
+       "say": "Andrew grabbed a bucket and bailed, but water broke over the sides faster than he could throw it out.",
        "by": "narrator",
        "actors": [
         "andrew"
@@ -915,7 +1067,7 @@
        },
        "intensity": 3,
        "action": {
-        "andrew": "work"
+        "andrew": "hold:bucket"
        }
       },
       {
@@ -930,13 +1082,30 @@
        "intensity": 3
       },
       {
-       "say": "These were men who had spent their lives on this water, and they believed they were about to die.",
-       "by": "narrator",
+       "say": "She is going down!",
+       "by": "andrew",
+       "to": "peter",
        "actors": [
+        "andrew",
         "peter"
        ],
        "emotion": {
+        "andrew": "fear",
         "peter": "fear"
+       },
+       "intensity": 3,
+       "delivery": "shout"
+      },
+      {
+       "say": "These were men who had spent their lives on this water, and they believed they were about to die.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "andrew"
+       ],
+       "emotion": {
+        "peter": "fear",
+        "andrew": "fear"
        },
        "intensity": 2
       },
@@ -952,7 +1121,10 @@
        "intensity": 3,
        "action": {
         "john": "cower"
-       }
+       },
+       "offscreen": [
+        "rope"
+       ]
       },
       {
        "say": "And in the stern, Jesus was still asleep on the cushion.",
@@ -1009,21 +1181,23 @@
         "jesus"
        ],
        "emotion": {
-        "peter": "fear",
+        "peter": "despair",
         "jesus": "serene"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "Do you not care?",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "james"
        ],
        "emotion": {
-        "peter": "fear"
+        "peter": "despair",
+        "james": "fear"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "It is the question frightened people have asked of God in every age.",
@@ -1033,6 +1207,19 @@
        ],
        "emotion": {
         "peter": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Notice that they still go to him; even their accusation is a kind of prayer.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "james"
+       ],
+       "emotion": {
+        "peter": "despair",
+        "james": "despair"
        },
        "intensity": 3
       }
@@ -1088,12 +1275,18 @@
        "say": "Jesus got up.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter",
+        "john",
+        "andrew"
        ],
        "emotion": {
-        "jesus": "calm"
+        "jesus": "calm",
+        "peter": "fear",
+        "john": "fear",
+        "andrew": "fear"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
         "jesus": "stand"
        },
@@ -1103,12 +1296,14 @@
        "say": "He did not grab an oar, and he did not bail water.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "andrew"
        ],
        "emotion": {
-        "jesus": "calm"
+        "jesus": "calm",
+        "andrew": "shocked"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "He rebuked the wind, the way he rebuked demons, and spoke to the sea.",
@@ -1207,7 +1402,7 @@
         "peter"
        ],
        "emotion": {
-        "peter": "shocked"
+        "peter": "awe"
        },
        "intensity": 2
       },
@@ -1220,16 +1415,21 @@
        "emotion": {
         "john": "awe"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "john": "look"
+       }
       },
       {
        "say": "But this sea lay flat as glass, as if it had been listening.",
        "by": "narrator",
        "actors": [
-        "john"
+        "john",
+        "andrew"
        ],
        "emotion": {
-        "john": "awe"
+        "john": "awe",
+        "andrew": "awe"
        },
        "intensity": 2
       },
@@ -1257,7 +1457,7 @@
        ],
        "emotion": {
         "jesus": "sad",
-        "peter": "shocked"
+        "peter": "awe"
        },
        "intensity": 2,
        "delivery": "soft",
@@ -1272,7 +1472,10 @@
        "emotion": {
         "peter": "shame"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "peter": "bow"
+       }
       },
       {
        "say": "They had been afraid of the storm, but now they were filled with a far greater fear.",
@@ -1301,7 +1504,7 @@
        "emotion": {
         "peter": "fear"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "Who then is this, that even the wind and the sea obey him?",
@@ -1328,7 +1531,7 @@
        ],
        "emotion": {
         "peter": "awe",
-        "john": "fear"
+        "john": "curious"
        },
        "intensity": 2
       },
@@ -1347,10 +1550,12 @@
        "say": "They say that sailors cry out in their trouble, and he makes the storm a calm, and the waves are hushed.",
        "by": "narrator",
        "actors": [
-        "john"
+        "john",
+        "andrew"
        ],
        "emotion": {
-        "john": "awe"
+        "john": "awe",
+        "andrew": "fear"
        },
        "intensity": 2
       },
@@ -1382,10 +1587,12 @@
        "say": "The prophet Jonah also fell asleep in the bottom of a ship while a great storm raged.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "andrew"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "serene",
+        "andrew": "curious"
        },
        "intensity": 2
       },
@@ -1393,10 +1600,12 @@
        "say": "The sailors also woke him in terror, and the sea also became calm.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "serene",
+        "peter": "awe"
        },
        "intensity": 2
       },
@@ -1404,12 +1613,14 @@
        "say": "And then too, the sailors feared a great fear.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "john"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "serene",
+        "john": "fear"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "But Jonah calmed the storm by being thrown overboard, running from God.",
@@ -1418,7 +1629,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "sad"
        },
        "intensity": 2
       },
@@ -1431,16 +1642,21 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "sit"
+       }
       },
       {
        "say": "Mark does not answer their question for them.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "serene",
+        "peter": "awe"
        },
        "intensity": 2
       },
@@ -1451,7 +1667,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "calm"
        },
        "intensity": 2
       }
@@ -1466,37 +1682,59 @@
     {
      "place": "hills",
      "sky": "dusk",
-     "fx": [],
+     "fx": [
+      "mist"
+     ],
      "cast": [
       {
-       "who": "legion",
-       "x": 1300.0,
+       "who": "jesus",
+       "x": 900.0,
        "flip": true
       },
       {
-       "who": "jesus",
-       "x": 600.0
+       "who": "peter",
+       "x": 1150.0,
+       "flip": true
       },
       {
-       "who": "peter",
-       "x": 350.0
+       "who": "legion",
+       "x": 520.0,
+       "art": "beggar_ragged"
       }
      ],
      "props": [
       {
        "art": "tomb",
-       "x": 1600.0
+       "x": 230.0
       },
       {
        "art": "boat",
-       "x": 150.0,
+       "x": 1800.0,
        "y": 880.0,
        "s": 2.0
+      },
+      {
+       "art": "pig",
+       "x": 1360.0,
+       "id": "p1",
+       "s": 1.0
+      },
+      {
+       "art": "pig",
+       "x": 1490.0,
+       "id": "p2",
+       "s": 0.9
+      },
+      {
+       "art": "pig",
+       "x": 1620.0,
+       "id": "p3",
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "When the boat reached the far shore that first night, it was the country of the Gerasenes.",
+       "say": "When the boat reached the far shore that night, it was the country of the Gerasenes.",
        "by": "narrator",
        "actors": [
         "jesus",
@@ -1509,7 +1747,21 @@
        "intensity": 2
       },
       {
-       "say": "A man came running out of the tombs, screaming.",
+       "say": "On the hillside nearby, a large herd of pigs was feeding.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Then a man came running out of the tombs, screaming.",
        "by": "narrator",
        "actors": [
         "legion"
@@ -1520,21 +1772,24 @@
        "intensity": 3,
        "action": {
         "legion": "scream"
-       }
+       },
+       "enter": [
+        "legion:run"
+       ]
       },
       {
-       "say": "He lived among the graves, and no chain could hold him; he cut himself with stones, night and day.",
+       "say": "He lived among the graves; no chain could hold him; he cut himself with stones, night and day.",
        "by": "narrator",
        "actors": [
         "legion"
        ],
        "emotion": {
-        "legion": "rage"
+        "legion": "despair"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
-       "say": "The disciples had just survived the storm on the sea, and now came a storm in a human being.",
+       "say": "The disciples had just survived a storm on the sea, and now came a storm in a human being.",
        "by": "narrator",
        "actors": [
         "peter"
@@ -1557,7 +1812,7 @@
        ],
        "emotion": {
         "jesus": "calm",
-        "legion": "rage"
+        "legion": "despair"
        },
        "intensity": 2,
        "action": {
@@ -1582,31 +1837,165 @@
        "verse": "Mark 5:9"
       },
       {
-       "say": "Jesus drove the spirits out of him, and they went into a great herd of pigs, which rushed down into the sea.",
+       "say": "Jesus commanded the spirits to leave him, and they begged to be sent into the pigs.",
        "by": "narrator",
+       "actors": [
+        "legion",
+        "jesus"
+       ],
+       "emotion": {
+        "legion": "despair",
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       }
+      },
+      {
+       "say": "The whole herd, about two thousand, rushed down the steep bank into the sea.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "exit": [
+        "p1:run",
+        "p2:run",
+        "p3:run"
+       ],
+       "verse": "Mark 5:13"
+      },
+      {
+       "say": "And the man fell silent.",
+       "by": "narrator",
+       "actors": [
+        "legion"
+       ],
+       "emotion": {
+        "legion": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "legion": "fall"
+       }
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "legion",
+       "x": 1000.0,
+       "art": "farmer",
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "jesus",
+       "x": 700.0
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1750.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "When the townspeople came out to see what had happened, they could hardly believe it.",
+       "by": "narrator",
+       "actors": [
+        "legion",
+        "jesus"
+       ],
+       "emotion": {
+        "legion": "serene",
+        "jesus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They found the man sitting there, clothed, and in his right mind.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "enter": [
+        "crowd:walk"
+       ]
+      },
+      {
+       "say": "And they were afraid; they begged Jesus to leave their country.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       },
+       "verse": "Mark 5:15"
+      },
+      {
+       "say": "Let me come with you.",
+       "by": "legion",
+       "to": "jesus",
+       "actors": [
+        "legion",
+        "jesus"
+       ],
+       "emotion": {
+        "legion": "hope",
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "legion": "stand"
+       }
+      },
+      {
+       "say": "Go home to your friends, and tell them how much the Lord has done for you.",
+       "by": "jesus",
+       "to": "legion",
        "actors": [
         "jesus",
         "legion"
        ],
        "emotion": {
-        "jesus": "determined",
-        "legion": "despair"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "When the townspeople came, they found the man sitting, clothed and in his right mind.",
-       "by": "narrator",
-       "actors": [
-        "legion"
-       ],
-       "emotion": {
-        "legion": "serene"
+        "jesus": "love",
+        "legion": "hope"
        },
        "intensity": 2,
        "action": {
-        "legion": "sit"
-       }
+        "jesus": "bless"
+       },
+       "delivery": "soft",
+       "verse": "Mark 5:19"
       },
       {
        "say": "The one who silenced the wind had silenced the chaos inside a man as well.",
@@ -1617,9 +2006,24 @@
        ],
        "emotion": {
         "legion": "love",
-        "jesus": "determined"
+        "jesus": "love"
        },
        "intensity": 2
+      },
+      {
+       "say": "So he went away through the Ten Cities telling everyone what Jesus had done for him, and all who heard were amazed.",
+       "by": "narrator",
+       "actors": [
+        "legion"
+       ],
+       "emotion": {
+        "legion": "joy"
+       },
+       "intensity": 3,
+       "exit": [
+        "legion:walk"
+       ],
+       "verse": "Mark 5:20"
       }
      ]
     }
@@ -1641,6 +2045,11 @@
        "x": 760.0
       },
       {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 7
+      },
+      {
        "who": "peter",
        "x": 1100.0,
        "flip": true
@@ -1649,11 +2058,6 @@
        "who": "andrew",
        "x": 1350.0,
        "flip": true
-      },
-      {
-       "who": "crowd",
-       "x": 1700.0,
-       "n": 7
       }
      ],
      "props": [
@@ -1682,9 +2086,12 @@
        ],
        "emotion": {
         "jesus": "love",
-        "crowd": "neutral"
+        "crowd": "fear"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       }
       },
       {
        "say": "It came at the end of one of the most famous days in the gospels.",
@@ -1693,9 +2100,9 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "A crowd of five thousand men, besides women and children, had followed Jesus to a lonely place.",
@@ -1707,24 +2114,30 @@
        ],
        "emotion": {
         "jesus": "love",
-        "peter": "fear",
-        "andrew": "fear"
+        "peter": "worried",
+        "andrew": "curious"
        },
        "intensity": 2
       },
       {
-       "say": "All the disciples could find was five loaves and two fish.",
-       "by": "narrator",
+       "say": "Five loaves, and two fish. That is all we have.",
+       "by": "andrew",
+       "to": "jesus",
        "actors": [
-        "andrew"
+        "andrew",
+        "jesus"
        ],
        "emotion": {
-        "andrew": "worried"
+        "andrew": "worried",
+        "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "andrew": "hold:bread"
+       }
       },
       {
-       "say": "Jesus blessed them, broke them, and everyone ate until they were full.",
+       "say": "Jesus took the bread, looked up to heaven, and blessed it.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -1734,7 +2147,40 @@
        },
        "intensity": 3,
        "action": {
-        "jesus": "bless"
+        "jesus": "hold:bread"
+       }
+      },
+      {
+       "say": "He broke the loaves and gave them to the disciples.",
+       "by": "narrator",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "give:bread"
+       }
+      },
+      {
+       "say": "And the disciples gave them to the crowd, and everyone ate until they were full.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "crowd"
+       ],
+       "emotion": {
+        "peter": "awe",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
        }
       },
       {
@@ -1748,7 +2194,7 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "carry"
+        "peter": "hold:basket"
        }
       },
       {
@@ -1761,21 +2207,29 @@
         "jesus": "calm"
        },
        "intensity": 2,
-       "verse": "Matthew 14:22"
+       "verse": "Matthew 14:22",
+       "offscreen": [
+        "boat"
+       ]
       },
       {
        "say": "He sent the crowds home.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "crowd"
        ],
        "emotion": {
-        "jesus": "calm"
+        "jesus": "calm",
+        "crowd": "joy"
        },
        "intensity": 2,
        "action": {
         "jesus": "wave"
-       }
+       },
+       "exit": [
+        "crowd:walk"
+       ]
       }
      ]
     },
@@ -1831,7 +2285,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "calm"
        },
        "intensity": 2
       },
@@ -1842,7 +2296,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "love"
        },
        "intensity": 2
       },
@@ -1853,9 +2307,15 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "calm"
+        "jesus": "worried"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       },
+       "offscreen": [
+        "boat"
+       ]
       }
      ]
     }
@@ -1955,12 +2415,14 @@
        "say": "They were exhausted, soaked, cold and alone.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "james"
        ],
        "emotion": {
-        "peter": "weary"
+        "peter": "weary",
+        "james": "despair"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "Then John saw something moving across the water toward them.",
@@ -1987,12 +2449,6 @@
      ],
      "cast": [
       {
-       "who": "jesus",
-       "x": 1700.0,
-       "y": 850.0,
-       "flip": true
-      },
-      {
        "who": "peter",
        "x": 500.0,
        "y": 800.0
@@ -2006,6 +2462,12 @@
        "who": "andrew",
        "x": 950.0,
        "y": 800.0
+      },
+      {
+       "who": "jesus",
+       "x": 1700.0,
+       "y": 850.0,
+       "flip": true
       }
      ],
      "props": [
@@ -2018,6 +2480,21 @@
      ],
      "lines": [
       {
+       "say": "Through the rain, out on the open water, there was a light shape where nothing should be.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "john",
+        "andrew"
+       ],
+       "emotion": {
+        "peter": "weary",
+        "john": "fear",
+        "andrew": "weary"
+       },
+       "intensity": 3
+      },
+      {
        "say": "It was a figure, walking on the sea.",
        "by": "narrator",
        "actors": [
@@ -2027,9 +2504,9 @@
         "jesus": "calm"
        },
        "intensity": 2,
-       "action": {
-        "jesus": "walk:1350"
-       },
+       "enter": [
+        "jesus:walk"
+       ],
        "verse": "Matthew 14:25"
       },
       {
@@ -2067,23 +2544,30 @@
        "say": "They cried out in fear, Matthew says.",
        "by": "narrator",
        "actors": [
-        "john"
+        "john",
+        "andrew"
        ],
        "emotion": {
-        "john": "fear"
+        "john": "fear",
+        "andrew": "fear"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "andrew": "cower"
+       }
       },
       {
        "say": "Fishermen told stories of spirits on the water at night, and of the sea as the home of chaos.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
-        "jesus": "calm"
+        "jesus": "calm",
+        "peter": "fear"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "Take heart; it is I. Do not be afraid.",
@@ -2107,10 +2591,12 @@
        "say": "In Greek, it is I is simply, I am.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "john"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "love",
+        "john": "curious"
        },
        "intensity": 2
       },
@@ -2122,6 +2608,19 @@
        ],
        "emotion": {
         "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mark, telling of the same night, adds that Jesus meant to pass by them, the way God once passed by Moses on the mountain to show his glory.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "john"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "john": "awe"
        },
        "intensity": 2
       }
@@ -2170,10 +2669,12 @@
        "say": "And then Peter did something none of the others dared to do.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "john"
        ],
        "emotion": {
-        "peter": "determined"
+        "peter": "determined",
+        "john": "awe"
        },
        "intensity": 2,
        "action": {
@@ -2202,21 +2703,23 @@
        "say": "It was a strange request, and a very Peter request.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "john"
        ],
        "emotion": {
-        "peter": "hope"
+        "peter": "hope",
+        "john": "shocked"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
-       "say": "He did not ask Jesus to calm the storm, or to climb in the boat.",
+       "say": "He did not ask Jesus to calm the storm, or to climb into the boat.",
        "by": "narrator",
        "actors": [
         "peter"
        ],
        "emotion": {
-        "peter": "hope"
+        "peter": "determined"
        },
        "intensity": 2
       },
@@ -2227,7 +2730,7 @@
         "peter"
        ],
        "emotion": {
-        "peter": "determined"
+        "peter": "hope"
        },
        "intensity": 2
       },
@@ -2241,7 +2744,7 @@
        ],
        "emotion": {
         "jesus": "happy",
-        "peter": "determined"
+        "peter": "hope"
        },
        "intensity": 2,
        "action": {
@@ -2307,16 +2810,21 @@
        "emotion": {
         "john": "shocked"
        },
-       "intensity": 3
+       "intensity": 3,
+       "action": {
+        "john": "point"
+       }
       },
       {
        "say": "Every eye in the boat was on him.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "john"
        ],
        "emotion": {
-        "peter": "joy"
+        "peter": "joy",
+        "john": "shocked"
        },
        "intensity": 3
       },
@@ -2342,7 +2850,7 @@
         "peter"
        ],
        "emotion": {
-        "peter": "fear"
+        "peter": "worried"
        },
        "intensity": 2
       },
@@ -2407,7 +2915,8 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach"
+        "jesus": "reach",
+        "peter": "stand"
        }
       },
       {
@@ -2441,10 +2950,12 @@
        "say": "It does not say, why did you get out of the boat.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "john"
        ],
        "emotion": {
-        "peter": "shame"
+        "peter": "shame",
+        "john": "awe"
        },
        "intensity": 2
       },
@@ -2459,7 +2970,10 @@
         "peter": "love",
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "peter": "embrace"
+       }
       }
      ]
     }
@@ -2514,11 +3028,15 @@
        "by": "narrator",
        "actors": [
         "jesus",
-        "peter"
+        "peter",
+        "john",
+        "andrew"
        ],
        "emotion": {
         "jesus": "serene",
-        "peter": "awe"
+        "peter": "awe",
+        "john": "awe",
+        "andrew": "fear"
        },
        "intensity": 2,
        "verse": "Matthew 14:32"
@@ -2566,7 +3084,7 @@
        ],
        "emotion": {
         "john": "awe",
-        "andrew": "awe"
+        "andrew": "love"
        },
        "intensity": 2
       },
@@ -2578,7 +3096,7 @@
         "peter"
        ],
        "emotion": {
-        "jesus": "serene",
+        "jesus": "love",
         "peter": "awe"
        },
        "intensity": 2
@@ -2592,7 +3110,10 @@
        "emotion": {
         "peter": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "peter": "kneel"
+       }
       }
      ]
     }
@@ -2635,14 +3156,29 @@
        "s": 4.0
       },
       {
+       "art": "net",
+       "x": 760.0,
+       "s": 0.9
+      },
+      {
+       "art": "fish",
+       "x": 760.0,
+       "s": 0.8
+      },
+      {
        "art": "fire",
        "x": 1850.0,
        "s": 0.8
+      },
+      {
+       "art": "bread",
+       "x": 1780.0,
+       "s": 0.6
       }
      ],
      "lines": [
       {
-       "say": "Years later, the lake saw Peter step into the water one more time.",
+       "say": "Years later, the lake saw Peter go into the water one more time.",
        "by": "narrator",
        "actors": [
         "peter",
@@ -2661,7 +3197,7 @@
         "peter"
        ],
        "emotion": {
-        "peter": "grief"
+        "peter": "shame"
        },
        "intensity": 2
       },
@@ -2676,11 +3212,11 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "work"
+        "peter": "hold:net"
        }
       },
       {
-       "say": "At dawn, a figure on the shore called out to cast the net on the right side of the boat.",
+       "say": "At dawn, a figure on the shore called out to them to cast the net on the right side of the boat.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -2691,21 +3227,29 @@
        "intensity": 2,
        "action": {
         "jesus": "wave"
-       }
+       },
+       "enter": [
+        "jesus:walk"
+       ]
       },
       {
-       "say": "The net filled so full they could not haul it in, and John knew at once.",
+       "say": "The net filled with fish, so full they could not haul it in, and John knew at once.",
        "by": "narrator",
        "actors": [
-        "john"
+        "john",
+        "peter"
        ],
        "emotion": {
-        "john": "awe"
+        "john": "awe",
+        "peter": "weary"
        },
        "intensity": 2,
        "action": {
-        "john": "point"
-       }
+        "peter": "drop:net"
+       },
+       "enter": [
+        "fish"
+       ]
       },
       {
        "say": "It is the Lord!",
@@ -2738,7 +3282,7 @@
        }
       },
       {
-       "say": "The same man who had once sunk among the waves now plunged in on purpose, to get to Jesus a little sooner.",
+       "say": "The same man who had once sunk among the waves now plunged in on purpose, to reach Jesus a little sooner.",
        "by": "narrator",
        "actors": [
         "peter",
@@ -2746,12 +3290,27 @@
        ],
        "emotion": {
         "peter": "joy",
-        "jesus": "calm"
+        "jesus": "joy"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
-       "say": "Over a charcoal fire, Jesus cooked them breakfast of bread and fish.",
+       "say": "John remembered the count years later: a hundred and fifty-three large fish, and still the net was not torn.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "hold:fish"
+       },
+       "verse": "John 21:11"
+      },
+      {
+       "say": "Over a charcoal fire, Jesus had cooked them breakfast of bread and fish.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -2759,21 +3318,82 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "hold:bread"
+       }
       },
       {
-       "say": "Three times he asked Peter, do you love me, once for every denial.",
-       "by": "narrator",
+       "say": "Simon, son of John, do you love me?",
+       "by": "jesus",
+       "to": "peter",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "love",
+        "peter": "joy"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 21:15"
+      },
+      {
+       "say": "Three times he asked, once for every denial.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "shame"
        },
        "intensity": 2
       },
       {
-       "say": "And three times, Peter said yes.",
+       "say": "Lord, you know everything. You know that I love you.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "grief",
+        "jesus": "love"
+       },
+       "intensity": 3,
+       "action": {
+        "peter": "kneel"
+       },
+       "delivery": "soft",
+       "verse": "John 21:17"
+      },
+      {
+       "say": "Feed my sheep.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       },
+       "delivery": "soft",
+       "offscreen": [
+        "sheep"
+       ]
+      },
+      {
+       "say": "The fisherman had been made a shepherd.",
        "by": "narrator",
        "actors": [
         "peter"
@@ -2797,25 +3417,24 @@
      "fx": [],
      "cast": [
       {
-       "who": "peter",
-       "x": 760.0
+       "who": "moshe",
+       "x": 600.0
       },
       {
-       "who": "john",
-       "x": 1150.0,
-       "flip": true
+       "who": "yuval",
+       "x": 300.0
       }
      ],
      "props": [
       {
        "art": "boat",
-       "x": 1000.0,
+       "x": 1100.0,
        "y": 880.0,
        "s": 2.6
       },
       {
        "art": "basket",
-       "x": 400.0
+       "x": 1500.0
       }
      ],
      "lines": [
@@ -2823,59 +3442,107 @@
        "say": "In 1986, a long drought lowered the Sea of Galilee to one of its lowest levels in memory.",
        "by": "narrator",
        "actors": [
-        "peter",
-        "john"
+        "moshe"
        ],
        "emotion": {
-        "peter": "calm",
-        "john": "curious"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Two brothers from a kibbutz on the shore, both fishermen, were walking the exposed mud when they noticed the outline of a boat.",
-       "by": "narrator",
-       "actors": [
-        "john"
-       ],
-       "emotion": {
-        "john": "curious"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Archaeologists dated it to roughly the first century, the time of Jesus.",
-       "by": "narrator",
-       "actors": [
-        "peter"
-       ],
-       "emotion": {
-        "peter": "awe"
+        "moshe": "calm"
        },
        "intensity": 2,
+       "action": {
+        "moshe": "walk:900"
+       }
+      },
+      {
+       "say": "Two brothers from Kibbutz Ginosar, Moshe and Yuval Lufan, were walking the exposed mud when they noticed the outline of a boat.",
+       "by": "narrator",
+       "actors": [
+        "moshe",
+        "yuval"
+       ],
+       "emotion": {
+        "moshe": "calm",
+        "yuval": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They brushed the mud away and found old wooden planks and iron nails.",
+       "by": "narrator",
+       "actors": [
+        "moshe"
+       ],
+       "emotion": {
+        "moshe": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "moshe": "kneel"
+       }
+      },
+      {
+       "say": "Archaeologists came, and dated it to roughly the first century, the time of Jesus.",
+       "by": "narrator",
+       "actors": [
+        "yuval"
+       ],
+       "emotion": {
+        "yuval": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "yuval": "walk:700"
+       },
        "offscreen": [
         "jesus"
        ]
       },
       {
-       "say": "It was about twenty-seven feet long and seven feet wide, built of planks patched again and again.",
+       "say": "It was about eight metres long and more than two wide, built of planks patched again and again.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "moshe"
        ],
        "emotion": {
-        "peter": "awe"
+        "moshe": "awe"
        },
        "intensity": 2
+      },
+      {
+       "say": "The waterlogged wood was as soft as wet cardboard, so the team wrapped it in a cocoon of foam and floated it out.",
+       "by": "narrator",
+       "actors": [
+        "yuval"
+       ],
+       "emotion": {
+        "yuval": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "yuval": "point"
+       }
+      },
+      {
+       "say": "Then it soaked for years in a chemical bath to keep it from crumbling.",
+       "by": "narrator",
+       "actors": [
+        "moshe"
+       ],
+       "emotion": {
+        "moshe": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "moshe": "stand"
+       }
       },
       {
        "say": "It had room for a crew of four or five, with space for passengers, perhaps a dozen or more people in all.",
        "by": "narrator",
        "actors": [
-        "john"
+        "yuval"
        ],
        "emotion": {
-        "john": "curious"
+        "yuval": "happy"
        },
        "intensity": 2
       },
@@ -2883,10 +3550,10 @@
        "say": "No one can say who owned it, and it is certainly not the boat of these stories.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "moshe"
        ],
        "emotion": {
-        "peter": "awe"
+        "moshe": "serene"
        },
        "intensity": 2
       },
@@ -2894,10 +3561,25 @@
        "say": "But it shows us exactly the kind of craft the disciples knew.",
        "by": "narrator",
        "actors": [
-        "john"
+        "yuval",
+        "moshe"
        ],
        "emotion": {
-        "john": "awe"
+        "yuval": "awe",
+        "moshe": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Today it rests in a museum at Ginosar, a few steps from the shore where it was found.",
+       "by": "narrator",
+       "actors": [
+        "moshe",
+        "yuval"
+       ],
+       "emotion": {
+        "moshe": "happy",
+        "yuval": "awe"
        },
        "intensity": 2
       },
@@ -2905,10 +3587,26 @@
        "say": "Low in the water, open to the sky, with no deck to shelter under and no way to outrun a storm.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "moshe"
        ],
        "emotion": {
-        "peter": "awe"
+        "moshe": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "moshe": "look"
+       }
+      },
+      {
+       "say": "When a storm came down off the hills, a boat like this was at the mercy of the waves, and of whoever was in it.",
+       "by": "narrator",
+       "actors": [
+        "moshe",
+        "yuval"
+       ],
+       "emotion": {
+        "moshe": "happy",
+        "yuval": "calm"
        },
        "intensity": 2
       }
@@ -2932,6 +3630,12 @@
        "x": 1500.0,
        "y": 870.0,
        "s": 2.4
+      },
+      {
+       "art": "scroll",
+       "x": 1200.0,
+       "id": "letter",
+       "s": 0.6
       }
      ],
      "lines": [
@@ -2953,7 +3657,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "calm"
        },
        "intensity": 2
       },
@@ -2964,9 +3668,12 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
       },
       {
        "say": "In both, he comes, and in both, the first word he speaks to them is about fear.",
@@ -2986,7 +3693,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "calm"
        },
        "intensity": 2
       },
@@ -2999,7 +3706,10 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       }
       },
       {
        "say": "The early church loved these stories, because the church itself felt like a small boat on a hostile sea.",
@@ -3021,7 +3731,10 @@
        "emotion": {
         "jesus": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       }
       },
       {
        "say": "Persecuted and storm-tossed, they remembered the sleeping figure in the stern, and the hand that caught Peter.",
@@ -3030,7 +3743,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "calm"
+        "jesus": "sad"
        },
        "intensity": 2,
        "offscreen": [
@@ -3055,7 +3768,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "hope"
+        "jesus": "calm"
        },
        "intensity": 2
       },
@@ -3077,18 +3790,18 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "love"
        },
        "intensity": 2
       },
       {
-       "say": "They panicked in the first storm, cried ghost in the second, and Peter sank halfway to his goal.",
+       "say": "Do you not care, Peter's friends had shouted in the storm.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "calm"
        },
        "intensity": 2,
        "offscreen": [
@@ -3096,7 +3809,7 @@
        ]
       },
       {
-       "say": "Yet each time, fear was met by a hand that reached out, and a voice that said, it is I.",
+       "say": "Decades later, a letter written in Peter's name told frightened Christians: cast all your anxiety on him, because he cares for you.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -3104,27 +3817,47 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "enter": [
+        "letter"
+       ],
+       "offscreen": [
+        "peter"
+       ]
       },
       {
-       "say": "The fishermen who once shook their sleeping teacher awake would one day carry his message across the Roman world, by sea.",
+       "say": "The man who once accused Jesus of not caring had spent the rest of his life learning that he did.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "serene"
        },
        "intensity": 2
       },
       {
-       "say": "Peace, be still, he said, and there was a great calm.",
+       "say": "But they learned where to look when the wind rose, and whose name to call.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Peace, he says to the sea. Be still.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
        },
        "intensity": 2,
        "action": {

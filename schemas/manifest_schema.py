@@ -52,7 +52,8 @@ class CharacterBeat(BaseModel):
     mouth: Literal["A", "B", "C", "D", "E", "F", "G", "H", "S", "X"] | None = None  # lip shape from this frame on
     pose: dict[Joint, float] | None = None
     transform: Transform | None = None
-    gait: Literal["walk", "run"] | None = None  # with a transform x: legs cycle while the move is under way
+    gait: Literal["walk", "run", "fly", "ride", "lift"] | None = None  # with a transform x: legs cycle (a prop trots) while it moves
+    flip: bool | None = None  # face left (true) / right (false) from this frame on
 
 
 class Character(BaseModel):
@@ -80,7 +81,7 @@ class Prop(BaseModel):
     flip: bool = False
     z: float | None = None
     beats: list[CharacterBeat] = Field(default_factory=list)  # transform beats (pose/expression ignored)
-    idle: Literal["flicker", "sway", "bob"] | None = None
+    idle: Literal["flicker", "sway", "bob", "graze"] | None = None
 
 
 class KineticText(BaseModel):
@@ -89,8 +90,8 @@ class KineticText(BaseModel):
     y: float
     enter_frame: int
     exit_frame: int | None = None
-    style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus"] = "title"
-    speaker: str | None = None  # balloon / sfx: the character id it belongs to (follows them on screen)
+    style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus", "label"] = "title"
+    speaker: str | None = None  # balloon / sfx / label: the character id it belongs to (follows them on screen)
     kind: Literal["speech", "shout", "whisper", "thought"] | None = None  # balloon shape
     fill: str | None = None  # balloon colours
     border: str | None = None

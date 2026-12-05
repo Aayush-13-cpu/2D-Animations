@@ -1,0 +1,3031 @@
+{
+ "format": "gospel/1",
+ "id": "the-parables-of-the-kingdom",
+ "title": "The Parables of the Kingdom",
+ "channel": "jesus",
+ "order": 9,
+ "logline": "From a fishing boat on the Sea of Galilee, Jesus tells the crowd on the shore seven short stories about seeds, weeds, yeast, buried treasure, a priceless pearl and a fishing net, and hides in them the secret of the kingdom of heaven.",
+ "style": "classical cel animation",
+ "characters": {
+  "jesus": {
+   "name": "Jesus",
+   "art": "jesus",
+   "role": "The storyteller in the boat",
+   "description": "Jesus of Nazareth in the middle of his Galilean ministry, facing growing opposition, now teaching mostly in parables.",
+   "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
+   "personality": "Patient, playful, provocative; leaves his listeners to work things out.",
+   "acting": "Sits in the boat to teach, points to the fields on the hillside, opens his hands, smiles at puzzled faces.",
+   "aliases": [
+    "the teacher",
+    "the rabbi"
+   ],
+   "default_emotion": "calm",
+   "scripture": "Matthew 13:1-52; Mark 4:1-34",
+   "era": "Sea of Galilee, c. AD 29"
+  },
+  "peter": {
+   "name": "Peter",
+   "art": "peter",
+   "role": "The disciple who asks what it means",
+   "description": "Simon Peter, the Galilean fisherman, who often has to ask for the explanation afterwards.",
+   "look": "Rust fisherman's tunic, rope belt, curly greying brown hair and beard.",
+   "personality": "Practical, honest about being confused.",
+   "acting": "Holds the boat steady, scratches his head, asks questions.",
+   "aliases": [
+    "Simon Peter",
+    "the disciples"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "scripture": "Matthew 13:10, 36",
+   "era": "Sea of Galilee, c. AD 29"
+  },
+  "sower": {
+   "name": "Sower",
+   "art": "farmer",
+   "role": "The farmer who sows",
+   "description": "A Galilean peasant farmer sowing by hand, scattering seed broadcast before ploughing it in, as farmers did.",
+   "look": "Green work tunic, wide straw hat, a seed bag at his hip.",
+   "personality": "Generous, unhurried, hopeful.",
+   "acting": "Strides, swings his arm wide, scatters seed in arcs, later harvests with joy.",
+   "aliases": [
+    "the sower",
+    "the farmer"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "scripture": "Matthew 13:3-9",
+   "era": "Galilee, c. AD 29"
+  },
+  "enemy": {
+   "name": "Enemy",
+   "art": "robber",
+   "role": "The enemy who sows weeds",
+   "description": "A spiteful neighbour who creeps into a field at night to ruin it.",
+   "look": "Dark cloak and hood, a sly grin.",
+   "personality": "Sneaky, malicious.",
+   "acting": "Creeps on tiptoe, scatters seed furtively, glances back, slinks away.",
+   "aliases": [
+    "the enemy",
+    "his enemy"
+   ],
+   "default_emotion": "cunning",
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "scripture": "Matthew 13:25",
+   "era": "Galilee, c. AD 29"
+  },
+  "servant": {
+   "name": "Servant",
+   "art": "servant",
+   "role": "The farm servant",
+   "description": "A worker on the farm who finds the field full of weeds.",
+   "look": "Plain servant's tunic, short hair.",
+   "personality": "Loyal, alarmed, eager to fix things.",
+   "acting": "Points, runs, reaches to pull the weeds, stops when told.",
+   "aliases": [
+    "the servants"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "scripture": "Matthew 13:27-30",
+   "era": "Galilee, c. AD 29"
+  },
+  "baker": {
+   "name": "Woman",
+   "art": "townswoman",
+   "role": "The woman with the yeast",
+   "description": "A village woman baking for her household, working yeast into a great mass of flour.",
+   "look": "Simple village dress and head covering, flour on her hands.",
+   "personality": "Brisk, skilled, cheerful.",
+   "acting": "Kneads, folds, covers the bowl, waits, beams at the risen dough.",
+   "aliases": [
+    "the woman",
+    "the baker"
+   ],
+   "default_emotion": "happy",
+   "voice": "bf_emma",
+   "speed": 0.97,
+   "scripture": "Matthew 13:33",
+   "era": "Galilee, c. AD 29"
+  },
+  "labourer": {
+   "name": "Labourer",
+   "art": "man_ragged",
+   "role": "The man who finds treasure",
+   "description": "A hired labourer digging in someone else's field who strikes something hard.",
+   "look": "Patched, worn tunic, dusty from the field.",
+   "personality": "Poor, startled, then giddy with joy.",
+   "acting": "Digs, stops, kneels, brushes away earth, looks around, laughs, runs.",
+   "aliases": [
+    "the man",
+    "the ploughman"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "scripture": "Matthew 13:44",
+   "era": "Galilee, c. AD 29"
+  },
+  "merchant": {
+   "name": "Merchant",
+   "art": "householder",
+   "role": "The pearl merchant",
+   "description": "A wealthy travelling merchant who deals in fine pearls, a connoisseur.",
+   "look": "Wine-dark robe, gold sash, white turban banded in gold, full dark beard.",
+   "personality": "Discerning, calm, then utterly decisive.",
+   "acting": "Examines through narrowed eyes, gasps, sells everything, holds the pearl up to the light.",
+   "aliases": [
+    "the merchant"
+   ],
+   "default_emotion": "determined",
+   "voice": "bm_lewis",
+   "speed": 0.95,
+   "scripture": "Matthew 13:45-46",
+   "era": "Galilee, c. AD 29"
+  }
+ },
+ "chapters": [
+  {
+   "title": "By the Sea",
+   "ref": "Matthew 13:1-3",
+   "scenes": [
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": -170.0
+      },
+      {
+       "who": "peter",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "boat",
+       "x": 700.0,
+       "y": 880.0,
+       "s": 1.4
+      },
+      {
+       "art": "rock",
+       "x": 250.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "That same day Jesus went out of the house in Capernaum and sat beside the sea.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "move": {
+        "jesus": "walk:650",
+        "peter": "walk:450"
+       },
+       "verse": "Matthew 13:1"
+      },
+      {
+       "say": "It had been a hard week; the Pharisees were now saying openly that he cast out demons by the prince of demons.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "His own family had come from Nazareth to take him home, saying he was out of his mind.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Great crowds gathered around him, pressing in from every side, until there was no room to stand on the shore.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       }
+      },
+      {
+       "say": "Peter knew the problem; he had seen people pushed into the water before.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Push the boat out a little way.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       }
+      },
+      {
+       "say": "So Jesus got into a boat and sat down in it, and the whole crowd stood on the beach.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "walk:720"
+       },
+       "verse": "Matthew 13:2"
+      },
+      {
+       "say": "The little cove made a natural theatre; the water carried his voice to thousands on the slope.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "sit"
+       }
+      },
+      {
+       "say": "Visitors to the lake still test it: a voice from a boat in the bay at Capernaum can be heard far up the hillside.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "listen"
+       }
+      },
+      {
+       "say": "And he told them many things in parables.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "Matthew 13:3"
+      },
+      {
+       "say": "Until now he had preached plainly; from this day, Matthew says, he said nothing to the crowds without a parable.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "A parable is a short story laid beside something else to make you see it differently.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus' parables are full of farmers, fishermen, housewives and labourers; nobody in them is a king of heaven, but every one is about the kingdom of heaven.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They sound simple, but there is almost always a surprise in them, something that does not happen in real life.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "And they stick: people who forget every sermon they have ever heard remember a story about a lost coin or a mustard seed.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "laugh"
+       },
+       "offscreen": [
+        "coin"
+       ]
+      },
+      {
+       "say": "He looked up at the fields on the hillside behind the crowd, where a farmer was walking.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Sower",
+   "ref": "Matthew 13:3-9",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "sower",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "seed",
+       "x": 820.0,
+       "s": 2.4
+      },
+      {
+       "art": "birds",
+       "x": 860.0,
+       "y": 790.0,
+       "s": 0.9
+      },
+      {
+       "art": "stones",
+       "x": 1150.0,
+       "s": 0.9
+      },
+      {
+       "art": "thorns",
+       "x": 1400.0,
+       "s": 0.9
+      },
+      {
+       "art": "plant",
+       "x": 1750.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "A sower went out to sow.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "happy"
+       },
+       "intensity": 2,
+       "move": {
+        "sower": "walk:450"
+       },
+       "verse": "Matthew 13:3"
+      },
+      {
+       "say": "He walked the field with a bag of seed at his hip, flinging it out in wide arcs, the way every farmer in Galilee did.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "sweep"
+       }
+      },
+      {
+       "say": "In Galilee they sowed first and ploughed afterwards, so seed landed everywhere: on the path, on the rocks, among the old roots.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He did not stop to check where each handful would fall; he simply sowed.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "sweep"
+       }
+      },
+      {
+       "say": "And as he sowed, some seeds fell along the path.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "walk:600"
+       },
+       "enter": [
+        "seed"
+       ],
+       "verse": "Matthew 13:4"
+      },
+      {
+       "say": "And the birds came and devoured them.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "surprise"
+       },
+       "intensity": 1,
+       "action": {
+        "sower": "look"
+       },
+       "enter": [
+        "birds:fly"
+       ]
+      },
+      {
+       "say": "He waved his arms at them, and they flapped up and settled again a few steps away.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "wave"
+       }
+      },
+      {
+       "say": "Other seeds fell on rocky ground, where they did not have much soil.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "walk:1000"
+       },
+       "enter": [
+        "stones"
+       ],
+       "verse": "Matthew 13:5"
+      },
+      {
+       "say": "Immediately they sprang up, since they had no depth of soil.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Galilee's hills are limestone with a thin skin of earth; a hand's depth down, the plough hits rock.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "kneel"
+       }
+      },
+      {
+       "say": "But when the sun rose they were scorched, and since they had no root, they withered away.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "shake"
+       },
+       "verse": "Matthew 13:6"
+      },
+      {
+       "say": "Other seeds fell among thorns, and the thorns grew up and choked them.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "walk:1300"
+       },
+       "enter": [
+        "thorns"
+       ],
+       "verse": "Matthew 13:7"
+      },
+      {
+       "say": "Other seeds fell on good soil and produced grain.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "walk:1600"
+       },
+       "enter": [
+        "plant"
+       ],
+       "verse": "Matthew 13:8"
+      },
+      {
+       "say": "Some a hundredfold, some sixty, some thirty.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sower": "raise"
+       }
+      },
+      {
+       "say": "That is the surprise: a good harvest in Galilee was perhaps seven or ten times what was sown; a hundredfold was a miracle.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At harvest the farmer swung his sickle through grain so thick it bent to the ground.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sower": "work"
+       }
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 720.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      }
+     ],
+     "props": [
+      {
+       "art": "boat",
+       "x": 700.0,
+       "y": 880.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "He who has ears, let him hear.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 13:9"
+      },
+      {
+       "say": "The crowd waited for the point; Jesus just sat there, smiling, and let them think.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Why do you speak to them in parables?",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "curious",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       },
+       "verse": "Matthew 13:10"
+      },
+      {
+       "say": "To you it has been given to know the secrets of the kingdom of heaven, but to them it has not been given.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "verse": "Matthew 13:11"
+      },
+      {
+       "say": "The parables, he said, were for people who had stopped listening: they would hear, and not understand, as Isaiah had said long ago.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Peter had to admit he had not understood either.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "But blessed are your eyes, for they see, and your ears, for they hear.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "Matthew 13:16"
+      },
+      {
+       "say": "Many prophets and righteous people longed to see what you see, and did not see it.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Hear then the parable of the sower.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "Matthew 13:18"
+      },
+      {
+       "say": "When anyone hears the word of the kingdom and does not understand it, the evil one comes and snatches away what has been sown. This is what was sown along the path.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 13:19"
+      },
+      {
+       "say": "The rocky ground is the one who hears the word and receives it with joy, but has no root; when trouble comes, he falls away.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "worried",
+        "peter": "shame"
+       },
+       "intensity": 2,
+       "verse": "Matthew 13:20"
+      },
+      {
+       "say": "The thorns are the one who hears, but the cares of the world and the deceitfulness of riches choke the word.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "shame"
+       },
+       "intensity": 2,
+       "verse": "Matthew 13:22"
+      },
+      {
+       "say": "And the good soil is the one who hears the word and understands it. He bears fruit, a hundredfold, sixty, or thirty.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "peter": "shame"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "Matthew 13:23"
+      },
+      {
+       "say": "So the story was not really about the sower, but about the soil.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "nod"
+       },
+       "offscreen": [
+        "sower"
+       ]
+      },
+      {
+       "say": "Peter wondered which kind of ground he was: hard path, shallow rock, or thorns.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Over the years ahead, he would be all four.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And not about the soil either, in the end, but about the harvest: the farmer wastes seed everywhere, and still the harvest comes.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "sower"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Weeds Among the Wheat",
+   "ref": "Matthew 13:24-30",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "enemy",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "plant",
+       "x": 600.0,
+       "s": 0.9
+      },
+      {
+       "art": "plant",
+       "x": 900.0,
+       "s": 0.9
+      },
+      {
+       "art": "plant",
+       "x": 1200.0,
+       "s": 0.9
+      },
+      {
+       "art": "seed",
+       "x": 1050.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "The kingdom of heaven may be compared to a man who sowed good seed in his field.",
+       "by": "narrator",
+       "actors": [
+        "enemy"
+       ],
+       "emotion": {
+        "enemy": "cunning"
+       },
+       "intensity": 2,
+       "move": {
+        "enemy": "walk:700"
+       },
+       "verse": "Matthew 13:24"
+      },
+      {
+       "say": "But while his men were sleeping, his enemy came.",
+       "by": "narrator",
+       "actors": [
+        "enemy"
+       ],
+       "emotion": {
+        "enemy": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "enemy": "look"
+       },
+       "verse": "Matthew 13:25"
+      },
+      {
+       "say": "He crept along the furrows on tiptoe, his bag of weed seed held close.",
+       "by": "narrator",
+       "actors": [
+        "enemy"
+       ],
+       "emotion": {
+        "enemy": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "enemy": "walk:1000"
+       }
+      },
+      {
+       "say": "Roman law actually had a penalty for this: sowing darnel in an enemy's field was a known way to ruin a man.",
+       "by": "narrator",
+       "actors": [
+        "enemy"
+       ],
+       "emotion": {
+        "enemy": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "enemy": "look"
+       }
+      },
+      {
+       "say": "And he sowed weeds among the wheat, and went away.",
+       "by": "narrator",
+       "actors": [
+        "enemy"
+       ],
+       "emotion": {
+        "enemy": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "enemy": "sweep"
+       },
+       "enter": [
+        "seed"
+       ]
+      },
+      {
+       "say": "Then he slipped off into the dark before anyone woke.",
+       "by": "narrator",
+       "actors": [
+        "enemy"
+       ],
+       "emotion": {
+        "enemy": "menace"
+       },
+       "intensity": 2,
+       "exit": [
+        "enemy:run"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "servant",
+       "x": -170.0
+      },
+      {
+       "who": "sower",
+       "x": 1500.0
+      }
+     ],
+     "props": [
+      {
+       "art": "plant",
+       "x": 600.0,
+       "s": 0.9
+      },
+      {
+       "art": "plant",
+       "x": 900.0,
+       "s": 0.9
+      },
+      {
+       "art": "plant",
+       "x": 1200.0,
+       "s": 0.9
+      },
+      {
+       "art": "thorns",
+       "x": 750.0,
+       "s": 0.7
+      },
+      {
+       "art": "thorns",
+       "x": 1050.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "When the plants came up and bore grain, the weeds appeared also.",
+       "by": "narrator",
+       "actors": [
+        "servant"
+       ],
+       "emotion": {
+        "servant": "shocked"
+       },
+       "intensity": 3,
+       "move": {
+        "servant": "run:900"
+       },
+       "verse": "Matthew 13:26"
+      },
+      {
+       "say": "The weed was probably darnel, which looks almost exactly like wheat until the ears form.",
+       "by": "narrator",
+       "actors": [
+        "servant"
+       ],
+       "emotion": {
+        "servant": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "servant": "point"
+       }
+      },
+      {
+       "say": "Master, did you not sow good seed in your field? How then does it have weeds?",
+       "by": "servant",
+       "to": "sower",
+       "actors": [
+        "servant",
+        "sower"
+       ],
+       "emotion": {
+        "servant": "worried",
+        "sower": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "servant": "reach"
+       },
+       "verse": "Matthew 13:27"
+      },
+      {
+       "say": "An enemy has done this.",
+       "by": "sower",
+       "to": "servant",
+       "actors": [
+        "sower",
+        "servant"
+       ],
+       "emotion": {
+        "sower": "calm",
+        "servant": "worried"
+       },
+       "intensity": 2,
+       "verse": "Matthew 13:28"
+      },
+      {
+       "say": "Then do you want us to go and gather them?",
+       "by": "servant",
+       "to": "sower",
+       "actors": [
+        "servant",
+        "sower"
+       ],
+       "emotion": {
+        "servant": "determined",
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "servant": "point"
+       }
+      },
+      {
+       "say": "No, lest in gathering the weeds you root up the wheat along with them.",
+       "by": "sower",
+       "to": "servant",
+       "actors": [
+        "sower",
+        "servant"
+       ],
+       "emotion": {
+        "sower": "calm",
+        "servant": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "shake"
+       },
+       "verse": "Matthew 13:29"
+      },
+      {
+       "say": "Let both grow together until the harvest. Then I will tell the reapers: gather the weeds first, and bind them to be burned, but gather the wheat into my barn.",
+       "by": "sower",
+       "to": "servant",
+       "actors": [
+        "sower",
+        "servant"
+       ],
+       "emotion": {
+        "sower": "serene",
+        "servant": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "raise"
+       },
+       "verse": "Matthew 13:30",
+       "offscreen": [
+        "fire"
+       ]
+      },
+      {
+       "say": "It is a strange command; any farmer would weed his field.",
+       "by": "narrator",
+       "actors": [
+        "servant"
+       ],
+       "emotion": {
+        "servant": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But the roots of darnel twist around the roots of wheat; pull one, and you tear up the other.",
+       "by": "narrator",
+       "actors": [
+        "servant"
+       ],
+       "emotion": {
+        "servant": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "servant": "look"
+       }
+      },
+      {
+       "say": "But this owner is patient: he would rather leave the weeds than lose a single stalk of wheat.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus later explained: the field is the world, the good seed the children of the kingdom, and the harvest the end of the age.",
+       "by": "narrator",
+       "actors": [
+        "servant"
+       ],
+       "emotion": {
+        "servant": "awe"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "It is for God, not for us, to sort the wheat from the weeds; and he will not do it before the time.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It is a hard parable for anyone who wants a pure church or a pure world now.",
+       "by": "narrator",
+       "actors": [
+        "servant"
+       ],
+       "emotion": {
+        "servant": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But it is also full of mercy: there is still time, and a weed in this story can only be judged at the very end.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Seed Growing Secretly",
+   "ref": "Mark 4:26-29",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "sower",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "seed",
+       "x": 1000.0,
+       "s": 1.5
+      },
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Mark records one parable that no other gospel has.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "sleep"
+       },
+       "verse": "Mark 4:26"
+      },
+      {
+       "say": "The kingdom of God is as if a man should scatter seed on the ground, and sleep and rise night and day.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "serene"
+       },
+       "intensity": 2,
+       "enter": [
+        "seed"
+       ]
+      },
+      {
+       "say": "He sleeps; he gets up; he goes about his work; and while he is not looking, the seed sprouts and grows.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "sleep"
+       }
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "sower",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "plant",
+       "x": 1000.0,
+       "s": 0.6
+      },
+      {
+       "art": "plant",
+       "x": 1250.0,
+       "s": 0.9
+      },
+      {
+       "art": "plant",
+       "x": 1500.0,
+       "s": 1.2
+      },
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "And he knows not how.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "sower": "stand"
+       },
+       "verse": "Mark 4:27"
+      },
+      {
+       "say": "The earth produces by itself: first the blade, then the ear, then the full grain in the ear.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "look"
+       },
+       "enter": [
+        "plant"
+       ]
+      },
+      {
+       "say": "Two thousand years of farming later, we know a great deal more about seeds, and still no farmer makes one grow.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "shake"
+       }
+      },
+      {
+       "say": "But when the grain is ripe, at once he puts in the sickle, because the harvest has come.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sower": "work"
+       },
+       "verse": "Mark 4:29"
+      },
+      {
+       "say": "For the disciples, about to be sent out to preach, it was a comfort: the growing is not your job.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "peter"
+       ]
+      },
+      {
+       "say": "Sow the seed, and go to sleep; God is awake.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Mustard Seed",
+   "ref": "Matthew 13:31-32",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "sower",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "seed",
+       "x": 800.0,
+       "s": 1.8
+      },
+      {
+       "art": "tree",
+       "x": 1100.0,
+       "s": 0.4
+      },
+      {
+       "art": "birds",
+       "x": 1100.0,
+       "y": 520.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "The kingdom of heaven is like a grain of mustard seed, which a man took and sowed in his field.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "happy"
+       },
+       "intensity": 2,
+       "move": {
+        "sower": "walk:700"
+       },
+       "verse": "Matthew 13:31"
+      },
+      {
+       "say": "It was the smallest seed a Galilean farmer knew, hardly bigger than a grain of sand.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "kneel"
+       },
+       "enter": [
+        "seed"
+       ]
+      },
+      {
+       "say": "It is the smallest of all seeds, but when it has grown it is larger than all the garden plants.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "verse": "Matthew 13:32"
+      },
+      {
+       "say": "And it becomes a tree, so that the birds of the air come and make nests in its branches.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "awe"
+       },
+       "intensity": 3,
+       "action": {
+        "sower": "stand"
+       },
+       "enter": [
+        "tree"
+       ]
+      },
+      {
+       "say": "Mustard by the lake can grow taller than a man in a single season.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sower": "raise"
+       },
+       "enter": [
+        "birds:fly"
+       ]
+      },
+      {
+       "say": "But no one planted mustard in a field on purpose: it spread like a weed and took over.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jewish law even forbade sowing it in a vegetable garden, because once it was in, you could never get it out.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And a tree for the birds of the air was what the prophets called a great empire, sheltering the nations.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus chose the humblest, most annoying plant in Galilee to make the point.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "amused"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "The kingdom, Jesus says, starts as small and unimpressive as a fisherman, a tax collector and a teacher from Nazareth, and ends up sheltering the world.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "happy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yeast in the Dough",
+   "ref": "Matthew 13:33",
+   "scenes": [
+    {
+     "place": "room",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "baker",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 900.0
+      },
+      {
+       "art": "bread",
+       "x": 880.0,
+       "y": 700.0,
+       "s": 1.3
+      },
+      {
+       "art": "jar",
+       "x": 1150.0,
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 600.0,
+       "y": 620.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The kingdom of heaven is like leaven that a woman took and hid in three measures of flour, till it was all leavened.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "happy"
+       },
+       "intensity": 2,
+       "move": {
+        "baker": "walk:850"
+       },
+       "verse": "Matthew 13:33"
+      },
+      {
+       "say": "Leaven was a lump of old fermented dough, saved from the last baking.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "baker": "work"
+       }
+      },
+      {
+       "say": "She worked it into the flour, folding and pressing until it disappeared completely.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "baker": "work"
+       }
+      },
+      {
+       "say": "Three measures of flour was about forty litres: enough bread to feed a hundred people.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "There is a surprise hidden in this one too: in the scriptures, leaven almost always stands for corruption.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "baker": "look"
+       }
+      },
+      {
+       "say": "At Passover every crumb of it had to be swept out of the house; and Jesus makes it a picture of the kingdom.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "baker": "laugh"
+       },
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "It was a feast-sized baking, the kind Sarah made for the three strangers who visited Abraham. o=table",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "baker": "look"
+       }
+      },
+      {
+       "say": "Then she covered it, and waited.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "baker": "sit"
+       }
+      },
+      {
+       "say": "By morning, the whole mass had risen.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "baker": "stand"
+       }
+      },
+      {
+       "say": "You cannot see yeast working, and you cannot stop it once it starts.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "baker": "laugh"
+       }
+      },
+      {
+       "say": "The kingdom works the same way: hidden, quiet, and through everything.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Notice too who is in the story: a woman at her daily work, set side by side with the farmer, as an equal picture of God's kingdom.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "happy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "sower"
+       ]
+      },
+      {
+       "say": "Jesus' parables come in pairs like this again and again, one about a man and one about a woman.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "baker": "hold:bread"
+       },
+       "offscreen": [
+        "jesus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Treasure Hidden in a Field",
+   "ref": "Matthew 13:44",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "labourer",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 950.0,
+       "s": 1.2
+      },
+      {
+       "art": "coins",
+       "x": 950.0,
+       "y": 800.0,
+       "s": 0.9
+      },
+      {
+       "art": "purse",
+       "x": 1450.0,
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 1800.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The kingdom of heaven is like treasure hidden in a field.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "weary"
+       },
+       "intensity": 2,
+       "move": {
+        "labourer": "walk:800"
+       },
+       "verse": "Matthew 13:44"
+      },
+      {
+       "say": "A hired labourer was digging in a field that did not belong to him.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "labourer": "work"
+       }
+      },
+      {
+       "say": "His spade struck something hard.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "labourer": "kneel"
+       },
+       "enter": [
+        "chest"
+       ]
+      },
+      {
+       "say": "He brushed away the earth, prised up the lid, and saw the glint of silver.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "awe"
+       },
+       "intensity": 3,
+       "enter": [
+        "coins"
+       ]
+      },
+      {
+       "say": "In a land invaded again and again, people buried their valuables when armies came, and sometimes never came back for them.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He looked all around: no one had seen.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "labourer": "look"
+       }
+      },
+      {
+       "say": "He covered it up again, exactly as it was.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "cunning"
+       },
+       "intensity": 2,
+       "exit": [
+        "coins"
+       ]
+      },
+      {
+       "say": "Under the rabbis' law, treasure found in a field belonged to the owner of the field, unless no one could say whose it was.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Then in his joy he goes and sells all that he has, and buys that field.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "labourer": "stand"
+       }
+      },
+      {
+       "say": "His house, his tools, his goat, his second tunic: everything went to buy one dusty field.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "labourer": "hold:purse"
+       },
+       "enter": [
+        "purse"
+       ]
+      },
+      {
+       "say": "The neighbours thought he had lost his mind; he walked about grinning.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "labourer": "laugh"
+       }
+      },
+      {
+       "say": "On the day the field became his, he went back and dug it up again, to be sure it was all still there.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "labourer": "kneel"
+       }
+      },
+      {
+       "say": "Notice the words: in his joy. It does not feel like a sacrifice when you know what is buried there.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Pearl of Great Price",
+   "ref": "Matthew 13:45-46",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "merchant",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 1000.0
+      },
+      {
+       "art": "pearl",
+       "x": 1000.0,
+       "y": 700.0,
+       "s": 1.3
+      },
+      {
+       "art": "coins",
+       "x": 1250.0,
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Again, the kingdom of heaven is like a merchant in search of fine pearls.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "determined"
+       },
+       "intensity": 2,
+       "move": {
+        "merchant": "walk:750"
+       },
+       "verse": "Matthew 13:45"
+      },
+      {
+       "say": "Pearls were the most precious things in the ancient world; Roman ladies wore fortunes in their ears.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "look"
+       }
+      },
+      {
+       "say": "This merchant had seen a thousand pearls, and was not easily impressed.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "shake"
+       }
+      },
+      {
+       "say": "He travelled from market to market, from the Red Sea to the Persian Gulf, looking for the one perfect pearl.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "walk:900"
+       }
+      },
+      {
+       "say": "Then he found one pearl of great value.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "awe"
+       },
+       "intensity": 3,
+       "enter": [
+        "pearl"
+       ],
+       "verse": "Matthew 13:46"
+      },
+      {
+       "say": "He turned it in the light; it was perfect.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "hold:pearl"
+       }
+      },
+      {
+       "say": "He went and sold all that he had, and bought it.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "determined"
+       },
+       "intensity": 2,
+       "enter": [
+        "coins"
+       ]
+      },
+      {
+       "say": "Everything: his stock, his house, his other pearls.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "A merchant with nothing left to trade is no longer a merchant; he has become a man who owns one pearl.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "merchant": "raise"
+       }
+      },
+      {
+       "say": "Sensible people would call that bad business.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "laugh"
+       }
+      },
+      {
+       "say": "Centuries later, the book of Revelation would picture each gate of the heavenly city as a single pearl; the pearly gates come from here.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "hold:pearl"
+       }
+      },
+      {
+       "say": "The labourer stumbled on his treasure; the merchant searched all his life; but both gave everything for it, and both did it gladly.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Net",
+   "ref": "Matthew 13:47-50",
+   "scenes": [
+    {
+     "place": "sea",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "peter",
+       "x": 600.0
+      },
+      {
+       "who": "jesus",
+       "x": 1000.0
+      }
+     ],
+     "props": [
+      {
+       "art": "net",
+       "x": 800.0,
+       "s": 1.2
+      },
+      {
+       "art": "fish",
+       "x": 750.0,
+       "s": 0.8
+      },
+      {
+       "art": "fish",
+       "x": 900.0,
+       "s": 0.8
+      },
+      {
+       "art": "boat",
+       "x": 1500.0,
+       "y": 880.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Again, the kingdom of heaven is like a net that was thrown into the sea and gathered fish of every kind.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "happy",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "work"
+       },
+       "enter": [
+        "net"
+       ],
+       "verse": "Matthew 13:47"
+      },
+      {
+       "say": "This one Peter understood without any explanation at all.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "amused"
+       },
+       "intensity": 2,
+       "enter": [
+        "fish"
+       ]
+      },
+      {
+       "say": "He had dragged nets like this since he was a boy, from this very beach.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "peter": "laugh"
+       }
+      },
+      {
+       "say": "A dragnet does not choose what it catches; it catches everything, and the sorting comes later.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "A dragnet was weighted at the bottom and dragged ashore by men pulling from both ends, hauling in everything in its path.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When it was full, men drew it ashore and sat down and sorted the good into containers but threw away the bad.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "kneel"
+       },
+       "verse": "Matthew 13:48"
+      },
+      {
+       "say": "The law of Moses forbade fish without fins and scales; catfish and eels went back into the lake.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "shake"
+       }
+      },
+      {
+       "say": "So it will be at the end of the age. The angels will come out and separate the evil from the righteous.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "contempt"
+       },
+       "intensity": 2,
+       "verse": "Matthew 13:49"
+      },
+      {
+       "say": "Like the weeds in the wheat, it is a warning: the sorting is real, but it is not ours to do yet.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Have you understood all these things?",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "amused",
+        "peter": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 13:51"
+      },
+      {
+       "say": "Yes.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "determined",
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "nod"
+       }
+      },
+      {
+       "say": "One can imagine the smile.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "laugh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "New and Old",
+   "ref": "Matthew 13:52-58",
+   "scenes": [
+    {
+     "place": "sea",
+     "sky": "dusk",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "boat",
+       "x": 760.0,
+       "y": 880.0,
+       "s": 1.4
+      },
+      {
+       "art": "chest",
+       "x": 1150.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Every scribe who has been trained for the kingdom of heaven is like a master of a house, who brings out of his treasure what is new and what is old.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 13:52"
+      },
+      {
+       "say": "Old stories of seeds and harvests, nets and pearls; and a new thing hidden in them.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       },
+       "offscreen": [
+        "net"
+       ]
+      },
+      {
+       "say": "Jesus never gives a definition of the kingdom of heaven, the theme he talks about more than any other.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "listen"
+       }
+      },
+      {
+       "say": "He only says what it is like: small and growing, hidden and spreading, mixed with weeds, worth everything you have.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Some in the crowd went home thinking about seed and soil.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       }
+      },
+      {
+       "say": "Others went home thinking the carpenter's son told nice stories.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "shake"
+       }
+      },
+      {
+       "say": "That was the point of a parable: it sorted its listeners the way the net sorted fish, without anyone noticing.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "net",
+        "fish"
+       ]
+      },
+      {
+       "say": "The crowd drifted home up the hill in the evening light, still arguing about mustard and yeast.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "peter"
+       ],
+       "emotion": {
+        "crowd": "contempt",
+        "peter": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "walk"
+       }
+      },
+      {
+       "say": "Right after these parables, Matthew tells us, Jesus went to his own town of Nazareth, and they took offence at him.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "verse": "Matthew 13:57"
+      },
+      {
+       "say": "A prophet is not without honour except in his own town and in his own household.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The seed fell on the path in Nazareth, too; the birds of unbelief took it before it could grow.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "sad"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "sower",
+       "x": 600.0
+      },
+      {
+       "who": "labourer",
+       "x": 900.0
+      },
+      {
+       "who": "merchant",
+       "x": 1200.0
+      },
+      {
+       "who": "baker",
+       "x": 1450.0
+      }
+     ],
+     "props": [
+      {
+       "art": "plant",
+       "x": 300.0,
+       "s": 0.9
+      },
+      {
+       "art": "chest",
+       "x": 900.0,
+       "s": 0.9
+      },
+      {
+       "art": "pearl",
+       "x": 1200.0,
+       "y": 700.0,
+       "s": 1.2
+      },
+      {
+       "art": "bread",
+       "x": 1450.0,
+       "y": 700.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "Two thousand years later, these little stories are still being told in every language on earth.",
+       "by": "narrator",
+       "actors": [
+        "sower",
+        "labourer",
+        "merchant",
+        "baker"
+       ],
+       "emotion": {
+        "sower": "happy",
+        "labourer": "love",
+        "merchant": "serene",
+        "baker": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The sower still scatters his seed everywhere, without checking the soil first.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sower": "sweep"
+       }
+      },
+      {
+       "say": "The yeast is still at work, hidden in the dough.",
+       "by": "narrator",
+       "actors": [
+        "baker"
+       ],
+       "emotion": {
+        "baker": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "baker": "work"
+       }
+      },
+      {
+       "say": "The labourer is still grinning over his field.",
+       "by": "narrator",
+       "actors": [
+        "labourer"
+       ],
+       "emotion": {
+        "labourer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "labourer": "laugh"
+       }
+      },
+      {
+       "say": "The merchant is still turning his pearl in the light.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "hold:pearl"
+       }
+      },
+      {
+       "say": "And every one of them asks the same question of the listener, the one Jesus asked from the boat.",
+       "by": "narrator",
+       "actors": [
+        "sower",
+        "labourer"
+       ],
+       "emotion": {
+        "sower": "calm",
+        "labourer": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "boat",
+        "jesus"
+       ]
+      },
+      {
+       "say": "What would you give everything for?",
+       "by": "narrator",
+       "actors": [
+        "merchant",
+        "baker"
+       ],
+       "emotion": {
+        "merchant": "awe",
+        "baker": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "raise"
+       }
+      },
+      {
+       "say": "And what is already growing, quietly, in the ground beneath your feet while you sleep?",
+       "by": "narrator",
+       "actors": [
+        "sower",
+        "labourer",
+        "merchant",
+        "baker"
+       ],
+       "emotion": {
+        "sower": "serene",
+        "labourer": "serene",
+        "merchant": "serene",
+        "baker": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He who has ears, let him hear.",
+       "by": "narrator",
+       "actors": [
+        "sower"
+       ],
+       "emotion": {
+        "sower": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sower": "wave"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

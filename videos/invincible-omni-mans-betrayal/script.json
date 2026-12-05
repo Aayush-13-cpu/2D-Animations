@@ -1,0 +1,3064 @@
+{
+ "format": "lore/1",
+ "id": "invincible-omni-mans-betrayal",
+ "title": "Omni-Man's Betrayal: The Hero Who Was Never on Our Side",
+ "channel": "lore",
+ "order": 2,
+ "logline": "For twenty years Omni-Man was the strongest hero on Earth, a loving husband and a proud father. Then, in a single night, he destroyed the greatest team of heroes in the world, and his son had to learn what his father really was.",
+ "style": "motion comic animation",
+ "characters": {
+  "nolan": {
+   "name": "Nolan Grayson",
+   "art": "omniman",
+   "role": "The strongest hero on Earth, and the traitor",
+   "description": "An alien from the planet Viltrum who came to Earth, married a human woman, raised a son and protected the world for twenty years.",
+   "look": "White suit, a long red cape, swept-back black hair, a heavy black moustache.",
+   "personality": "Calm, proud, warm at home, and underneath, utterly cold.",
+   "acting": "Stands like a statue, flies with his arms forward, hits once and hard.",
+   "aliases": [
+    "Omni-Man",
+    "Nolan",
+    "Dad",
+    "his father",
+    "the father"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_onyx",
+   "speed": 0.9,
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "Invincible #1 (2003); the animated series (2021)",
+   "powers": [
+    "flight",
+    "super strength",
+    "near-invulnerability",
+    "a lifespan of thousands of years"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "mark": {
+   "name": "Mark Grayson",
+   "art": "mark",
+   "role": "Nolan's son, the new hero Invincible",
+   "description": "A seventeen-year-old high school student, half human and half Viltrumite, waiting for his father's powers to arrive.",
+   "look": "Messy black hair; as Invincible, a yellow and blue suit with dark goggles.",
+   "personality": "Kind, eager, awkward, braver than he knows.",
+   "acting": "Fidgets, grins, flies too fast, crashes, gets back up.",
+   "aliases": [
+    "Mark",
+    "Invincible",
+    "the son",
+    "the boy",
+    "the kid"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_liam",
+   "speed": 1.05,
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "Invincible #1 (2003)",
+   "powers": [
+    "flight",
+    "super strength",
+    "toughness"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "debbie": {
+   "name": "Debbie Grayson",
+   "art": "debbie",
+   "role": "Nolan's wife and Mark's mother",
+   "description": "A real estate agent, married to the most powerful man on Earth, who notices what everyone else misses.",
+   "look": "Auburn hair, a green cardigan.",
+   "personality": "Warm, practical, sharp, unbreakable.",
+   "acting": "Folds her arms, frowns, hugs hard, looks straight through people.",
+   "aliases": [
+    "Debbie",
+    "Mom",
+    "his mother",
+    "the mother"
+   ],
+   "default_emotion": "happy",
+   "voice": "af_bella",
+   "speed": 0.98,
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "Invincible #1 (2003)",
+   "powers": [
+    "none but nerve"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "cecil": {
+   "name": "Cecil Stedman",
+   "art": "victor",
+   "role": "The director of the Global Defense Agency",
+   "description": "The tired, ruthless head of the government agency that watches over the world's heroes and monsters.",
+   "look": "Dark suit and tie, a grey moustache, a bald head.",
+   "personality": "Calculating, blunt, protective of the world above all.",
+   "acting": "Stands with his hands behind his back, speaks without raising his voice.",
+   "aliases": [
+    "Cecil",
+    "Stedman",
+    "the director",
+    "the spymaster"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_adam",
+   "speed": 0.92,
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "Invincible #1 (2003)",
+   "powers": [
+    "spies",
+    "teleporters",
+    "a lot of secrets"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "immortal": {
+   "name": "Immortal",
+   "art": "immortal",
+   "role": "The leader of the Guardians of the Globe",
+   "description": "A man who cannot die, who has fought for humanity since ancient times and now leads the world's greatest team.",
+   "look": "Navy suit, a gold emblem on the chest, a dark red cape, a widow's peak.",
+   "personality": "Noble, proud, tired of losing friends.",
+   "acting": "Stands at the front, flies straight at danger, never gives up.",
+   "aliases": [
+    "the Immortal",
+    "the leader of the Guardians"
+   ],
+   "default_emotion": "determined",
+   "voice": "bm_george",
+   "speed": 0.9,
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "Invincible #1 (2003)",
+   "powers": [
+    "flight",
+    "strength",
+    "immortality"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "darkwing": {
+   "name": "Darkwing",
+   "art": "darkwing",
+   "role": "The Guardians' detective",
+   "description": "A brooding night-time vigilante with gadgets and a gloomy flair.",
+   "look": "Black bat cowl and scalloped cape, yellow lenses.",
+   "personality": "Grim, clever, serious.",
+   "acting": "Lurks at the edge, broods, folds his cape.",
+   "aliases": [
+    "the dark hero",
+    "the detective"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "Invincible #1 (2003)",
+   "powers": [
+    "shadows",
+    "gadgets"
+   ],
+   "balloon": {
+    "shape": "whisper",
+    "fill": "#E8E8F0",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "redrush": {
+   "name": "Red Rush",
+   "art": "redrush",
+   "role": "The fastest man alive",
+   "description": "A Russian speedster for whom the whole world moves in slow motion.",
+   "look": "Red cowl and suit, a yellow lightning bolt on the chest.",
+   "personality": "Lonely, gentle, homesick for a world that moves at his speed.",
+   "acting": "Never still, blurs from place to place, taps his foot.",
+   "aliases": [
+    "the speedster",
+    "Rush"
+   ],
+   "default_emotion": "happy",
+   "voice": "am_puck",
+   "speed": 1.1,
+   "fx": "bolt",
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "the animated series (2021)",
+   "powers": [
+    "super speed"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  },
+  "warwoman": {
+   "name": "War Woman",
+   "art": "warwoman",
+   "role": "The Guardians' warrior",
+   "description": "A warrior with a winged helmet and a spiked mace, who rides into battle without fear.",
+   "look": "Bronze armour, a winged helmet, long dark hair, a mace.",
+   "personality": "Fierce, loyal, fearless.",
+   "acting": "Charges, swings, stands guard.",
+   "aliases": [
+    "the warrior",
+    "the woman with the mace"
+   ],
+   "default_emotion": "determined",
+   "voice": "bf_isabella",
+   "speed": 0.95,
+   "universe": "Invincible, Image Comics / Amazon animated series",
+   "first_appearance": "the animated series (2021)",
+   "powers": [
+    "strength",
+    "a mace"
+   ],
+   "balloon": {
+    "shape": "shout",
+    "fill": "#FFFFFF",
+    "border": "#111111",
+    "color": "#141414"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Strongest Man on Earth",
+   "ref": "Invincible (2021)",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "nolan",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 6
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "For twenty years, the strongest man on Earth was a hero called Omni-Man.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "pride"
+       },
+       "intensity": 2,
+       "enter": [
+        "nolan:fly"
+       ],
+       "move": {
+        "nolan": "fly:900"
+       },
+       "sfx": "WHOOOSH"
+      },
+      {
+       "say": "He could fly faster than sound and lift a skyscraper. Bullets bounced off him. He never seemed to get tired.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "land"
+       }
+      },
+      {
+       "say": "When monsters climbed out of the sea, he threw them back in. When invaders came down from the sky, he broke their flying machines apart with his bare hands.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "punch"
+       },
+       "sfx": "KRAKOOM"
+      },
+      {
+       "say": "Most mornings, people read about it over breakfast, as if it were the weather. Omni-Man saved the world again. Of course he did.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point"
+       }
+      },
+      {
+       "say": "When he landed in a city street, people cheered and took pictures, and children ran to touch his cape.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       }
+      },
+      {
+       "say": "He had come from a distant planet called Viltrum, he said, a world of wise and peaceful people who had sent him here to help.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "wave"
+       }
+      },
+      {
+       "say": "And in all those years, no one ever asked him whether that was true.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nolan",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "debbie",
+       "x": 800.0
+      },
+      {
+       "who": "mark",
+       "x": 400.0,
+       "art": "man"
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "At home he was Nolan Grayson. He wrote travel books, he was married to a woman named Debbie, and he loved her very much.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "debbie"
+       ],
+       "emotion": {
+        "nolan": "calm",
+        "debbie": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "hug"
+       }
+      },
+      {
+       "say": "Their son Mark was seventeen, and like every teenager, he was waiting for something to happen.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "look"
+       }
+      },
+      {
+       "say": "He was half Viltrumite. One day he would get his father's powers. At least, everyone hoped he would.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "shake"
+       }
+      },
+      {
+       "say": "What if they never come, Dad? What if I'm just normal?",
+       "by": "mark",
+       "to": "nolan",
+       "actors": [
+        "mark",
+        "nolan"
+       ],
+       "emotion": {
+        "mark": "weary",
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "delivery": "normal"
+      },
+      {
+       "say": "They'll come, son. When you least expect it.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "amused",
+        "mark": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Until then, the garbage still needs taking out.",
+       "by": "debbie",
+       "to": "mark",
+       "actors": [
+        "debbie",
+        "mark"
+       ],
+       "emotion": {
+        "debbie": "amused",
+        "mark": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "point"
+       }
+      },
+      {
+       "say": "Nolan laughed, and ruffled his son's hair, and went back to his newspaper.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "amused",
+        "mark": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "laugh"
+       }
+      },
+      {
+       "say": "They were, by every measure anyone could see, a happy family. Debbie would think about that, later, many times.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "look"
+       }
+      },
+      {
+       "say": "Mark finished his breakfast, picked up his school bag, and went off to another ordinary day.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "walk:600"
+       }
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "mark",
+       "x": 700.0,
+       "art": "man"
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 900.0,
+       "id": "bg",
+       "y": 850.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "They came when he least expected it. Mark was working at a burger restaurant, and his boss sent him out to the bins.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "walk:900"
+       }
+      },
+      {
+       "say": "He picked up a bag of rubbish, tossed it towards the bin, and it shot up into the sky and disappeared.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "raise"
+       },
+       "move": {
+        "bg": "fly:1200"
+       },
+       "sfx": "FWOOOSH",
+       "focus": true
+      },
+      {
+       "say": "He stared at the sky. Then he looked at his hands.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "look"
+       }
+      },
+      {
+       "say": "He grabbed the handle of a heavy steel bin and lifted it over his head with one hand, as if it were made of paper.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "reach"
+       }
+      },
+      {
+       "say": "Yes! Yes! Finally!",
+       "by": "mark",
+       "to": "mark",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "jump"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "He jumped, and kept going up, and up, and crashed straight into the roof of a building.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "fly"
+       },
+       "sfx": "ZOOM"
+      },
+      {
+       "say": "He climbed down, dusted himself off, and quit his job on the spot. He had more important things to do now.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "land"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Learning to Fly",
+   "ref": "Invincible (2021)",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "nolan",
+       "x": 600.0
+      },
+      {
+       "who": "mark",
+       "x": 900.0,
+       "art": "man"
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Nolan was so proud that he took his son flying the very next morning, high above the city.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "happy",
+        "mark": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He showed him how to rise, how to turn, how to land without breaking the street in half.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "fly:1000"
+       },
+       "sfx": "WHOOSH"
+      },
+      {
+       "say": "Mark whooped and spun, laughing, the city tiny beneath him.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "fly:1300"
+       }
+      },
+      {
+       "say": "Not so fast. A punch is nothing if you cannot stop. Try again, and slower.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "amused",
+        "mark": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "point"
+       },
+       "delivery": "normal"
+      },
+      {
+       "say": "They trained on an empty island far out at sea, where Mark could hit things as hard as he liked without hurting anyone.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "punch"
+       },
+       "sfx": "WHUMP"
+      },
+      {
+       "say": "With these powers comes something, Mark. You will have to make choices that no one else can make.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "calm",
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Sometimes people get hurt. Remember that. You will outlive almost everyone you love.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "determined",
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Mark nodded, though he did not really understand. He was just happy to be flying with his dad.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "look"
+       }
+      },
+      {
+       "say": "It was the best morning of his life. He would remember it for a long time, and later, it would hurt.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "pride",
+        "mark": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "land",
+        "mark": "land"
+       }
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "mark",
+       "x": 500.0
+      },
+      {
+       "who": "debbie",
+       "x": 900.0,
+       "flip": true
+      },
+      {
+       "who": "nolan",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "His mother made him a suit: yellow and blue, with dark goggles, and Mark tried it on in front of the bathroom glass.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "raise"
+       }
+      },
+      {
+       "say": "You look wonderful. Promise me you'll be careful.",
+       "by": "debbie",
+       "to": "mark",
+       "actors": [
+        "debbie",
+        "mark"
+       ],
+       "emotion": {
+        "debbie": "love",
+        "mark": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "hug"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "I need a hero name. Kid Omni-Man? Omni-Boy?",
+       "by": "mark",
+       "to": "nolan",
+       "actors": [
+        "mark",
+        "nolan"
+       ],
+       "emotion": {
+        "mark": "curious",
+        "nolan": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Absolutely not.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "amused",
+        "mark": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "shake"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "In the end he chose a name that was half a joke and half a promise: Invincible.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "laugh"
+       }
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "mark",
+       "x": -170.0
+      },
+      {
+       "who": "nolan",
+       "x": 1300.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "His first day as a hero, a bank was being robbed by a gang in metal suits. Mark flew down to stop them.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "enter": [
+        "mark:fly"
+       ],
+       "move": {
+        "mark": "fly:600"
+       },
+       "sfx": "WHOOSH"
+      },
+      {
+       "say": "The robbers were strong, and they were fast, and for a few terrible seconds it looked as if the new hero was going to lose.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       }
+      },
+      {
+       "say": "One of them knocked him through a window. Mark lay in the glass, gasping, wondering whether this had been a mistake.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "fall"
+       },
+       "sfx": "BLAM"
+      },
+      {
+       "say": "Then he got up, and remembered his training, and hit them one at a time, carefully, the way his father had shown him.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "stand"
+       }
+      },
+      {
+       "say": "When it was over, the people on the street cheered for him. He had never felt anything like it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       },
+       "sfx": "CHEER"
+      },
+      {
+       "say": "Above them, Omni-Man hovered in the sky, watching, and nodded once. Mark grinned all the way home.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Guardians of the Globe",
+   "ref": "Invincible (2021)",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "immortal",
+       "x": 700.0
+      },
+      {
+       "who": "darkwing",
+       "x": 1000.0,
+       "flip": true
+      },
+      {
+       "who": "redrush",
+       "x": 1250.0,
+       "flip": true
+      },
+      {
+       "who": "warwoman",
+       "x": 1500.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "The greatest heroes of the world belonged to a team called the Guardians of the Globe.",
+       "by": "narrator",
+       "actors": [
+        "immortal",
+        "darkwing",
+        "redrush",
+        "warwoman"
+       ],
+       "emotion": {
+        "immortal": "pride",
+        "darkwing": "determined",
+        "redrush": "happy",
+        "warwoman": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Their leader was the Immortal, a man who had lived since ancient times and could not be killed.",
+       "by": "narrator",
+       "actors": [
+        "immortal"
+       ],
+       "emotion": {
+        "immortal": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "immortal": "raise"
+       }
+      },
+      {
+       "say": "Remember, my friends: we protect the people of this world, not because they ask, but because we can.",
+       "by": "immortal",
+       "to": "redrush",
+       "actors": [
+        "immortal",
+        "redrush"
+       ],
+       "emotion": {
+        "immortal": "amused",
+        "redrush": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "immortal": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "There was Darkwing, the gloomy detective who worked by night.",
+       "by": "narrator",
+       "actors": [
+        "darkwing"
+       ],
+       "emotion": {
+        "darkwing": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "darkwing": "look"
+       }
+      },
+      {
+       "say": "There was Red Rush, so fast that to him the whole world stood still.",
+       "by": "narrator",
+       "actors": [
+        "redrush"
+       ],
+       "emotion": {
+        "redrush": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "redrush": "dash:300"
+       },
+       "sfx": "ZIP"
+      },
+      {
+       "say": "Sometimes I read a whole book while you finish a sentence. It gets very lonely, my friend.",
+       "by": "redrush",
+       "to": "immortal",
+       "actors": [
+        "redrush",
+        "immortal"
+       ],
+       "emotion": {
+        "redrush": "sad",
+        "immortal": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "redrush": "look"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "And there was War Woman, a warrior who charged into battle with a spiked mace.",
+       "by": "narrator",
+       "actors": [
+        "warwoman"
+       ],
+       "emotion": {
+        "warwoman": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "warwoman": "raise"
+       }
+      },
+      {
+       "say": "They had saved the world together more times than anyone could count. They trusted each other with their lives, and they trusted Omni-Man most of all.",
+       "by": "narrator",
+       "actors": [
+        "immortal",
+        "darkwing",
+        "redrush",
+        "warwoman"
+       ],
+       "emotion": {
+        "immortal": "amused",
+        "darkwing": "determined",
+        "redrush": "sad",
+        "warwoman": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "warwoman": "laugh"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      },
+      {
+       "say": "One night, the Guardians received a message from Omni-Man, the strongest of them all. He asked them all to meet him, urgently.",
+       "by": "narrator",
+       "actors": [
+        "immortal",
+        "warwoman"
+       ],
+       "emotion": {
+        "immortal": "curious",
+        "warwoman": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "immortal": "look"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      },
+      {
+       "say": "Darkwing frowned. Omni-Man had never asked anyone for help before.",
+       "by": "narrator",
+       "actors": [
+        "darkwing"
+       ],
+       "emotion": {
+        "darkwing": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "darkwing": "look"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "night",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "immortal",
+       "x": 450.0
+      },
+      {
+       "who": "darkwing",
+       "x": 750.0
+      },
+      {
+       "who": "redrush",
+       "x": 1300.0
+      },
+      {
+       "who": "warwoman",
+       "x": 1650.0,
+       "flip": true
+      },
+      {
+       "who": "nolan",
+       "x": -170.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Omni-Man came down through the roof of their headquarters.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "menace"
+       },
+       "intensity": 2,
+       "enter": [
+        "nolan:fly"
+       ],
+       "move": {
+        "nolan": "fly:1080"
+       },
+       "sfx": "WHOOM"
+      },
+      {
+       "say": "Nolan. What is it? What's happened?",
+       "by": "immortal",
+       "to": "nolan",
+       "actors": [
+        "immortal",
+        "nolan"
+       ],
+       "emotion": {
+        "immortal": "curious",
+        "nolan": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "immortal": "reach"
+       },
+       "delivery": "normal"
+      },
+      {
+       "say": "Omni-Man did not answer. He only looked at them, the friends he had fought beside for years.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "land"
+       }
+      },
+      {
+       "say": "Then he struck. Red Rush was the fastest man alive, but Omni-Man was faster.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "redrush",
+        "immortal",
+        "darkwing",
+        "warwoman"
+       ],
+       "emotion": {
+        "nolan": "menace",
+        "redrush": "shocked",
+        "immortal": "shocked",
+        "darkwing": "fear",
+        "warwoman": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "punch",
+        "redrush": "fall"
+       },
+       "sfx": "KRAK",
+       "focus": true
+      },
+      {
+       "say": "War Woman swung her mace with all her strength, and it broke against his face.",
+       "by": "narrator",
+       "actors": [
+        "warwoman"
+       ],
+       "emotion": {
+        "warwoman": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "warwoman": "strike"
+       },
+       "sfx": "KLANG"
+      },
+      {
+       "say": "The Immortal flew at him, shouting, and the others followed.",
+       "by": "narrator",
+       "actors": [
+        "immortal",
+        "darkwing"
+       ],
+       "emotion": {
+        "immortal": "rage",
+        "darkwing": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "immortal": "fly:900"
+       }
+      },
+      {
+       "say": "Why? Why are you doing this?",
+       "by": "immortal",
+       "to": "nolan",
+       "actors": [
+        "immortal",
+        "nolan"
+       ],
+       "emotion": {
+        "immortal": "rage",
+        "nolan": "menace"
+       },
+       "intensity": 3,
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "It was not a fight. It was over in less than a minute. Not one of the Guardians walked out of that building.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "immortal"
+       ],
+       "emotion": {
+        "nolan": "menace",
+        "immortal": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "punch",
+        "immortal": "fall"
+       },
+       "sfx": "KRA-KOOM",
+       "focus": true
+      },
+      {
+       "say": "Darkwing tried to hide in the shadows, the way he always did. It made no difference.",
+       "by": "narrator",
+       "actors": [
+        "darkwing"
+       ],
+       "emotion": {
+        "darkwing": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "darkwing": "fall"
+       },
+       "sfx": "THOOM"
+      },
+      {
+       "say": "Then Omni-Man did something strange. He tore his own suit, and lay down among the ruins, and waited to be found.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "cecil",
+       "x": -170.0
+      },
+      {
+       "who": "nolan",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 4
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In the morning, Cecil Stedman, the director of the Global Defense Agency, walked into the ruins.",
+       "by": "narrator",
+       "actors": [
+        "cecil"
+       ],
+       "emotion": {
+        "cecil": "shocked"
+       },
+       "intensity": 3,
+       "enter": [
+        "cecil:walk"
+       ],
+       "move": {
+        "cecil": "walk:700"
+       }
+      },
+      {
+       "say": "His agents found the Guardians, every one of them gone. And among them, Omni-Man, bruised and barely conscious.",
+       "by": "narrator",
+       "actors": [
+        "cecil",
+        "crowd"
+       ],
+       "emotion": {
+        "cecil": "shocked",
+        "crowd": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "bow"
+       }
+      },
+      {
+       "say": "Get him to medical. And find out who could do this to the Guardians.",
+       "by": "cecil",
+       "to": "crowd",
+       "actors": [
+        "cecil",
+        "crowd"
+       ],
+       "emotion": {
+        "cecil": "determined",
+        "crowd": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "cecil": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Cecil had a nasty feeling. Whoever could beat the Guardians would have to be as strong as Omni-Man himself.",
+       "by": "narrator",
+       "actors": [
+        "cecil"
+       ],
+       "emotion": {
+        "cecil": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "cecil": "look"
+       }
+      },
+      {
+       "say": "Omni-Man told them he had arrived too late. Someone had attacked the Guardians, and him. He did not see who it was.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "lie"
+       }
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nolan",
+       "x": 700.0
+      },
+      {
+       "who": "mark",
+       "x": 1000.0
+      },
+      {
+       "who": "debbie",
+       "x": 1250.0
+      },
+      {
+       "who": "cecil",
+       "x": 400.0
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 6
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "A week later the whole world watched the funeral of the Guardians of the Globe. Millions of people lined the streets.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "bow"
+       }
+      },
+      {
+       "say": "Omni-Man stood at the front, in his white suit, with his head bowed. Everyone said how brave he was to be there at all.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "bow"
+       }
+      },
+      {
+       "say": "Mark stood beside his father and cried. They had been his heroes since he was a little boy.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "look"
+       }
+      },
+      {
+       "say": "They gave their lives for this planet. We will never forget them.",
+       "by": "nolan",
+       "to": "crowd",
+       "actors": [
+        "nolan",
+        "crowd"
+       ],
+       "emotion": {
+        "nolan": "sad",
+        "crowd": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "At the back of the hall, Cecil Stedman watched Omni-Man's face, and said nothing at all.",
+       "by": "narrator",
+       "actors": [
+        "cecil"
+       ],
+       "emotion": {
+        "cecil": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "cecil": "look"
+       }
+      },
+      {
+       "say": "Debbie watched him too. Her husband's speech was beautiful. That was what bothered her.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Question",
+   "ref": "Invincible (2021)",
+   "scenes": [
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "debbie",
+       "x": 600.0
+      },
+      {
+       "who": "nolan",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "The whole world grieved for the Guardians. And Omni-Man, the only survivor, went back to work as if nothing had happened.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "look"
+       }
+      },
+      {
+       "say": "But Debbie noticed things. Nolan's hands were not hurt at all. He would not talk about that night.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "look"
+       }
+      },
+      {
+       "say": "He slept well. He ate well. He smiled at her across the kitchen, and the smile did not reach his eyes.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "You haven't said one word about them, Nolan. Not one. They were your friends.",
+       "by": "debbie",
+       "to": "nolan",
+       "actors": [
+        "debbie",
+        "nolan"
+       ],
+       "emotion": {
+        "debbie": "worried",
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "Nolan only shrugged, and said he was tired, and went upstairs to bed.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "look"
+       }
+      },
+      {
+       "say": "There is nothing to say. They are gone.",
+       "by": "nolan",
+       "to": "debbie",
+       "actors": [
+        "nolan",
+        "debbie"
+       ],
+       "emotion": {
+        "nolan": "calm",
+        "debbie": "worried"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "So Debbie began to investigate on her own. She looked at the police reports, the photographs, the times and the places.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "debbie": "read"
+       }
+      },
+      {
+       "say": "And slowly, horribly, she understood. There had been no mysterious attacker. There had only ever been one person in that room strong enough.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "debbie": "cower"
+       }
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "mark",
+       "x": -170.0
+      },
+      {
+       "who": "cecil",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Meanwhile, Mark was learning to be a hero, and he was not very good at it yet.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "joy"
+       },
+       "intensity": 3,
+       "enter": [
+        "mark:fly"
+       ],
+       "move": {
+        "mark": "fly:700"
+       },
+       "sfx": "WHOOSH"
+      },
+      {
+       "say": "He caught a falling bus, and dropped it. He stopped a bank robbery, and broke the bank.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "land"
+       }
+      },
+      {
+       "say": "But he kept going, and he got better, and people began to cheer for Invincible too.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "punch"
+       },
+       "sfx": "POW"
+      },
+      {
+       "say": "He joined a team of young heroes, made friends, and even found the courage to ask a girl from school on a date.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "wave"
+       }
+      },
+      {
+       "say": "Kid. I run the agency that looks after people like you. If you ever need anything, call me.",
+       "by": "cecil",
+       "to": "mark",
+       "actors": [
+        "cecil",
+        "mark"
+       ],
+       "emotion": {
+        "cecil": "determined",
+        "mark": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "cecil": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Mark did not know yet that Cecil already had a plan for him, and for his father.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "nod"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      },
+      {
+       "say": "Back in his office, Cecil watched the recordings from the Guardians' headquarters again and again. The cameras had all been destroyed at the same moment, from the inside.",
+       "by": "narrator",
+       "actors": [
+        "cecil"
+       ],
+       "emotion": {
+        "cecil": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "cecil": "look"
+       }
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "debbie",
+       "x": 600.0
+      },
+      {
+       "who": "nolan",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "immortal",
+       "x": -170.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "It was you. You killed them. All of them.",
+       "by": "debbie",
+       "to": "nolan",
+       "actors": [
+        "debbie",
+        "nolan"
+       ],
+       "emotion": {
+        "debbie": "rage",
+        "nolan": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "debbie": "point"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "Nolan looked at his wife for a long time. He did not deny it.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "And then, through the wall, came someone no one expected: the Immortal, back from the dead, as he always came back.",
+       "by": "narrator",
+       "actors": [
+        "immortal"
+       ],
+       "emotion": {
+        "immortal": "rage"
+       },
+       "intensity": 3,
+       "enter": [
+        "immortal:fly"
+       ],
+       "move": {
+        "immortal": "fly:900"
+       },
+       "sfx": "KRASH",
+       "focus": true
+      },
+      {
+       "say": "You killed my friends, Grayson. You will answer for it.",
+       "by": "immortal",
+       "to": "nolan",
+       "actors": [
+        "immortal",
+        "nolan"
+       ],
+       "emotion": {
+        "immortal": "rage",
+        "nolan": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "immortal": "point"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "Omni-Man met him in the air. It took him only a moment.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "immortal"
+       ],
+       "emotion": {
+        "nolan": "menace",
+        "immortal": "rage"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "punch",
+        "immortal": "fall"
+       },
+       "sfx": "KRAK"
+      },
+      {
+       "say": "Debbie watched it from the floor of her own house, and knew she was living with a stranger.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "debbie": "cower"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What Viltrum Is",
+   "ref": "Invincible (2021)",
+   "scenes": [
+    {
+     "place": "cosmos",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "nolan",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "mark",
+       "x": 600.0
+      }
+     ],
+     "props": [
+      {
+       "art": "moon",
+       "x": 1500.0,
+       "id": "mn",
+       "y": 260.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Mark followed his father up out of the sky, all the way to the silent grey surface of the moon, and asked him the only question that mattered.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "calm",
+        "mark": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mom says it was you. Tell me she's wrong, Dad. Please. Tell me she's wrong.",
+       "by": "mark",
+       "to": "nolan",
+       "actors": [
+        "mark",
+        "nolan"
+       ],
+       "emotion": {
+        "mark": "fear",
+        "nolan": "calm"
+       },
+       "intensity": 3,
+       "delivery": "soft"
+      },
+      {
+       "say": "Nolan told him the truth. The people of Viltrum were not peaceful. They were conquerors.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "raise"
+       }
+      },
+      {
+       "say": "Long ago, he said, their world had torn itself apart in war. Only the strongest survived, and they had made the whole race stronger by getting rid of anyone who was weak.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "raise"
+       }
+      },
+      {
+       "say": "We are the strongest race in the universe. We live for thousands of years. We do not grow weak.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "pride",
+        "mark": "fear"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "For centuries the Viltrumites had travelled from planet to planet, taking each one into their empire.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "point"
+       }
+      },
+      {
+       "say": "Nolan had been sent to Earth to make it ready. He was to weaken its heroes, wait, and then hand the planet to his people.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "The Guardians were the only ones who could have stood against him. So the Guardians had to go first.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "Humans are like animals to us, Mark. Like pets. Cute, but nothing more.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "contempt",
+        "mark": "fear"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "He said it gently, the way a father explains something simple to a child. That was the most frightening part.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "Join me, and in a few hundred years we will rule this planet together, and it will be better for it.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "determined",
+        "mark": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "reach"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Mark stared at him. This was the man who had taught him to ride a bicycle, who had cheered at every school play.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "shake"
+       }
+      },
+      {
+       "say": "And now, he told his son, it was time for Mark to join him.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "You're my dad. You're supposed to be the good guy. You were everybody's hero.",
+       "by": "mark",
+       "to": "nolan",
+       "actors": [
+        "mark",
+        "nolan"
+       ],
+       "emotion": {
+        "mark": "grief",
+        "nolan": "determined"
+       },
+       "intensity": 3,
+       "delivery": "soft"
+      },
+      {
+       "say": "I was never their hero, Mark. I was only ever waiting.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "calm",
+        "mark": "grief"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Think, Mark",
+   "ref": "Invincible (2021)",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "mark",
+       "x": 500.0
+      },
+      {
+       "who": "nolan",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "No! I won't help you. I'll stop you!",
+       "by": "mark",
+       "to": "nolan",
+       "actors": [
+        "mark",
+        "nolan"
+       ],
+       "emotion": {
+        "mark": "rage",
+        "nolan": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "point"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "Nolan hit him. Mark flew backwards through a building, and then another, and then another.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "rage",
+        "mark": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "punch",
+        "mark": "fall"
+       },
+       "sfx": "KRAKOOM",
+       "focus": true
+      },
+      {
+       "say": "He got up. He always got up. He flew at his father with everything he had.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "stand"
+       }
+      },
+      {
+       "say": "He hit Nolan as hard as he could. His father barely moved.",
+       "by": "narrator",
+       "actors": [
+        "mark",
+        "nolan"
+       ],
+       "emotion": {
+        "mark": "rage",
+        "nolan": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "punch"
+       },
+       "sfx": "POW"
+      },
+      {
+       "say": "Their fight smashed across the whole city. Buildings fell. People ran screaming through the streets.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nolan": "punch"
+       },
+       "sfx": "WHAM"
+      },
+      {
+       "say": "Mark tried to pull the fight away from the people, out over the river, but his father only dragged him back.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "look"
+       }
+      },
+      {
+       "say": "Look at what you made me do! You did this, by fighting me!",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "rage",
+        "mark": "despair"
+       },
+       "intensity": 3,
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "Mark was half Viltrumite. His father was all Viltrumite, and had been fighting for longer than Earth had had cities.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "fall"
+       },
+       "sfx": "CRUNCH"
+      }
+     ]
+    },
+    {
+     "place": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "mark",
+       "x": 700.0
+      },
+      {
+       "who": "nolan",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Nolan dragged him down into a busy street, full of people, and held him up by his suit for everyone to see.",
+       "by": "narrator",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "rage",
+        "mark": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "punch"
+       },
+       "sfx": "SKREEE"
+      },
+      {
+       "say": "The people on the street screamed. Mark could barely lift his head.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "scream"
+       }
+      },
+      {
+       "say": "Why won't you listen? You'll outlast every fragile, insignificant life on this planet!",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "rage",
+        "mark": "fear"
+       },
+       "intensity": 3,
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "You'll live to see this world crumble to dust and blow away! Everyone and everything you know will be gone! Think, Mark!",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "rage",
+        "mark": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "point"
+       },
+       "delivery": "shout",
+       "balloon": "shout"
+      },
+      {
+       "say": "What will you have, after five hundred years?",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "contempt",
+        "mark": "fear"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "I'd still have you, Dad.",
+       "by": "mark",
+       "to": "nolan",
+       "actors": [
+        "mark",
+        "nolan"
+       ],
+       "emotion": {
+        "mark": "grief",
+        "nolan": "contempt"
+       },
+       "intensity": 3,
+       "delivery": "whisper"
+      },
+      {
+       "say": "Nolan stopped.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "The street fell silent. From the doorways and the broken windows, people stared at the two of them.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       }
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dusk",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "mark",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "nolan",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "He looked down at his son, broken and bleeding on the ground, and tears began to run down his face.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "kneel"
+       }
+      },
+      {
+       "say": "For a long moment, the strongest man in the universe did not know what to do.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "He thought of the morning they had flown together over the city, and of a small boy who used to wait at the window for him to come home.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "nolan": "look"
+       }
+      },
+      {
+       "say": "I'm sorry.",
+       "by": "nolan",
+       "to": "mark",
+       "actors": [
+        "nolan",
+        "mark"
+       ],
+       "emotion": {
+        "nolan": "grief",
+        "mark": "grief"
+       },
+       "intensity": 3,
+       "delivery": "whisper"
+      },
+      {
+       "say": "Then he flew straight up into the sky, past the clouds, into space, and was gone.",
+       "by": "narrator",
+       "actors": [
+        "nolan"
+       ],
+       "emotion": {
+        "nolan": "despair"
+       },
+       "intensity": 3,
+       "exit": [
+        "nolan:fly"
+       ],
+       "sfx": "WHOOOSH"
+      },
+      {
+       "say": "Mark lay in the ruins of the city and watched him go.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "lie"
+       }
+      },
+      {
+       "say": "Rescuers found him there an hour later, and carried him out on a stretcher, still looking up.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "mark": "lie"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Invincible",
+   "ref": "Invincible (2021)",
+   "scenes": [
+    {
+     "place": "room",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "mark",
+       "x": 600.0
+      },
+      {
+       "who": "debbie",
+       "x": 900.0,
+       "flip": true
+      },
+      {
+       "who": "cecil",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Mark woke up in a hospital bed. His mother was beside him. She had not slept for days.",
+       "by": "narrator",
+       "actors": [
+        "mark",
+        "debbie"
+       ],
+       "emotion": {
+        "mark": "despair",
+        "debbie": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "debbie": "hug"
+       }
+      },
+      {
+       "say": "We're going to be all right. You and me. We are going to be all right.",
+       "by": "debbie",
+       "to": "mark",
+       "actors": [
+        "debbie",
+        "mark"
+       ],
+       "emotion": {
+        "debbie": "love",
+        "mark": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "hug"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Cecil came to see him too. The world needed a new strongest hero, he said, and like it or not, that was Mark now.",
+       "by": "narrator",
+       "actors": [
+        "cecil"
+       ],
+       "emotion": {
+        "cecil": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "cecil": "nod"
+       }
+      },
+      {
+       "say": "I couldn't stop him. I couldn't even slow him down.",
+       "by": "mark",
+       "to": "cecil",
+       "actors": [
+        "mark",
+        "cecil"
+       ],
+       "emotion": {
+        "mark": "weary",
+        "cecil": "determined"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "You stopped him, kid. You're the only one who ever did.",
+       "by": "cecil",
+       "to": "mark",
+       "actors": [
+        "cecil",
+        "mark"
+       ],
+       "emotion": {
+        "cecil": "calm",
+        "mark": "weary"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Debbie took off her wedding band that night, and put it away in a drawer, and did not cry until Mark was asleep.",
+       "by": "narrator",
+       "actors": [
+        "debbie"
+       ],
+       "emotion": {
+        "debbie": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "debbie": "look"
+       }
+      },
+      {
+       "say": "Mark thought about his father's words: that he would outlive everyone he loved, that humans were only pets.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "stand"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      },
+      {
+       "say": "And he decided that his father was wrong. The people of Earth were worth protecting, every fragile one of them.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "look"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dawn",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "mark",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 5
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Weeks later, a yellow and blue figure rose over the rebuilt city.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "enter": [
+        "mark:fly"
+       ],
+       "move": {
+        "mark": "fly:800"
+       },
+       "sfx": "WHOOSH"
+      },
+      {
+       "say": "People pointed and waved. They did not know his face, or his name, or his father.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      },
+      {
+       "say": "He caught a falling crane, carried a family out of a burning flat, and stopped a runaway truck before it reached a school.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "dash:1400"
+       },
+       "sfx": "ZOOM"
+      },
+      {
+       "say": "They only knew what he called himself. Invincible.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "raise"
+       }
+      },
+      {
+       "say": "Somewhere out in space, his father was still out there. One day, Mark knew, he would come back.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "fly:1300"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      },
+      {
+       "say": "And when he did, Mark Grayson would be ready.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "look"
+       }
+      },
+      {
+       "say": "Because his father had been wrong about one more thing. Being strong was not what made a hero. Getting back up was.",
+       "by": "narrator",
+       "actors": [
+        "mark"
+       ],
+       "emotion": {
+        "mark": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "mark": "look"
+       },
+       "offscreen": [
+        "nolan"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -4,13 +4,13 @@
  "title": "The Prodigal Son",
  "channel": "jesus",
  "order": 1,
- "logline": "A younger son takes his inheritance, wastes it in a far country and comes home expecting to be a servant; his father runs to meet him, and his elder brother must decide whether to join the feast.",
+ "logline": "Jesus answers his critics with three stories of lost things: a sheep, a coin and a son who wastes his inheritance and comes home expecting to be a servant, while his father runs to meet him and his elder brother must decide whether to join the feast.",
  "style": "classical cel animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
    "art": "jesus",
-   "role": "The storyteller, who tells the parable to answer his critics",
+   "role": "The storyteller, who tells the parables to answer his critics",
    "description": "Jesus of Nazareth, teaching in Galilee on the road toward Jerusalem; sinners crowd to hear him and the religious leaders resent it.",
    "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
    "personality": "Warm, patient, quietly provocative; he answers accusations with stories.",
@@ -46,7 +46,7 @@
    "description": "A wealthy landowner with two sons; he lets the younger go and never stops watching the road.",
    "look": "Lavender robe, white head cloth, long white beard, a gold ring he gives away.",
    "personality": "Generous, patient, undignified in his joy; love stronger than his pride.",
-   "acting": "Slow and gentle until the son appears, then he runs, arms wide; embraces fully, blesses with both hands.",
+   "acting": "Slow and gentle until the son appears, then he runs, robe hitched up; embraces fully, blesses with both hands.",
    "aliases": [
     "the father",
     "his father",
@@ -63,9 +63,9 @@
    "art": "man",
    "role": "The son who leaves and returns",
    "description": "The second son, restless and bored on the farm, who demands his share of the inheritance while his father still lives.",
-   "look": "Blue tunic, short dark hair; later the same tunic in tatters.",
+   "look": "Blue tunic, short dark hair; after the famine the same tunic in grey rags, patched and torn.",
    "personality": "Bold, impulsive, charming, then humbled; learns repentance the hard way.",
-   "acting": "Big swaggering steps at first, flamboyant waves; later stooped, slow, head bowed, kneels.",
+   "acting": "Big swaggering steps and flamboyant waves at first; later stooped, slow, head bowed, kneels.",
    "aliases": [
     "the younger son",
     "the younger",
@@ -85,7 +85,7 @@
    "description": "The firstborn, dutiful and hardworking, who has never left the farm and never asked for anything.",
    "look": "Green work tunic, wide straw hat, dust on his hands.",
    "personality": "Loyal, diligent, proud of his obedience, wounded by what looks like unfairness.",
-   "acting": "Works steadily with his hands, stands square with arms crossed, points in accusation.",
+   "acting": "Works steadily with his hands, stands square, points in accusation.",
    "aliases": [
     "the elder son",
     "the older son",
@@ -102,15 +102,17 @@
    "name": "Servant",
    "art": "servant",
    "role": "The household servant who runs the feast",
-   "description": "One of the father's hired servants, who brings the robe, the ring and the news to the elder son.",
+   "description": "One of the father's hired servants, who brings the robe, the ring, the sandals and the news.",
    "look": "Plain linen tunic, rope belt, head cloth.",
    "personality": "Quick, cheerful, loyal.",
-   "acting": "Hurries, bows, carries.",
+   "acting": "Hurries, bows, carries things in both hands.",
    "aliases": [
     "the servants",
     "a servant"
    ],
    "default_emotion": "neutral",
+   "voice": "am_puck",
+   "speed": 1.0,
    "scripture": "Luke 15:22, 15:26",
    "era": "Judea, c. AD 30"
   },
@@ -124,25 +126,46 @@
    "acting": "Points and dismisses with one hand, never looks him in the eye.",
    "aliases": [
     "the citizen",
-    "the landowner",
     "his master"
    ],
    "default_emotion": "cunning",
+   "voice": "bm_george",
+   "speed": 0.9,
    "scripture": "Luke 15:15",
    "era": "A far country, c. AD 30"
+  },
+  "buyer": {
+   "name": "Buyer",
+   "art": "innkeeper",
+   "role": "The neighbour who buys the land cheap",
+   "description": "A sharp village trader who buys the family's land in a hurry at half its worth, and later buys the son's fine clothes.",
+   "look": "Brown striped robe, leather apron, a heavy purse on his belt.",
+   "personality": "Shrewd, polite, delighted by a bargain.",
+   "acting": "Counts coins slowly, bites a coin, rubs his hands.",
+   "aliases": [
+    "the buyer",
+    "the merchant"
+   ],
+   "default_emotion": "cunning",
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "scripture": "Luke 15:12-14 (implied)",
+   "era": "Judea, c. AD 30"
   },
   "shepherd": {
    "name": "Shepherd",
    "art": "shepherd",
    "role": "The shepherd of the first parable",
    "description": "A shepherd with a hundred sheep who leaves ninety-nine to find the one that wandered.",
-   "look": "Brown tunic, cream head cloth, a crook.",
+   "look": "Brown tunic, cream head cloth, a long crook.",
    "personality": "Tireless, tender with animals, stubborn in a search.",
-   "acting": "Strides with the crook, scans the horizon, lifts the lamb onto his shoulders.",
+   "acting": "Strides with the crook, counts with a pointing finger, scans the horizon, carries the lamb across his shoulders.",
    "aliases": [
     "the shepherd"
    ],
    "default_emotion": "worried",
+   "voice": "am_eric",
+   "speed": 0.95,
    "scripture": "Luke 15:4-7",
    "era": "Galilee, c. AD 30"
   },
@@ -153,16 +176,149 @@
    "description": "A village woman with ten silver coins, perhaps her dowry, who loses one in her dark house.",
    "look": "Pink robe, golden head scarf.",
    "personality": "Thorough, practical, joyful in company.",
-   "acting": "Sweeps, kneels to search, holds the coin up, calls the neighbours in.",
+   "acting": "Counts, lights the lamp, sweeps hard, kneels to search, holds the coin up to the light.",
    "aliases": [
     "the woman"
    ],
    "default_emotion": "worried",
+   "voice": "af_bella",
+   "speed": 0.95,
    "scripture": "Luke 15:8-10",
    "era": "Galilee, c. AD 30"
+  },
+  "neighbour": {
+   "name": "Neighbour",
+   "art": "levite",
+   "role": "A villager who sees the son come home",
+   "description": "A village elder by the well who would enforce the old custom against a son who lost his inheritance among Gentiles.",
+   "look": "Tan robe banded in blue, small cap, a clay pot in his hands.",
+   "personality": "Stern, quick to judge, honour-bound.",
+   "acting": "Points, mutters, raises the pot to smash it.",
+   "aliases": [
+    "the villager",
+    "a villager"
+   ],
+   "default_emotion": "contempt",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "scripture": "Luke 15:20 (implied by custom)",
+   "era": "Judea, c. AD 30"
   }
  },
  "chapters": [
+  {
+   "title": "The Man Who Ran",
+   "ref": "Luke 15:20",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "father",
+       "x": 300.0
+      },
+      {
+       "who": "younger",
+       "x": 1500.0,
+       "art": "man_ragged",
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "An old man is standing at the edge of his land, staring down a dusty road, the way he has every evening for years.",
+       "by": "narrator",
+       "actors": [
+        "father"
+       ],
+       "emotion": {
+        "father": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "father": "look"
+       }
+      },
+      {
+       "say": "Far away, a thin figure in rags is limping towards him. The old man knows that walk.",
+       "by": "narrator",
+       "actors": [
+        "younger"
+       ],
+       "emotion": {
+        "younger": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "younger": "walk:1300"
+       }
+      },
+      {
+       "say": "And then he does something no respectable old man in his world would ever do. He gathers up his long clothes and he runs.",
+       "by": "narrator",
+       "actors": [
+        "father"
+       ],
+       "emotion": {
+        "father": "joy"
+       },
+       "intensity": 3,
+       "move": {
+        "father": "run:1100"
+       }
+      },
+      {
+       "say": "He runs towards a son who took half of everything he owned, threw it away, and as good as wished him dead.",
+       "by": "narrator",
+       "actors": [
+        "father",
+        "younger"
+       ],
+       "emotion": {
+        "father": "love",
+        "younger": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "father": "embrace"
+       }
+      },
+      {
+       "say": "Why would a father do that? And why did Jesus think this one story was worth telling to the people who hated him most?",
+       "by": "narrator",
+       "actors": [
+        "father"
+       ],
+       "emotion": {
+        "father": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "To understand, we have to go back to a hillside in Galilee, and a teacher who was eating with all the wrong people.",
+       "by": "narrator",
+       "actors": [
+        "father",
+        "younger"
+       ],
+       "emotion": {
+        "father": "love",
+        "younger": "grief"
+       },
+       "intensity": 3
+      }
+     ]
+    }
+   ]
+  },
   {
    "title": "Who Eats With Sinners",
    "ref": "Luke 15:1-3",
@@ -185,7 +341,7 @@
       },
       {
        "who": "pharisee",
-       "x": 1700.0,
+       "x": 1720.0,
        "flip": true
       }
      ],
@@ -193,6 +349,12 @@
       {
        "art": "tree",
        "x": 300.0
+      },
+      {
+       "art": "bread",
+       "x": 900.0,
+       "y": 850.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -207,18 +369,22 @@
         "jesus": "calm",
         "crowd": "neutral"
        },
-       "intensity": 2
+       "intensity": 2,
+       "verse": "Luke 15:1"
       },
       {
        "say": "Tax collectors came, men who had sold out their own people to Rome.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "crowd"
        ],
        "emotion": {
-        "jesus": "happy"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       }
       },
       {
        "say": "Sinners came too, the ones respectable people crossed the street to avoid.",
@@ -243,7 +409,7 @@
        "intensity": 1
       },
       {
-       "say": "He sat down with them, and he ate with them.",
+       "say": "He sat down with them, and he broke bread with them.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -257,7 +423,7 @@
        }
       },
       {
-       "say": "At the edge of the crowd stood the Pharisees and the scribes, watching.",
+       "say": "At the edge of the crowd, the Pharisees and the scribes arrived, and watched.",
        "by": "narrator",
        "actors": [
         "pharisee"
@@ -265,7 +431,10 @@
        "emotion": {
         "pharisee": "contempt"
        },
-       "intensity": 2
+       "intensity": 2,
+       "enter": [
+        "pharisee:walk"
+       ]
       },
       {
        "say": "This man welcomes sinners, and eats with them.",
@@ -283,7 +452,8 @@
        "action": {
         "pharisee": "point"
        },
-       "delivery": "slow"
+       "delivery": "slow",
+       "verse": "Luke 15:2"
       },
       {
        "say": "It was said as an accusation, and everyone heard it.",
@@ -296,7 +466,10 @@
         "pharisee": "angry",
         "jesus": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "pharisee": "shake"
+       }
       },
       {
        "say": "Jesus did not argue, and he did not defend himself.",
@@ -321,10 +494,72 @@
        "emotion": {
         "jesus": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 700.0
       },
       {
-       "say": "A lost sheep, a lost coin, and a lost son.",
+       "who": "pharisee",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "sheep",
+       "x": 980.0,
+       "y": 640.0,
+       "s": 0.8
+      },
+      {
+       "art": "coin",
+       "x": 1120.0,
+       "y": 640.0,
+       "s": 1.2
+      },
+      {
+       "art": "ring",
+       "x": 1260.0,
+       "y": 640.0,
+       "s": 1.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "A lost sheep.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "pharisee"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "pharisee": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "enter": [
+        "sheep"
+       ]
+      },
+      {
+       "say": "A lost coin.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -333,18 +568,34 @@
         "jesus": "serene"
        },
        "intensity": 2,
-       "action": {
-        "jesus": "raise"
-       }
+       "enter": [
+        "coin"
+       ]
       },
       {
-       "say": "The third story is the longest, and the most dangerous.",
+       "say": "And a lost son.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "enter": [
+        "ring"
+       ]
+      },
+      {
+       "say": "The third story is the longest, and the most dangerous.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "pharisee"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "pharisee": "curious"
        },
        "intensity": 2,
        "action": {
@@ -361,52 +612,220 @@
        ],
        "emotion": {
         "jesus": "calm",
-        "pharisee": "angry"
+        "pharisee": "curious"
        },
        "intensity": 2,
        "action": {
         "jesus": "point"
+       },
+       "verse": "Luke 15:4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Lost Sheep",
+   "ref": "Luke 15:4-7",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "shepherd",
+       "x": 420.0
+      }
+     ],
+     "props": [
+      {
+       "art": "flock",
+       "x": 1250.0,
+       "s": 1.0
+      },
+      {
+       "art": "sheep",
+       "x": 1500.0,
+       "id": "stray",
+       "s": 0.9
+      },
+      {
+       "art": "rock",
+       "x": 200.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "The first story is about a shepherd with a hundred sheep, grazing on the open hillside.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "All day he had led them to grass and water.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "look"
        }
+      },
+      {
+       "say": "But behind the flock, one young sheep wandered off toward the hills, and nobody noticed.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "stray": "walk:2050"
+       }
+      },
+      {
+       "say": "By the time the sun was going down, it was gone.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2,
+       "exit": [
+        "stray:walk"
+       ]
+      },
+      {
+       "say": "At dusk the shepherd counted his flock, one by one, as shepherds did every evening.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "point"
+       }
+      },
+      {
+       "say": "Ninety-seven, ninety-eight, ninety-nine.",
+       "by": "shepherd",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "curious"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "He counted again, and came up one short.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "worried"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He does not shrug and say that ninety-nine is good enough.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "nod"
+       }
+      },
+      {
+       "say": "He leaves the ninety-nine in the open country and goes back into the hills to search.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "determined"
+       },
+       "intensity": 2,
+       "exit": [
+        "shepherd:walk"
+       ]
       }
      ]
     },
     {
      "place": "hills",
-     "sky": "dusk",
-     "fx": [],
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
      "cast": [
       {
        "who": "shepherd",
-       "x": 500.0
+       "x": 300.0
       }
      ],
      "props": [
       {
-       "art": "sheep",
-       "x": 1300.0
+       "art": "thorns",
+       "x": 1350.0,
+       "s": 1.1
       },
       {
        "art": "sheep",
-       "x": 1450.0,
+       "x": 1380.0,
+       "id": "lost",
        "s": 0.9
       },
       {
-       "art": "sheep",
-       "x": 1600.0
-      },
-      {
-       "art": "sheep",
-       "x": 1750.0,
-       "s": 0.8
-      },
-      {
        "art": "rock",
-       "x": 900.0
+       "x": 700.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "The first story is about a shepherd who counts his flock at dusk and comes up one short.",
+       "say": "The hills were dark, and full of ravines and thorn bushes.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "walk:800"
+       }
+      },
+      {
+       "say": "He climbed and called and listened, as the cold came down.",
        "by": "narrator",
        "actors": [
         "shepherd"
@@ -420,32 +839,21 @@
        }
       },
       {
-       "say": "He does not shrug and say ninety-nine is good enough.",
+       "say": "Then, from a tangle of thorns, came a small, frightened bleat.",
        "by": "narrator",
        "actors": [
         "shepherd"
        ],
        "emotion": {
-        "shepherd": "determined"
+        "shepherd": "surprise"
        },
-       "intensity": 2,
-       "action": {
-        "shepherd": "walk:1200"
+       "intensity": 3,
+       "move": {
+        "lost": "hop"
        }
       },
       {
-       "say": "He leaves the ninety-nine in the open country and goes back into the hills, searching until he finds it.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "determined"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "When he finds it, he does not scold it, he lifts it onto his shoulders, rejoicing.",
+       "say": "He found it caught there, torn and trembling.",
        "by": "narrator",
        "actors": [
         "shepherd"
@@ -455,8 +863,98 @@
        },
        "intensity": 3,
        "action": {
-        "shepherd": "carry"
+        "shepherd": "walk:1240"
        }
+      },
+      {
+       "say": "When he finds it, he does not scold it; he lifts it onto his shoulders, rejoicing.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "shoulder:lost"
+       },
+       "verse": "Luke 15:5"
+      },
+      {
+       "say": "And he carries it all the way home.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "shepherd": "walk:1900"
+       }
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "shepherd",
+       "x": 500.0
+      },
+      {
+       "who": "crowd",
+       "x": 1350.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "sheep",
+       "x": 500.0,
+       "id": "lamb",
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "When he reaches the village, he does not slip quietly into his house.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "shepherd": "shoulder:lamb"
+       }
+      },
+      {
+       "say": "He calls his friends and neighbours out into the street.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "surprise"
+       },
+       "intensity": 2,
+       "enter": [
+        "crowd:walk"
+       ]
       },
       {
        "say": "Rejoice with me, for I have found my sheep which was lost!",
@@ -471,42 +969,115 @@
        "action": {
         "shepherd": "raise"
        },
-       "delivery": "shout"
+       "delivery": "shout",
+       "verse": "Luke 15:6"
+      },
+      {
+       "say": "And the whole village rejoices with him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "dance"
+       }
+      },
+      {
+       "say": "In the same way, Jesus said, there will be more joy in heaven over one sinner who repents than over ninety-nine who think they need no repentance.",
+       "by": "narrator",
+       "actors": [
+        "shepherd",
+        "crowd"
+       ],
+       "emotion": {
+        "shepherd": "serene",
+        "crowd": "joy"
+       },
+       "intensity": 2,
+       "verse": "Luke 15:7",
+       "offscreen": [
+        "jesus"
+       ]
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "The Lost Coin",
+   "ref": "Luke 15:8-10",
+   "scenes": [
     {
-     "place": "city",
+     "place": "room",
      "sky": "night",
      "fx": [],
      "cast": [
       {
        "who": "woman",
-       "x": 860.0
+       "x": 760.0
       }
      ],
      "props": [
       {
-       "art": "lamp",
+       "art": "table",
+       "x": 1150.0
+      },
+      {
+       "art": "coins",
        "x": 1150.0,
-       "y": 760.0,
+       "y": 770.0,
+       "s": 1.0
+      },
+      {
+       "art": "lamp",
+       "x": 1000.0,
+       "y": 780.0,
        "s": 0.8
       },
       {
-       "art": "jar",
-       "x": 600.0
+       "art": "broom",
+       "x": 1500.0,
+       "s": 0.8
       },
       {
        "art": "coin",
-       "x": 960.0,
-       "y": 840.0,
+       "x": 1700.0,
        "s": 0.6
       }
      ],
      "lines": [
       {
-       "say": "The second story is about a woman who had ten silver coins and lost one.",
+       "say": "The second story is about a woman who had ten silver coins.",
        "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "work"
+       }
+      },
+      {
+       "say": "Perhaps they were her dowry, the only savings she had in the world.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Seven, eight, nine.",
+       "by": "woman",
        "actors": [
         "woman"
        ],
@@ -514,12 +1085,81 @@
         "woman": "worried"
        },
        "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "One silver coin was missing.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "So she lights a lamp, because the house is dark and the windows are small.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "determined"
+       },
+       "intensity": 2,
        "action": {
-        "woman": "look"
+        "woman": "reach"
+       },
+       "enter": [
+        "lamp"
+       ]
+      },
+      {
+       "say": "She takes up her broom.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "hold:broom"
        }
       },
       {
-       "say": "She lights a lamp, sweeps the whole house, and searches every corner until it glints in the dust.",
+       "say": "And she sweeps the whole house, every corner, every crack in the floor.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "sweep"
+       },
+       "verse": "Luke 15:8"
+      },
+      {
+       "say": "She moves the jars, she shakes out the mats, she sweeps again.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "walk:1500"
+       }
+      },
+      {
+       "say": "She gets down on her knees and searches by the light of the lamp.",
        "by": "narrator",
        "actors": [
         "woman"
@@ -531,6 +1171,108 @@
        "action": {
         "woman": "kneel"
        }
+      },
+      {
+       "say": "Until, in the dust, something glints.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "surprise"
+       },
+       "intensity": 3,
+       "enter": [
+        "coin"
+       ]
+      },
+      {
+       "say": "She drops the broom.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "drop:broom"
+       }
+      },
+      {
+       "say": "And she holds the lost coin up to the light.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "hold:coin"
+       }
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "woman",
+       "x": 760.0
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 0.9
+      },
+      {
+       "art": "coin",
+       "x": 760.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "She runs out into the street and calls her friends and neighbours together.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "hold:coin"
+       }
+      },
+      {
+       "say": "They come from every doorway.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "enter": [
+        "crowd:walk"
+       ]
       },
       {
        "say": "Rejoice with me, for I have found the coin which I had lost!",
@@ -545,7 +1287,22 @@
        "action": {
         "woman": "raise"
        },
-       "delivery": "shout"
+       "delivery": "shout",
+       "verse": "Luke 15:9"
+      },
+      {
+       "say": "And the neighbours laugh and celebrate with her.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "dance"
+       }
       },
       {
        "say": "In the same way, Jesus said, there is joy in the presence of the angels over one sinner who turns around.",
@@ -557,12 +1314,19 @@
         "woman": "happy"
        },
        "intensity": 2,
+       "verse": "Luke 15:10",
        "offscreen": [
         "jesus"
        ]
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "Two Sons",
+   "ref": "Luke 15:11-12",
+   "scenes": [
     {
      "place": "hills",
      "sky": "day",
@@ -588,7 +1352,7 @@
      "props": [],
      "lines": [
       {
-       "say": "The Pharisees nodded along; everyone searches for a lost sheep or a lost coin.",
+       "say": "The Pharisees nodded along; anyone would search for a lost sheep or a lost coin.",
        "by": "narrator",
        "actors": [
         "jesus",
@@ -598,7 +1362,14 @@
         "jesus": "calm",
         "pharisee": "contempt"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "pharisee": "nod"
+       },
+       "offscreen": [
+        "sheep",
+        "coin"
+       ]
       },
       {
        "say": "Then Jesus told the third story, and this time the lost thing was a person.",
@@ -626,13 +1397,14 @@
         "jesus": "calm",
         "pharisee": "contempt"
        },
-       "intensity": 2
+       "intensity": 2,
+       "verse": "Luke 15:11"
       }
      ]
     },
     {
-     "place": "city",
-     "sky": "dusk",
+     "place": "field",
+     "sky": "day",
      "fx": [],
      "cast": [
       {
@@ -640,25 +1412,30 @@
        "x": 560.0
       },
       {
-       "who": "younger",
-       "x": 960.0
+       "who": "elder",
+       "x": 1100.0
       },
       {
-       "who": "elder",
-       "x": 1380.0,
+       "who": "younger",
+       "x": 1500.0,
        "flip": true
       }
      ],
      "props": [
       {
        "art": "house",
-       "x": 1650.0,
+       "x": 1780.0,
        "s": 0.9
       },
       {
-       "art": "well",
-       "x": 200.0,
+       "art": "oxen",
+       "x": 250.0,
        "s": 0.8
+      },
+      {
+       "art": "well",
+       "x": 1300.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -666,14 +1443,10 @@
        "say": "So begins one of the most famous stories ever told.",
        "by": "narrator",
        "actors": [
-        "father",
-        "younger",
-        "elder"
+        "father"
        ],
        "emotion": {
-        "father": "love",
-        "younger": "hope",
-        "elder": "pride"
+        "father": "serene"
        },
        "intensity": 2
       },
@@ -684,9 +1457,15 @@
         "father"
        ],
        "emotion": {
-        "father": "serene"
+        "father": "happy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "father": "look"
+       },
+       "offscreen": [
+        "sheep"
+       ]
       },
       {
        "say": "His elder son worked the fields beside him, steady and dependable.",
@@ -703,7 +1482,7 @@
        }
       },
       {
-       "say": "His younger son looked past the fields, at the road that ran over the hills.",
+       "say": "His younger son drifted out to the edge of the field, and looked past it, at the road that ran over the hills.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -711,7 +1490,10 @@
        "emotion": {
         "younger": "weary"
        },
-       "intensity": 2
+       "intensity": 2,
+       "enter": [
+        "younger:walk"
+       ]
       },
       {
        "say": "Every day the farm felt smaller to him.",
@@ -722,7 +1504,10 @@
        "emotion": {
         "younger": "weary"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "younger": "look"
+       }
       }
      ]
     }
@@ -739,7 +1524,7 @@
      "cast": [
       {
        "who": "father",
-       "x": 760.0
+       "x": 700.0
       },
       {
        "who": "younger",
@@ -757,6 +1542,12 @@
        "art": "oxen",
        "x": 250.0,
        "s": 0.8
+      },
+      {
+       "art": "scroll",
+       "x": 450.0,
+       "id": "deed",
+       "s": 0.8
       }
      ],
      "lines": [
@@ -771,7 +1562,7 @@
        },
        "intensity": 2,
        "action": {
-        "younger": "walk:1080"
+        "younger": "walk:950"
        }
       },
       {
@@ -784,12 +1575,13 @@
        ],
        "emotion": {
         "younger": "determined",
-        "father": "serene"
+        "father": "happy"
        },
        "intensity": 2,
        "action": {
         "younger": "point"
-       }
+       },
+       "verse": "Luke 15:12"
       },
       {
        "say": "The words landed like a slap.",
@@ -809,7 +1601,7 @@
         "father"
        ],
        "emotion": {
-        "father": "shocked"
+        "father": "sad"
        },
        "intensity": 2
       },
@@ -821,10 +1613,10 @@
         "younger"
        ],
        "emotion": {
-        "father": "sad",
+        "father": "grief",
         "younger": "determined"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "In that village, a father would have been expected to drive such a son out of the house.",
@@ -833,18 +1625,7 @@
         "father"
        ],
        "emotion": {
-        "father": "sad"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He would have been expected to strike him, or disown him in front of everyone.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "sad"
+        "father": "grief"
        },
        "intensity": 2
       },
@@ -888,8 +1669,9 @@
        }
       },
       {
-       "say": "He divided his property between the two sons.",
+       "say": "He divided his property, and put the deed to the younger son's share into his hand.",
        "by": "narrator",
+       "to": "younger",
        "actors": [
         "father",
         "younger"
@@ -898,54 +1680,14 @@
         "father": "love",
         "younger": "determined"
        },
-       "intensity": 2
-      },
-      {
-       "say": "For the younger, that meant selling land his family had held for generations.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "love"
+       "intensity": 2,
+       "action": {
+        "father": "give:deed"
        },
-       "intensity": 2
+       "verse": "Luke 15:12"
       },
       {
-       "say": "Selling it quickly, at a poor price, while the whole village watched.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "love"
-       },
-       "intensity": 1
-      },
-      {
-       "say": "The elder son received his share too, but he said nothing.",
-       "by": "narrator",
-       "actors": [
-        "elder"
-       ],
-       "emotion": {
-        "elder": "angry"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He did not plead for his brother to stay, and he did not defend his father's honour.",
-       "by": "narrator",
-       "actors": [
-        "elder"
-       ],
-       "emotion": {
-        "elder": "angry"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He simply went back to the field.",
+       "say": "The elder son received his share too, but he said nothing, and went back to work.",
        "by": "narrator",
        "actors": [
         "elder"
@@ -961,13 +1703,147 @@
      ]
     },
     {
-     "place": "city",
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "younger",
+       "x": 600.0
+      },
+      {
+       "who": "buyer",
+       "x": 1050.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "scroll",
+       "x": 600.0,
+       "id": "deed",
+       "s": 0.8
+      },
+      {
+       "art": "purse",
+       "x": 1050.0,
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 200.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "For the younger son, a share of the estate meant land, and land could not be carried to a far country.",
+       "by": "narrator",
+       "actors": [
+        "younger"
+       ],
+       "emotion": {
+        "younger": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "younger": "hold:deed"
+       }
+      },
+      {
+       "say": "So he sold it, quickly, to the first neighbour who would pay.",
+       "by": "narrator",
+       "actors": [
+        "younger",
+        "buyer"
+       ],
+       "emotion": {
+        "younger": "pride",
+        "buyer": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "buyer": "hold:purse"
+       }
+      },
+      {
+       "say": "Half its worth. Take it or leave it.",
+       "by": "buyer",
+       "to": "younger",
+       "actors": [
+        "buyer",
+        "younger"
+       ],
+       "emotion": {
+        "buyer": "cunning",
+        "younger": "pride"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Done.",
+       "by": "younger",
+       "to": "buyer",
+       "actors": [
+        "younger",
+        "buyer"
+       ],
+       "emotion": {
+        "younger": "happy",
+        "buyer": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "younger": "give:deed"
+       }
+      },
+      {
+       "say": "The buyer counted out the silver into a purse, and the land his family had held for generations was gone.",
+       "by": "narrator",
+       "to": "younger",
+       "actors": [
+        "buyer",
+        "younger"
+       ],
+       "emotion": {
+        "buyer": "cunning",
+        "younger": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "buyer": "give:purse"
+       }
+      },
+      {
+       "say": "The whole village watched, and shook their heads.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "cower"
+       }
+      }
+     ]
+    },
+    {
+     "place": "town",
      "sky": "dawn",
      "fx": [],
      "cast": [
       {
        "who": "father",
-       "x": 500.0
+       "x": 450.0
       },
       {
        "who": "younger",
@@ -975,19 +1851,24 @@
       },
       {
        "who": "servant",
-       "x": 1500.0,
+       "x": 1450.0,
        "flip": true
       }
      ],
      "props": [
       {
        "art": "house",
-       "x": 200.0,
+       "x": 150.0,
        "s": 0.9
       },
       {
        "art": "donkey",
        "x": 1250.0
+      },
+      {
+       "art": "purse",
+       "x": 900.0,
+       "s": 0.9
       }
      ],
      "lines": [
@@ -1000,21 +1881,11 @@
        "emotion": {
         "younger": "happy"
        },
-       "intensity": 2
-      },
-      {
-       "say": "He turned his inheritance into silver that would fit in a purse.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "happy"
-       },
        "intensity": 2,
        "action": {
-        "younger": "carry"
-       }
+        "younger": "hold:purse"
+       },
+       "verse": "Luke 15:13"
       },
       {
        "say": "The servants loaded his donkey without a word.",
@@ -1048,7 +1919,7 @@
        }
       },
       {
-       "say": "And he walked out of the gate without looking back.",
+       "say": "And he walked out of the gate without looking back, leading the donkey.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -1057,9 +1928,10 @@
         "younger": "pride"
        },
        "intensity": 2,
-       "action": {
-        "younger": "walk:1800"
-       }
+       "exit": [
+        "younger:walk",
+        "donkey:walk"
+       ]
       },
       {
        "say": "The father stood in the road and watched until he was a speck on the hills.",
@@ -1082,9 +1954,9 @@
         "father"
        ],
        "emotion": {
-        "father": "sad"
+        "father": "grief"
        },
-       "intensity": 2
+       "intensity": 3
       }
      ]
     }
@@ -1107,12 +1979,12 @@
       },
       {
        "who": "crowd",
-       "x": 1400.0,
+       "x": 1450.0,
        "n": 5
       },
       {
        "who": "crowd",
-       "x": 400.0,
+       "x": 380.0,
        "n": 4
       }
      ],
@@ -1123,7 +1995,13 @@
       },
       {
        "art": "cup",
-       "x": 960.0,
+       "x": 1000.0,
+       "y": 770.0,
+       "s": 0.7
+      },
+      {
+       "art": "bread",
+       "x": 900.0,
        "y": 770.0,
        "s": 0.7
       },
@@ -1131,6 +2009,17 @@
        "art": "lamp",
        "x": 1250.0,
        "y": 700.0
+      },
+      {
+       "art": "purse",
+       "x": 900.0,
+       "s": 0.9
+      },
+      {
+       "art": "coins",
+       "x": 960.0,
+       "y": 780.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -1155,12 +2044,12 @@
         "younger"
        ],
        "emotion": {
-        "younger": "joy"
+        "younger": "happy"
        },
        "intensity": 2
       },
       {
-       "say": "He bought fine clothes and rented rooms in the best part of the city.",
+       "say": "He rented rooms in the best part of the city, and bought fine clothes.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -1174,7 +2063,7 @@
        }
       },
       {
-       "say": "He threw feasts every night, and every night his table was full.",
+       "say": "He threw feasts every night, and every night his table was full of new friends.",
        "by": "narrator",
        "actors": [
         "younger",
@@ -1182,22 +2071,25 @@
        ],
        "emotion": {
         "younger": "happy",
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "enter": [
+        "crowd:walk"
+       ]
       },
       {
        "say": "Musicians played, wine flowed, and the guests told him how generous he was.",
        "by": "narrator",
        "actors": [
-        "younger"
+        "crowd"
        ],
        "emotion": {
-        "younger": "happy"
+        "crowd": "joy"
        },
        "intensity": 2,
        "action": {
-        "younger": "eat"
+        "crowd": "dance"
        }
       },
       {
@@ -1209,7 +2101,10 @@
        "emotion": {
         "younger": "pride"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "younger": "hold:purse"
+       }
       },
       {
        "say": "Luke says simply that he wasted his substance with riotous living.",
@@ -1220,10 +2115,11 @@
        "emotion": {
         "younger": "pride"
        },
-       "intensity": 2
+       "intensity": 2,
+       "verse": "Luke 15:13"
       },
       {
-       "say": "He paid for everyone, he lent to anyone, and he never once counted.",
+       "say": "He paid for everyone, he lent to anyone, and he scattered silver like seed.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -1248,7 +2144,7 @@
        "intensity": 1
       },
       {
-       "say": "One morning he opened his purse and found it nearly empty.",
+       "say": "One morning he shook his purse, and heard almost nothing.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -1268,7 +2164,7 @@
         "younger"
        ],
        "emotion": {
-        "younger": "curious"
+        "younger": "amused"
        },
        "intensity": 2
       },
@@ -1285,7 +2181,7 @@
        "delivery": "fast"
       },
       {
-       "say": "But the next week it was empty, and the friends were gone.",
+       "say": "But the next week the purse was empty.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -1293,18 +2189,24 @@
        "emotion": {
         "younger": "worried"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "younger": "drop:purse"
+       }
       },
       {
-       "say": "Doors that had always opened for him stayed closed.",
+       "say": "And the friends were gone, one by one, with the silver.",
        "by": "narrator",
        "actors": [
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "exit": [
+        "crowd:walk"
+       ]
       },
       {
        "say": "He was a stranger again, in a country that was not his own.",
@@ -1317,7 +2219,7 @@
        },
        "intensity": 2,
        "action": {
-        "younger": "look"
+        "younger": "sit"
        }
       }
      ]
@@ -1337,18 +2239,28 @@
      "cast": [
       {
        "who": "younger",
-       "x": 960.0
+       "x": 700.0
+      },
+      {
+       "who": "buyer",
+       "x": 1250.0,
+       "flip": true
       }
      ],
      "props": [
       {
        "art": "rock",
-       "x": 400.0
+       "x": 300.0
       },
       {
-       "art": "rock",
-       "x": 1500.0,
-       "s": 0.7
+       "art": "robe",
+       "x": 700.0,
+       "s": 0.9
+      },
+      {
+       "art": "coin",
+       "x": 1250.0,
+       "s": 0.6
       }
      ],
      "lines": [
@@ -1361,7 +2273,8 @@
        "emotion": {
         "younger": "fear"
        },
-       "intensity": 3
+       "intensity": 3,
+       "verse": "Luke 15:14"
       },
       {
        "say": "The rains did not come, and the harvest withered in the fields.",
@@ -1381,9 +2294,12 @@
         "younger"
        ],
        "emotion": {
-        "younger": "fear"
+        "younger": "worried"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "bread"
+       ]
       },
       {
        "say": "The young man who had once fed a city now could not feed himself.",
@@ -1396,22 +2312,46 @@
        },
        "intensity": 3,
        "action": {
-        "younger": "sit"
+        "younger": "hold:robe"
        }
       },
       {
-       "say": "He sold his fine clothes, then his rings, then his sandals.",
+       "say": "He sold his fine clothes to a trader for a few coins.",
        "by": "narrator",
+       "to": "buyer",
        "actors": [
-        "younger"
+        "younger",
+        "buyer"
        ],
        "emotion": {
-        "younger": "despair"
+        "younger": "shame",
+        "buyer": "cunning"
        },
        "intensity": 2,
        "action": {
-        "younger": "walk:1300"
+        "younger": "give:robe"
        }
+      },
+      {
+       "say": "Then his rings, and then his sandals.",
+       "by": "narrator",
+       "to": "younger",
+       "actors": [
+        "buyer",
+        "younger"
+       ],
+       "emotion": {
+        "buyer": "amused",
+        "younger": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "buyer": "give:coin"
+       },
+       "offscreen": [
+        "sandals",
+        "ring"
+       ]
       },
       {
        "say": "And when there was nothing left to sell, he went looking for work.",
@@ -1422,7 +2362,10 @@
        "emotion": {
         "younger": "weary"
        },
-       "intensity": 2
+       "intensity": 2,
+       "exit": [
+        "buyer:walk"
+       ]
       }
      ]
     },
@@ -1438,7 +2381,8 @@
       },
       {
        "who": "younger",
-       "x": 760.0
+       "x": 760.0,
+       "art": "man_ragged"
       }
      ],
      "props": [
@@ -1459,7 +2403,7 @@
      ],
      "lines": [
       {
-       "say": "He attached himself to a citizen of that country, begging for anything.",
+       "say": "Dressed in rags, he attached himself to a citizen of that country, begging for anything.",
        "by": "narrator",
        "actors": [
         "younger",
@@ -1469,7 +2413,8 @@
         "younger": "shame",
         "citizen": "cunning"
        },
-       "intensity": 2
+       "intensity": 2,
+       "verse": "Luke 15:15"
       },
       {
        "say": "You want work? I have pigs that need feeding.",
@@ -1533,7 +2478,10 @@
        "intensity": 2,
        "action": {
         "younger": "walk:450"
-       }
+       },
+       "exit": [
+        "citizen:walk"
+       ]
       }
      ]
     },
@@ -1546,7 +2494,8 @@
      "cast": [
       {
        "who": "younger",
-       "x": 700.0
+       "x": 700.0,
+       "art": "man_ragged"
       }
      ],
      "props": [
@@ -1567,11 +2516,16 @@
        "art": "fold",
        "x": 1400.0,
        "s": 1.1
+      },
+      {
+       "art": "pods",
+       "x": 760.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "Day after day he scattered pods for the herd in the mud.",
+       "say": "Day after day he carried pods out to the herd in the mud.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -1581,8 +2535,9 @@
        },
        "intensity": 2,
        "action": {
-        "younger": "work"
-       }
+        "younger": "hold:pods"
+       },
+       "verse": "Luke 15:16"
       },
       {
        "say": "They were carob pods, coarse and bitter, food fit only for animals.",
@@ -1591,9 +2546,29 @@
         "younger"
        ],
        "emotion": {
-        "younger": "despair"
+        "younger": "weary"
        },
-       "intensity": 3
+       "intensity": 2,
+       "action": {
+        "younger": "walk:1050"
+       }
+      },
+      {
+       "say": "He scattered them, and the pigs came grunting.",
+       "by": "narrator",
+       "actors": [
+        "younger"
+       ],
+       "emotion": {
+        "younger": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "younger": "drop:pods"
+       },
+       "move": {
+        "pig": "walk:1180"
+       }
       },
       {
        "say": "And he was so hungry that he longed to fill his stomach with them.",
@@ -1604,7 +2579,7 @@
        "emotion": {
         "younger": "despair"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
         "younger": "sit"
        }
@@ -1627,7 +2602,7 @@
         "younger"
        ],
        "emotion": {
-        "younger": "grief"
+        "younger": "sad"
        },
        "intensity": 2,
        "offscreen": [
@@ -1641,7 +2616,7 @@
         "younger"
        ],
        "emotion": {
-        "younger": "grief"
+        "younger": "sad"
        },
        "intensity": 2,
        "action": {
@@ -1665,22 +2640,29 @@
      "cast": [
       {
        "who": "younger",
-       "x": 900.0
+       "x": 900.0,
+       "art": "man_ragged",
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
       }
      ],
      "props": [
       {
        "art": "pig",
-       "x": 1300.0
+       "x": 1350.0
       },
       {
        "art": "pig",
-       "x": 1500.0,
+       "x": 1550.0,
        "s": 0.9
       },
       {
        "art": "fold",
-       "x": 1450.0
+       "x": 1500.0
       }
      ],
      "lines": [
@@ -1707,7 +2689,8 @@
        "intensity": 2,
        "action": {
         "younger": "sit"
-       }
+       },
+       "verse": "Luke 15:17"
       },
       {
        "say": "How many hired servants of my father's have bread enough, and to spare.",
@@ -1719,7 +2702,10 @@
         "younger": "sad"
        },
        "intensity": 2,
-       "delivery": "soft"
+       "delivery": "soft",
+       "offscreen": [
+        "bread"
+       ]
       },
       {
        "say": "And I am dying here of hunger.",
@@ -1734,13 +2720,13 @@
        "delivery": "soft"
       },
       {
-       "say": "He thought of the servants on his father's farm, the lowest workers on the estate.",
+       "say": "He thought of the servants on his father's farm; even they ate well every day.",
        "by": "narrator",
        "actors": [
         "younger"
        ],
        "emotion": {
-        "younger": "despair"
+        "younger": "hope"
        },
        "intensity": 2,
        "offscreen": [
@@ -1749,24 +2735,13 @@
        ]
       },
       {
-       "say": "Even they ate well every day.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "hope"
-       },
-       "intensity": 2
-      },
-      {
        "say": "He began to rehearse another speech, just as he had once rehearsed the first.",
        "by": "narrator",
        "actors": [
         "younger"
        ],
        "emotion": {
-        "younger": "hope"
+        "younger": "determined"
        },
        "intensity": 2,
        "action": {
@@ -1782,7 +2757,8 @@
        "emotion": {
         "younger": "determined"
        },
-       "intensity": 2
+       "intensity": 2,
+       "verse": "Luke 15:18"
       },
       {
        "say": "And I will tell him, Father, I have sinned against heaven, and before you.",
@@ -1816,32 +2792,11 @@
        "emotion": {
         "younger": "hope"
        },
-       "intensity": 2
+       "intensity": 2,
+       "verse": "Luke 15:19"
       },
       {
-       "say": "It was a careful plan.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He did not expect to be forgiven, only to be fed.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "weary"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He would work, earn wages, and perhaps one day pay back some of what he had lost.",
+       "say": "It was a careful plan; he did not expect to be forgiven, only to be fed.",
        "by": "narrator",
        "actors": [
         "younger"
@@ -1861,9 +2816,9 @@
         "younger": "determined"
        },
        "intensity": 2,
-       "action": {
-        "younger": "walk:1700"
-       }
+       "exit": [
+        "younger:walk"
+       ]
       }
      ]
     },
@@ -1874,7 +2829,8 @@
      "cast": [
       {
        "who": "younger",
-       "x": 400.0
+       "x": 300.0,
+       "art": "man_ragged"
       }
      ],
      "props": [
@@ -1900,7 +2856,7 @@
        },
        "intensity": 2,
        "action": {
-        "younger": "walk:1500"
+        "younger": "walk:1000"
        }
       },
       {
@@ -1933,39 +2889,6 @@
         "younger"
        ],
        "emotion": {
-        "younger": "shame"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The neighbours would see him coming, ragged and thin and shamed.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "fear"
-       },
-       "intensity": 3
-      },
-      {
-       "say": "In those villages there was a custom for a son who lost his inheritance among the Gentiles.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "fear"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The people would break a pot at his feet and cut him off from the community forever.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
         "younger": "fear"
        },
        "intensity": 3
@@ -1980,9 +2903,9 @@
         "younger": "fear"
        },
        "intensity": 2,
-       "action": {
-        "younger": "walk:1800"
-       }
+       "exit": [
+        "younger:walk"
+       ]
       }
      ]
     }
@@ -1993,6 +2916,147 @@
    "ref": "Luke 15:20",
    "scenes": [
     {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "neighbour",
+       "x": 900.0
+      },
+      {
+       "who": "crowd",
+       "x": 1450.0,
+       "n": 4
+      },
+      {
+       "who": "younger",
+       "x": 1700.0,
+       "art": "man_ragged",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 600.0,
+       "s": 0.8
+      },
+      {
+       "art": "pot",
+       "x": 900.0,
+       "s": 0.8
+      },
+      {
+       "art": "house",
+       "x": 200.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "At the edge of his father's village, the neighbours were drawing water at the well.",
+       "by": "narrator",
+       "actors": [
+        "neighbour",
+        "crowd"
+       ],
+       "emotion": {
+        "neighbour": "calm",
+        "crowd": "joy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "father"
+       ]
+      },
+      {
+       "say": "Then, far down the road, a figure appeared, ragged and thin and stooped.",
+       "by": "narrator",
+       "actors": [
+        "younger"
+       ],
+       "emotion": {
+        "younger": "shame"
+       },
+       "intensity": 3,
+       "enter": [
+        "younger:walk"
+       ]
+      },
+      {
+       "say": "The neighbours saw him coming, and they knew him.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "neighbour": "point"
+       }
+      },
+      {
+       "say": "They whispered his name, and his shame went from mouth to mouth.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "cower"
+       }
+      },
+      {
+       "say": "There was an old custom for a son who lost his family's land among the Gentiles.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "neighbour": "hold:pot"
+       }
+      },
+      {
+       "say": "The village would smash a clay pot at his feet, and cut him off from the community forever.",
+       "by": "narrator",
+       "actors": [
+        "neighbour"
+       ],
+       "emotion": {
+        "neighbour": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "neighbour": "raise"
+       }
+      },
+      {
+       "say": "The young man stopped in the road, and waited for it.",
+       "by": "narrator",
+       "actors": [
+        "younger"
+       ],
+       "emotion": {
+        "younger": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "younger": "cower"
+       }
+      }
+     ]
+    },
+    {
      "place": "hills",
      "sky": "dusk",
      "fx": [
@@ -2001,23 +3065,24 @@
      "cast": [
       {
        "who": "father",
-       "x": 500.0
+       "x": 300.0
       },
       {
        "who": "younger",
-       "x": 1800.0,
+       "x": 1500.0,
+       "art": "man_ragged",
        "flip": true
       }
      ],
      "props": [
       {
        "art": "tree",
-       "x": 250.0
+       "x": 120.0
       }
      ],
      "lines": [
       {
-       "say": "But back on the farm, someone had been watching the road.",
+       "say": "But on the hill above the village, someone had been watching the road.",
        "by": "narrator",
        "actors": [
         "father"
@@ -2031,7 +3096,7 @@
        }
       },
       {
-       "say": "Every evening, for months, perhaps for years, the father had climbed the hill to look.",
+       "say": "Every evening, for months, perhaps for years, the father had climbed this hill to look.",
        "by": "narrator",
        "actors": [
         "father"
@@ -2045,15 +3110,20 @@
        "say": "And one evening, while the son was still a long way off, his father saw him.",
        "by": "narrator",
        "actors": [
-        "father"
+        "father",
+        "younger"
        ],
        "emotion": {
-        "father": "surprise"
+        "father": "surprise",
+        "younger": "shame"
        },
        "intensity": 3,
        "action": {
         "father": "point"
        },
+       "enter": [
+        "younger:walk"
+       ],
        "verse": "Luke 15:20"
       },
       {
@@ -2068,55 +3138,21 @@
        "intensity": 2
       },
       {
-       "say": "And the father ran.",
+       "say": "In that culture, an old man of dignity never ran; to run, he would have to hitch up his long robe and show his legs to the whole village.",
        "by": "narrator",
        "actors": [
         "father"
        ],
        "emotion": {
-        "father": "joy"
+        "father": "hope"
        },
-       "intensity": 3,
-       "action": {
-        "father": "run:1500"
-       },
-       "verse": "Luke 15:20"
+       "intensity": 2,
+       "offscreen": [
+        "robe"
+       ]
       },
       {
-       "say": "In that culture, an old man of dignity never ran.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "joy"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "To run, he had to hitch up his long robe and show his legs in front of the whole village.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "joy"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "It was undignified, even shameful, and he did not care.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "joy"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He ran so that he would reach his son before the village did.",
+       "say": "But the father ran, and the young man saw someone racing toward him down the road, and froze.",
        "by": "narrator",
        "actors": [
         "father",
@@ -2124,42 +3160,27 @@
        ],
        "emotion": {
         "father": "joy",
-        "younger": "fear"
+        "younger": "shocked"
        },
-       "intensity": 2
+       "intensity": 3,
+       "action": {
+        "father": "run:1260"
+       },
+       "verse": "Luke 15:20"
       },
       {
-       "say": "The young man saw someone racing toward him and stopped in the road.",
+       "say": "He ran so that he would reach his son before the pot could break.",
        "by": "narrator",
        "actors": [
+        "father",
         "younger"
        ],
        "emotion": {
+        "father": "love",
         "younger": "shocked"
        },
-       "intensity": 3
-      }
-     ]
-    },
-    {
-     "place": "hills",
-     "sky": "dusk",
-     "fx": [
-      "rays"
-     ],
-     "cast": [
-      {
-       "who": "father",
-       "x": 860.0
+       "intensity": 2
       },
-      {
-       "who": "younger",
-       "x": 1100.0,
-       "flip": true
-      }
-     ],
-     "props": [],
-     "lines": [
       {
        "say": "Before the son could say a word, his father threw his arms around his neck.",
        "by": "narrator",
@@ -2237,7 +3258,7 @@
        "delivery": "soft"
       },
       {
-       "say": "But he never reached the last line.",
+       "say": "But he never reached the last line; he never got to say, make me one of your hired servants.",
        "by": "narrator",
        "actors": [
         "younger",
@@ -2245,24 +3266,68 @@
        ],
        "emotion": {
         "younger": "shame",
-        "father": "love"
+        "father": "joy"
        },
-       "intensity": 2
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "father",
+       "x": 700.0
       },
       {
-       "say": "He never got to say, make me one of your hired servants.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "shame"
-       },
-       "intensity": 2
+       "who": "younger",
+       "x": 1000.0,
+       "art": "man_ragged",
+       "flip": true
       },
       {
-       "say": "His father had already turned to call over his shoulder.",
-       "by": "narrator",
+       "who": "servant",
+       "x": 1600.0,
+       "flip": true
+      },
+      {
+       "who": "neighbour",
+       "x": 300.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 0.9
+      },
+      {
+       "art": "robe",
+       "x": 1600.0,
+       "s": 0.9
+      },
+      {
+       "art": "ring",
+       "x": 1650.0,
+       "s": 1.6
+      },
+      {
+       "art": "sandals",
+       "x": 1560.0,
+       "s": 1.0
+      },
+      {
+       "art": "pot",
+       "x": 300.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Quick! Bring out the best robe, and put it on him.",
+       "by": "father",
        "actors": [
         "father"
        ],
@@ -2271,57 +3336,63 @@
        },
        "intensity": 3,
        "action": {
-        "father": "raise"
-       }
-      }
-     ]
-    },
-    {
-     "place": "city",
-     "sky": "dusk",
-     "fx": [],
-     "cast": [
-      {
-       "who": "father",
-       "x": 760.0
-      },
-      {
-       "who": "younger",
-       "x": 1000.0,
-       "flip": true
-      },
-      {
-       "who": "servant",
-       "x": 1500.0,
-       "flip": true
-      }
-     ],
-     "props": [
-      {
-       "art": "house",
-       "x": 1700.0,
-       "s": 0.9
-      }
-     ],
-     "lines": [
-      {
-       "say": "Quick! Bring out the best robe, and put it on him.",
-       "by": "father",
-       "to": "servant",
-       "actors": [
-        "father",
-        "servant"
-       ],
-       "emotion": {
-        "father": "joy",
-        "servant": "worried"
-       },
-       "intensity": 3,
-       "action": {
         "father": "point"
        },
        "delivery": "shout",
+       "enter": [
+        "servant:run"
+       ],
        "verse": "Luke 15:22"
+      },
+      {
+       "say": "The servant ran for it.",
+       "by": "narrator",
+       "actors": [
+        "servant"
+       ],
+       "emotion": {
+        "servant": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "servant": "hold:robe"
+       }
+      },
+      {
+       "say": "The best robe was the father's own, the robe worn for honoured guests.",
+       "by": "narrator",
+       "to": "father",
+       "actors": [
+        "servant",
+        "father",
+        "younger"
+       ],
+       "emotion": {
+        "servant": "happy",
+        "father": "joy",
+        "younger": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "servant": "give:robe"
+       }
+      },
+      {
+       "say": "And the father wrapped it around his son's rags with his own hands.",
+       "by": "narrator",
+       "to": "younger",
+       "actors": [
+        "father",
+        "younger"
+       ],
+       "emotion": {
+        "father": "joy",
+        "younger": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "father": "give:robe"
+       }
       },
       {
        "say": "Put a ring on his hand, and sandals on his feet.",
@@ -2333,12 +3404,30 @@
        ],
        "emotion": {
         "father": "joy",
-        "servant": "worried"
+        "servant": "happy"
        },
-       "intensity": 3
+       "intensity": 3,
+       "delivery": "shout"
       },
       {
-       "say": "The servant ran to obey.",
+       "say": "The ring was a signet, the seal of the family's authority.",
+       "by": "narrator",
+       "to": "younger",
+       "actors": [
+        "servant",
+        "younger"
+       ],
+       "emotion": {
+        "servant": "happy",
+        "younger": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "servant": "give:ring"
+       }
+      },
+      {
+       "say": "And sandals were worn by sons, never by servants, who went barefoot.",
        "by": "narrator",
        "actors": [
         "servant"
@@ -2348,54 +3437,23 @@
        },
        "intensity": 2,
        "action": {
-        "servant": "run:1150"
+        "servant": "drop:sandals"
        }
       },
       {
-       "say": "Every one of those gifts meant something.",
+       "say": "At the well, the neighbour lowered his pot, and slipped away.",
        "by": "narrator",
        "actors": [
-        "father",
-        "younger"
+        "neighbour"
        ],
        "emotion": {
-        "father": "joy",
-        "younger": "awe"
+        "neighbour": "shame"
        },
-       "intensity": 2
-      },
-      {
-       "say": "The best robe was the father's own, the robe worn for honoured guests.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "joy"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The ring was a signet, the seal of the family's authority.",
-       "by": "narrator",
-       "actors": [
-        "father"
-       ],
-       "emotion": {
-        "father": "joy"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "And sandals were worn by sons, never by servants, who went barefoot.",
-       "by": "narrator",
-       "actors": [
-        "younger"
-       ],
-       "emotion": {
-        "younger": "awe"
-       },
-       "intensity": 2
+       "intensity": 2,
+       "exit": [
+        "pot",
+        "neighbour:walk"
+       ]
       },
       {
        "say": "With three gifts, the father answered the speech his son never finished.",
@@ -2405,7 +3463,7 @@
         "younger"
        ],
        "emotion": {
-        "father": "joy",
+        "father": "love",
         "younger": "awe"
        },
        "intensity": 2
@@ -2422,7 +3480,7 @@
        "intensity": 2
       },
       {
-       "say": "Bring the fattened calf and kill it, and let us eat and celebrate.",
+       "say": "Bring the fattened calf, and let us eat and celebrate.",
        "by": "father",
        "to": "servant",
        "actors": [
@@ -2438,7 +3496,10 @@
         "father": "raise"
        },
        "delivery": "shout",
-       "verse": "Luke 15:23"
+       "verse": "Luke 15:23",
+       "offscreen": [
+        "calf"
+       ]
       },
       {
        "say": "For this son of mine was dead, and is alive again.",
@@ -2492,13 +3553,18 @@
       },
       {
        "who": "servant",
-       "x": 1500.0,
+       "x": 1550.0,
        "flip": true
       },
       {
        "who": "crowd",
        "x": 1700.0,
        "n": 5
+      },
+      {
+       "who": "crowd",
+       "x": 250.0,
+       "n": 4
       }
      ],
      "props": [
@@ -2508,7 +3574,7 @@
       },
       {
        "art": "bread",
-       "x": 900.0,
+       "x": 880.0,
        "y": 770.0,
        "s": 0.7
       },
@@ -2517,6 +3583,16 @@
        "x": 1000.0,
        "y": 770.0,
        "s": 0.6
+      },
+      {
+       "art": "calf",
+       "x": 1500.0,
+       "s": 0.9
+      },
+      {
+       "art": "drum",
+       "x": 300.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -2525,13 +3601,11 @@
        "by": "narrator",
        "actors": [
         "father",
-        "younger",
-        "crowd"
+        "younger"
        ],
        "emotion": {
         "father": "joy",
-        "younger": "awe",
-        "crowd": "neutral"
+        "younger": "awe"
        },
        "intensity": 3,
        "action": {
@@ -2548,20 +3622,26 @@
         "servant": "happy"
        },
        "intensity": 2,
-       "action": {
-        "servant": "carry"
-       }
+       "enter": [
+        "calf:walk"
+       ]
       },
       {
-       "say": "Musicians played, and the neighbours danced in the courtyard.",
+       "say": "Musicians played, drums beat, and the neighbours danced in the courtyard.",
        "by": "narrator",
        "actors": [
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "action": {
+        "crowd": "dance"
+       },
+       "enter": [
+        "crowd:walk"
+       ]
       },
       {
        "say": "The young man sat at his father's table in his father's robe, hardly able to believe it.",
@@ -2572,10 +3652,13 @@
        "emotion": {
         "younger": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "robe"
+       ]
       },
       {
-       "say": "The father moved from guest to guest, laughing like a younger man.",
+       "say": "The father moved from guest to guest, laughing like a young man.",
        "by": "narrator",
        "actors": [
         "father"
@@ -2596,7 +3679,7 @@
         "younger"
        ],
        "emotion": {
-        "father": "joy",
+        "father": "love",
         "younger": "love"
        },
        "intensity": 2
@@ -2609,7 +3692,7 @@
         "younger"
        ],
        "emotion": {
-        "father": "joy",
+        "father": "love",
         "younger": "joy"
        },
        "intensity": 3
@@ -2629,11 +3712,11 @@
      "cast": [
       {
        "who": "elder",
-       "x": 500.0
+       "x": 400.0
       },
       {
        "who": "servant",
-       "x": 1300.0,
+       "x": 1450.0,
        "flip": true
       }
      ],
@@ -2645,8 +3728,13 @@
       },
       {
        "art": "oxen",
-       "x": 200.0,
+       "x": 150.0,
        "s": 0.8
+      },
+      {
+       "art": "drum",
+       "x": 1650.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -2662,10 +3750,11 @@
        "intensity": 2,
        "action": {
         "elder": "work"
-       }
+       },
+       "verse": "Luke 15:25"
       },
       {
-       "say": "As he came near the house at dusk, he heard music and dancing.",
+       "say": "As he came near the house at dusk, he heard music, and drums, and dancing.",
        "by": "narrator",
        "actors": [
         "elder"
@@ -2690,7 +3779,10 @@
         "elder": "curious",
         "servant": "happy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "enter": [
+        "servant:walk"
+       ]
       },
       {
        "say": "Your brother has come home!",
@@ -2707,7 +3799,8 @@
        "intensity": 3,
        "action": {
         "servant": "wave"
-       }
+       },
+       "verse": "Luke 15:27"
       },
       {
        "say": "And your father has killed the fattened calf, because he has him back safe and sound.",
@@ -2742,7 +3835,7 @@
         "elder"
        ],
        "emotion": {
-        "elder": "rage"
+        "elder": "angry"
        },
        "intensity": 2
       },
@@ -2753,10 +3846,11 @@
         "elder"
        ],
        "emotion": {
-        "elder": "rage"
+        "elder": "angry"
        },
        "intensity": 2,
        "offscreen": [
+        "table",
         "father"
        ]
       },
@@ -2767,12 +3861,15 @@
         "elder"
        ],
        "emotion": {
-        "elder": "angry"
+        "elder": "contempt"
        },
        "intensity": 2,
        "action": {
         "elder": "shake"
        },
+       "exit": [
+        "servant:walk"
+       ],
        "offscreen": [
         "father"
        ]
@@ -2786,12 +3883,12 @@
      "cast": [
       {
        "who": "elder",
-       "x": 1100.0,
+       "x": 1150.0,
        "flip": true
       },
       {
        "who": "father",
-       "x": 500.0
+       "x": 400.0
       }
      ],
      "props": [
@@ -2813,8 +3910,11 @@
        },
        "intensity": 2,
        "action": {
-        "father": "walk:850"
-       }
+        "father": "walk:800"
+       },
+       "enter": [
+        "father:walk"
+       ]
       },
       {
        "say": "He left his own feast and came outside to plead with his son.",
@@ -2823,9 +3923,12 @@
         "father"
        ],
        "emotion": {
-        "father": "worried"
+        "father": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "table"
+       ]
       },
       {
        "say": "He went out to the angry son, just as he had run out to the lost one.",
@@ -2889,7 +3992,7 @@
        "intensity": 3
       },
       {
-       "say": "But when this son of yours comes back, who has devoured your property with prostitutes, you kill the fattened calf for him!",
+       "say": "But when this son of yours comes back, who has devoured your property, you kill the fattened calf for him!",
        "by": "elder",
        "to": "father",
        "actors": [
@@ -2904,10 +4007,14 @@
        "action": {
         "elder": "point"
        },
-       "verse": "Luke 15:30"
+       "verse": "Luke 15:30",
+       "offscreen": [
+        "calf",
+        "table"
+       ]
       },
       {
-       "say": "He would not even say, my brother.",
+       "say": "He would not even say, my brother; he said, this son of yours.",
        "by": "narrator",
        "actors": [
         "elder",
@@ -2916,17 +4023,6 @@
        "emotion": {
         "elder": "contempt",
         "father": "sad"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He said, this son of yours.",
-       "by": "narrator",
-       "actors": [
-        "elder"
-       ],
-       "emotion": {
-        "elder": "contempt"
        },
        "intensity": 2
       },
@@ -2949,7 +4045,7 @@
         "father"
        ],
        "emotion": {
-        "elder": "grief",
+        "elder": "sad",
         "father": "sad"
        },
        "intensity": 2
@@ -2961,7 +4057,7 @@
         "elder"
        ],
        "emotion": {
-        "elder": "grief"
+        "elder": "weary"
        },
        "intensity": 2
       },
@@ -2975,7 +4071,7 @@
        ],
        "emotion": {
         "father": "love",
-        "elder": "grief"
+        "elder": "weary"
        },
        "intensity": 2,
        "action": {
@@ -2994,7 +4090,7 @@
        ],
        "emotion": {
         "father": "love",
-        "elder": "grief"
+        "elder": "weary"
        },
        "intensity": 2,
        "delivery": "soft",
@@ -3010,7 +4106,7 @@
        ],
        "emotion": {
         "father": "hope",
-        "elder": "grief"
+        "elder": "weary"
        },
        "intensity": 2,
        "delivery": "soft"
@@ -3025,23 +4121,10 @@
        ],
        "emotion": {
         "father": "joy",
-        "elder": "grief"
+        "elder": "weary"
        },
        "intensity": 3,
        "delivery": "soft"
-      },
-      {
-       "say": "This son of yours, the elder said, and the father gently answered, this brother of yours.",
-       "by": "narrator",
-       "actors": [
-        "father",
-        "elder"
-       ],
-       "emotion": {
-        "father": "joy",
-        "elder": "worried"
-       },
-       "intensity": 2
       }
      ]
     }
@@ -3049,7 +4132,7 @@
   },
   {
    "title": "The Open Door",
-   "ref": "Luke 15:1-2, 15:32",
+   "ref": "Luke 15:32",
    "scenes": [
     {
      "place": "field",
@@ -3060,7 +4143,7 @@
      "cast": [
       {
        "who": "elder",
-       "x": 1100.0,
+       "x": 1150.0,
        "flip": true
       },
       {
@@ -3073,6 +4156,12 @@
        "art": "house",
        "x": 1700.0,
        "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 1650.0,
+       "y": 720.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -3084,8 +4173,8 @@
         "elder"
        ],
        "emotion": {
-        "father": "joy",
-        "elder": "worried"
+        "father": "hope",
+        "elder": "weary"
        },
        "intensity": 2,
        "offscreen": [
@@ -3107,18 +4196,21 @@
        }
       },
       {
-       "say": "We do not know if he took his place at the feast, or turned and walked away into the dark.",
+       "say": "We do not know if he took his place at the feast, or turned away into the dark.",
        "by": "narrator",
        "actors": [
         "elder"
        ],
        "emotion": {
-        "elder": "worried"
+        "elder": "sad"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "table"
+       ]
       },
       {
-       "say": "The father stands at the door, holding it open.",
+       "say": "The father stands at the door, the lamp burning behind him, holding it open.",
        "by": "narrator",
        "actors": [
         "father"
@@ -3138,7 +4230,7 @@
         "elder"
        ],
        "emotion": {
-        "elder": "worried"
+        "elder": "curious"
        },
        "intensity": 2,
        "offscreen": [
@@ -3191,9 +4283,9 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2,
+       "intensity": 3,
        "offscreen": [
         "younger"
        ]
@@ -3205,9 +4297,12 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       }
       },
       {
        "say": "And the Pharisees, standing at the edge, grumbling, were the elder brother.",
@@ -3233,7 +4328,7 @@
         "pharisee"
        ],
        "emotion": {
-        "pharisee": "worried"
+        "pharisee": "pride"
        },
        "intensity": 2
       },
@@ -3245,10 +4340,13 @@
         "jesus"
        ],
        "emotion": {
-        "pharisee": "worried",
+        "pharisee": "angry",
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "table"
+       ]
       },
       {
        "say": "The story is an invitation to them, as much as to anyone.",
@@ -3274,7 +4372,7 @@
        ],
        "emotion": {
         "jesus": "love",
-        "pharisee": "worried"
+        "pharisee": "angry"
        },
        "intensity": 2,
        "delivery": "soft"
@@ -3286,7 +4384,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "calm"
        },
        "intensity": 2
       },
@@ -3297,7 +4395,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "calm"
        },
        "intensity": 2,
        "offscreen": [
@@ -3311,7 +4409,7 @@
         "pharisee"
        ],
        "emotion": {
-        "pharisee": "worried"
+        "pharisee": "shame"
        },
        "intensity": 2
       },
@@ -3349,7 +4447,7 @@
        ],
        "emotion": {
         "jesus": "love",
-        "crowd": "neutral"
+        "crowd": "joy"
        },
        "intensity": 2,
        "offscreen": [
@@ -3363,7 +4461,7 @@
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "amused"
        },
        "intensity": 2,
        "offscreen": [
@@ -3404,7 +4502,10 @@
        "intensity": 3,
        "action": {
         "jesus": "bless"
-       }
+       },
+       "offscreen": [
+        "table"
+       ]
       }
      ]
     }

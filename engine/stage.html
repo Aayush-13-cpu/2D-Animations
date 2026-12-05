@@ -33,11 +33,11 @@ const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
 const FACE = {
   neutral: ["neutral", "neutral", "X"], calm: ["closed", "neutral", "X"], serene: ["neutral", "neutral", "X"], happy: ["happy", "neutral", "S"],
   joy: ["happy", "raised", "S"], love: ["happy", "worried", "X"], hope: ["neutral", "raised", "X"], awe: ["shocked", "raised", "E"],
-  curious: ["neutral", "raised", "X"], amused: ["happy", "neutral", "smirk"], surprise: ["shocked", "raised", "E"], shocked: ["shocked", "worried", "X"],
+  curious: ["neutral", "raised", "X"], amused: ["happy", "neutral", "smirk"], surprise: ["shocked", "raised", "E"], shocked: ["shocked", "worried", "E"],
   fear: ["shocked", "worried", "frown"], worried: ["neutral", "worried", "frown"], sad: ["sad", "worried", "frown"], grief: ["closed", "worried", "frown"],
   shame: ["sad", "worried", "frown"], weary: ["sad", "neutral", "X"], despair: ["sad", "worried", "E"], angry: ["angry", "angry", "frown"],
   rage: ["angry", "angry", "grit"], contempt: ["narrow", "neutral", "smirk"], pride: ["neutral", "raised", "smirk"], cunning: ["narrow", "angry", "smirk"],
-  determined: ["narrow", "angry", "grit"], menace: ["narrow", "angry", "X"],
+  determined: ["neutral", "angry", "X"], menace: ["narrow", "angry", "X"],
 };
 const JOINTS = ["torso", "head", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
 const POSE_EASE = 8, ENTER = 12, EXIT = 8, DIP = 10;
@@ -94,6 +94,7 @@ const SKIES = {
   night: { top: "#0f1b3d", bottom: "#2b3f73", orb: [1680, 180, 46, "#f6efd2"], tint: ["#1e2f6b", 0.36], stars: true },
   storm: { top: "#3c4654", bottom: "#7b8794", orb: null, tint: ["#3c4654", 0.3] },
 };
+const LEGGED = new Set(["walk", "run", "fly"]);
 const EASE = {
   linear: t => t,
   easeInOutCubic: t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
@@ -168,6 +169,11 @@ function transformAt(d, base, f) {
   for (const [k, def] of [["x", 0], ["y", 0], ["scale", 1], ["rotation", 0]]) tr[k] = track(d.beats || [], b => b.transform?.[k], base[k] ?? def, f);
   return tr;
 }
+function facing(d, f) {  // true = faces left; a beat may turn the figure (walking the other way, turning back)
+  let left = !!d.flip;
+  for (const b of d.beats || []) { if (b.frame > f) break; if (b.flip != null) left = b.flip; }
+  return left;
+}
 function show(nodes, id, fallback) {  // art without that part (an older or special face) shows its fallback
   const pick = nodes.some(n => n.id === id) ? id : fallback;
   for (const n of nodes) n.setAttribute("display", n.id === pick ? "inline" : "none");
@@ -196,8 +202,8 @@ async function buildCharacter(d, parent, scene) {
   const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
   const pupils = [...svg.querySelectorAll(".pupil")];
   // who to look at: the nearest other figure in the shot (screen direction), else straight ahead
-  const myX = d.rig.transform?.x ?? 0;
-  const others = scene.characters.filter(o => o !== d).map(o => o.rig?.transform?.x ?? 0);
+  const myX = d.mark?.[0] ?? d.rig.transform?.x ?? 0;  // marks: where each stands once on stage
+  const others = scene.characters.filter(o => o !== d).map(o => o.mark?.[0] ?? o.rig?.transform?.x ?? 0);
   const nearest = others.sort((a, b) => Math.abs(a - myX) - Math.abs(b - myX))[0];
   const lookDir = nearest === undefined || Math.abs(nearest - myX) < 1 ? 0 : Math.sign(nearest - myX);
   const [rx, ry] = (svg.querySelector("#char_root")?.getAttribute("data-pivot") || "250 786").split(" ").map(Number);
@@ -211,14 +217,14 @@ async function buildCharacter(d, parent, scene) {
       if (!life || d.rig.visible === false) return hide(g);
       g.setAttribute("display", "inline");
       const base = d.rig.transform || {};
-      const an = animate(d.animation, life.pIn), tr = transformAt(d, base, f), flip = d.flip ? -1 : 1;
+      const an = animate(d.animation, life.pIn), tr = transformAt(d, base, f), flip = facing(d, f) ? -1 : 1;
       // Gait: while a move marked walk/run is under way, legs and arms cycle in time, the body bobs and leans into
       // the move. Stride strength follows the actual speed, so steps ease in and out with the move itself.
-      let gait = null;
-      for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) gait = b.gait ? b : null; }
+      let gait = null;  // a "ride" or "lift" move is carried: no stepping
+      for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) gait = LEGGED.has(b.gait) ? b : null; }
       let swing = 0, bob = 0, lean = 0, moveDir = 0;
       if (gait) {
-        const run = gait.gait === "run", dx = tr.x - transformAt(d, base, f - 1).x;
+        const run = gait.gait !== "walk", dx = tr.x - transformAt(d, base, f - 1).x;
         const k = EASE.easeInOutCubic(clamp01(Math.abs(dx) / tr.scale / (run ? 1.6 : 0.7)));
         const ph = ((f - gait.frame) / (run ? 12 : 18)) * 2 * Math.PI;
         swing = (run ? 34 : 24) * k * Math.sin(ph);
@@ -230,7 +236,7 @@ async function buildCharacter(d, parent, scene) {
       g.setAttribute("opacity", an.o * life.pOut);
       if (shadow) {  // contact shadow stays on the ground: shrinks at the top of each step, fades as the figure rises
         const groundY = base.y ?? 0, lift = Math.max(0, groundY - tr.y) + bob, k = 1 / (1 + lift / (60 * tr.scale));
-        shadow.setAttribute("transform", `translate(${tr.x} ${Math.max(tr.y, groundY) + an.dy}) scale(${tr.scale * an.s * k})`);
+        shadow.setAttribute("transform", `translate(${tr.x} ${groundY + 0.25 * Math.max(0, tr.y - groundY) + an.dy}) scale(${tr.scale * an.s * k})`);  // sitting sinks the hips, not the folded feet
         shadow.setAttribute("opacity", (TH.shadow * an.o * life.pOut * k).toFixed(3));
       }
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
@@ -273,6 +279,7 @@ async function buildProp(d, parent) {
   const anchor = svg.getAttribute("data-anchor");  // base point in content coords; default = centre of the art
   const [ax, ay] = anchor ? anchor.split(" ").map(Number).map((v, i) => v - (i ? svg.vb.y : svg.vb.x)) : [w / 2, h / 2];
   const flame = svg.querySelector("#flame");
+  const grazers = [...svg.querySelectorAll(".graze")];  // a flock: every animal grazes on its own rhythm
   (d.beats ||= []).sort((a, b) => a.frame - b.frame);
   const phase = hash(d.id);
   return {
@@ -280,8 +287,17 @@ async function buildProp(d, parent) {
       const life = lifetime(d, s, f);
       if (!life || d.visible === false) return hide(g);
       g.setAttribute("display", "inline");
-      const an = animate(d.animation, life.pIn), tr = transformAt(d, d.transform || {}, f), flip = d.flip ? -1 : 1;
+      const an = animate(d.animation, life.pIn), tr = transformAt(d, d.transform || {}, f), flip = facing(d, f) ? -1 : 1;
       let rot = tr.rotation, dy = an.dy, idleS = 1;
+      let moving = null;
+      for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) moving = b.gait ? b : null; }
+      if (moving) {  // an animal trots: a quick hop and rock while it is actually moving
+        const dx = Math.abs(tr.x - transformAt(d, d.transform || {}, f - 1).x), k = clamp01(dx / 2);
+        dy -= 7 * tr.scale * k * Math.abs(Math.sin(f * 0.55 + phase));
+        rot += 4 * k * Math.sin(f * 0.55 + phase);
+      }
+      if (d.idle === "graze") { dy += 1.5 * Math.sin(f / 23 + phase); rot += 1.5 * Math.sin(f / 37 + phase); }
+      grazers.forEach((n, i) => n.setAttribute("transform", `translate(0 ${(1.8 * Math.sin(f / (18 + i % 7) + i * 1.7)).toFixed(2)}) rotate(${(2 * Math.sin(f / (29 + i % 5) + i)).toFixed(2)} ${n.dataset.c || "0 0"})`));
       if (d.idle === "sway") rot += 3 * Math.sin(f / 45 + phase);
       if (d.idle === "bob") dy += 6 * Math.sin(f / 30 + phase);
       if (d.idle === "flicker") {
@@ -299,6 +315,7 @@ function buildText(d, parent, sc) {
   if (d.style === "balloon") return buildBalloon(d, parent, sc);
   if (d.style === "sfx") return buildSfx(d, parent, sc);
   if (d.style === "focus") return buildFocus(d, parent);
+  if (d.style === "label") return buildLabel(d, parent, sc);
   if (d.style === "cc" && TH.style === "comic") return buildBox({ ...d, style: "box" }, parent);  // comics letter narration in boxes
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   // chapter card: the title on a full frame of the theme's ink with a soft vignette, not over the action
@@ -467,6 +484,34 @@ function buildBalloon(d, parent, sc) {  // a character's line: balloon over (or 
     },
   };
 }
+function buildLabel(d, parent, sc) {  // explainer name tag: a lowercase name beside the head, a hand-drawn arrow to it
+  const size = 58, g = el("g", {}, parent);
+  const arrow = el("path", { fill: "none", stroke: "#ffffff", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  const n = el("text", { "font-family": BODY, "font-weight": 800, "font-size": size, fill: "#ffffff", stroke: "#1a1a1a", "stroke-width": 8,
+    "paint-order": "stroke", "stroke-linejoin": "round", "dominant-baseline": "central" }, g);
+  n.textContent = d.text;
+  let tw = 0;
+  return {
+    g, fit() { tw = n.getComputedTextLength(); },
+    render(s, f) {
+      const life = lifetime(d, s, f), a = sc.byId[d.speaker]?.at;
+      if (!life || !a) return hide(g);
+      g.setAttribute("display", "inline");
+      const [hx, hy] = toScreen(a.x, a.y - (a.lying ? 30 : 138) * a.s), hr = 46 * a.s * CAM.zoom;
+      if (hx < 40 || hx > W - 40 || hy < 40 || hy > H - 40) return hide(g);  // never point at someone out of shot
+      const side = hx > W / 2 ? -1 : 1, gap = hr + 120;  // on the roomier side of the head
+      const tx = Math.min(W - 60 - tw, Math.max(60, side > 0 ? hx + gap : hx - gap - tw)), ty = Math.max(90, hy - hr * 0.9 - 40);
+      n.setAttribute("x", tx.toFixed(1)); n.setAttribute("y", ty.toFixed(1));
+      const sx = side > 0 ? tx - 14 : tx + tw + 14, sy = ty + 18, ex = hx + side * (hr + 14), ey = hy - hr * 0.2;
+      const p = clamp01((f - d.enter_frame + 1) / 10), mx = (sx + ex) / 2, my = Math.max(sy, ey) + 40;
+      const qx = sx + (mx - sx) * p * 2, qy = sy + (my - sy) * p * 2;  // the arrow draws itself out
+      const bx = lerp(sx, ex, p), by = lerp(sy, ey, p), ang = Math.atan2(by - my, bx - mx);
+      arrow.setAttribute("d", `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${(p < 0.5 ? qx : mx).toFixed(1)} ${(p < 0.5 ? qy : my).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`
+        + (p > 0.9 ? ` M${(bx - 22 * Math.cos(ang - 0.5)).toFixed(1)} ${(by - 22 * Math.sin(ang - 0.5)).toFixed(1)} L${bx.toFixed(1)} ${by.toFixed(1)} L${(bx - 22 * Math.cos(ang + 0.5)).toFixed(1)} ${(by - 22 * Math.sin(ang + 0.5)).toFixed(1)}` : ""));
+      g.setAttribute("opacity", (clamp01(p * 3) * life.pOut).toFixed(3));
+    },
+  };
+}
 function buildSfx(d, parent, sc) {  // a sound effect: big tilted letters on a jagged burst beside the actor
   const size = TEXT_STYLES.sfx.size * lettering(), g = el("g", {}, parent);
   const burst = el("path", { fill: TH.accent, stroke: "#111111", "stroke-width": 6, "stroke-linejoin": "round" }, g);
@@ -591,7 +636,7 @@ const FX_BUILDERS = {
     return t => { const p = EASE.easeOutCubic(clamp01(t / 3)); d.setAttribute("transform", `translate(${W / 2 + 60 * Math.sin(t)} ${lerp(-60, H * 0.28, p) + 8 * Math.sin(t * 3)}) scale(2.4)`); wing.setAttribute("transform", `rotate(${25 * Math.sin(t * 9)} 4 -4)`); };
   },
   mist(g) {
-    const bands = [0, 1, 2].map(i => el("ellipse", { cx: W / 2, cy: H * 0.65 + i * 60, rx: W * 0.6, ry: 50 + i * 10, fill: "#ffffff", opacity: 0.28 }, g));
+    const bands = [0, 1, 2].map(i => el("ellipse", { cx: W / 2, cy: H * 0.8 + i * 45, rx: W * 0.6, ry: 36 + i * 10, fill: "#ffffff", opacity: 0.16 }, g));
     return t => bands.forEach((b, i) => b.setAttribute("transform", `translate(${120 * Math.sin(t * 0.15 + i * 2)} 0)`));
   },
   ripples(g) {

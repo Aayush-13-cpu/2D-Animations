@@ -1,0 +1,2888 @@
+{
+ "format": "zen/1",
+ "id": "the-man-who-ran-from-his-shadow",
+ "title": "The Man Who Ran From His Shadow",
+ "channel": "osho",
+ "order": 7,
+ "logline": "A man so afraid of his own shadow that he runs until he drops; a rope mistaken for a snake; a samurai who learns where heaven and hell begin; a tea master who faces a sword; a hermit who invites his demons to stay. Five old stories about fear, and the strange way it ends: not by running, but by stopping.",
+ "style": "philosophical ink and paper animation",
+ "characters": {
+  "runner": {
+   "name": "Runner",
+   "art": "man",
+   "role": "The man who flees his own shadow",
+   "description": "A man in one of Chuang Tzu's stories who is so disturbed by his shadow and his footprints that he tries to outrun them.",
+   "look": "Blue tunic, short dark hair, sweat on his brow.",
+   "personality": "Anxious, stubborn, tireless, never still.",
+   "acting": "Glances over his shoulder, breaks into a run, stumbles, runs faster; at last sits in the shade.",
+   "aliases": [
+    "the man",
+    "the runner",
+    "the frightened man"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "That what we flee follows us at exactly our own speed."
+  },
+  "shade": {
+   "name": "Shadow",
+   "art": "shadow",
+   "role": "The runner's own shadow",
+   "description": "The man's shadow, drawn here as a dark copy of him that follows wherever he goes and does whatever he does.",
+   "look": "A dark silhouette of the runner, with only the eyes showing.",
+   "personality": "Silent, patient, harmless.",
+   "acting": "Copies the runner's every move a step behind; disappears in the shade.",
+   "aliases": [
+    "the shadow",
+    "his shadow"
+   ],
+   "default_emotion": "calm",
+   "archetype": "other",
+   "teaching": "That fear is often our own shape thrown on the ground."
+  },
+  "villager": {
+   "name": "Villager",
+   "art": "townsman",
+   "role": "The man who sees a snake",
+   "description": "A villager walking home at dusk along a narrow path beside the fields.",
+   "look": "Blue tunic, short dark hair, a basket on his arm.",
+   "personality": "Ordinary, jumpy, honest.",
+   "acting": "Freezes, leaps back, shouts, points with a shaking hand.",
+   "aliases": [
+    "the villager",
+    "the man on the path"
+   ],
+   "default_emotion": "fear",
+   "voice": "am_eric",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "That the snake was never there."
+  },
+  "grandma": {
+   "name": "Old woman",
+   "art": "townswoman",
+   "role": "The old woman with the lamp",
+   "description": "An old woman of the village who has walked that path for sixty years.",
+   "look": "Brown dress, headscarf, apron, a clay lamp.",
+   "personality": "Unhurried, practical, amused.",
+   "acting": "Shuffles up with the lamp, bends down, picks up the rope, laughs.",
+   "aliases": [
+    "the old woman",
+    "the grandmother"
+   ],
+   "default_emotion": "calm",
+   "voice": "af_sarah",
+   "speed": 0.92,
+   "archetype": "master",
+   "teaching": "That light ends fear without a fight."
+  },
+  "hakuin": {
+   "name": "Hakuin",
+   "art": "master",
+   "role": "The Zen master who shows a samurai heaven and hell",
+   "description": "Hakuin Ekaku, the great Japanese Zen master of the eighteenth century, famous for his sharp tongue and his paintings.",
+   "look": "Saffron robe, grey beard and brows, bare feet, bright eyes.",
+   "personality": "Fearless, mischievous, compassionate.",
+   "acting": "Sits still, then needles, then points straight at the heart.",
+   "aliases": [
+    "the master",
+    "the old master",
+    "Hakuin Ekaku"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_daniel",
+   "speed": 0.88,
+   "archetype": "master",
+   "teaching": "That heaven and hell are opened from inside."
+  },
+  "nobushige": {
+   "name": "Nobushige",
+   "art": "samurai",
+   "role": "The samurai who asks about heaven and hell",
+   "description": "A proud samurai who comes to Hakuin with a question about the afterlife.",
+   "look": "Dark blue armour-robe, topknot, two swords at the sash.",
+   "personality": "Proud, quick to anger, honest enough to learn.",
+   "acting": "Stands very straight; flushes red; grips his sword; bows to the ground.",
+   "aliases": [
+    "the samurai",
+    "the warrior",
+    "the soldier"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_onyx",
+   "speed": 0.9,
+   "archetype": "seeker",
+   "teaching": "That anger is a door, and so is its ending."
+  },
+  "teamaster": {
+   "name": "Tea master",
+   "art": "servant",
+   "role": "The tea master challenged to a duel",
+   "description": "A gentle tea master in the service of a great lord, who has never held a sword in his life.",
+   "look": "Plain linen tunic, rope belt, head cloth.",
+   "personality": "Polite, careful, frightened, then utterly calm.",
+   "acting": "Bows, trembles, kneels to make tea, moves with slow complete attention.",
+   "aliases": [
+    "the tea master",
+    "the little man"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "archetype": "everyman",
+   "teaching": "That full attention leaves no room for fear."
+  },
+  "ronin": {
+   "name": "Ronin",
+   "art": "robber",
+   "role": "The masterless samurai who picks a fight",
+   "description": "A wandering swordsman without a master, who insults the tea master to provoke a duel.",
+   "look": "Rough dark clothes, a mask, a long sword.",
+   "personality": "Bullying, vain, a fine judge of opponents.",
+   "acting": "Swaggers, sneers, grips his sword, backs away step by step.",
+   "aliases": [
+    "the ronin",
+    "the swordsman",
+    "the bully"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "archetype": "other",
+   "teaching": "That a bully knows a man who is not afraid."
+  },
+  "swordmaster": {
+   "name": "Sword master",
+   "art": "elder",
+   "role": "The fencing teacher who asks for tea",
+   "description": "A famous master of the sword in the city, to whom the tea master runs for help.",
+   "look": "Grey beard, brown tunic, a staff.",
+   "personality": "Wise, warm, perceptive.",
+   "acting": "Listens, watches the tea master's hands, smiles.",
+   "aliases": [
+    "the sword master",
+    "the fencing teacher"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_lewis",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "That the tea master already had the skill he needed."
+  },
+  "milarepa": {
+   "name": "Milarepa",
+   "art": "seeker_ragged",
+   "role": "The hermit who meets his demons",
+   "description": "Milarepa, the poet-saint of Tibet in the eleventh century, who meditated for years in mountain caves.",
+   "look": "A thin cotton robe, patched and torn, long black hair, bare feet.",
+   "personality": "Brave, hot-blooded at first, then deeply gentle.",
+   "acting": "Shouts, chases, throws things; then sits; then walks straight into the demon's mouth.",
+   "aliases": [
+    "the hermit",
+    "the yogi",
+    "the young man"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_liam",
+   "speed": 0.95,
+   "archetype": "seeker",
+   "teaching": "That what we stop resisting loses its power."
+  },
+  "demon": {
+   "name": "Demon",
+   "art": "mephisto",
+   "role": "The demons in Milarepa's cave",
+   "description": "The demons who fill Milarepa's cave one evening, a picture of every fear and craving in the mind.",
+   "look": "Red skin, black hair swept into horns, black and crimson robes.",
+   "personality": "Grinning, mocking, enormous, finally gone.",
+   "acting": "Leers, laughs, blasts fire, grows bigger; vanishes.",
+   "aliases": [
+    "the demons",
+    "the demon",
+    "the biggest demon"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_fenrir",
+   "speed": 0.85,
+   "fx": "red",
+   "archetype": "other",
+   "teaching": "That our demons feed on our struggle."
+  },
+  "dervish": {
+   "name": "Dervish",
+   "art": "monk",
+   "role": "The Sufi who meets the Plague on the road",
+   "description": "A wandering Sufi dervish crossing the desert towards Baghdad.",
+   "look": "Patched brown robe, tall felt hat, a staff.",
+   "personality": "Gentle, curious, unafraid.",
+   "acting": "Walks with a staff, stops to greet strangers, asks direct questions.",
+   "aliases": [
+    "the dervish",
+    "the traveller",
+    "the holy man"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_lewis",
+   "speed": 0.92,
+   "archetype": "seeker",
+   "teaching": "That fear kills more than the danger."
+  },
+  "plague": {
+   "name": "Plague",
+   "art": "mephisto",
+   "role": "The Plague in human shape",
+   "description": "Plague itself, met by the dervish on the road, in the shape of a tall stranger.",
+   "look": "Red skin, black hair swept into horns, black and crimson robes.",
+   "personality": "Cold, businesslike, honest.",
+   "acting": "Strides, counts on long fingers, shrugs.",
+   "aliases": [
+    "the plague",
+    "the stranger",
+    "the figure"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_fenrir",
+   "speed": 0.85,
+   "fx": "green",
+   "archetype": "other",
+   "teaching": "That it took only what it said it would."
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Shadow and the Footprints",
+   "ref": "Chuang Tzu, chapter 31",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "runner",
+       "x": 700.0
+      },
+      {
+       "who": "shade",
+       "x": 560.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1600.0,
+       "s": 1.1
+      },
+      {
+       "art": "rock",
+       "x": 300.0,
+       "s": 0.8
+      },
+      {
+       "art": "bush",
+       "x": 1950.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Chuang Tzu tells of a man who was disturbed by his own shadow.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "calm",
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "Wherever he went, there it was, a dark shape lying on the ground beside him, copying everything he did.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "He walked a little faster, to leave it behind. It walked a little faster too.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "fear",
+        "shade": "calm"
+       },
+       "intensity": 3,
+       "move": {
+        "runner": "walk:900",
+        "shade": "walk:760"
+       }
+      },
+      {
+       "say": "He looked back, and saw something else: his footprints, a long line of them in the dust, following him wherever he went.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "It was unbearable: a shadow at his side and a trail of footprints at his back.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "cower"
+       }
+      },
+      {
+       "say": "He tried hiding his feet. He tried walking on stones. He tried walking at night, but the moon gave him a shadow too.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "shake"
+       }
+      },
+      {
+       "say": "He was a determined man, and he decided that the problem was speed.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "point"
+       }
+      },
+      {
+       "say": "So he started to run.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "fear",
+        "shade": "calm"
+       },
+       "intensity": 3,
+       "move": {
+        "runner": "run:1300",
+        "shade": "run:1160"
+       }
+      },
+      {
+       "say": "He ran across the hills and back again, and the shadow ran beside him, matching him stride for stride.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "determined",
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "runner": "run:500",
+        "shade": "run:640"
+       }
+      },
+      {
+       "say": "When he ran towards the sun, the shadow ran behind him; when he turned round, it raced ahead of him, as if it were leading the way.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "He stopped, panting, and looked down. There it was, still with him, and the footprints were longer than ever.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "Faster, he told himself. If I go fast enough, I will leave them both behind.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "scream"
+       }
+      },
+      {
+       "say": "He ran faster.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "determined",
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "runner": "run:1450",
+        "shade": "run:1310"
+       }
+      },
+      {
+       "say": "He ran until the sun went down and came up again, and still they followed.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "weary",
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "runner": "run:400",
+        "shade": "run:540"
+       }
+      },
+      {
+       "say": "He never stopped to rest, because every time he slowed down, the shadow slowed down too, and he could not bear to see it.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "He ran until his heart gave out.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "despair",
+        "shade": "calm"
+       },
+       "intensity": 3,
+       "move": {
+        "runner": "run:1150",
+        "shade": "run:1010"
+       }
+      },
+      {
+       "say": "And he fell down dead in the dust, with his shadow lying beside him.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "runner": "fall"
+       }
+      },
+      {
+       "say": "The shadow lay there quietly beside him, exactly as it always had. It had never meant him any harm.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "despair"
+       },
+       "intensity": 3,
+       "pause": 1.0
+      },
+      {
+       "say": "Chuang Tzu says: the fool did not understand that if he had only sat down in the shade, his shadow would have vanished.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0
+      },
+      {
+       "say": "And if he had sat still, there would have been no more footprints.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "pause": 1.0
+      },
+      {
+       "say": "Sit in the shade, and the shadow disappears.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What We Run From",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "runner",
+       "x": 760.0
+      },
+      {
+       "who": "shade",
+       "x": 620.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1500.0,
+       "s": 1.1
+      },
+      {
+       "art": "rock",
+       "x": 300.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "It is a funny story, and a terrible one. Most of us are running from a shadow of one kind or another.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "worried",
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "The fear of being nobody, the fear of failure, the fear of being alone, the fear of being found out.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "cower"
+       }
+      },
+      {
+       "say": "We fill our days with noise and work and entertainment, partly so that we never have to sit still with ourselves.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "fear"
+       },
+       "intensity": 3,
+       "move": {
+        "runner": "walk:1000",
+        "shade": "walk:860"
+       }
+      },
+      {
+       "say": "And the faster we run, the more the thing we fear seems to keep pace with us.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "Osho said that this is the whole problem of the mind: it tries to solve by running what can only be solved by stopping.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "shake"
+       }
+      },
+      {
+       "say": "Watch yourself on an evening with nothing to do. How long before you reach for your phone, the television, the fridge, anything?",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "There is a small, quiet discomfort that arrives when everything stops, and most of us will do almost anything to avoid meeting it.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "nod"
+       }
+      },
+      {
+       "say": "So we keep moving, and the discomfort keeps pace, and it grows a little bigger every year, because we have never once turned round to look at it.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "runner": "cower"
+       }
+      },
+      {
+       "say": "The old stories all say the same surprising thing: the way out of fear is not through, around or away. It is to stop.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "nod"
+       }
+      },
+      {
+       "say": "A shadow is not an enemy; it is only the shape we cast when we stand in the light.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "It cannot be defeated, because there is nothing there to defeat. It can only be understood.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "nod"
+       }
+      },
+      {
+       "say": "And the moment it is understood, it stops being frightening, the way a shape in a dark room stops being frightening when someone turns on the light.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "Chuang Tzu tells the story as a joke about a fool, but he does not mean only fools. He means all of us, and he means the mind.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "The next four stories come from India, Japan, Tibet and the Sufi world, and each one shows a different way that fear ends.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Rope and the Snake",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "villager",
+       "x": 500.0
+      },
+      {
+       "who": "grandma",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "rope",
+       "x": 900.0,
+       "y": 870.0,
+       "s": 0.8
+      },
+      {
+       "art": "lamp",
+       "x": -170.0,
+       "y": 860.0,
+       "s": 0.6
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 0.8
+      },
+      {
+       "art": "bush",
+       "x": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "India has its own version of this teaching, told by the great philosopher Shankara more than twelve centuries ago.",
+       "by": "narrator",
+       "actors": [
+        "villager"
+       ],
+       "emotion": {
+        "villager": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "villager": "walk:700"
+       }
+      },
+      {
+       "say": "A man is walking home at dusk along a narrow path between the fields.",
+       "by": "narrator",
+       "actors": [
+        "villager"
+       ],
+       "emotion": {
+        "villager": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "villager": "look"
+       }
+      },
+      {
+       "say": "Suddenly he freezes. There, across the path in front of him, lies a snake.",
+       "by": "narrator",
+       "actors": [
+        "villager"
+       ],
+       "emotion": {
+        "villager": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "villager": "jump"
+       }
+      },
+      {
+       "say": "His heart pounds; his legs turn to water; he cannot go forward and he dares not turn his back on it.",
+       "by": "narrator",
+       "actors": [
+        "villager"
+       ],
+       "emotion": {
+        "villager": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "villager": "cower"
+       }
+      },
+      {
+       "say": "Snake! There is a snake on the path! Bring sticks!",
+       "by": "villager",
+       "to": "crowd",
+       "actors": [
+        "villager",
+        "crowd"
+       ],
+       "emotion": {
+        "villager": "fear",
+        "crowd": "neutral"
+       },
+       "intensity": 3,
+       "action": {
+        "villager": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "People come running from the houses, and stand at a safe distance, shouting advice.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       }
+      },
+      {
+       "say": "Some say it is a cobra. Someone is certain he saw it move. A child starts to cry.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "Then an old woman comes shuffling up the path with a little clay lamp.",
+       "by": "narrator",
+       "actors": [
+        "grandma",
+        "villager"
+       ],
+       "emotion": {
+        "grandma": "calm",
+        "villager": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "hold:lamp"
+       },
+       "move": {
+        "grandma": "walk:820"
+       }
+      },
+      {
+       "say": "She holds the lamp low over the thing on the path, and peers at it.",
+       "by": "narrator",
+       "actors": [
+        "grandma"
+       ],
+       "emotion": {
+        "grandma": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "look"
+       }
+      },
+      {
+       "say": "And she laughs.",
+       "by": "narrator",
+       "actors": [
+        "grandma"
+       ],
+       "emotion": {
+        "grandma": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "laugh"
+       }
+      },
+      {
+       "say": "Your snake is a rope. Somebody dropped it carrying the hay.",
+       "by": "grandma",
+       "to": "villager",
+       "actors": [
+        "grandma",
+        "villager"
+       ],
+       "emotion": {
+        "grandma": "amused",
+        "villager": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "point"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "He looks again, in the light of the lamp, and it is a rope. It always was a rope.",
+       "by": "narrator",
+       "actors": [
+        "villager"
+       ],
+       "emotion": {
+        "villager": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "villager": "look"
+       }
+      },
+      {
+       "say": "His heart is still pounding, his knees are still shaking, and all of it, every drop of that terror, was produced by a piece of string.",
+       "by": "narrator",
+       "actors": [
+        "villager"
+       ],
+       "emotion": {
+        "villager": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "villager": "laugh"
+       }
+      },
+      {
+       "say": "The fear is gone in an instant. Nobody had to fight the snake, or kill it, or drive it away.",
+       "by": "narrator",
+       "actors": [
+        "villager",
+        "crowd"
+       ],
+       "emotion": {
+        "villager": "amused",
+        "crowd": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "villager": "laugh"
+       }
+      },
+      {
+       "say": "There was never any snake to fight. There was only a rope, and darkness, and a frightened imagination.",
+       "by": "narrator",
+       "actors": [
+        "grandma"
+       ],
+       "emotion": {
+        "grandma": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "nod"
+       }
+      },
+      {
+       "say": "Shankara used the story to say something enormous: that most of what we fear is the world misread in poor light.",
+       "by": "narrator",
+       "actors": [
+        "grandma"
+       ],
+       "emotion": {
+        "grandma": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "raise"
+       }
+      },
+      {
+       "say": "In Sanskrit the image became so famous that it has its own name: rajju-sarpa, the rope-snake.",
+       "by": "narrator",
+       "actors": [
+        "grandma"
+       ],
+       "emotion": {
+        "grandma": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "nod"
+       }
+      },
+      {
+       "say": "The fear was real; the heartbeat was real; the shouting neighbours were real. Only the snake was missing.",
+       "by": "narrator",
+       "actors": [
+        "grandma"
+       ],
+       "emotion": {
+        "grandma": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "look"
+       }
+      },
+      {
+       "say": "What is needed is not a bigger stick. What is needed is a lamp.",
+       "by": "narrator",
+       "actors": [
+        "grandma"
+       ],
+       "emotion": {
+        "grandma": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "grandma": "reach"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Heaven and Hell",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "hakuin",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "nobushige",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "mat",
+       "x": 780.0,
+       "s": 1.3
+      },
+      {
+       "art": "bamboo",
+       "x": 1700.0
+      },
+      {
+       "art": "pagoda",
+       "x": 250.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "In Japan they tell of a samurai named Nobushige who came to the Zen master Hakuin with a question.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "meditate"
+       }
+      },
+      {
+       "say": "Hakuin was the most famous teacher of his age, a farmer's son who had become a master by sitting through years of his own terror and doubt.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "nod"
+       }
+      },
+      {
+       "say": "He was a warrior, trained to face death without flinching, and he wanted to know what was waiting on the other side.",
+       "by": "narrator",
+       "actors": [
+        "nobushige"
+       ],
+       "emotion": {
+        "nobushige": "pride"
+       },
+       "intensity": 2,
+       "move": {
+        "nobushige": "walk:1150"
+       }
+      },
+      {
+       "say": "Master, tell me: is there really a heaven and a hell?",
+       "by": "nobushige",
+       "to": "hakuin",
+       "actors": [
+        "nobushige",
+        "hakuin"
+       ],
+       "emotion": {
+        "nobushige": "pride",
+        "hakuin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "nobushige": "bow"
+       }
+      },
+      {
+       "say": "Hakuin looked him up and down.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "look"
+       }
+      },
+      {
+       "say": "Who are you?",
+       "by": "hakuin",
+       "to": "nobushige",
+       "actors": [
+        "hakuin",
+        "nobushige"
+       ],
+       "emotion": {
+        "hakuin": "amused",
+        "nobushige": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "point"
+       }
+      },
+      {
+       "say": "I am a samurai.",
+       "by": "nobushige",
+       "to": "hakuin",
+       "actors": [
+        "nobushige",
+        "hakuin"
+       ],
+       "emotion": {
+        "nobushige": "pride",
+        "hakuin": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "nobushige": "raise"
+       }
+      },
+      {
+       "say": "You, a samurai? What lord would keep you in his service? You look like a beggar.",
+       "by": "hakuin",
+       "to": "nobushige",
+       "actors": [
+        "hakuin",
+        "nobushige"
+       ],
+       "emotion": {
+        "hakuin": "contempt",
+        "nobushige": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "laugh"
+       },
+       "delivery": "fast"
+      },
+      {
+       "say": "The samurai's face went red, and his hand went to his sword.",
+       "by": "narrator",
+       "actors": [
+        "nobushige"
+       ],
+       "emotion": {
+        "nobushige": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "nobushige": "point"
+       }
+      },
+      {
+       "say": "Oh, so you have a sword. I expect it is too blunt to cut my head off.",
+       "by": "hakuin",
+       "to": "nobushige",
+       "actors": [
+        "hakuin",
+        "nobushige"
+       ],
+       "emotion": {
+        "hakuin": "amused",
+        "nobushige": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "shake"
+       },
+       "move": {
+        "nobushige": "walk:1000"
+       }
+      },
+      {
+       "say": "The samurai drew his sword and raised it over the old man's head.",
+       "by": "narrator",
+       "actors": [
+        "nobushige",
+        "hakuin"
+       ],
+       "emotion": {
+        "nobushige": "rage",
+        "hakuin": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "nobushige": "raise"
+       }
+      },
+      {
+       "say": "Here open the gates of hell.",
+       "by": "hakuin",
+       "to": "nobushige",
+       "actors": [
+        "hakuin",
+        "nobushige"
+       ],
+       "emotion": {
+        "hakuin": "serene",
+        "nobushige": "rage"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The samurai froze. He saw himself, a grown man about to kill an old monk in a rage, and something in him turned over.",
+       "by": "narrator",
+       "actors": [
+        "nobushige"
+       ],
+       "emotion": {
+        "nobushige": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "nobushige": "cower"
+       }
+      },
+      {
+       "say": "He put his sword away, and bowed to the ground.",
+       "by": "narrator",
+       "actors": [
+        "nobushige"
+       ],
+       "emotion": {
+        "nobushige": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "nobushige": "kneel"
+       }
+      },
+      {
+       "say": "Here open the gates of heaven.",
+       "by": "hakuin",
+       "to": "nobushige",
+       "actors": [
+        "hakuin",
+        "nobushige"
+       ],
+       "emotion": {
+        "hakuin": "love",
+        "nobushige": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "bless"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Hakuin had not described heaven and hell. He had opened both doors in a single minute, inside the man who asked.",
+       "by": "narrator",
+       "actors": [
+        "hakuin",
+        "nobushige"
+       ],
+       "emotion": {
+        "hakuin": "love",
+        "nobushige": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "nobushige": "bow"
+       },
+       "offscreen": [
+        "runner"
+       ]
+      },
+      {
+       "say": "Anger, fear, the rush of blood to the head: this was the hell. Seeing it clearly, and letting it go: this was the heaven.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "nod"
+       }
+      },
+      {
+       "say": "He risked his own head to teach it. A cautious teacher would have given a lecture, and the samurai would have forgotten it by lunchtime.",
+       "by": "narrator",
+       "actors": [
+        "hakuin"
+       ],
+       "emotion": {
+        "hakuin": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "hakuin": "laugh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Tea Master and the Ronin",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "teamaster",
+       "x": 700.0
+      },
+      {
+       "who": "ronin",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 1700.0,
+       "s": 0.85
+      },
+      {
+       "art": "well",
+       "x": 1350.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Another story from old Japan concerns a tea master in the service of a great lord.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "teamaster": "walk:820"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      },
+      {
+       "say": "His whole art was the way of tea: the slow, exact, beautiful preparation of a single bowl for a guest.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "bow"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      },
+      {
+       "say": "Every movement was fixed by centuries of practice: how to fold the cloth, how to lift the ladle, how to whisk the green tea into foam.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "look"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      },
+      {
+       "say": "His lord was travelling to the capital, and to look respectable on the road, the tea master had been dressed as a samurai, with two swords at his belt.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "look"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      },
+      {
+       "say": "One day, in the city, a ronin, a swordsman without a master, bumped into him on purpose and took offence.",
+       "by": "narrator",
+       "actors": [
+        "ronin"
+       ],
+       "emotion": {
+        "ronin": "menace"
+       },
+       "intensity": 2,
+       "move": {
+        "ronin": "walk:1250"
+       }
+      },
+      {
+       "say": "You insulted me. Tomorrow at dawn we fight, by the river. Bring your sword.",
+       "by": "ronin",
+       "to": "teamaster",
+       "actors": [
+        "ronin",
+        "teamaster"
+       ],
+       "emotion": {
+        "ronin": "contempt",
+        "teamaster": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "ronin": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "The tea master had never held a sword in his life. He was certain to die.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "teamaster": "cower"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      },
+      {
+       "say": "The ronin strolled off, laughing.",
+       "by": "narrator",
+       "actors": [
+        "ronin"
+       ],
+       "emotion": {
+        "ronin": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "ronin": "laugh"
+       },
+       "exit": [
+        "ronin:walk"
+       ]
+      },
+      {
+       "say": "In despair, the tea master ran to the house of the most famous sword master in the city.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "despair"
+       },
+       "intensity": 3,
+       "move": {
+        "teamaster": "run:2090"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "swordmaster",
+       "x": 1150.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "teamaster",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "teapot",
+       "x": 860.0,
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "cup",
+       "x": 960.0,
+       "y": 860.0,
+       "s": 0.6
+      },
+      {
+       "art": "mat",
+       "x": 900.0,
+       "s": 1.3
+      },
+      {
+       "art": "bamboo",
+       "x": 1700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He told the whole story, and begged: teach me how to die like a samurai.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "despair"
+       },
+       "intensity": 3,
+       "move": {
+        "teamaster": "walk:760"
+       }
+      },
+      {
+       "say": "First, make me a bowl of tea.",
+       "by": "swordmaster",
+       "to": "teamaster",
+       "actors": [
+        "swordmaster",
+        "teamaster"
+       ],
+       "emotion": {
+        "swordmaster": "calm",
+        "teamaster": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "swordmaster": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The tea master knelt down and began, out of habit, to prepare the tea.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "kneel"
+       }
+      },
+      {
+       "say": "And as he worked, a change came over him. His hands were steady. His breath was slow. His whole attention was in the bowl.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "hold:teapot"
+       }
+      },
+      {
+       "say": "The sword master watched him in silence.",
+       "by": "narrator",
+       "actors": [
+        "swordmaster"
+       ],
+       "emotion": {
+        "swordmaster": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "swordmaster": "look"
+       }
+      },
+      {
+       "say": "For those few minutes there was no ronin and no duel and no tomorrow; there was only water, and tea, and the bowl.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "reach"
+       }
+      },
+      {
+       "say": "That is all you need. Tomorrow, face him exactly as you are facing this tea. Raise your sword as if it were the ladle, and wait.",
+       "by": "swordmaster",
+       "to": "teamaster",
+       "actors": [
+        "swordmaster",
+        "teamaster"
+       ],
+       "emotion": {
+        "swordmaster": "joy",
+        "teamaster": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "swordmaster": "point"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Do not think about winning. Do not think about dying. Think about nothing but the next breath, as you do with the tea.",
+       "by": "swordmaster",
+       "to": "teamaster",
+       "actors": [
+        "swordmaster",
+        "teamaster"
+       ],
+       "emotion": {
+        "swordmaster": "calm",
+        "teamaster": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "swordmaster": "nod"
+       },
+       "delivery": "slow",
+       "offscreen": [
+        "teapot"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "river",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "teamaster",
+       "x": 700.0
+      },
+      {
+       "who": "ronin",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 300.0,
+       "s": 0.8
+      },
+      {
+       "art": "bamboo",
+       "x": 1750.0,
+       "id": "reed"
+      }
+     ],
+     "lines": [
+      {
+       "say": "At dawn, by the river, the tea master stood and raised his sword over his head, as calm as if he were pouring tea.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "raise"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      },
+      {
+       "say": "The ronin drew his sword and looked for the opening, the flicker of fear that every frightened man shows.",
+       "by": "narrator",
+       "actors": [
+        "ronin"
+       ],
+       "emotion": {
+        "ronin": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "ronin": "strike"
+       }
+      },
+      {
+       "say": "He could not find one. The little man in front of him was completely still, and completely present.",
+       "by": "narrator",
+       "actors": [
+        "ronin"
+       ],
+       "emotion": {
+        "ronin": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "ronin": "look"
+       }
+      },
+      {
+       "say": "He circled; he feinted; the tea master did not move.",
+       "by": "narrator",
+       "actors": [
+        "ronin"
+       ],
+       "emotion": {
+        "ronin": "fear"
+       },
+       "intensity": 3,
+       "move": {
+        "ronin": "walk:1500"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      },
+      {
+       "say": "Forgive me. I was rude. I withdraw my challenge.",
+       "by": "ronin",
+       "to": "teamaster",
+       "actors": [
+        "ronin",
+        "teamaster"
+       ],
+       "emotion": {
+        "ronin": "shame",
+        "teamaster": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ronin": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "And he walked away, and then he ran.",
+       "by": "narrator",
+       "actors": [
+        "ronin"
+       ],
+       "emotion": {
+        "ronin": "fear"
+       },
+       "intensity": 3,
+       "move": {
+        "ronin": "run:2090"
+       }
+      },
+      {
+       "say": "The tea master had not learned to fight in a single night. He had stopped running from death, and stood in the one place fear cannot reach: the present moment.",
+       "by": "narrator",
+       "actors": [
+        "teamaster"
+       ],
+       "emotion": {
+        "teamaster": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "teamaster": "nod"
+       },
+       "offscreen": [
+        "teapot"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Milarepa's Demons",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "milarepa",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "demon",
+       "x": 1350.0,
+       "s": 2.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "fire",
+       "x": 960.0,
+       "y": 870.0,
+       "s": 0.7
+      },
+      {
+       "art": "rock",
+       "x": 300.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "In Tibet they tell of the hermit Milarepa, who spent years meditating alone in mountain caves.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "meditate"
+       }
+      },
+      {
+       "say": "As a young man he had done terrible things: he had learned black magic to take revenge on relatives who had cheated his mother, and people had died.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "look"
+       }
+      },
+      {
+       "say": "Sick with remorse, he went to the teacher Marpa, who made him build stone towers with his bare hands and tear them down again, year after year.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "bow"
+       }
+      },
+      {
+       "say": "At last Marpa taught him, and sent him up into the mountains to meditate, wearing nothing but a thin cotton cloth in the snow.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "nod"
+       }
+      },
+      {
+       "say": "One evening he came back from gathering firewood and found his cave full of demons.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "stand"
+       }
+      },
+      {
+       "say": "They were sitting on his bed, reading his books, cooking his food, grinning at him with enormous teeth.",
+       "by": "narrator",
+       "actors": [
+        "demon"
+       ],
+       "emotion": {
+        "demon": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "demon": "laugh"
+       },
+       "enter": [
+        "demon:appear"
+       ]
+      },
+      {
+       "say": "Milarepa was furious. This was his cave.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "point"
+       }
+      },
+      {
+       "say": "Get out! Get out of my cave!",
+       "by": "milarepa",
+       "to": "demon",
+       "actors": [
+        "milarepa",
+        "demon"
+       ],
+       "emotion": {
+        "milarepa": "rage",
+        "demon": "menace"
+       },
+       "intensity": 3,
+       "action": {
+        "milarepa": "strike"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "He shouted at them and chased them and threw stones at them, and the demons only laughed and grew larger.",
+       "by": "narrator",
+       "actors": [
+        "demon"
+       ],
+       "emotion": {
+        "demon": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "demon": "laugh"
+       }
+      },
+      {
+       "say": "They blasted him with fire, and the harder he fought, the more of them there seemed to be.",
+       "by": "narrator",
+       "actors": [
+        "demon"
+       ],
+       "emotion": {
+        "demon": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "demon": "blast"
+       }
+      },
+      {
+       "say": "At last, exhausted, he gave up.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "kneel"
+       }
+      },
+      {
+       "say": "He sat down by his fire, and he looked at them, really looked at them, for the first time.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "sit"
+       }
+      },
+      {
+       "say": "All right. I cannot make you leave. You may as well stay. Let us look at each other.",
+       "by": "milarepa",
+       "to": "demon",
+       "actors": [
+        "milarepa",
+        "demon"
+       ],
+       "emotion": {
+        "milarepa": "love",
+        "demon": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "reach"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "One by one, the demons began to fade, like smoke in a breeze.",
+       "by": "narrator",
+       "actors": [
+        "demon"
+       ],
+       "emotion": {
+        "demon": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "demon": "look"
+       }
+      },
+      {
+       "say": "All except one, the biggest of them all, with blazing eyes and a mouth like a cave.",
+       "by": "narrator",
+       "actors": [
+        "demon"
+       ],
+       "emotion": {
+        "demon": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "demon": "power"
+       }
+      },
+      {
+       "say": "Milarepa stood up. There was nothing left to do but surrender completely.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "stand"
+       }
+      },
+      {
+       "say": "He walked straight up to the demon and put his head into its open mouth.",
+       "by": "narrator",
+       "actors": [
+        "milarepa",
+        "demon"
+       ],
+       "emotion": {
+        "milarepa": "serene",
+        "demon": "rage"
+       },
+       "intensity": 2,
+       "move": {
+        "milarepa": "walk:1150"
+       }
+      },
+      {
+       "say": "And the demon vanished.",
+       "by": "narrator",
+       "actors": [
+        "demon"
+       ],
+       "emotion": {
+        "demon": "shocked"
+       },
+       "intensity": 3,
+       "exit": [
+        "demon:vanish"
+       ]
+      },
+      {
+       "say": "The cave was quiet. The fire crackled. Milarepa sat down and went on with his meditation.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "meditate"
+       }
+      },
+      {
+       "say": "Tibetan teachers say the demons were his own mind: his rage, his guilt, his fear, his longing, all the forces he had fought for years.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "nod"
+       }
+      },
+      {
+       "say": "As long as he fought them, he fed them. When he invited them in, there was nothing for them to push against.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "look"
+       }
+      },
+      {
+       "say": "And the biggest fear of all could only be ended by walking straight into it.",
+       "by": "narrator",
+       "actors": [
+        "milarepa"
+       ],
+       "emotion": {
+        "milarepa": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "milarepa": "raise"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Five Thousand",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dervish",
+       "x": 600.0
+      },
+      {
+       "who": "plague",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1500.0,
+       "s": 0.9
+      },
+      {
+       "art": "rock",
+       "x": 300.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "The Sufis tell of a dervish crossing the desert on the road to Baghdad.",
+       "by": "narrator",
+       "actors": [
+        "dervish"
+       ],
+       "emotion": {
+        "dervish": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "dervish": "walk:800"
+       }
+      },
+      {
+       "say": "On the road he met a tall stranger walking the same way, and something about him made the air go cold.",
+       "by": "narrator",
+       "actors": [
+        "plague"
+       ],
+       "emotion": {
+        "plague": "menace"
+       },
+       "intensity": 2,
+       "enter": [
+        "plague:appear"
+       ],
+       "move": {
+        "plague": "walk:1250"
+       }
+      },
+      {
+       "say": "Peace be upon you, friend. Who are you, and where are you going?",
+       "by": "dervish",
+       "to": "plague",
+       "actors": [
+        "dervish",
+        "plague"
+       ],
+       "emotion": {
+        "dervish": "curious",
+        "plague": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "bow"
+       }
+      },
+      {
+       "say": "I am the Plague. I am going to Baghdad, and I am going to take five thousand lives.",
+       "by": "plague",
+       "to": "dervish",
+       "actors": [
+        "plague",
+        "dervish"
+       ],
+       "emotion": {
+        "plague": "calm",
+        "dervish": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "plague": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The dervish said nothing, and they went their separate ways.",
+       "by": "narrator",
+       "actors": [
+        "dervish"
+       ],
+       "emotion": {
+        "dervish": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "look"
+       }
+      },
+      {
+       "say": "Some weeks later word came across the desert: the plague had struck Baghdad, and fifty thousand had died.",
+       "by": "narrator",
+       "actors": [
+        "plague"
+       ],
+       "emotion": {
+        "plague": "menace"
+       },
+       "intensity": 2,
+       "exit": [
+        "plague:vanish"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dervish",
+       "x": 760.0
+      },
+      {
+       "who": "plague",
+       "x": 1250.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1500.0,
+       "s": 0.9
+      },
+      {
+       "art": "rock",
+       "x": 300.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "On his way home, the dervish met the stranger again on the same road.",
+       "by": "narrator",
+       "actors": [
+        "dervish",
+        "plague"
+       ],
+       "emotion": {
+        "dervish": "angry",
+        "plague": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "point"
+       }
+      },
+      {
+       "say": "You lied to me. You said five thousand, and fifty thousand are dead.",
+       "by": "dervish",
+       "to": "plague",
+       "actors": [
+        "dervish",
+        "plague"
+       ],
+       "emotion": {
+        "dervish": "angry",
+        "plague": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "I did not lie. I took five thousand, as I said. Fear took the rest.",
+       "by": "plague",
+       "to": "dervish",
+       "actors": [
+        "plague",
+        "dervish"
+       ],
+       "emotion": {
+        "plague": "calm",
+        "dervish": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "plague": "shake"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The dervish stood in the road a long time after the stranger had gone.",
+       "by": "narrator",
+       "actors": [
+        "dervish"
+       ],
+       "emotion": {
+        "dervish": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "cower"
+       }
+      },
+      {
+       "say": "Danger is real, and the stories never say otherwise. But fear multiplies it, and often does more harm than the thing it fears.",
+       "by": "narrator",
+       "actors": [
+        "dervish"
+       ],
+       "emotion": {
+        "dervish": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "nod"
+       }
+      },
+      {
+       "say": "Panic in a crowd, a heart that gives out from dread, a city that stops eating and sleeping and caring for its sick: fear has many ways to kill.",
+       "by": "narrator",
+       "actors": [
+        "dervish"
+       ],
+       "emotion": {
+        "dervish": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "look"
+       }
+      },
+      {
+       "say": "A calm mind does not make anyone immortal. But it sees clearly, acts sensibly, and is not destroyed twice: once by the danger, and once by the dread of it.",
+       "by": "narrator",
+       "actors": [
+        "dervish"
+       ],
+       "emotion": {
+        "dervish": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "dervish": "raise"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sitting in the Shade",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "runner",
+       "x": 1100.0
+      },
+      {
+       "who": "shade",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 760.0,
+       "s": 1.2
+      },
+      {
+       "art": "rock",
+       "x": 300.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Five stories, and one secret.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "weary",
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "The man ran from his shadow and died. The villager feared a rope. The samurai was in hell the moment he reached for his sword.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "nod"
+       },
+       "offscreen": [
+        "rope"
+       ]
+      },
+      {
+       "say": "The tea master stopped running, and the bully ran instead. Milarepa stopped fighting, and the demons had nothing left to feed on.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       },
+       "offscreen": [
+        "teapot",
+        "ronin",
+        "milarepa",
+        "demon"
+       ]
+      },
+      {
+       "say": "Imagine the first man again, but this time he is tired of running, and he walks to a tree.",
+       "by": "narrator",
+       "actors": [
+        "runner",
+        "shade"
+       ],
+       "emotion": {
+        "runner": "calm",
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "runner": "walk:800",
+        "shade": "walk:660"
+       }
+      },
+      {
+       "say": "He sits down in the shade, and his shadow simply disappears.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "sit"
+       },
+       "exit": [
+        "shade:vanish"
+       ]
+      },
+      {
+       "say": "He sits still, and the line of footprints ends.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "meditate"
+       }
+      },
+      {
+       "say": "The evening is cool under the tree. A bird is singing somewhere. For the first time in years, he notices it.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "Nothing was defeated. Nothing needed to be. He stopped producing what he was running from.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "nod"
+       }
+      },
+      {
+       "say": "Fear is not a monster waiting outside. It is a movement inside us, a flinch, a running, and like every movement, it can come to rest.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       }
+      },
+      {
+       "say": "The dervish learned that fear can kill ten times more than the plague. The old woman showed that a little light can end it in a second.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "nod"
+       },
+       "offscreen": [
+        "plague"
+       ]
+      },
+      {
+       "say": "The next time fear chases you, try the strange experiment these stories suggest. Do not run. Do not fight. Turn round and look.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "look"
+       },
+       "offscreen": [
+        "lamp"
+       ]
+      },
+      {
+       "say": "Bring a lamp. Sit in the shade. Make your tea. Invite the demon to sit down.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "runner": "meditate"
+       },
+       "offscreen": [
+        "lamp",
+        "teapot",
+        "demon"
+       ]
+      },
+      {
+       "say": "Sit in the shade, and the shadow disappears.",
+       "by": "narrator",
+       "actors": [
+        "runner"
+       ],
+       "emotion": {
+        "runner": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3434 @@
+{
+ "format": "gospel/1",
+ "id": "the-feeding-of-the-five-thousand",
+ "title": "The Feeding of the Five Thousand",
+ "channel": "jesus",
+ "order": 7,
+ "logline": "A grieving Jesus tries to slip away with his disciples, but thousands follow; with a boy's five barley loaves and two fish he feeds them all, refuses their crown, and tells them he is the bread of life.",
+ "style": "classical cel animation",
+ "characters": {
+  "jesus": {
+   "name": "Jesus",
+   "art": "jesus",
+   "role": "The host on the hillside",
+   "description": "Jesus of Nazareth at the height of his popularity in Galilee, grieving the death of his cousin John the Baptist.",
+   "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
+   "personality": "Compassionate, unhurried, quietly testing his disciples.",
+   "acting": "Looks long at the crowd, raises the bread to heaven, breaks it with both hands, hands it on.",
+   "aliases": [
+    "the teacher",
+    "the master",
+    "the rabbi"
+   ],
+   "default_emotion": "calm",
+   "scripture": "Mark 6:30-44; John 6:1-69",
+   "era": "Galilee, c. AD 29"
+  },
+  "peter": {
+   "name": "Peter",
+   "art": "peter",
+   "role": "The disciple who stays",
+   "description": "Simon Peter, the fisherman, now a weary missionary just back from his first journey preaching in the villages.",
+   "look": "Rust fisherman's tunic, rope belt, curly greying brown hair and beard.",
+   "personality": "Practical, loud, loyal to the end.",
+   "acting": "Rows, carries baskets, waves crowds into rows, speaks up when others go quiet.",
+   "aliases": [
+    "Simon Peter",
+    "the disciples"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "scripture": "Mark 6; John 6:68",
+   "era": "Galilee, c. AD 29"
+  },
+  "andrew": {
+   "name": "Andrew",
+   "art": "man",
+   "role": "The disciple who notices the boy",
+   "description": "Andrew, Peter's brother, the first disciple, who keeps bringing people to Jesus.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Observant, quiet, hopeful.",
+   "acting": "Crouches to talk to the boy, leads him by the hand, holds up the loaves.",
+   "aliases": [
+    "Peter's brother"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "scripture": "John 6:8-9",
+   "era": "Galilee, c. AD 29"
+  },
+  "philip": {
+   "name": "Philip",
+   "art": "seeker",
+   "role": "The disciple who does the arithmetic",
+   "description": "Philip of Bethsaida, a nearby town, the disciple Jesus tests with a question about bread.",
+   "look": "Teal tunic, short dark hair.",
+   "personality": "Careful, literal, good with numbers.",
+   "acting": "Counts on his fingers, spreads his hands helplessly, stares at the crowd.",
+   "aliases": [
+    "the disciple from Bethsaida"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "scripture": "John 6:5-7",
+   "era": "Galilee, c. AD 29"
+  },
+  "lame": {
+   "name": "Lame man",
+   "art": "beggar",
+   "role": "A man healed on the hillside",
+   "description": "One of the many sick people carried to the hillside, a man whose legs had not held him for years.",
+   "look": "Ragged brown tunic, thin, a rolled sleeping mat.",
+   "personality": "Hopeless at first, then overflowing with joy.",
+   "acting": "Sits on the ground, pushes himself up, wobbles, stands, jumps and laughs.",
+   "aliases": [
+    "the lame man"
+   ],
+   "default_emotion": "sad",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "scripture": "Luke 9:11",
+   "era": "Galilee, c. AD 29"
+  },
+  "boy": {
+   "name": "Boy",
+   "art": "child",
+   "role": "The boy with the lunch",
+   "description": "A village boy who has followed the crowd with a little basket of food packed for the day.",
+   "look": "Small brown tunic, bare feet, a small wicker basket.",
+   "personality": "Shy, brave, generous.",
+   "acting": "Hides behind Andrew, then holds out his basket with both hands, watches wide-eyed.",
+   "aliases": [
+    "the boy",
+    "the lad"
+   ],
+   "default_emotion": "hope",
+   "voice": "af_sky",
+   "speed": 1.05,
+   "scripture": "John 6:9",
+   "era": "Galilee, c. AD 29"
+  }
+ },
+ "chapters": [
+  {
+   "title": "The News",
+   "ref": "Mark 6:14-32",
+   "scenes": [
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 700.0
+      },
+      {
+       "who": "peter",
+       "x": 1000.0,
+       "flip": true
+      },
+      {
+       "who": "andrew",
+       "x": 1250.0,
+       "flip": true
+      },
+      {
+       "who": "philip",
+       "x": 1450.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "boat",
+       "x": 1700.0,
+       "y": 870.0,
+       "s": 2.2
+      },
+      {
+       "art": "rock",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The twelve had come back from their first journey on their own, two by two through the villages of Galilee.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter",
+        "andrew",
+        "philip"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "happy",
+        "andrew": "happy",
+        "philip": "happy"
+       },
+       "intensity": 2,
+       "verse": "Mark 6:30"
+      },
+      {
+       "say": "They were tired and excited, full of stories of what they had done and taught.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "peter": "wave"
+       }
+      },
+      {
+       "say": "They had preached, they had anointed the sick with oil, and the sick had been healed.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Philip told of a village where a lame man had stood up; Andrew of a house where a fever had broken.",
+       "by": "narrator",
+       "actors": [
+        "philip",
+        "andrew"
+       ],
+       "emotion": {
+        "philip": "joy",
+        "andrew": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "philip": "laugh"
+       }
+      },
+      {
+       "say": "Jesus had sent them out with nothing: no bread, no bag, no money, only a staff for the road.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "happy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "bread",
+        "coins",
+        "staff"
+       ]
+      },
+      {
+       "say": "And everywhere they went, they had been fed by strangers.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       }
+      },
+      {
+       "say": "But they found Jesus grieving.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "News had come that his cousin, John the Baptist, was dead.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "verse": "Mark 6:27"
+      },
+      {
+       "say": "Some of the twelve had first been John's disciples; Andrew had followed John before he ever followed Jesus.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "look"
+       }
+      },
+      {
+       "say": "John's own disciples had come for his body, buried it, and then walked to Jesus to tell him.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "pray"
+       }
+      },
+      {
+       "say": "King Herod Antipas had arrested John for condemning his marriage to his brother's wife.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Then, at a birthday feast, he had promised a dancing girl anything she wanted, and she asked for John's head.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "table"
+       ]
+      },
+      {
+       "say": "The man who had baptised Jesus in the Jordan had been executed to save a king's pride.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And there were still so many people coming and going that they had no leisure even to eat.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
+      },
+      {
+       "say": "Come away by yourselves to a desolate place, and rest a while.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Mark 6:31"
+      },
+      {
+       "say": "So they got into a boat, to cross to a quiet shore near the town of Bethsaida.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "andrew",
+        "philip"
+       ],
+       "emotion": {
+        "peter": "angry",
+        "andrew": "sad",
+        "philip": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "walk:1500",
+        "andrew": "walk:1600"
+       },
+       "exit": [
+        "peter:walk",
+        "andrew:walk",
+        "philip:walk"
+       ]
+      },
+      {
+       "say": "It was meant to be a retreat.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "exit": [
+        "jesus:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 600.0,
+       "y": 800.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 850.0,
+       "y": 800.0
+      },
+      {
+       "who": "andrew",
+       "x": 1100.0,
+       "y": 800.0,
+       "flip": true
+      },
+      {
+       "who": "philip",
+       "x": 1350.0,
+       "y": 800.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "hull",
+       "x": 950.0,
+       "y": 870.0,
+       "s": 4.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The boat moved slowly across the north end of the lake.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "weary",
+        "peter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "work"
+       }
+      },
+      {
+       "say": "For a little while, there was only the creak of the oars and the slap of the water.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "work"
+       }
+      },
+      {
+       "say": "It was a working fishing boat, perhaps the same one Peter had rowed for years before he followed Jesus.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "work"
+       }
+      },
+      {
+       "say": "Jesus sat in the stern, looking at the water, saying little.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
+      },
+      {
+       "say": "Then Philip pointed at the shore.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "philip": "point"
+       }
+      },
+      {
+       "say": "People were running along the beach, keeping pace with the boat.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "More and more of them, from every village they passed, all heading the same way.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "look"
+       }
+      },
+      {
+       "say": "They've seen us. They're going round the lake on foot.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "weary",
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "delivery": "fast"
+      },
+      {
+       "say": "By the time the boat reached the far shore, the crowd was already there, waiting.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "stand"
+       }
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "boat",
+       "x": 300.0,
+       "y": 880.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "On the shore, people had recognised the boat, and many ran there on foot from all the towns.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       },
+       "verse": "Mark 6:33"
+      },
+      {
+       "say": "It was about nine kilometres around the top of the lake, past the place where the Jordan flows in.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Fishermen left their work; mothers carried children on their hips; the sick were helped along by their neighbours.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       }
+      },
+      {
+       "say": "On a still day a boat under oars is slow, and people on foot can outrun it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And they got there ahead of him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 2,
+       "exit": [
+        "crowd:run"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sheep Without a Shepherd",
+   "ref": "Mark 6:34",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 600.0
+      },
+      {
+       "who": "peter",
+       "x": 850.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      },
+      {
+       "art": "tree",
+       "x": 1850.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "They had come from all the towns, Mark says: thousands of them, hot and dusty from the road.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       }
+      },
+      {
+       "say": "The disciples had wanted rest; instead they got a crowd.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "shake"
+       }
+      },
+      {
+       "say": "But when Jesus went ashore and saw the great crowd, he had compassion on them.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 3,
+       "verse": "Mark 6:34"
+      },
+      {
+       "say": "Because they were like sheep without a shepherd.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "sheep"
+       ]
+      },
+      {
+       "say": "It was a phrase from the old scriptures, for a people whose leaders had abandoned them.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And their leaders had; their king had just killed the one prophet many of them trusted.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So Jesus taught them many things, through the long afternoon.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
+      },
+      {
+       "say": "He taught them as he always did, in stories about farmers and fishermen, seeds and lost sheep.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "offscreen": [
+        "sheep"
+       ]
+      },
+      {
+       "say": "People who had run all morning sat still for hours, and nobody wanted to leave.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "listen"
+       }
+      },
+      {
+       "say": "John adds that it was nearly Passover, the spring festival of the escape from Egypt.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The hillside was green with spring grass, and the crowd sat on it to listen.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 880.0
+      },
+      {
+       "who": "lame",
+       "x": 1150.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1650.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Among the crowd were the sick, carried up the hillside on mats and on their neighbours' backs.",
+       "by": "narrator",
+       "actors": [
+        "lame",
+        "crowd"
+       ],
+       "emotion": {
+        "lame": "hope",
+        "crowd": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "lame": "look"
+       }
+      },
+      {
+       "say": "One of them was a man whose legs had not held him for years.",
+       "by": "narrator",
+       "actors": [
+        "lame"
+       ],
+       "emotion": {
+        "lame": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus stopped beside him and held out his hand.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "lame"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "lame": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       }
+      },
+      {
+       "say": "The man pushed himself up, wobbled, and stood.",
+       "by": "narrator",
+       "actors": [
+        "lame"
+       ],
+       "emotion": {
+        "lame": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "lame": "stand"
+       }
+      },
+      {
+       "say": "Then he jumped, and laughed, and the people around him laughed with him.",
+       "by": "narrator",
+       "actors": [
+        "lame"
+       ],
+       "emotion": {
+        "lame": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "lame": "jump"
+       }
+      },
+      {
+       "say": "Luke says Jesus healed all who had need of healing, one after another, until the light began to fail.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       },
+       "verse": "Luke 9:11"
+      },
+      {
+       "say": "He had come here to grieve and to rest; he spent the day giving.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The man who had been carried up the hill walked among the others, showing everyone his legs.",
+       "by": "narrator",
+       "actors": [
+        "lame"
+       ],
+       "emotion": {
+        "lame": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "lame": "walk:900"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where Shall We Buy Bread",
+   "ref": "John 6:5-9",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 600.0
+      },
+      {
+       "who": "philip",
+       "x": 900.0,
+       "flip": true
+      },
+      {
+       "who": "peter",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "andrew",
+       "x": 1350.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      },
+      {
+       "art": "coins",
+       "x": 1000.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "As the sun went down behind the hills, the disciples began to worry.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "philip",
+        "peter",
+        "andrew"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "philip": "surprise",
+        "peter": "calm",
+        "andrew": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "This is a desolate place, and the hour is now late.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "worried",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       },
+       "verse": "Mark 6:35"
+      },
+      {
+       "say": "Send them away, so they can go into the farms and villages round about and buy themselves something to eat.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "worried",
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "You give them something to eat.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "Mark 6:37"
+      },
+      {
+       "say": "The disciples stared at him.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "andrew"
+       ],
+       "emotion": {
+        "peter": "shocked",
+        "andrew": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Philip, where are we to buy bread, so that these people may eat?",
+       "by": "jesus",
+       "to": "philip",
+       "actors": [
+        "jesus",
+        "philip"
+       ],
+       "emotion": {
+        "jesus": "amused",
+        "philip": "surprise"
+       },
+       "intensity": 2,
+       "verse": "John 6:5",
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "John says Jesus asked this only to test him, for he already knew what he would do.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Philip was from Bethsaida, just down the road; if anyone knew the local bakers, it was him.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "philip": "look"
+       }
+      },
+      {
+       "say": "He looked at the crowd and did the arithmetic.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "philip": "point"
+       }
+      },
+      {
+       "say": "Two hundred denarii worth of bread would not be enough for each of them to get a little.",
+       "by": "philip",
+       "to": "jesus",
+       "actors": [
+        "philip",
+        "jesus"
+       ],
+       "emotion": {
+        "philip": "despair",
+        "jesus": "amused"
+       },
+       "intensity": 3,
+       "delivery": "fast",
+       "enter": [
+        "coins"
+       ],
+       "verse": "John 6:7",
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "A denarius was a day's wage for a labourer; two hundred was most of a year's pay, and they did not have it.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "sad"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "coin"
+       ]
+      },
+      {
+       "say": "The nearest villages were small; even with the money, there was not that much bread in all of them.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "look"
+       },
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "And the bakers' ovens had been cold since morning.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Mark counts five thousand men, and Matthew adds, besides women and children.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The real number may have been closer to ten or fifteen thousand people.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "How many loaves do you have? Go and see.",
+       "by": "jesus",
+       "to": "andrew",
+       "actors": [
+        "jesus",
+        "andrew"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "andrew": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Mark 6:38",
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "So Andrew went looking.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "determined"
+       },
+       "intensity": 2,
+       "exit": [
+        "andrew:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "andrew",
+       "x": 450.0
+      },
+      {
+       "who": "boy",
+       "x": 1200.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 1200.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": 1150.0,
+       "s": 0.6
+      },
+      {
+       "art": "fish",
+       "x": 1250.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Andrew went from group to group, asking who had brought food.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "walk:800"
+       }
+      },
+      {
+       "say": "He asked a fisherman, a family from Capernaum, a group of pilgrims on their way to Jerusalem for Passover.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "look"
+       }
+      },
+      {
+       "say": "Most had come in a hurry, running after the boat, and brought nothing.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "shake"
+       },
+       "offscreen": [
+        "boat"
+       ]
+      },
+      {
+       "say": "But at the edge of the crowd sat a boy with a little basket.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "stand"
+       },
+       "enter": [
+        "basket"
+       ]
+      },
+      {
+       "say": "What have you got there?",
+       "by": "andrew",
+       "to": "boy",
+       "actors": [
+        "andrew",
+        "boy"
+       ],
+       "emotion": {
+        "andrew": "happy",
+        "boy": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "kneel"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Five loaves. And two fish.",
+       "by": "boy",
+       "to": "andrew",
+       "actors": [
+        "boy",
+        "andrew"
+       ],
+       "emotion": {
+        "boy": "hope",
+        "andrew": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "hold:basket"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "John says the loaves were barley, the cheap, coarse bread of the poor.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "curious"
+       },
+       "intensity": 2,
+       "enter": [
+        "bread"
+       ]
+      },
+      {
+       "say": "The fish were probably small and salted, the kind dried by the thousand in the towns along the lake.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "happy"
+       },
+       "intensity": 2,
+       "enter": [
+        "fish"
+       ]
+      },
+      {
+       "say": "It was one boy's lunch, packed by his mother that morning.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "stand"
+       }
+      },
+      {
+       "say": "Will you come and show the teacher?",
+       "by": "andrew",
+       "to": "boy",
+       "actors": [
+        "andrew",
+        "boy"
+       ],
+       "emotion": {
+        "andrew": "love",
+        "boy": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "reach"
+       }
+      },
+      {
+       "say": "And the boy went with him, holding his basket tightly in both hands.",
+       "by": "narrator",
+       "actors": [
+        "boy",
+        "andrew"
+       ],
+       "emotion": {
+        "boy": "happy",
+        "andrew": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "walk:700"
+       },
+       "exit": [
+        "boy:walk",
+        "andrew:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 600.0
+      },
+      {
+       "who": "andrew",
+       "x": 1000.0,
+       "flip": true
+      },
+      {
+       "who": "boy",
+       "x": 850.0,
+       "flip": true
+      },
+      {
+       "who": "peter",
+       "x": 1300.0,
+       "flip": true
+      },
+      {
+       "who": "philip",
+       "x": 1500.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 850.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": 1000.0,
+       "s": 0.5
+      },
+      {
+       "art": "fish",
+       "x": 1080.0,
+       "s": 0.5
+      },
+      {
+       "art": "tree",
+       "x": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Andrew brought him to Jesus.",
+       "by": "narrator",
+       "actors": [
+        "andrew",
+        "boy",
+        "jesus"
+       ],
+       "emotion": {
+        "andrew": "hope",
+        "boy": "happy",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "hold:basket"
+       }
+      },
+      {
+       "say": "There is a boy here who has five barley loaves and two fish.",
+       "by": "andrew",
+       "to": "jesus",
+       "actors": [
+        "andrew",
+        "jesus"
+       ],
+       "emotion": {
+        "andrew": "worried",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "hold:bread"
+       },
+       "delivery": "soft",
+       "enter": [
+        "bread",
+        "fish"
+       ],
+       "verse": "John 6:9"
+      },
+      {
+       "say": "But what are they among so many?",
+       "by": "andrew",
+       "to": "jesus",
+       "actors": [
+        "andrew",
+        "jesus"
+       ],
+       "emotion": {
+        "andrew": "sad",
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was the most honest question of the day.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "philip"
+       ],
+       "emotion": {
+        "peter": "amused",
+        "philip": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "philip": "shake"
+       }
+      },
+      {
+       "say": "The boy looked up at the teacher everyone had come to see.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "look"
+       }
+      },
+      {
+       "say": "And he held out his basket.",
+       "by": "narrator",
+       "to": "jesus",
+       "actors": [
+        "boy",
+        "jesus"
+       ],
+       "emotion": {
+        "boy": "hope",
+        "jesus": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "boy": "give:basket"
+       }
+      },
+      {
+       "say": "Jesus took it as though it were exactly what he had been waiting for.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "boy"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "boy": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Make the People Sit Down",
+   "ref": "Mark 6:39-41",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "peter",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "boy",
+       "x": 500.0
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 760.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": 700.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "fish",
+       "x": 820.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "tree",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Have the people sit down.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "John 6:10"
+      },
+      {
+       "say": "So the disciples went among them and sat them down in groups on the green grass.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "walk:1300"
+       },
+       "verse": "Mark 6:39"
+      },
+      {
+       "say": "Mark says they sat in companies, by hundreds and by fifties.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "cower"
+       }
+      },
+      {
+       "say": "The word he uses means flower beds: from the hill, the groups in their coloured clothes looked like rows in a garden.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Thousands of people, hungry and puzzled, sat waiting to see what would happen with one boy's lunch.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "peter"
+       ],
+       "emotion": {
+        "crowd": "curious",
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The boy stood close by, watching his lunch in the teacher's hands, wondering what one basket could do.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "look"
+       }
+      },
+      {
+       "say": "Jesus took the five loaves and the two fish.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "hold:bread"
+       },
+       "verse": "Mark 6:41"
+      },
+      {
+       "say": "He looked up to heaven, and said the blessing, as every Jewish father did at every meal.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
+      },
+      {
+       "say": "The boy bowed his head with everyone else, as he had done at his mother's table every day of his life.",
+       "by": "narrator",
+       "actors": [
+        "boy",
+        "crowd"
+       ],
+       "emotion": {
+        "boy": "serene",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "pray"
+       },
+       "offscreen": [
+        "table"
+       ]
+      },
+      {
+       "say": "Blessed are you, Lord our God, king of the universe, who brings forth bread from the earth.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Then he broke the loaves.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       }
+      },
+      {
+       "say": "And he gave them to the disciples to set before the people.",
+       "by": "narrator",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "give:bread"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "They All Ate",
+   "ref": "Mark 6:42-44",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "peter",
+       "x": 600.0
+      },
+      {
+       "who": "philip",
+       "x": 900.0
+      },
+      {
+       "who": "andrew",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "boy",
+       "x": 1450.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 600.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": 600.0,
+       "s": 0.6
+      },
+      {
+       "art": "fish",
+       "x": 700.0,
+       "s": 0.6
+      },
+      {
+       "art": "tree",
+       "x": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Peter carried the bread to the first group.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "hold:bread"
+       }
+      },
+      {
+       "say": "And then to the next.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "philip"
+       ],
+       "emotion": {
+        "peter": "awe",
+        "philip": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "walk:800",
+        "philip": "walk:1100"
+       }
+      },
+      {
+       "say": "Philip kept looking at his basket, expecting it to be empty.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "philip": "look"
+       }
+      },
+      {
+       "say": "It was not empty.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Every time the disciples reached in, there was more bread, and more fish.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "andrew": "laugh"
+       }
+      },
+      {
+       "say": "The crowd passed it from hand to hand, along the rows, group after group.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "Families shared it out, children first, the way a meal is shared in any village in Galilee.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Peter walked back up the hill for more, and the basket was still full.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "philip"
+       ],
+       "emotion": {
+        "peter": "joy",
+        "philip": "awe"
+       },
+       "intensity": 3,
+       "action": {
+        "peter": "laugh"
+       }
+      },
+      {
+       "say": "Philip, who had counted the cost so carefully, stopped counting.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "philip": "hold:bread"
+       }
+      },
+      {
+       "say": "None of the gospels describes the moment of the miracle itself.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "They only describe its result: the bread did not run out.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "jump"
+       }
+      },
+      {
+       "say": "The boy who had given his lunch away watched thousands of people eat it.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And they all ate, and were satisfied.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "happy"
+       },
+       "intensity": 2,
+       "verse": "Mark 6:42"
+      },
+      {
+       "say": "When everyone had eaten their fill, Jesus told the disciples to gather up the broken pieces, so that nothing would be lost.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "peter",
+       "x": 600.0
+      },
+      {
+       "who": "philip",
+       "x": 850.0
+      },
+      {
+       "who": "andrew",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "jesus",
+       "x": 1400.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 600.0,
+       "id": "b1",
+       "y": 895.0,
+       "s": 1.4
+      },
+      {
+       "art": "basket",
+       "x": 740.0,
+       "id": "b2",
+       "y": 905.0,
+       "s": 1.4
+      },
+      {
+       "art": "basket",
+       "x": 880.0,
+       "id": "b3",
+       "y": 895.0,
+       "s": 1.4
+      },
+      {
+       "art": "basket",
+       "x": 1020.0,
+       "id": "b4",
+       "y": 905.0,
+       "s": 1.4
+      },
+      {
+       "art": "basket",
+       "x": 1160.0,
+       "id": "b5",
+       "y": 895.0,
+       "s": 1.4
+      },
+      {
+       "art": "basket",
+       "x": 1300.0,
+       "id": "b6",
+       "y": 905.0,
+       "s": 1.4
+      },
+      {
+       "art": "bread",
+       "x": 380.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "They filled twelve baskets with the leftovers.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "philip",
+        "andrew"
+       ],
+       "emotion": {
+        "peter": "awe",
+        "philip": "awe",
+        "andrew": "joy"
+       },
+       "intensity": 2,
+       "enter": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+       ],
+       "verse": "Mark 6:43"
+      },
+      {
+       "say": "One for each of the twelve disciples who had doubted there would be enough.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "hold:b1"
+       }
+      },
+      {
+       "say": "They were the wicker baskets every Jewish traveller carried, so that he would never have to eat unclean food on the road.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Five loaves, five thousand men, twelve baskets left over.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
+      },
+      {
+       "say": "Philip's two hundred denarii had not been needed at all.",
+       "by": "narrator",
+       "actors": [
+        "philip"
+       ],
+       "emotion": {
+        "philip": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "philip": "look"
+       },
+       "offscreen": [
+        "coins"
+       ]
+      },
+      {
+       "say": "The boy's small gift had been enough, once it was placed in the hands of Jesus.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "For the crowd, it was a sign that sent their minds racing back through their scriptures.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Moses had fed their ancestors with manna in the wilderness.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The prophet Elisha had once fed a hundred men with twenty barley loaves, and there had been some left over.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Elisha's servant had asked the same question as Andrew: how can I set this before a hundred men?",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       }
+      },
+      {
+       "say": "And Elisha had answered: give them to the people, for the Lord says, they shall eat and have some left.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Here was someone doing what the great prophets had done, on a far greater scale.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "They Would Make Him King",
+   "ref": "John 6:14-15",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 8
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      },
+      {
+       "art": "crown",
+       "x": 760.0,
+       "y": 590.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "When the people saw the sign he had done, they began to say: this is indeed the Prophet who is to come into the world.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       },
+       "verse": "John 6:14"
+      },
+      {
+       "say": "Excitement ran through the hillside like fire through dry grass.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       },
+       "offscreen": [
+        "fire"
+       ]
+      },
+      {
+       "say": "A man who could feed an army from a basket could feed a rebellion.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Herod had just murdered John; perhaps now someone would finally stand up to Herod, and to Rome.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "John says Jesus perceived that they were about to come and take him by force, to make him king.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "worried"
+       },
+       "intensity": 2,
+       "verse": "John 6:15"
+      },
+      {
+       "say": "It was the crown so many expected the Messiah to wear.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "enter": [
+        "crown"
+       ]
+      },
+      {
+       "say": "He refused it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "shake"
+       },
+       "exit": [
+        "crown:vanish"
+       ]
+      },
+      {
+       "say": "Go on ahead of me to the other side. I will send the crowd home.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "peter": "joy"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Mark 6:45"
+      },
+      {
+       "say": "Peter did not understand why he would turn away the very thing they had all been hoping for.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "So the disciples went down to the water, and Jesus dismissed the crowd.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "peter": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "wave"
+       },
+       "offscreen": [
+        "boat"
+       ]
+      },
+      {
+       "say": "And he withdrew again to the mountain by himself.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "exit": [
+        "jesus:walk"
+       ]
+      },
+      {
+       "say": "Slowly, in the dark, the crowd went home to their villages, still talking about the bread.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2,
+       "exit": [
+        "crowd:walk"
+       ],
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "That night, the disciples rowed into a storm, and saw him walking toward them on the sea; but that is another story.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "sad"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Bread of Life",
+   "ref": "John 6:22-59",
+   "scenes": [
+    {
+     "place": "hall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "crowd",
+       "x": 1450.0,
+       "n": 7
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 1100.0,
+       "y": 700.0
+      },
+      {
+       "art": "bread",
+       "x": 1000.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "table",
+       "x": 1000.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The next day, the crowd found Jesus again across the lake, in the synagogue at Capernaum.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "You are seeking me, not because you saw signs, but because you ate your fill of the loaves.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "sad"
+       },
+       "intensity": 2,
+       "verse": "John 6:26"
+      },
+      {
+       "say": "They wanted another meal; Moses had given bread every single day.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They reminded him that their ancestors had eaten manna in the wilderness, bread from heaven, every day for forty years.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point"
+       },
+       "verse": "John 6:31"
+      },
+      {
+       "say": "Truly, I say to you, it was not Moses who gave you the bread from heaven, but my Father gives you the true bread from heaven.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "verse": "John 6:32"
+      },
+      {
+       "say": "Then they asked him to give them this bread, always.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "raise"
+       },
+       "verse": "John 6:34"
+      },
+      {
+       "say": "Jesus told them the bread on the hillside had been a sign, pointing beyond itself.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "hold:bread"
+       }
+      },
+      {
+       "say": "I am the bread of life. Whoever comes to me shall not hunger, and whoever believes in me shall never thirst.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "John 6:35"
+      },
+      {
+       "say": "The crowd began to grumble, just as their ancestors had grumbled in the wilderness.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "cower"
+       }
+      },
+      {
+       "say": "Is this not Jesus, the son of Joseph, whose father and mother we know?",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus did not soften it; he said the bread he would give for the life of the world was his own flesh.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They argued among themselves: how can this man give us his flesh to eat?",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "shake"
+       }
+      },
+      {
+       "say": "Christians would later hear in those words the bread of the Last Supper, broken on the night before he died.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was the hardest saying he had ever spoken, and many of his followers could not bear it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "After this, John says, many of his disciples turned back, and no longer walked with him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 2,
+       "exit": [
+        "crowd:walk"
+       ],
+       "verse": "John 6:66"
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 700.0
+      },
+      {
+       "who": "peter",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 1300.0,
+       "y": 700.0
+      },
+      {
+       "art": "bread",
+       "x": 900.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "table",
+       "x": 900.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The synagogue that had been packed was now nearly empty.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The day before, thousands had wanted to crown him; now they were walking away.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "crown"
+       ]
+      },
+      {
+       "say": "Do you want to go away as well?",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "sad"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 6:67"
+      },
+      {
+       "say": "Peter looked at the door, and the people leaving through it.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Lord, to whom shall we go? You have the words of eternal life.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "love",
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 6:68"
+      },
+      {
+       "say": "And we have believed, and have come to know, that you are the Holy One of God.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "determined",
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "verse": "John 6:69"
+      },
+      {
+       "say": "The bread of the hillside had filled thousands; what Peter wanted now was the man who had broken it.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It is not a confident answer, exactly; it is the answer of a man with nowhere else to go, and no wish to.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "hope",
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "embrace"
+       }
+      },
+      {
+       "say": "Peter did not understand all of it; he would not, for a long time; but he stayed.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Five Loaves and Two Fish",
+   "ref": "John 6:1-15",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "boy",
+       "x": 760.0
+      },
+      {
+       "who": "andrew",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 760.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": 700.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "fish",
+       "x": 820.0,
+       "y": 770.0,
+       "s": 0.6
+      },
+      {
+       "art": "tree",
+       "x": 300.0
+      },
+      {
+       "art": "rock",
+       "x": 1300.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The feeding of the five thousand is the only miracle of Jesus, apart from the resurrection, told in all four gospels.",
+       "by": "narrator",
+       "actors": [
+        "boy",
+        "andrew"
+       ],
+       "emotion": {
+        "boy": "happy",
+        "andrew": "awe"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Every early Christian community seems to have known it and loved it.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Its shape would have sounded familiar to them: he took bread, gave thanks, broke it, and gave it.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "hold:basket"
+       }
+      },
+      {
+       "say": "They are the same four actions as the Last Supper, and as the communion meal they shared every week.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "On the shore at Tabgha, near Capernaum, a church stands where tradition remembers the miracle.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In front of its altar is a mosaic laid fifteen hundred years ago: a basket of loaves between two fish.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Beneath the altar is a rough rock, where tradition says Jesus laid the bread before he blessed it.",
+       "by": "narrator",
+       "actors": [
+        "andrew"
+       ],
+       "emotion": {
+        "andrew": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "andrew": "point"
+       },
+       "enter": [
+        "rock"
+       ],
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Visitors who count the loaves find only four; the fifth, it is said, is the bread on the altar itself.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "amused"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "boy",
+       "x": 1050.0,
+       "flip": true
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 1050.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": 980.0,
+       "y": 770.0,
+       "s": 0.5
+      },
+      {
+       "art": "fish",
+       "x": 1120.0,
+       "y": 770.0,
+       "s": 0.5
+      },
+      {
+       "art": "tree",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Read one way, it is a story about power: the creator multiplying bread as easily as he makes grain grow every year.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "boy"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "boy": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Read another way, it is about compassion: a grieving man who gave up his rest because the crowd looked lost.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And read another way, it is about a boy.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "hold:basket"
+       }
+      },
+      {
+       "say": "What he had was obviously not enough.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Andrew said it plainly: what are they among so many?",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "offscreen": [
+        "andrew"
+       ]
+      },
+      {
+       "say": "But he gave it anyway, and it was more than enough.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "boy": "raise"
+       }
+      },
+      {
+       "say": "The disciples saw a problem the size of a hillside; Jesus saw a boy's lunch, and blessed it.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "boy"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "boy": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       }
+      },
+      {
+       "say": "Most of us will never have the means to feed a crowd.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But almost everyone has a basket of some kind: a little time, a little skill, a little kindness that looks foolish beside the size of the need.",
+       "by": "narrator",
+       "to": "jesus",
+       "actors": [
+        "boy",
+        "jesus"
+       ],
+       "emotion": {
+        "boy": "hope",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "give:basket"
+       }
+      },
+      {
+       "say": "The story says: give it anyway, and see what it becomes in the hands of God.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
+      },
+      {
+       "say": "Five loaves, two fish, and a boy who did not keep them for himself.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "boy",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "boy": "joy",
+        "peter": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "boy": "wave"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

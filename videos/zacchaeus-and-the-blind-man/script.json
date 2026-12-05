@@ -95,6 +95,24 @@
    "default_emotion": "contempt",
    "scripture": "Luke 19:7",
    "era": "Jericho, c. AD 30"
+  },
+  "widow": {
+   "name": "Widow",
+   "art": "widow",
+   "role": "A poor widow of Jericho",
+   "description": "One of the city's poor, a widow who has paid Zacchaeus's tolls on her few goods for years.",
+   "look": "Black head shawl, grey robe, a small empty basket.",
+   "personality": "Quiet, wary, then astonished.",
+   "acting": "Holds out both hands, clutches the coins to her chest, bows her head.",
+   "aliases": [
+    "the poor",
+    "a poor widow"
+   ],
+   "default_emotion": "sad",
+   "voice": "af_nicole",
+   "speed": 0.95,
+   "scripture": "Luke 19:8",
+   "era": "Jericho, c. AD 30"
   }
  },
  "chapters": [
@@ -310,6 +328,11 @@
       {
        "art": "stones",
        "x": 1500.0
+      },
+      {
+       "art": "well",
+       "x": 1250.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -322,7 +345,10 @@
        "emotion": {
         "crowd": "neutral"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
       },
       {
        "say": "It was the first city the Israelites took when they crossed the Jordan into the promised land.",
@@ -342,9 +368,12 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "awe"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "crowd": "raise"
+       }
       },
       {
        "say": "Only one household was spared: that of Rahab, a woman of the city, who had hidden the Israelite spies.",
@@ -353,7 +382,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "awe"
        },
        "intensity": 2
       },
@@ -364,9 +393,12 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "enter": [
+        "well"
+       ]
       },
       {
        "say": "And Herod the Great, the king who had tried to kill the infant Jesus, died in his palace there in great agony.",
@@ -375,9 +407,9 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "fear"
        },
-       "intensity": 2,
+       "intensity": 3,
        "offscreen": [
         "jesus"
        ]
@@ -389,7 +421,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "fear"
        },
        "intensity": 2
       }
@@ -415,12 +447,23 @@
          "at": 0
         }
        ]
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 5
       }
      ],
      "props": [
       {
        "art": "rock",
        "x": 1400.0
+      },
+      {
+       "art": "robe",
+       "x": 1000.0,
+       "id": "cloak",
+       "s": 0.8
       },
       {
        "art": "coin",
@@ -467,6 +510,17 @@
        ]
       },
       {
+       "say": "Matthew tells of two blind men here, and Luke of one with no name; Mark remembers this one by name.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "calm"
+       },
+       "intensity": 2
+      },
+      {
        "say": "In that world, a blind man had almost no way of earning a living.",
        "by": "narrator",
        "actors": [
@@ -500,7 +554,10 @@
        "intensity": 2,
        "action": {
         "bartimaeus": "reach"
-       }
+       },
+       "enter": [
+        "coin"
+       ]
       },
       {
        "say": "Passover season was his best time of year, with crowds of pilgrims eager to give alms.",
@@ -512,6 +569,21 @@
         "bartimaeus": "sad"
        },
        "intensity": 2
+      },
+      {
+       "say": "Alms for a blind man! Alms!",
+       "by": "bartimaeus",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "bartimaeus": "reach"
+       },
+       "delivery": "shout"
       },
       {
        "say": "He could not see the road, but he could hear it.",
@@ -531,12 +603,17 @@
        "say": "And on this day, he heard something different: a crowd larger and louder than usual, and a name.",
        "by": "narrator",
        "actors": [
-        "bartimaeus"
+        "bartimaeus",
+        "crowd"
        ],
        "emotion": {
-        "bartimaeus": "curious"
+        "bartimaeus": "curious",
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "enter": [
+        "crowd:walk"
+       ]
       },
       {
        "say": "Who is passing by?",
@@ -551,15 +628,20 @@
        "delivery": "soft"
       },
       {
-       "say": "Jesus of Nazareth, someone said.",
+       "say": "It is Jesus of Nazareth, someone said.",
        "by": "narrator",
        "actors": [
-        "bartimaeus"
+        "bartimaeus",
+        "crowd"
        ],
        "emotion": {
-        "bartimaeus": "shocked"
+        "bartimaeus": "shocked",
+        "crowd": "joy"
        },
        "intensity": 3,
+       "action": {
+        "crowd": "point"
+       },
        "offscreen": [
         "jesus"
        ]
@@ -704,7 +786,7 @@
        ],
        "emotion": {
         "peter": "angry",
-        "crowd": "neutral"
+        "crowd": "joy"
        },
        "intensity": 2,
        "action": {
@@ -736,7 +818,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
        "intensity": 2
       },
@@ -747,7 +829,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
        "intensity": 2
       },
@@ -872,6 +954,12 @@
       {
        "art": "rock",
        "x": 250.0
+      },
+      {
+       "art": "robe",
+       "x": 500.0,
+       "id": "cloak",
+       "s": 0.8
       }
      ],
      "lines": [
@@ -879,10 +967,12 @@
        "say": "The same people who had told him to be quiet now went to fetch him.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "jesus"
        ],
        "emotion": {
-        "peter": "shame"
+        "peter": "shame",
+        "jesus": "calm"
        },
        "intensity": 2,
        "action": {
@@ -920,6 +1010,9 @@
        "action": {
         "bartimaeus": "stand"
        },
+       "move": {
+        "cloak": "hop"
+       },
        "verse": "Mark 10:50"
       },
       {
@@ -953,7 +1046,10 @@
        "emotion": {
         "bartimaeus": "joy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "exit": [
+        "cloak:vanish"
+       ]
       },
       {
        "say": "He threw it off anyway, as if he already knew he would not need it.",
@@ -1123,6 +1219,38 @@
        "intensity": 3
       },
       {
+       "say": "Then the colours of the road, the palms of Jericho, the dust in the sunlight, the crowd that had tried to silence him.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "bartimaeus": "look"
+       },
+       "offscreen": [
+        "grumbler"
+       ]
+      },
+      {
+       "say": "I can see! I can see you!",
+       "by": "bartimaeus",
+       "to": "jesus",
+       "actors": [
+        "bartimaeus",
+        "jesus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy",
+        "jesus": "joy"
+       },
+       "intensity": 3,
+       "delivery": "shout"
+      },
+      {
        "say": "Jesus had told him to go his way, and Bartimaeus chose his way.",
        "by": "narrator",
        "actors": [
@@ -1167,7 +1295,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
        "intensity": 2
       },
@@ -1253,13 +1381,24 @@
        "intensity": 2
       },
       {
+       "say": "The name comes from a Hebrew word meaning pure, or innocent, which his neighbours must have found a bitter joke.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "amused"
+       },
+       "intensity": 2
+      },
+      {
        "say": "Rome did not collect most of its taxes directly.",
        "by": "narrator",
        "actors": [
         "zacchaeus"
        ],
        "emotion": {
-        "zacchaeus": "cunning"
+        "zacchaeus": "amused"
        },
        "intensity": 2
       },
@@ -1270,7 +1409,7 @@
         "zacchaeus"
        ],
        "emotion": {
-        "zacchaeus": "cunning"
+        "zacchaeus": "amused"
        },
        "intensity": 2
       },
@@ -1283,7 +1422,10 @@
        "emotion": {
         "zacchaeus": "pride"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "hold:coin"
+       }
       },
       {
        "say": "There were taxes on land and harvests, a tax on every person, and tolls on goods carried along the roads.",
@@ -1299,13 +1441,19 @@
       {
        "say": "A merchant bringing dates or balsam through Jericho might be stopped, assessed, and charged whatever the collector thought he could bear.",
        "by": "narrator",
+       "to": "zacchaeus",
        "actors": [
+        "grumbler",
         "zacchaeus"
        ],
        "emotion": {
+        "grumbler": "angry",
         "zacchaeus": "pride"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "grumbler": "give:coin"
+       }
       },
       {
        "say": "Few could argue, because behind the tax collector stood the soldiers of Rome.",
@@ -1319,13 +1467,24 @@
        "intensity": 2
       },
       {
+       "say": "When tax collectors had come to John the Baptist asking what to do, he told them simply: collect no more than you are authorised to.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "shame"
+       },
+       "intensity": 2
+      },
+      {
        "say": "Jericho, with its trade in dates and balsam and its busy road, was one of the richest tax districts in the land.",
        "by": "narrator",
        "actors": [
         "zacchaeus"
        ],
        "emotion": {
-        "zacchaeus": "cunning"
+        "zacchaeus": "shame"
        },
        "intensity": 2
       },
@@ -1336,7 +1495,7 @@
         "zacchaeus"
        ],
        "emotion": {
-        "zacchaeus": "cunning"
+        "zacchaeus": "shame"
        },
        "intensity": 2
       },
@@ -1483,7 +1642,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "joy"
        },
        "intensity": 2
       },
@@ -1499,7 +1658,7 @@
        "intensity": 2
       },
       {
-       "say": "So he ran ahead and climbed up into a sycamore tree.",
+       "say": "So he ran ahead, and climbed up into a sycamore tree.",
        "by": "narrator",
        "actors": [
         "zacchaeus"
@@ -1509,9 +1668,23 @@
        },
        "intensity": 2,
        "action": {
-        "zacchaeus": "run:1500"
+        "zacchaeus": "run:1560"
        },
        "verse": "Luke 19:4"
+      },
+      {
+       "say": "He grabbed the lowest branch and hauled himself up.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "zacchaeus": "jump"
+       }
       },
       {
        "say": "A sycamore in that land is a sycamore fig, a broad tree with low, wide branches, easy to climb.",
@@ -1521,6 +1694,17 @@
        ],
        "emotion": {
         "zacchaeus": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The prophet Amos was a dresser of sycamore figs, a poor man's fruit, eaten by those who could not afford better.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "curious"
        },
        "intensity": 2
       },
@@ -1544,7 +1728,10 @@
        "emotion": {
         "zacchaeus": "shame"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "robe"
+       ]
       },
       {
        "say": "He did not care; he wanted to see.",
@@ -1556,6 +1743,25 @@
         "zacchaeus": "hope"
        },
        "intensity": 2
+      },
+      {
+       "say": "Some in the crowd surely pointed and laughed at the rich little man scrambling up a fig tree.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus",
+        "crowd"
+       ],
+       "emotion": {
+        "zacchaeus": "hope",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "laugh"
+       },
+       "offscreen": [
+        "grumbler"
+       ]
       }
      ]
     },
@@ -1613,7 +1819,7 @@
        ],
        "emotion": {
         "jesus": "joy",
-        "crowd": "neutral"
+        "crowd": "amused"
        },
        "intensity": 2,
        "action": {
@@ -1713,11 +1919,13 @@
      "cast": [
       {
        "who": "zacchaeus",
-       "x": 1100.0
+       "x": 1580.0,
+       "y": 640.0,
+       "s": 1.1
       },
       {
        "who": "jesus",
-       "x": 800.0
+       "x": 1250.0
       },
       {
        "who": "grumbler",
@@ -1733,7 +1941,7 @@
      "props": [
       {
        "art": "tree",
-       "x": 1650.0,
+       "x": 1600.0,
        "s": 1.3
       }
      ],
@@ -1749,7 +1957,7 @@
        },
        "intensity": 3,
        "action": {
-        "zacchaeus": "jump"
+        "zacchaeus": "land"
        },
        "verse": "Luke 19:6"
       },
@@ -1766,8 +1974,11 @@
        },
        "intensity": 3,
        "action": {
-        "zacchaeus": "laugh"
-       }
+        "zacchaeus": "walk:1400"
+       },
+       "offscreen": [
+        "table"
+       ]
       },
       {
        "say": "But when the crowd saw it, they all began to grumble.",
@@ -1805,7 +2016,7 @@
        ],
        "emotion": {
         "grumbler": "contempt",
-        "crowd": "neutral"
+        "crowd": "amused"
        },
        "intensity": 2
       },
@@ -1816,7 +2027,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "amused"
        },
        "intensity": 2
       },
@@ -1849,7 +2060,7 @@
         "crowd"
        ],
        "emotion": {
-        "crowd": "neutral"
+        "crowd": "amused"
        },
        "intensity": 2
       }
@@ -1885,6 +2096,11 @@
        "who": "grumbler",
        "x": 1550.0,
        "flip": true
+      },
+      {
+       "who": "widow",
+       "x": 1750.0,
+       "flip": true
       }
      ],
      "props": [
@@ -1907,6 +2123,17 @@
       {
        "art": "chest",
        "x": 1350.0
+      },
+      {
+       "art": "coins",
+       "x": 1350.0,
+       "y": 760.0,
+       "s": 0.8
+      },
+      {
+       "art": "purse",
+       "x": 1350.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -1915,11 +2142,13 @@
        "by": "narrator",
        "actors": [
         "zacchaeus",
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
         "zacchaeus": "happy",
-        "jesus": "happy"
+        "jesus": "happy",
+        "peter": "happy"
        },
        "intensity": 2
       },
@@ -1931,6 +2160,33 @@
        ],
        "emotion": {
         "zacchaeus": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Peter and the others must have looked around the room at the silver cups and the rich hangings, all paid for by their neighbours.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus",
+        "peter"
+       ],
+       "emotion": {
+        "zacchaeus": "happy",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "And Zacchaeus must have watched his famous guest, waiting for the lecture that never came.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus"
+       ],
+       "emotion": {
+        "zacchaeus": "worried"
        },
        "intensity": 2
       },
@@ -1968,6 +2224,57 @@
        "verse": "Luke 19:8"
       },
       {
+       "say": "He opened his chest, and scooped out the silver.",
+       "by": "narrator",
+       "actors": [
+        "zacchaeus",
+        "widow"
+       ],
+       "emotion": {
+        "zacchaeus": "determined",
+        "widow": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "zacchaeus": "hold:coins"
+       },
+       "enter": [
+        "widow:walk"
+       ]
+      },
+      {
+       "say": "And he poured it into the hands of a poor widow who had paid his tolls for years.",
+       "by": "narrator",
+       "to": "widow",
+       "actors": [
+        "zacchaeus",
+        "widow"
+       ],
+       "emotion": {
+        "zacchaeus": "determined",
+        "widow": "awe"
+       },
+       "intensity": 3,
+       "action": {
+        "zacchaeus": "give:coins"
+       }
+      },
+      {
+       "say": "For me? All of this?",
+       "by": "widow",
+       "to": "zacchaeus",
+       "actors": [
+        "widow",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "widow": "awe",
+        "zacchaeus": "determined"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
        "say": "And if I have cheated anyone of anything, I will pay back four times as much.",
        "by": "zacchaeus",
        "to": "jesus",
@@ -1985,13 +2292,31 @@
       {
        "say": "It was an astonishing promise.",
        "by": "narrator",
+       "to": "grumbler",
+       "actors": [
+        "zacchaeus",
+        "grumbler"
+       ],
+       "emotion": {
+        "zacchaeus": "shame",
+        "grumbler": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "zacchaeus": "give:purse"
+       }
+      },
+      {
+       "say": "Four times what he took?",
+       "by": "grumbler",
        "actors": [
         "grumbler"
        ],
        "emotion": {
         "grumbler": "shocked"
        },
-       "intensity": 3
+       "intensity": 3,
+       "delivery": "fast"
       },
       {
        "say": "The Law of Moses required a thief to repay what he took plus a fifth.",
@@ -2013,7 +2338,10 @@
        "emotion": {
         "zacchaeus": "shame"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "sheep"
+       ]
       },
       {
        "say": "Zacchaeus was judging himself by the harshest standard in the Law, and he was doing it gladly.",
@@ -2044,12 +2372,15 @@
        "say": "It might leave him with almost nothing.",
        "by": "narrator",
        "actors": [
-        "zacchaeus"
+        "widow"
        ],
        "emotion": {
-        "zacchaeus": "love"
+        "widow": "joy"
        },
-       "intensity": 2
+       "intensity": 3,
+       "action": {
+        "widow": "bow"
+       }
       },
       {
        "say": "Jesus had not demanded it, and had not even mentioned his money.",
@@ -2074,6 +2405,17 @@
         "zacchaeus": "joy"
        },
        "intensity": 3
+      },
+      {
+       "say": "Notice the order: Jesus did not say, change, and then I will come to your house; he came first, and the change followed.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
       }
      ]
     }
@@ -2198,7 +2540,11 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "sheep",
+        "coin"
+       ]
       },
       {
        "say": "And there is a quiet joke in the story.",
@@ -2277,7 +2623,10 @@
        "emotion": {
         "jesus": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "crown"
+       ]
       },
       {
        "say": "It was arriving already, quietly, in a tax collector's dining room.",
@@ -2328,7 +2677,7 @@
      ],
      "lines": [
       {
-       "say": "Luke places these two stories side by side, and they mirror each other.",
+       "say": "Luke places these two stories side by side, and each one reflects the other.",
        "by": "narrator",
        "actors": [
         "bartimaeus",
@@ -2464,6 +2813,19 @@
        "intensity": 3
       },
       {
+       "say": "Neither was asked to prove himself first; each was simply called, and answered.",
+       "by": "narrator",
+       "actors": [
+        "bartimaeus",
+        "zacchaeus"
+       ],
+       "emotion": {
+        "bartimaeus": "joy",
+        "zacchaeus": "happy"
+       },
+       "intensity": 2
+      },
+      {
        "say": "Later Christian tradition did not forget either of them.",
        "by": "narrator",
        "actors": [
@@ -2471,7 +2833,7 @@
         "bartimaeus"
        ],
        "emotion": {
-        "zacchaeus": "joy",
+        "zacchaeus": "happy",
         "bartimaeus": "joy"
        },
        "intensity": 2
@@ -2483,7 +2845,7 @@
         "zacchaeus"
        ],
        "emotion": {
-        "zacchaeus": "joy"
+        "zacchaeus": "happy"
        },
        "intensity": 2
       },
@@ -2494,7 +2856,7 @@
         "zacchaeus"
        ],
        "emotion": {
-        "zacchaeus": "joy"
+        "zacchaeus": "happy"
        },
        "intensity": 2
       },
@@ -2551,12 +2913,13 @@
        ],
        "emotion": {
         "jesus": "determined",
-        "peter": "happy",
+        "peter": "curious",
         "bartimaeus": "joy"
        },
        "intensity": 2,
        "action": {
-        "jesus": "walk:1300"
+        "jesus": "walk:1500",
+        "peter": "walk:1700"
        }
       },
       {
@@ -2604,7 +2967,20 @@
        "intensity": 2
       },
       {
-       "say": "Two lost people, found on the same day, by someone who was looking for them.",
+       "say": "Jericho was where the walls of an enemy city had once come down.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "On this day, other walls came down there too: the walls around a beggar, and the walls around a rich man's house.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -2613,6 +2989,24 @@
         "jesus": "love"
        },
        "intensity": 2
+      },
+      {
+       "say": "Two lost people, found on the same day, by someone who was looking for them.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "bartimaeus"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "bartimaeus": "joy"
+       },
+       "intensity": 2,
+       "exit": [
+        "jesus:walk",
+        "peter:walk",
+        "bartimaeus:walk"
+       ]
       },
       {
        "say": "Today, he said, salvation has come to this house.",

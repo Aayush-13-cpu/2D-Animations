@@ -1,0 +1,3243 @@
+{
+ "format": "gospel/1",
+ "id": "the-sermon-on-the-mount",
+ "title": "The Sermon on the Mount",
+ "channel": "jesus",
+ "order": 6,
+ "logline": "On a hillside above the Sea of Galilee, Jesus turns the world's values upside down: blessed are the poor, love your enemies, carry the pack a second mile, pray in secret, stop worrying, and build your life on rock.",
+ "style": "classical cel animation",
+ "characters": {
+  "jesus": {
+   "name": "Jesus",
+   "art": "jesus",
+   "role": "The teacher on the mountain",
+   "description": "Jesus of Nazareth early in his ministry in Galilee, already famous for healing, now teaching the crowds what the kingdom of heaven is like.",
+   "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
+   "personality": "Warm, direct, startling; speaks with authority, not quoting other teachers.",
+   "acting": "Sits to teach as rabbis did, open hands, looks individuals in the eye, points to birds and flowers.",
+   "aliases": [
+    "the teacher",
+    "the rabbi"
+   ],
+   "default_emotion": "calm",
+   "scripture": "Matthew 5-7; Luke 6:17-49",
+   "era": "Galilee, c. AD 28"
+  },
+  "peter": {
+   "name": "Peter",
+   "art": "peter",
+   "role": "The fisherman disciple listening at his feet",
+   "description": "Simon Peter, newly called from his nets, sitting close to hear the teaching that will shape his life.",
+   "look": "Rust fisherman's tunic, rope belt, curly greying brown hair and beard.",
+   "personality": "Eager, practical, sometimes baffled.",
+   "acting": "Leans forward, scratches his beard, nods hard when he understands.",
+   "aliases": [
+    "Simon",
+    "the disciples"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "scripture": "Matthew 5:1",
+   "era": "Galilee, c. AD 28"
+  },
+  "widow": {
+   "name": "Widow",
+   "art": "widow",
+   "role": "A widow in the crowd",
+   "description": "A Galilean widow who has buried her husband and lives on almost nothing, the kind of listener the blessings are aimed at.",
+   "look": "Black head shawl, grey robe, a small purse of copper coins.",
+   "personality": "Anxious, generous in secret, quietly faithful.",
+   "acting": "Clutches her shawl, counts coins, gives with a hidden hand.",
+   "aliases": [
+    "a poor widow",
+    "those who mourn"
+   ],
+   "default_emotion": "worried",
+   "scripture": "Matthew 5:4, 6:3, 6:25",
+   "era": "Galilee, c. AD 28"
+  },
+  "beggar": {
+   "name": "Beggar",
+   "art": "beggar",
+   "role": "A beggar in the crowd",
+   "description": "A crippled beggar who sits at the edge of every crowd, used to being stepped around.",
+   "look": "Unkempt hair and beard, patched brown robe, a begging bowl.",
+   "personality": "Humble, wary, amazed to be called blessed.",
+   "acting": "Sits, holds out his bowl, looks up slowly.",
+   "aliases": [
+    "the poor",
+    "the poor in spirit"
+   ],
+   "default_emotion": "despair",
+   "scripture": "Matthew 5:3",
+   "era": "Galilee, c. AD 28"
+  },
+  "soldier": {
+   "name": "Roman soldier",
+   "art": "legionary",
+   "role": "A legionary on the Galilee road",
+   "description": "A Roman soldier of the occupation, allowed by law to force any local to carry his pack for a mile.",
+   "look": "Red tunic, bronze helmet with a crest, short sword.",
+   "personality": "Arrogant, bored, used to being obeyed and hated.",
+   "acting": "Struts, points, strikes with the back of his hand, stares in surprise.",
+   "aliases": [
+    "the soldier",
+    "the enemy"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "scripture": "Matthew 5:39-41",
+   "era": "Galilee, c. AD 28"
+  },
+  "peasant": {
+   "name": "Labourer",
+   "art": "man",
+   "role": "A Galilean labourer",
+   "description": "An ordinary Jewish working man, a father, who has felt the soldier's hand and the occupier's demands all his life.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Proud, tired, capable of surprising strength.",
+   "acting": "Stands his ground, carries the load, walks on; kneels to his son.",
+   "aliases": [
+    "the labourer",
+    "the man",
+    "the father"
+   ],
+   "default_emotion": "weary",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "scripture": "Matthew 5:39-41, 7:9",
+   "era": "Galilee, c. AD 28"
+  },
+  "pharisee": {
+   "name": "Showy giver",
+   "art": "pharisee",
+   "role": "A man who gives to be seen",
+   "description": "A rich man who makes sure the whole street sees his charity.",
+   "look": "Blue robe, striped prayer shawl, dark cap, long grey beard.",
+   "personality": "Vain, self-satisfied.",
+   "acting": "Raises his coin high, looks around for applause, drops it from a height.",
+   "aliases": [
+    "the hypocrites",
+    "the Pharisee"
+   ],
+   "default_emotion": "pride",
+   "scripture": "Matthew 6:2",
+   "era": "Galilee, c. AD 28"
+  },
+  "child": {
+   "name": "Child",
+   "art": "child",
+   "role": "A child who asks for bread",
+   "description": "A small boy in the crowd who asks his father for bread and holds a lamp up high.",
+   "look": "Small brown tunic, big eyes, bare feet.",
+   "personality": "Trusting, curious, delighted.",
+   "acting": "Tugs at sleeves, points at birds, holds things up proudly.",
+   "aliases": [
+    "the child",
+    "his son"
+   ],
+   "default_emotion": "hope",
+   "scripture": "Matthew 5:15, 7:9",
+   "era": "Galilee, c. AD 28"
+  },
+  "wise": {
+   "name": "Wise builder",
+   "art": "farmer",
+   "role": "The builder who digs down to rock",
+   "description": "A patient builder who digs deep and sets his foundation on rock.",
+   "look": "Green work tunic, wide straw hat, dust on his hands.",
+   "personality": "Patient, steady, unshowy.",
+   "acting": "Digs, lifts, checks his work.",
+   "aliases": [
+    "the wise man",
+    "the wise builder"
+   ],
+   "default_emotion": "calm",
+   "scripture": "Matthew 7:24-25",
+   "era": "Galilee, c. AD 28"
+  },
+  "fool": {
+   "name": "Foolish builder",
+   "art": "seeker",
+   "role": "The builder who builds on sand",
+   "description": "A quick, cheerful builder who builds on the easy sand by the river.",
+   "look": "Teal tunic, short dark hair.",
+   "personality": "Cheerful, hasty, sure of himself.",
+   "acting": "Builds fast, laughs, waves at the other builder, then panics.",
+   "aliases": [
+    "the foolish man",
+    "the foolish builder"
+   ],
+   "default_emotion": "happy",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "scripture": "Matthew 7:26-27",
+   "era": "Galilee, c. AD 28"
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Crowds",
+   "ref": "Matthew 4:23-5:2",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 600.0
+      },
+      {
+       "who": "peter",
+       "x": 850.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      },
+      {
+       "art": "tree",
+       "x": 1850.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the early days of his ministry, Jesus walked from town to town around the Sea of Galilee.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "curious",
+        "crowd": "neutral"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       }
+      },
+      {
+       "say": "He taught in the synagogues and healed every kind of sickness, and his fame spread through the whole region.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "Matthew 4:23"
+      },
+      {
+       "say": "Crowds followed him from Galilee, from the Ten Cities, from Jerusalem and Judea, and from beyond the Jordan.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Peter, only recently called from his nets, had never seen so many people in one place.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       },
+       "offscreen": [
+        "net"
+       ]
+      },
+      {
+       "say": "When Jesus saw the crowds, he went up on the mountain.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "walk:900"
+       },
+       "verse": "Matthew 5:1"
+      },
+      {
+       "say": "His disciples came to him, and the crowd climbed after them and settled on the grassy slope.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "walk:1050"
+       }
+      },
+      {
+       "say": "Then he sat down, the way rabbis sat to teach, and opened his mouth, and taught them.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "sit"
+       }
+      },
+      {
+       "say": "What he said over the next three chapters of Matthew's gospel has been called the greatest sermon ever preached.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Fishermen, farmers, tax collectors, widows, the sick and the curious sat shoulder to shoulder on the grass.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "peter"
+       ],
+       "emotion": {
+        "crowd": "joy",
+        "peter": "awe"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "boat"
+       ]
+      },
+      {
+       "say": "Below them, the lake shone in the sun, and the fishing boats of Capernaum lay pulled up on the shore.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       },
+       "offscreen": [
+        "boat"
+       ]
+      },
+      {
+       "say": "It is also one of the most uncomfortable.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Blessed",
+   "ref": "Matthew 5:3-12",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 480.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 6
+      },
+      {
+       "who": "widow",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "beggar",
+       "x": 1350.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 250.0
+      },
+      {
+       "art": "pot",
+       "x": 1330.0,
+       "id": "bowl",
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "He began with a word that means happy, fortunate, blessed.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "awe",
+        "crowd": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And then he said who the blessed people are.",
+       "by": "narrator",
+       "actors": [
+        "beggar"
+       ],
+       "emotion": {
+        "beggar": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "beggar": "hold:bowl"
+       }
+      },
+      {
+       "say": "Blessed are the poor in spirit, for theirs is the kingdom of heaven.",
+       "by": "jesus",
+       "to": "beggar",
+       "actors": [
+        "jesus",
+        "beggar"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "beggar": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "Matthew 5:3"
+      },
+      {
+       "say": "The crowd was full of the poor, and no one had ever called them fortunate.",
+       "by": "narrator",
+       "actors": [
+        "beggar"
+       ],
+       "emotion": {
+        "beggar": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Blessed are they that mourn, for they shall be comforted.",
+       "by": "jesus",
+       "to": "widow",
+       "actors": [
+        "jesus",
+        "widow"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "widow": "worried"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Matthew 5:4"
+      },
+      {
+       "say": "The widow in the crowd lifted her head.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "widow": "weep"
+       }
+      },
+      {
+       "say": "Blessed are the meek, for they shall inherit the earth.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "Matthew 5:5"
+      },
+      {
+       "say": "It was a line from the thirty-seventh psalm, a promise that the land would belong not to the violent but to the gentle.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Blessed are they which hunger and thirst after righteousness, for they shall be filled.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "verse": "Matthew 5:6"
+      },
+      {
+       "say": "Blessed are the merciful, for they shall obtain mercy.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "verse": "Matthew 5:7"
+      },
+      {
+       "say": "Blessed are the pure in heart, for they shall see God.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "verse": "Matthew 5:8"
+      },
+      {
+       "say": "Blessed are the peacemakers, for they shall be called the children of God.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "Matthew 5:9"
+      },
+      {
+       "say": "Blessed are they which are persecuted for righteousness' sake, for theirs is the kingdom of heaven.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "verse": "Matthew 5:10"
+      },
+      {
+       "say": "Rejoice, and be exceeding glad, for great is your reward in heaven; for so persecuted they the prophets which were before you.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "Matthew 5:12"
+      },
+      {
+       "say": "Peter could not have known how much that last blessing would one day mean to him.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In that world, the blessed were the rich, the strong, the healthy, the successful.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "crowd"
+       ],
+       "emotion": {
+        "peter": "curious",
+        "crowd": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus turned the list upside down.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "God's kingdom, he said, belongs first to the people at the bottom.",
+       "by": "narrator",
+       "actors": [
+        "beggar",
+        "widow"
+       ],
+       "emotion": {
+        "beggar": "hope",
+        "widow": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "beggar": "stand"
+       }
+      },
+      {
+       "say": "The poor, the grieving, the gentle, the hungry for justice, and the ones who make peace instead of war.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Salt and Light",
+   "ref": "Matthew 5:13-16",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 600.0
+      },
+      {
+       "who": "child",
+       "x": 1000.0,
+       "flip": true
+      },
+      {
+       "who": "peter",
+       "x": 350.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1700.0,
+       "s": 0.9
+      },
+      {
+       "art": "jar",
+       "x": 1100.0,
+       "id": "salt",
+       "s": 0.6
+      },
+      {
+       "art": "lamp",
+       "x": 1000.0,
+       "s": 0.8
+      },
+      {
+       "art": "basket",
+       "x": 1250.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "You are the salt of the earth.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 5:13"
+      },
+      {
+       "say": "Salt preserved fish from rotting, and gave flavour to bread; it was precious.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "enter": [
+        "salt"
+       ],
+       "offscreen": [
+        "fish",
+        "bread"
+       ]
+      },
+      {
+       "say": "But if the salt has lost its savour, it is good for nothing, but to be trodden under foot.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "verse": "Matthew 5:13"
+      },
+      {
+       "say": "Much of the salt in that region came from the Dead Sea, mixed with other minerals; when damp got in, the real salt washed away and left only a tasteless crust.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "You are the light of the world. A city that is set on a hill cannot be hid.",
+       "by": "jesus",
+       "to": "child",
+       "actors": [
+        "jesus",
+        "child"
+       ],
+       "emotion": {
+        "jesus": "happy",
+        "child": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "Matthew 5:14"
+      },
+      {
+       "say": "A child in the crowd picked up a little clay lamp, the kind that lit every house in Galilee.",
+       "by": "narrator",
+       "actors": [
+        "child"
+       ],
+       "emotion": {
+        "child": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "child": "hold:lamp"
+       },
+       "enter": [
+        "lamp"
+       ]
+      },
+      {
+       "say": "Neither do men light a lamp and put it under a basket.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "enter": [
+        "basket"
+       ],
+       "verse": "Matthew 5:15"
+      },
+      {
+       "say": "They put it on a stand, and it gives light to everyone in the house.",
+       "by": "narrator",
+       "actors": [
+        "child"
+       ],
+       "emotion": {
+        "child": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "child": "raise"
+       }
+      },
+      {
+       "say": "Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "Matthew 5:16"
+      },
+      {
+       "say": "He was speaking to fishermen and farmers and widows, and he called them the light of the world.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "child"
+       ],
+       "emotion": {
+        "peter": "happy",
+        "child": "happy"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "You Have Heard It Said",
+   "ref": "Matthew 5:21-48",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then Jesus took the Law of Moses and pressed it deeper.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "happy",
+        "crowd": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Think not that I am come to destroy the law, or the prophets: I am not come to destroy, but to fulfil.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 5:17"
+      },
+      {
+       "say": "He was not throwing away the commandments of Moses; he was showing where they had been pointing all along.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "You have heard that it was said, thou shalt not kill.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "Matthew 5:21"
+      },
+      {
+       "say": "But I say unto you, whoever is angry with his brother shall be in danger of the judgment.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 5:22"
+      },
+      {
+       "say": "It was not enough to avoid murder; the anger that leads to it had to go too.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He did the same with adultery, with oaths, with revenge.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "You have heard that it was said, an eye for an eye, and a tooth for a tooth.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "verse": "Matthew 5:38"
+      },
+      {
+       "say": "But I say unto you, resist not evil: whoever shall smite thee on thy right cheek, turn to him the other also.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 5:39"
+      },
+      {
+       "say": "Every person on that hillside knew exactly who did the smiting in Galilee.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "peasant",
+       "x": 500.0
+      },
+      {
+       "who": "soldier",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1700.0
+      },
+      {
+       "art": "basket",
+       "x": 1300.0,
+       "id": "pack",
+       "s": 0.7
+      },
+      {
+       "art": "rock",
+       "x": 150.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Picture a labourer walking home along the road.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "peasant": "walk:750"
+       }
+      },
+      {
+       "say": "A Roman soldier comes the other way.",
+       "by": "narrator",
+       "actors": [
+        "soldier"
+       ],
+       "emotion": {
+        "soldier": "menace"
+       },
+       "intensity": 2,
+       "enter": [
+        "soldier:walk"
+       ]
+      },
+      {
+       "say": "You. Out of my way.",
+       "by": "soldier",
+       "to": "peasant",
+       "actors": [
+        "soldier",
+        "peasant"
+       ],
+       "emotion": {
+        "soldier": "contempt",
+        "peasant": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "soldier": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "And he strikes him across the face with the back of his hand.",
+       "by": "narrator",
+       "actors": [
+        "soldier",
+        "peasant"
+       ],
+       "emotion": {
+        "soldier": "contempt",
+        "peasant": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "soldier": "strike"
+       }
+      },
+      {
+       "say": "A backhanded slap on the right cheek was not just pain; it was an insult, the way a master hits a slave.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "angry"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Jesus says, turn the other cheek.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "peasant": "look"
+       },
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Not to cower, and not to hit back, but to stand there, unafraid, and refuse to be humiliated.",
+       "by": "narrator",
+       "actors": [
+        "soldier"
+       ],
+       "emotion": {
+        "soldier": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Carry my pack.",
+       "by": "soldier",
+       "to": "peasant",
+       "actors": [
+        "soldier",
+        "peasant"
+       ],
+       "emotion": {
+        "soldier": "menace",
+        "peasant": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "soldier": "point"
+       },
+       "verse": "Matthew 5:41"
+      },
+      {
+       "say": "Roman law let a soldier force any local to carry his gear, but only for one mile.",
+       "by": "narrator",
+       "to": "peasant",
+       "actors": [
+        "soldier",
+        "peasant"
+       ],
+       "emotion": {
+        "soldier": "menace",
+        "peasant": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "soldier": "give:pack"
+       }
+      },
+      {
+       "say": "It was hated, like everything about the occupation.",
+       "by": "narrator",
+       "actors": [
+        "peasant",
+        "soldier"
+       ],
+       "emotion": {
+        "peasant": "weary",
+        "soldier": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "peasant": "hold:pack"
+       }
+      },
+      {
+       "say": "The same Greek word appears later in Matthew, when soldiers compel a passer-by named Simon of Cyrene to carry the cross of Jesus.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "weary"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus",
+        "peter"
+       ]
+      },
+      {
+       "say": "So the labourer carries the pack, mile marker to mile marker, sweating under the load.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "peasant": "walk:1000"
+       },
+       "move": {
+        "soldier": "walk:1250"
+       }
+      },
+      {
+       "say": "That's the mile. Give it here.",
+       "by": "soldier",
+       "to": "peasant",
+       "actors": [
+        "soldier",
+        "peasant"
+       ],
+       "emotion": {
+        "soldier": "calm",
+        "peasant": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "soldier": "reach"
+       }
+      },
+      {
+       "say": "I will carry it another mile.",
+       "by": "peasant",
+       "to": "soldier",
+       "actors": [
+        "peasant",
+        "soldier"
+       ],
+       "emotion": {
+        "peasant": "serene",
+        "soldier": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The soldier does not know what to do with that.",
+       "by": "narrator",
+       "actors": [
+        "soldier"
+       ],
+       "emotion": {
+        "soldier": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Whosoever shall compel thee to go a mile, go with him twain.",
+       "by": "narrator",
+       "actors": [
+        "peasant",
+        "soldier"
+       ],
+       "emotion": {
+        "peasant": "serene",
+        "soldier": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "peasant": "walk:1500"
+       },
+       "move": {
+        "soldier": "walk:1750"
+       },
+       "verse": "Matthew 5:41"
+      },
+      {
+       "say": "The forced mile was the soldier's idea; the second mile belongs to the man who chooses it.",
+       "by": "narrator",
+       "actors": [
+        "soldier"
+       ],
+       "emotion": {
+        "soldier": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "soldier": "look"
+       }
+      },
+      {
+       "say": "Jesus asked for something harder still.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He gave a third example: if any man will sue thee at the law and take away thy coat, let him have thy cloak also.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "verse": "Matthew 5:40"
+      },
+      {
+       "say": "A poor man had only two garments; to hand over both in court was to stand there naked, and some scholars think the point was to shame the creditor for his greed.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "laugh"
+       }
+      },
+      {
+       "say": "Love your enemies, bless them that curse you, and pray for them which persecute you.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "Matthew 5:44"
+      },
+      {
+       "say": "For God makes his sun rise on the evil and on the good, and sends rain on the just and on the unjust.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "crowd": "shocked"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Peter had grown up hating Rome; most of the crowd had.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "shake"
+       }
+      },
+      {
+       "say": "Some of them dreamed of a Messiah who would drive the Romans into the sea.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And here was the teacher many hoped was the Messiah, telling them to pray for their enemies.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "In Secret",
+   "ref": "Matthew 6:1-18",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "pharisee",
+       "x": 700.0
+      },
+      {
+       "who": "beggar",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "widow",
+       "x": 1550.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 300.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1800.0,
+       "s": 0.9
+      },
+      {
+       "art": "coin",
+       "x": 700.0,
+       "s": 0.6
+      },
+      {
+       "art": "coin",
+       "x": 1550.0,
+       "id": "copper",
+       "s": 0.5
+      },
+      {
+       "art": "pot",
+       "x": 1100.0,
+       "id": "bowl",
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then Jesus described a scene everyone in the crowd had watched in their own town.",
+       "by": "narrator",
+       "actors": [
+        "pharisee"
+       ],
+       "emotion": {
+        "pharisee": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "pharisee": "walk:900"
+       },
+       "verse": "Matthew 6:2",
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Make way! Alms for the poor!",
+       "by": "pharisee",
+       "actors": [
+        "pharisee"
+       ],
+       "emotion": {
+        "pharisee": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "pharisee": "raise"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "A wealthy man makes sure the whole street sees his gift.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "He holds the coin up high, and drops it into the beggar's bowl with a flourish.",
+       "by": "narrator",
+       "to": "beggar",
+       "actors": [
+        "pharisee",
+        "beggar"
+       ],
+       "emotion": {
+        "pharisee": "pride",
+        "beggar": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "pharisee": "give:coin"
+       }
+      },
+      {
+       "say": "Jesus said, they have their reward already: the applause of the street.",
+       "by": "narrator",
+       "actors": [
+        "pharisee"
+       ],
+       "emotion": {
+        "pharisee": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "pharisee": "bow"
+       },
+       "exit": [
+        "pharisee:walk"
+       ],
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "A little later, a poor widow passes the same beggar.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "widow": "walk:1250"
+       }
+      },
+      {
+       "say": "She slips a copper coin into his hand, so quietly that no one notices.",
+       "by": "narrator",
+       "to": "beggar",
+       "actors": [
+        "widow",
+        "beggar"
+       ],
+       "emotion": {
+        "widow": "calm",
+        "beggar": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "widow": "give:copper"
+       }
+      },
+      {
+       "say": "When thou doest alms, let not thy left hand know what thy right hand doeth.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "serene"
+       },
+       "intensity": 2,
+       "exit": [
+        "widow:walk"
+       ],
+       "verse": "Matthew 6:3"
+      },
+      {
+       "say": "And thy Father, which seeth in secret, himself shall reward thee openly.",
+       "by": "narrator",
+       "actors": [
+        "beggar"
+       ],
+       "emotion": {
+        "beggar": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "beggar": "bless"
+       }
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 450.0
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "It was the same with prayer: not long speeches on street corners, but a quiet room and a closed door.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And then he taught them how to pray.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "kneel"
+       },
+       "verse": "Matthew 6:9"
+      },
+      {
+       "say": "Our Father, which art in heaven, hallowed be thy name.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "pray"
+       },
+       "delivery": "slow",
+       "verse": "Matthew 6:9"
+      },
+      {
+       "say": "Thy kingdom come. Thy will be done, in earth, as it is in heaven.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 6:10"
+      },
+      {
+       "say": "Give us this day our daily bread.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 6:11",
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "And forgive us our debts, as we forgive our debtors.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 6:12"
+      },
+      {
+       "say": "And lead us not into temptation, but deliver us from evil.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 6:13"
+      },
+      {
+       "say": "The word translated daily is so rare that scholars have found it almost nowhere else in Greek; it may mean bread for today, or bread for tomorrow.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "The familiar ending, for thine is the kingdom, the power and the glory, was added by later copyists, from the prayers of the early church.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It takes less than half a minute to say.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Billions of people have prayed it since, in nearly every language on earth.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "pharisee",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "widow",
+       "x": 500.0
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 1250.0,
+       "s": 0.9
+      },
+      {
+       "art": "coins",
+       "x": 1250.0,
+       "y": 760.0,
+       "s": 0.8
+      },
+      {
+       "art": "lamp",
+       "x": 800.0,
+       "y": 700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Lay not up for yourselves treasures upon earth, Jesus said, where moth and rust doth corrupt, and where thieves break through and steal.",
+       "by": "narrator",
+       "actors": [
+        "pharisee"
+       ],
+       "emotion": {
+        "pharisee": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "pharisee": "hold:coins"
+       },
+       "verse": "Matthew 6:19",
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "In a world without banks, the rich hid their silver in chests and in the ground, and lay awake listening for thieves.",
+       "by": "narrator",
+       "actors": [
+        "pharisee"
+       ],
+       "emotion": {
+        "pharisee": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "pharisee": "look"
+       }
+      },
+      {
+       "say": "But lay up for yourselves treasures in heaven.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "serene"
+       },
+       "intensity": 2,
+       "verse": "Matthew 6:20"
+      },
+      {
+       "say": "For where your treasure is, there will your heart be also.",
+       "by": "narrator",
+       "actors": [
+        "widow",
+        "pharisee"
+       ],
+       "emotion": {
+        "widow": "love",
+        "pharisee": "worried"
+       },
+       "intensity": 2,
+       "verse": "Matthew 6:21"
+      },
+      {
+       "say": "No man can serve two masters; ye cannot serve God and mammon, the old word for wealth.",
+       "by": "narrator",
+       "actors": [
+        "pharisee"
+       ],
+       "emotion": {
+        "pharisee": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "pharisee": "drop:coins"
+       },
+       "verse": "Matthew 6:24"
+      },
+      {
+       "say": "The widow had almost nothing, and was free of the fear of losing it.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do Not Worry",
+   "ref": "Matthew 6:25-34",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "widow",
+       "x": 900.0
+      },
+      {
+       "who": "child",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "jesus",
+       "x": 400.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lily",
+       "x": 1300.0,
+       "s": 0.8
+      },
+      {
+       "art": "lily",
+       "x": 1420.0,
+       "s": 0.7
+      },
+      {
+       "art": "lily",
+       "x": 1550.0,
+       "s": 0.9
+      },
+      {
+       "art": "birds",
+       "x": 1000.0,
+       "y": 300.0,
+       "s": 0.8
+      },
+      {
+       "art": "coin",
+       "x": 900.0,
+       "id": "copper",
+       "s": 0.5
+      },
+      {
+       "art": "tree",
+       "x": 1800.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The widow went home that evening and counted what she had left.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "widow": "hold:copper"
+       }
+      },
+      {
+       "say": "Tomorrow there would be bread to buy, and the day after, and the day after that.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "worried"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "Take no thought for your life, what ye shall eat, or what ye shall drink.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Matthew 6:25"
+      },
+      {
+       "say": "Behold the fowls of the air: they sow not, neither do they reap, nor gather into barns.",
+       "by": "narrator",
+       "actors": [
+        "child"
+       ],
+       "emotion": {
+        "child": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "child": "point"
+       },
+       "enter": [
+        "birds:fly"
+       ],
+       "verse": "Matthew 6:26"
+      },
+      {
+       "say": "Yet your heavenly Father feedeth them. Are ye not much better than they?",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Consider the lilies of the field, how they grow; they toil not, neither do they spin.",
+       "by": "narrator",
+       "actors": [
+        "child"
+       ],
+       "emotion": {
+        "child": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "child": "walk:1350"
+       },
+       "enter": [
+        "lily"
+       ],
+       "verse": "Matthew 6:28"
+      },
+      {
+       "say": "And yet even Solomon in all his glory was not arrayed like one of these.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "verse": "Matthew 6:29"
+      },
+      {
+       "say": "The wildflowers of Galilee bloomed for a few weeks after the rains, and then were cut and burned as fuel in the village ovens; still God clothed them in glory.",
+       "by": "narrator",
+       "actors": [
+        "child"
+       ],
+       "emotion": {
+        "child": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "child": "look"
+       }
+      },
+      {
+       "say": "Jesus does not pretend that bread is free, or that the widow's fears are foolish.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "widow": "look"
+       },
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "He tells her that worry adds not one hour to her life, and that her Father knows what she needs.",
+       "by": "narrator",
+       "actors": [
+        "widow"
+       ],
+       "emotion": {
+        "widow": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Seek ye first the kingdom of God, and his righteousness, and all these things shall be added unto you.",
+       "by": "jesus",
+       "to": "widow",
+       "actors": [
+        "jesus",
+        "widow"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "widow": "hope"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Matthew 6:33"
+      },
+      {
+       "say": "Take therefore no thought for the morrow; sufficient unto the day is the evil thereof.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "verse": "Matthew 6:34"
+      },
+      {
+       "say": "Each day has enough trouble of its own.",
+       "by": "narrator",
+       "actors": [
+        "widow",
+        "child"
+       ],
+       "emotion": {
+        "widow": "serene",
+        "child": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "widow": "embrace"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ask, Seek, Knock",
+   "ref": "Matthew 7:1-12",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "peasant",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "child",
+       "x": 500.0
+      },
+      {
+       "who": "jesus",
+       "x": 250.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1500.0,
+       "s": 0.9
+      },
+      {
+       "art": "bread",
+       "x": 1300.0,
+       "s": 0.6
+      },
+      {
+       "art": "stone",
+       "x": 1050.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Judge not, Jesus said, that ye be not judged.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "verse": "Matthew 7:1"
+      },
+      {
+       "say": "Why do you look at the speck of sawdust in your brother's eye, and not notice the plank in your own?",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you.",
+       "by": "narrator",
+       "actors": [
+        "child"
+       ],
+       "emotion": {
+        "child": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "child": "walk:1000"
+       },
+       "verse": "Matthew 7:7"
+      },
+      {
+       "say": "Father, I'm hungry. Can I have some bread?",
+       "by": "child",
+       "to": "peasant",
+       "actors": [
+        "child",
+        "peasant"
+       ],
+       "emotion": {
+        "child": "hope",
+        "peasant": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "child": "reach"
+       }
+      },
+      {
+       "say": "The labourer, back home at last, picked up the loaf.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "peasant": "hold:bread"
+       }
+      },
+      {
+       "say": "What man is there of you, whom if his son ask bread, will he give him a stone?",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 7:9"
+      },
+      {
+       "say": "Of course not.",
+       "by": "narrator",
+       "actors": [
+        "peasant"
+       ],
+       "emotion": {
+        "peasant": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "peasant": "shake"
+       },
+       "enter": [
+        "stone"
+       ]
+      },
+      {
+       "say": "He breaks the bread, and gives it to his son.",
+       "by": "narrator",
+       "to": "child",
+       "actors": [
+        "peasant",
+        "child"
+       ],
+       "emotion": {
+        "peasant": "amused",
+        "child": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "peasant": "give:bread"
+       }
+      },
+      {
+       "say": "If ye then, being evil, know how to give good gifts unto your children, how much more shall your Father which is in heaven give good things to them that ask him?",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "Matthew 7:11"
+      },
+      {
+       "say": "And then the rule that sums up the Law and the prophets: whatsoever ye would that men should do to you, do ye even so to them.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "verse": "Matthew 7:12"
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 600.0
+      },
+      {
+       "who": "peter",
+       "x": 900.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "gate",
+       "x": 1250.0,
+       "s": 0.9
+      },
+      {
+       "art": "tree",
+       "x": 300.0
+      },
+      {
+       "art": "tree",
+       "x": 1700.0,
+       "id": "fruit",
+       "s": 0.9
+      },
+      {
+       "art": "sheep",
+       "x": 1450.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Enter ye in at the strait gate, Jesus said; for wide is the gate, and broad is the way, that leadeth to destruction.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "enter": [
+        "gate"
+       ],
+       "verse": "Matthew 7:13"
+      },
+      {
+       "say": "And narrow is the way which leadeth unto life, and few there be that find it.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Beware of false prophets, which come to you in sheep's clothing, but inwardly they are ravening wolves.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "enter": [
+        "sheep"
+       ],
+       "verse": "Matthew 7:15"
+      },
+      {
+       "say": "The crowd knew wolves; every shepherd in Galilee lost lambs to them.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "wolf"
+       ]
+      },
+      {
+       "say": "Ye shall know them by their fruits. Do men gather grapes of thorns, or figs of thistles?",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 7:16"
+      },
+      {
+       "say": "A good tree brings forth good fruit; you can tell what a person really is by what grows from their life.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Two Builders",
+   "ref": "Matthew 7:24-27",
+   "scenes": [
+    {
+     "place": "river",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "wise",
+       "x": 450.0
+      },
+      {
+       "who": "fool",
+       "x": 1400.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 450.0,
+       "s": 1.2
+      },
+      {
+       "art": "house",
+       "x": 450.0,
+       "id": "home1",
+       "s": 0.8
+      },
+      {
+       "art": "house",
+       "x": 1400.0,
+       "id": "home2",
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Jesus ended the sermon with a story about two builders.",
+       "by": "narrator",
+       "actors": [
+        "wise",
+        "fool"
+       ],
+       "emotion": {
+        "wise": "calm",
+        "fool": "happy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "One dug down, deep through the soil, until he reached solid rock.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "wise": "work"
+       },
+       "verse": "Matthew 7:24"
+      },
+      {
+       "say": "It took weeks, and blistered hands, and nobody saw the foundation when it was finished.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wise": "work"
+       },
+       "enter": [
+        "home1"
+       ]
+      },
+      {
+       "say": "The other built on the flat sand beside the river, where the digging was easy.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "fool": "work"
+       },
+       "enter": [
+        "home2"
+       ],
+       "verse": "Matthew 7:26"
+      },
+      {
+       "say": "Still digging? Mine is finished already!",
+       "by": "fool",
+       "to": "wise",
+       "actors": [
+        "fool",
+        "wise"
+       ],
+       "emotion": {
+        "fool": "amused",
+        "wise": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "fool": "wave"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "His house went up in half the time, and from the outside the two houses looked exactly the same.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "laugh"
+       }
+      }
+     ]
+    },
+    {
+     "place": "river",
+     "sky": "storm",
+     "fx": [
+      "rain",
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "wise",
+       "x": 450.0
+      },
+      {
+       "who": "fool",
+       "x": 1400.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 450.0,
+       "s": 1.2
+      },
+      {
+       "art": "house",
+       "x": 450.0,
+       "id": "home1",
+       "s": 0.8
+      },
+      {
+       "art": "house",
+       "x": 1400.0,
+       "id": "home2",
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then came the winter rains.",
+       "by": "narrator",
+       "actors": [
+        "wise",
+        "fool"
+       ],
+       "emotion": {
+        "wise": "worried",
+        "fool": "worried"
+       },
+       "intensity": 2,
+       "verse": "Matthew 7:25"
+      },
+      {
+       "say": "In Galilee, a dry riverbed can become a raging torrent in a single night.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "look"
+       }
+      },
+      {
+       "say": "The water rose over the sand, swirling around the walls, eating away the ground beneath them.",
+       "by": "narrator",
+       "actors": [
+        "wise",
+        "fool"
+       ],
+       "emotion": {
+        "wise": "worried",
+        "fool": "fear"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The rain descended, and the floods came, and the winds blew, and beat upon the wise man's house.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And it fell not, for it was founded upon a rock.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The same storm beat upon the foolish man's house.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "cower"
+       },
+       "verse": "Matthew 7:27"
+      },
+      {
+       "say": "And it fell, and great was the fall of it.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "despair"
+       },
+       "intensity": 3,
+       "exit": [
+        "home2:vanish"
+       ]
+      },
+      {
+       "say": "Jesus said the difference between the two men was not what they heard, but what they did.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "kneel"
+       },
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Both heard the words; only one built on them.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "When the rain stopped, the wise man's house stood on its rock, plain and unremarkable, exactly as before.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "wise": "walk:800"
+       }
+      },
+      {
+       "say": "Where the other had stood, there was only wet sand and a few broken beams, carried off by the river.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "fool": "look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "With Authority",
+   "ref": "Matthew 7:28-29",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 480.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 250.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Jesus finished, Matthew says, the crowds were astonished at his teaching.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "verse": "Matthew 7:28"
+      },
+      {
+       "say": "For he taught them as one having authority, and not as the scribes.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "raise"
+       }
+      },
+      {
+       "say": "The scribes taught by quoting the great rabbis before them.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus quoted the Law, and then said, but I say unto you.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Luke records a shorter version of the same teaching, given on a level place, which readers call the Sermon on the Plain.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "stand"
+       }
+      },
+      {
+       "say": "Tradition places Matthew's mountain on a hill above Capernaum, where a small octagonal church now stands, one side for each of the eight beatitudes.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "calm"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "peter",
+       "x": 1050.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 300.0
+      },
+      {
+       "art": "tree",
+       "x": 1700.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The sermon has haunted readers ever since.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Many have tried to soften it, as advice for saints only, or for some future age.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Others took it at its word.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The Russian novelist Leo Tolstoy built his whole later life around it, and wrote that its command not to resist evil with violence was the heart of the gospel.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A young Indian lawyer named Mohandas Gandhi read Tolstoy, and then read the sermon itself, and wrote that it went straight to his heart.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Gandhi's non-violent resistance, in turn, inspired Martin Luther King Jr., a Baptist preacher who knew the sermon by heart.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In Nazi Germany, the young pastor Dietrich Bonhoeffer wrote a book on the sermon called The Cost of Discipleship, warning against cheap grace.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He was hanged in a concentration camp in April 1945, weeks before the end of the war, still trying to live it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The second mile, the other cheek, love for enemies: they turned out to be a way of changing the world.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "None of it is easy.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The sermon does not describe how people usually live; it describes a kingdom where the last are first.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It describes people who are blessed when they are poor, salt and light when they feel small, free of revenge when they are struck, and free of worry when the purse is nearly empty.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "hope"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "purse"
+       ]
+      },
+      {
+       "say": "And it ends not with a test, but with an invitation: hear these words, and build on them.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       }
+      },
+      {
+       "say": "Then storms may come, and the house will stand.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

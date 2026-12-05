@@ -1,0 +1,3636 @@
+{
+ "format": "gospel/1",
+ "id": "the-talents-and-the-ten-lamps",
+ "title": "The Talents and the Ten Lamps",
+ "channel": "jesus",
+ "order": 10,
+ "logline": "Two days before his death, on the Mount of Olives, Jesus tells three last stories about waiting: ten young women with lamps at midnight, three servants with their master's fortune, and a king who says the hungry stranger was him.",
+ "style": "classical cel animation",
+ "characters": {
+  "jesus": {
+   "name": "Jesus",
+   "art": "jesus",
+   "role": "The teacher on the Mount of Olives",
+   "description": "Jesus of Nazareth in the last week of his life, in Jerusalem for Passover, knowing what is coming.",
+   "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
+   "personality": "Grave, tender, urgent, still full of stories.",
+   "acting": "Sits on the hillside facing the temple, speaks quietly, points across the valley; in the last parable sits enthroned.",
+   "aliases": [
+    "the teacher",
+    "the king",
+    "the Son of Man"
+   ],
+   "default_emotion": "calm",
+   "scripture": "Matthew 24-25",
+   "era": "Jerusalem, AD 30"
+  },
+  "peter": {
+   "name": "Peter",
+   "art": "peter",
+   "role": "The disciple who wants dates",
+   "description": "Simon Peter, the fisherman, frightened by Jesus' words about the temple's fall.",
+   "look": "Rust fisherman's tunic, rope belt, curly greying brown hair and beard.",
+   "personality": "Blunt, anxious, loyal.",
+   "acting": "Leans close, asks when, counts on his fingers.",
+   "aliases": [
+    "Simon Peter",
+    "the disciples"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "scripture": "Matthew 24:3",
+   "era": "Jerusalem, AD 30"
+  },
+  "wise": {
+   "name": "Wise bridesmaid",
+   "art": "woman",
+   "role": "A bridesmaid who brings extra oil",
+   "description": "One of ten young village women chosen to wait for the bridegroom with lamps and light his way.",
+   "look": "Long rose dress, saffron head covering, a clay lamp and a small jar of oil.",
+   "personality": "Thoughtful, prepared, calm.",
+   "acting": "Fills her lamp, trims the wick, shields the flame, walks in with the procession.",
+   "aliases": [
+    "the wise",
+    "the five wise"
+   ],
+   "default_emotion": "calm",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "scripture": "Matthew 25:1-13",
+   "era": "Galilee village, a wedding night"
+  },
+  "wise2": {
+   "name": "Second wise bridesmaid",
+   "art": "martha",
+   "role": "Another prepared bridesmaid",
+   "description": "Another of the five who thought ahead.",
+   "look": "Simple village dress and head cloth.",
+   "personality": "Warm, practical.",
+   "acting": "Holds her jar of oil close, sleeps, wakes, lights her lamp.",
+   "aliases": [
+    "the wise"
+   ],
+   "default_emotion": "happy",
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "scripture": "Matthew 25:1-13",
+   "era": "Galilee village, a wedding night"
+  },
+  "fool": {
+   "name": "Foolish bridesmaid",
+   "art": "townswoman",
+   "role": "A bridesmaid who brings no extra oil",
+   "description": "One of the ten, excited for the party, who never imagined the bridegroom would be late.",
+   "look": "Village dress and head covering.",
+   "personality": "Cheerful, careless, then frantic.",
+   "acting": "Waves her lamp about, yawns, shakes the empty lamp, begs, runs, knocks on the shut door.",
+   "aliases": [
+    "the foolish",
+    "the five foolish"
+   ],
+   "default_emotion": "amused",
+   "voice": "af_nicole",
+   "speed": 1.0,
+   "scripture": "Matthew 25:1-13",
+   "era": "Galilee village, a wedding night"
+  },
+  "fool2": {
+   "name": "Second foolish bridesmaid",
+   "art": "dancer",
+   "role": "Another unprepared bridesmaid",
+   "description": "Another of the five who brought only what was in her lamp.",
+   "look": "Bright pink dress, gold trim.",
+   "personality": "Giggly, then panicked.",
+   "acting": "Dances, dozes, wails, runs off into the dark.",
+   "aliases": [
+    "the foolish"
+   ],
+   "default_emotion": "happy",
+   "voice": "af_bella",
+   "speed": 1.0,
+   "scripture": "Matthew 25:1-13",
+   "era": "Galilee village, a wedding night"
+  },
+  "groom": {
+   "name": "Bridegroom",
+   "art": "king",
+   "role": "The late bridegroom",
+   "description": "The bridegroom, delayed, arriving at midnight with his friends to bring his bride home.",
+   "look": "Scarlet festive robe, gold wedding crown.",
+   "personality": "Joyful, then firm.",
+   "acting": "Arrives with arms wide, leads the procession in, then speaks through the shut door.",
+   "aliases": [
+    "the bridegroom"
+   ],
+   "default_emotion": "joy",
+   "voice": "bm_george",
+   "speed": 0.92,
+   "scripture": "Matthew 25:6-12",
+   "era": "Galilee village, a wedding night"
+  },
+  "master": {
+   "name": "Master",
+   "art": "householder",
+   "role": "The man who entrusts his fortune",
+   "description": "A wealthy man about to go abroad, who hands his whole property to his servants.",
+   "look": "Wine-dark robe, gold sash, white turban banded in gold, full dark beard.",
+   "personality": "Generous, trusting, exacting.",
+   "acting": "Hands out purses, travels, returns, listens, embraces, then turns stern.",
+   "aliases": [
+    "the master",
+    "the man going on a journey"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_lewis",
+   "speed": 0.95,
+   "scripture": "Matthew 25:14-30",
+   "era": "Judea, AD 30"
+  },
+  "first": {
+   "name": "First servant",
+   "art": "servant",
+   "role": "The bold servant",
+   "description": "A household servant trusted with five talents, who goes straight out to trade.",
+   "look": "Plain linen tunic, rope belt, head cloth.",
+   "personality": "Energetic, bold, joyful.",
+   "acting": "Takes the purse, hurries off, returns with double, bows.",
+   "aliases": [
+    "the servant with five talents"
+   ],
+   "default_emotion": "happy",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "scripture": "Matthew 25:16, 20-21",
+   "era": "Judea, AD 30"
+  },
+  "second": {
+   "name": "Second servant",
+   "art": "man",
+   "role": "The steady servant",
+   "description": "A servant trusted with two talents, who works steadily and doubles them.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Steady, modest.",
+   "acting": "Takes the purse carefully, works, returns, bows.",
+   "aliases": [
+    "the servant with two talents"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "scripture": "Matthew 25:17, 22-23",
+   "era": "Judea, AD 30"
+  },
+  "third": {
+   "name": "Third servant",
+   "art": "seeker",
+   "role": "The frightened servant",
+   "description": "A servant trusted with one talent, so afraid of his master that he buries it.",
+   "look": "Teal tunic, short dark hair.",
+   "personality": "Anxious, resentful, defensive.",
+   "acting": "Looks around, digs, buries the purse, waits, digs it up, makes excuses.",
+   "aliases": [
+    "the servant with one talent",
+    "the wicked and slothful servant"
+   ],
+   "default_emotion": "fear",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "scripture": "Matthew 25:18, 24-30",
+   "era": "Judea, AD 30"
+  },
+  "dealer": {
+   "name": "Oil seller",
+   "art": "innkeeper",
+   "role": "The oil seller woken at midnight",
+   "description": "A village shopkeeper who sells olive oil from big clay jars, asleep when the foolish bridesmaids hammer on his door.",
+   "look": "Bald with a fringe, moustache, white apron.",
+   "personality": "Grumpy, then sympathetic.",
+   "acting": "Opens the shutter, yawns, fills a flask, takes the coins, shakes his head.",
+   "aliases": [
+    "the dealers"
+   ],
+   "default_emotion": "weary",
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "scripture": "Matthew 25:9-10",
+   "era": "Galilee village, a wedding night"
+  },
+  "poor": {
+   "name": "Beggar",
+   "art": "beggar",
+   "role": "The hungry stranger",
+   "description": "A hungry, ragged man at the city gate, the kind of person everyone walks past.",
+   "look": "Unkempt hair and beard, patched brown robe, a begging bowl.",
+   "personality": "Humble, grateful.",
+   "acting": "Sits, holds out his bowl, eats, looks up.",
+   "aliases": [
+    "the least of these",
+    "the hungry man"
+   ],
+   "default_emotion": "despair",
+   "scripture": "Matthew 25:35-40",
+   "era": "Jerusalem, AD 30"
+  },
+  "shepherd": {
+   "name": "Shepherd",
+   "art": "shepherd",
+   "role": "The shepherd separating his flock",
+   "description": "A Judean shepherd at evening, dividing the sheep from the goats that grazed together all day.",
+   "look": "Brown tunic, a crook, a head cloth.",
+   "personality": "Patient, practiced.",
+   "acting": "Walks among the flock, guides animals right and left with his crook.",
+   "aliases": [
+    "the shepherd"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_eric",
+   "speed": 0.97,
+   "scripture": "Matthew 25:32",
+   "era": "Judea, AD 30"
+  }
+ },
+ "chapters": [
+  {
+   "title": "When Will This Be",
+   "ref": "Matthew 24:1-44",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": -170.0
+      },
+      {
+       "who": "peter",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 1.1
+      },
+      {
+       "art": "house",
+       "x": 1700.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "It was Tuesday of the last week of Jesus' life, and he was walking out of the temple for the last time.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "move": {
+        "jesus": "walk:800",
+        "peter": "walk:550"
+       },
+       "verse": "Matthew 24:1"
+      },
+      {
+       "say": "The disciples pointed out its buildings: white marble and gold, stones longer than a fishing boat.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       },
+       "offscreen": [
+        "boat"
+       ]
+      },
+      {
+       "say": "Look, teacher, what wonderful stones and what wonderful buildings!",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "awe",
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "raise"
+       }
+      },
+      {
+       "say": "You see all these? Truly, I say to you, there will not be left here one stone upon another that will not be thrown down.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Matthew 24:2"
+      },
+      {
+       "say": "Peter stared at him.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "shocked"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "stone"
+       ]
+      },
+      {
+       "say": "The temple was the centre of the Jewish world, rebuilt by Herod the Great over forty-six years and still not finished.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "To say it would fall was like saying the sun would go out.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus walked on, down into the Kidron valley and up the other side.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "exit": [
+        "jesus:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 1000.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 300.0,
+       "s": 0.9
+      },
+      {
+       "art": "tree",
+       "x": 1600.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "He sat down on the Mount of Olives, facing the temple across the valley, glowing gold in the evening sun.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "verse": "Matthew 24:3"
+      },
+      {
+       "say": "Tell us, when will these things be, and what will be the sign of your coming and of the end of the age?",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "worried",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "kneel"
+       }
+      },
+      {
+       "say": "Jesus told them there would be wars, famines and earthquakes, false messiahs and persecution.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Forty years later, in AD 70, Roman armies would burn the temple to the ground, exactly as he said.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "fear"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "fire"
+       ]
+      },
+      {
+       "say": "But concerning that day and hour no one knows, not even the angels of heaven, nor the Son, but the Father only.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "fear"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Matthew 24:36"
+      },
+      {
+       "say": "It was not the answer Peter wanted: he wanted a date.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Therefore you also must be ready, for the Son of Man is coming at an hour you do not expect.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "determined",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "Matthew 24:44"
+      },
+      {
+       "say": "Ready for what, and how? Peter did not know how to get ready for something without a date.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And instead of a date, he told them three stories about what being ready looks like.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
+      },
+      {
+       "say": "Below them, the lamps of the city were coming on, one by one, in thousands of windows.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "listen"
+       },
+       "offscreen": [
+        "lamp"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ten Bridesmaids",
+   "ref": "Matthew 25:1-5",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "wise",
+       "x": -170.0
+      },
+      {
+       "who": "wise2",
+       "x": -170.0
+      },
+      {
+       "who": "fool",
+       "x": -170.0
+      },
+      {
+       "who": "fool2",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 570.0,
+       "id": "l1",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 1170.0,
+       "id": "l3",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 1370.0,
+       "id": "l4",
+       "s": 0.9
+      },
+      {
+       "art": "jar",
+       "x": 560.0,
+       "s": 0.7
+      },
+      {
+       "art": "jar",
+       "x": 760.0,
+       "id": "jar2",
+       "s": 0.7
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then the kingdom of heaven will be like ten virgins who took their lamps and went to meet the bridegroom.",
+       "by": "narrator",
+       "actors": [
+        "wise",
+        "wise2",
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "wise": "happy",
+        "wise2": "happy",
+        "fool": "joy",
+        "fool2": "happy"
+       },
+       "intensity": 3,
+       "move": {
+        "wise": "walk:500",
+        "wise2": "walk:700",
+        "fool": "walk:1100",
+        "fool2": "walk:1300"
+       },
+       "verse": "Matthew 25:1",
+       "offscreen": [
+        "groom"
+       ]
+      },
+      {
+       "say": "A village wedding was the biggest party of the year, and it went on for a week.",
+       "by": "narrator",
+       "actors": [
+        "fool2"
+       ],
+       "emotion": {
+        "fool2": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "fool2": "dance"
+       }
+      },
+      {
+       "say": "The bridegroom would go to fetch his bride from her father's house and bring her home in a procession through the streets at night.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Her friends waited along the way with lamps, to light him in and join the feast.",
+       "by": "narrator",
+       "actors": [
+        "wise2"
+       ],
+       "emotion": {
+        "wise2": "happy"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "table"
+       ]
+      },
+      {
+       "say": "The lamps were small clay oil lamps, carried on poles or in the hand, burning olive oil through a linen wick.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wise": "hold:l1"
+       },
+       "enter": [
+        "l1",
+        "l3",
+        "l4"
+       ]
+      },
+      {
+       "say": "Five of them were foolish, and five were wise.",
+       "by": "narrator",
+       "actors": [
+        "wise",
+        "fool2"
+       ],
+       "emotion": {
+        "wise": "serene",
+        "fool2": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "fool2": "hold:l4"
+       },
+       "verse": "Matthew 25:2"
+      },
+      {
+       "say": "For when the foolish took their lamps, they took no oil with them.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "fool": "hold:l3"
+       },
+       "verse": "Matthew 25:3"
+      },
+      {
+       "say": "But the wise took flasks of oil with their lamps.",
+       "by": "narrator",
+       "actors": [
+        "wise2"
+       ],
+       "emotion": {
+        "wise2": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wise2": "hold:jar2"
+       },
+       "enter": [
+        "jar",
+        "jar2"
+       ],
+       "verse": "Matthew 25:4"
+      },
+      {
+       "say": "A lamp held enough oil for an hour or two; who waits longer than that?",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "fool": "laugh"
+       }
+      },
+      {
+       "say": "The wise ones had thought about it: weddings never start on time.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wise": "look"
+       }
+      },
+      {
+       "say": "In village weddings the bridegroom was often held up for hours by haggling over the last gifts with the bride's family.",
+       "by": "narrator",
+       "actors": [
+        "wise2"
+       ],
+       "emotion": {
+        "wise2": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "wise2": "laugh"
+       },
+       "offscreen": [
+        "groom"
+       ]
+      },
+      {
+       "say": "Nobody minded; it was part of the fun.",
+       "by": "narrator",
+       "actors": [
+        "fool2"
+       ],
+       "emotion": {
+        "fool2": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "fool2": "dance"
+       }
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "wise",
+       "x": 500.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "wise2",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "fool",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "fool2",
+       "x": 1300.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 570.0,
+       "id": "l1",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 770.0,
+       "id": "l2",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 1170.0,
+       "id": "l3",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 1370.0,
+       "id": "l4",
+       "s": 0.9
+      },
+      {
+       "art": "jar",
+       "x": 560.0,
+       "s": 0.7
+      },
+      {
+       "art": "jar",
+       "x": 760.0,
+       "id": "jar2",
+       "s": 0.7
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 1.1
+      },
+      {
+       "art": "moon",
+       "x": 1500.0,
+       "y": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "As the bridegroom was delayed, they all became drowsy and slept.",
+       "by": "narrator",
+       "actors": [
+        "wise",
+        "wise2",
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "wise": "calm",
+        "wise2": "amused",
+        "fool": "weary",
+        "fool2": "weary"
+       },
+       "intensity": 2,
+       "verse": "Matthew 25:5",
+       "offscreen": [
+        "groom"
+       ]
+      },
+      {
+       "say": "The dancing stopped; the songs trailed off.",
+       "by": "narrator",
+       "actors": [
+        "fool2"
+       ],
+       "emotion": {
+        "fool2": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "fool2": "sleep"
+       }
+      },
+      {
+       "say": "One by one their heads dropped onto their knees.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "fool": "sleep"
+       }
+      },
+      {
+       "say": "Notice that the wise ones slept too; this story does not blame anyone for sleeping.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "wise": "sleep"
+       }
+      },
+      {
+       "say": "Jesus knew his disciples would sleep; he knew they would grow tired of waiting, over days and years and centuries.",
+       "by": "narrator",
+       "actors": [
+        "wise2"
+       ],
+       "emotion": {
+        "wise2": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "The difference between them was not who stayed awake, but what they had brought.",
+       "by": "narrator",
+       "actors": [
+        "wise2"
+       ],
+       "emotion": {
+        "wise2": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "wise2": "sleep"
+       }
+      },
+      {
+       "say": "The little flames burned lower and lower in the dark.",
+       "by": "narrator",
+       "actors": [
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "fool": "calm",
+        "fool2": "weary"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "fire"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Cry at Midnight",
+   "ref": "Matthew 25:6-10",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "wise",
+       "x": 500.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "wise2",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "fool",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "fool2",
+       "x": 1300.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "groom",
+       "x": 2090.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lamp",
+       "x": 570.0,
+       "id": "l1",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 770.0,
+       "id": "l2",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 1170.0,
+       "id": "l3",
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 1370.0,
+       "id": "l4",
+       "s": 0.9
+      },
+      {
+       "art": "jar",
+       "x": 560.0,
+       "s": 0.7
+      },
+      {
+       "art": "jar",
+       "x": 760.0,
+       "id": "jar2",
+       "s": 0.7
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 1.1
+      },
+      {
+       "art": "moon",
+       "x": 1500.0,
+       "y": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "But at midnight there was a cry: Here is the bridegroom! Come out to meet him.",
+       "by": "narrator",
+       "actors": [
+        "wise",
+        "wise2",
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "wise": "surprise",
+        "wise2": "serene",
+        "fool": "shocked",
+        "fool2": "weary"
+       },
+       "intensity": 3,
+       "action": {
+        "wise": "stand",
+        "wise2": "stand",
+        "fool": "stand",
+        "fool2": "stand"
+       },
+       "verse": "Matthew 25:6"
+      },
+      {
+       "say": "Then all those virgins rose and trimmed their lamps.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "wise": "hold:l1"
+       },
+       "verse": "Matthew 25:7"
+      },
+      {
+       "say": "They pulled up the charred wicks and poured in fresh oil, and the flames leapt up bright.",
+       "by": "narrator",
+       "actors": [
+        "wise2"
+       ],
+       "emotion": {
+        "wise2": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "wise2": "hold:l2"
+       },
+       "offscreen": [
+        "fire"
+       ]
+      },
+      {
+       "say": "But the foolish ones' lamps were guttering, smoking, going out.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "look"
+       }
+      },
+      {
+       "say": "The last of their oil was gone.",
+       "by": "narrator",
+       "actors": [
+        "fool2"
+       ],
+       "emotion": {
+        "fool2": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "fool2": "shake"
+       },
+       "exit": [
+        "l4"
+       ]
+      },
+      {
+       "say": "Give us some of your oil, for our lamps are going out.",
+       "by": "fool",
+       "to": "wise",
+       "actors": [
+        "fool",
+        "wise",
+        "wise2"
+       ],
+       "emotion": {
+        "fool": "fear",
+        "wise": "worried",
+        "wise2": "worried"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "reach"
+       },
+       "delivery": "fast",
+       "verse": "Matthew 25:8"
+      },
+      {
+       "say": "Since there will not be enough for us and for you, go rather to the dealers and buy for yourselves.",
+       "by": "wise",
+       "to": "fool",
+       "actors": [
+        "wise",
+        "fool"
+       ],
+       "emotion": {
+        "wise": "sad",
+        "fool": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "wise": "shake"
+       },
+       "delivery": "soft",
+       "verse": "Matthew 25:9"
+      },
+      {
+       "say": "It sounds selfish, but it is simple: if they split the oil, all ten lamps would die before the procession reached the house.",
+       "by": "narrator",
+       "actors": [
+        "wise"
+       ],
+       "emotion": {
+        "wise": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the procession could not walk through the streets in darkness; the lamps were the whole point of their being there.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "shake"
+       }
+      },
+      {
+       "say": "So the foolish went off into the dark to find someone selling oil at midnight.",
+       "by": "narrator",
+       "actors": [
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "fool": "despair",
+        "fool2": "fear"
+       },
+       "intensity": 3,
+       "exit": [
+        "fool:run",
+        "fool2:run"
+       ],
+       "verse": "Matthew 25:10"
+      },
+      {
+       "say": "And while they were going, the bridegroom came.",
+       "by": "narrator",
+       "actors": [
+        "groom"
+       ],
+       "emotion": {
+        "groom": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "groom": "wave"
+       },
+       "move": {
+        "groom": "walk:1000"
+       }
+      },
+      {
+       "say": "Those who were ready went in with him to the marriage feast.",
+       "by": "narrator",
+       "to": "groom",
+       "actors": [
+        "wise",
+        "wise2",
+        "groom"
+       ],
+       "emotion": {
+        "wise": "joy",
+        "wise2": "joy",
+        "groom": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "wise": "walk:850",
+        "wise2": "walk:900"
+       },
+       "offscreen": [
+        "table"
+       ]
+      },
+      {
+       "say": "They walked in together, lamps blazing, into the light and the music.",
+       "by": "narrator",
+       "actors": [
+        "groom",
+        "wise",
+        "wise2"
+       ],
+       "emotion": {
+        "groom": "joy",
+        "wise": "joy",
+        "wise2": "joy"
+       },
+       "intensity": 2,
+       "exit": [
+        "groom:walk",
+        "wise:walk",
+        "wise2:walk"
+       ]
+      },
+      {
+       "say": "And the door was shut.",
+       "by": "narrator",
+       "actors": [
+        "groom"
+       ],
+       "emotion": {
+        "groom": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "gate"
+       ]
+      },
+      {
+       "say": "Inside, the feast began: music, dancing, wine, and the bride and groom at the head of it all.",
+       "by": "narrator",
+       "actors": [
+        "groom"
+       ],
+       "emotion": {
+        "groom": "joy"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "table",
+        "cup"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dealer",
+       "x": 1300.0
+      },
+      {
+       "who": "fool",
+       "x": -170.0
+      },
+      {
+       "who": "fool2",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "jar",
+       "x": 1500.0,
+       "s": 1.1
+      },
+      {
+       "art": "pot",
+       "x": 1600.0,
+       "s": 0.9
+      },
+      {
+       "art": "coins",
+       "x": 1150.0,
+       "s": 0.6
+      },
+      {
+       "art": "lamp",
+       "x": -170.0,
+       "id": "l3",
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 1700.0,
+       "s": 1.2
+      },
+      {
+       "art": "moon",
+       "x": 500.0,
+       "y": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "They ran through the dark lanes to the oil seller's shop.",
+       "by": "narrator",
+       "actors": [
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "fool": "fear",
+        "fool2": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "hold:l3"
+       },
+       "enter": [
+        "l3"
+       ],
+       "move": {
+        "fool": "run:1000",
+        "fool2": "run:800"
+       }
+      },
+      {
+       "say": "It was shuttered and silent; they hammered on it until a light came on inside.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "strike"
+       }
+      },
+      {
+       "say": "The oil seller came out yawning, in his apron.",
+       "by": "narrator",
+       "actors": [
+        "dealer"
+       ],
+       "emotion": {
+        "dealer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "dealer": "look"
+       }
+      },
+      {
+       "say": "At this hour? Do you know what time it is?",
+       "by": "dealer",
+       "to": "fool",
+       "actors": [
+        "dealer",
+        "fool"
+       ],
+       "emotion": {
+        "dealer": "contempt",
+        "fool": "despair"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Please, the bridegroom is coming, our lamps have gone out.",
+       "by": "fool",
+       "to": "dealer",
+       "actors": [
+        "fool",
+        "dealer"
+       ],
+       "emotion": {
+        "fool": "despair",
+        "dealer": "contempt"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "reach"
+       },
+       "delivery": "fast"
+      },
+      {
+       "say": "He sighed, took their coins, and filled their flasks from his big jar.",
+       "by": "narrator",
+       "actors": [
+        "dealer"
+       ],
+       "emotion": {
+        "dealer": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "dealer": "shake"
+       },
+       "enter": [
+        "coins"
+       ]
+      },
+      {
+       "say": "By the time they had lit their lamps again, the distant music had stopped.",
+       "by": "narrator",
+       "actors": [
+        "fool2"
+       ],
+       "emotion": {
+        "fool2": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "fool2": "wave"
+       }
+      },
+      {
+       "say": "They ran back toward the wedding house as fast as they could.",
+       "by": "narrator",
+       "actors": [
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "fool": "fear",
+        "fool2": "hope"
+       },
+       "intensity": 3,
+       "exit": [
+        "fool:run",
+        "fool2:run"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "I Do Not Know You",
+   "ref": "Matthew 25:11-13",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "fool",
+       "x": -170.0
+      },
+      {
+       "who": "fool2",
+       "x": -170.0
+      },
+      {
+       "who": "groom",
+       "x": 1550.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 1.2
+      },
+      {
+       "art": "lamp",
+       "x": 1000.0,
+       "id": "l3",
+       "y": 680.0,
+       "s": 0.9
+      },
+      {
+       "art": "jar",
+       "x": 1300.0,
+       "s": 0.7
+      },
+      {
+       "art": "moon",
+       "x": 600.0,
+       "y": 200.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Afterward the other virgins came too, out of breath, their lamps finally lit.",
+       "by": "narrator",
+       "actors": [
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "fool": "hope",
+        "fool2": "hope"
+       },
+       "intensity": 2,
+       "enter": [
+        "l3"
+       ],
+       "move": {
+        "fool": "run:1250",
+        "fool2": "run:1050"
+       },
+       "verse": "Matthew 25:11"
+      },
+      {
+       "say": "They knocked on the door.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "strike"
+       }
+      },
+      {
+       "say": "Lord, lord, open to us.",
+       "by": "fool",
+       "to": "groom",
+       "actors": [
+        "fool",
+        "groom"
+       ],
+       "emotion": {
+        "fool": "despair",
+        "groom": "joy"
+       },
+       "intensity": 3,
+       "delivery": "fast"
+      },
+      {
+       "say": "Truly, I say to you, I do not know you.",
+       "by": "groom",
+       "to": "fool",
+       "actors": [
+        "groom",
+        "fool"
+       ],
+       "emotion": {
+        "groom": "sad",
+        "fool": "despair"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Matthew 25:12"
+      },
+      {
+       "say": "It is the most frightening line in the story.",
+       "by": "narrator",
+       "actors": [
+        "fool"
+       ],
+       "emotion": {
+        "fool": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "fool": "kneel"
+       }
+      },
+      {
+       "say": "They were invited, they were friends of the bride, they had lamps, and they had come.",
+       "by": "narrator",
+       "actors": [
+        "fool2"
+       ],
+       "emotion": {
+        "fool2": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "fool2": "weep"
+       }
+      },
+      {
+       "say": "But they had not been there when he came.",
+       "by": "narrator",
+       "actors": [
+        "fool",
+        "fool2"
+       ],
+       "emotion": {
+        "fool": "sad",
+        "fool2": "despair"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They sat on the step in the dark, holding their bought oil, listening to the music inside.",
+       "by": "narrator",
+       "actors": [
+        "fool2"
+       ],
+       "emotion": {
+        "fool2": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "fool2": "sit"
+       }
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 1000.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 300.0,
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 850.0,
+       "y": 700.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Watch therefore, for you know neither the day nor the hour.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 25:13"
+      },
+      {
+       "say": "Peter looked at the little lamp burning between them.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Oil was something you could not borrow at the last minute; you either had it with you or you did not.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "dealer"
+       ]
+      },
+      {
+       "say": "What the oil stood for, Jesus did not say; Christians have argued about it ever since: faith, good works, love, a life of prayer.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Perhaps that is the point: whatever it is, it is yours to carry, and no one else can carry it for you.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Talents",
+   "ref": "Matthew 25:14-18",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "master",
+       "x": 700.0
+      },
+      {
+       "who": "first",
+       "x": -170.0
+      },
+      {
+       "who": "second",
+       "x": -170.0
+      },
+      {
+       "who": "third",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "purse",
+       "x": 520.0,
+       "id": "p1",
+       "s": 1.1
+      },
+      {
+       "art": "purse",
+       "x": 580.0,
+       "id": "p2",
+       "s": 0.9
+      },
+      {
+       "art": "purse",
+       "x": 630.0,
+       "id": "p3",
+       "s": 0.7
+      },
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "It will be like a man going on a journey, who called his servants and entrusted to them his property.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "master": "look"
+       },
+       "verse": "Matthew 25:14"
+      },
+      {
+       "say": "His three servants came and stood before him.",
+       "by": "narrator",
+       "actors": [
+        "first",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "first": "happy",
+        "second": "calm",
+        "third": "worried"
+       },
+       "intensity": 2,
+       "move": {
+        "first": "walk:1000",
+        "second": "walk:1200",
+        "third": "walk:1450"
+       }
+      },
+      {
+       "say": "To one he gave five talents, to another two, to another one, to each according to his ability.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "serene"
+       },
+       "intensity": 2,
+       "enter": [
+        "p1",
+        "p2",
+        "p3"
+       ],
+       "verse": "Matthew 25:15"
+      },
+      {
+       "say": "Five talents to the first.",
+       "by": "narrator",
+       "to": "first",
+       "actors": [
+        "master",
+        "first"
+       ],
+       "emotion": {
+        "master": "serene",
+        "first": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "master": "give:p1"
+       }
+      },
+      {
+       "say": "A talent was not a gift or a skill; it was a weight of silver, about thirty kilos.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "first": "look"
+       }
+      },
+      {
+       "say": "One talent was worth twenty years of a labourer's wages; five was a fortune no servant could dream of.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He gave no instructions: no rules, no targets, no plan, only trust.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "master": "nod"
+       }
+      },
+      {
+       "say": "Two talents to the second.",
+       "by": "narrator",
+       "to": "second",
+       "actors": [
+        "master",
+        "second"
+       ],
+       "emotion": {
+        "master": "calm",
+        "second": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "master": "give:p2"
+       }
+      },
+      {
+       "say": "And one talent to the third.",
+       "by": "narrator",
+       "to": "third",
+       "actors": [
+        "master",
+        "third"
+       ],
+       "emotion": {
+        "master": "calm",
+        "third": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "master": "give:p3"
+       }
+      },
+      {
+       "say": "Then he went away.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "calm"
+       },
+       "intensity": 2,
+       "exit": [
+        "master:walk"
+       ]
+      },
+      {
+       "say": "He who had received the five talents went at once and traded with them, and he made five talents more.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "first": "run:1700"
+       },
+       "exit": [
+        "first:run"
+       ],
+       "verse": "Matthew 25:16"
+      },
+      {
+       "say": "So also he who had the two talents made two talents more.",
+       "by": "narrator",
+       "actors": [
+        "second"
+       ],
+       "emotion": {
+        "second": "determined"
+       },
+       "intensity": 2,
+       "exit": [
+        "second:walk"
+       ],
+       "verse": "Matthew 25:17"
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "third",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "purse",
+       "x": -170.0,
+       "id": "p3",
+       "s": 0.7
+      },
+      {
+       "art": "tree",
+       "x": 1400.0,
+       "s": 0.9
+      },
+      {
+       "art": "rock",
+       "x": 400.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "But he who had received the one talent went and dug in the ground and hid his master's money.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "hold:p3"
+       },
+       "move": {
+        "third": "walk:900"
+       },
+       "verse": "Matthew 25:18"
+      },
+      {
+       "say": "He looked around to make sure no one was watching.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "third": "look"
+       }
+      },
+      {
+       "say": "Burying treasure was actually the safest thing a person could do with money in those days.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "kneel"
+       }
+      },
+      {
+       "say": "The rabbis even said that a man who buried money entrusted to him could not be blamed if it was stolen.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "drop:p3"
+       }
+      },
+      {
+       "say": "He scraped the earth back over it and patted it flat.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "work"
+       },
+       "exit": [
+        "p3"
+       ]
+      },
+      {
+       "say": "Safe; nobody could say he had lost it.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "stand"
+       }
+      },
+      {
+       "say": "If the master came back, he would hand back exactly what he was given; what could anyone say against that?",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "look"
+       },
+       "offscreen": [
+        "master"
+       ]
+      },
+      {
+       "say": "And there it stayed, through the long years the master was away, doing nothing at all.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "sit"
+       },
+       "offscreen": [
+        "master"
+       ]
+      },
+      {
+       "say": "Every so often he checked the spot, to be sure it had not been disturbed.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "look"
+       }
+      },
+      {
+       "say": "He told himself he was being careful; he was really being afraid.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "contempt"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Well Done",
+   "ref": "Matthew 25:19-23",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "master",
+       "x": 700.0
+      },
+      {
+       "who": "first",
+       "x": -170.0
+      },
+      {
+       "who": "second",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "coins",
+       "x": -170.0,
+       "id": "f1",
+       "s": 1.0
+      },
+      {
+       "art": "coins",
+       "x": -170.0,
+       "id": "f2",
+       "s": 0.8
+      },
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Now after a long time the master of those servants came and settled accounts with them.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "happy"
+       },
+       "intensity": 2,
+       "verse": "Matthew 25:19"
+      },
+      {
+       "say": "The first came forward, almost running, his arms full.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "first": "hold:f1"
+       },
+       "enter": [
+        "f1"
+       ],
+       "move": {
+        "first": "walk:1000"
+       }
+      },
+      {
+       "say": "Master, you delivered to me five talents; here, I have made five talents more.",
+       "by": "first",
+       "to": "master",
+       "actors": [
+        "first",
+        "master"
+       ],
+       "emotion": {
+        "first": "joy",
+        "master": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "first": "raise"
+       },
+       "verse": "Matthew 25:20"
+      },
+      {
+       "say": "Well done, good and faithful servant.",
+       "by": "master",
+       "to": "first",
+       "actors": [
+        "master",
+        "first"
+       ],
+       "emotion": {
+        "master": "joy",
+        "first": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "master": "embrace"
+       },
+       "delivery": "slow",
+       "verse": "Matthew 25:21"
+      },
+      {
+       "say": "You have been faithful over a little; I will set you over much. Enter into the joy of your master.",
+       "by": "master",
+       "to": "first",
+       "actors": [
+        "master",
+        "first"
+       ],
+       "emotion": {
+        "master": "love",
+        "first": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "master": "raise"
+       }
+      },
+      {
+       "say": "Over a little: to the master, five talents, a lifetime's fortune, was a little.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The second came forward too, with two talents more.",
+       "by": "narrator",
+       "actors": [
+        "second"
+       ],
+       "emotion": {
+        "second": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "second": "hold:f2"
+       },
+       "enter": [
+        "f2"
+       ],
+       "move": {
+        "second": "walk:1250"
+       },
+       "verse": "Matthew 25:22"
+      },
+      {
+       "say": "Master, you delivered to me two talents; here, I have made two talents more.",
+       "by": "second",
+       "to": "master",
+       "actors": [
+        "second",
+        "master"
+       ],
+       "emotion": {
+        "second": "happy",
+        "master": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "second": "bow"
+       }
+      },
+      {
+       "say": "Well done, good and faithful servant. Enter into the joy of your master.",
+       "by": "master",
+       "to": "second",
+       "actors": [
+        "master",
+        "second"
+       ],
+       "emotion": {
+        "master": "joy",
+        "second": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "master": "embrace"
+       },
+       "verse": "Matthew 25:23"
+      },
+      {
+       "say": "Word for word, the same praise; the master did not care that he brought back less.",
+       "by": "narrator",
+       "actors": [
+        "second"
+       ],
+       "emotion": {
+        "second": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Both had taken a risk with what they had been given, and both had doubled it.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Notice what the reward is: more responsibility, and a share in the master's joy.",
+       "by": "narrator",
+       "actors": [
+        "first",
+        "second"
+       ],
+       "emotion": {
+        "first": "joy",
+        "second": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "first": "laugh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Buried Talent",
+   "ref": "Matthew 25:24-30",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "master",
+       "x": 700.0
+      },
+      {
+       "who": "third",
+       "x": -170.0
+      },
+      {
+       "who": "first",
+       "x": 1050.0,
+       "flip": true
+      },
+      {
+       "who": "second",
+       "x": 1250.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "purse",
+       "x": -170.0,
+       "id": "p3",
+       "s": 0.7
+      },
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then the one who had received one talent came forward, the purse still caked with earth.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "hold:p3"
+       },
+       "enter": [
+        "p3"
+       ],
+       "move": {
+        "third": "walk:950"
+       },
+       "verse": "Matthew 25:24"
+      },
+      {
+       "say": "The others stood back, waiting.",
+       "by": "narrator",
+       "actors": [
+        "first",
+        "second"
+       ],
+       "emotion": {
+        "first": "curious",
+        "second": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "first": "look"
+       }
+      },
+      {
+       "say": "Master, I knew you to be a hard man, reaping where you did not sow, and gathering where you scattered no seed.",
+       "by": "third",
+       "to": "master",
+       "actors": [
+        "third",
+        "master"
+       ],
+       "emotion": {
+        "third": "fear",
+        "master": "love"
+       },
+       "intensity": 3,
+       "delivery": "fast"
+      },
+      {
+       "say": "So I was afraid, and I went and hid your talent in the ground.",
+       "by": "third",
+       "to": "master",
+       "actors": [
+        "third",
+        "master"
+       ],
+       "emotion": {
+        "third": "fear",
+        "master": "love"
+       },
+       "intensity": 3,
+       "verse": "Matthew 25:25"
+      },
+      {
+       "say": "Here, you have what is yours.",
+       "by": "narrator",
+       "to": "master",
+       "actors": [
+        "third",
+        "master"
+       ],
+       "emotion": {
+        "third": "contempt",
+        "master": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "give:p3"
+       }
+      },
+      {
+       "say": "It is a speech that blames the master for the servant's own fear.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "You wicked and slothful servant! You knew that I reap where I have not sown?",
+       "by": "master",
+       "to": "third",
+       "actors": [
+        "master",
+        "third"
+       ],
+       "emotion": {
+        "master": "angry",
+        "third": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "master": "point"
+       },
+       "verse": "Matthew 25:26"
+      },
+      {
+       "say": "Then you ought to have invested my money with the bankers, and at my coming I should have received what was my own with interest.",
+       "by": "master",
+       "to": "third",
+       "actors": [
+        "master",
+        "third"
+       ],
+       "emotion": {
+        "master": "angry",
+        "third": "contempt"
+       },
+       "intensity": 2,
+       "verse": "Matthew 25:27"
+      },
+      {
+       "say": "Even the smallest risk, the bank, would have been better than the hole in the ground.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "cower"
+       }
+      },
+      {
+       "say": "The servant had pictured a harsh master, and so he lived as though the master were harsh; and the picture came true for him.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So take the talent from him, and give it to him who has the ten talents.",
+       "by": "master",
+       "to": "first",
+       "actors": [
+        "master",
+        "first"
+       ],
+       "emotion": {
+        "master": "determined",
+        "first": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "master": "give:p3"
+       },
+       "verse": "Matthew 25:28"
+      },
+      {
+       "say": "For to everyone who has will more be given, and from the one who has not, even what he has will be taken away.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the worthless servant was cast out into the outer darkness.",
+       "by": "narrator",
+       "actors": [
+        "third"
+       ],
+       "emotion": {
+        "third": "despair"
+       },
+       "intensity": 3,
+       "exit": [
+        "third:walk"
+       ],
+       "verse": "Matthew 25:30"
+      },
+      {
+       "say": "It is a harsh ending, and it is meant to be.",
+       "by": "narrator",
+       "actors": [
+        "master",
+        "first",
+        "second"
+       ],
+       "emotion": {
+        "master": "sad",
+        "first": "surprise",
+        "second": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The third servant's sin was not stealing or wasting; it was fear, and doing nothing.",
+       "by": "narrator",
+       "actors": [
+        "master"
+       ],
+       "emotion": {
+        "master": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He was so afraid of losing that he never once tried to win.",
+       "by": "narrator",
+       "actors": [
+        "second"
+       ],
+       "emotion": {
+        "second": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "second": "look"
+       }
+      },
+      {
+       "say": "The word talent came into English from this parable, meaning a gift God gives to be used.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Whatever the talent stands for, money, skill, time, faith, the gospel itself, the story asks the same thing: what did you do with it?",
+       "by": "narrator",
+       "actors": [
+        "second"
+       ],
+       "emotion": {
+        "second": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Nobody is asked to bring back what they were not given; only to use what they were.",
+       "by": "narrator",
+       "actors": [
+        "first"
+       ],
+       "emotion": {
+        "first": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "first": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Least of These",
+   "ref": "Matthew 25:31-46",
+   "scenes": [
+    {
+     "place": "throne",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "crown",
+       "x": 960.0,
+       "y": 600.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "The last story is not really a parable at all, but a vision.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "enter": [
+        "crown"
+       ],
+       "verse": "Matthew 25:31"
+      },
+      {
+       "say": "When the Son of Man comes in his glory, and all the angels with him, then he will sit on his glorious throne.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "Before him will be gathered all the nations, and he will separate people one from another as a shepherd separates the sheep from the goats.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "verse": "Matthew 25:32",
+       "offscreen": [
+        "sheep"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "shepherd",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "flock",
+       "x": 1000.0,
+       "s": 1.1
+      },
+      {
+       "art": "sheep",
+       "x": 700.0,
+       "s": 1.0
+      },
+      {
+       "art": "sheep",
+       "x": 1300.0,
+       "id": "sheep2",
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Every listener had seen it done.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2,
+       "enter": [
+        "flock"
+       ],
+       "move": {
+        "shepherd": "walk:900"
+       }
+      },
+      {
+       "say": "In Judea sheep and goats grazed together all day in one mixed flock.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "point"
+       }
+      },
+      {
+       "say": "But at evening the shepherd separated them, because goats need shelter from the night cold and sheep prefer the open air.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "walk:1100"
+       }
+      },
+      {
+       "say": "Sheep to the right; goats to the left.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "point"
+       },
+       "offscreen": [
+        "goat"
+       ]
+      },
+      {
+       "say": "He did not need to ask which was which; he knew every animal in his flock.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He had led them out every morning and counted them home every night.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "nod"
+       }
+      },
+      {
+       "say": "And to anyone watching from a distance in the dusk, they all looked alike.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "look"
+       }
+      },
+      {
+       "say": "Only the shepherd, walking among them, could tell the difference.",
+       "by": "narrator",
+       "actors": [
+        "shepherd"
+       ],
+       "emotion": {
+        "shepherd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "walk:700"
+       }
+      }
+     ]
+    },
+    {
+     "place": "throne",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "crown",
+       "x": 960.0,
+       "y": 600.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then the King will say to those on his right: Come, you who are blessed by my Father, inherit the kingdom prepared for you.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "Matthew 25:34"
+      },
+      {
+       "say": "For I was hungry and you gave me food, I was thirsty and you gave me drink, I was a stranger and you welcomed me.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "verse": "Matthew 25:35"
+      },
+      {
+       "say": "I was naked and you clothed me, I was sick and you visited me, I was in prison and you came to me.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "verse": "Matthew 25:36"
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "poor",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "bread",
+       "x": -170.0,
+       "s": 0.6
+      },
+      {
+       "art": "cup",
+       "x": 1180.0,
+       "y": 780.0,
+       "s": 0.6
+      },
+      {
+       "art": "house",
+       "x": 1700.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "The righteous are baffled.",
+       "by": "narrator",
+       "actors": [
+        "poor"
+       ],
+       "emotion": {
+        "poor": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "poor": "reach"
+       }
+      },
+      {
+       "say": "Like this man at the city gate, whom thousands walked past every day on their way to the temple.",
+       "by": "narrator",
+       "actors": [
+        "poor"
+       ],
+       "emotion": {
+        "poor": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "poor": "look"
+       }
+      },
+      {
+       "say": "Lord, when did we see you hungry and feed you, or thirsty and give you drink?",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "hold:bread"
+       },
+       "enter": [
+        "bread"
+       ],
+       "move": {
+        "peter": "walk:850"
+       },
+       "verse": "Matthew 25:37"
+      },
+      {
+       "say": "They remember only a beggar at the gate, and a piece of bread.",
+       "by": "narrator",
+       "to": "poor",
+       "actors": [
+        "peter",
+        "poor"
+       ],
+       "emotion": {
+        "peter": "curious",
+        "poor": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "give:bread"
+       }
+      },
+      {
+       "say": "They had not seen a king; they had seen a hungry man, and fed him.",
+       "by": "narrator",
+       "actors": [
+        "poor"
+       ],
+       "emotion": {
+        "poor": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "poor": "eat"
+       }
+      },
+      {
+       "say": "Jesus calls him my brother: the hungry, the stranger, the prisoner are his own family.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "kneel"
+       },
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "When did we see you a stranger and welcome you, or sick or in prison and visit you?",
+       "by": "narrator",
+       "actors": [
+        "poor",
+        "peter"
+       ],
+       "emotion": {
+        "poor": "love",
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "poor": "look"
+       },
+       "enter": [
+        "cup"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "throne",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "crown",
+       "x": 960.0,
+       "y": 600.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Truly, I say to you, as you did it to one of the least of these my brothers, you did it to me.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "Matthew 25:40"
+      },
+      {
+       "say": "Then he will say to those on his left: Depart from me, for I was hungry and you gave me no food.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "verse": "Matthew 25:41"
+      },
+      {
+       "say": "And they too will ask: Lord, when did we see you hungry, and not help you?",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Truly, I say to you, as you did not do it to one of the least of these, you did not do it to me.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "grief"
+       },
+       "intensity": 3,
+       "delivery": "slow",
+       "verse": "Matthew 25:45"
+      },
+      {
+       "say": "No one on either side knew they had met him; that is the whole surprise.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Those on the left were not cruel; they simply never noticed. The ones on the right were not trying to earn anything; they simply helped.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Kings were supposed to be found in palaces; this one is found at the gate, holding out a bowl.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Days Before Passover",
+   "ref": "Matthew 26:1-2",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 1000.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 300.0,
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 850.0,
+       "y": 700.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "You know that after two days the Passover is coming, and the Son of Man will be delivered up to be crucified.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "sad",
+        "peter": "awe"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "Matthew 26:2"
+      },
+      {
+       "say": "These were the last stories Jesus told before his arrest.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "All three are about the time between his going and his coming back: the long night of waiting.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Ten young women with lamps, three servants with money, a crowd who did not know whom they had fed.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Each story ends with a door, a reckoning, a judgment; and each one turns on something small and ordinary done or not done in the meantime.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In all three, being ready does not mean watching the sky or guessing dates.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It means oil in the jar, a talent put to work, and bread in a hungry man's hands.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "Three nights later, Peter would fall asleep in a garden on this same hill when Jesus asked him to watch.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And Jesus would wake him, not with a curse, but with a sigh: the spirit is willing, but the flesh is weak.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       }
+      },
+      {
+       "say": "Peter failed that night; but he was given oil, and talents, and hungry people to feed, for the rest of his life.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the lamp was still burning when the bridegroom came for him.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "groom"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

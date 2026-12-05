@@ -1,0 +1,3050 @@
+{
+ "format": "zen/1",
+ "id": "the-stonecutter",
+ "title": "The Stonecutter Who Wanted to Be Everything",
+ "channel": "osho",
+ "order": 10,
+ "logline": "A poor stonecutter wishes to be a rich merchant, then a prince, then the sun, a cloud and finally the mountain itself, and every wish is granted, until he hears the tap of a chisel at his feet. With Chuang Tzu's frog who thought his well was the whole world, and Diogenes, who asked the conqueror of the world to step out of his sunlight.",
+ "style": "philosophical ink and paper animation",
+ "characters": {
+  "cutter": {
+   "name": "Tasaku",
+   "art": "farmer",
+   "role": "The stonecutter who wishes",
+   "description": "A poor stonecutter who climbs the mountain every morning to cut blocks of stone, in an old folk tale told across Japan and China.",
+   "look": "Wide straw hat, green work tunic, a chisel and mallet, dusty hands.",
+   "personality": "Hard-working, cheerful at first, then restless, envious, finally at peace.",
+   "acting": "Swings his mallet in a steady rhythm, wipes his brow, stares after the rich, throws up his arms in wishing.",
+   "aliases": [
+    "the stonecutter",
+    "the poor man",
+    "the workman"
+   ],
+   "default_emotion": "weary",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "archetype": "everyman",
+   "teaching": "That comparison is a wheel with no end."
+  },
+  "rich": {
+   "name": "Tasaku the merchant",
+   "art": "householder",
+   "role": "The stonecutter turned merchant",
+   "description": "Tasaku after his first wish, living in a fine house with silk cushions and servants.",
+   "look": "White turban banded with gold, a full beard, a gold sash.",
+   "personality": "Pleased with himself, quickly bored, easily slighted.",
+   "acting": "Strolls, counts coins, lounges, then bows low and resents it.",
+   "aliases": [
+    "the merchant",
+    "the rich man",
+    "the new merchant"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "archetype": "everyman",
+   "teaching": "That riches only change what we envy."
+  },
+  "prince": {
+   "name": "Tasaku the prince",
+   "art": "king",
+   "role": "The stonecutter turned prince",
+   "description": "Tasaku after his second wish, a prince carried through the streets beneath a golden parasol.",
+   "look": "Gold crown, red robe of state, a heavy gold collar.",
+   "personality": "Proud, impatient, uncomfortable.",
+   "acting": "Rides high, waves grandly, mops his brow in the heat, scowls at the sky.",
+   "aliases": [
+    "the prince",
+    "the great lord"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_puck",
+   "speed": 0.97,
+   "archetype": "king",
+   "teaching": "That power cannot command the weather."
+  },
+  "spirit": {
+   "name": "Mountain spirit",
+   "art": "master",
+   "role": "The spirit who grants the wishes",
+   "description": "The spirit who lives in the mountain where Tasaku works, and who hears everything he says.",
+   "look": "Saffron robe, a white beard, a soft golden glow.",
+   "personality": "Patient, amused, kind.",
+   "acting": "Appears quietly behind him, raises a hand to grant, smiles, vanishes.",
+   "aliases": [
+    "the spirit",
+    "the spirit of the mountain",
+    "the voice"
+   ],
+   "default_emotion": "serene",
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "That we are given what we ask for, and must live with it."
+  },
+  "merchant": {
+   "name": "The merchant",
+   "art": "householder",
+   "role": "The rich man Tasaku envies",
+   "description": "A wealthy merchant of the town below the mountain, who passes the stonecutter on his way home.",
+   "look": "White turban banded with gold, full beard, gold sash.",
+   "personality": "Comfortable, careless, faintly scornful.",
+   "acting": "Strolls past without looking down, gestures to his servants.",
+   "aliases": [
+    "the rich merchant",
+    "the wealthy man"
+   ],
+   "default_emotion": "contempt",
+   "voice": "am_adam",
+   "speed": 0.95,
+   "archetype": "other",
+   "teaching": "That someone always looks richer from outside."
+  },
+  "lord": {
+   "name": "The prince",
+   "art": "king",
+   "role": "The prince who rides by",
+   "description": "A prince whose procession comes through the town with drums and soldiers.",
+   "look": "Gold crown, red robe, heavy gold collar.",
+   "personality": "Grand, distant.",
+   "acting": "Rides by on horseback, looks straight ahead.",
+   "aliases": [
+    "the great prince",
+    "the lord"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_fenrir",
+   "speed": 0.92,
+   "archetype": "king",
+   "teaching": "That someone always looks more powerful from below."
+  },
+  "young": {
+   "name": "The young stonecutter",
+   "art": "workman",
+   "role": "A stonecutter at the mountain's foot",
+   "description": "A young workman who comes to cut stone from the mountain, whistling.",
+   "look": "Flat cap, rolled sleeves, a waistcoat, a mallet.",
+   "personality": "Cheerful, unconcerned.",
+   "acting": "Whistles, swings his mallet, chips away steadily.",
+   "aliases": [
+    "the other stonecutter",
+    "the little man",
+    "the workman at the foot of the mountain"
+   ],
+   "default_emotion": "happy",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "archetype": "everyman",
+   "teaching": "That the smallest blow, repeated, wears down the mountain."
+  },
+  "chuang": {
+   "name": "Chuang Tzu",
+   "art": "elder",
+   "role": "The laughing Taoist sage",
+   "description": "Zhuangzi, the great Taoist philosopher of fourth-century BC China, famous for his wild humour and his stories of animals.",
+   "look": "Long grey robe, a white beard, a fan.",
+   "personality": "Playful, outrageous, gentle, wise.",
+   "acting": "Leans back laughing, waves his fan, crouches to talk to animals.",
+   "aliases": [
+    "Zhuangzi",
+    "the old Taoist",
+    "the sage"
+   ],
+   "default_emotion": "amused",
+   "voice": "bm_lewis",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "That the small mind mistakes its own well for the world."
+  },
+  "lung": {
+   "name": "Kung-sun Lung",
+   "art": "man",
+   "role": "The proud young logician",
+   "description": "Gongsun Long, a brilliant logician of ancient China, famous for proving that a white horse is not a horse.",
+   "look": "Blue gown, short dark hair.",
+   "personality": "Clever, competitive, proud of his arguments.",
+   "acting": "Talks with his hands, ticks off points on his fingers, falls silent.",
+   "aliases": [
+    "the logician",
+    "the clever young man",
+    "the debater"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "skeptic",
+   "teaching": "That cleverness can be a well too."
+  },
+  "diogenes": {
+   "name": "Diogenes",
+   "art": "beggar",
+   "role": "The philosopher who lives in a jar",
+   "description": "Diogenes of Sinope, the Greek philosopher of the fourth century BC who lived in a large clay storage jar in Corinth and owned almost nothing.",
+   "look": "Unkempt grey hair and beard, a patched cloak, bare feet.",
+   "personality": "Shameless, funny, fearless, utterly free.",
+   "acting": "Lounges in the sun, grins, points at people, laughs out loud.",
+   "aliases": [
+    "the philosopher",
+    "the dog",
+    "the old man in the jar"
+   ],
+   "default_emotion": "amused",
+   "voice": "bm_george",
+   "speed": 0.9,
+   "archetype": "fool",
+   "teaching": "That the freest man owns the least."
+  },
+  "alexander": {
+   "name": "Alexander",
+   "art": "theseus",
+   "role": "The conqueror of the world",
+   "description": "Alexander of Macedon, who at twenty had become king and set out to conquer the known world.",
+   "look": "Bronze headband, dark curls, a short red cloak, a sword at his side.",
+   "personality": "Brilliant, ambitious, restless, curious.",
+   "acting": "Strides in with his men, stands with his hands on his hips, laughs, turns away thoughtful.",
+   "aliases": [
+    "Alexander the Great",
+    "the young king",
+    "the conqueror"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_liam",
+   "speed": 0.95,
+   "archetype": "king",
+   "teaching": "That ambition always postpones living."
+  },
+  "boy": {
+   "name": "Boy",
+   "art": "child",
+   "role": "A child at the fountain",
+   "description": "A small boy who comes to drink at a fountain in Corinth.",
+   "look": "Yellow tunic, bare feet.",
+   "personality": "Simple, thirsty, happy.",
+   "acting": "Runs up, cups his hands, drinks, runs off.",
+   "aliases": [
+    "the boy",
+    "the child"
+   ],
+   "default_emotion": "curious",
+   "voice": "af_sky",
+   "speed": 1.05,
+   "archetype": "child",
+   "teaching": "That we need much less than we think."
+  },
+  "crowd1": {
+   "name": "Townsman",
+   "art": "townsman",
+   "role": "A townsman",
+   "description": "A townsman, a soldier or a bearer in the processions of the story.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Busy, noisy.",
+   "acting": "Cheers, bows, marches, points.",
+   "aliases": [
+    "the people",
+    "the villagers",
+    "the soldiers",
+    "the bearers",
+    "the crowd"
+   ],
+   "default_emotion": "calm",
+   "archetype": "everyman",
+   "teaching": "How crowds bow to whatever passes."
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Stonecutter",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "cutter",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1150.0,
+       "id": "r1",
+       "s": 1.3
+      },
+      {
+       "art": "stones",
+       "x": 800.0,
+       "id": "st",
+       "s": 1.0
+      },
+      {
+       "art": "rock",
+       "x": 1550.0,
+       "id": "rk2",
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Once, the old story says, there was a poor stonecutter named Tasaku who climbed the mountain every morning before the sun was up.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "cutter": "walk:900"
+       },
+       "offscreen": [
+        "rich",
+        "prince"
+       ]
+      },
+      {
+       "say": "All day long he cut great blocks of stone from the mountainside, and in the evening he carried them down to sell in the town.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "work"
+       }
+      },
+      {
+       "say": "It was hard work. His hands were rough, his back ached, and he earned just enough to eat.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "work"
+       }
+      },
+      {
+       "say": "But he sang while he worked, and for many years he was content.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "laugh"
+       }
+      },
+      {
+       "say": "People said a spirit lived in that mountain, a spirit who sometimes listened to the wishes of men.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "look"
+       }
+      },
+      {
+       "say": "Tasaku had never seen it, and never needed it. He had nothing to wish for.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "shake"
+       },
+       "offscreen": [
+        "rich",
+        "prince"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "cutter",
+       "x": -170.0
+      },
+      {
+       "who": "merchant",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 300.0,
+       "id": "h1",
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 1650.0,
+       "id": "h2",
+       "s": 0.9
+      },
+      {
+       "art": "coins",
+       "x": 1250.0,
+       "id": "cs",
+       "y": 860.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then one day he carried a block of stone down to the house of a rich merchant in the town.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "weary"
+       },
+       "intensity": 2,
+       "move": {
+        "cutter": "walk:700"
+       }
+      },
+      {
+       "say": "Through the open door he saw silk cushions, painted screens, and the merchant himself, counting a heap of coins on a low table.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "contempt"
+       },
+       "intensity": 2,
+       "move": {
+        "merchant": "walk:1150"
+       },
+       "offscreen": [
+        "table",
+        "rich"
+       ]
+      },
+      {
+       "say": "He had never seen so much money in one place.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "look"
+       },
+       "enter": [
+        "cs"
+       ]
+      },
+      {
+       "say": "The merchant waved him round to the back door without a glance, as if he were a mule that had brought the stone.",
+       "by": "narrator",
+       "actors": [
+        "merchant"
+       ],
+       "emotion": {
+        "merchant": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "merchant": "point"
+       },
+       "offscreen": [
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Tasaku walked home that night with his empty basket, and for the first time his work felt heavy.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "look"
+       },
+       "offscreen": [
+        "basket",
+        "rich",
+        "prince"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dusk",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "cutter",
+       "x": -170.0
+      },
+      {
+       "who": "spirit",
+       "x": 1500.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1150.0,
+       "id": "r1",
+       "s": 1.3
+      },
+      {
+       "art": "stones",
+       "x": 800.0,
+       "id": "st",
+       "s": 1.0
+      },
+      {
+       "art": "rock",
+       "x": 1550.0,
+       "id": "rk2",
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The next morning he climbed the mountain as usual, but he could not stop thinking about the merchant's house.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "weary"
+       },
+       "intensity": 2,
+       "move": {
+        "cutter": "walk:900"
+       },
+       "offscreen": [
+        "rich",
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Oh, if only I were rich, and could sleep on silk cushions all day long! Then I would be happy.",
+       "by": "cutter",
+       "to": "spirit",
+       "actors": [
+        "cutter",
+        "spirit"
+       ],
+       "emotion": {
+        "cutter": "despair",
+        "spirit": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "cutter": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "And from the mountain a voice answered him.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "raise"
+       },
+       "enter": [
+        "spirit:appear"
+       ]
+      },
+      {
+       "say": "Your wish is heard. A rich man you shall be.",
+       "by": "spirit",
+       "to": "cutter",
+       "actors": [
+        "spirit",
+        "cutter"
+       ],
+       "emotion": {
+        "spirit": "amused",
+        "cutter": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "bless"
+       },
+       "delivery": "slow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Merchant and the Prince",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "rich",
+       "x": 700.0
+      },
+      {
+       "who": "lord",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 300.0,
+       "id": "h1",
+       "s": 0.9
+      },
+      {
+       "art": "coins",
+       "x": 900.0,
+       "id": "cs",
+       "y": 860.0,
+       "s": 0.8
+      },
+      {
+       "art": "horse",
+       "x": -170.0,
+       "id": "hs",
+       "s": 1.3
+      },
+      {
+       "art": "drum",
+       "x": 1750.0,
+       "id": "dr",
+       "y": 860.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Tasaku opened his eyes he was lying on silk cushions in a fine house in the town, dressed in silk, with servants waiting at the door.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "rich": "raise"
+       },
+       "offscreen": [
+        "cutter",
+        "prince"
+       ]
+      },
+      {
+       "say": "He had chests of coins to count, and he never had to lift a stone again.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "hold:cs"
+       }
+      },
+      {
+       "say": "For a while he was the happiest man alive. He ate the best food and slept until noon.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "laugh"
+       }
+      },
+      {
+       "say": "He bought a garden with a pond full of golden carp, and a little bridge, and paid musicians to play for him in the evenings.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "look"
+       }
+      },
+      {
+       "say": "But after a few months, the cushions felt ordinary. The food tasted like food. The days were long and empty.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "sit"
+       },
+       "offscreen": [
+        "merchant",
+        "young"
+       ]
+      },
+      {
+       "say": "Then one day he heard drums in the street, and he went out to see.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "look"
+       },
+       "enter": [
+        "dr"
+       ]
+      },
+      {
+       "say": "A prince was passing in a great procession, riding a white horse, with soldiers and drummers before him.",
+       "by": "narrator",
+       "actors": [
+        "lord",
+        "crowd"
+       ],
+       "emotion": {
+        "lord": "pride",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "lord": "ride:hs"
+       }
+      },
+      {
+       "say": "Over his head his servants held a golden parasol, and everyone in the street, rich and poor alike, bowed down to the ground.",
+       "by": "narrator",
+       "actors": [
+        "lord"
+       ],
+       "emotion": {
+        "lord": "pride"
+       },
+       "intensity": 2,
+       "move": {
+        "hs": "walk:1250"
+       }
+      },
+      {
+       "say": "The soldiers pushed the people back. A merchant who did not bow low enough was struck with a stick.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "bow"
+       },
+       "offscreen": [
+        "merchant",
+        "young",
+        "crowd1"
+       ]
+      },
+      {
+       "say": "Tasaku bowed too, with his face in the dust, and his heart burned.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "bow"
+       },
+       "offscreen": [
+        "cutter",
+        "prince"
+       ]
+      },
+      {
+       "say": "What is a rich man? Nothing! I wish I were a prince, with a golden parasol over my head! Then I would be happy.",
+       "by": "rich",
+       "to": "crowd",
+       "actors": [
+        "rich",
+        "crowd"
+       ],
+       "emotion": {
+        "rich": "angry",
+        "crowd": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "And the voice of the mountain said: so be it.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "awe"
+       },
+       "intensity": 2,
+       "exit": [
+        "rich:vanish"
+       ],
+       "offscreen": [
+        "spirit"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "palace",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "prince",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "pagoda",
+       "x": 300.0,
+       "id": "p1",
+       "s": 0.8
+      },
+      {
+       "art": "horse",
+       "x": 600.0,
+       "id": "hs",
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "Tasaku the prince rode through the streets on a white horse, and the whole town bowed down before him.",
+       "by": "narrator",
+       "actors": [
+        "prince"
+       ],
+       "emotion": {
+        "prince": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "prince": "raise"
+       },
+       "enter": [
+        "prince:appear"
+       ],
+       "offscreen": [
+        "cutter",
+        "rich"
+       ]
+      },
+      {
+       "say": "Soldiers marched in front of him, drummers beat his name, and a golden parasol kept off the sun.",
+       "by": "narrator",
+       "actors": [
+        "prince"
+       ],
+       "emotion": {
+        "prince": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "prince": "ride:hs"
+       }
+      },
+      {
+       "say": "He enjoyed it enormously. He made the merchants wait for hours at his gate, just to watch them sweat.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "prince"
+       ],
+       "emotion": {
+        "crowd": "awe",
+        "prince": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "bow"
+       }
+      },
+      {
+       "say": "He was more powerful than any man in the country.",
+       "by": "narrator",
+       "actors": [
+        "prince"
+       ],
+       "emotion": {
+        "prince": "pride"
+       },
+       "intensity": 2,
+       "move": {
+        "hs": "walk:900"
+       }
+      },
+      {
+       "say": "He passed the old merchant's house and did not even look at the door. He remembered the back door, and smiled.",
+       "by": "narrator",
+       "actors": [
+        "prince"
+       ],
+       "emotion": {
+        "prince": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "prince": "wave"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Sun, the Cloud and the Mountain",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "prince",
+       "x": 700.0
+      },
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "sun",
+       "x": 960.0,
+       "id": "sn",
+       "y": 330.0,
+       "s": 1.3
+      },
+      {
+       "art": "plant",
+       "x": 1250.0,
+       "id": "pl1",
+       "y": 872.0,
+       "s": 0.9
+      },
+      {
+       "art": "plant",
+       "x": 1400.0,
+       "id": "pl2",
+       "y": 872.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "But that summer was terribly hot. The sun beat down day after day, and not a drop of rain fell.",
+       "by": "narrator",
+       "actors": [],
+       "emotion": {},
+       "intensity": 2,
+       "enter": [
+        "sn"
+       ],
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "The flowers in his gardens shrivelled, the rice in the fields turned brown, and the prince sweated under his golden parasol.",
+       "by": "narrator",
+       "actors": [
+        "prince"
+       ],
+       "emotion": {
+        "prince": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "prince": "shake"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "He ordered the sun to stop shining. He threatened it, he cursed it, he sent his soldiers to shout at it.",
+       "by": "narrator",
+       "actors": [
+        "prince"
+       ],
+       "emotion": {
+        "prince": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "prince": "point"
+       }
+      },
+      {
+       "say": "The sun did not even notice.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "laugh"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "The sun is mightier than any prince! I wish I were the sun! Then I would be happy!",
+       "by": "prince",
+       "to": "crowd",
+       "actors": [
+        "prince",
+        "crowd"
+       ],
+       "emotion": {
+        "prince": "rage",
+        "crowd": "amused"
+       },
+       "intensity": 3,
+       "action": {
+        "prince": "raise"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "And the voice of the mountain said: so be it.",
+       "by": "narrator",
+       "actors": [
+        "prince"
+       ],
+       "emotion": {
+        "prince": "awe"
+       },
+       "intensity": 2,
+       "exit": [
+        "prince:vanish"
+       ],
+       "offscreen": [
+        "spirit"
+       ]
+      },
+      {
+       "say": "Now Tasaku was the sun, and he blazed. He scorched the fields of rich and poor alike, and the princes of the earth hid in the shade.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       },
+       "offscreen": [
+        "cutter",
+        "rich"
+       ]
+      },
+      {
+       "say": "He was the greatest power in the whole sky, and he burned everything below him just to feel it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       }
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "storm",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "who": "crowd",
+       "x": 1550.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "sun",
+       "x": 960.0,
+       "id": "sn",
+       "y": 330.0,
+       "s": 1.3
+      },
+      {
+       "art": "cloud",
+       "x": -200.0,
+       "id": "cl",
+       "y": 330.0,
+       "s": 2.4
+      },
+      {
+       "art": "plant",
+       "x": 1250.0,
+       "id": "pl1",
+       "y": 872.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then one day a dark cloud drifted in front of him, and no matter how hard he blazed, his light could not get through.",
+       "by": "narrator",
+       "actors": [],
+       "emotion": {},
+       "intensity": 2,
+       "move": {
+        "cl": "walk:960"
+       }
+      },
+      {
+       "say": "Down below, the people cheered at the cool shade.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       },
+       "exit": [
+        "sn:vanish"
+       ],
+       "offscreen": [
+        "crowd1"
+       ]
+      },
+      {
+       "say": "A cloud is mightier than the sun, thought Tasaku. I wish I were a cloud. And the voice of the mountain said: so be it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       },
+       "offscreen": [
+        "cutter",
+        "rich",
+        "prince",
+        "spirit"
+       ]
+      },
+      {
+       "say": "Now Tasaku was a cloud, and he poured down rain. He rained for weeks. The rivers burst their banks, villages were swept away, and the rice fields became lakes.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       },
+       "offscreen": [
+        "cutter",
+        "rich",
+        "prince",
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "People fled to the hills. Nothing on earth could stand against him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "despair"
+       },
+       "intensity": 3,
+       "exit": [
+        "crowd:run"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "storm",
+     "fx": [
+      "rain",
+      "lightning"
+     ],
+     "cast": [],
+     "props": [
+      {
+       "art": "cloud",
+       "x": 960.0,
+       "id": "cl",
+       "y": 330.0,
+       "s": 2.4
+      },
+      {
+       "art": "rock",
+       "x": 960.0,
+       "id": "mt",
+       "s": 3.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Except the mountain. However hard he rained, the great mountain stood exactly where it had always stood, without moving an inch.",
+       "by": "narrator",
+       "actors": [],
+       "emotion": {},
+       "intensity": 2,
+       "enter": [
+        "mt"
+       ]
+      },
+      {
+       "say": "The mountain is mightier than the cloud, thought Tasaku. I wish I were the mountain. And the voice said: so be it.",
+       "by": "narrator",
+       "actors": [],
+       "emotion": {},
+       "intensity": 2,
+       "exit": [
+        "cl:vanish"
+       ],
+       "offscreen": [
+        "cutter",
+        "rich",
+        "prince",
+        "spirit",
+        "merchant",
+        "lord",
+        "young"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "young",
+       "x": -170.0
+      },
+      {
+       "who": "spirit",
+       "x": 1650.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 960.0,
+       "id": "mt",
+       "s": 3.2
+      },
+      {
+       "art": "stones",
+       "x": 600.0,
+       "id": "st",
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Now Tasaku was the mountain, and he was the mightiest thing in the world.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "enter": [
+        "spirit:appear"
+       ],
+       "offscreen": [
+        "cutter",
+        "rich",
+        "prince"
+       ]
+      },
+      {
+       "say": "The sun could not burn him, the rain could not move him, princes and merchants were tiny specks at his feet.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "look"
+       },
+       "offscreen": [
+        "merchant",
+        "lord"
+       ]
+      },
+      {
+       "say": "And then he felt something. A little tap, tap, tap at his feet. Something was chipping away at him.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "happy"
+       },
+       "intensity": 2,
+       "move": {
+        "young": "walk:620"
+       }
+      },
+      {
+       "say": "He looked down, and there at the foot of the mountain was a little man with a mallet and a chisel, whistling as he cut a block of stone.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "work"
+       },
+       "enter": [
+        "st"
+       ]
+      },
+      {
+       "say": "Tap, tap, tap. Every blow broke off a piece of the mountain, and the mountain could do nothing to stop it.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "work"
+       }
+      },
+      {
+       "say": "A stonecutter is mightier than a mountain, thought Tasaku. I wish I were a stonecutter. Then I would be happy.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "laugh"
+       },
+       "offscreen": [
+        "cutter",
+        "rich",
+        "prince"
+       ]
+      },
+      {
+       "say": "And for the last time the voice of the mountain said: so be it.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "bless"
+       }
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "cutter",
+       "x": -170.0
+      },
+      {
+       "who": "spirit",
+       "x": 1500.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1150.0,
+       "id": "r1",
+       "s": 1.3
+      },
+      {
+       "art": "stones",
+       "x": 800.0,
+       "id": "st",
+       "s": 1.0
+      },
+      {
+       "art": "rock",
+       "x": 1550.0,
+       "id": "rk2",
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "And Tasaku was a stonecutter again, standing on the mountainside with his mallet in his hand, in the cool of the morning.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "calm"
+       },
+       "intensity": 2,
+       "enter": [
+        "cutter:appear"
+       ],
+       "offscreen": [
+        "rich",
+        "prince"
+       ]
+      },
+      {
+       "say": "His hands were rough, his back ached, and he earned just enough to eat.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "work"
+       }
+      },
+      {
+       "say": "And he was happy. He sang while he worked, and he never asked the mountain for anything again.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "cutter": "laugh"
+       }
+      },
+      {
+       "say": "Nothing to wish for?",
+       "by": "spirit",
+       "to": "cutter",
+       "actors": [
+        "spirit",
+        "cutter"
+       ],
+       "emotion": {
+        "spirit": "amused",
+        "cutter": "joy"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "nod"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Nothing at all. I have been everything, and this is the best of them.",
+       "by": "cutter",
+       "to": "spirit",
+       "actors": [
+        "cutter",
+        "spirit"
+       ],
+       "emotion": {
+        "cutter": "serene",
+        "spirit": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "shake"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The spirit smiled, and the mountain was silent again.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "exit": [
+        "spirit:vanish"
+       ],
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Wheel of Wanting",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "spirit",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "cutter",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lotus",
+       "x": 650.0,
+       "id": "l1",
+       "y": 880.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "The story of the stonecutter is told in Japan, in China, and all over the world. It became famous in Europe when a Dutch writer retold it in the nineteenth century.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "meditate"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "The shape of the story is a circle. It ends exactly where it begins: a man on a mountain, with a mallet in his hand.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "raise"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Nothing in his life has changed. Only he has changed. He has seen the whole wheel, and stepped off it.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "listen"
+       }
+      },
+      {
+       "say": "Notice that every wish was granted. That is the joke at the heart of the story. Getting what we want does not stop the wanting.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "laugh"
+       }
+      },
+      {
+       "say": "Each time Tasaku becomes something, he immediately finds something bigger to envy. The merchant envies the prince, the prince envies the sun.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "point"
+       },
+       "offscreen": [
+        "rich",
+        "prince",
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Osho often said that the ego lives by comparison. It cannot simply be; it must always be more than someone, or less than someone.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "nod"
+       }
+      },
+      {
+       "say": "And comparison has no end, because there is always someone, or something, a little bigger.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "nod"
+       }
+      },
+      {
+       "say": "Notice too that the chain is not really about power. The sun burns, the cloud floods, the mountain stands. Each one is strong in its own way, and helpless in another.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "raise"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "The stonecutter finally sees that no one is simply the greatest. Everything has its place in a circle, and his place is a good one.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "meditate"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "The ending is not resignation. He is not settling for less. He has discovered that what he had at the beginning was already enough.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "work"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "The mountain spirit is a good teacher. It never argues with him, never warns him, never says I told you so. It simply gives him what he asks for, and lets life do the teaching.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "nod"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Some lessons cannot be explained. They can only be lived all the way round, until we arrive back where we started and see it for the first time.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Frog in the Well",
+   "ref": "Zhuangzi, chapter 17",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 700.0
+      },
+      {
+       "who": "lung",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 1500.0,
+       "id": "w1",
+       "s": 1.2
+      },
+      {
+       "art": "frog",
+       "x": 1500.0,
+       "id": "fr",
+       "y": 760.0,
+       "s": 1.4
+      },
+      {
+       "art": "turtle",
+       "x": 2090.0,
+       "id": "tt",
+       "y": 872.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Chuang Tzu, the laughing sage of ancient China, tells a story about a proud young logician named Kung-sun Lung.",
+       "by": "narrator",
+       "actors": [
+        "lung"
+       ],
+       "emotion": {
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "lung": "raise"
+       }
+      },
+      {
+       "say": "I have studied every school of thought. I can prove that what is so is not so, and that what is not so is so. No one can out-argue me.",
+       "by": "lung",
+       "to": "chuang",
+       "actors": [
+        "lung",
+        "chuang"
+       ],
+       "emotion": {
+        "lung": "pride",
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "lung": "point"
+       }
+      },
+      {
+       "say": "But when he read Chuang Tzu's writings, he could not understand a word. So the old sage told him about the frog in the well.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       }
+      },
+      {
+       "say": "There was once a frog who lived at the bottom of an old, broken well.",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       },
+       "delivery": "slow",
+       "enter": [
+        "fr"
+       ]
+      },
+      {
+       "say": "He was very pleased with his home. He would hop up on the rim, splash in the puddle, and sit in the mud up to his chin.",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "happy",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       }
+      },
+      {
+       "say": "Look at me, he would say. I am the master of this whole well. What could be finer?",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       }
+      },
+      {
+       "say": "One day a great turtle from the Eastern Sea came walking by, and the frog called out to him to come and admire it.",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "happy",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       },
+       "move": {
+        "tt": "walk:1700"
+       }
+      },
+      {
+       "say": "But before the turtle had even got his left foot into the well, his right knee was stuck fast.",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       }
+      },
+      {
+       "say": "So the turtle backed out, and told the frog about the sea.",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "calm",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "A thousand miles cannot measure its width. A thousand fathoms cannot measure its depth. In great floods it does not rise, in great droughts it does not fall.",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "serene",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "reach"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "When the frog heard this, the story says, he was so astonished that he simply sat there, dazed, unable to say a single word.",
+       "by": "chuang",
+       "to": "lung",
+       "actors": [
+        "chuang",
+        "lung"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "lung": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "look"
+       }
+      },
+      {
+       "say": "Elsewhere Chuang Tzu says it in a single breath. You cannot talk about the ocean to a frog in a well; he is bound by the place he lives.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       }
+      },
+      {
+       "say": "You cannot talk about ice to a summer insect; it is bound by a single season. And you cannot talk about the Way to a scholar; he is bound by his books.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       }
+      },
+      {
+       "say": "Kung-sun Lung's mouth fell open. Then he turned and hurried away, without a word.",
+       "by": "narrator",
+       "actors": [
+        "lung"
+       ],
+       "emotion": {
+        "lung": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "lung": "look"
+       }
+      },
+      {
+       "say": "The frog is not stupid. He knows his well perfectly. His only mistake is thinking that the well is the world.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "We all live in wells: our village, our religion, our opinions, our idea of who we are. The trouble begins when we mistake them for the sky.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "nod"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stand Out of My Sun",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "diogenes",
+       "x": 800.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "alexander",
+       "x": -170.0
+      },
+      {
+       "who": "boy",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": -170.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "jar",
+       "x": 620.0,
+       "id": "j1",
+       "s": 2.6
+      },
+      {
+       "art": "lamp",
+       "x": 1000.0,
+       "id": "lp",
+       "y": 860.0,
+       "s": 0.7
+      },
+      {
+       "art": "cup",
+       "x": 1050.0,
+       "id": "cp",
+       "y": 866.0,
+       "s": 0.6
+      },
+      {
+       "art": "hen",
+       "x": 1180.0,
+       "id": "hn",
+       "y": 866.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the Greek city of Corinth there lived a philosopher called Diogenes, who owned almost nothing at all.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "look"
+       }
+      },
+      {
+       "say": "He slept in a huge clay storage jar lying on its side in the marketplace, and he was perfectly happy there.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "laugh"
+       },
+       "enter": [
+        "j1"
+       ]
+      },
+      {
+       "say": "Once, people say, he walked through the market in broad daylight holding a lit lamp. When they asked why, he said: I am looking for a human being.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "hold:lp"
+       },
+       "enter": [
+        "lp"
+       ]
+      },
+      {
+       "say": "When Plato, the great philosopher of Athens, defined a human being as a featherless animal on two legs, Diogenes plucked a chicken, carried it into Plato's school, and announced: here is Plato's human being.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "laugh"
+       },
+       "enter": [
+        "hn"
+       ]
+      },
+      {
+       "say": "He had owned a cup once, his only possession besides his cloak.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "drop:lp"
+       }
+      },
+      {
+       "say": "Then one day he saw a boy drinking from the fountain with his cupped hands.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "happy"
+       },
+       "intensity": 2,
+       "move": {
+        "boy": "walk:1250"
+       }
+      },
+      {
+       "say": "The boy simply bent down, scooped up the water, and drank.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "boy": "eat"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Diogenes threw his cup away. A child has beaten me in simplicity, he said.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "drop:cp"
+       },
+       "exit": [
+        "cp:vanish"
+       ]
+      },
+      {
+       "say": "The boy ran off laughing, and Diogenes lay back in the sun.",
+       "by": "narrator",
+       "actors": [
+        "boy"
+       ],
+       "emotion": {
+        "boy": "happy"
+       },
+       "intensity": 2,
+       "exit": [
+        "boy:run"
+       ],
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Now, in that same year, the young king Alexander came to Corinth with his army.",
+       "by": "narrator",
+       "actors": [
+        "alexander",
+        "crowd"
+       ],
+       "emotion": {
+        "alexander": "pride",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "move": {
+        "alexander": "walk:1250"
+       }
+      },
+      {
+       "say": "He was twenty years old, already master of Greece, and about to set out to conquer Persia, Egypt and India.",
+       "by": "narrator",
+       "actors": [
+        "alexander"
+       ],
+       "emotion": {
+        "alexander": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "look"
+       }
+      },
+      {
+       "say": "Everyone in the city came to bow to him, every general, every priest, every philosopher. Except one.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "bow"
+       }
+      },
+      {
+       "say": "Alexander had heard about the strange old man in the jar, and he went to see him for himself.",
+       "by": "narrator",
+       "actors": [
+        "alexander"
+       ],
+       "emotion": {
+        "alexander": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "look"
+       }
+      },
+      {
+       "say": "He found Diogenes lying on the ground, warming himself in the morning sun, and the old man did not even get up.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "sleep"
+       }
+      },
+      {
+       "say": "I am Alexander, the great king. I have heard of your wisdom. Ask me for anything you want, and it is yours.",
+       "by": "alexander",
+       "to": "diogenes",
+       "actors": [
+        "alexander",
+        "diogenes"
+       ],
+       "emotion": {
+        "alexander": "pride",
+        "diogenes": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Diogenes opened one eye and looked up at him.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "look"
+       }
+      },
+      {
+       "say": "Yes. Stand a little out of my sunlight.",
+       "by": "diogenes",
+       "to": "alexander",
+       "actors": [
+        "diogenes",
+        "alexander"
+       ],
+       "emotion": {
+        "diogenes": "amused",
+        "alexander": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The soldiers gasped. Some of them laughed; others reached for their swords.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "But Alexander laughed.",
+       "by": "narrator",
+       "actors": [
+        "alexander"
+       ],
+       "emotion": {
+        "alexander": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "laugh"
+       }
+      },
+      {
+       "say": "Tell me, old man, what are you doing here all day?",
+       "by": "alexander",
+       "to": "diogenes",
+       "actors": [
+        "alexander",
+        "diogenes"
+       ],
+       "emotion": {
+        "alexander": "curious",
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "reach"
+       }
+      },
+      {
+       "say": "I am relaxing. And you? Where are you going with all these soldiers?",
+       "by": "diogenes",
+       "to": "alexander",
+       "actors": [
+        "diogenes",
+        "alexander"
+       ],
+       "emotion": {
+        "diogenes": "serene",
+        "alexander": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "sleep"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "First I will conquer Persia. Then Egypt. Then India, and then the whole world.",
+       "by": "alexander",
+       "to": "diogenes",
+       "actors": [
+        "alexander",
+        "diogenes"
+       ],
+       "emotion": {
+        "alexander": "determined",
+        "diogenes": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "point"
+       }
+      },
+      {
+       "say": "And then?",
+       "by": "diogenes",
+       "to": "alexander",
+       "actors": [
+        "diogenes",
+        "alexander"
+       ],
+       "emotion": {
+        "diogenes": "amused",
+        "alexander": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Then I will come home and relax, just like you.",
+       "by": "alexander",
+       "to": "diogenes",
+       "actors": [
+        "alexander",
+        "diogenes"
+       ],
+       "emotion": {
+        "alexander": "happy",
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "laugh"
+       }
+      },
+      {
+       "say": "Then why not relax now? There is room enough in the sun for both of us. You can lie down right here.",
+       "by": "diogenes",
+       "to": "alexander",
+       "actors": [
+        "diogenes",
+        "alexander"
+       ],
+       "emotion": {
+        "diogenes": "amused",
+        "alexander": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "laugh"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Alexander was silent for a long moment.",
+       "by": "narrator",
+       "actors": [
+        "alexander"
+       ],
+       "emotion": {
+        "alexander": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "look"
+       }
+      },
+      {
+       "say": "You may be right. But first I must finish the journey.",
+       "by": "alexander",
+       "to": "diogenes",
+       "actors": [
+        "alexander",
+        "diogenes"
+       ],
+       "emotion": {
+        "alexander": "weary",
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "alexander": "shake"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "And he turned and marched away with his army.",
+       "by": "narrator",
+       "actors": [
+        "alexander",
+        "crowd"
+       ],
+       "emotion": {
+        "alexander": "weary",
+        "crowd": "shocked"
+       },
+       "intensity": 2,
+       "exit": [
+        "alexander:walk"
+       ]
+      },
+      {
+       "say": "As he left, the story goes, he said to his officers: if I were not Alexander, I would wish to be Diogenes.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "Osho loved this version of the story. Alexander did conquer most of the known world, and he died at thirty-two in Babylon, still far from home. He never got his rest.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "sleep"
+       }
+      },
+      {
+       "say": "The legend says that Diogenes died on the very same day, in Corinth, lying in the sun.",
+       "by": "narrator",
+       "actors": [
+        "diogenes"
+       ],
+       "emotion": {
+        "diogenes": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "diogenes": "laugh"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Enough",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "cutter",
+       "x": 760.0
+      },
+      {
+       "who": "spirit",
+       "x": 1150.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 420.0,
+       "id": "r1",
+       "s": 1.1
+      },
+      {
+       "art": "stones",
+       "x": 560.0,
+       "id": "st",
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Three stories, and one lesson, told from three directions.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "work"
+       }
+      },
+      {
+       "say": "The stonecutter climbs the whole ladder of wanting, all the way to the top, and finds himself exactly where he began.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "raise"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "The frog has never climbed out of his well at all, and believes there is nothing outside it.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "laugh"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Diogenes simply refuses to climb. He has seen where the ladder goes, and he would rather lie in the sun.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "nod"
+       },
+       "offscreen": [
+        "diogenes"
+       ]
+      },
+      {
+       "say": "They look like opposites. But the frog and the stonecutter share the same mistake: each believes that happiness is somewhere else, or someone else.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "point"
+       }
+      },
+      {
+       "say": "The frog thinks it is right here and nowhere else. The stonecutter thinks it is always one step further away.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "nod"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Diogenes does not think about it at all. He is busy being warm.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "work"
+       },
+       "offscreen": [
+        "diogenes"
+       ]
+      },
+      {
+       "say": "It is worth noticing what none of the three stories says. None of them says that the merchant, the prince or the king is wicked. Wealth and power are not the villains.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "look"
+       },
+       "offscreen": [
+        "rich",
+        "prince"
+       ]
+      },
+      {
+       "say": "The villain is the restless voice that says: not this, not yet, not enough. It speaks just as loudly in the palace as in the jar.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "shake"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "Osho put it simply: you can have anything you want, but you cannot have contentment by wanting. Contentment is what is left when the wanting stops.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "meditate"
+       }
+      },
+      {
+       "say": "Tap, tap, tap. The little man at the foot of the mountain does not need to be the mountain.",
+       "by": "narrator",
+       "actors": [
+        "cutter"
+       ],
+       "emotion": {
+        "cutter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "cutter": "laugh"
+       },
+       "offscreen": [
+        "merchant",
+        "lord",
+        "young"
+       ]
+      },
+      {
+       "say": "He only needs to be here, with his mallet, in the cool of the morning.",
+       "by": "narrator",
+       "actors": [
+        "spirit"
+       ],
+       "emotion": {
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "spirit": "nod"
+       }
+      },
+      {
+       "say": "Enough is a treasure.",
+       "by": "narrator",
+       "actors": [
+        "cutter",
+        "spirit"
+       ],
+       "emotion": {
+        "cutter": "happy",
+        "spirit": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

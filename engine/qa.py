@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 FLYERS = {"angel"}  # move through the air on purpose: no legs needed
 
 
+IDLE_S = 9  # seconds without a body move before a figure reads as frozen
+
+
 def check(m: dict) -> list[tuple[str, str, str]]:
     out, fps, W = [], m["fps"], m["width"]
     moves = []
@@ -38,6 +41,12 @@ def check(m: dict) -> list[tuple[str, str, str]]:
                     out.append(("WARN", sid, f"{c['id']} slides {abs(x - x0):.0f} units without walking (frame {b['frame']})"))
                 if x is not None:
                     x0 = x
+        for c in people:  # idle: no body move (arms, legs, position) for a long stretch while on screen
+            fs = sorted({c.get("enter_frame", s["start_frame"]), *(b["frame"] for b in c["beats"] if set(b.get("pose") or {}) - {"head", "torso"} or b.get("transform")),
+                         min(c.get("exit_frame") or s["end_frame"], s["end_frame"])})
+            gap = max((b - a for a, b in zip(fs, fs[1:])), default=0) / fps
+            if gap > IDLE_S:
+                out.append(("WARN", sid, f"{c['id']} holds still for {gap:.0f} s"))
         poses = Counter((b["frame"], json.dumps(b["pose"], sort_keys=True)) for c in people for b in c["beats"]
                         if b.get("pose") and len(b["pose"]) > 2)
         for (f, _), n in poses.items():

@@ -1,0 +1,3118 @@
+{
+ "format": "gospel/1",
+ "id": "the-woman-at-the-well",
+ "title": "The Woman at the Well",
+ "channel": "jesus",
+ "order": 8,
+ "logline": "At noon by Jacob's well, a tired Jewish teacher asks a Samaritan woman for a drink, breaks three taboos in one sentence, offers her living water, and turns the outcast of a village into its first evangelist.",
+ "style": "classical cel animation",
+ "characters": {
+  "jesus": {
+   "name": "Jesus",
+   "art": "jesus",
+   "role": "The thirsty stranger",
+   "description": "Jesus of Nazareth, walking north from Judea to Galilee through hostile Samaria, tired from the road.",
+   "look": "White robe with a red sash, brown hair and beard, a soft golden halo.",
+   "personality": "Patient, direct, warm, unafraid of breaking custom.",
+   "acting": "Sits on the rim of the well, asks plainly, leans forward to listen, smiles when she argues back.",
+   "aliases": [
+    "the teacher",
+    "the rabbi",
+    "the stranger"
+   ],
+   "default_emotion": "calm",
+   "scripture": "John 4:1-42",
+   "era": "Samaria, c. AD 28"
+  },
+  "woman": {
+   "name": "Photini",
+   "art": "woman",
+   "role": "The woman at the well",
+   "description": "A Samaritan woman of the town of Sychar, married five times, now living with a man who is not her husband, who draws water at noon to avoid the other women. Eastern tradition remembers her as Photini, the luminous one.",
+   "look": "Long rose dress, saffron head covering, a clay water jar carried on her head.",
+   "personality": "Guarded, sharp, quick with an argument, then astonished and bold.",
+   "acting": "Hangs back, sets down the jar, argues with her hands, laughs in disbelief, runs.",
+   "aliases": [
+    "the woman",
+    "the Samaritan woman",
+    "she"
+   ],
+   "default_emotion": "weary",
+   "voice": "af_bella",
+   "speed": 0.97,
+   "scripture": "John 4:7-42",
+   "era": "Samaria, c. AD 28"
+  },
+  "peter": {
+   "name": "Peter",
+   "art": "peter",
+   "role": "The disciple who brings lunch",
+   "description": "Simon Peter, the Galilean fisherman, who like every Jew of his day was taught to keep away from Samaritans.",
+   "look": "Rust fisherman's tunic, rope belt, curly greying brown hair and beard.",
+   "personality": "Practical, blunt, hungry.",
+   "acting": "Carries the food basket, stares, scratches his head, offers bread.",
+   "aliases": [
+    "Simon Peter",
+    "the disciples"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "scripture": "John 4:8, 27-33",
+   "era": "Samaria, c. AD 28"
+  },
+  "john": {
+   "name": "John",
+   "art": "john",
+   "role": "The disciple who remembers",
+   "description": "John, son of Zebedee, the youngest of the twelve, who once wanted to call down fire on a Samaritan village.",
+   "look": "Red robe with a cream sash, shoulder-length brown hair, beardless.",
+   "personality": "Eager, intense, learning.",
+   "acting": "Walks at Jesus' side, watches everything, marvels.",
+   "aliases": [
+    "the beloved disciple"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "scripture": "John 4; Luke 9:54",
+   "era": "Samaria, c. AD 28"
+  },
+  "elder": {
+   "name": "Elder",
+   "art": "townsman",
+   "role": "A man of Sychar",
+   "description": "An elder of the Samaritan town of Sychar, who has known the woman all her life and thought little of her.",
+   "look": "Brown tunic, grey beard, a walking stick.",
+   "personality": "Cautious, proud of his people, honest enough to change his mind.",
+   "acting": "Squints, folds his arms, walks out to see for himself, then bows his head.",
+   "aliases": [
+    "the townsman",
+    "the men of the town"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_adam",
+   "speed": 0.95,
+   "scripture": "John 4:39-42",
+   "era": "Samaria, c. AD 28"
+  }
+ },
+ "chapters": [
+  {
+   "title": "Through Samaria",
+   "ref": "John 4:1-6",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": -170.0
+      },
+      {
+       "who": "peter",
+       "x": -170.0
+      },
+      {
+       "who": "john",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 1500.0,
+       "s": 0.9
+      },
+      {
+       "art": "rock",
+       "x": 350.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Jesus was leaving Judea, to go back north to Galilee.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter",
+        "john"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "peter": "curious",
+        "john": "curious"
+       },
+       "intensity": 2,
+       "move": {
+        "jesus": "walk:800",
+        "john": "walk:600",
+        "peter": "walk:400"
+       },
+       "verse": "John 4:3"
+      },
+      {
+       "say": "There were two ways to go: down the Jordan valley and around, or straight through the hill country of Samaria.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "look"
+       }
+      },
+      {
+       "say": "Most Jews took the long way; it added a day, but it kept them out of Samaria.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "John says simply: he had to pass through Samaria.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "determined"
+       },
+       "intensity": 2,
+       "verse": "John 4:4"
+      },
+      {
+       "say": "Between Jews and Samaritans lay seven hundred years of contempt.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "shake"
+       }
+      },
+      {
+       "say": "When the Assyrians conquered the north, they settled foreigners among the Israelites who were left, and the two peoples married.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "To the Jews of Judea, their descendants were half-breeds, and their religion a corruption.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "angry"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The Samaritans kept only the five books of Moses, and worshipped not in Jerusalem but on their own mountain, Gerizim.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They had their own priests, their own scrolls, their own calendar, and they were sure that they, not the Jews, had kept the true faith of Moses.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "look"
+       },
+       "offscreen": [
+        "scroll"
+       ]
+      },
+      {
+       "say": "Jews had burned the Samaritan temple there; Samaritans had once scattered human bones in the Jerusalem temple at Passover to defile it.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       }
+      },
+      {
+       "say": "John himself had once asked Jesus to call down fire from heaven on a Samaritan village that would not welcome them.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "shame"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "fire"
+       ]
+      },
+      {
+       "say": "And still Jesus walked straight into Samaria.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "walk:1100"
+       }
+      },
+      {
+       "say": "The disciples followed, keeping close, eyeing every village they passed.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "john"
+       ],
+       "emotion": {
+        "peter": "worried",
+        "john": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "walk:700",
+        "john": "walk:900"
+       }
+      },
+      {
+       "say": "It was a three day walk from Jerusalem to Galilee, and the road ran right through the heart of Samaritan country.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "curious"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": -170.0
+      },
+      {
+       "who": "john",
+       "x": -170.0
+      },
+      {
+       "who": "peter",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 1000.0,
+       "s": 1.2
+      },
+      {
+       "art": "tree",
+       "x": 1500.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "They came to a Samaritan town called Sychar, near the field Jacob had given his son Joseph.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "john",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "weary",
+        "john": "curious",
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "enter": [
+        "well"
+       ],
+       "move": {
+        "jesus": "walk:850",
+        "john": "walk:600",
+        "peter": "walk:400"
+       },
+       "verse": "John 4:5"
+      },
+      {
+       "say": "And there, beside the road, was Jacob's well.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "point"
+       }
+      },
+      {
+       "say": "It was already ancient: the patriarch Jacob had dug it nearly two thousand years before.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was deep, over thirty metres down through the rock, fed by a spring far below.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "look"
+       }
+      },
+      {
+       "say": "Travellers carried their own leather buckets and ropes for wells like this; the disciples had taken theirs to town.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       },
+       "offscreen": [
+        "rope",
+        "bucket"
+       ]
+      },
+      {
+       "say": "Jesus, wearied as he was from his journey, sat down beside the well.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "sit"
+       },
+       "verse": "John 4:6"
+      },
+      {
+       "say": "It was about the sixth hour: noon, in the full heat of the day.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It is one of the most human moments in the gospels: the Son of God, tired, hot, and thirsty.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The disciples had gone into the town to buy food.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "john"
+       ],
+       "emotion": {
+        "peter": "happy",
+        "john": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "point"
+       },
+       "verse": "John 4:8",
+       "offscreen": [
+        "bread"
+       ]
+      },
+      {
+       "say": "So they left him sitting there, alone by the well.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "john"
+       ],
+       "emotion": {
+        "peter": "happy",
+        "john": "curious"
+       },
+       "intensity": 2,
+       "exit": [
+        "peter:walk",
+        "john:walk"
+       ]
+      },
+      {
+       "say": "The wind moved across the wheat fields below Mount Gerizim; the stones of the well were warm in the sun.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
+      },
+      {
+       "say": "He had no bucket and no rope; he could see the water, far down in the dark, and could not reach it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "rope",
+        "bucket"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A Woman Comes to Draw Water",
+   "ref": "John 4:7",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 850.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "woman",
+       "x": 2090.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 1000.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 2090.0,
+       "s": 1.1
+      },
+      {
+       "art": "rope",
+       "x": 1180.0,
+       "s": 0.6
+      },
+      {
+       "art": "tree",
+       "x": 1500.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Jesus was not alone for long.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
+      },
+      {
+       "say": "A woman was coming up the path from the town, a water jar balanced on her head.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "shoulder:jar"
+       },
+       "enter": [
+        "jar"
+       ],
+       "move": {
+        "woman": "walk:1350"
+       }
+      },
+      {
+       "say": "Women drew water in the cool of the morning or the evening, together, talking as they worked.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "This woman came alone, at noon, when no one else would be there.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "We find out why later: she had been married five times, and the man she lived with now was not her husband.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "look"
+       }
+      },
+      {
+       "say": "In a small town, everyone knew; and at the well every morning, everyone talked.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "So she carried her jar a long way, in the heat, alone, every day, to avoid their looks.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "walk:1300"
+       }
+      },
+      {
+       "say": "Some think there was a nearer spring in Sychar itself; if so, she chose this walk on purpose.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "She saw the stranger sitting by the well, and she knew at once from his clothes that he was a Jew.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "look"
+       }
+      },
+      {
+       "say": "A Jewish man, alone; she would ignore him, draw her water, and go.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He watched her come, and did not look away the way a respectable man was supposed to.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
+      },
+      {
+       "say": "She set down her jar and let down her rope.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "drop:jar"
+       },
+       "enter": [
+        "rope"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Give Me a Drink",
+   "ref": "John 4:7-15",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 850.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "woman",
+       "x": 1350.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 1000.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 1400.0,
+       "s": 0.8
+      },
+      {
+       "art": "bucket",
+       "x": 1200.0,
+       "s": 0.7
+      },
+      {
+       "art": "rope",
+       "x": 1110.0,
+       "s": 0.6
+      },
+      {
+       "art": "tree",
+       "x": 1500.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Give me a drink.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "woman": "weary"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:7"
+      },
+      {
+       "say": "She stared at him.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "stand"
+       }
+      },
+      {
+       "say": "He was not giving an order; he was asking for help.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "nod"
+       }
+      },
+      {
+       "say": "In four words he had broken three customs.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A Jewish teacher did not speak to a woman alone in public, not even his own wife.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       }
+      },
+      {
+       "say": "A Jew did not speak to a Samaritan, unless it was to curse him.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "contempt"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And no Jew would drink from a Samaritan's vessel, which the rabbis counted as unclean.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "hold:bucket"
+       }
+      },
+      {
+       "say": "How is it that you, a Jew, ask for a drink from me, a woman of Samaria?",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "contempt",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "delivery": "fast",
+       "verse": "John 4:9"
+      },
+      {
+       "say": "John adds an explanation for his Greek readers: Jews have no dealings with Samaritans.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "contempt"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "john"
+       ]
+      },
+      {
+       "say": "And yet here was one of them, dusty and sunburnt, asking her, of all people, for a cup of water.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "look"
+       }
+      },
+      {
+       "say": "If you knew the gift of God, and who it is that is saying to you, give me a drink, you would have asked him, and he would have given you living water.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "woman": "curious"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:10"
+      },
+      {
+       "say": "Living water was what people called running water, from a spring or a stream, as opposed to the still water of a cistern.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "laugh"
+       }
+      },
+      {
+       "say": "Sir, you have nothing to draw water with, and the well is deep. Where do you get that living water?",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "amused",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       },
+       "verse": "John 4:11"
+      },
+      {
+       "say": "Are you greater than our father Jacob? He gave us the well, and drank from it himself, and his sons, and his livestock.",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "pride",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "raise"
+       },
+       "verse": "John 4:12"
+      },
+      {
+       "say": "It was a sharp answer, and Jesus seems to have enjoyed it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "nod"
+       }
+      },
+      {
+       "say": "Everyone who drinks of this water will be thirsty again.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "woman": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "verse": "John 4:13"
+      },
+      {
+       "say": "But whoever drinks of the water that I will give him will never be thirsty again.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "woman": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
+       "verse": "John 4:14"
+      },
+      {
+       "say": "The water that I will give him will become in him a spring of water, welling up to eternal life.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "woman": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
+      },
+      {
+       "say": "She looked down at her bucket, and at the rope burns on her hands from a lifetime of hauling it.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "look"
+       }
+      },
+      {
+       "say": "Sir, give me this water, so that I will not be thirsty, or have to come here to draw water.",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "hope",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:15"
+      },
+      {
+       "say": "She half meant it as a joke; and she half meant it.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "She was still thinking about water, and about the walk to the well she would never have to make again.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He was thinking about the thirst underneath that one: for a life she would not have to hide from.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Go, Call Your Husband",
+   "ref": "John 4:16-20",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 850.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "woman",
+       "x": 1300.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 1000.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 1420.0,
+       "s": 0.8
+      },
+      {
+       "art": "bucket",
+       "x": 1200.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "Go, call your husband, and come here.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "woman": "hope"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:16"
+      },
+      {
+       "say": "The smile left her face.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "worried"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "look"
+       }
+      },
+      {
+       "say": "I have no husband.",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "shame",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:17"
+      },
+      {
+       "say": "You are right in saying, I have no husband.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "woman": "shame"
+       },
+       "intensity": 2,
+       "delivery": "soft"
+      },
+      {
+       "say": "For you have had five husbands, and the one you now have is not your husband. What you have said is true.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "woman": "shame"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:18"
+      },
+      {
+       "say": "She had never met him; no one in Sychar would have told a Jew her story.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "cower"
+       }
+      },
+      {
+       "say": "The gospel does not tell us why she had had five husbands.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "A woman could not divorce her husband; men could send their wives away for almost anything, and some were simply widowed.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Five times her life had ended and begun again; whatever the reason, it had left her alone at noon.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "grief"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "Notice that Jesus does not lecture her, or tell her to repent; he simply tells her the truth, gently, and stays.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He knew everything, and he was still talking to her.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "stand"
+       }
+      },
+      {
+       "say": "Everyone else in Sychar who knew her story had stopped talking to her long ago.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "nod"
+       }
+      },
+      {
+       "say": "Sir, I perceive that you are a prophet.",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "awe",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "verse": "John 4:19"
+      },
+      {
+       "say": "Then she did what people often do when a conversation gets too close: she changed the subject to religion.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       }
+      },
+      {
+       "say": "Our fathers worshipped on this mountain, but you say that in Jerusalem is the place where people ought to worship.",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "determined",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       },
+       "verse": "John 4:20"
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "woman",
+       "x": 700.0
+      },
+      {
+       "who": "jesus",
+       "x": 1100.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Mount Gerizim rose right above them; the ruins of the Samaritan temple were still on its summit.",
+       "by": "narrator",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "determined",
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       }
+      },
+      {
+       "say": "This was the great argument between their peoples: which mountain had God chosen?",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "pride"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Samaritans said Moses had commanded the blessing to be spoken from Gerizim; Jews said God had chosen Zion, in Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       }
+      },
+      {
+       "say": "Each side had its texts, and its grievances, and its dead.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "listen"
+       }
+      },
+      {
+       "say": "Woman, believe me, the hour is coming when neither on this mountain nor in Jerusalem will you worship the Father.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "woman": "determined"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:21"
+      },
+      {
+       "say": "You worship what you do not know; we worship what we know, for salvation is from the Jews.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "calm",
+        "woman": "determined"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was not what a Samaritan wanted to hear, but he had not finished.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "shake"
+       }
+      },
+      {
+       "say": "But the hour is coming, and is now here, when the true worshippers will worship the Father in spirit and truth.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "woman": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "John 4:23"
+      },
+      {
+       "say": "God is spirit, and those who worship him must worship in spirit and truth.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "woman": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       },
+       "verse": "John 4:24"
+      },
+      {
+       "say": "Not this mountain or that one; not her people or his.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "look"
+       }
+      },
+      {
+       "say": "She did not know what to say to that, so she said the one thing every Samaritan hoped for.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "hope"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "I Am He",
+   "ref": "John 4:25-26",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 850.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "woman",
+       "x": 1250.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 1000.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 1420.0,
+       "s": 0.8
+      },
+      {
+       "art": "bucket",
+       "x": 1200.0,
+       "s": 0.7
+      },
+      {
+       "art": "tree",
+       "x": 1600.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "I know that the Messiah is coming. When he comes, he will tell us all things.",
+       "by": "woman",
+       "to": "jesus",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "hope",
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:25"
+      },
+      {
+       "say": "The Samaritans called him the Taheb, the Restorer, a prophet like Moses who would set everything right.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "hope"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus stood up.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "stand"
+       }
+      },
+      {
+       "say": "I who speak to you am he.",
+       "by": "jesus",
+       "to": "woman",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "woman": "hope"
+       },
+       "intensity": 2,
+       "delivery": "slow",
+       "verse": "John 4:26"
+      },
+      {
+       "say": "It is the first time in John's gospel that Jesus plainly says who he is.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "awe"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "kneel"
+       },
+       "offscreen": [
+        "john"
+       ]
+      },
+      {
+       "say": "In Greek his words are simply ego eimi: I am.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They are the words God spoke to Moses from the burning bush, when Moses asked his name: I am who I am.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "awe"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "bush"
+       ]
+      },
+      {
+       "say": "He did not say it to the priests in Jerusalem, or to his disciples, but to a Samaritan woman with a bad reputation, at noon, by a well.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Disciples Return",
+   "ref": "John 4:27-30",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 850.0
+      },
+      {
+       "who": "woman",
+       "x": 1250.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": -170.0
+      },
+      {
+       "who": "john",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 1000.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 1420.0,
+       "s": 0.8
+      },
+      {
+       "art": "basket",
+       "x": -170.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": -170.0,
+       "s": 0.5
+      },
+      {
+       "art": "tree",
+       "x": 1600.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Just then his disciples came back from the town, carrying the food.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "john"
+       ],
+       "emotion": {
+        "peter": "happy",
+        "john": "curious"
+       },
+       "intensity": 2,
+       "enter": [
+        "basket:walk"
+       ],
+       "move": {
+        "peter": "walk:450",
+        "john": "walk:620"
+       },
+       "verse": "John 4:27"
+      },
+      {
+       "say": "They stopped dead.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "peter": "hold:basket"
+       }
+      },
+      {
+       "say": "John says they marvelled that he was talking with a woman.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "But none of them dared ask: what do you want? Or, why are you talking with her?",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "They had learned by now that when Jesus broke a rule, he usually had a reason, and the reason was usually themselves.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The woman stood up.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "stand"
+       }
+      },
+      {
+       "say": "And she left her water jar, and ran back to the town.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "exit": [
+        "woman:run"
+       ],
+       "verse": "John 4:28"
+      },
+      {
+       "say": "She had come for water; she forgot it completely.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       }
+      },
+      {
+       "say": "Peter looked at the jar, and at the woman disappearing down the road, and at Jesus, who was smiling.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Of all the details in the story, it is the one people remember: the jar left standing by the well.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "curious"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "woman",
+       "x": -170.0
+      },
+      {
+       "who": "elder",
+       "x": 1100.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 300.0,
+       "s": 1.1
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "She ran through the gate of Sychar and into the square.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "move": {
+        "woman": "run:800"
+       }
+      },
+      {
+       "say": "People turned: it was the woman who never spoke to anyone.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "elder"
+       ],
+       "emotion": {
+        "crowd": "shocked",
+        "elder": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "elder": "look"
+       }
+      },
+      {
+       "say": "Come, see a man who told me all that I ever did!",
+       "by": "woman",
+       "to": "elder",
+       "actors": [
+        "woman",
+        "elder"
+       ],
+       "emotion": {
+        "woman": "joy",
+        "elder": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "wave"
+       },
+       "verse": "John 4:29"
+      },
+      {
+       "say": "Can this be the Christ?",
+       "by": "woman",
+       "to": "elder",
+       "actors": [
+        "woman",
+        "elder"
+       ],
+       "emotion": {
+        "woman": "hope",
+        "elder": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       }
+      },
+      {
+       "say": "The elder folded his arms; it was her, after all.",
+       "by": "narrator",
+       "actors": [
+        "elder"
+       ],
+       "emotion": {
+        "elder": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "elder": "shake"
+       }
+      },
+      {
+       "say": "A Jew? Talking to you? At the well?",
+       "by": "elder",
+       "to": "woman",
+       "actors": [
+        "elder",
+        "woman"
+       ],
+       "emotion": {
+        "elder": "contempt",
+        "woman": "hope"
+       },
+       "intensity": 2,
+       "delivery": "fast"
+      },
+      {
+       "say": "He told me everything. Everything. And he did not turn away.",
+       "by": "woman",
+       "to": "elder",
+       "actors": [
+        "woman",
+        "elder"
+       ],
+       "emotion": {
+        "woman": "determined",
+        "elder": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "point"
+       }
+      },
+      {
+       "say": "But the town had never seen her like this, and the thing she said made no sense unless it was true.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "The woman who had hidden from them now ran straight to them, and spoke of her own past without shame.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "They went out of the town, and were coming to him.",
+       "by": "narrator",
+       "actors": [
+        "elder",
+        "crowd"
+       ],
+       "emotion": {
+        "elder": "curious",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "elder": "walk:1500"
+       },
+       "exit": [
+        "elder:walk",
+        "crowd:walk"
+       ],
+       "verse": "John 4:30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Food You Do Not Know",
+   "ref": "John 4:31-38",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 850.0
+      },
+      {
+       "who": "peter",
+       "x": 1100.0
+      },
+      {
+       "who": "john",
+       "x": 1300.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 700.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 560.0,
+       "s": 0.8
+      },
+      {
+       "art": "basket",
+       "x": 1100.0,
+       "s": 0.6
+      },
+      {
+       "art": "bread",
+       "x": 1180.0,
+       "s": 0.5
+      },
+      {
+       "art": "plant",
+       "x": 1550.0
+      },
+      {
+       "art": "plant",
+       "x": 1750.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Meanwhile, the disciples unpacked the food.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "hold:bread"
+       }
+      },
+      {
+       "say": "Rabbi, eat.",
+       "by": "peter",
+       "to": "jesus",
+       "actors": [
+        "peter",
+        "jesus"
+       ],
+       "emotion": {
+        "peter": "happy",
+        "jesus": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "reach"
+       },
+       "verse": "John 4:31"
+      },
+      {
+       "say": "I have food to eat that you do not know about.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "happy"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:32"
+      },
+      {
+       "say": "They looked at each other.",
+       "by": "narrator",
+       "actors": [
+        "peter",
+        "john"
+       ],
+       "emotion": {
+        "peter": "curious",
+        "john": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Has anyone brought him something to eat?",
+       "by": "peter",
+       "to": "john",
+       "actors": [
+        "peter",
+        "john"
+       ],
+       "emotion": {
+        "peter": "curious",
+        "john": "curious"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:33"
+      },
+      {
+       "say": "In John's gospel the disciples are always taking Jesus literally, and he is always gently turning them round.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "shake"
+       }
+      },
+      {
+       "say": "My food is to do the will of him who sent me, and to accomplish his work.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "verse": "John 4:34"
+      },
+      {
+       "say": "He pointed across the fields to the road from the town.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "point"
+       }
+      },
+      {
+       "say": "The barley in the fields around them was still green; harvest was months away.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      },
+      {
+       "say": "Do you not say, there are yet four months, then comes the harvest? Look, I tell you, lift up your eyes, and see that the fields are white for harvest.",
+       "by": "jesus",
+       "to": "john",
+       "actors": [
+        "jesus",
+        "john"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "john": "amused"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "raise"
+       },
+       "verse": "John 4:35"
+      },
+      {
+       "say": "Coming up the road from Sychar was a crowd of Samaritans dressed in white, the woman running ahead.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "look"
+       },
+       "offscreen": [
+        "woman"
+       ]
+      },
+      {
+       "say": "Here the saying holds true: one sows, and another reaps.",
+       "by": "jesus",
+       "to": "peter",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "verse": "John 4:37"
+      },
+      {
+       "say": "The disciples had gone into the town for bread, and brought back bread.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The woman had gone in with nothing, and brought back the whole town.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus left the bread where it was, and walked out to meet them.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "wave"
+       }
+      },
+      {
+       "say": "I sent you to reap that for which you did not labour. Others have laboured, and you have entered into their labour.",
+       "by": "jesus",
+       "to": "john",
+       "actors": [
+        "jesus",
+        "john"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "john": "awe"
+       },
+       "intensity": 2,
+       "verse": "John 4:38"
+      },
+      {
+       "say": "Others: the prophets, John the Baptist, and a woman with a water jar.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Savior of the World",
+   "ref": "John 4:39-42",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 850.0
+      },
+      {
+       "who": "woman",
+       "x": 1200.0
+      },
+      {
+       "who": "elder",
+       "x": 1450.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 7
+      },
+      {
+       "who": "john",
+       "x": 500.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 650.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 520.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "Many Samaritans from that town believed in him because of the woman's testimony.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "elder",
+        "woman"
+       ],
+       "emotion": {
+        "crowd": "curious",
+        "elder": "curious",
+        "woman": "joy"
+       },
+       "intensity": 2,
+       "verse": "John 4:39"
+      },
+      {
+       "say": "The elder looked at the Jewish stranger for a long moment.",
+       "by": "narrator",
+       "actors": [
+        "elder"
+       ],
+       "emotion": {
+        "elder": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "elder": "look"
+       }
+      },
+      {
+       "say": "Stay with us.",
+       "by": "elder",
+       "to": "jesus",
+       "actors": [
+        "elder",
+        "jesus"
+       ],
+       "emotion": {
+        "elder": "hope",
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "elder": "bow"
+       },
+       "verse": "John 4:40"
+      },
+      {
+       "say": "A Samaritan town, asking a Jewish rabbi to be its guest.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "For a Jew to sleep in a Samaritan house and eat at a Samaritan table was exactly what his teachers had warned against.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "look"
+       },
+       "offscreen": [
+        "table"
+       ]
+      },
+      {
+       "say": "And Jesus stayed there two days.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "nod"
+       }
+      },
+      {
+       "say": "Many more believed because of his own word.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       },
+       "verse": "John 4:41"
+      },
+      {
+       "say": "They came out of their houses and their fields to hear the Jewish teacher who did not despise them.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "listen"
+       }
+      },
+      {
+       "say": "And the elder who had folded his arms in the square listened longest of all.",
+       "by": "narrator",
+       "actors": [
+        "elder"
+       ],
+       "emotion": {
+        "elder": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "John, who had once wanted to burn a Samaritan village, slept two nights as a guest in one.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It is no longer because of what you said that we believe.",
+       "by": "elder",
+       "to": "woman",
+       "actors": [
+        "elder",
+        "woman"
+       ],
+       "emotion": {
+        "elder": "shame",
+        "woman": "joy"
+       },
+       "intensity": 2,
+       "delivery": "soft",
+       "verse": "John 4:42"
+      },
+      {
+       "say": "For we have heard for ourselves, and we know that this is indeed the Savior of the world.",
+       "by": "elder",
+       "to": "woman",
+       "actors": [
+        "elder",
+        "woman"
+       ],
+       "emotion": {
+        "elder": "awe",
+        "woman": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was the first time in the gospels that anyone called him that.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "laugh"
+       }
+      },
+      {
+       "say": "Not king of the Jews, not Messiah of Israel, but Savior of the world, with room in it for Samaritans.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And it was a Samaritan town that said it.",
+       "by": "narrator",
+       "actors": [
+        "woman",
+        "elder"
+       ],
+       "emotion": {
+        "woman": "love",
+        "elder": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "elder": "bow"
+       }
+      },
+      {
+       "say": "After two days, Jesus and his disciples went on north to Galilee, leaving behind a town that had changed its mind.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "john",
+       "x": 450.0
+      },
+      {
+       "who": "peter",
+       "x": 1100.0,
+       "flip": true
+      },
+      {
+       "who": "woman",
+       "x": 1350.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1650.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 1.1
+      },
+      {
+       "art": "lamp",
+       "x": 1000.0,
+       "y": 700.0
+      },
+      {
+       "art": "fire",
+       "x": 900.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "For two days Jesus taught in the houses and the square of Sychar.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "crowd": "curious"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "raise"
+       }
+      },
+      {
+       "say": "He ate their bread, drank from their cups, and slept under their roofs.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "listen"
+       },
+       "offscreen": [
+        "bread",
+        "cup"
+       ]
+      },
+      {
+       "say": "Peter, who had grown up hearing that Samaritans were unclean, found himself laughing at their jokes by their fire.",
+       "by": "narrator",
+       "actors": [
+        "peter"
+       ],
+       "emotion": {
+        "peter": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "peter": "laugh"
+       }
+      },
+      {
+       "say": "The woman who had walked to the well alone sat now among the women who had shunned her.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "happy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Years later, after the resurrection, Philip would preach in Samaria, and Peter and John would go there to pray with the new believers.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "John, who had wanted fire from heaven for the Samaritans, came back and laid his hands on them in blessing instead.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "love"
+       },
+       "intensity": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Living Water",
+   "ref": "John 4",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "woman",
+       "x": 700.0
+      },
+      {
+       "who": "jesus",
+       "x": 1100.0
+      }
+     ],
+     "props": [
+      {
+       "art": "well",
+       "x": 900.0,
+       "s": 1.2
+      },
+      {
+       "art": "jar",
+       "x": 1000.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "The church in the East remembers her as Saint Photini, the luminous one, equal to the apostles.",
+       "by": "narrator",
+       "actors": [
+        "woman",
+        "jesus"
+       ],
+       "emotion": {
+        "woman": "serene",
+        "jesus": "joy"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The story says she went on to preach far beyond Sychar; but John's gospel tells us all we know for certain.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "offscreen": [
+        "john"
+       ]
+      },
+      {
+       "say": "Jacob's well is still there, under a Greek Orthodox church outside the city of Nablus.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The ancient town of Sychar stood where the village of Askar is today, a short walk away.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Pilgrims can still lower a bucket and draw up water from the same spring.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "woman": "look"
+       }
+      },
+      {
+       "say": "The story is full of walls: man and woman, Jew and Samaritan, clean and unclean, respectable and disgraced.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus walks through every one of them, as if they were not there.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bless"
+       }
+      },
+      {
+       "say": "He knew everything she had ever done.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "shame"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Most of us fear that being fully known means being rejected.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "At the well, being fully known turned out to be the beginning of being loved.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       }
+      },
+      {
+       "say": "And that was what she told the town first; not as a shame any more, but as good news.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "raise"
+       }
+      },
+      {
+       "say": "Notice that she never stops being a woman of Samaria; she brings her people with her.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "She came at noon to avoid everyone, and left her jar behind.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "love",
+        "woman": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       }
+      },
+      {
+       "say": "She had found the water she was really thirsty for.",
+       "by": "narrator",
+       "actors": [
+        "woman"
+       ],
+       "emotion": {
+        "woman": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Everyone comes to some well at noon, carrying something heavy, hoping no one will see.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       }
+      },
+      {
+       "say": "And the story says that someone is already sitting there, tired from the road, waiting to ask for a drink.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "woman"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "woman": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "woman": "wave"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

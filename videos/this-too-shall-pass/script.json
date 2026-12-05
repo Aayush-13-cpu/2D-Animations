@@ -1,0 +1,2710 @@
+{
+ "format": "zen/1",
+ "id": "this-too-shall-pass",
+ "title": "This Too Shall Pass",
+ "channel": "osho",
+ "order": 8,
+ "logline": "A proud king asks his wise men for a ring that will make him happy when he is sad and sad when he is happy; an old Sufi gives him four words that save his life in defeat and his soul in victory. With a sultan's favourite who keeps his old sandals, and a little monk who breaks his master's cup, a journey into the one thing that never changes: that everything changes.",
+ "style": "philosophical ink and paper animation",
+ "characters": {
+  "king": {
+   "name": "King",
+   "art": "king",
+   "role": "The king who asks for a magic ring",
+   "description": "A powerful king of Persia in an old Sufi story, rich, admired, and never at peace with himself.",
+   "look": "Gold crown, red robe, a heavy belt, a ring on his finger.",
+   "personality": "Proud, restless, swinging between triumph and dread.",
+   "acting": "Paces his hall, waves his arms, slumps on his throne, gallops off to war.",
+   "aliases": [
+    "the king",
+    "the ruler",
+    "his majesty",
+    "the shah"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "archetype": "king",
+   "teaching": "That neither joy nor sorrow is permanent."
+  },
+  "sufi": {
+   "name": "Old dervish",
+   "art": "elder",
+   "role": "The old Sufi who makes the ring",
+   "description": "A poor old dervish who sweeps the palace courtyard, whom nobody at court thinks to ask.",
+   "look": "Long grey beard, patched brown robe, bare feet, kind eyes.",
+   "personality": "Quiet, humble, amused, utterly unafraid.",
+   "acting": "Bows low, says little, smiles at the king's tempers, presses the ring into his palm.",
+   "aliases": [
+    "the dervish",
+    "the old Sufi",
+    "the old man",
+    "the old servant"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_daniel",
+   "speed": 0.88,
+   "archetype": "master",
+   "teaching": "That impermanence is the secret of both courage and humility."
+  },
+  "vizier": {
+   "name": "Vizier",
+   "art": "professor",
+   "role": "The king's chief minister and scholar",
+   "description": "The king's learned vizier, who has read every book in the royal library and cannot answer this question.",
+   "look": "Dark scholar's robe, round spectacles, a scroll under his arm.",
+   "personality": "Clever, anxious to please, embarrassed by failure.",
+   "acting": "Unrolls scrolls, strokes his chin, argues with himself, shrugs helplessly.",
+   "aliases": [
+    "the vizier",
+    "the wise men",
+    "the scholars",
+    "the sages"
+   ],
+   "default_emotion": "curious",
+   "voice": "bm_lewis",
+   "speed": 0.92,
+   "archetype": "skeptic",
+   "teaching": "That cleverness cannot make wisdom."
+  },
+  "general": {
+   "name": "Enemy general",
+   "art": "soldier",
+   "role": "The general who invades the kingdom",
+   "description": "The commander of a neighbouring army that sweeps across the border and routs the king's forces.",
+   "look": "Armour, helmet, a long spear.",
+   "personality": "Ruthless, fast, relentless.",
+   "acting": "Points with his spear, rides hard, searches the hills.",
+   "aliases": [
+    "the enemy",
+    "the enemy general",
+    "the soldiers",
+    "the riders"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_onyx",
+   "speed": 0.9,
+   "archetype": "other",
+   "teaching": "That every danger also passes."
+  },
+  "mahmud": {
+   "name": "Sultan Mahmud",
+   "art": "emperor",
+   "role": "The sultan who trusts his servant",
+   "description": "Mahmud of Ghazni, the great sultan of the eleventh century, whose love for his servant Ayaz became a famous Sufi parable.",
+   "look": "Jewelled turban-crown, gold robe, a curved sword.",
+   "personality": "Powerful, generous, shrewd, loyal.",
+   "acting": "Sits enthroned, listens to gossip with narrowed eyes, laughs, embraces Ayaz.",
+   "aliases": [
+    "the sultan",
+    "Mahmud",
+    "Mahmud of Ghazni"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_onyx",
+   "speed": 0.92,
+   "archetype": "king",
+   "teaching": "That true worth does not forget its beginnings."
+  },
+  "ayaz": {
+   "name": "Ayaz",
+   "art": "servant",
+   "role": "The sultan's beloved servant",
+   "description": "Ayaz, once a slave, raised by Sultan Mahmud to be his closest companion and treasurer.",
+   "look": "Plain linen tunic, rope belt, head cloth.",
+   "personality": "Humble, loyal, serene, impossible to flatter.",
+   "acting": "Bows, keeps a small key on a cord, sits alone with his old sandals.",
+   "aliases": [
+    "the servant",
+    "the favourite",
+    "the slave"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_eric",
+   "speed": 0.97,
+   "archetype": "seeker",
+   "teaching": "To remember who we were before fortune came."
+  },
+  "courtier": {
+   "name": "Courtier",
+   "art": "pharisee",
+   "role": "The jealous noble at Mahmud's court",
+   "description": "A high-born noble who cannot bear that a former slave stands above him.",
+   "look": "Rich striped robe, tall hat, a sly smile.",
+   "personality": "Envious, scheming, cowardly when caught.",
+   "acting": "Whispers behind his hand, points accusingly, creeps after Ayaz, slinks away.",
+   "aliases": [
+    "the courtiers",
+    "the nobles",
+    "the ministers",
+    "the jealous men"
+   ],
+   "default_emotion": "cunning",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "other",
+   "teaching": "How envy invents what it wants to find."
+  },
+  "ikkyu": {
+   "name": "Ikkyu",
+   "art": "child",
+   "role": "The clever young novice who breaks a cup",
+   "description": "Ikkyu Sojun as a boy novice in a Kyoto temple, long before he became the most famous rebel of Japanese Zen.",
+   "look": "Small grey robe, shaved head, bright mischievous eyes.",
+   "personality": "Curious, quick-witted, cheeky, honest.",
+   "acting": "Tiptoes, fumbles, hides things behind his back, asks innocent questions.",
+   "aliases": [
+    "the boy",
+    "the little monk",
+    "the novice"
+   ],
+   "default_emotion": "curious",
+   "voice": "af_sky",
+   "speed": 1.05,
+   "archetype": "child",
+   "teaching": "That even precious things have their time."
+  },
+  "teacher": {
+   "name": "Teacher",
+   "art": "monk",
+   "role": "Ikkyu's teacher",
+   "description": "The old abbot who is teaching young Ikkyu, and who owns one treasured antique tea bowl.",
+   "look": "Grey robe, shaved head, a string of beads.",
+   "personality": "Kind, serious, fond of his cup.",
+   "acting": "Walks slowly, sits to teach, answers questions carefully, laughs at last.",
+   "aliases": [
+    "the teacher",
+    "the old monk",
+    "the master"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_lewis",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "That the teaching applies to the teacher too."
+  },
+  "crowd1": {
+   "name": "Townsman",
+   "art": "townsman",
+   "role": "A townsman at the victory feast",
+   "description": "A citizen of the king's city, celebrating the return of the army.",
+   "look": "Blue tunic, short dark hair.",
+   "personality": "Excited, loud.",
+   "acting": "Cheers, waves.",
+   "aliases": [
+    "the people",
+    "the townsfolk"
+   ],
+   "default_emotion": "happy",
+   "archetype": "everyman",
+   "teaching": "That crowds cheer whatever is happening now."
+  }
+ },
+ "chapters": [
+  {
+   "title": "The King's Request",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "king",
+       "x": 820.0
+      },
+      {
+       "who": "vizier",
+       "x": 1150.0,
+       "flip": true
+      },
+      {
+       "who": "sufi",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 450.0,
+       "y": 860.0,
+       "s": 0.9
+      },
+      {
+       "art": "table",
+       "x": 1500.0,
+       "y": 866.0,
+       "s": 1.0
+      },
+      {
+       "art": "scroll",
+       "x": 1500.0,
+       "y": 830.0,
+       "s": 0.6
+      },
+      {
+       "art": "ring",
+       "x": 600.0,
+       "y": 840.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Long ago, the Sufis say, there was a king of Persia who had everything a king could want.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "raise"
+       }
+      },
+      {
+       "say": "His treasury was full, his army was strong, his palace was the envy of every court from Egypt to India.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "And yet he was never at peace.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "When things went well, he became so proud and so excited that he made foolish decisions.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "laugh"
+       }
+      },
+      {
+       "say": "When things went badly, he sank into such gloom that he could not decide anything at all.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "cower"
+       }
+      },
+      {
+       "say": "His moods swung like a pendulum, and the whole kingdom swung with them.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "sit"
+       }
+      },
+      {
+       "say": "In good years he raised taxes to build monuments to himself; in bad years he locked himself away and let the ministers quarrel.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "point"
+       },
+       "offscreen": [
+        "courtier"
+       ]
+      },
+      {
+       "say": "He knew it, and it frightened him. A king who cannot govern his own moods, he thought, will one day lose his kingdom.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "shake"
+       }
+      },
+      {
+       "say": "One morning he called together all the wise men of his court.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "stand"
+       }
+      },
+      {
+       "say": "I want a ring. A ring that, when I am sad, will make me happy, and when I am happy, will make me sad.",
+       "by": "king",
+       "to": "vizier",
+       "actors": [
+        "king",
+        "vizier"
+       ],
+       "emotion": {
+        "king": "determined",
+        "vizier": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The wise men looked at each other.",
+       "by": "narrator",
+       "actors": [
+        "vizier"
+       ],
+       "emotion": {
+        "vizier": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "vizier": "look"
+       }
+      },
+      {
+       "say": "They went away and searched the royal library, every scroll on philosophy, medicine, magic and the stars.",
+       "by": "narrator",
+       "actors": [
+        "vizier"
+       ],
+       "emotion": {
+        "vizier": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "vizier": "read"
+       }
+      },
+      {
+       "say": "They argued for days about what such a ring would be made of, and what spell could make it work.",
+       "by": "narrator",
+       "actors": [
+        "vizier"
+       ],
+       "emotion": {
+        "vizier": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "vizier": "shake"
+       }
+      },
+      {
+       "say": "One suggested a ring set with a magic stone from India. Another proposed a ring that played music. A third wanted to consult the stars for a lucky day.",
+       "by": "narrator",
+       "actors": [
+        "vizier"
+       ],
+       "emotion": {
+        "vizier": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "vizier": "raise"
+       }
+      },
+      {
+       "say": "None of them could explain how any ring could do two opposite things to the same man.",
+       "by": "narrator",
+       "actors": [
+        "vizier"
+       ],
+       "emotion": {
+        "vizier": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "vizier": "look"
+       }
+      },
+      {
+       "say": "Majesty, forgive us. No such ring exists in any book. We cannot make it.",
+       "by": "vizier",
+       "to": "king",
+       "actors": [
+        "vizier",
+        "king"
+       ],
+       "emotion": {
+        "vizier": "shame",
+        "king": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "vizier": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "The king flew into a rage, and the wise men fled.",
+       "by": "narrator",
+       "actors": [
+        "king",
+        "vizier"
+       ],
+       "emotion": {
+        "king": "rage",
+        "vizier": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "scream"
+       },
+       "exit": [
+        "vizier:run"
+       ]
+      },
+      {
+       "say": "That evening, as the king sat alone in his hall, an old dervish who swept the palace courtyard shuffled in.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "sufi": "walk:560"
+       }
+      },
+      {
+       "say": "Majesty, I heard what you asked for. I think I can help.",
+       "by": "sufi",
+       "to": "king",
+       "actors": [
+        "sufi",
+        "king"
+       ],
+       "emotion": {
+        "sufi": "serene",
+        "king": "rage"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "The king laughed. His scholars had failed; what could a sweeper know?",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "laugh"
+       }
+      },
+      {
+       "say": "The old man only smiled, as if he had expected exactly that.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       }
+      },
+      {
+       "say": "He held up a plain iron ring, with something written on the inside of the band.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "hold:ring"
+       },
+       "enter": [
+        "ring"
+       ]
+      },
+      {
+       "say": "The old man pressed it into the king's hand and closed his fingers over it.",
+       "by": "narrator",
+       "to": "king",
+       "actors": [
+        "sufi",
+        "king"
+       ],
+       "emotion": {
+        "sufi": "serene",
+        "king": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "give:ring"
+       }
+      },
+      {
+       "say": "Do not read the words now. Wear the ring, and read them only when you are in the deepest trouble of your life, when everything is lost.",
+       "by": "sufi",
+       "to": "king",
+       "actors": [
+        "sufi",
+        "king"
+       ],
+       "emotion": {
+        "sufi": "calm",
+        "king": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Then he bowed, and went back to his sweeping, and the king put the ring on his finger and forgot about it.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Everything Lost",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "field",
+     "sky": "storm",
+     "fx": [
+      "rain",
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "king",
+       "x": 700.0
+      },
+      {
+       "who": "general",
+       "x": 1600.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "horse",
+       "x": 560.0,
+       "s": 1.3
+      },
+      {
+       "art": "rock",
+       "x": 1200.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "A few years later, a neighbouring kingdom invaded.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "Their army was larger and faster, and its general was the most feared soldier of his time.",
+       "by": "narrator",
+       "actors": [
+        "general"
+       ],
+       "emotion": {
+        "general": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "general": "point"
+       }
+      },
+      {
+       "say": "The king rode out at the head of his army to meet them.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "ride:horse"
+       }
+      },
+      {
+       "say": "The battle was a catastrophe. His lines broke, his generals fell, his soldiers ran.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "cower"
+       }
+      },
+      {
+       "say": "The enemy cavalry swept round both flanks at once, and the royal standard went down in the mud.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "The enemy general rode through the wreckage, shouting for the king to be found, alive or dead.",
+       "by": "narrator",
+       "actors": [
+        "general"
+       ],
+       "emotion": {
+        "general": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "general": "raise"
+       }
+      },
+      {
+       "say": "By evening the enemy held the field, and their riders were hunting for the king.",
+       "by": "narrator",
+       "actors": [
+        "general"
+       ],
+       "emotion": {
+        "general": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "general": "point"
+       }
+      },
+      {
+       "say": "He fled alone on his horse into the mountains, with the enemy riders close behind.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "despair"
+       },
+       "intensity": 3,
+       "move": {
+        "horse": "run:-170"
+       }
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "king",
+       "x": -170.0
+      },
+      {
+       "who": "general",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "horse",
+       "x": -170.0,
+       "s": 1.3
+      },
+      {
+       "art": "rock",
+       "x": 1100.0,
+       "s": 1.0
+      },
+      {
+       "art": "rock",
+       "x": 1500.0,
+       "s": 0.8
+      }
+     ],
+     "lines": [
+      {
+       "say": "He rode until his horse could go no further.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "fear"
+       },
+       "intensity": 3,
+       "move": {
+        "horse": "run:800"
+       }
+      },
+      {
+       "say": "At the edge of a cliff the exhausted animal stumbled, and the king fell from the saddle onto the rocks.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "fall"
+       }
+      },
+      {
+       "say": "Behind him he could hear the hoofbeats of the enemy riders coming up the path.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "His kingdom was gone, his army was gone, and in a few minutes his life would be gone too.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "weep"
+       }
+      },
+      {
+       "say": "He had never felt so alone.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "kneel"
+       }
+      },
+      {
+       "say": "He thought of his palace, his treasury, his crown, all of it already in enemy hands.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "weep"
+       },
+       "offscreen": [
+        "crown"
+       ]
+      },
+      {
+       "say": "He thought of his people, and what the invaders would do to them, and how they would curse his name.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "And then, kneeling on the cold stone, he felt the iron ring on his finger, and remembered the old dervish.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "He pulled it off, and by the light of the moon he read the words engraved inside it.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "read"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "This too shall pass.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "hope"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      },
+      {
+       "say": "He read them again. This too shall pass.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "Something in his chest loosened. The terror did not vanish, but it stopped being the whole world.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "sit"
+       }
+      },
+      {
+       "say": "He had been treating this night as the end of everything. The ring said: it is only a night, and nights end.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "He breathed. He listened. And for the first time since the battle, he began to think clearly.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "nod"
+       }
+      },
+      {
+       "say": "The hoofbeats came closer, and then, at a fork in the path, they turned the other way.",
+       "by": "narrator",
+       "actors": [
+        "general"
+       ],
+       "emotion": {
+        "general": "curious"
+       },
+       "intensity": 2,
+       "enter": [
+        "general:walk"
+       ],
+       "move": {
+        "general": "walk:400"
+       }
+      },
+      {
+       "say": "Slowly they faded into the night.",
+       "by": "narrator",
+       "actors": [
+        "general"
+       ],
+       "emotion": {
+        "general": "angry"
+       },
+       "intensity": 2,
+       "move": {
+        "general": "walk:-170"
+       }
+      },
+      {
+       "say": "The king sat there until dawn, alive, with nothing, and strangely at peace.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "meditate"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Victory Feast",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "king",
+       "x": 700.0
+      },
+      {
+       "who": "sufi",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1450.0,
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 250.0,
+       "s": 0.9
+      },
+      {
+       "art": "house",
+       "x": 1750.0,
+       "s": 0.85
+      },
+      {
+       "art": "horse",
+       "x": 560.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the weeks that followed, the king gathered the scattered remnants of his army.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "ride:horse"
+       }
+      },
+      {
+       "say": "He found allies, he rebuilt his forces, and in a single bold campaign he drove the invaders out.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "raise"
+       }
+      },
+      {
+       "say": "He rode back into his capital in triumph, and the whole city poured into the streets.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "king"
+       ],
+       "emotion": {
+        "crowd": "joy",
+        "king": "pride"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "dance"
+       },
+       "move": {
+        "horse": "walk:950"
+       }
+      },
+      {
+       "say": "There was music on every corner, flowers thrown from every window, and the people chanted his name.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "raise"
+       },
+       "offscreen": [
+        "crowd1"
+       ]
+      },
+      {
+       "say": "Only a few months earlier he had knelt on a cliff with nothing. Now the same people who had cursed him were weeping with joy at the sight of him.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "wave"
+       }
+      },
+      {
+       "say": "The king's heart swelled until he could hardly breathe. Victory! Glory! Surely no king had ever been so great.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "pride"
+       },
+       "intensity": 3,
+       "action": {
+        "king": "laugh"
+       }
+      },
+      {
+       "say": "He began to dream of conquering the neighbouring kingdom in return, and the next one, and the one after that.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "wave"
+       }
+      },
+      {
+       "say": "He was already planning the statues and the songs, and who would be punished for doubting him.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "raise"
+       }
+      },
+      {
+       "say": "Then, in the crowd, he saw a familiar face: the old dervish, standing quietly by the road.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "sufi": "walk:560"
+       }
+      },
+      {
+       "say": "Majesty, look at the ring again.",
+       "by": "sufi",
+       "to": "king",
+       "actors": [
+        "sufi",
+        "king"
+       ],
+       "emotion": {
+        "sufi": "serene",
+        "king": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "point"
+       },
+       "delivery": "soft",
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "Why? I am not in trouble now. I am the happiest man in the world.",
+       "by": "king",
+       "to": "sufi",
+       "actors": [
+        "king",
+        "sufi"
+       ],
+       "emotion": {
+        "king": "amused",
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "laugh"
+       }
+      },
+      {
+       "say": "The words are not only for sorrow. Read them now.",
+       "by": "sufi",
+       "to": "king",
+       "actors": [
+        "sufi",
+        "king"
+       ],
+       "emotion": {
+        "sufi": "serene",
+        "king": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The king took off the ring, and read the words again, in the bright sunshine, with the crowd roaring around him.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "read"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "This too shall pass.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "curious"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      },
+      {
+       "say": "The noise of the crowd seemed to fall away.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "look"
+       }
+      },
+      {
+       "say": "He saw that this triumph would end just as surely as the defeat had ended; the cheering would stop, the flowers would wilt, and the crowd would go home.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "bow"
+       }
+      },
+      {
+       "say": "His pride grew quiet. He did not stop rejoicing, but the rejoicing no longer carried him off.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "nod"
+       }
+      },
+      {
+       "say": "He climbed down from his horse, and embraced the old sweeper in front of the whole city.",
+       "by": "narrator",
+       "actors": [
+        "king",
+        "sufi"
+       ],
+       "emotion": {
+        "king": "love",
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "drop:horse"
+       }
+      },
+      {
+       "say": "The ring had done exactly what he asked. It made him happy in sorrow, and sad, or at least sober, in joy.",
+       "by": "narrator",
+       "actors": [
+        "king",
+        "sufi"
+       ],
+       "emotion": {
+        "king": "love",
+        "sufi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "embrace"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Four Words",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "sufi",
+       "x": 820.0
+      },
+      {
+       "who": "king",
+       "x": 1100.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 450.0,
+       "y": 860.0,
+       "s": 0.9
+      },
+      {
+       "art": "lamp",
+       "x": 960.0,
+       "y": 860.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "The story is told in many versions. Some say the ring belonged to King Solomon, others to a Persian shah or a Turkish sultan.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "Abraham Lincoln told it in a speech in 1859 and said it was a sentence for every situation.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "raise"
+       }
+      },
+      {
+       "say": "Osho loved the story, and he liked to point out that the words are the simplest teaching in the world, and the hardest to remember at the right moment.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "laugh"
+       }
+      },
+      {
+       "say": "Notice that the dervish does not give the king anything new. Every king knows, in theory, that nothing lasts.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "look"
+       }
+      },
+      {
+       "say": "What the ring does is bring that knowledge to the exact moment it is needed: at the edge of the cliff, and in the middle of the parade.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "point"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "In sorrow, it says: hold on, this is not forever. In joy, it says: enjoy it, but do not build your house on it.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       }
+      },
+      {
+       "say": "It is not pessimism. A pessimist says good things will not last. The ring says nothing lasts, good or bad, and that is a kind of freedom.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "listen"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "If the pain will pass, you do not have to drown in it. If the pleasure will pass, you do not have to cling to it.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "reach"
+       }
+      },
+      {
+       "say": "And between the passing things, there is something that does not pass: the one who watches them come and go.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "meditate"
+       }
+      },
+      {
+       "say": "The king on the cliff and the king in the parade were the same man. Only the weather had changed.",
+       "by": "narrator",
+       "actors": [
+        "king"
+       ],
+       "emotion": {
+        "king": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "king": "nod"
+       }
+      },
+      {
+       "say": "Notice too who gives the king his ring. Not the vizier with his library, but a sweeper whom nobody noticed.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "look"
+       },
+       "offscreen": [
+        "ring",
+        "vizier"
+       ]
+      },
+      {
+       "say": "In Sufi stories the wisest person in the palace is almost never the one wearing the finest clothes.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "laugh"
+       }
+      },
+      {
+       "say": "The scholars tried to build a magic object. The dervish understood that the magic was not in the ring at all, but in the reminder.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ayaz and the Locked Room",
+   "ref": "Rumi, Masnavi, book 5",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "mahmud",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "ayaz",
+       "x": 1000.0,
+       "flip": true
+      },
+      {
+       "who": "courtier",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 1500.0,
+       "y": 860.0,
+       "s": 0.9
+      },
+      {
+       "art": "table",
+       "x": 400.0,
+       "y": 866.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The Sufi poet Rumi tells a story about Sultan Mahmud of Ghazni and his servant Ayaz.",
+       "by": "narrator",
+       "actors": [
+        "mahmud"
+       ],
+       "emotion": {
+        "mahmud": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "mahmud": "look"
+       }
+      },
+      {
+       "say": "Ayaz had once been a slave. Mahmud had raised him, step by step, until he was the sultan's treasurer and closest friend.",
+       "by": "narrator",
+       "actors": [
+        "ayaz"
+       ],
+       "emotion": {
+        "ayaz": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "bow"
+       }
+      },
+      {
+       "say": "The sultan trusted him more than any prince or general at his court.",
+       "by": "narrator",
+       "actors": [
+        "mahmud"
+       ],
+       "emotion": {
+        "mahmud": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "mahmud": "nod"
+       }
+      },
+      {
+       "say": "Once, the story says, Mahmud tested his nobles by ordering each of them to smash a priceless pearl, and every one of them refused, afraid of the loss.",
+       "by": "narrator",
+       "actors": [
+        "mahmud"
+       ],
+       "emotion": {
+        "mahmud": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "mahmud": "laugh"
+       }
+      },
+      {
+       "say": "Only Ayaz smashed it without hesitation. The sultan's word, he said, was worth more to him than any pearl.",
+       "by": "narrator",
+       "actors": [
+        "ayaz"
+       ],
+       "emotion": {
+        "ayaz": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "bow"
+       }
+      },
+      {
+       "say": "Naturally, the nobles hated him for it.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "cunning"
+       },
+       "intensity": 2,
+       "move": {
+        "courtier": "walk:350"
+       }
+      },
+      {
+       "say": "They noticed that every day Ayaz went alone to a small room in the palace, unlocked it with a key he kept on a cord, and stayed there for a while.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "courtier": "look"
+       }
+      },
+      {
+       "say": "Majesty, the treasurer has a secret room. He goes there every day and locks the door. What can he be hiding, if not your gold?",
+       "by": "courtier",
+       "to": "mahmud",
+       "actors": [
+        "courtier",
+        "mahmud"
+       ],
+       "emotion": {
+        "courtier": "cunning",
+        "mahmud": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "courtier": "point"
+       },
+       "delivery": "whisper"
+      },
+      {
+       "say": "The sultan knew Ayaz, and did not believe it. But he let the nobles have their way.",
+       "by": "narrator",
+       "actors": [
+        "mahmud"
+       ],
+       "emotion": {
+        "mahmud": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "mahmud": "look"
+       }
+      },
+      {
+       "say": "Go tonight and break into the room. Whatever you find in it is yours to keep.",
+       "by": "mahmud",
+       "to": "courtier",
+       "actors": [
+        "mahmud",
+        "courtier"
+       ],
+       "emotion": {
+        "mahmud": "calm",
+        "courtier": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "mahmud": "point"
+       },
+       "delivery": "slow"
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "courtier",
+       "x": -170.0
+      },
+      {
+       "who": "ayaz",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "sandals",
+       "x": 960.0,
+       "y": 862.0,
+       "s": 1.6
+      },
+      {
+       "art": "robe",
+       "x": 1250.0,
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "lamp",
+       "x": 700.0,
+       "y": 860.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "At midnight the courtiers broke open the door, with torches and empty sacks, ready to carry off a fortune.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "cunning"
+       },
+       "intensity": 2,
+       "move": {
+        "courtier": "walk:800"
+       }
+      },
+      {
+       "say": "They searched the floor and the walls. They dug up the boards, looking for buried chests.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "courtier": "look"
+       }
+      },
+      {
+       "say": "All they found was a pair of old worn sandals and a shabby sheepskin coat, hanging on a peg.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "courtier": "look"
+       }
+      },
+      {
+       "say": "They had nothing to show the sultan but a broken door and a ruined floor.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "courtier": "cower"
+       },
+       "offscreen": [
+        "mahmud"
+       ]
+      },
+      {
+       "say": "They were sure he must have buried the treasure somewhere else; envy always finds what it is looking for, even when it is not there.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "courtier": "look"
+       }
+      },
+      {
+       "say": "In the morning Mahmud sent for Ayaz and asked him, in front of everyone, what the sandals and the coat meant.",
+       "by": "narrator",
+       "actors": [
+        "ayaz"
+       ],
+       "emotion": {
+        "ayaz": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "ayaz": "walk:1350"
+       },
+       "offscreen": [
+        "mahmud"
+       ]
+      },
+      {
+       "say": "These are what I wore when I was a slave, before the sultan's kindness lifted me up.",
+       "by": "ayaz",
+       "to": "courtier",
+       "actors": [
+        "ayaz",
+        "courtier"
+       ],
+       "emotion": {
+        "ayaz": "serene",
+        "courtier": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "point"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Every day I come here and look at them, so that I never forget who I was, and never mistake the sultan's gifts for myself.",
+       "by": "ayaz",
+       "to": "courtier",
+       "actors": [
+        "ayaz",
+        "courtier"
+       ],
+       "emotion": {
+        "ayaz": "calm",
+        "courtier": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The nobles slunk away in silence.",
+       "by": "narrator",
+       "actors": [
+        "courtier"
+       ],
+       "emotion": {
+        "courtier": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "courtier": "bow"
+       }
+      },
+      {
+       "say": "Ayaz had carved his own ring: a pair of sandals that told him every morning, this too shall pass.",
+       "by": "narrator",
+       "actors": [
+        "ayaz"
+       ],
+       "emotion": {
+        "ayaz": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "hold:sandals"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "Riches could come and go; the title of treasurer could be taken away tomorrow. The man who had worn the sandals would still be there.",
+       "by": "narrator",
+       "actors": [
+        "ayaz"
+       ],
+       "emotion": {
+        "ayaz": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "look"
+       }
+      },
+      {
+       "say": "Rumi says the sandals are what each of us came into the world with: nothing. Whatever we have gained since is a gift, and gifts can be taken back.",
+       "by": "narrator",
+       "actors": [
+        "ayaz"
+       ],
+       "emotion": {
+        "ayaz": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "nod"
+       }
+      },
+      {
+       "say": "Remembering that does not make us poor. It makes us free, because what we never confuse with ourselves, we can lose without losing ourselves.",
+       "by": "narrator",
+       "actors": [
+        "ayaz"
+       ],
+       "emotion": {
+        "ayaz": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ayaz": "look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Broken Cup",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "ikkyu",
+       "x": 700.0
+      },
+      {
+       "who": "teacher",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 1300.0,
+       "y": 866.0,
+       "s": 1.1
+      },
+      {
+       "art": "cup",
+       "x": 1300.0,
+       "y": 820.0,
+       "s": 0.7
+      },
+      {
+       "art": "shards",
+       "x": 1020.0,
+       "y": 872.0,
+       "s": 0.8
+      },
+      {
+       "art": "bamboo",
+       "x": 1750.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "In Japan they tell a story about the Zen master Ikkyu, when he was still a little boy, a novice in a temple in Kyoto.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "curious"
+       },
+       "intensity": 2,
+       "move": {
+        "ikkyu": "walk:900"
+       }
+      },
+      {
+       "say": "His teacher owned a precious tea bowl, centuries old, which he treasured above everything else in his small room.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "look"
+       }
+      },
+      {
+       "say": "It had been made by a famous potter, its glaze was the colour of a winter sky, and the old monk drank from it only on special days.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "listen"
+       },
+       "offscreen": [
+        "cup"
+       ]
+      },
+      {
+       "say": "One day, while he was cleaning, Ikkyu picked up the bowl to admire it.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "hold:cup"
+       }
+      },
+      {
+       "say": "It slipped from his fingers and smashed into pieces on the floor.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "ikkyu": "drop:cup"
+       }
+      },
+      {
+       "say": "He stared at the fragments, horrified. His teacher loved that bowl.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "fear"
+       },
+       "intensity": 3,
+       "enter": [
+        "shards"
+       ],
+       "exit": [
+        "cup:vanish"
+       ]
+      },
+      {
+       "say": "Then he heard footsteps. His teacher was coming.",
+       "by": "narrator",
+       "actors": [
+        "teacher"
+       ],
+       "emotion": {
+        "teacher": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "teacher": "walk:1350"
+       }
+      },
+      {
+       "say": "Quickly the boy gathered up the pieces and hid them behind his back.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "look"
+       }
+      },
+      {
+       "say": "His heart was pounding. He knew he would be scolded, perhaps punished. But he was a clever boy, and he had an idea.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "look"
+       }
+      },
+      {
+       "say": "Master, may I ask you something? Why do people have to die?",
+       "by": "ikkyu",
+       "to": "teacher",
+       "actors": [
+        "ikkyu",
+        "teacher"
+       ],
+       "emotion": {
+        "ikkyu": "curious",
+        "teacher": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "It is natural. Everything has its time to live and its time to die. Nothing lasts forever.",
+       "by": "teacher",
+       "to": "ikkyu",
+       "actors": [
+        "teacher",
+        "ikkyu"
+       ],
+       "emotion": {
+        "teacher": "calm",
+        "ikkyu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "teacher": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Then, master, it was time for your cup to die.",
+       "by": "ikkyu",
+       "to": "teacher",
+       "actors": [
+        "ikkyu",
+        "teacher"
+       ],
+       "emotion": {
+        "ikkyu": "amused",
+        "teacher": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "reach"
+       }
+      },
+      {
+       "say": "And he showed him the broken pieces.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "point"
+       },
+       "offscreen": [
+        "cup"
+       ]
+      },
+      {
+       "say": "For a moment the old man stared at the remains of his treasure.",
+       "by": "narrator",
+       "actors": [
+        "teacher"
+       ],
+       "emotion": {
+        "teacher": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "teacher": "look"
+       },
+       "offscreen": [
+        "sufi"
+       ]
+      },
+      {
+       "say": "And then he laughed, because the boy had caught him with his own teaching.",
+       "by": "narrator",
+       "actors": [
+        "teacher"
+       ],
+       "emotion": {
+        "teacher": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "teacher": "laugh"
+       }
+      },
+      {
+       "say": "He had been teaching impermanence for years. Now he had to practise it, on the cup he loved most.",
+       "by": "narrator",
+       "actors": [
+        "teacher",
+        "ikkyu"
+       ],
+       "emotion": {
+        "teacher": "love",
+        "ikkyu": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "teacher": "bless"
+       }
+      },
+      {
+       "say": "Ikkyu grew up to be one of the great masters of Japan, famous for poems, paradoxes and outrageous behaviour.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "laugh"
+       }
+      },
+      {
+       "say": "But Japanese children still learn this story first: the cup, the question, and the boy who used the master's own answer to save his skin.",
+       "by": "narrator",
+       "actors": [
+        "teacher"
+       ],
+       "emotion": {
+        "teacher": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "teacher": "nod"
+       },
+       "offscreen": [
+        "cup"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "It Will Pass, and So Will This",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "sufi",
+       "x": 820.0
+      },
+      {
+       "who": "ikkyu",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lotus",
+       "x": 500.0
+      },
+      {
+       "art": "bamboo",
+       "x": 1650.0
+      },
+      {
+       "art": "lamp",
+       "x": 1000.0,
+       "y": 860.0,
+       "s": 0.6
+      },
+      {
+       "art": "cup",
+       "x": 1300.0,
+       "y": 860.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "A ring, a pair of sandals, a broken cup: three small objects, carrying one large truth.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "look"
+       },
+       "offscreen": [
+        "ring",
+        "cup"
+       ]
+      },
+      {
+       "say": "Everything that arises passes away. The Buddha called it anicca, impermanence, and said that seeing it clearly is the beginning of freedom.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       }
+      },
+      {
+       "say": "We usually fight it. We want the good days to stay forever, and we feel the bad days will never end.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "point"
+       }
+      },
+      {
+       "say": "Both are illusions, and both cost us dearly: we cannot enjoy the good for fear of losing it, and we cannot bear the bad because we think it is permanent.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "shake"
+       }
+      },
+      {
+       "say": "Try carrying the four words for a week. When you are stuck in traffic, say them. When you are praised, say them.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "look"
+       }
+      },
+      {
+       "say": "When you are ill, when you are in love, when you are bored, when you are afraid.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "laugh"
+       }
+      },
+      {
+       "say": "Say them over a broken cup, and over a new job. Say them at a funeral, and at a wedding.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       }
+      },
+      {
+       "say": "They do not make the cup less broken or the wedding less happy. They make you a little less broken, and a little more awake.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "look"
+       }
+      },
+      {
+       "say": "Notice what happens. Not resignation, not indifference, but a strange steadiness, as if part of you is standing on a riverbank, watching the water go by.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       }
+      },
+      {
+       "say": "The river is your life: the rapids and the still pools, the floods and the droughts.",
+       "by": "narrator",
+       "actors": [
+        "ikkyu"
+       ],
+       "emotion": {
+        "ikkyu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "ikkyu": "look"
+       }
+      },
+      {
+       "say": "The one on the bank is you too, the part that was there for every one of them and is still here now.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "nod"
+       }
+      },
+      {
+       "say": "The Sufis say: find that one, and you have found the only ring you will ever need.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "reach"
+       },
+       "offscreen": [
+        "ring"
+       ]
+      },
+      {
+       "say": "And the joke at the heart of the story, which Osho loved, is that the teaching applies to itself.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "laugh"
+       }
+      },
+      {
+       "say": "Even this understanding will pass, and you will forget it, and some cliff or some parade will remind you again.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "raise"
+       }
+      },
+      {
+       "say": "That is all right. That too shall pass.",
+       "by": "narrator",
+       "actors": [
+        "sufi",
+        "ikkyu"
+       ],
+       "emotion": {
+        "sufi": "serene",
+        "ikkyu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "sufi": "meditate"
+       }
+      },
+      {
+       "say": "This too shall pass.",
+       "by": "narrator",
+       "actors": [
+        "sufi"
+       ],
+       "emotion": {
+        "sufi": "serene"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3301 @@
+{
+ "format": "zen/1",
+ "id": "bodhidharma-and-the-emperor",
+ "title": "Bodhidharma and the Emperor",
+ "channel": "osho",
+ "order": 9,
+ "logline": "A fierce-eyed monk from India sails to China, tells the most pious emperor of his age that all his good works earned no merit at all, crosses the great river on a single reed, sits nine years facing a cave wall, and teaches a desperate scholar to bring him his mind. The story of the man who carried Zen to China, and left behind one sandal.",
+ "style": "philosophical ink and paper animation",
+ "characters": {
+  "bodhi": {
+   "name": "Bodhidharma",
+   "art": "monk",
+   "role": "The monk who brought Zen to China",
+   "description": "A Buddhist monk from South India, remembered as a prince of Kanchipuram, who reached China around the year 520 and became the first patriarch of Chan, later called Zen.",
+   "look": "Patched red cloth over one shoulder, thick black beard, bushy brows, fierce round unblinking eyes, bare feet.",
+   "personality": "Blunt, fearless, silent for long stretches and then shockingly direct; underneath, immense tenderness.",
+   "acting": "Stares without blinking, sits like a mountain, walks out mid-conversation, answers in four words.",
+   "aliases": [
+    "the monk",
+    "the blue-eyed barbarian",
+    "Damo",
+    "Daruma",
+    "the monk from the West"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_george",
+   "speed": 0.88,
+   "archetype": "master",
+   "teaching": "That the truth cannot be bought, read or explained, only seen."
+  },
+  "prajna": {
+   "name": "Prajnatara",
+   "art": "master",
+   "role": "Bodhidharma's teacher in India",
+   "description": "The old master who, the legends say, taught the young prince and sent him east to China.",
+   "look": "Saffron cloth, white beard, a soft glow about him.",
+   "personality": "Gentle, far-seeing, playful.",
+   "acting": "Sits under a tree, smiles, points the way east.",
+   "aliases": [
+    "his teacher",
+    "the old teacher"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_daniel",
+   "speed": 0.88,
+   "archetype": "master",
+   "teaching": "That a teaching must travel to stay alive."
+  },
+  "wu": {
+   "name": "Emperor Wu",
+   "art": "king",
+   "role": "The pious emperor who asks about merit",
+   "description": "Xiao Yan, Emperor Wu of the Liang dynasty, who ruled southern China for nearly fifty years, built hundreds of temples and was called the Bodhisattva Emperor.",
+   "look": "Gold crown, red imperial gown, heavy jewelled belt.",
+   "personality": "Devout, proud of his devotion, used to praise, hungry for reassurance.",
+   "acting": "Sweeps an arm over his temples, leans forward eagerly, stiffens when contradicted.",
+   "aliases": [
+    "the emperor",
+    "Emperor Wu of Liang",
+    "his majesty",
+    "the Son of Heaven"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_fenrir",
+   "speed": 0.92,
+   "archetype": "king",
+   "teaching": "That goodness done for a reward is a kind of trade."
+  },
+  "zhi": {
+   "name": "Master Zhi",
+   "art": "elder",
+   "role": "The emperor's own spiritual adviser",
+   "description": "Baozhi, an eccentric wonder-working monk at the Liang court whom the emperor trusted.",
+   "look": "Long grey beard, patched brown cloth, a staff with a little pair of scissors hanging from it.",
+   "personality": "Wry, knowing, unafraid of the emperor.",
+   "acting": "Shakes his head slowly, chuckles, taps his staff.",
+   "aliases": [
+    "Baozhi",
+    "the court master",
+    "the adviser"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_lewis",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "That we often recognise a treasure only after it has gone."
+  },
+  "huike": {
+   "name": "Huike",
+   "art": "seeker",
+   "role": "The scholar who stands in the snow",
+   "description": "Shenguang, a forty-year-old scholar of the Chinese classics and the Buddhist sutras, later renamed Huike, the second patriarch of Zen.",
+   "look": "Teal scholar's gown, topknot, tired anxious eyes.",
+   "personality": "Brilliant, tormented, stubborn, sincere.",
+   "acting": "Paces, kneels in the snow, clutches his chest, finally laughs.",
+   "aliases": [
+    "Shenguang",
+    "the scholar",
+    "the seeker"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_liam",
+   "speed": 0.97,
+   "archetype": "seeker",
+   "teaching": "That the restless mind cannot be found when you look for it."
+  },
+  "daofu": {
+   "name": "Daofu",
+   "art": "man",
+   "role": "A clever disciple",
+   "description": "Daofu, a learned monk among the disciples.",
+   "look": "Blue gown, short dark hair.",
+   "personality": "Quick, articulate, a little pleased with himself.",
+   "acting": "Steps forward first, gestures while he talks.",
+   "aliases": [
+    "the first disciple"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "skeptic",
+   "teaching": "That words about the truth are only its skin."
+  },
+  "zongchi": {
+   "name": "Zongchi",
+   "art": "nun",
+   "role": "A nun among Bodhidharma's disciples",
+   "description": "Zongchi, said to have been a princess who became a nun, one of the four disciples who answered Bodhidharma's last question.",
+   "look": "Grey habit and hood, calm face.",
+   "personality": "Clear, devoted, poetic.",
+   "acting": "Bows, speaks softly, folds her hands.",
+   "aliases": [
+    "the nun",
+    "the princess"
+   ],
+   "default_emotion": "calm",
+   "voice": "af_nicole",
+   "speed": 0.95,
+   "archetype": "seeker",
+   "teaching": "That even a glimpse of the truth is not the whole of it."
+  },
+  "daoyu": {
+   "name": "Daoyu",
+   "art": "householder",
+   "role": "A quiet disciple",
+   "description": "Daoyu, a disciple of few words.",
+   "look": "Plain householder's tunic.",
+   "personality": "Earnest, plain-spoken.",
+   "acting": "Stands still, speaks in short sentences.",
+   "aliases": [
+    "the third disciple"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_echo",
+   "speed": 0.95,
+   "archetype": "seeker",
+   "teaching": "That emptiness is still an idea when you talk about it."
+  },
+  "songyun": {
+   "name": "Song Yun",
+   "art": "farmer",
+   "role": "The envoy who meets Bodhidharma in the mountains",
+   "description": "Song Yun, an envoy of the Northern Wei court who travelled to India and back in the 520s.",
+   "look": "Green travelling tunic, wide straw hat, a pack on his back.",
+   "personality": "Observant, polite, astonished.",
+   "acting": "Shades his eyes, bows, hurries home, points.",
+   "aliases": [
+    "the envoy",
+    "the ambassador",
+    "the traveller"
+   ],
+   "default_emotion": "awe",
+   "voice": "am_eric",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "That some departures cannot be held in a tomb."
+  },
+  "shade": {
+   "name": "Shadow",
+   "art": "shadow",
+   "role": "The shadow left on the cave wall",
+   "description": "The dark outline that, the Shaolin monks say, Bodhidharma's nine years of sitting burned into the rock.",
+   "look": "A soft dark silhouette.",
+   "personality": "Still.",
+   "acting": "Fades into the rock.",
+   "aliases": [
+    "his shadow",
+    "the shadow on the rock"
+   ],
+   "default_emotion": "calm",
+   "archetype": "other",
+   "teaching": "That stillness leaves a mark."
+  },
+  "crowd1": {
+   "name": "Monk",
+   "art": "servant",
+   "role": "A monk of the Shaolin temple",
+   "description": "One of the monks of the Shaolin temple on Mount Song, or a courtier at the Liang palace.",
+   "look": "Plain linen gown, head cloth.",
+   "personality": "Curious, whispering.",
+   "acting": "Peeks into the cave, bows, points.",
+   "aliases": [
+    "the monks",
+    "the Shaolin monks",
+    "the courtiers",
+    "the people"
+   ],
+   "default_emotion": "calm",
+   "archetype": "everyman",
+   "teaching": "How strange a true teacher looks from outside."
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Monk from the West",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "garden",
+     "sky": "dawn",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "prajna",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "bodhi",
+       "x": 1150.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 420.0,
+       "s": 1.1
+      },
+      {
+       "art": "lotus",
+       "x": 1000.0,
+       "y": 880.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "About fifteen hundred years ago, a monk walked out of India carrying almost nothing, and changed the spiritual life of half the world.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "His name was Bodhidharma. In China they would call him Damo, and in Japan, Daruma.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "bow"
+       }
+      },
+      {
+       "say": "The legends say he was born a prince, the third son of a king of Kanchipuram, in the far south of India.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       }
+      },
+      {
+       "say": "As a young man he left the palace and became the disciple of an old teacher named Prajnatara.",
+       "by": "narrator",
+       "actors": [
+        "prajna"
+       ],
+       "emotion": {
+        "prajna": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "prajna": "bless"
+       }
+      },
+      {
+       "say": "For many years he sat at his teacher's feet, until the old man said there was nothing left to give him.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "Go east, to China. They have many books about the Buddha there. They need someone who will show them what the books are pointing at.",
+       "by": "prajna",
+       "to": "bodhi",
+       "actors": [
+        "prajna",
+        "bodhi"
+       ],
+       "emotion": {
+        "prajna": "calm",
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "prajna": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "So, after his teacher died, Bodhidharma set out.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "bow"
+       }
+      },
+      {
+       "say": "Most of the stories say he went by sea, around the tip of India and across the ocean, a journey of three years.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:2090"
+       }
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "ripples"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "boat",
+       "x": 300.0,
+       "id": "b1",
+       "y": 880.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "He sailed with merchants along the coasts of Sri Lanka, Sumatra and Vietnam, through storms and long calms.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:1000",
+        "b1": "walk:1060"
+       }
+      },
+      {
+       "say": "He was no longer young, the stories say, with a thick black beard, bushy eyebrows and huge, unblinking eyes.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "The sailors remembered a monk who sat on deck for whole days without moving, as if the rolling sea did not concern him.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "Around the year 520 he landed at Guangzhou, on the south coast of China.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "determined"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:1700",
+        "b1": "walk:1760"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Emperor's Questions",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "wu",
+       "x": 700.0
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "n": 3
+      },
+      {
+       "who": "bodhi",
+       "x": -170.0
+      },
+      {
+       "who": "zhi",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "pagoda",
+       "x": 300.0,
+       "id": "p1",
+       "s": 0.8
+      },
+      {
+       "art": "table",
+       "x": 1250.0,
+       "y": 866.0,
+       "s": 1.0
+      },
+      {
+       "art": "scroll",
+       "x": 1250.0,
+       "y": 830.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "At that time, southern China was ruled by Emperor Wu of the Liang dynasty.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "raise"
+       }
+      },
+      {
+       "say": "No ruler in Chinese history had done more for Buddhism. He had built hundreds of temples and monasteries.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "look"
+       },
+       "enter": [
+        "p1"
+       ]
+      },
+      {
+       "say": "He paid scribes to copy the scriptures by the thousand, and he lectured on them himself, dressed as a monk.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "read"
+       },
+       "offscreen": [
+        "scroll"
+       ]
+      },
+      {
+       "say": "He gave up meat, he fed thousands of monks at his own expense, and he paid for thousands more to be ordained.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "nod"
+       }
+      },
+      {
+       "say": "People called him the Bodhisattva Emperor, and he rather liked the name.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "bow"
+       }
+      },
+      {
+       "say": "When news came that a great master from India had arrived in the south, the emperor invited him at once to his capital.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "look"
+       }
+      },
+      {
+       "say": "Bodhidharma walked in, barefoot and dusty, and stood in front of the throne.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:1150"
+       }
+      },
+      {
+       "say": "The emperor was delighted. Here at last was someone who could truly appreciate what he had done.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "raise"
+       }
+      },
+      {
+       "say": "I have built temples, copied the sutras, and ordained monks beyond counting. What merit have I earned?",
+       "by": "wu",
+       "to": "bodhi",
+       "actors": [
+        "wu",
+        "bodhi"
+       ],
+       "emotion": {
+        "wu": "pride",
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The whole court held its breath, waiting for the blessing.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "No merit at all.",
+       "by": "bodhi",
+       "to": "wu",
+       "actors": [
+        "bodhi",
+        "wu"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "wu": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "shake"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The emperor stared at him.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The courtiers looked at the floor. Nobody spoke to the Son of Heaven like that.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "wu"
+       ],
+       "emotion": {
+        "crowd": "shocked",
+        "wu": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       }
+      },
+      {
+       "say": "It was not meant as an insult. Good deeds done to collect a reward are not generosity; they are investments.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "The emperor had been keeping accounts with the Buddha, and Bodhidharma simply closed the account book.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       }
+      },
+      {
+       "say": "Wu tried again, more carefully. He was a scholar, and he knew the proper question to ask a master.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "stand"
+       }
+      },
+      {
+       "say": "Then what is the highest meaning of the holy truth?",
+       "by": "wu",
+       "to": "bodhi",
+       "actors": [
+        "wu",
+        "bodhi"
+       ],
+       "emotion": {
+        "wu": "curious",
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "reach"
+       }
+      },
+      {
+       "say": "Vast emptiness. Nothing holy.",
+       "by": "bodhi",
+       "to": "wu",
+       "actors": [
+        "bodhi",
+        "wu"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "wu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Now the emperor was angry. Nothing holy? He had given his whole life to holiness.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "shake"
+       }
+      },
+      {
+       "say": "But Bodhidharma meant that reality has no fences in it, no holy over here and unholy over there. The open sky does not divide itself.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "Who is this, standing in front of me?",
+       "by": "wu",
+       "to": "bodhi",
+       "actors": [
+        "wu",
+        "bodhi"
+       ],
+       "emotion": {
+        "wu": "contempt",
+        "bodhi": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "wu": "point"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "I don't know.",
+       "by": "bodhi",
+       "to": "wu",
+       "actors": [
+        "bodhi",
+        "wu"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "wu": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "shake"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Then he bowed to the emperor,",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "bow"
+       }
+      },
+      {
+       "say": "turned around, and walked out of the palace, and the emperor let him go.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "angry"
+       },
+       "intensity": 2,
+       "exit": [
+        "bodhi:walk"
+       ]
+      },
+      {
+       "say": "Later, the story says, Master Zhi, the emperor's own spiritual adviser, came to see him.",
+       "by": "narrator",
+       "actors": [
+        "zhi"
+       ],
+       "emotion": {
+        "zhi": "amused"
+       },
+       "intensity": 2,
+       "move": {
+        "zhi": "walk:1150"
+       }
+      },
+      {
+       "say": "Majesty, do you know who that man was?",
+       "by": "zhi",
+       "to": "wu",
+       "actors": [
+        "zhi",
+        "wu"
+       ],
+       "emotion": {
+        "zhi": "curious",
+        "wu": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "zhi": "look"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "I don't know.",
+       "by": "wu",
+       "to": "zhi",
+       "actors": [
+        "wu",
+        "zhi"
+       ],
+       "emotion": {
+        "wu": "weary",
+        "zhi": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "shake"
+       }
+      },
+      {
+       "say": "Without noticing, the emperor had given the very same answer as the monk. But in his mouth it meant something quite different.",
+       "by": "narrator",
+       "actors": [
+        "zhi"
+       ],
+       "emotion": {
+        "zhi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "zhi": "laugh"
+       }
+      },
+      {
+       "say": "That was a great bodhisattva, bringing the seal of the Buddha's own mind to China.",
+       "by": "zhi",
+       "to": "wu",
+       "actors": [
+        "zhi",
+        "wu"
+       ],
+       "emotion": {
+        "zhi": "serene",
+        "wu": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "zhi": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The emperor was stricken, and ordered his riders to go after the monk and bring him back.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "wu": "reach"
+       }
+      },
+      {
+       "say": "Do not send anyone, Majesty. Even if the whole country went after him, he would not come back.",
+       "by": "zhi",
+       "to": "wu",
+       "actors": [
+        "zhi",
+        "wu"
+       ],
+       "emotion": {
+        "zhi": "calm",
+        "wu": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "zhi": "shake"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "And he never did.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "sit"
+       }
+      },
+      {
+       "say": "Emperor Wu's own story did not end well. Four times he gave himself away to a monastery as a servant, and four times his ministers had to pay a fortune to buy him back.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "wu": "look"
+       }
+      },
+      {
+       "say": "In his old age a rebel general captured his capital, and the Bodhisattva Emperor died a prisoner in his own palace, hungry and alone.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "wu": "cower"
+       }
+      },
+      {
+       "say": "All the merit in the world had not given him what he was looking for. He had tried to buy peace, and peace is not for sale.",
+       "by": "narrator",
+       "actors": [
+        "wu"
+       ],
+       "emotion": {
+        "wu": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "wu": "weep"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Crossing the River",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "river",
+     "sky": "dusk",
+     "fx": [
+      "ripples",
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 300.0,
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "stalk",
+       "x": 700.0,
+       "id": "r1",
+       "y": 856.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "Bodhidharma walked north, toward the Yangtze, the great river that divides China in two.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:600"
+       }
+      },
+      {
+       "say": "There was no ferry in sight, and he had no money to pay for one.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "So, the legend says, he pulled a single reed from the bank,",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "hold:r1"
+       },
+       "enter": [
+        "r1"
+       ]
+      },
+      {
+       "say": "laid it on the water, and stepped onto it.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "drop:r1"
+       }
+      },
+      {
+       "say": "And he glided across the river, standing on the reed as calmly as if it were a road.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:1400",
+        "r1": "walk:1400"
+       }
+      },
+      {
+       "say": "People on the bank watched the little red figure grow smaller in the mist.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point"
+       }
+      },
+      {
+       "say": "He reached the far shore without getting his feet wet, and walked on into the north.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:2090",
+        "r1": "walk:2090"
+       }
+      },
+      {
+       "say": "Paintings of this moment hang in temples all over Asia: a bearded monk balanced on one stalk, his red cloak blowing in the wind.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "bow"
+       }
+      },
+      {
+       "say": "Nobody knows whether it happened. Some say the reed was only a nickname for a small reed raft.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "But the picture says what matters: here is a man who carries nothing, and needs almost nothing to cross.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "nod"
+       }
+      },
+      {
+       "say": "And notice what he does not do. He does not argue with the emperor, or try to win him over, or send letters from the road.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       },
+       "offscreen": [
+        "scroll",
+        "wu"
+       ]
+      },
+      {
+       "say": "He said what was true, and moved on, as light as the reed under his feet.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nine Years Facing the Wall",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": -170.0
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "plant",
+       "x": 200.0,
+       "id": "t1",
+       "y": 872.0,
+       "s": 1.0
+      },
+      {
+       "art": "plant",
+       "x": 1150.0,
+       "id": "t2",
+       "y": 872.0,
+       "s": 1.0
+      },
+      {
+       "art": "teapot",
+       "x": 300.0,
+       "id": "tp",
+       "y": 866.0,
+       "s": 0.8
+      },
+      {
+       "art": "cup",
+       "x": 390.0,
+       "id": "c1",
+       "y": 868.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "North of the river, in the kingdom of Wei, Bodhidharma climbed Mount Song, above the Shaolin temple.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:900"
+       },
+       "offscreen": [
+        "songyun"
+       ]
+      },
+      {
+       "say": "High on the mountain he found a small cave in the cliff.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "He sat down facing its bare rock wall, and for nine years, the story says, he hardly got up.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "The monks of Shaolin climbed up the path to look at him.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "They called him the wall-gazing Brahmin. Some brought him rice; most just whispered and went away.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point"
+       }
+      },
+      {
+       "say": "He gave no lectures. He wrote no books. He simply sat.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "What was he doing? Osho liked to say: nothing at all, and that was exactly the point.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "To the monks below, busy with their chanting and their studies, it looked like laziness, or madness.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       },
+       "offscreen": [
+        "crowd1"
+       ]
+      },
+      {
+       "say": "But sitting facing a wall is a very honest teacher. There is nothing to look at, nothing to read, and nowhere to escape to except your own mind.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "plant",
+       "x": 200.0,
+       "id": "t1",
+       "y": 872.0,
+       "s": 1.0
+      },
+      {
+       "art": "plant",
+       "x": 1150.0,
+       "id": "t2",
+       "y": 872.0,
+       "s": 1.0
+      },
+      {
+       "art": "teapot",
+       "x": 300.0,
+       "id": "tp",
+       "y": 866.0,
+       "s": 0.8
+      },
+      {
+       "art": "cup",
+       "x": 390.0,
+       "id": "c1",
+       "y": 868.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "The seasons turned. Once, the legend says, deep in the night, he nodded off in his meditation.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "sleep"
+       }
+      },
+      {
+       "say": "When he woke he was so furious with himself that he cut off his own eyelids, so that he could never fall asleep again.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "angry"
+       },
+       "intensity": 3,
+       "action": {
+        "bodhi": "shake"
+       }
+      },
+      {
+       "say": "He threw them to the ground, and where they fell, two green bushes sprang up: the very first tea plants.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       },
+       "enter": [
+        "t1",
+        "t2"
+       ]
+      },
+      {
+       "say": "And that, the monks say, is why Zen monks have drunk tea ever since, to stay awake and clear in meditation.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       },
+       "enter": [
+        "tp",
+        "c1"
+       ],
+       "offscreen": [
+        "crowd1"
+       ]
+      },
+      {
+       "say": "Another legend says he sat so long that his legs withered away.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "That is why the Japanese Daruma doll has no legs: a round red figure with fierce eyes that always rocks back upright when you push it over.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "laugh"
+       }
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "n": 3
+      },
+      {
+       "who": "shade",
+       "x": 620.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "plant",
+       "x": 200.0,
+       "id": "t1",
+       "y": 872.0,
+       "s": 1.0
+      },
+      {
+       "art": "plant",
+       "x": 1150.0,
+       "id": "t2",
+       "y": 872.0,
+       "s": 1.0
+      },
+      {
+       "art": "teapot",
+       "x": 300.0,
+       "id": "tp",
+       "y": 866.0,
+       "s": 0.8
+      },
+      {
+       "art": "cup",
+       "x": 390.0,
+       "id": "c1",
+       "y": 868.0,
+       "s": 0.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "At Shaolin today, the monks will show you a stone they say came from that cave.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       },
+       "offscreen": [
+        "crowd1"
+       ]
+      },
+      {
+       "say": "On it is the faint outline of a seated man: his shadow, burned into the rock by nine years of stillness.",
+       "by": "narrator",
+       "actors": [
+        "shade"
+       ],
+       "emotion": {
+        "shade": "calm"
+       },
+       "intensity": 2,
+       "enter": [
+        "shade:appear"
+       ]
+      },
+      {
+       "say": "Another story says he looked down at the monks of the temple, weak and sleepy from long hours of sitting, and taught them exercises to make their bodies strong.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "stand"
+       },
+       "offscreen": [
+        "crowd1"
+       ]
+      },
+      {
+       "say": "From those exercises, it is said, grew the famous Shaolin fighting arts.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "strike"
+       }
+      },
+      {
+       "say": "Historians doubt every word of it. But nobody doubts what the stories are saying: this was a man of tremendous, unbreakable presence.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "sit"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bring Me Your Mind",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "huike",
+       "x": -170.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "One winter, a scholar named Shenguang climbed the mountain to the cave.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "worried"
+       },
+       "intensity": 2,
+       "move": {
+        "huike": "walk:1450"
+       }
+      },
+      {
+       "say": "He was about forty years old and had read everything: the Chinese classics, the Taoist masters, the Buddhist sutras.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "look"
+       }
+      },
+      {
+       "say": "None of it had given him a single quiet day.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "huike": "shake"
+       }
+      },
+      {
+       "say": "Master, please. Teach me.",
+       "by": "huike",
+       "to": "bodhi",
+       "actors": [
+        "huike",
+        "bodhi"
+       ],
+       "emotion": {
+        "huike": "hope",
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Bodhidharma did not even turn his head.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "So Shenguang knelt down outside the cave, and waited.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "kneel"
+       }
+      },
+      {
+       "say": "It began to snow. It snowed all night, and he did not move.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "kneel"
+       }
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "huike",
+       "x": 1450.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "By morning, the story says, the snow had risen above his knees.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "kneel"
+       }
+      },
+      {
+       "say": "What do you want, kneeling there in the snow?",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "huike": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Master, my mind is not at peace. Please, pacify my mind.",
+       "by": "huike",
+       "to": "bodhi",
+       "actors": [
+        "huike",
+        "bodhi"
+       ],
+       "emotion": {
+        "huike": "despair",
+        "bodhi": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "huike": "reach"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Bring me your mind, and I will pacify it.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "huike": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "reach"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Shenguang closed his eyes and turned his attention inward, to find this restless mind and hand it over.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "look"
+       }
+      },
+      {
+       "say": "He looked for the one who was anxious. He found thoughts, one after another, but each one came and went on its own.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "meditate"
+       }
+      },
+      {
+       "say": "He looked for the one holding the thoughts, and found no one holding them at all.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "look"
+       }
+      },
+      {
+       "say": "Master, I have searched for my mind, and I cannot find it.",
+       "by": "huike",
+       "to": "bodhi",
+       "actors": [
+        "huike",
+        "bodhi"
+       ],
+       "emotion": {
+        "huike": "surprise",
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "shake"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "There. I have pacified your mind.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "huike": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "bless"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "And in that moment, the story says, Shenguang woke up.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "huike": "laugh"
+       }
+      },
+      {
+       "say": "The trouble had never been the mind. The trouble was the search for a solid mind to fix.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "bow"
+       }
+      },
+      {
+       "say": "Bodhidharma gave him a new name: Huike, which means wisdom and capacity.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Two Entrances",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "huike",
+       "x": 1300.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "One short teaching is traditionally said to come from Bodhidharma himself. It is called the Two Entrances.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "raise"
+       }
+      },
+      {
+       "say": "There are two ways into the truth: by seeing, and by living.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The entrance by seeing is simply to recognise that the same true nature lives in everyone, covered over only by passing dust.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "listen"
+       }
+      },
+      {
+       "say": "The entrance by living has four practices, and they are surprisingly practical.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "raise"
+       }
+      },
+      {
+       "say": "When you suffer, do not complain. Accept it as the ripening of what was sown long ago.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "When good fortune comes, do not be carried away. It too depends on conditions, and conditions change.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Seek nothing. Wanting is the root of all suffering. Those who seek nothing are at peace.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "shake"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "And live in accordance with the truth, giving freely, without holding on even to the giving.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "bless"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "No miracles, no doctrines to argue over. Just a way of meeting each day with open hands.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "bow"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skin, Flesh, Bones and Marrow",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "cave",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "daofu",
+       "x": -170.0
+      },
+      {
+       "who": "zongchi",
+       "x": -170.0
+      },
+      {
+       "who": "daoyu",
+       "x": -170.0
+      },
+      {
+       "who": "huike",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "robe",
+       "x": 1150.0,
+       "id": "rb",
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "pot",
+       "x": 760.0,
+       "id": "bw",
+       "y": 866.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Years passed, and disciples gathered around the cave.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "At last Bodhidharma decided it was time to go home to India, and he called them together.",
+       "by": "narrator",
+       "actors": [
+        "daofu",
+        "zongchi"
+       ],
+       "emotion": {
+        "daofu": "curious",
+        "zongchi": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "daofu": "walk:1350",
+        "zongchi": "walk:1550"
+       }
+      },
+      {
+       "say": "He asked each of them one question.",
+       "by": "narrator",
+       "actors": [
+        "daoyu",
+        "huike"
+       ],
+       "emotion": {
+        "daoyu": "calm",
+        "huike": "calm"
+       },
+       "intensity": 2,
+       "move": {
+        "daoyu": "walk:500",
+        "huike": "walk:320"
+       }
+      },
+      {
+       "say": "What have you understood?",
+       "by": "bodhi",
+       "to": "daofu",
+       "actors": [
+        "bodhi",
+        "daofu"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "daofu": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The truth is beyond words and writing, and yet it is not apart from them. Words are how it works in the world.",
+       "by": "daofu",
+       "to": "bodhi",
+       "actors": [
+        "daofu",
+        "bodhi"
+       ],
+       "emotion": {
+        "daofu": "pride",
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "daofu": "raise"
+       }
+      },
+      {
+       "say": "You have my skin.",
+       "by": "bodhi",
+       "to": "daofu",
+       "actors": [
+        "bodhi",
+        "daofu"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "daofu": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "It is like a glimpse of the Buddha's paradise. Seen once, and never needing to be seen again.",
+       "by": "zongchi",
+       "to": "bodhi",
+       "actors": [
+        "zongchi",
+        "bodhi"
+       ],
+       "emotion": {
+        "zongchi": "serene",
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "zongchi": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "You have my flesh.",
+       "by": "bodhi",
+       "to": "zongchi",
+       "actors": [
+        "bodhi",
+        "zongchi"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "zongchi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Earth, water, fire and air are empty. Nothing exists to be grasped.",
+       "by": "daoyu",
+       "to": "bodhi",
+       "actors": [
+        "daoyu",
+        "bodhi"
+       ],
+       "emotion": {
+        "daoyu": "calm",
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "daoyu": "raise"
+       },
+       "delivery": "slow",
+       "offscreen": [
+        "fire"
+       ]
+      },
+      {
+       "say": "You have my bones.",
+       "by": "bodhi",
+       "to": "daoyu",
+       "actors": [
+        "bodhi",
+        "daoyu"
+       ],
+       "emotion": {
+        "bodhi": "calm",
+        "daoyu": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Then Huike stepped forward, bowed three times, and went back to his place without saying a single word.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "move": {
+        "huike": "walk:760"
+       }
+      },
+      {
+       "say": "You have my marrow.",
+       "by": "bodhi",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "love",
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "bless",
+        "huike": "bow"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Then he took up his own patched robe and placed it in Huike's hands, the sign that the teaching had passed from one heart to another.",
+       "by": "narrator",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "love",
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "give:rb"
+       },
+       "enter": [
+        "rb"
+       ]
+      },
+      {
+       "say": "After the robe, he gave him his begging bowl, the plain bowl he had carried all the way from India.",
+       "by": "narrator",
+       "to": "huike",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "love",
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "give:bw"
+       },
+       "enter": [
+        "bw"
+       ]
+      },
+      {
+       "say": "Huike became the second patriarch of Zen. The robe and bowl passed down through six generations of teachers.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "hold:rb"
+       }
+      },
+      {
+       "say": "And from them grew the great Zen schools of China, then Korea, Japan and Vietnam.",
+       "by": "narrator",
+       "actors": [
+        "daofu",
+        "zongchi"
+       ],
+       "emotion": {
+        "daofu": "awe",
+        "zongchi": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "zongchi": "bow"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "One Sandal",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "day",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "huike",
+       "x": 700.0
+      },
+      {
+       "who": "crowd",
+       "x": 1350.0,
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1000.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Bodhidharma never did go home, the story says. He died in China, an old man, around the year 530.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "huike": "weep"
+       },
+       "offscreen": [
+        "bodhi"
+       ]
+      },
+      {
+       "say": "Some legends say jealous rivals poisoned him six times, and that the sixth time he simply allowed it.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "bow"
+       }
+      },
+      {
+       "say": "His disciples buried him on Bear's Ear Mountain, and closed the tomb.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "kneel"
+       }
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dawn",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "songyun",
+       "x": 1550.0,
+       "flip": true
+      },
+      {
+       "who": "bodhi",
+       "x": -170.0
+      }
+     ],
+     "props": [
+      {
+       "art": "sandal",
+       "x": 900.0,
+       "id": "sd",
+       "y": 840.0,
+       "s": 2.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Three years later, an envoy named Song Yun was travelling home from India, through the high Pamir mountains.",
+       "by": "narrator",
+       "actors": [
+        "songyun"
+       ],
+       "emotion": {
+        "songyun": "weary"
+       },
+       "intensity": 2,
+       "move": {
+        "songyun": "walk:1300"
+       }
+      },
+      {
+       "say": "On a lonely pass, he met an old monk walking the other way, toward the west.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "move": {
+        "bodhi": "walk:800"
+       }
+      },
+      {
+       "say": "A single sandal swung from his hand, and one of his feet was bare.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "hold:sd"
+       },
+       "enter": [
+        "sd"
+       ]
+      },
+      {
+       "say": "Song Yun knew that face. It was Bodhidharma.",
+       "by": "narrator",
+       "actors": [
+        "songyun"
+       ],
+       "emotion": {
+        "songyun": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "songyun": "look"
+       }
+      },
+      {
+       "say": "Master, where are you going?",
+       "by": "songyun",
+       "to": "bodhi",
+       "actors": [
+        "songyun",
+        "bodhi"
+       ],
+       "emotion": {
+        "songyun": "awe",
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "songyun": "bow"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Back to India. And you should hurry home. Your emperor has died today.",
+       "by": "bodhi",
+       "to": "songyun",
+       "actors": [
+        "bodhi",
+        "songyun"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "songyun": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "point"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Then the monk walked on, and Song Yun watched him disappear into the clouds.",
+       "by": "narrator",
+       "actors": [
+        "songyun"
+       ],
+       "emotion": {
+        "songyun": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "songyun": "look"
+       }
+      },
+      {
+       "say": "He went west, the way he had come, toward India.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "exit": [
+        "bodhi:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "day",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "songyun",
+       "x": -170.0
+      },
+      {
+       "who": "huike",
+       "x": 700.0
+      },
+      {
+       "who": "crowd",
+       "x": 1450.0,
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "tomb",
+       "x": 1000.0,
+       "s": 1.0
+      },
+      {
+       "art": "sandal",
+       "x": 1000.0,
+       "id": "sd2",
+       "y": 872.0,
+       "s": 2.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Song Yun reached the capital, he found the emperor had indeed died, on the very day of his meeting in the mountains.",
+       "by": "narrator",
+       "actors": [
+        "songyun"
+       ],
+       "emotion": {
+        "songyun": "worried"
+       },
+       "intensity": 2,
+       "move": {
+        "songyun": "walk:1250"
+       },
+       "offscreen": [
+        "wu"
+       ]
+      },
+      {
+       "say": "He told the story, and the monks looked at one another. Bodhidharma had been in his tomb for three years.",
+       "by": "narrator",
+       "actors": [
+        "songyun",
+        "huike"
+       ],
+       "emotion": {
+        "songyun": "awe",
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "songyun": "point"
+       },
+       "offscreen": [
+        "bodhi",
+        "crowd1"
+       ]
+      },
+      {
+       "say": "So they opened the tomb.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "look"
+       }
+      },
+      {
+       "say": "A single sandal lay inside, and nothing else. The body was gone.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower"
+       },
+       "enter": [
+        "sd2"
+       ]
+      },
+      {
+       "say": "Huike, the story does not say, but we can imagine, laughed out loud.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "laugh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What He Left Behind",
+   "ref": "",
+   "scenes": [
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "bodhi",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "huike",
+       "x": 1350.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lotus",
+       "x": 700.0,
+       "id": "l1",
+       "y": 880.0,
+       "s": 0.6
+      },
+      {
+       "art": "sandal",
+       "x": 1180.0,
+       "id": "sd3",
+       "y": 872.0,
+       "s": 2.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Did any of this happen? Historians can say very little for certain.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "A writer named Yang Xuanzhi, around the year 547, remembered meeting an old foreign monk called Bodhidharma, who claimed to be a hundred and fifty years old.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "look"
+       }
+      },
+      {
+       "say": "The monk was admiring a great temple in Luoyang, chanting with his palms joined for days on end.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "laugh"
+       }
+      },
+      {
+       "say": "Everything else grew from there, legend upon legend. But the legends are not trying to be history. They are teachings, told as stories.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "Zen later summed up his teaching in four lines: a special transmission outside the scriptures, not depending on words and writing.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "raise"
+       }
+      },
+      {
+       "say": "Pointing directly at the human mind. Seeing your own nature, and becoming Buddha.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "point"
+       }
+      },
+      {
+       "say": "Look again at his three answers to the emperor.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "listen"
+       },
+       "offscreen": [
+        "wu"
+       ]
+      },
+      {
+       "say": "No merit. Goodness that keeps an account book is still business. Real generosity forgets itself the moment it is done.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "shake"
+       }
+      },
+      {
+       "say": "Vast emptiness, nothing holy. Not that nothing matters, but that there is no fence between the sacred and the ordinary. Sweeping a floor is as holy as building a temple.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "raise"
+       }
+      },
+      {
+       "say": "I don't know. When the emperor said it, it was a closed door. When the monk said it, it was an open sky.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "shake"
+       },
+       "offscreen": [
+        "wu"
+       ]
+      },
+      {
+       "say": "Osho loved Bodhidharma for exactly this: his rudeness was a kind of kindness. He refused to give people one more belief to hide behind.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "nod"
+       }
+      },
+      {
+       "say": "And his answer to Huike is an experiment anyone can try, right now.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "meditate"
+       }
+      },
+      {
+       "say": "Look for the one who is worried. Not the worry, the worrier. Look carefully.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "meditate"
+       }
+      },
+      {
+       "say": "Thoughts arise. Feelings pass. But the solid, troubled self they seem to belong to is surprisingly hard to find.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "meditate"
+       }
+      },
+      {
+       "say": "As for the single sandal, the Zen teachers have always enjoyed it. He left one behind, they say, because you must walk the rest of the way on your own foot.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "laugh"
+       },
+       "enter": [
+        "sd3"
+       ]
+      },
+      {
+       "say": "The teacher can only point. The walking is yours.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "huike": "laugh"
+       }
+      },
+      {
+       "say": "In Japan, people still buy round red Daruma dolls, with blank white eyes, when they begin something difficult.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "laugh"
+       }
+      },
+      {
+       "say": "They paint in one eye when they set the goal, and the second eye only when it is done.",
+       "by": "narrator",
+       "actors": [
+        "huike"
+       ],
+       "emotion": {
+        "huike": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "huike": "nod"
+       }
+      },
+      {
+       "say": "And because the doll has no legs, it always rolls back upright. Fall down seven times, the saying goes, stand up eight.",
+       "by": "narrator",
+       "actors": [
+        "bodhi"
+       ],
+       "emotion": {
+        "bodhi": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "bodhi": "nod"
+       }
+      },
+      {
+       "say": "Vast emptiness. Nothing holy.",
+       "by": "narrator",
+       "actors": [
+        "bodhi",
+        "huike"
+       ],
+       "emotion": {
+        "bodhi": "serene",
+        "huike": "happy"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

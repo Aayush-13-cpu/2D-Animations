@@ -133,9 +133,12 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   bible, then chapters -> scenes -> lines; every line (one sentence or utterance) names its speaker, actors, each
   actor's emotion (26, intensity 1-3) and action. Nothing is guessed from the wording, so fix staging in the script.
   `order` sets each channel's queue. Do not depict Osho as a character: tell traditional parables in our own words.
-- **Current list:** 5 per channel (gospel: prodigal son, good samaritan, storms on the sea, Jericho, Lazarus; zen:
-  empty boat, empty your cup, Nasruddin, lion/sheep, be a light; lore: Beowulf, sword in the stone, Perseus,
-  Theseus, Pied Piper).
+- **Current list:** gospel 10 (prodigal son, good samaritan, storms on the sea, Jericho, Lazarus, sermon on the mount,
+  feeding of the 5000, woman at the well, parables of the kingdom, talents and ten lamps); zen 10 (empty boat, empty
+  your cup, Nasruddin, lion/sheep, be a light, farmer who said maybe, man who ran from his shadow, this too shall pass,
+  Bodhidharma, stonecutter); lore = superheroes (Iron Man is born, Omni-Man's betrayal), own-words recaps, original art.
+- **Explainer look (after Rover Explains):** narration is voice only (no subtitles or caption boxes); a name label with
+  an arrow points at each person when they first appear; people fill the frame; each script opens cold on its climax.
 - **Visual Style:** original designs (big round heads, stubby bodies, mitten hands); skies dawn/day/dusk/night/storm
   set the light; THEMES in stage.html give each genre its look. Characters are not copies of any show's characters.
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).

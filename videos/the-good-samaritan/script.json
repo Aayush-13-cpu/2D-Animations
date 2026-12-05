@@ -61,9 +61,9 @@
    "art": "man",
    "role": "The man who falls among robbers",
    "description": "An ordinary Jewish traveller going down alone from Jerusalem to Jericho; the story never tells us his name, his trade or whether he deserved help.",
-   "look": "Blue tunic, short dark hair; later torn, bruised and half dead by the road.",
+   "look": "Blue tunic, short dark hair, a cloak and a purse; after the attack, the same tunic torn and grey with dust.",
    "personality": "An everyman; hopeful at the start, helpless after.",
-   "acting": "Walks briskly with a bundle; after the attack he lies still, lifts a hand weakly, leans on the Samaritan.",
+   "acting": "Walks briskly with his purse; after the attack he lies still, lifts a hand weakly, leans on the Samaritan.",
    "aliases": [
     "the traveller",
     "the man",
@@ -115,7 +115,7 @@
    "description": "A priest going home after his weeks of service at the Temple; touching a dead body would make him ritually unclean.",
    "look": "White linen robe, blue sash, white turban with a gold plate, grey beard.",
    "personality": "Dignified, careful, anxious about purity and danger.",
-   "acting": "Walks with stately steps, stops, stares, then crosses wide to the far side.",
+   "acting": "Walks with stately steps, stops, stares, then hurries on past.",
    "aliases": [
     "the priest"
    ],
@@ -145,7 +145,7 @@
    "art": "samaritan",
    "role": "The one who stops",
    "description": "A Samaritan merchant on a journey with his donkey; to a Jewish listener, a despised outsider and heretic.",
-   "look": "Teal robe, orange striped head cloth, short dark beard, a leather wineskin and oil flask at his belt.",
+   "look": "Teal robe, orange striped head cloth, short dark beard, a clay jar of oil and wine on his donkey.",
    "personality": "Practical, unhesitating, generous without speeches.",
    "acting": "Kneels at once, works with his hands, lifts and carries, pays and promises.",
    "aliases": [
@@ -172,8 +172,44 @@
     "the host"
    ],
    "default_emotion": "curious",
+   "voice": "am_puck",
+   "speed": 0.95,
    "scripture": "Luke 10:34-35",
    "era": "The Jericho road, c. AD 30"
+  },
+  "student": {
+   "name": "Seminary student",
+   "art": "seeker",
+   "role": "A student in a modern psychology experiment",
+   "description": "A trainee minister at Princeton Theological Seminary in the early 1970s, told he is late to give a short talk on the Good Samaritan.",
+   "look": "Plain shirt and trousers, a bundle of notes under his arm.",
+   "personality": "Earnest, well-meaning, in a hurry.",
+   "acting": "Walks fast, checks his notes, glances down and keeps going.",
+   "aliases": [
+    "the student",
+    "the students",
+    "the seminarians"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_eric",
+   "speed": 1.05,
+   "scripture": "Luke 10:30-37 (his assigned talk)",
+   "era": "Princeton, early 1970s"
+  },
+  "slumped": {
+   "name": "Man in the doorway",
+   "art": "beggar_ragged",
+   "role": "The actor planted by the researchers",
+   "description": "A man slumped in an alley doorway, coughing and groaning, placed there by the researchers to see who would stop.",
+   "look": "Ragged coat, head down, eyes half closed.",
+   "personality": "Silent apart from a cough and a groan.",
+   "acting": "Slumped, coughs, groans, does not move.",
+   "aliases": [
+    "the man in the doorway"
+   ],
+   "default_emotion": "despair",
+   "scripture": "Luke 10:30 (a modern echo)",
+   "era": "Princeton, early 1970s"
   }
  },
  "chapters": [
@@ -181,6 +217,111 @@
    "title": "A Question to Test Him",
    "ref": "Luke 10:25-28",
    "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 760.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "n": 6
+      },
+      {
+       "who": "john",
+       "x": 300.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 150.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Not long before this, Jesus had sent seventy-two of his followers out in pairs, ahead of him into every town he planned to visit.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "crowd"
+       ],
+       "emotion": {
+        "jesus": "joy",
+        "crowd": "neutral"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "dance"
+       },
+       "verse": "Luke 10:17"
+      },
+      {
+       "say": "Now they came back full of joy, telling stories of the sick made well and lives turned around.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave"
+       }
+      },
+      {
+       "say": "Luke says Jesus was filled with joy too, and thanked God out loud.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "laugh"
+       },
+       "verse": "Luke 10:21"
+      },
+      {
+       "say": "I thank you, Father, Lord of heaven and earth, because you have hidden these things from the wise and learned, and revealed them to little children.",
+       "by": "jesus",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "jesus": "raise"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "The wise and learned were about to make an appearance.",
+       "by": "narrator",
+       "actors": [
+        "john"
+       ],
+       "emotion": {
+        "john": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "john": "nod"
+       }
+      }
+     ]
+    },
     {
      "place": "city",
      "sky": "day",
@@ -193,14 +334,14 @@
        "x": 700.0
       },
       {
-       "who": "lawyer",
-       "x": 1200.0,
-       "flip": true
-      },
-      {
        "who": "crowd",
        "x": 1650.0,
        "n": 6
+      },
+      {
+       "who": "lawyer",
+       "x": 1200.0,
+       "flip": true
       }
      ],
      "props": [
@@ -208,11 +349,17 @@
        "art": "well",
        "x": 250.0,
        "s": 0.8
+      },
+      {
+       "art": "scroll",
+       "x": 1200.0,
+       "id": "law",
+       "s": 0.7
       }
      ],
      "lines": [
       {
-       "say": "Somewhere on the road to Jerusalem, Jesus was teaching a crowd.",
+       "say": "Somewhere on the road to Jerusalem, a crowd had gathered around Jesus to listen.",
        "by": "narrator",
        "actors": [
         "jesus",
@@ -220,12 +367,29 @@
        ],
        "emotion": {
         "jesus": "calm",
-        "crowd": "neutral"
+        "crowd": "joy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "crowd": "wave"
+       }
       },
       {
-       "say": "An expert in the Law of Moses stood up, not to learn, Luke says, but to test him.",
+       "say": "He had been teaching about the kingdom of God, and people pressed close to hear.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
+      },
+      {
+       "say": "Then an expert in the Law stood up from the crowd to test him.",
        "by": "narrator",
        "actors": [
         "lawyer"
@@ -234,9 +398,21 @@
         "lawyer": "cunning"
        },
        "intensity": 2,
-       "action": {
-        "lawyer": "stand"
-       }
+       "enter": [
+        "lawyer:walk"
+       ],
+       "verse": "Luke 10:25"
+      },
+      {
+       "say": "He was a scholar of the Torah, the kind of man whose questions were traps.",
+       "by": "narrator",
+       "actors": [
+        "lawyer"
+       ],
+       "emotion": {
+        "lawyer": "curious"
+       },
+       "intensity": 2
       },
       {
        "say": "Teacher, what must I do to inherit eternal life?",
@@ -247,49 +423,36 @@
         "jesus"
        ],
        "emotion": {
-        "lawyer": "curious",
-        "jesus": "calm"
-       },
-       "intensity": 2,
-       "verse": "Luke 10:25"
-      },
-      {
-       "say": "It was the greatest question there is, asked as a trap.",
-       "by": "narrator",
-       "actors": [
-        "lawyer",
-        "jesus"
-       ],
-       "emotion": {
-        "lawyer": "curious",
-        "jesus": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "If Jesus said something new, he could be accused of setting aside the Law.",
-       "by": "narrator",
-       "actors": [
-        "lawyer"
-       ],
-       "emotion": {
-        "lawyer": "curious"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "So Jesus did what he often did; he handed the question back.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "calm"
+        "lawyer": "cunning",
+        "jesus": "serene"
        },
        "intensity": 2,
        "action": {
-        "jesus": "point"
-       }
+        "lawyer": "bow"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "It was the biggest question there is, and the crowd went quiet.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "But Jesus did not answer it.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "amused"
+       },
+       "intensity": 2
       },
       {
        "say": "What is written in the Law? How do you read it?",
@@ -300,14 +463,17 @@
         "lawyer"
        ],
        "emotion": {
-        "jesus": "curious",
-        "lawyer": "curious"
+        "jesus": "calm",
+        "lawyer": "cunning"
        },
        "intensity": 2,
+       "action": {
+        "jesus": "reach"
+       },
        "verse": "Luke 10:26"
       },
       {
-       "say": "The lawyer knew the answer by heart, the way every devout Jew did.",
+       "say": "The expert was on home ground now, and he unrolled the scroll of the Law.",
        "by": "narrator",
        "actors": [
         "lawyer"
@@ -317,11 +483,11 @@
        },
        "intensity": 2,
        "action": {
-        "lawyer": "raise"
+        "lawyer": "hold:law"
        }
       },
       {
-       "say": "You shall love the Lord your God with all your heart, with all your soul, with all your strength and with all your mind.",
+       "say": "Love the Lord your God with all your heart, with all your soul, with all your strength, and with all your mind.",
        "by": "lawyer",
        "to": "jesus",
        "actors": [
@@ -330,13 +496,16 @@
        ],
        "emotion": {
         "lawyer": "pride",
-        "jesus": "curious"
+        "jesus": "calm"
        },
        "intensity": 2,
+       "action": {
+        "lawyer": "point"
+       },
        "verse": "Luke 10:27"
       },
       {
-       "say": "And your neighbour as yourself.",
+       "say": "And love your neighbour as yourself.",
        "by": "lawyer",
        "to": "jesus",
        "actors": [
@@ -344,32 +513,24 @@
         "jesus"
        ],
        "emotion": {
-        "lawyer": "pride",
-        "jesus": "curious"
+        "lawyer": "calm",
+        "jesus": "calm"
        },
        "intensity": 2
       },
       {
-       "say": "The first half came from Deuteronomy, the prayer recited morning and evening.",
+       "say": "It was a perfect answer, two commands joined from two different books of Moses.",
        "by": "narrator",
        "actors": [
-        "lawyer"
+        "jesus"
        ],
        "emotion": {
-        "lawyer": "pride"
+        "jesus": "happy"
        },
-       "intensity": 2
-      },
-      {
-       "say": "The second came from a quieter verse in Leviticus.",
-       "by": "narrator",
-       "actors": [
-        "lawyer"
-       ],
-       "emotion": {
-        "lawyer": "pride"
-       },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "nod"
+       }
       },
       {
        "say": "You have answered correctly. Do this, and you will live.",
@@ -381,33 +542,19 @@
        ],
        "emotion": {
         "jesus": "happy",
-        "lawyer": "pride"
+        "lawyer": "calm"
        },
        "intensity": 2,
-       "action": {
-        "jesus": "nod"
-       },
        "verse": "Luke 10:28"
       },
       {
-       "say": "It was the right answer, and it left the lawyer exposed in front of everyone.",
+       "say": "That should have been the end of it.",
        "by": "narrator",
        "actors": [
         "lawyer"
        ],
        "emotion": {
-        "lawyer": "worried"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Because nobody, standing honestly before that command, could say they had done it.",
-       "by": "narrator",
-       "actors": [
-        "lawyer"
-       ],
-       "emotion": {
-        "lawyer": "worried"
+        "lawyer": "shame"
        },
        "intensity": 2
       }
@@ -428,18 +575,28 @@
        "flip": true
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "art": "scroll",
+       "x": 1160.0,
+       "id": "law",
+       "s": 0.7
+      }
+     ],
      "lines": [
       {
-       "say": "But wanting to justify himself, he asked one more question.",
+       "say": "But the expert had been beaten at his own test in front of everyone, and he wanted to justify himself.",
        "by": "narrator",
        "actors": [
         "lawyer"
        ],
        "emotion": {
-        "lawyer": "cunning"
+        "lawyer": "worried"
        },
        "intensity": 2,
+       "action": {
+        "lawyer": "hold:law"
+       },
        "verse": "Luke 10:29"
       },
       {
@@ -457,10 +614,11 @@
        "intensity": 2,
        "action": {
         "lawyer": "point"
-       }
+       },
+       "delivery": "slow"
       },
       {
-       "say": "This was a real debate among teachers of the Law.",
+       "say": "It sounds like an innocent question, but it was a lawyer's question.",
        "by": "narrator",
        "actors": [
         "lawyer"
@@ -471,29 +629,20 @@
        "intensity": 2
       },
       {
-       "say": "Most agreed that a neighbour meant a fellow Israelite.",
+       "say": "If love has to be given to my neighbour, then I need to know exactly where my neighbourhood ends.",
        "by": "narrator",
        "actors": [
+        "jesus",
         "lawyer"
        ],
        "emotion": {
+        "jesus": "calm",
         "lawyer": "cunning"
        },
        "intensity": 2
       },
       {
-       "say": "Some included foreigners who lived among them, and some excluded sinners and enemies.",
-       "by": "narrator",
-       "actors": [
-        "lawyer"
-       ],
-       "emotion": {
-        "lawyer": "cunning"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The lawyer wanted a line drawn on the map: love these people, and you may ignore the rest.",
+       "say": "Fellow Jews, certainly; perhaps converts too; but surely not Gentiles, or tax collectors, or Samaritans.",
        "by": "narrator",
        "actors": [
         "lawyer"
@@ -504,18 +653,68 @@
        "intensity": 2
       },
       {
-       "say": "Jesus did not draw a line, and he did not give a definition.",
+       "say": "The command to love your neighbour comes from the book of Leviticus, and there the neighbour is one of your own people.",
+       "by": "narrator",
+       "actors": [
+        "lawyer"
+       ],
+       "emotion": {
+        "lawyer": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "lawyer": "point"
+       }
+      },
+      {
+       "say": "The teachers of the Law argued about how far it reached.",
+       "by": "narrator",
+       "actors": [
+        "lawyer"
+       ],
+       "emotion": {
+        "lawyer": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Some said every Israelite; some said only the righteous; one desert community taught its members to hate the sons of darkness.",
+       "by": "narrator",
+       "actors": [
+        "lawyer"
+       ],
+       "emotion": {
+        "lawyer": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The lawyer wanted Jesus to pick a side in that argument, and draw a line.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "serene"
+        "jesus": "calm"
        },
        "intensity": 2
       },
       {
-       "say": "He told a story instead.",
+       "say": "Draw the circle tightly enough, and the command becomes easy to keep.",
+       "by": "narrator",
+       "actors": [
+        "lawyer"
+       ],
+       "emotion": {
+        "lawyer": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "lawyer": "drop:law"
+       }
+      },
+      {
+       "say": "Jesus did not draw a circle. He told a story.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -538,7 +737,7 @@
        ],
        "emotion": {
         "jesus": "calm",
-        "lawyer": "pride"
+        "lawyer": "cunning"
        },
        "intensity": 2,
        "verse": "Luke 10:30"
@@ -558,7 +757,7 @@
      "cast": [
       {
        "who": "traveller",
-       "x": 300.0
+       "x": 150.0
       }
      ],
      "props": [
@@ -575,11 +774,89 @@
        "art": "tree",
        "x": 1800.0,
        "s": 0.6
+      },
+      {
+       "art": "purse",
+       "x": 150.0,
+       "s": 0.8
+      },
+      {
+       "art": "robe",
+       "x": 150.0,
+       "id": "cloak",
+       "s": 0.8
       }
      ],
      "lines": [
       {
-       "say": "Everyone listening knew that road.",
+       "say": "Every listener knew that road.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "hold:purse"
+       }
+      },
+      {
+       "say": "It drops more than a thousand metres in about twenty-seven kilometres, from the cool hills of Jerusalem to the hot plain of Jericho.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "walk:700"
+       }
+      },
+      {
+       "say": "It winds through bare limestone canyons, past cliffs and caves where a man can hide.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "look"
+       }
+      },
+      {
+       "say": "People called one stretch of it the Ascent of Blood.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Priests used it all the time, because many of them lived in Jericho and served their weeks at the Temple in Jerusalem.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "walk:1200"
+       }
+      },
+      {
+       "say": "Traders used it too, with their donkeys and their goods.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -588,45 +865,12 @@
         "traveller": "hope"
        },
        "intensity": 2,
-       "action": {
-        "traveller": "walk:1300"
-       }
+       "offscreen": [
+        "donkey"
+       ]
       },
       {
-       "say": "It ran about seventeen miles from Jerusalem down to Jericho.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Seventeen miles, and more than three thousand feet of descent, through bare desert hills.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The road twisted between cliffs and caves, with blind corners every few hundred yards.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "People called one stretch of it the Ascent of Blood.",
+       "say": "But no one with any sense travelled it alone.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -640,29 +884,32 @@
        }
       },
       {
-       "say": "Bandits hid in the rocks and waited for travellers foolish enough to walk it alone.",
+       "say": "He had probably made the journey before, many times, and nothing had ever happened.",
        "by": "narrator",
        "actors": [
         "traveller"
        ],
        "emotion": {
-        "traveller": "worried"
+        "traveller": "happy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "traveller": "walk:1500"
+       }
       },
       {
-       "say": "The man in the story was alone.",
+       "say": "Perhaps he had business in Jericho, or a family waiting for him at the end of the day.",
        "by": "narrator",
        "actors": [
         "traveller"
        ],
        "emotion": {
-        "traveller": "calm"
+        "traveller": "hope"
        },
        "intensity": 2
       },
       {
-       "say": "Jesus tells us nothing else about him.",
+       "say": "Jesus does not say, and that is the point; he could be anyone.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -676,7 +923,7 @@
        ]
       },
       {
-       "say": "Not his name, not his job, not whether he was good or bad, rich or poor.",
+       "say": "The man in the story was alone.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -684,18 +931,10 @@
        "emotion": {
         "traveller": "calm"
        },
-       "intensity": 2
-      },
-      {
-       "say": "He is simply a man on a road, which is to say, anyone.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "calm"
-       },
-       "intensity": 2
+       "intensity": 2,
+       "exit": [
+        "traveller:walk"
+       ]
       }
      ]
     },
@@ -706,16 +945,16 @@
      "cast": [
       {
        "who": "traveller",
-       "x": 700.0
+       "x": 300.0
       },
       {
        "who": "robber1",
-       "x": 1500.0,
+       "x": 1130.0,
        "flip": true
       },
       {
        "who": "robber2",
-       "x": 1750.0,
+       "x": 1330.0,
        "flip": true
       }
      ],
@@ -728,39 +967,51 @@
       {
        "art": "rock",
        "x": 400.0
+      },
+      {
+       "art": "purse",
+       "x": 300.0,
+       "s": 0.8
+      },
+      {
+       "art": "robe",
+       "x": 380.0,
+       "id": "cloak",
+       "s": 0.8
       }
      ],
      "lines": [
       {
-       "say": "Behind a bend in the road, two men were waiting.",
-       "by": "narrator",
-       "actors": [
-        "robber1",
-        "robber2"
-       ],
-       "emotion": {
-        "robber1": "menace",
-        "robber2": "cunning"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The traveller came round the corner.",
+       "say": "He was halfway down, where the road bends between high rocks, when the light began to go.",
        "by": "narrator",
        "actors": [
         "traveller"
        ],
        "emotion": {
-        "traveller": "curious"
+        "traveller": "calm"
        },
        "intensity": 2,
        "action": {
-        "traveller": "walk:1000"
+        "traveller": "hold:purse"
        }
       },
       {
-       "say": "Now!",
-       "by": "robber1",
+       "say": "The canyon grew quiet, and his footsteps echoed off the walls.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "walk:900"
+       }
+      },
+      {
+       "say": "Then, from behind the rocks, the robbers sprang out.",
+       "by": "narrator",
        "actors": [
         "robber1"
        ],
@@ -768,13 +1019,44 @@
         "robber1": "menace"
        },
        "intensity": 2,
+       "enter": [
+        "robber1:run"
+       ]
+      },
+      {
+       "say": "There were two of them, then more, faces wrapped in black.",
+       "by": "narrator",
+       "actors": [
+        "robber2"
+       ],
+       "emotion": {
+        "robber2": "cunning"
+       },
+       "intensity": 2,
+       "enter": [
+        "robber2:run"
+       ]
+      },
+      {
+       "say": "Your purse. Now.",
+       "by": "robber1",
+       "to": "traveller",
+       "actors": [
+        "robber1",
+        "traveller"
+       ],
+       "emotion": {
+        "robber1": "menace",
+        "traveller": "worried"
+       },
+       "intensity": 2,
        "action": {
-        "robber1": "run:1150"
+        "robber1": "point"
        },
        "delivery": "shout"
       },
       {
-       "say": "He fell among robbers, Luke says.",
+       "say": "He had no time to run.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -788,62 +1070,98 @@
        }
       },
       {
-       "say": "They beat him, again and again.",
+       "say": "They beat him with their fists and their clubs.",
+       "by": "narrator",
+       "actors": [
+        "robber1",
+        "traveller"
+       ],
+       "emotion": {
+        "robber1": "menace",
+        "traveller": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "robber1": "punch"
+       }
+      },
+      {
+       "say": "They tore the cloak from his back.",
+       "by": "narrator",
+       "to": "robber2",
+       "actors": [
+        "traveller",
+        "robber2"
+       ],
+       "emotion": {
+        "traveller": "shocked",
+        "robber2": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "robber2": "hold:cloak"
+       }
+      },
+      {
+       "say": "They took his purse, everything he had.",
+       "by": "narrator",
+       "to": "robber2",
+       "actors": [
+        "robber2",
+        "traveller"
+       ],
+       "emotion": {
+        "robber2": "cunning",
+        "traveller": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "traveller": "give:purse"
+       }
+      },
+      {
+       "say": "And then, as quickly as they had come, they were gone.",
        "by": "narrator",
        "actors": [
         "robber1"
        ],
        "emotion": {
-        "robber1": "rage"
-       },
-       "intensity": 3,
-       "action": {
-        "robber1": "strike"
-       }
-      },
-      {
-       "say": "They stripped him of his clothes and took everything he carried.",
-       "by": "narrator",
-       "actors": [
-        "robber2"
-       ],
-       "emotion": {
-        "robber2": "cunning"
+        "robber1": "menace"
        },
        "intensity": 2,
        "action": {
-        "robber2": "reach"
+        "robber1": "point"
        }
       },
       {
-       "say": "And they left him there by the road, half dead.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "despair"
-       },
-       "intensity": 3,
-       "action": {
-        "traveller": "fall"
-       }
-      },
-      {
-       "say": "Then they ran back into the hills.",
+       "say": "They left the man lying in the dust of the road.",
        "by": "narrator",
        "actors": [
         "robber1",
         "robber2"
        ],
        "emotion": {
-        "robber1": "rage",
+        "robber1": "menace",
         "robber2": "cunning"
        },
        "intensity": 2,
+       "exit": [
+        "robber1:run",
+        "robber2:run"
+       ]
+      },
+      {
+       "say": "Luke says they left him half dead.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "grief"
+       },
+       "intensity": 3,
        "action": {
-        "robber1": "run:1900",
-        "robber2": "run:1950"
+        "traveller": "fall"
        }
       }
      ]
@@ -851,7 +1169,9 @@
     {
      "place": "desert",
      "sky": "dusk",
-     "fx": [],
+     "fx": [
+      "mist"
+     ],
      "cast": [
       {
        "who": "traveller",
@@ -873,11 +1193,17 @@
        "art": "rock",
        "x": 500.0,
        "s": 0.8
+      },
+      {
+       "art": "birds",
+       "x": 900.0,
+       "y": 350.0,
+       "s": 0.8
       }
      ],
      "lines": [
       {
-       "say": "Half dead is an important detail.",
+       "say": "The sun went down behind the hills, and the heat of the day turned into cold.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -885,10 +1211,10 @@
        "emotion": {
         "traveller": "despair"
        },
-       "intensity": 1
+       "intensity": 3
       },
       {
-       "say": "Lying naked and unconscious in the dust, he could not be identified.",
+       "say": "Above the canyon, birds began to circle.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -896,43 +1222,13 @@
        "emotion": {
         "traveller": "despair"
        },
-       "intensity": 2
+       "intensity": 2,
+       "enter": [
+        "birds:fly"
+       ]
       },
       {
-       "say": "In that world, you knew a stranger by his clothes and his accent.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "despair"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Without them, no one could tell whether he was a fellow Jew, a Gentile, a friend or an enemy.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "despair"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "And no one passing could easily tell whether he was alive or dead.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "despair"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The sun began to set, and he lay there, and he waited.",
+       "say": "He was stripped, so no one could tell what town he came from by his clothes.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -941,6 +1237,39 @@
         "traveller": "grief"
        },
        "intensity": 3
+      },
+      {
+       "say": "He was unconscious, so no one could tell where he was from by his accent.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He might be a fellow Jew, or a Gentile; he might even be dead.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "weary"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Whoever found him would not know whether he was a neighbour or not.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "sad"
+       },
+       "intensity": 2
       }
      ]
     }
@@ -993,23 +1322,12 @@
        },
        "intensity": 2,
        "action": {
-        "priest": "walk:700"
+        "priest": "walk:500"
        },
        "verse": "Luke 10:31"
       },
       {
-       "say": "Jericho was a town where many priests lived, between their turns of service at the Temple.",
-       "by": "narrator",
-       "actors": [
-        "priest"
-       ],
-       "emotion": {
-        "priest": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He was probably going home after his week of duties, his heart full of the holy things he had done.",
+       "say": "He was heading home, perhaps, after his turn of service at the Temple.",
        "by": "narrator",
        "actors": [
         "priest"
@@ -1020,54 +1338,21 @@
        "intensity": 2
       },
       {
-       "say": "Then he saw the body by the road.",
+       "say": "He saw the body by the road, and he stopped.",
        "by": "narrator",
        "actors": [
         "priest"
        ],
        "emotion": {
-        "priest": "shocked"
+        "priest": "curious"
        },
-       "intensity": 3,
+       "intensity": 2,
        "action": {
-        "priest": "look"
+        "priest": "walk:720"
        }
       },
       {
-       "say": "Listeners would have understood his dilemma.",
-       "by": "narrator",
-       "actors": [
-        "priest"
-       ],
-       "emotion": {
-        "priest": "worried"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The Law said that a priest who touched a dead body became unclean.",
-       "by": "narrator",
-       "actors": [
-        "priest"
-       ],
-       "emotion": {
-        "priest": "worried"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He would have to go back, purify himself, and lose his place among the priests for a time.",
-       "by": "narrator",
-       "actors": [
-        "priest"
-       ],
-       "emotion": {
-        "priest": "worried"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "And what if the robbers were still nearby, watching from the rocks?",
+       "say": "For a priest, a dead body was a serious problem.",
        "by": "narrator",
        "actors": [
         "priest"
@@ -1076,12 +1361,51 @@
         "priest": "fear"
        },
        "intensity": 3,
+       "action": {
+        "priest": "look"
+       }
+      },
+      {
+       "say": "The Law said that touching a corpse would make him unclean for seven days.",
+       "by": "narrator",
+       "actors": [
+        "priest"
+       ],
+       "emotion": {
+        "priest": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He would have to go back, he would lose his place, his duties, his standing.",
+       "by": "narrator",
+       "actors": [
+        "priest"
+       ],
+       "emotion": {
+        "priest": "worried"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And what if the robbers were still near, watching from the rocks?",
+       "by": "narrator",
+       "actors": [
+        "priest"
+       ],
+       "emotion": {
+        "priest": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "priest": "look"
+       },
        "offscreen": [
         "robber1"
        ]
       },
       {
-       "say": "He may already be dead, and I cannot defile myself.",
+       "say": "If he is dead, I am unclean. If this is a trap, I am dead.",
        "by": "priest",
        "actors": [
         "priest"
@@ -1093,7 +1417,48 @@
        "delivery": "whisper"
       },
       {
-       "say": "So when he saw him, he passed by on the other side.",
+       "say": "He could not even tell if the man was alive without going closer.",
+       "by": "narrator",
+       "actors": [
+        "priest"
+       ],
+       "emotion": {
+        "priest": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "priest": "shake"
+       }
+      },
+      {
+       "say": "Jesus's listeners might even have sympathised with him; the purity laws were real, and he was trying to keep them.",
+       "by": "narrator",
+       "actors": [
+        "priest"
+       ],
+       "emotion": {
+        "priest": "calm"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "So he did the safe thing.",
+       "by": "narrator",
+       "actors": [
+        "priest",
+        "traveller"
+       ],
+       "emotion": {
+        "priest": "shame",
+        "traveller": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He passed by on the other side.",
        "by": "narrator",
        "actors": [
         "priest"
@@ -1104,10 +1469,11 @@
        "intensity": 2,
        "action": {
         "priest": "walk:1700"
-       }
+       },
+       "verse": "Luke 10:31"
       },
       {
-       "say": "Luke's word is precise: he went out of his way to keep his distance.",
+       "say": "And he did not look back.",
        "by": "narrator",
        "actors": [
         "priest"
@@ -1115,18 +1481,24 @@
        "emotion": {
         "priest": "shame"
        },
-       "intensity": 2
+       "intensity": 2,
+       "exit": [
+        "priest:walk"
+       ]
       },
       {
-       "say": "He had good reasons, religious reasons, and the man was left lying in the road.",
+       "say": "Luke gives no reason, and Jesus does not condemn him by name; the story simply moves on, as the priest did.",
        "by": "narrator",
        "actors": [
-        "priest"
+        "traveller"
        ],
        "emotion": {
-        "priest": "shame"
+        "traveller": "despair"
        },
-       "intensity": 2
+       "intensity": 3,
+       "offscreen": [
+        "jesus"
+       ]
       }
      ]
     }
@@ -1169,7 +1541,7 @@
      ],
      "lines": [
       {
-       "say": "Some time later, a Levite came to the same place.",
+       "say": "A little later, a Levite came down the same road.",
        "by": "narrator",
        "actors": [
         "levite"
@@ -1179,12 +1551,23 @@
        },
        "intensity": 2,
        "action": {
-        "levite": "walk:750"
+        "levite": "walk:600"
        },
        "verse": "Luke 10:32"
       },
       {
-       "say": "Levites served the Temple too, as singers, gatekeepers and assistants to the priests.",
+       "say": "Levites served in the Temple too, as singers, gatekeepers and assistants to the priests.",
+       "by": "narrator",
+       "actors": [
+        "levite"
+       ],
+       "emotion": {
+        "levite": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He came to the place, and he went closer than the priest had.",
        "by": "narrator",
        "actors": [
         "levite"
@@ -1192,10 +1575,16 @@
        "emotion": {
         "levite": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "levite": "walk:880"
+       },
+       "offscreen": [
+        "priest"
+       ]
       },
       {
-       "say": "He came closer than the priest had, close enough to look.",
+       "say": "He looked at the man lying there.",
        "by": "narrator",
        "actors": [
         "levite"
@@ -1206,13 +1595,53 @@
        "intensity": 2,
        "action": {
         "levite": "look"
-       },
-       "offscreen": [
-        "priest"
-       ]
+       }
       },
       {
-       "say": "Perhaps he could see the man's chest moving, and knew he was alive.",
+       "say": "Perhaps the man stirred; perhaps he lifted a hand.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "traveller": "reach"
+       }
+      },
+      {
+       "say": "Help me.",
+       "by": "traveller",
+       "to": "levite",
+       "actors": [
+        "traveller",
+        "levite"
+       ],
+       "emotion": {
+        "traveller": "despair",
+        "levite": "worried"
+       },
+       "intensity": 3,
+       "delivery": "whisper"
+      },
+      {
+       "say": "But the Levite was afraid.",
+       "by": "narrator",
+       "actors": [
+        "levite"
+       ],
+       "emotion": {
+        "levite": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "levite": "cower"
+       }
+      },
+      {
+       "say": "Perhaps it was a trap; robbers sometimes used a wounded man as bait.",
        "by": "narrator",
        "actors": [
         "levite"
@@ -1223,44 +1652,18 @@
        "intensity": 2
       },
       {
-       "say": "Perhaps he wondered whether it was a trap, with bandits using a wounded man as bait.",
+       "say": "And if a priest had already passed, who was he to stop?",
        "by": "narrator",
        "actors": [
         "levite"
        ],
        "emotion": {
-        "levite": "fear"
+        "levite": "shame"
        },
-       "intensity": 3
+       "intensity": 2
       },
       {
-       "say": "Perhaps he had seen the priest ahead of him on the road, and thought, if a priest walked past, so can I.",
-       "by": "narrator",
-       "actors": [
-        "levite"
-       ],
-       "emotion": {
-        "levite": "fear"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "priest"
-       ]
-      },
-      {
-       "say": "It is not safe here, someone else will come.",
-       "by": "levite",
-       "actors": [
-        "levite"
-       ],
-       "emotion": {
-        "levite": "fear"
-       },
-       "intensity": 3,
-       "delivery": "whisper"
-      },
-      {
-       "say": "And he too passed by on the other side.",
+       "say": "He backed away, and he too passed by on the other side.",
        "by": "narrator",
        "actors": [
         "levite"
@@ -1270,67 +1673,33 @@
        },
        "intensity": 2,
        "action": {
-        "levite": "run:1800"
+        "levite": "run:1700"
        }
       },
       {
-       "say": "Two holy men, two men who served God's house, had come and gone.",
+       "say": "The night closed in.",
        "by": "narrator",
        "actors": [
-        "traveller"
+        "levite"
        ],
        "emotion": {
-        "traveller": "despair"
-       },
-       "intensity": 1
-      },
-      {
-       "say": "The audience, by now, would have expected a third character.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "despair"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "In stories told in that time, the list went priest, Levite, and then an ordinary Israelite.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "despair"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "A good Jewish layman would surely be the hero.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "But Jesus said something that must have made the lawyer's face fall.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "hope"
+        "levite": "shame"
        },
        "intensity": 2,
-       "offscreen": [
-        "jesus",
-        "lawyer"
+       "exit": [
+        "levite:run"
        ]
+      },
+      {
+       "say": "Two men of God had come and gone, and the traveller was still lying in the road.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "grief"
+       },
+       "intensity": 3
       }
      ]
     }
@@ -1359,22 +1728,27 @@
       },
       {
        "who": "samaritan",
-       "x": 300.0
+       "x": 200.0
       }
      ],
      "props": [
       {
        "art": "donkey",
-       "x": 150.0
+       "x": 100.0
       },
       {
        "art": "rock",
        "x": 1500.0
+      },
+      {
+       "art": "jar",
+       "x": 100.0,
+       "s": 0.7
       }
      ],
      "lines": [
       {
-       "say": "But a Samaritan, as he travelled, came where the man was.",
+       "say": "Then a third traveller came down the road, leading a donkey.",
        "by": "narrator",
        "actors": [
         "samaritan"
@@ -1384,56 +1758,15 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "walk:600"
+        "samaritan": "walk:500"
+       },
+       "move": {
+        "donkey": "walk:400"
        },
        "verse": "Luke 10:33"
       },
       {
-       "say": "To understand how shocking that was, you need to know who the Samaritans were.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "They lived in the hill country between Judea and Galilee, and they were cousins of the Jews.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "They worshipped the same God and read the same five books of Moses.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "But they had their own temple, on their own mountain, and for centuries the two peoples had despised each other.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Jews destroyed the Samaritan temple about a hundred and fifty years before Jesus was born.",
+       "say": "And here the crowd listening to Jesus would have expected the hero.",
        "by": "narrator",
        "actors": [
         "samaritan"
@@ -1447,29 +1780,7 @@
        ]
       },
       {
-       "say": "Samaritans, it was said, once scattered human bones in the Jerusalem Temple at Passover to defile it.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Many Jews would walk days out of their way rather than pass through Samaria.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "To call someone a Samaritan was an insult; Jesus himself was once called one by his enemies.",
+       "say": "After a priest and a Levite, the third man in a story should be an ordinary Israelite, one of them.",
        "by": "narrator",
        "actors": [
         "samaritan"
@@ -1479,201 +1790,173 @@
        },
        "intensity": 2,
        "offscreen": [
+        "levite"
+       ]
+      },
+      {
+       "say": "But Jesus said, a Samaritan.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "serene"
+       },
+       "intensity": 2,
+       "offscreen": [
         "jesus"
        ]
       },
       {
-       "say": "And this Samaritan, alone on a dangerous road in enemy country, saw the wounded man.",
+       "say": "Jews and Samaritans had hated each other for centuries.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "shocked"
-       },
-       "intensity": 3,
-       "action": {
-        "samaritan": "look"
-       }
-      },
-      {
-       "say": "When he saw him, Luke says, he was moved with compassion.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "love"
+        "samaritan": "sad"
        },
        "intensity": 2
       },
       {
-       "say": "The Greek word means his insides turned over, a feeling in the gut.",
+       "say": "They argued over the right temple, the right scriptures, the right mountain on which to worship God.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "love"
+        "samaritan": "sad"
        },
        "intensity": 2
       },
       {
-       "say": "He did not stop to ask who the man was.",
+       "say": "Jews would walk days out of their way to avoid passing through Samaria.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The feud went back seven hundred years, to when Assyria conquered the northern kingdom of Israel and settled foreigners among those who remained.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Their descendants built their own temple on Mount Gerizim, and a Jewish king later destroyed it.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And within living memory of Jesus's listeners, Samaritans had slipped into the Temple at Passover and scattered human bones in its courts to defile it.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "angry"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "To the crowd, the word Samaritan meant enemy, heretic, unclean.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the Samaritan came to where the man was, and saw him.",
        "by": "narrator",
        "actors": [
         "samaritan",
         "traveller"
        ],
        "emotion": {
-        "samaritan": "love",
-        "traveller": "hope"
+        "samaritan": "curious",
+        "traveller": "grief"
        },
        "intensity": 2,
        "action": {
-        "samaritan": "walk:950"
+        "samaritan": "walk:850"
        }
-      }
-     ]
-    },
-    {
-     "place": "hills",
-     "sky": "day",
-     "fx": [],
-     "cast": [
-      {
-       "who": "samaritan",
-       "x": 960.0
-      }
-     ],
-     "props": [
-      {
-       "art": "tree",
-       "x": 400.0
       },
       {
-       "art": "rock",
-       "x": 1500.0,
-       "s": 0.8
-      }
-     ],
-     "lines": [
-      {
-       "say": "The feud between them was old, older than anyone listening.",
+       "say": "And when he saw him, he had compassion.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "calm"
+        "samaritan": "love"
        },
-       "intensity": 2
+       "intensity": 3,
+       "verse": "Luke 10:33"
       },
       {
-       "say": "Seven hundred years earlier, the Assyrian empire had conquered the northern kingdom of Israel.",
+       "say": "He did not stop to ask who the man was, or whether he deserved it.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The Assyrians deported many of its people and settled foreigners in their place.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "To the Jews of the south, the people who remained in Samaria were half foreign and wholly suspect.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "When the Jews returned from exile in Babylon and rebuilt their Temple, the Samaritans offered to help.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "sad"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "They were turned away.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "sad"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "So they built their own temple on Mount Gerizim, and claimed that theirs was the true place of worship.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "sad"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Each side called the other heretics, and each side had its martyrs and its grudges.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "angry"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "By the time of Jesus, a Jew might say that eating a Samaritan's bread was like eating pork.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "angry"
+        "samaritan": "love"
        },
        "intensity": 2,
-       "offscreen": [
-        "jesus"
-       ]
+       "action": {
+        "samaritan": "run:1000"
+       }
       },
       {
-       "say": "This is the man Jesus chose for the hero of his story.",
+       "say": "He went to him and knelt in the dust beside him.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "calm"
+        "samaritan": "worried"
        },
        "intensity": 2,
-       "offscreen": [
-        "jesus",
+       "action": {
+        "samaritan": "kneel"
+       }
+      },
+      {
+       "say": "Can you hear me? Hold on, friend. I have you.",
+       "by": "samaritan",
+       "to": "traveller",
+       "actors": [
+        "samaritan",
         "traveller"
-       ]
+       ],
+       "emotion": {
+        "samaritan": "love",
+        "traveller": "grief"
+       },
+       "intensity": 2,
+       "delivery": "soft"
       }
      ]
     },
@@ -1707,31 +1990,51 @@
       {
        "art": "rock",
        "x": 1500.0
+      },
+      {
+       "art": "jar",
+       "x": 400.0,
+       "s": 0.7
       }
      ],
      "lines": [
       {
-       "say": "He went to him and knelt down in the dust.",
+       "say": "He took the jar from his donkey, his own supplies for the journey.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "worried"
+        "samaritan": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "samaritan": "hold:jar"
+       }
+      },
+      {
+       "say": "He poured oil and wine on the man's wounds.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "determined"
        },
        "intensity": 2,
        "action": {
         "samaritan": "kneel"
-       }
+       },
+       "verse": "Luke 10:34"
       },
       {
-       "say": "He poured oil and wine on his wounds, and bandaged them.",
+       "say": "The wine to clean them, the oil to soothe them, the best medicine a traveller could carry.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "worried"
+        "samaritan": "calm"
        },
        "intensity": 2,
        "action": {
@@ -1739,102 +2042,107 @@
        }
       },
       {
-       "say": "Wine cleaned the wounds, and olive oil soothed them; it was the medicine of that world.",
+       "say": "Then he tore cloth into strips and bandaged the wounds, one by one.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "worried"
+        "samaritan": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "samaritan": "drop:jar"
+       }
       },
       {
-       "say": "He was using up his own supplies, goods he may have meant to sell.",
+       "say": "The man stirred, and opened his eyes, and saw who was helping him.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "sit"
+       }
+      },
+      {
+       "say": "A Samaritan.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "shocked"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "The Samaritan said nothing about that.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "worried"
+        "samaritan": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "samaritan": "reach"
+       }
       },
       {
-       "say": "And he tore cloth, perhaps from his own garments, to make bandages.",
+       "say": "He lifted him to his feet.",
        "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "worried"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Easy now, I have you.",
-       "by": "samaritan",
-       "to": "traveller",
        "actors": [
         "samaritan",
         "traveller"
        ],
        "emotion": {
-        "samaritan": "love",
-        "traveller": "hope"
+        "samaritan": "determined",
+        "traveller": "shocked"
        },
        "intensity": 2,
-       "delivery": "soft"
+       "action": {
+        "traveller": "stand"
+       }
       },
       {
-       "say": "The traveller opened his eyes, and saw a face he would never have chosen to see.",
+       "say": "And he helped him to the donkey, and set him on his own animal.",
        "by": "narrator",
        "actors": [
+        "samaritan",
         "traveller"
        ],
        "emotion": {
-        "traveller": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Then the Samaritan lifted him onto his own animal.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "love"
+        "samaritan": "determined",
+        "traveller": "weary"
        },
        "intensity": 2,
        "action": {
-        "samaritan": "carry"
+        "samaritan": "walk:500"
        }
       },
       {
-       "say": "And he walked beside it, through the dark, leading it slowly down the road.",
+       "say": "Then he walked beside it, on foot, through the dark, all the way down the road.",
        "by": "narrator",
        "actors": [
-        "samaritan"
+        "samaritan",
+        "traveller"
        ],
        "emotion": {
-        "samaritan": "love"
+        "samaritan": "determined",
+        "traveller": "weary"
        },
        "intensity": 2,
-       "action": {
-        "samaritan": "walk:1500"
-       }
-      },
-      {
-       "say": "He had made himself the servant, on foot, while the stranger rode.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "love"
-       },
-       "intensity": 2
+       "exit": [
+        "samaritan:walk",
+        "traveller:walk",
+        "donkey:walk"
+       ]
       }
      ]
     }
@@ -1845,30 +2153,24 @@
    "ref": "Luke 10:34-35",
    "scenes": [
     {
-     "place": "city",
+     "place": "town",
      "sky": "night",
      "fx": [
       "fireflies"
      ],
      "cast": [
       {
-       "who": "samaritan",
-       "x": 700.0
-      },
-      {
-       "who": "traveller",
-       "x": 950.0,
-       "acts": [
-        {
-         "do": "lie",
-         "at": 0
-        }
-       ]
-      },
-      {
        "who": "innkeeper",
        "x": 1350.0,
        "flip": true
+      },
+      {
+       "who": "samaritan",
+       "x": 300.0
+      },
+      {
+       "who": "traveller",
+       "x": 400.0
       }
      ],
      "props": [
@@ -1884,25 +2186,49 @@
       },
       {
        "art": "donkey",
-       "x": 300.0
+       "x": 150.0
+      },
+      {
+       "art": "fire",
+       "x": 1150.0,
+       "s": 0.6
       }
      ],
      "lines": [
       {
-       "say": "He brought him to an inn and took care of him through the night.",
+       "say": "Late that night they came to an inn beside the road.",
        "by": "narrator",
        "actors": [
         "samaritan",
+        "traveller"
+       ],
+       "emotion": {
+        "samaritan": "determined",
+        "traveller": "weary"
+       },
+       "intensity": 2,
+       "enter": [
+        "samaritan:walk",
+        "traveller:walk"
+       ]
+      },
+      {
+       "say": "The innkeeper came out with a lamp to see who was knocking so late.",
+       "by": "narrator",
+       "actors": [
         "innkeeper"
        ],
        "emotion": {
-        "samaritan": "love",
         "innkeeper": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "innkeeper": "hold:lamp"
+       },
+       "verse": "Luke 10:34"
       },
       {
-       "say": "The innkeeper must have stared at the pair of them.",
+       "say": "He saw a Samaritan, holding up a half-dead Jew.",
        "by": "narrator",
        "actors": [
         "innkeeper"
@@ -1913,18 +2239,40 @@
        "intensity": 3
       },
       {
-       "say": "A Samaritan arriving in the dark with a beaten Jew on his donkey was not a common sight.",
+       "say": "The Samaritan carried him inside.",
        "by": "narrator",
        "actors": [
-        "innkeeper"
+        "samaritan",
+        "traveller"
        ],
        "emotion": {
-        "innkeeper": "surprise"
+        "samaritan": "determined",
+        "traveller": "weary"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "samaritan": "walk:950"
+       },
+       "move": {
+        "traveller": "walk:1050"
+       }
       },
       {
-       "say": "All night the Samaritan sat by the man, changing his bandages and giving him water.",
+       "say": "He laid him on a mat by the fire.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "lie"
+       }
+      },
+      {
+       "say": "And he stayed with him all night, and took care of him.",
        "by": "narrator",
        "actors": [
         "samaritan"
@@ -1936,11 +2284,110 @@
        "action": {
         "samaritan": "kneel"
        }
+      },
+      {
+       "say": "The innkeeper watched, and did not quite know what to make of it.",
+       "by": "narrator",
+       "actors": [
+        "innkeeper"
+       ],
+       "emotion": {
+        "innkeeper": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was a risky thing for a Samaritan to do.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "worried"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "In a Jewish town, a Samaritan bringing in a beaten Jew might easily be blamed for the beating.",
+       "by": "narrator",
+       "actors": [
+        "innkeeper"
+       ],
+       "emotion": {
+        "innkeeper": "cunning"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The man's family might even come looking for revenge.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He stayed anyway.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "love"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Some time in the night, the wounded man woke and saw the stranger sitting by the fire.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "sit"
+       }
+      },
+      {
+       "say": "Why did you stop?",
+       "by": "traveller",
+       "to": "samaritan",
+       "actors": [
+        "traveller",
+        "samaritan"
+       ],
+       "emotion": {
+        "traveller": "curious",
+        "samaritan": "love"
+       },
+       "intensity": 2,
+       "delivery": "whisper"
+      },
+      {
+       "say": "You were lying in the road. Rest now. You are safe.",
+       "by": "samaritan",
+       "to": "traveller",
+       "actors": [
+        "samaritan",
+        "traveller"
+       ],
+       "emotion": {
+        "samaritan": "serene",
+        "traveller": "curious"
+       },
+       "intensity": 2,
+       "delivery": "soft"
       }
      ]
     },
     {
-     "place": "city",
+     "place": "town",
      "sky": "dawn",
      "fx": [],
      "cast": [
@@ -1972,69 +2419,44 @@
       },
       {
        "art": "coin",
-       "x": 960.0,
-       "y": 760.0,
+       "x": 1160.0,
        "s": 0.6
+      },
+      {
+       "art": "donkey",
+       "x": 150.0
       }
      ],
      "lines": [
       {
-       "say": "The next day, when he had to leave, he took out two silver coins and gave them to the innkeeper.",
+       "say": "The next morning, the Samaritan had to go on with his journey.",
        "by": "narrator",
        "actors": [
-        "samaritan",
-        "innkeeper"
+        "samaritan"
        ],
        "emotion": {
-        "samaritan": "love",
-        "innkeeper": "surprise"
+        "samaritan": "calm"
+       },
+       "intensity": 2,
+       "verse": "Luke 10:35"
+      },
+      {
+       "say": "He found the innkeeper, and reached into his own purse.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "determined"
        },
        "intensity": 2,
        "action": {
-        "samaritan": "reach"
-       },
-       "verse": "Luke 10:35"
+        "samaritan": "walk:1000"
+       }
       },
       {
-       "say": "Two denarii were two days' wages for a working man.",
+       "say": "He gave him two silver coins, two denarii.",
        "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "At the rates of the time, it could pay for a room and food for several weeks.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Take care of him.",
-       "by": "samaritan",
-       "to": "innkeeper",
-       "actors": [
-        "samaritan",
-        "innkeeper"
-       ],
-       "emotion": {
-        "samaritan": "calm",
-        "innkeeper": "surprise"
-       },
-       "intensity": 2,
-       "verse": "Luke 10:35"
-      },
-      {
-       "say": "And whatever more you spend, I will repay you when I return.",
-       "by": "samaritan",
        "to": "innkeeper",
        "actors": [
         "samaritan",
@@ -2046,11 +2468,17 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "point"
-       }
+        "samaritan": "give:coin"
+       },
+       "enter": [
+        "coin"
+       ],
+       "offscreen": [
+        "purse"
+       ]
       },
       {
-       "say": "It was an open account, a promise with no limit.",
+       "say": "That was two days' wages for a working man, enough for weeks at an inn.",
        "by": "narrator",
        "actors": [
         "innkeeper"
@@ -2060,47 +2488,216 @@
        },
        "intensity": 2,
        "action": {
+        "innkeeper": "hold:coin"
+       }
+      },
+      {
+       "say": "Take care of him.",
+       "by": "samaritan",
+       "to": "innkeeper",
+       "actors": [
+        "samaritan",
+        "innkeeper"
+       ],
+       "emotion": {
+        "samaritan": "calm",
+        "innkeeper": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "samaritan": "point"
+       },
+       "verse": "Luke 10:35"
+      },
+      {
+       "say": "And whatever more you spend, I will repay you when I come back.",
+       "by": "samaritan",
+       "to": "innkeeper",
+       "actors": [
+        "samaritan",
+        "innkeeper"
+       ],
+       "emotion": {
+        "samaritan": "serene",
+        "innkeeper": "awe"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It was a blank cheque, given to a stranger for a stranger.",
+       "by": "narrator",
+       "actors": [
+        "innkeeper"
+       ],
+       "emotion": {
+        "innkeeper": "happy"
+       },
+       "intensity": 2,
+       "action": {
         "innkeeper": "nod"
        }
       },
       {
-       "say": "A man who was robbed of everything could easily have been held in debt by the inn, or sold to pay it.",
+       "say": "And then he was gone, down the road, with his donkey.",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "determined"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The Samaritan made sure that could never happen.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "determined"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Then he went on his way, and the story never mentions him again.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "determined"
+        "samaritan": "serene"
        },
        "intensity": 2,
        "action": {
-        "samaritan": "walk:1800"
+        "samaritan": "walk:600"
+       },
+       "exit": [
+        "samaritan:walk",
+        "donkey:walk"
+       ]
+      },
+      {
+       "say": "Behind him, the man who had been left for dead was alive, and safe, and cared for.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "sit"
+       }
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "traveller",
+       "x": 700.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "innkeeper",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1650.0,
+       "s": 0.9
+      },
+      {
+       "art": "bread",
+       "x": 1100.0,
+       "s": 0.6
+      },
+      {
+       "art": "cup",
+       "x": 1150.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "Jesus ends the Samaritan's part there, but we can imagine the days that followed.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "weary"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "jesus",
+        "samaritan"
+       ]
+      },
+      {
+       "say": "The innkeeper brought bread and water, as he had been paid to do.",
+       "by": "narrator",
+       "actors": [
+        "innkeeper"
+       ],
+       "emotion": {
+        "innkeeper": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "innkeeper": "hold:bread"
        }
       },
       {
-       "say": "He did not wait for thanks, and he did not leave his name.",
+       "say": "And slowly, the traveller got his strength back.",
+       "by": "narrator",
+       "to": "traveller",
+       "actors": [
+        "innkeeper",
+        "traveller"
+       ],
+       "emotion": {
+        "innkeeper": "calm",
+        "traveller": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "innkeeper": "give:bread"
+       }
+      },
+      {
+       "say": "Sooner or later he would have asked who had brought him there.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "sit"
+       }
+      },
+      {
+       "say": "A Samaritan. He paid for everything, and said he would come back to pay the rest.",
+       "by": "innkeeper",
+       "to": "traveller",
+       "actors": [
+        "innkeeper",
+        "traveller"
+       ],
+       "emotion": {
+        "innkeeper": "amused",
+        "traveller": "curious"
+       },
+       "intensity": 2,
+       "delivery": "slow"
+      },
+      {
+       "say": "He had been rescued by a man he had been raised to despise.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "traveller": "awe"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "And he would never hear the word Samaritan in quite the same way again.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -2108,7 +2705,13 @@
        "emotion": {
         "traveller": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "traveller": "stand"
+       },
+       "offscreen": [
+        "samaritan"
+       ]
       }
      ]
     }
@@ -2130,14 +2733,14 @@
        "x": 700.0
       },
       {
-       "who": "lawyer",
-       "x": 1200.0,
-       "flip": true
-      },
-      {
        "who": "crowd",
        "x": 1650.0,
        "n": 6
+      },
+      {
+       "who": "lawyer",
+       "x": 1200.0,
+       "flip": true
       }
      ],
      "props": [
@@ -2149,7 +2752,18 @@
      ],
      "lines": [
       {
-       "say": "Jesus finished the story, and turned to the lawyer.",
+       "say": "Jesus finished the story, and turned back to the expert in the Law.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The lawyer had asked, who is my neighbour, so that he would know whom he had to love.",
        "by": "narrator",
        "actors": [
         "jesus",
@@ -2157,9 +2771,23 @@
        ],
        "emotion": {
         "jesus": "calm",
-        "lawyer": "pride"
+        "lawyer": "worried"
        },
        "intensity": 2
+      },
+      {
+       "say": "Jesus turned the question around.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "raise"
+       }
       },
       {
        "say": "Which of these three, do you think, proved to be a neighbour to the man who fell among the robbers?",
@@ -2170,17 +2798,17 @@
         "lawyer"
        ],
        "emotion": {
-        "jesus": "curious",
-        "lawyer": "pride"
+        "jesus": "calm",
+        "lawyer": "worried"
        },
        "intensity": 2,
        "action": {
-        "jesus": "point"
+        "jesus": "reach"
        },
        "verse": "Luke 10:36"
       },
       {
-       "say": "Notice what Jesus did with the question.",
+       "say": "The answer was obvious, and it was painful.",
        "by": "narrator",
        "actors": [
         "lawyer"
@@ -2188,43 +2816,10 @@
        "emotion": {
         "lawyer": "shame"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
-       "say": "The lawyer had asked, who is my neighbour, meaning, whom must I love.",
-       "by": "narrator",
-       "actors": [
-        "lawyer"
-       ],
-       "emotion": {
-        "lawyer": "shame"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Jesus asked back, who acted like a neighbour.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "curious"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The question is no longer, who deserves my love, but, whose love am I willing to become.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "curious"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "And now the lawyer had to answer in front of everyone.",
+       "say": "The expert could not even bring himself to say the word Samaritan.",
        "by": "narrator",
        "actors": [
         "lawyer"
@@ -2233,9 +2828,9 @@
         "lawyer": "worried"
        },
        "intensity": 2,
-       "action": {
-        "lawyer": "look"
-       }
+       "offscreen": [
+        "samaritan"
+       ]
       },
       {
        "say": "The one who showed him mercy.",
@@ -2247,28 +2842,14 @@
        ],
        "emotion": {
         "lawyer": "shame",
-        "jesus": "curious"
+        "jesus": "calm"
        },
        "intensity": 2,
        "delivery": "soft",
        "verse": "Luke 10:37"
       },
       {
-       "say": "He could not bring himself to say the word Samaritan.",
-       "by": "narrator",
-       "actors": [
-        "lawyer"
-       ],
-       "emotion": {
-        "lawyer": "shame"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "samaritan"
-       ]
-      },
-      {
-       "say": "Go, and do likewise.",
+       "say": "You go, and do likewise.",
        "by": "jesus",
        "to": "lawyer",
        "actors": [
@@ -2281,9 +2862,81 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach"
+        "jesus": "point"
        },
+       "delivery": "slow",
        "verse": "Luke 10:37"
+      },
+      {
+       "say": "The crowd murmured.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "surprise"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The lawyer had wanted to know who qualified to be his neighbour.",
+       "by": "narrator",
+       "actors": [
+        "lawyer"
+       ],
+       "emotion": {
+        "lawyer": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Notice that Jesus never told him where the neighbourhood ends.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "lawyer"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "lawyer": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "He moved the question from the man who needs help to the man who gives it.",
+       "by": "narrator",
+       "actors": [
+        "lawyer"
+       ],
+       "emotion": {
+        "lawyer": "curious"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "traveller"
+       ]
+      },
+      {
+       "say": "In the story, the neighbour is not the one lying in the ditch; the neighbour is the one who stops.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "curious"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus told him to stop asking who deserves love, and start being a neighbour to anyone in need.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
       }
      ]
     },
@@ -2310,20 +2963,20 @@
      ],
      "lines": [
       {
-       "say": "The lawyer was not the only one who needed to hear it.",
+       "say": "Among the disciples listening, one man must have felt the story land.",
        "by": "narrator",
        "actors": [
         "jesus",
         "john"
        ],
        "emotion": {
-        "jesus": "calm",
-        "john": "angry"
+        "jesus": "serene",
+        "john": "shame"
        },
        "intensity": 2
       },
       {
-       "say": "Only a chapter earlier, Luke tells how a Samaritan village refused to welcome Jesus on his way to Jerusalem.",
+       "say": "Not long before, Jesus had sent messengers ahead into a Samaritan village to prepare a place for him.",
        "by": "narrator",
        "actors": [
         "john"
@@ -2332,20 +2985,21 @@
         "john": "angry"
        },
        "intensity": 2,
+       "verse": "Luke 9:52",
        "offscreen": [
         "samaritan"
        ]
       },
       {
-       "say": "James and John, two of his closest disciples, were furious.",
+       "say": "The village refused to welcome him, because he was headed for Jerusalem.",
        "by": "narrator",
        "actors": [
         "john"
        ],
        "emotion": {
-        "john": "angry"
+        "john": "rage"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
        "say": "Lord, do you want us to call fire down from heaven to destroy them?",
@@ -2357,17 +3011,20 @@
        ],
        "emotion": {
         "john": "rage",
-        "jesus": "calm"
+        "jesus": "serene"
        },
        "intensity": 3,
        "action": {
         "john": "point"
        },
        "delivery": "shout",
-       "verse": "Luke 9:54"
+       "verse": "Luke 9:54",
+       "offscreen": [
+        "fire"
+       ]
       },
       {
-       "say": "Jesus turned and rebuked them, and they simply went on to another village.",
+       "say": "Jesus turned and rebuked them, and they went on to another village.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -2378,71 +3035,47 @@
        "intensity": 2,
        "action": {
         "jesus": "shake"
-       }
+       },
+       "verse": "Luke 9:55"
       },
       {
-       "say": "Now the same disciples heard their teacher make a Samaritan the model of love.",
+       "say": "And now Jesus had made a Samaritan the hero of his story.",
        "by": "narrator",
        "actors": [
-        "jesus",
         "john"
        ],
        "emotion": {
-        "jesus": "sad",
         "john": "shame"
        },
        "intensity": 2,
+       "action": {
+        "john": "bow"
+       },
        "offscreen": [
         "samaritan"
        ]
       },
       {
-       "say": "It was not the only time.",
+       "say": "John would later be remembered as the apostle of love.",
        "by": "narrator",
        "actors": [
+        "john",
         "jesus"
        ],
        "emotion": {
+        "john": "curious",
         "jesus": "sad"
        },
        "intensity": 2
       },
       {
-       "say": "In John's gospel, Jesus asks a Samaritan woman for a drink at a well, and talks with her as no rabbi would.",
+       "say": "Perhaps this story was part of how he learned it.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "john"
        ],
        "emotion": {
-        "jesus": "love"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "samaritan"
-       ]
-      },
-      {
-       "say": "In Luke, he heals ten lepers, and the only one who comes back to thank him is a Samaritan.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "love"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "samaritan"
-       ]
-      },
-      {
-       "say": "Again and again, the outsider is the one who sees clearly.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
+        "john": "hope"
        },
        "intensity": 2
       }
@@ -2473,54 +3106,7 @@
      ],
      "lines": [
       {
-       "say": "The story is so familiar now that it is easy to miss how much it offended.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The heroes of the faith walked past, and the hero of the story was the enemy.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "For the Jewish listener, the story forced a choice.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Imagine being the man in the ditch, and the only hand reaching down belongs to someone you were raised to hate.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "traveller"
-       ]
-      },
-      {
-       "say": "Would you take it?",
+       "say": "The story works on every listener in a different way.",
        "by": "narrator",
        "actors": [
         "jesus"
@@ -2531,52 +3117,27 @@
        "intensity": 2
       },
       {
-       "say": "And if you would take it, how can you refuse to offer it?",
+       "say": "Read one way, it is about who we are willing to help.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "There are three ways of looking at the man in the road in this story.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "calm"
+        "jesus": "serene"
        },
        "intensity": 2,
        "action": {
-        "jesus": "raise"
-       },
-       "offscreen": [
-        "traveller"
-       ]
+        "jesus": "look"
+       }
       },
       {
-       "say": "The robbers looked at him and saw something to use: a cloak, a purse, an easy target.",
+       "say": "The priest and the Levite were not monsters.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The priest and the Levite looked at him and saw a problem: a risk, a delay, a threat to their purity.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "calm"
+        "jesus": "sad"
        },
        "intensity": 2,
        "offscreen": [
@@ -2584,175 +3145,358 @@
        ]
       },
       {
-       "say": "The Samaritan looked at him and saw a person in pain, and that was enough.",
+       "say": "They had reasons, good religious reasons, to keep their distance.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "samaritan"
-       ]
-      },
-      {
-       "say": "Notice too what his mercy cost.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "love"
+        "jesus": "worried"
        },
        "intensity": 2
       },
       {
-       "say": "It cost him time, because he stopped in a place where stopping was dangerous.",
+       "say": "Their reasons are always available to us too: too busy, too risky, not my responsibility.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "worried"
        },
        "intensity": 2
       },
       {
-       "say": "It cost him money: the oil, the wine, the inn, and an open promise to pay more.",
+       "say": "Read another way, it is about who we are willing to be helped by.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "It cost him comfort, since he walked so the wounded man could ride.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "love"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "traveller"
-       ]
-      },
-      {
-       "say": "And it may have cost him his reputation, a Samaritan walking into a Jewish inn with a Jewish man he had no reason to love.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "samaritan"
-       ]
-      },
-      {
-       "say": "Mercy, in this story, is not a feeling; it is a long list of practical, costly actions.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Some early Christian writers read the parable as a picture of Jesus himself.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Humanity lies wounded by the road, the Law and the priesthood cannot heal it, and a despised outsider comes down to bind up the wounds.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He pays the price, and he promises to return.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "But Jesus ended the story with an instruction, not an idea.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Go and do likewise.",
-       "by": "narrator",
-       "actors": [
-        "jesus"
-       ],
-       "emotion": {
-        "jesus": "hope"
+        "jesus": "calm"
        },
        "intensity": 2,
        "action": {
-        "jesus": "bless"
+        "jesus": "reach"
        }
       },
       {
-       "say": "Do not ask where the edge of your duty lies.",
+       "say": "The man in the ditch did not get to choose his rescuer.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
-        "jesus": "hope"
+        "jesus": "love"
        },
        "intensity": 2
       },
       {
-       "say": "Ask who is lying in the road in front of you, and stop.",
+       "say": "He was saved by the one person he had been taught to despise.",
        "by": "narrator",
        "actors": [
         "jesus"
        ],
        "emotion": {
         "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Count what the Samaritan did: he saw, he felt, he went, he bandaged, he lifted, he carried, he paid, and he promised to come back.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "point"
+       },
+       "offscreen": [
+        "samaritan"
+       ]
+      },
+      {
+       "say": "The priest and the Levite only saw, and passed by.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "sad"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "levite"
+       ]
+      },
+      {
+       "say": "And many early Christians read it a third way.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "They saw in the Samaritan a picture of Jesus himself.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
+       },
+       "intensity": 1,
+       "offscreen": [
+        "samaritan"
+       ]
+      },
+      {
+       "say": "An outsider, rejected by his own, who found humanity beaten and left half dead by the road.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "serene"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Who stopped, and knelt, and paid the cost himself, and promised to come back.",
+       "by": "narrator",
+       "actors": [
+        "jesus"
+       ],
+       "emotion": {
+        "jesus": "love"
        },
        "intensity": 2
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "On the Way to the Sermon",
+   "ref": "Luke 10:37",
+   "scenes": [
     {
      "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "slumped",
+       "x": 1100.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "student",
+       "x": 200.0
+      }
+     ],
+     "props": [
+      {
+       "art": "house",
+       "x": 1350.0,
+       "s": 0.9
+      },
+      {
+       "art": "scroll",
+       "x": 200.0,
+       "id": "notes",
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the early 1970s, two psychologists at Princeton University ran an experiment built around this very story.",
+       "by": "narrator",
+       "actors": [
+        "slumped"
+       ],
+       "emotion": {
+        "slumped": "despair"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "They asked a group of seminary students, young men training to be ministers, to prepare a short talk.",
+       "by": "narrator",
+       "actors": [
+        "student"
+       ],
+       "emotion": {
+        "student": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "student": "hold:notes"
+       }
+      },
+      {
+       "say": "Some were given a talk about jobs; others were given the parable of the Good Samaritan.",
+       "by": "narrator",
+       "actors": [
+        "student"
+       ],
+       "emotion": {
+        "student": "curious"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "samaritan"
+       ]
+      },
+      {
+       "say": "Then each student was sent across campus to another building to give his talk.",
+       "by": "narrator",
+       "actors": [
+        "student"
+       ],
+       "emotion": {
+        "student": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "student": "walk:600"
+       }
+      },
+      {
+       "say": "Some were told they had plenty of time; others were told they were already late.",
+       "by": "narrator",
+       "actors": [
+        "student"
+       ],
+       "emotion": {
+        "student": "fear"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "On the way, in a doorway, sat a man slumped over, coughing and groaning.",
+       "by": "narrator",
+       "actors": [
+        "slumped"
+       ],
+       "emotion": {
+        "slumped": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "slumped": "weep"
+       }
+      },
+      {
+       "say": "He was an actor, placed there by the researchers to see who would stop.",
+       "by": "narrator",
+       "actors": [
+        "student",
+        "slumped"
+       ],
+       "emotion": {
+        "student": "worried",
+        "slumped": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "student": "walk:900"
+       }
+      },
+      {
+       "say": "Of the students who were in a hurry, only about one in ten stopped to help.",
+       "by": "narrator",
+       "actors": [
+        "student"
+       ],
+       "emotion": {
+        "student": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "student": "look"
+       }
+      },
+      {
+       "say": "Some literally stepped over the man on their way to talk about the Good Samaritan.",
+       "by": "narrator",
+       "actors": [
+        "student"
+       ],
+       "emotion": {
+        "student": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "student": "walk:1600"
+       },
+       "offscreen": [
+        "traveller",
+        "samaritan"
+       ]
+      },
+      {
+       "say": "What best predicted who stopped was not how religious they were, or which talk they were carrying.",
+       "by": "narrator",
+       "actors": [
+        "student"
+       ],
+       "emotion": {
+        "student": "worried"
+       },
+       "intensity": 2,
+       "exit": [
+        "student:walk"
+       ]
+      },
+      {
+       "say": "It was whether they were in a hurry.",
+       "by": "narrator",
+       "actors": [
+        "slumped"
+       ],
+       "emotion": {
+        "slumped": "sad"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "The priest and the Levite may not have been cruel men at all; they may simply have been busy.",
+       "by": "narrator",
+       "actors": [
+        "slumped"
+       ],
+       "emotion": {
+        "slumped": "weary"
+       },
+       "intensity": 2,
+       "offscreen": [
+        "levite"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Go and Do Likewise",
+   "ref": "Luke 10:37",
+   "scenes": [
+    {
+     "place": "town",
      "sky": "dusk",
      "fx": [
       "fireflies"
@@ -2782,98 +3526,99 @@
      ],
      "lines": [
       {
-       "say": "The story has travelled further than almost any other Jesus told.",
+       "say": "The lawyer asked, who is my neighbour.",
+       "by": "narrator",
+       "actors": [
+        "traveller",
+        "samaritan"
+       ],
+       "emotion": {
+        "traveller": "joy",
+        "samaritan": "serene"
+       },
+       "intensity": 3
+      },
+      {
+       "say": "He wanted a definition, a boundary, a list.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "Jesus gave him a person instead, kneeling in the dust beside a stranger.",
+       "by": "narrator",
+       "actors": [
+        "traveller",
+        "samaritan"
+       ],
+       "emotion": {
+        "traveller": "love",
+        "samaritan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "embrace"
+       },
+       "offscreen": [
+        "jesus"
+       ]
+      },
+      {
+       "say": "Mercy, in this story, is not a feeling; it is something done with hands and money and time.",
+       "by": "narrator",
+       "actors": [
+        "traveller",
+        "samaritan"
+       ],
+       "emotion": {
+        "traveller": "calm",
+        "samaritan": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "It cost the Samaritan a day of his journey, two silver coins, a night without sleep, and the risk of being blamed.",
+       "by": "narrator",
+       "actors": [
+        "samaritan"
+       ],
+       "emotion": {
+        "samaritan": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "samaritan": "work"
+       },
+       "offscreen": [
+        "coin"
+       ]
+      },
+      {
+       "say": "On the night before he was killed in April 1968, Martin Luther King Jr. preached about this road.",
        "by": "narrator",
        "actors": [
         "samaritan",
         "traveller"
        ],
        "emotion": {
-        "samaritan": "love",
-        "traveller": "love"
+        "samaritan": "serene",
+        "traveller": "calm"
        },
-       "intensity": 2,
-       "offscreen": [
-        "jesus"
-       ]
+       "intensity": 2
       },
       {
-       "say": "The phrase good Samaritan entered languages all over the world as a name for a stranger who helps.",
+       "say": "He said the priest and the Levite asked themselves, if I stop to help this man, what will happen to me?",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Hospitals, charities and rescue services have been named after him.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Many countries have good Samaritan laws, which protect people who stop to help in an emergency.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "love"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "And yet the word good was never in the story.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Jesus never called him good; he simply showed what he did.",
-       "by": "narrator",
-       "actors": [
-        "samaritan"
-       ],
-       "emotion": {
-        "samaritan": "calm"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "jesus"
-       ]
-      },
-      {
-       "say": "On the night before he was killed in 1968, Martin Luther King preached on this parable.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He suggested that the priest and the Levite asked themselves what would happen to them if they stopped.",
-       "by": "narrator",
-       "actors": [
-        "traveller"
-       ],
-       "emotion": {
-        "traveller": "hope"
+        "samaritan": "worried"
        },
        "intensity": 2,
        "offscreen": [
@@ -2882,31 +3627,18 @@
        ]
       },
       {
-       "say": "The Samaritan, he said, reversed the question, and asked what would happen to the man if he did not.",
+       "say": "But the Samaritan reversed the question: if I do not stop to help this man, what will happen to him?",
        "by": "narrator",
        "actors": [
         "samaritan"
        ],
        "emotion": {
-        "samaritan": "determined"
+        "samaritan": "love"
        },
-       "intensity": 2
+       "intensity": 3
       },
       {
-       "say": "That reversal is the whole parable.",
-       "by": "narrator",
-       "actors": [
-        "samaritan",
-        "traveller"
-       ],
-       "emotion": {
-        "samaritan": "determined",
-        "traveller": "hope"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The road from Jerusalem to Jericho still runs through the desert hills.",
+       "say": "The question is not who is my neighbour.",
        "by": "narrator",
        "actors": [
         "samaritan"
@@ -2914,13 +3646,23 @@
        "emotion": {
         "samaritan": "serene"
        },
-       "intensity": 2,
-       "action": {
-        "samaritan": "walk:1800"
-       }
+       "intensity": 2
       },
       {
-       "say": "And on every road, somewhere, someone is lying by the side of it, waiting to see who will stop.",
+       "say": "The question is, to whom can I be a neighbour, today, on whatever road I am walking.",
+       "by": "narrator",
+       "actors": [
+        "samaritan",
+        "traveller"
+       ],
+       "emotion": {
+        "samaritan": "love",
+        "traveller": "calm"
+       },
+       "intensity": 2
+      },
+      {
+       "say": "And the answer is whoever is lying in front of you.",
        "by": "narrator",
        "actors": [
         "traveller"
@@ -2928,7 +3670,26 @@
        "emotion": {
         "traveller": "hope"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "traveller": "bless"
+       }
+      },
+      {
+       "say": "Go, and do likewise.",
+       "by": "narrator",
+       "actors": [
+        "samaritan",
+        "traveller"
+       ],
+       "emotion": {
+        "samaritan": "joy",
+        "traveller": "hope"
+       },
+       "intensity": 3,
+       "action": {
+        "samaritan": "nod"
+       }
       }
      ]
     }
