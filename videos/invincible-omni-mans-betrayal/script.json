@@ -1710,7 +1710,13 @@
        "flip": true
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "art": "bed",
+       "x": 1500.0,
+       "s": 1.0
+      }
+     ],
      "lines": [
       {
        "say": "The whole world grieved for the Guardians. And Omni-Man, the only survivor, went back to work as if nothing had happened.",
@@ -1845,7 +1851,20 @@
        "flip": true
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "art": "camera",
+       "x": 1600.0,
+       "id": "cam",
+       "y": 470.0,
+       "s": 1.0
+      },
+      {
+       "art": "tv",
+       "x": 1000.0,
+       "s": 0.9
+      }
+     ],
      "lines": [
       {
        "say": "Meanwhile, Mark was learning to be a hero, and he was not very good at it yet.",
@@ -2795,7 +2814,14 @@
        "flip": true
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "art": "bed",
+       "x": 600.0,
+       "y": 862.0,
+       "s": 1.1
+      }
+     ],
      "lines": [
       {
        "say": "Mark woke up in a hospital bed. His mother was beside him. She had not slept for days.",
@@ -2942,7 +2968,13 @@
        "n": 5
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "art": "truck",
+       "x": 1650.0,
+       "s": 0.9
+      }
+     ],
      "lines": [
       {
        "say": "Weeks later, a yellow and blue figure rose over the rebuilt city.",

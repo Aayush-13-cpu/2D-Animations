@@ -44,7 +44,11 @@ DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock"}, r"coins?|silver|pu
            r"drums?": {"drum"}, r"mirrors?": {"mirror"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"fish": {"fish"},
            r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup"},
            r"lotus": {"lotus"}, r"cage": {"cage"}, r"masks?": {"mask"}, r"shields?": {"shield", "mirror"}, r"hammer": {"hammer"},
-           r"gauntlet|infinity stones?": {"gauntlet"}}
+           r"gauntlet|infinity stones?": {"gauntlet"}, r"swords?": {"sword"}, r"bowls?": {"bowl"}, r"knife|knives": {"knife", "sword"},
+           r"beds?": {"bed", "mat"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car"}, r"trucks?": {"truck"},
+           r"jets?|fighter planes?": {"jet"}, r"helicopters?": {"helicopter"}, r"tanks?": {"tank"}, r"television|tv": {"tv"},
+           r"computers?": {"computer"}, r"cameras?": {"camera"}, r"phones?": {"phone"}, r"torch(es)?": {"torch", "lamp"},
+           r"(glass|display) case": {"case"}}
 # Timed staging moves on a cast member, `at` seconds into the scene
 MOVES = ("walk", "run", "climb", "fly", "drift", "glide", "roll", "raise", "reach", "bless", "lower", "stand", "kneel",
          "bow", "sit", "lie", "collapse", "rock", "dance", "whirl", "sink", "grow", "appear", "vanish", "breathe", "flicker")
@@ -167,6 +171,12 @@ class Line(Strict):
     enter: list[str] = Field(default_factory=list)  # who/what comes on at this line's first word: "id" or "id:how"
     exit: list[str] = Field(default_factory=list)  # who/what goes off at this line: "id" or "id:how"
     move: dict[str, str] = Field(default_factory=dict)  # prop/person -> "walk:x" | "run:x" | "fly:x" | "lift:x" (carried) | "hop"
+    # an explainer graphic over the shot: "year:30 AD", "map:Jericho", "count:5000 fed", "tv:Breaking news".
+    # Years, big numbers and "on the news" are found in the narration without one (engine/adapt.py graphics)
+    graphic: str | None = Field(default=None, pattern=r"^(year|map|count|tv):.{1,40}$")
+    # a prompt to the viewer after this line: "ask:Which son are you more like?" (a comment question card) or
+    # "pause:Where is your boat still full?" (the frame dims: pause and think). Every video also ends on a question.
+    prompt: str | None = Field(default=None, pattern=r"^(ask|pause):.{3,110}$")
 
     @field_validator("say")
     @classmethod

@@ -1228,7 +1228,10 @@
        "intensity": 2,
        "action": {
         "nanin": "bow"
-       }
+       },
+       "offscreen": [
+        "sword"
+       ]
       },
       {
        "say": "Inside, there was almost nothing: a scroll, a single flower, the sound of the kettle.",
@@ -2861,6 +2864,13 @@
        "art": "broom",
        "x": 560.0,
        "s": 0.9
+      },
+      {
+       "art": "sword",
+       "x": 1250.0,
+       "id": "sw",
+       "y": 850.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -2889,7 +2899,7 @@
        },
        "intensity": 2,
        "action": {
-        "banzo": "look"
+        "banzo": "hold:sw"
        }
       },
       {

@@ -2131,6 +2131,13 @@
        "s": 0.7
       },
       {
+       "art": "bowl",
+       "x": 1150.0,
+       "id": "bw",
+       "y": 850.0,
+       "s": 0.7
+      },
+      {
        "art": "shards",
        "x": 1020.0,
        "y": 872.0,
@@ -2198,7 +2205,7 @@
        },
        "intensity": 2,
        "action": {
-        "ikkyu": "hold:cup"
+        "ikkyu": "hold:bw"
        }
       },
       {

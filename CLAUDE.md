@@ -41,7 +41,8 @@ One self-contained repo: every video is a hand-written, fully labelled `videos/<
 ├── engine/
 │   ├── narrate.py                    # Kokoro narration per line in the speaker's voice + Whisper word times
 │   ├── adapt.py                      # script + timing -> storyboard.json + manifest (emotions, actions, shot plan, captions)
-│   ├── qa.py                         # animation QA on a manifest (sliding, lockstep, camera repetition, framing)
+│   ├── qa.py                         # animation QA on a manifest (sliding, lockstep, camera repetition, framing, who is seen per line)
+│   ├── sound.py                      # runner: synthesised score (mood per chapter) + sound effects on the manifest's cues
 │   ├── stage.html                    # deterministic window.renderFrame(); ?video=<id>; THEMES = the three looks
 │   ├── render_chunk.py               # Playwright frames -> FFmpeg for one frame range
 │   └── setup_runner.sh               # runner package install
@@ -146,3 +147,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Directing rules (adapt.py `plan_coverage`):** each beat is cut into shots (PACE per genre); speech = close-up on
   the speaker, object = insert, action = medium, emotion = push; camera moves only when motivated; no jump cuts.
 - **Voices:** each character's Kokoro voice + speed is in its bible entry; the narrator is `am_michael` x0.95.
+- **Sound (workflow 2):** `engine/sound.py` synthesises music (mood per chapter, colour per genre) and effects (steps,
+  whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice and normalises to -14 LUFS.
+- **Explainer graphics:** years, big numbers and "on the news" in the narration become a year card / counter / TV
+  frame automatically; `g=map:Place` on a line drops a map pin. Script DEMANDS: a named object must be in the scene.

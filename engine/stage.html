@@ -316,6 +316,7 @@ function buildText(d, parent, sc) {
   if (d.style === "sfx") return buildSfx(d, parent, sc);
   if (d.style === "focus") return buildFocus(d, parent);
   if (d.style === "label") return buildLabel(d, parent, sc);
+  if (d.style === "graphic") return buildGraphic(d, parent);
   if (d.style === "cc" && TH.style === "comic") return buildBox({ ...d, style: "box" }, parent);  // comics letter narration in boxes
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   // chapter card: the title on a full frame of the theme's ink with a soft vignette, not over the action
@@ -509,6 +510,157 @@ function buildLabel(d, parent, sc) {  // explainer name tag: a lowercase name be
       arrow.setAttribute("d", `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${(p < 0.5 ? qx : mx).toFixed(1)} ${(p < 0.5 ? qy : my).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`
         + (p > 0.9 ? ` M${(bx - 22 * Math.cos(ang - 0.5)).toFixed(1)} ${(by - 22 * Math.sin(ang - 0.5)).toFixed(1)} L${bx.toFixed(1)} ${by.toFixed(1)} L${(bx - 22 * Math.cos(ang + 0.5)).toFixed(1)} ${(by - 22 * Math.sin(ang + 0.5)).toFixed(1)}` : ""));
       g.setAttribute("opacity", (clamp01(p * 3) * life.pOut).toFixed(3));
+    },
+  };
+}
+function buildGraphic(d, parent) {  // explainer graphics over the shot: a year card, a counter, a map pin, a TV frame
+  const g = el("g", {}, parent), r = rng(hash(d.text) + 7), sh = { "paint-order": "stroke", "stroke-linejoin": "round" };
+  const font = TH.display, ink = "#1e1a17", paper = TH.style === "ink" ? "#efe6d3" : "#f6efdc";
+  const txt = (x, y, size, fill, attrs, parentG) => el("text", { x, y, "font-family": font, "font-size": size, fill, "text-anchor": "middle", "dominant-baseline": "central", ...attrs }, parentG || g);
+  let draw;
+  if (d.graphic === "year") {  // a card slides in at top left, the year in big display type, an accent rule draws under it
+    const card = el("g", {}, g);
+    const box = el("rect", { x: 0, y: 0, width: 360, height: 150, rx: 14, fill: TH.plate, stroke: TH.accent, "stroke-width": 5 }, card);
+    const t = txt(180, 72, 96, TH.style === "ink" ? ink : TH.fill, { "font-weight": TH.weight, "letter-spacing": 3 }, card);
+    t.textContent = d.text.toUpperCase();
+    const rule = el("path", { d: "M40 124 L320 124", stroke: TH.accent, "stroke-width": 6, "stroke-linecap": "round", fill: "none", "stroke-dasharray": 280 }, card);
+    let w = 360;
+    draw = (p, life) => {
+      const k = EASE.easeOutBack(clamp01(p / 12));
+      card.setAttribute("transform", `translate(${lerp(-w - 40, 70, k).toFixed(1)} 70)`);
+      rule.setAttribute("stroke-dashoffset", (280 * (1 - clamp01((p - 8) / 14))).toFixed(1));
+      g.setAttribute("opacity", life.pOut.toFixed(3));
+    };
+    g.fit = () => { w = Math.max(360, t.getComputedTextLength() + 90); box.setAttribute("width", w); t.setAttribute("x", w / 2); rule.setAttribute("d", `M40 124 L${w - 40} 124`); };
+  } else if (d.graphic === "count") {  // a number counts up at the top of the frame, what it counts beneath
+    const [num, ...rest] = d.text.split(" "), N = parseInt(num, 10) || 0;
+    const big = txt(W / 2, 150, 150, TH.fill === "#1E1A17" ? ink : TH.fill, { "font-weight": TH.weight, stroke: TH.style === "ink" ? paper : "#111", "stroke-width": 14, ...sh });
+    const lab = txt(W / 2, 250, 54, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: "#111", "stroke-width": 9, ...sh });
+    lab.textContent = rest.join(" ");
+    draw = (p, life) => {
+      const k = EASE.easeOutCubic(clamp01(p / 36));
+      big.textContent = Math.round(N * k).toLocaleString("en-US");
+      const pop = 0.6 + 0.4 * EASE.easeOutBack(clamp01(p / 10));
+      big.setAttribute("transform", `translate(${W / 2} 150) scale(${pop.toFixed(3)}) translate(${-W / 2} -150)`);
+      lab.setAttribute("opacity", clamp01((p - 20) / 10).toFixed(3));
+      g.setAttribute("opacity", (clamp01(p / 4) * life.pOut).toFixed(3));
+    };
+  } else if (d.graphic === "map") {  // an inset map slides in at top right; a pin drops on the place and rings out
+    const map = el("g", {}, g), bw = 480, bh = 330;
+    el("rect", { width: bw, height: bh, rx: 12, fill: "#9cc3d6", stroke: ink, "stroke-width": 6 }, map);
+    const pts = [], cx = bw * (0.4 + 0.2 * r()), cy = bh * (0.45 + 0.1 * r());
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * Math.PI, rad = 120 + 60 * r(); pts.push([cx + rad * 1.35 * Math.cos(a), cy + rad * 0.8 * Math.sin(a)]); }
+    el("path", { d: "M" + pts.map(q => q.map(v => v.toFixed(0)).join(" ")).join(" L") + " Z", fill: TH.style === "ink" ? "#e6dcc4" : "#d9c48f", stroke: ink, "stroke-width": 4, "stroke-linejoin": "round" }, map);
+    for (let i = 0; i < 5; i++) { const x = cx - 120 + 240 * r(), y = cy - 70 + 120 * r(); el("path", { d: `M${(x - 16).toFixed(0)} ${y.toFixed(0)} L${x.toFixed(0)} ${(y - 22).toFixed(0)} L${(x + 16).toFixed(0)} ${y.toFixed(0)}`, fill: "none", stroke: "#7a6a48", "stroke-width": 4 }, map); }
+    const px = cx + 40 * (r() - 0.5), py = cy + 20 * (r() - 0.5);
+    const ring = el("circle", { cx: px, cy: py, r: 10, fill: "none", stroke: TH.accent, "stroke-width": 5 }, map);
+    const pin = el("path", { d: "M0 0 C-10 -14 -22 -26 -22 -40 A22 22 0 1 1 22 -40 C22 -26 10 -14 0 0 Z", fill: TH.accent, stroke: ink, "stroke-width": 4 }, map);
+    el("circle", { cx: 0, cy: -40, r: 8, fill: "#fff" }, pin);
+    const band = el("rect", { x: 3, y: bh - 66, width: bw - 6, height: 63, fill: "#111", opacity: 0.78 }, map);  // the name inside the map: never over a face
+    const tag = txt(bw / 2, bh - 34, 42, "#ffffff", { "font-family": BODY, "font-weight": 800 }, map);
+    tag.textContent = d.text;
+    draw = (p, life) => {
+      const k = EASE.easeOutCubic(clamp01(p / 12));
+      map.setAttribute("transform", `translate(${lerp(W + 40, W - bw - 70, k).toFixed(1)} 60)`);
+      const q = clamp01((p - 10) / 14);
+      pin.setAttribute("transform", `translate(${px.toFixed(1)} ${lerp(py - 160, py, EASE.easeOutBack(q)).toFixed(1)})`);
+      pin.setAttribute("opacity", q > 0 ? 1 : 0);
+      const rp = ((p - 24) % 40) / 40;
+      ring.setAttribute("r", (10 + 50 * Math.max(0, rp)).toFixed(1)); ring.setAttribute("opacity", p > 24 ? (1 - rp).toFixed(3) : 0);
+      tag.setAttribute("opacity", clamp01((p - 22) / 8).toFixed(3)); band.setAttribute("opacity", (0.78 * clamp01((p - 18) / 8)).toFixed(3));
+      g.setAttribute("opacity", life.pOut.toFixed(3));
+    };
+  } else if (d.graphic === "ask") {  // a question to the viewer: a card rises at the bottom, "tell us in the comments"
+    const card = el("g", {}, g), bw = 1180;
+    const box = el("rect", { x: -bw / 2, y: -86, width: bw, height: 172, rx: 22, fill: "#ffffff", stroke: TH.accent, "stroke-width": 7 }, card);
+    el("path", { d: "M-520 -40 h96 a14 14 0 0 1 14 14 v52 a14 14 0 0 1 -14 14 h-50 l-26 22 v-22 h-20 a14 14 0 0 1 -14 -14 v-52 a14 14 0 0 1 14 -14 Z", fill: TH.accent, stroke: ink, "stroke-width": 4 }, card);
+    txt(-472, -2, 46, "#fff", { "font-family": BODY, "font-weight": 900 }, card).textContent = "?";
+    const q = el("text", { x: 50, y: -18, "font-family": BODY, "font-weight": 800, "font-size": 44, fill: ink, "text-anchor": "middle", "dominant-baseline": "central" }, card);
+    const hint = txt(50, 52, 30, "#5a5a5a", { "font-family": BODY, "font-weight": 700 }, card);
+    hint.textContent = "Tell us in the comments \u2193";
+    let lines = [d.text];
+    g.fit = () => { lines = wrapText(q, d.text, bw - 260); q.textContent = ""; letter(q, lines.slice(0, 2), 50, 50); if (lines.length > 1) { q.setAttribute("y", -30); hint.setAttribute("y", 62); box.setAttribute("y", -110); box.setAttribute("height", 210); } };
+    draw = (p, life) => {
+      const k = EASE.easeOutBack(clamp01(p / 14));
+      card.setAttribute("transform", `translate(${W / 2} ${lerp(H + 150, H - 170, k).toFixed(1)})`);
+      hint.setAttribute("opacity", clamp01((p - 20) / 10).toFixed(3));
+      g.setAttribute("opacity", life.pOut.toFixed(3));
+    };
+  } else if (d.graphic === "pause") {  // pause and think: the frame dims, a pause sign and the question, held still
+    const dim = el("rect", { width: W, height: H, fill: "#000" }, g);
+    const mid = el("g", {}, g);
+    el("circle", { cx: 0, cy: -150, r: 58, fill: "none", stroke: "#fff", "stroke-width": 7 }, mid);
+    el("path", { d: "M-18 -178 v56 M18 -178 v56", stroke: "#fff", "stroke-width": 14, "stroke-linecap": "round" }, mid);
+    txt(0, -60, 34, TH.accent === "#B5352A" ? "#f0b7a8" : TH.accent, { "font-family": BODY, "font-weight": 900, "letter-spacing": 6 }, mid).textContent = "PAUSE AND THINK";
+    const q = el("text", { x: 0, y: 40, "font-family": font, "font-weight": TH.weight, "font-size": 66, fill: "#fff", "text-anchor": "middle", "dominant-baseline": "central" }, mid);
+    g.fit = () => { const ls = wrapText(q, d.text, 1300); q.textContent = ""; letter(q, ls.slice(0, 3), 80, 0); };
+    draw = (p, life) => {
+      const k = clamp01(p / 12);
+      dim.setAttribute("opacity", (0.62 * k).toFixed(3));
+      mid.setAttribute("transform", `translate(${W / 2} ${H / 2 + 20 * (1 - EASE.easeOutCubic(k))})`);
+      mid.setAttribute("opacity", k.toFixed(3));
+      g.setAttribute("opacity", life.pOut.toFixed(3));
+    };
+  } else if (d.graphic === "subscribe") {  // the nudge: a cursor glides to a red button, clicks it, the bell rings
+    const btn = el("g", {}, g);
+    const pill = el("rect", { x: 0, y: 0, width: 330, height: 84, rx: 42, fill: "#e62117", stroke: "#111", "stroke-width": 4 }, btn);
+    const label = el("text", { x: 165, y: 43, "font-family": BODY, "font-weight": 900, "font-size": 36, fill: "#fff", "text-anchor": "middle", "dominant-baseline": "central", "letter-spacing": 2 }, btn);
+    const bell = el("g", {}, btn);
+    el("path", { d: "M0 -22 C-16 -22 -18 -6 -18 6 L-24 16 H24 L18 6 C18 -6 16 -22 0 -22 Z", fill: "#fff", stroke: "#111", "stroke-width": 3 }, bell);
+    el("circle", { cx: 0, cy: 22, r: 5, fill: "#fff", stroke: "#111", "stroke-width": 3 }, bell);
+    const cursor = el("path", { d: "M0 0 L0 40 L10 30 L18 48 L25 45 L17 28 L31 28 Z", fill: "#fff", stroke: "#111", "stroke-width": 3, "stroke-linejoin": "round" }, g);
+    draw = (p, life) => {
+      const x0 = 90, y0 = H - 190, k = EASE.easeOutBack(clamp01(p / 12)), clicked = p >= 42;
+      btn.setAttribute("transform", `translate(${x0} ${y0}) scale(${(clicked && p < 48 ? 0.93 : 1) * k})`);
+      pill.setAttribute("fill", clicked ? "#606060" : "#e62117");
+      label.textContent = clicked ? "SUBSCRIBED" : "SUBSCRIBE";
+      bell.setAttribute("transform", `translate(380 42) rotate(${clicked ? 22 * Math.sin((p - 42) * 0.9) * Math.exp(-(p - 42) / 18) : 0})`);
+      const c = EASE.easeInOutCubic(clamp01((p - 12) / 28));
+      cursor.setAttribute("transform", `translate(${lerp(W * 0.45, x0 + 200, c).toFixed(1)} ${lerp(H * 0.55, y0 + 50, c).toFixed(1)}) scale(${clicked && p < 48 ? 0.85 : 1})`);
+      cursor.setAttribute("opacity", clamp01((p - 8) / 6) * (p > 70 ? clamp01((90 - p) / 20) : 1));
+      g.setAttribute("opacity", life.pOut.toFixed(3));
+    };
+  } else if (d.graphic === "end") {  // end screen: the story dims; a thank-you and two slots for YouTube's end-screen links
+    const dim = el("rect", { width: W, height: H, fill: TH.plate }, g);
+    const t = txt(W / 2, 200, 86, TH.style === "ink" ? ink : TH.fill, { "font-weight": TH.weight }, g);
+    t.textContent = d.text;
+    const slots = [W / 2 - 430, W / 2 + 430].map((cx, j) => {
+      const s = el("g", {}, g);
+      el("rect", { x: -380, y: -214, width: 760, height: 428, rx: 18, fill: "#000", opacity: 0.25, stroke: TH.accent, "stroke-width": 5, "stroke-dasharray": "18 12" }, s);
+      txt(0, 0, 40, TH.style === "ink" ? ink : "#fff", { "font-family": BODY, "font-weight": 800 }, s).textContent = j ? "Next story \u25B6" : "Watch next \u25B6";
+      return [s, cx];
+    });
+    draw = (p, life) => {
+      const k = EASE.easeOutCubic(clamp01(p / 18));
+      dim.setAttribute("opacity", (0.86 * k).toFixed(3));
+      t.setAttribute("opacity", k.toFixed(3));
+      slots.forEach(([s, cx], j) => { const q = EASE.easeOutBack(clamp01((p - 10 - 6 * j) / 14)); s.setAttribute("transform", `translate(${cx} ${620}) scale(${q.toFixed(3)})`); });
+    };
+  } else {  // tv: the shot becomes a news broadcast, a bezel round the frame, a LIVE bug and a red ticker
+    const frame = el("g", {}, g), m = 46;
+    el("path", { d: `M0 0 H${W} V${H} H0 Z M${m} ${m + 20} Q${m} ${m} ${m + 20} ${m} H${W - m - 20} Q${W - m} ${m} ${W - m} ${m + 20} V${H - m - 20} Q${W - m} ${H - m} ${W - m - 20} ${H - m} H${m + 20} Q${m} ${H - m} ${m} ${H - m - 20} Z`,
+      fill: "#1b1b1f", "fill-rule": "evenodd" }, frame);
+    for (let y = m; y < H - m; y += 6) el("rect", { x: m, y, width: W - 2 * m, height: 2, fill: "#000", opacity: 0.07 }, frame);
+    el("rect", { x: m + 40, y: m + 30, width: 120, height: 50, rx: 6, fill: "#d62828" }, frame);
+    txt(m + 100, m + 56, 34, "#fff", { "font-family": BODY, "font-weight": 900 }, frame).textContent = "LIVE";
+    el("rect", { x: m, y: H - m - 110, width: W - 2 * m, height: 74, fill: "#c23b30" }, frame);
+    el("rect", { x: m, y: H - m - 110, width: 260, height: 74, fill: "#1b1b1f" }, frame);
+    txt(m + 130, H - m - 73, 40, "#fff", { "font-family": BODY, "font-weight": 900 }, frame).textContent = "NEWS";
+    const tick = el("text", { x: m + 300, y: H - m - 73, "font-family": BODY, "font-weight": 800, "font-size": 40, fill: "#fff", "dominant-baseline": "central" }, frame);
+    tick.textContent = d.text.toUpperCase() === "NEWS" ? "BREAKING NEWS" : d.text.toUpperCase();
+    draw = (p, life) => {
+      const k = EASE.easeOutCubic(clamp01(p / 10)), sc = lerp(1.25, 1, k);
+      frame.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${sc.toFixed(3)}) translate(${-W / 2} ${-H / 2})`);
+      g.setAttribute("opacity", (k * life.pOut).toFixed(3));
+    };
+  }
+  return {
+    g, fit() { g.fit && g.fit(); },
+    render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline");
+      draw(f - d.enter_frame, life);
     },
   };
 }
@@ -811,6 +963,11 @@ function renderFrame(frameNumber, fps = 30) {
     cam.x += TH.handheld * (0.6 * Math.sin(f * 0.031 + 1.3) + 0.4 * Math.sin(f * 0.077)) / cam.zoom;
     cam.y += TH.handheld * (0.6 * Math.sin(f * 0.023 + 0.4) + 0.4 * Math.sin(f * 0.061 + 2.1)) / cam.zoom;
   }
+  // impact: a sound effect, an explosion or a blow lands with a short, decaying jolt of the camera
+  let jolt = 0;
+  for (const t of s.text) if (t.style === "sfx" && !/^(WH|SW|FW|ZO|ZI|VR)/i.test(t.text) && f >= t.enter_frame && f < t.enter_frame + 14) jolt = Math.max(jolt, 1 - (f - t.enter_frame) / 14);
+  for (const p of s.props) if (p.asset === "impact" && p.enter_frame != null && f >= p.enter_frame && f < p.enter_frame + 12) jolt = Math.max(jolt, 0.7 * (1 - (f - p.enter_frame) / 12));
+  if (jolt) { cam.x += 16 * jolt * Math.sin(f * 2.1) / cam.zoom; cam.y += 11 * jolt * Math.cos(f * 2.9) / cam.zoom; }
   // the figure filter is drawn at zoom scale over the whole cast: past 2x it costs seconds a frame and is not
   // visible in a close-up anyway, so close shots go without it
   if (TH.filter) {

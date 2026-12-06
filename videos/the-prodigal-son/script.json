@@ -370,7 +370,8 @@
         "crowd": "neutral"
        },
        "intensity": 2,
-       "verse": "Luke 15:1"
+       "verse": "Luke 15:1",
+       "graphic": "map:Galilee"
       },
       {
        "say": "Tax collectors came, men who had sold out their own people to Rome.",
@@ -4193,7 +4194,8 @@
        "intensity": 2,
        "action": {
         "elder": "look"
-       }
+       },
+       "prompt": "pause:Would you have gone inside to the feast?"
       },
       {
        "say": "We do not know if he took his place at the feast, or turned away into the dark.",

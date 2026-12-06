@@ -1404,6 +1404,64 @@ PROPS.update({
     **{f"streak_{c}": ("0 -60 410 120", streak(FXC[c][0]), "0 0") for c in FXC},
 })
 
+METAL, STEEL, OLIVE, GLASS = "#c9ced6", "#8a9098", "#6b7a4a", "#cfe9f7"
+two = lambda d, w, col: f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 5}"/><path d="{d}" fill="none" stroke="{col}" stroke-width="{w}"/>'
+wheel = lambda x, r: f'<circle cx="{x}" cy="{-r}" r="{r}" fill="#3a3a40"/><circle cx="{x}" cy="{-r}" r="{r * 0.45}" fill="{STEEL}"/>'
+PROPS.update({  # things the narration names (an explainer shows every one): schema DEMANDS makes scripts place them
+    "sword": ("-24 -152 48 154", g('<path d="M-6 -44 L-6 -136 L0 -150 L6 -136 L6 -44 Z" fill="#dfe4ea"/><path d="M0 -138 L0 -50" stroke="#aab2bc" stroke-width="2"/>'
+                                   '<path d="M-22 -44 L22 -44 L22 -36 L-22 -36 Z" fill="#c9a23a"/><path d="M-4 -36 L-4 -8 L4 -8 L4 -36 Z" fill="#6e4a28"/><circle cx="0" cy="-5" r="6" fill="#c9a23a"/>'), "0 0"),
+    "book": ("-50 -26 100 36", g(f'<path d="M-46 0 Q-24 -8 0 4 Q24 -8 46 0 L46 5 Q24 -3 0 9 Q-24 -3 -46 5 Z" fill="#8a2f2a"/>'
+                                  f'<path d="M0 -6 Q-24 -22 -46 -14 L-46 0 Q-24 -8 0 4 Z M0 -6 Q24 -22 46 -14 L46 0 Q24 -8 0 4 Z" fill="{WHITE}"/>'
+                                  '<path d="M-38 -12 Q-22 -16 -8 -8 M-38 -6 Q-22 -10 -8 -2 M8 -8 Q22 -16 38 -12 M8 -2 Q22 -10 38 -6" fill="none" stroke-width="1.5"/>'), "0 0"),
+    "bowl": ("-40 -32 80 34", g('<path d="M-36 -22 L36 -22 Q34 0 0 0 Q-34 0 -36 -22 Z" fill="#c98a4e"/><ellipse cx="0" cy="-22" rx="36" ry="6" fill="#8a5a30"/>'), "0 0"),
+    "bag": ("-34 -70 68 72", g('<path d="M-12 -56 Q-30 -40 -30 -16 Q-30 0 0 0 Q30 0 30 -16 Q30 -40 12 -56 Z" fill="#c9a77a"/><path d="M-14 -58 L14 -58 L10 -66 L-10 -66 Z" fill="#c9a77a"/>'
+                                '<path d="M-14 -56 L14 -56" stroke="#6e4a28" stroke-width="4"/>'), "0 0"),
+    "knife": ("-8 -64 16 66", g('<path d="M-4 -20 L-4 -56 Q0 -64 5 -56 L4 -20 Z" fill="#dfe4ea"/><path d="M-5 -20 L5 -20 L5 0 L-5 0 Z" fill="#6e4a28"/>'), "0 0"),
+    "staff": ("-34 -234 48 236", two("M0 0 L0 -200 Q0 -228 -18 -224 Q-30 -220 -24 -206", 7, "#9a6a3c"), "0 0"),
+    "palm": ("-64 -160 128 162", two("M0 0 Q4 -70 0 -150", 5, "#5f8a3a") + g("".join(
+        f'<path d="M{2 * k:.0f} {-40 - 16 * i} Q{side * 34} {-56 - 16 * i} {side * 58} {-38 - 18 * i} Q{side * 30} {-44 - 16 * i} {2 * k:.0f} {-40 - 16 * i} Z" fill="#6aa84f"/>'
+        for i in range(6) for k, side in ((0, -1), (0, 1))), 1.8), "0 0"),
+    "key": ("-32 -20 64 22", g(f'<circle cx="-18" cy="-9" r="10" fill="none" stroke="#c9a23a" stroke-width="5"/><path d="M-8 -9 L26 -9 M18 -9 L18 -1 M24 -9 L24 -2" fill="none" stroke="#c9a23a" stroke-width="5"/>'), "0 0"),
+    "bed": ("-130 -84 260 86", g(f'<path d="M-124 0 L-124 -80 L-110 -80 L-110 0 Z M110 0 L110 -50 L124 -50 L124 0 Z" fill="{P["wood_dark"]}"/>'
+                                 f'<path d="M-110 -26 L110 -26 L110 -6 L-110 -6 Z" fill="{P["wood"]}"/><path d="M-110 -26 Q-110 -48 -80 -48 L106 -46 Q112 -34 110 -26 Z" fill="#e9e2d0"/>'
+                                 f'<path d="M-104 -46 Q-104 -64 -80 -62 Q-62 -60 -64 -46 Z" fill="{WHITE}"/><path d="M-40 -48 L106 -46 Q114 -30 110 -18 L-40 -20 Z" fill="#6b8fc2"/>'), "0 0"),
+    "throne": ("-72 -224 144 226", g(f'<path d="M-50 -100 L-50 -200 Q0 -232 50 -200 L50 -100 Z" fill="#8a2f2a"/><path d="M-40 -110 L-40 -190 Q0 -214 40 -190 L40 -110 Z" fill="#b3443a"/>'
+                                     f'<path d="M-66 -100 L66 -100 L66 -76 L-66 -76 Z" fill="{P["gold"]}"/><path d="M-60 -76 L-56 0 M60 -76 L56 0" stroke="{P["gold"]}" stroke-width="10"/>'
+                                     f'<circle cx="0" cy="-212" r="9" fill="{P["gold"]}"/>'), "0 0"),
+    "crate": ("-62 -104 124 106", g(f'<path d="M-58 0 L-58 -100 L58 -100 L58 0 Z" fill="#b08a55"/><path d="M-58 -66 L58 -66 M-58 -33 L58 -33" stroke="#7a5a32" stroke-width="3"/>'
+                                    f'<path d="M-58 0 L58 -100 M-58 -100 L-50 -100" stroke="#7a5a32" stroke-width="5"/>'
+                                    f'<text x="0" y="-44" font-family="Oswald, sans-serif" font-size="20" fill="#2b2118" stroke="none" text-anchor="middle">XM-7</text>'), "0 0"),
+    "car": ("-162 -112 324 114", g(f'<path d="M-150 -24 L-150 -56 Q-146 -66 -110 -68 L-70 -104 L60 -104 L104 -68 Q146 -64 152 -48 L152 -24 Z" fill="#c23b30"/>'
+                                   f'<path d="M-62 -70 L-38 -96 L-6 -96 L-6 -70 Z M6 -70 L6 -96 L52 -96 L84 -70 Z" fill="{GLASS}"/><path d="M140 -54 L152 -54 L152 -44 L140 -44 Z" fill="#ffe9a0"/>'
+                                   + wheel(-96, 26) + wheel(98, 26)), "0 0"),
+    "truck": ("-204 -154 408 156", g(f'<path d="M-196 -30 L-196 -140 Q-130 -152 70 -140 L70 -30 Z" fill="{OLIVE}"/><path d="M-170 -140 L-170 -30 M-120 -144 L-120 -30 M-70 -146 L-70 -30 M-20 -146 L-20 -30 M30 -144 L30 -30" stroke="#55623a" stroke-width="3"/>'
+                                     f'<path d="M76 -30 L76 -104 L140 -104 L190 -64 L196 -30 Z" fill="#5f6b40"/><path d="M92 -96 L134 -96 L170 -66 L92 -66 Z" fill="{GLASS}"/>'
+                                     + wheel(-140, 30) + wheel(-70, 30) + wheel(150, 30)), "0 0"),
+    "jet": ("-232 -96 464 100", g(f'<path d="M-200 -40 L150 -48 Q220 -40 228 -32 Q220 -22 150 -18 L-200 -22 Z" fill="{METAL}"/>'
+                                   f'<path d="M-180 -40 L-224 -92 L-190 -92 L-130 -42 Z" fill="{STEEL}"/><path d="M-60 -24 L40 -24 L-80 30 L-120 30 Z" fill="{STEEL}"/>'
+                                   f'<path d="M60 -46 Q100 -66 140 -46 Z" fill="#4a6fa0"/><path d="M-220 -36 L-200 -36 L-200 -26 L-220 -26 Z" fill="#ffb347"/>'), "0 0"),
+    "helicopter": ("-204 -158 408 160", g(f'<path d="M-40 -40 Q-60 -110 20 -110 L80 -110 Q130 -100 130 -60 Q120 -30 70 -30 L-20 -30 Z" fill="{OLIVE}"/>'
+                                          f'<path d="M30 -100 L76 -100 Q116 -92 114 -64 L30 -64 Z" fill="{GLASS}"/><path d="M-40 -70 L-180 -84 L-180 -72 L-40 -50 Z" fill="{OLIVE}"/>'
+                                          f'<path d="M-184 -110 L-176 -50" stroke="{INK}" stroke-width="6"/><path d="M-190 -146 L190 -138" stroke="#3a3a40" stroke-width="6"/>'
+                                          f'<path d="M30 -110 L30 -140" stroke="{INK}" stroke-width="6"/><path d="M-30 -2 L110 -2 M0 -30 L-6 -2 M80 -30 L86 -2" stroke="{INK}" stroke-width="5"/>'), "0 0"),
+    "tank": ("-182 -134 364 136", g(f'<path d="M-160 -8 Q-176 -30 -150 -50 L150 -50 Q176 -30 160 -8 Q150 0 120 0 L-120 0 Q-150 0 -160 -8 Z" fill="#3a3a40"/>'
+                                    + "".join(wheel(x, 18) for x in (-120, -70, -20, 30, 80, 126)) +
+                                    f'<path d="M-150 -50 L-130 -76 L130 -76 L150 -50 Z" fill="{OLIVE}"/><path d="M-70 -76 L-50 -116 L60 -116 L80 -76 Z" fill="#5f6b40"/>'
+                                    f'<path d="M70 -100 L180 -100 L180 -88 L70 -88 Z" fill="#55623a"/>'), "0 0"),
+    "tv": ("-112 -174 224 176", g(f'<path d="M-104 -40 L-104 -168 L104 -168 L104 -40 Z" fill="#3a3a40"/><path d="M-92 -52 L-92 -156 L92 -156 L92 -52 Z" fill="#7fb6e0"/>'
+                                  f'<path d="M-92 -80 L92 -80 L92 -60 L-92 -60 Z" fill="#c23b30" stroke="none"/><text x="-84" y="-65" font-family="Oswald, sans-serif" font-size="15" fill="#fff" stroke="none">BREAKING NEWS</text>'
+                                  f'<path d="M-60 -40 L-80 0 M60 -40 L80 0" stroke="{INK}" stroke-width="6"/>'), "0 0"),
+    "computer": ("-92 -144 184 146", g(f'<path d="M-80 -40 L-80 -138 L80 -138 L80 -40 Z" fill="#2c3440"/><path d="M-70 -50 L-70 -128 L70 -128 L70 -50 Z" fill="#163a5a"/>'
+                                        '<path d="M-56 -66 L-20 -110 L10 -80 L50 -116 M-56 -96 L56 -96" fill="none" stroke="#7fe0ff" stroke-width="3"/>'
+                                        f'<path d="M-12 -40 L-18 -14 L18 -14 L12 -40 Z" fill="{STEEL}"/><path d="M-80 -12 L80 -12 L88 0 L-88 0 Z" fill="{METAL}"/>'), "0 0"),
+    "camera": ("-62 -62 124 64", g(f'<path d="M40 -60 L56 -60 L56 -20 L40 -20 Z" fill="{STEEL}"/><path d="M40 -40 L20 -40" stroke="{INK}" stroke-width="6"/>'
+                                     f'<path d="M20 -54 L-40 -48 L-52 -40 L-40 -30 L20 -26 Z" fill="{METAL}"/><circle cx="-46" cy="-40" r="7" fill="#1e2630"/><circle cx="8" cy="-46" r="4" fill="#ff3b30"/>'), "0 0"),
+    "case": ("-72 -204 144 206", g(f'<path d="M-60 0 L-60 -60 L60 -60 L60 0 Z" fill="#3a3a40"/><path d="M-66 -60 L66 -60 L66 -70 L-66 -70 Z" fill="{STEEL}"/>'
+                                   f'<path d="M-56 -70 L-56 -200 L56 -200 L56 -70 Z" fill="{GLASS}" fill-opacity="0.35"/><path d="M-40 -186 L-20 -186 L-44 -110 Z" fill="#ffffff" opacity="0.5" stroke="none"/>'), "0 0"),
+    "phone": ("-16 -52 32 54", g('<path d="M-13 0 L-13 -50 L13 -50 L13 0 Z" fill="#2c3440"/><path d="M-10 -6 L-10 -44 L10 -44 L10 -6 Z" fill="#7fb6e0"/>'), "0 0"),
+    "torch": ("-18 -104 36 106", two("M0 0 L0 -64", 7, "#9a6a3c") + g('<path d="M0 -62 Q-16 -76 -6 -96 Q-2 -84 4 -100 Q16 -80 6 -62 Z" fill="#ff9a3c"/><path d="M0 -64 Q-6 -74 0 -84 Q6 -74 0 -64 Z" fill="#ffe066"/>'), "0 0"),
+})
+
 RAGGED = ("man", "woman", "seeker", "child", "farmer", "beggar")
 
 

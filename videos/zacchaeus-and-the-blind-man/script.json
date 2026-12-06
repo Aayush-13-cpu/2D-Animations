@@ -960,6 +960,13 @@
        "x": 500.0,
        "id": "cloak",
        "s": 0.8
+      },
+      {
+       "art": "bowl",
+       "x": 580.0,
+       "id": "bw",
+       "y": 850.0,
+       "s": 0.6
       }
      ],
      "lines": [
@@ -1035,7 +1042,10 @@
        "emotion": {
         "bartimaeus": "joy"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "bed"
+       ]
       },
       {
        "say": "A blind man who throws it away cannot easily find it again.",
@@ -1157,7 +1167,10 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "throne"
+       ]
       },
       {
        "say": "Teacher, let me recover my sight.",
@@ -2625,7 +2638,8 @@
        },
        "intensity": 2,
        "offscreen": [
-        "crown"
+        "crown",
+        "throne"
        ]
       },
       {

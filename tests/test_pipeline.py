@@ -84,6 +84,9 @@ class Videos(unittest.TestCase):
                         for who in {ln["by"], *ln["actors"], *ln["emotion"]} - {"narrator", "crowd"}:
                             self.assertIn(f'{sc["id"]}-{who}', drawn, f"{video} {sc['id']}: {who} not drawn")
                 self.assertTrue(all(n.get("shot") for n in notes))
+                lines = sum(len(sc["lines"]) for sc in m["scenes"])  # whoever speaks or acts is on screen, head in frame
+                unseen = qa.unseen(m)
+                self.assertLessEqual(len(unseen), 0.01 * lines, unseen[:5])
 
 
 if __name__ == "__main__":

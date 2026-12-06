@@ -197,7 +197,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install FFmpeg (from PyPI, no apt)
-        run: bash engine/setup_runner.sh "pydantic>=2,<3"  # adapt.py (theme for the ambience bed) needs it
+        run: bash engine/setup_runner.sh "pydantic>=2,<3" numpy  # adapt.py rebuilds the manifest; sound.py scores it
 
       - uses: actions/download-artifact@v4
         with:
@@ -229,28 +229,16 @@ jobs:
           # fresh timestamps across the joins: iOS refuses files whose DTS jump or go negative at a chunk boundary
           ffmpeg -y -fflags +genpts -f concat -safe 0 -i concat.txt -c copy -avoid_negative_ts make_zero concatenated.mp4
 
-      - name: Mux voiceover over the genre's ambience bed
+      - name: Score, sound effects and final mix
         run: |
           if [ ! -f voiceover.m4a ]; then ffmpeg -y -loglevel error -i concatenated.mp4 -c copy -movflags +faststart final_video.mp4; exit 0; fi
-          python engine/adapt.py "$VIDEO" >/dev/null 2>&1 || true
-          theme=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['theme'])" "videos/$VIDEO/manifest.json" 2>/dev/null || echo none)
+          python engine/adapt.py "$VIDEO" >/dev/null
           dur=$(ffmpeg -hide_banner -i concatenated.mp4 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1 | awk -F: '{print $1*3600+$2*60+$3}')
-          out=$(python -c "print(max(0.0, $dur - 4))")
-          # quiet beds (about -32 dBFS) generated here, ducked under the narration by a sidechain compressor
-          case "$theme" in
-            lore)   bed="anoisesrc=c=brown:a=0.5:r=48000:d=$dur,lowpass=f=420,highpass=f=50,volume=0.3[w];sine=f=55:r=48000:d=$dur,volume=0.03,tremolo=f=0.15:d=0.7[s];[w][s]amix=inputs=2:normalize=0" ;;
-            gospel) bed="sine=f=110:r=48000:d=$dur,volume=0.025[a];sine=f=164.81:r=48000:d=$dur,volume=0.018[b];sine=f=220:r=48000:d=$dur,volume=0.012[c];sine=f=277.18:r=48000:d=$dur,volume=0.009[e];[a][b][c][e]amix=inputs=4:normalize=0,tremolo=f=0.12:d=0.35,lowpass=f=900,aecho=0.8:0.7:180|360:0.3|0.2" ;;
-            zen)    bed="sine=f=130.81:r=48000:d=$dur,volume=0.022[a];sine=f=196:r=48000:d=$dur,volume=0.015[b];anoisesrc=c=pink:a=0.2:r=48000:d=$dur,lowpass=f=300,volume=0.3[n];[a][b][n]amix=inputs=3:normalize=0,tremolo=f=0.1:d=0.4" ;;
-            *)      bed="" ;;
-          esac
-          if [ -n "$bed" ] && ffmpeg -y -loglevel error -i concatenated.mp4 -i voiceover.m4a -filter_complex \
-              "$bed,afade=t=in:d=3,afade=t=out:st=$out:d=4[bed];[1:a]aresample=48000,asplit=2[v][key];[bed][key]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=600[duck];[v][duck]amix=inputs=2:normalize=0:duration=first[a]" \
-              -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -ar 48000 -shortest -movflags +faststart -tag:v avc1 final_video.mp4; then
-            echo "ambience bed: $theme"
-          else
-            echo "::warning::no ambience bed (theme '$theme'): voice only"
-            ffmpeg -y -i concatenated.mp4 -i voiceover.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ac 2 -ar 48000 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
-          fi
+          python engine/sound.py "$VIDEO" "$dur"
+          # music ducks under the voice (sidechain), effects sit on top, the whole mix is loudness-normalised for YouTube
+          ffmpeg -y -loglevel error -i concatenated.mp4 -i voiceover.m4a -i music.wav -i sfx.wav -filter_complex \
+            "[1:a]aresample=44100,asplit=2[v][key];[2:a][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][3:a]amix=inputs=3:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
+            -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
 
       - name: Extract preview stills
         env:

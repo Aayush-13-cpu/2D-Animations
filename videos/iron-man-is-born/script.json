@@ -447,7 +447,8 @@
        "intensity": 2,
        "action": {
         "crowd": "look"
-       }
+       },
+       "graphic": "map:Afghanistan"
       },
       {
        "say": "They say the best weapon is one you never have to use. I prefer the weapon you only have to use once.",
@@ -577,6 +578,12 @@
        "x": 1400.0,
        "id": "i2",
        "y": 650.0,
+       "s": 1.0
+      },
+      {
+       "art": "truck",
+       "x": 1350.0,
+       "id": "tr",
        "s": 1.0
       }
      ],
@@ -724,7 +731,10 @@
        "intensity": 3,
        "action": {
         "tony": "lie"
-       }
+       },
+       "offscreen": [
+        "car"
+       ]
       },
       {
        "say": "An old man in round glasses was sitting nearby, shaving by lamplight. His name was Yinsen.",
@@ -856,6 +866,25 @@
        "x": 300.0,
        "id": "lp",
        "y": 840.0,
+       "s": 1.0
+      },
+      {
+       "art": "crate",
+       "x": 1700.0,
+       "id": "cr",
+       "s": 1.0
+      },
+      {
+       "art": "crate",
+       "x": 1830.0,
+       "id": "cr2",
+       "s": 0.9
+      },
+      {
+       "art": "camera",
+       "x": 400.0,
+       "id": "cam",
+       "y": 470.0,
        "s": 1.0
       }
      ],
@@ -1106,6 +1135,9 @@
        },
        "exit": [
         "rc"
+       ],
+       "offscreen": [
+        "car"
        ]
       },
       {
@@ -1229,6 +1261,13 @@
        "id": "ms",
        "y": 840.0,
        "s": 1.0
+      },
+      {
+       "art": "camera",
+       "x": 1700.0,
+       "id": "cam",
+       "y": 470.0,
+       "s": 1.0
       }
      ],
      "lines": [
@@ -1339,7 +1378,8 @@
        "intensity": 2,
        "action": {
         "yinsen": "raise"
-       }
+       },
+       "graphic": "map:Gulmira"
       },
       {
        "say": "Tony promised him they would both get out.",
@@ -1662,6 +1702,18 @@
        "id": "f2",
        "y": 850.0,
        "s": 1.0
+      },
+      {
+       "art": "crate",
+       "x": 1050.0,
+       "id": "cr",
+       "s": 1.0
+      },
+      {
+       "art": "crate",
+       "x": 1170.0,
+       "id": "cr2",
+       "s": 0.9
       }
      ],
      "lines": [
@@ -1779,6 +1831,13 @@
        "id": "sh",
        "y": 850.0,
        "s": 1.0
+      },
+      {
+       "art": "helicopter",
+       "x": 1500.0,
+       "id": "hl",
+       "y": 420.0,
+       "s": 0.9
       }
      ],
      "lines": [
@@ -1941,7 +2000,8 @@
        "intensity": 2,
        "action": {
         "crowd": "point"
-       }
+       },
+       "graphic": "map:California"
       },
       {
        "say": "Pepper had met him at the airport, with red eyes that she said came from the wind.",
@@ -2019,7 +2079,8 @@
        "action": {
         "tony": "point"
        },
-       "delivery": "slow"
+       "delivery": "slow",
+       "prompt": "ask:Was shutting down the weapons division the right call?"
       },
       {
        "say": "The room exploded. Cameras flashed. Reporters shouted questions.",
@@ -2034,7 +2095,10 @@
        "action": {
         "crowd": "raise"
        },
-       "sfx": "GASP"
+       "sfx": "GASP",
+       "offscreen": [
+        "camera"
+       ]
       },
       {
        "say": "Obadiah Stane, his father's old partner, hurried onto the stage and pulled him away from the microphones.",
@@ -2112,6 +2176,12 @@
        "id": "lp",
        "y": 840.0,
        "s": 1.0
+      },
+      {
+       "art": "case",
+       "x": 1300.0,
+       "id": "cs",
+       "s": 0.9
       }
      ],
      "lines": [
@@ -2295,6 +2365,12 @@
        "id": "lp",
        "y": 840.0,
        "s": 1.0
+      },
+      {
+       "art": "computer",
+       "x": 1150.0,
+       "id": "pc",
+       "s": 1.0
       }
      ],
      "lines": [
@@ -2411,7 +2487,10 @@
        "action": {
         "tony": "fly:1400"
        },
-       "sfx": "WHOOOSH"
+       "sfx": "WHOOOSH",
+       "offscreen": [
+        "car"
+       ]
       },
       {
        "say": "He climbed higher and higher, to see how far the suit could go.",
@@ -2526,6 +2605,26 @@
        "x": 1750.0,
        "id": "h2",
        "s": 0.9
+      },
+      {
+       "art": "tank",
+       "x": 1850.0,
+       "id": "tk",
+       "y": 830.0,
+       "s": 0.8
+      },
+      {
+       "art": "crate",
+       "x": 150.0,
+       "id": "cr",
+       "s": 0.9
+      },
+      {
+       "art": "jet",
+       "x": 1400.0,
+       "id": "jt",
+       "y": 300.0,
+       "s": 0.6
       }
      ],
      "lines": [
@@ -2543,6 +2642,7 @@
         "crowd": "cower"
        },
        "offscreen": [
+        "tv",
         "yinsen"
        ]
       },
@@ -2718,6 +2818,7 @@
        },
        "sfx": "KA-BLAM",
        "offscreen": [
+        "phone",
         "rhodey"
        ]
       }
@@ -2881,6 +2982,12 @@
        "id": "sc",
        "y": 820.0,
        "s": 0.8
+      },
+      {
+       "art": "computer",
+       "x": 1150.0,
+       "id": "pc",
+       "s": 1.0
       }
      ],
      "lines": [
@@ -2997,8 +3104,15 @@
        "art": "reactor",
        "x": 1500.0,
        "id": "rc",
-       "y": 820.0,
-       "s": 1.0
+       "y": 770.0,
+       "s": 0.8
+      },
+      {
+       "art": "case",
+       "x": 1500.0,
+       "id": "cs",
+       "y": 866.0,
+       "s": 0.9
       },
       {
        "art": "lamp",
@@ -3175,6 +3289,12 @@
        "id": "rc",
        "y": 850.0,
        "s": 2.4
+      },
+      {
+       "art": "car",
+       "x": 200.0,
+       "id": "c1",
+       "s": 0.9
       }
      ],
      "lines": [
@@ -3608,7 +3728,10 @@
        "intensity": 2,
        "action": {
         "tony": "hold:sc"
-       }
+       },
+       "offscreen": [
+        "camera"
+       ]
       },
       {
        "say": "The truth is.",

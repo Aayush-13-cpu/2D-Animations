@@ -713,7 +713,11 @@
        "intensity": 2,
        "action": {
         "runner": "look"
-       }
+       },
+       "offscreen": [
+        "tv",
+        "phone"
+       ]
       },
       {
        "say": "There is a small, quiet discomfort that arrives when everything stops, and most of us will do almost anything to avoid meeting it.",
@@ -1205,6 +1209,13 @@
        "art": "pagoda",
        "x": 250.0,
        "s": 0.9
+      },
+      {
+       "art": "sword",
+       "x": 1150.0,
+       "id": "sw",
+       "y": 850.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -1344,7 +1355,7 @@
        },
        "intensity": 2,
        "action": {
-        "nobushige": "point"
+        "nobushige": "hold:sw"
        }
       },
       {
@@ -1531,6 +1542,13 @@
        "art": "well",
        "x": 1350.0,
        "s": 0.8
+      },
+      {
+       "art": "sword",
+       "x": 760.0,
+       "id": "sw",
+       "y": 850.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -1565,7 +1583,8 @@
         "teamaster": "bow"
        },
        "offscreen": [
-        "teapot"
+        "teapot",
+        "bowl"
        ]
       },
       {
@@ -1596,7 +1615,7 @@
        },
        "intensity": 2,
        "action": {
-        "teamaster": "look"
+        "teamaster": "hold:sw"
        },
        "offscreen": [
         "teapot"
@@ -1716,8 +1735,9 @@
        "s": 0.7
       },
       {
-       "art": "cup",
+       "art": "bowl",
        "x": 960.0,
+       "id": "cup",
        "y": 860.0,
        "s": 0.6
       },
@@ -1729,6 +1749,13 @@
       {
        "art": "bamboo",
        "x": 1700.0
+      },
+      {
+       "art": "sword",
+       "x": 1250.0,
+       "id": "sw",
+       "y": 850.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -1888,6 +1915,20 @@
        "art": "bamboo",
        "x": 1750.0,
        "id": "reed"
+      },
+      {
+       "art": "sword",
+       "x": 760.0,
+       "id": "sw",
+       "y": 850.0,
+       "s": 0.8
+      },
+      {
+       "art": "sword",
+       "x": 1250.0,
+       "id": "sw2",
+       "y": 850.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -1902,7 +1943,7 @@
        },
        "intensity": 2,
        "action": {
-        "teamaster": "raise"
+        "teamaster": "hold:sw"
        },
        "offscreen": [
         "teapot"
@@ -2131,6 +2172,9 @@
        },
        "enter": [
         "demon:appear"
+       ],
+       "offscreen": [
+        "bed"
        ]
       },
       {
@@ -2701,7 +2745,8 @@
         "runner": "nod"
        },
        "offscreen": [
-        "rope"
+        "rope",
+        "sword"
        ]
       },
       {

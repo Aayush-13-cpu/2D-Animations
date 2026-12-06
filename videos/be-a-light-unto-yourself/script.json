@@ -541,9 +541,8 @@
        "s": 0.8
       },
       {
-       "art": "cup",
+       "art": "bowl",
        "x": 2090.0,
-       "id": "bowl",
        "y": 860.0,
        "s": 0.6
       }
@@ -821,6 +820,13 @@
       {
        "art": "horse",
        "x": 1550.0
+      },
+      {
+       "art": "sword",
+       "x": 1200.0,
+       "id": "sw",
+       "y": 850.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -894,6 +900,9 @@
         "buddha": "determined"
        },
        "intensity": 2,
+       "action": {
+        "buddha": "hold:sw"
+       },
        "move": {
         "horse": "walk:2090"
        }
@@ -1234,9 +1243,8 @@
        "x": 400.0
       },
       {
-       "art": "cup",
+       "art": "bowl",
        "x": 1250.0,
-       "id": "bowl",
        "y": 860.0,
        "s": 0.7
       }
@@ -2430,6 +2438,13 @@
        "art": "tree",
        "x": 1700.0,
        "s": 0.8
+      },
+      {
+       "art": "knife",
+       "x": 1420.0,
+       "id": "kn",
+       "y": 850.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -2485,6 +2500,9 @@
         "angulimala": "menace"
        },
        "intensity": 2,
+       "action": {
+        "angulimala": "hold:kn"
+       },
        "move": {
         "angulimala": "run:900"
        }
@@ -2568,7 +2586,10 @@
        "intensity": 2,
        "action": {
         "angulimala": "look"
-       }
+       },
+       "offscreen": [
+        "sword"
+       ]
       },
       {
        "say": "I have stopped harming living beings. You have not stopped.",

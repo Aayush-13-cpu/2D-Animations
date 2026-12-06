@@ -90,7 +90,8 @@ class KineticText(BaseModel):
     y: float
     enter_frame: int
     exit_frame: int | None = None
-    style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus", "label"] = "title"
+    style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus", "label", "graphic"] = "title"
+    graphic: Literal["year", "map", "count", "tv", "ask", "pause", "subscribe", "end"] | None = None  # style graphic: which explainer graphic (text = its words)
     speaker: str | None = None  # balloon / sfx / label: the character id it belongs to (follows them on screen)
     kind: Literal["speech", "shout", "whisper", "thought"] | None = None  # balloon shape
     fill: str | None = None  # balloon colours
@@ -112,6 +113,13 @@ class Shot(BaseModel):
     focus: bool = False  # shallow depth of field: the backdrop softens behind the subject
 
 
+class Line(BaseModel):  # one spoken line: when it is heard and who/what must be on screen meanwhile (for QA)
+    start_frame: int
+    end_frame: int
+    show: list[str] = Field(default_factory=list)  # character / prop ids
+    say: str = ""
+
+
 class Scene(BaseModel):
     id: str
     start_frame: int = Field(ge=0)
@@ -129,6 +137,7 @@ class Scene(BaseModel):
     characters: list[Character] = Field(default_factory=list)
     props: list[Prop] = Field(default_factory=list)
     text: list[KineticText] = Field(default_factory=list)
+    lines: list[Line] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_frame_range(self) -> "Scene":

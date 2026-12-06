@@ -1442,7 +1442,8 @@
        "intensity": 2,
        "action": {
         "chuang": "point"
-       }
+       },
+       "graphic": "map:Pu River, China"
       },
       {
        "say": "They bowed deeply and unrolled a message.",
@@ -1927,6 +1928,13 @@
        "art": "oxen",
        "x": 1050.0,
        "s": 0.8
+      },
+      {
+       "art": "knife",
+       "x": 830.0,
+       "id": "kn",
+       "y": 850.0,
+       "s": 0.7
       }
      ],
      "lines": [
@@ -2041,7 +2049,10 @@
         "cook": "serene",
         "wenhui": "awe"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "cook": "hold:kn"
+       }
       },
       {
        "say": "I have had this knife for nineteen years, and its edge is as if it had just come from the whetstone.",
@@ -3116,7 +3127,8 @@
        "intensity": 3,
        "action": {
         "boatman": "work"
-       }
+       },
+       "prompt": "pause:Think of the last time you got angry. Was the other boat empty?"
       }
      ]
     },
