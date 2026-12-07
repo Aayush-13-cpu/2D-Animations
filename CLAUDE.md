@@ -149,7 +149,12 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
 - **Directing rules (adapt.py `plan_coverage`):** each beat is cut into shots (PACE per genre); speech = close-up on
-  the speaker, object = insert, action = medium, emotion = push; camera moves only when motivated; no jump cuts.
+  the speaker, object = insert, action = medium, emotion = push; camera moves only when motivated (new-place reveal,
+  follow a walk, push on a feeling, object insert, scenery pan; `MOVE` scales them per genre); medium/full/close hold
+  still, so life comes from acting and ambient motion (gospel light band + motes, zen mist on ones, lore drifting
+  clouds); no jump cuts. Eyes go to the speaker (`look` beats); a scripted action pre-empts automatic gestures.
+- **Motion QA (workflow 2):** per chunk, frames identical to the one before; on the joined video, a frame-count check
+  (fails on drift) and ffmpeg freezedetect (0.5 s+). `frames=start-end` renders a benchmark window. Keep both at 0.
   `reframe()` widens any shot that loses a line's speaker/actor/named prop (qa `unseen` must stay 0).
 - **Acting rules (adapt.py `perform`):** every scripted action happens: automatic gestures in its way yield, a busy
   figure acts at the next free moment (`adapt.SKIPPED` must stay empty, tested). Figures walk forwards. Props: pick-up =

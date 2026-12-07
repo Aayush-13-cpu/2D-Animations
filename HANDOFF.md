@@ -74,6 +74,11 @@ Workflow 3 calls 2 after 1; the final mp4 is the `final-<id>` artifact of that r
   - The three videos (the-prodigal-son, the-empty-boat, iron-man-is-born) were re-rendered with all of this. See the
     newest `videos-*` release.
 
+- 2026-12-07 (later), engine V2: restrained camera (moves in 11-26% of shots, was 100%), scripted actions no longer
+  wait for automatic gestures, eyes on the speaker, zen mist on ones, lore drifting clouds, and motion QA in workflow 2
+  (identical frames, freezedetect, frame count, `frames=` benchmark windows). Release `videos-2026-12-07` holds the
+  pre-V2 renders. Benchmark windows: prodigal 2394-2994, empty-boat 7861-8461, iron-man 3176-3776.
+
 ## Next (in order)
 1. **Watch the new release with the user and collect notes.** Check each look in motion: the gold light band, the zen
    twos and blooms, the comic misregistration. Check give/pick-up/drop timing.
