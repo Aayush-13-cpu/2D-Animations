@@ -258,7 +258,7 @@ jobs:
           ffmpeg -hide_banner -filters 2>/dev/null | grep -q freezedetect || { echo "::error::this ffmpeg has no freezedetect"; exit 1; }
           ffmpeg -hide_banner -nostats -i concatenated.mp4 -map 0:v -vf freezedetect=n=-60dB:d=0.5 -f null - 2>&1 | grep -o 'freeze_[a-z]*: [0-9.]*' > freeze.txt || true
           awk '/freeze_start/{n++} /freeze_duration/{s+=$2} END{printf "frozen intervals (0.5 s+, n=-60dB): %d, %.1f s in all\n", n, s}' freeze.txt | tee -a "$GITHUB_STEP_SUMMARY"
-          { echo '```'; paste -d' ' - - - < freeze.txt | head -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; paste -d' ' - - - < freeze.txt | head -40 | tee /dev/stderr; echo '```'; } >> "$GITHUB_STEP_SUMMARY"  # seconds from the window start
 
       - name: Score, sound effects and final mix
         env:
