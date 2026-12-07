@@ -10,6 +10,8 @@ import base64
 import functools
 import http.server
 import json
+import os
+import resource
 import subprocess
 import sys
 import threading
@@ -83,10 +85,16 @@ def main(argv: list[str] | None = None) -> int:
                 # the capture Playwright's page.screenshot() makes, minus its per-call setup; fast PNG encoder (lossless)
                 return base64.b64decode(cdp.send("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})["data"])
 
-            first = None
+            first = prev = None
+            dups, run, hold = 0, 0, (0, 0)  # identical consecutive frames (same PNG bytes = same pixels), longest hold
             for k, frame in enumerate(frames):
                 png = shoot(frame)
                 first = first or png
+                if not stills:
+                    run = run + 1 if png == prev else 0
+                    dups += run > 0
+                    hold = max(hold, (run + 1, frame - run))
+                    prev = png
                 if stills:
                     Path(args.output).mkdir(parents=True, exist_ok=True)
                     (Path(args.output) / f"frame_{frame:06d}.png").write_bytes(png)
@@ -97,6 +105,15 @@ def main(argv: list[str] | None = None) -> int:
             if shoot(frames[0]) != first:  # same frame after hundreds of others must be identical: deterministic engine
                 print(f"::warning::frame {frames[0]} rendered differently the second time (non-deterministic stage)", flush=True)
             browser.close()
+        if not stills:
+            took = time.time() - started
+            peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024  # largest single browser/driver process
+            line = (f"frames {frames[0]}-{frames[-1]}: {dups} identical to the frame before (longest hold {hold[0]} frames"
+                    f" from {hold[1]}); {len(frames) / took:.1f} fps, {took:.0f} s; peak process {peak} MB")
+            print(("::warning::" if dups else "") + line, flush=True)
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                    summary.write(line + "\n")
     finally:
         code = 0
         if ffmpeg:

@@ -124,6 +124,20 @@ def check(m: dict) -> list[tuple[str, str, str]]:
     return out + unseen(m)
 
 
+def camera_stats(m: dict) -> dict:
+    """How much the camera moves: share of shots with any move, share that push in, mean zoom change of the moving ones."""
+    n = moving = push = 0
+    dz = []
+    for s in m["scenes"]:
+        for k in s.get("shots") or [{"camera": s["camera"], "camera_end": s.get("camera_end")}]:
+            c0, c1 = k["camera"], k.get("camera_end") or k["camera"]
+            z, n = c1["zoom"] / c0["zoom"], n + 1
+            if abs(c1["x"] - c0["x"]) + abs(c1["y"] - c0["y"]) >= 1 or abs(z - 1) > 1e-3:
+                moving, push = moving + 1, push + (z > 1.001)
+                dz.append(abs(z - 1))
+    return {"shots": n, "moving": moving / max(1, n), "push": push / max(1, n), "zoom": sum(dz) / max(1, len(dz))}
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__, file=sys.stderr)
@@ -135,6 +149,8 @@ def main() -> int:
     n = Counter(sev for sev, _, _ in issues)
     shots = Counter(s.get("shot") or "-" for s in m["scenes"])
     print(f"{sys.argv[1]}: {n['ERROR']} errors, {n['WARN']} warnings; shots {dict(shots)}")
+    c = camera_stats(m)
+    print(f"camera: {c['shots']} shots, {c['moving']:.0%} move, {c['push']:.0%} push in, moving shots change zoom {c['zoom']:.0%} on average")
     return 1 if n["ERROR"] else 0
 
 

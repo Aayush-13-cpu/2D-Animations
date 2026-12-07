@@ -22,12 +22,18 @@ on:
         required: false
         default: ""
         type: string
+      frames:
+        description: Optional frame range start-end, e.g. 1800-2400 (a benchmark window; overrides test_mode)
+        required: false
+        default: ""
+        type: string
   workflow_call:  # used by 3_make_video.yml
     inputs:
       video: {required: true, type: string}
       test_mode: {required: false, type: boolean, default: false}
       preview: {required: false, type: boolean, default: false}
       audio_run_id: {required: false, type: string, default: ""}
+      frames: {required: false, type: string, default: ""}
 
 permissions:
   contents: read
@@ -35,6 +41,7 @@ permissions:
 
 env:
   VIDEO: ${{ inputs.video }}
+  FRAMES: ${{ inputs.frames }}
 
 jobs:
   validate_and_plan:
@@ -44,6 +51,8 @@ jobs:
       shots: ${{ steps.plan.outputs.shots }}
       sha: ${{ steps.pin.outputs.sha }}
       total_frames: ${{ steps.validate.outputs.total_frames }}
+      frame_start: ${{ steps.plan.outputs.frame_start }}
+      frame_end: ${{ steps.plan.outputs.frame_end }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,7 +72,8 @@ jobs:
       - name: Build manifest
         run: |
           [[ "$VIDEO" =~ ^[a-z0-9-]+$ ]] || { echo "video id: lowercase letters, digits and dashes only" >&2; exit 1; }
-          python engine/adapt.py "$VIDEO"
+          [[ -z "$FRAMES" || "$FRAMES" =~ ^[0-9]+-[0-9]+$ ]] || { echo "frames: start-end, e.g. 1800-2400" >&2; exit 1; }
+          python engine/adapt.py "$VIDEO" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Validate manifest
         id: validate
@@ -95,19 +105,25 @@ jobs:
           import os
 
           total = int(os.environ["TOTAL_FRAMES"])
-          if os.environ["TEST_MODE"].lower() == "true":
-              total = min(total, 300)
-          chunk_count = max(1, min(20, -(-total // 900)))  # ~30 s of video per runner, up to 20 in parallel
+          lo, hi = 0, total
+          if os.environ.get("FRAMES"):  # a benchmark window
+              lo, hi = (int(v) for v in os.environ["FRAMES"].split("-"))
+              assert 0 <= lo < hi <= total, f"frames {lo}-{hi} outside 0-{total}"
+          elif os.environ["TEST_MODE"].lower() == "true":
+              hi = min(total, 300)
+          count = hi - lo
+          chunk_count = max(1, min(20, -(-count // 900)))  # ~30 s of video per runner, up to 20 in parallel
           ranges = []
           for index in range(chunk_count):
-              start = round(total * index / chunk_count)
-              end = round(total * (index + 1) / chunk_count)
+              start = lo + round(count * index / chunk_count)
+              end = lo + round(count * (index + 1) / chunk_count)
               ranges.append({"index": index, "start": start, "end": end})
           print(json.dumps({"include": ranges}))
           scenes = json.load(open(f'videos/{os.environ["VIDEO"]}/manifest.json', encoding="utf-8"))["scenes"]
           shots = ",".join(str((s["start_frame"] + s["end_frame"]) // 2) for s in scenes)  # one frame mid-shot
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("matrix=" + json.dumps({"include": ranges}) + "\n")
+              output.write(f"frame_start={lo}\nframe_end={hi}\n")
               output.write(f"shots={shots}\n")
           PY
 
@@ -214,7 +230,7 @@ jobs:
             run_id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=voiceover-$VIDEO&per_page=20" \
               --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
           fi
-          if [ -z "$run_id" ] && [ "${{ inputs.test_mode }}" = "true" ]; then
+          if [ -z "$run_id" ] && { [ "${{ inputs.test_mode }}" = "true" ] || [ -n "$FRAMES" ]; }; then
             echo "::warning::no voiceover-$VIDEO artifact: test render is silent"
           elif [ -z "$run_id" ]; then
             echo "No unexpired voiceover-$VIDEO artifact (kept 1 day): re-run workflow 1 for $VIDEO" >&2
@@ -229,14 +245,32 @@ jobs:
           # fresh timestamps across the joins: iOS refuses files whose DTS jump or go negative at a chunk boundary
           ffmpeg -y -fflags +genpts -f concat -safe 0 -i concat.txt -c copy -avoid_negative_ts make_zero concatenated.mp4
 
+      - name: Frame count and frozen-frame check
+        env:
+          FIRST: ${{ needs.validate_and_plan.outputs.frame_start }}
+          LAST: ${{ needs.validate_and_plan.outputs.frame_end }}
+        run: |
+          # a chunk that lost frames would slide the picture against the voice: fail rather than ship the drift
+          got=$(ffmpeg -hide_banner -i concatenated.mp4 -map 0:v -c copy -f null - 2>&1 | grep -o 'frame= *[0-9]*' | tail -1 | tr -dc 0-9)
+          echo "frames: $got rendered, $((LAST - FIRST)) planned ($FIRST-$LAST)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$got" = "$((LAST - FIRST))" ] || { echo "::error::frame count does not match the plan"; exit 1; }
+          # frozen picture: under 0.1% mean change from the frame that began it, for half a second or more
+          ffmpeg -hide_banner -filters 2>/dev/null | grep -q freezedetect || { echo "::error::this ffmpeg has no freezedetect"; exit 1; }
+          ffmpeg -hide_banner -nostats -i concatenated.mp4 -map 0:v -vf freezedetect=n=-60dB:d=0.5 -f null - 2>&1 | grep -o 'freeze_[a-z]*: [0-9.]*' > freeze.txt || true
+          awk '/freeze_start/{n++} /freeze_duration/{s+=$2} END{printf "frozen intervals (0.5 s+, n=-60dB): %d, %.1f s in all\n", n, s}' freeze.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo '```'; paste -d' ' - - - < freeze.txt | head -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Score, sound effects and final mix
+        env:
+          FIRST: ${{ needs.validate_and_plan.outputs.frame_start }}
         run: |
           if [ ! -f voiceover.m4a ]; then ffmpeg -y -loglevel error -i concatenated.mp4 -c copy -movflags +faststart final_video.mp4; exit 0; fi
           python engine/adapt.py "$VIDEO" >/dev/null
           dur=$(ffmpeg -hide_banner -i concatenated.mp4 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1 | awk -F: '{print $1*3600+$2*60+$3}')
-          python engine/sound.py "$VIDEO" "$dur"
+          ss=$(awk -v f="${FIRST:-0}" 'BEGIN{print f/30}')  # a benchmark window starts mid-video: so must its sound
+          python engine/sound.py "$VIDEO" "$(awk -v d="$dur" -v s="$ss" 'BEGIN{print d+s}')"
           # music ducks under the voice (sidechain), effects sit on top, the whole mix is loudness-normalised for YouTube
-          ffmpeg -y -loglevel error -i concatenated.mp4 -i voiceover.m4a -i music.wav -i sfx.wav -filter_complex \
+          ffmpeg -y -loglevel error -i concatenated.mp4 -ss "$ss" -i voiceover.m4a -ss "$ss" -i music.wav -ss "$ss" -i sfx.wav -filter_complex \
             "[1:a]aresample=44100,asplit=2[v][key];[2:a][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][3:a]amix=inputs=3:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
             -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
 

@@ -190,6 +190,7 @@ SWAYERS = {"tree", "bush", "plant", "bamboo", "lily", "lotus", "vine", "thorns",
 GRAZERS = {"sheep", "flock", "pig", "oxen", "donkey", "hen", "calf", "frog", "fish", "wolf"}  # small idle life
 FX_DEFAULT = "blue"
 SKIPPED = []  # scripted actions that staged nothing (test_pipeline keeps this empty)
+ACTED = []  # every scripted action: (id, act, cue frame, staged frame); a busy figure makes it land late
 
 
 def F(t: float) -> int:
@@ -416,7 +417,9 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         for b in p["item"]["beats"]:
             if not b.get("_act") and f - 6 <= b["frame"] <= f + 60 and b.get("pose") and not set(b) & {"transform", "gait", "flip"}:
                 del b["pose"]
+        cue = f
         f = next((g for g in range(f, end_f - 10, 6) if g > f + 90 or not near(p, g, 30)), f)
+        ACTED.append((p["item"]["id"], act, cue, f))
         was, scripted[0] = scripted[0], True
         staged = lambda: (sum(len(q["item"]["beats"]) for q in people), len(extra_props), len(attached), len(riding),
                           sum(len(t["item"]["beats"]) for t in (things or {}).values()))
@@ -1485,6 +1488,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
     """(manifest, storyboard): the storyboard is one reviewable line of intent per shot. timing/words default to the
     video's beats.json/timestamps.json (tests pass synthetic ones)."""
     vdir = ROOT / "videos" / video
+    ACTED.clear()
     script = SS.load(video, ROOT)
     flat = SS.beats(script)
     timing = timing or json.loads((vdir / "beats.json").read_text(encoding="utf-8"))
@@ -1639,6 +1643,9 @@ def main() -> int:
                                                            indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     sc = manifest["scenes"]
     print(f"{out.relative_to(ROOT)}: {len(sc)} scenes, {sc[-1]['end_frame']} frames ({sc[-1]['end_frame'] / FPS / 60:.1f} min)")
+    late = [f - cue for *_, cue, f in ACTED]
+    print(f"cue timing: {len(late)} scripted actions, {sum(d > FPS // 2 for d in late)} land over 0.5 s after their cue"
+          f" (busy figure), worst {max(late, default=0) / FPS:.1f} s")
     return 0
 
 
