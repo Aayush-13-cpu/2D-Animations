@@ -54,6 +54,7 @@ class CharacterBeat(BaseModel):
     transform: Transform | None = None
     gait: Literal["walk", "run", "fly", "ride", "lift"] | None = None  # with a transform x: legs cycle (a prop trots) while it moves
     flip: bool | None = None  # face left (true) / right (false) from this frame on
+    look: Literal[-1, 0, 1] | None = None  # eyes toward world left / camera / right from this frame on (who they attend to)
 
 
 class Character(BaseModel):

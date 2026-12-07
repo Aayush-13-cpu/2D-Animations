@@ -152,6 +152,7 @@ LEGS_KNEEL = {"leg_left": -40, "leg_right": 40}
 SINK = {"stand": 0, "sit": 28, "kneel": 14}  # how far the hips drop (x figure scale)
 MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "b": "A", "p": "A", "f": "G", "v": "G", "l": "H", "w": "F"}
 PACE = {"lore": (1.4, 3.0), "gospel": (1.8, 3.4), "zen": (2.2, 4.0)}  # seconds per shot: min, max (explainer pace)
+MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
 JOIN = {"and", "but", "then", "when", "while", "so", "until", "because", "as", "who", "which"}
 PROP_WORDS = {"lamp": r"lamps?|lanterns?", "candle": r"candles?", "scroll": r"scrolls?|parchment|letters?|books?",
@@ -415,7 +416,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         """A scripted action always happens: automatic gestures in its way give up their poses, and if the figure is
         still busy (arriving, walking, mid-action) the action waits for the next free moment instead of being lost."""
         for b in p["item"]["beats"]:
-            if not b.get("_act") and f - 6 <= b["frame"] <= f + 60 and b.get("pose") and not set(b) & {"transform", "gait", "flip"}:
+            if not b.get("_act") and f - 30 <= b["frame"] <= f + 60 and b.get("pose") and not set(b) & {"transform", "gait", "flip"}:  # 30 = near()'s reach
                 del b["pose"]
         cue = f
         f = next((g for g in range(f, end_f - 10, 6) if g > f + 90 or not near(p, g, 30)), f)
@@ -858,10 +859,12 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             add(speaker, f1 + 6, ease=10, pose=rest_arms(posture(speaker["item"]["beats"], f1)))
             if ln.get("to") in byid:  # face the one spoken to
                 o = byid[ln["to"]]
+                add(speaker, f0 - 6, look=(o["x"] > speaker["x"]) - (o["x"] < speaker["x"]))  # eyes lead the head
                 if not near(speaker, f0 - 4, 4):
                     add(speaker, f0 - 4, ease=8, pose={"head": -5 if o["x"] > speaker["x"] else 5})
             for n_, q in enumerate(p for p in people if p is not speaker):
                 toward = -6 if speaker["x"] > q["x"] else 6
+                add(q, f0 + 1 + 2 * n_, look=(speaker["x"] > q["x"]) - (speaker["x"] < q["x"]))  # listeners' eyes go to the speaker
                 if not near(q, f0 + 4 + 3 * n_, 12):
                     add(q, f0 + 4 + 3 * n_, ease=14, pose={"head": toward})
                 if q["who"] == ln.get("to") and not near(q, f1 + 6, 12):  # heard: a small nod
@@ -1105,7 +1108,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
     pan/drift-in  no one in the shot: travel across or ease into the scenery
     Two shots in a row never have the same size on the same subject (no jump cuts)."""
     W, H = FR["W"], FR["H"]
-    base = ZMIN
+    base, mv = ZMIN, MOVE.get(theme, 1.0)
     people = [c for c in chars if not c["asset"].startswith("crowd")]
     now = [sf]  # the frame the current shot frames people at
 
@@ -1196,19 +1199,19 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
 
         if kind == "establishing":
             z, cx, cy = fit(leads, 0.3, focus)
-            c0, c1, frames = cam(z * 1.12, cx, cy), cam(z, cx, cy), [s0, min(s1, s0 + 120)]
+            c0, c1, frames = cam(z * (1 + 0.12 * mv), cx, cy), cam(z, cx, cy), [s0, min(s1, s0 + 120)]
         elif kind == "tracking":
             f0, f1, mover, x1 = walking
             group = people + ([] if mover in people else [mover])
             start = [at(c, max(s0, f0) - 1) for c in group]
             moved = [(x1, at(c, min(s1, f1))[1], p[2]) if c is mover else p for c, p in zip(group, start)]
             z, cx, cy = fit(start + moved, 0.5)
-            c0, c1, frames = cam(z, *fit(start, 0.5)[1:]), cam(z * 1.03, *fit(moved, 0.5)[1:]), [max(s0, f0), min(s1, f1)]
-        elif kind in ("close", "reaction"):
+            c0, c1, frames = cam(z, *fit(start, 0.5)[1:]), cam(z, *fit(moved, 0.5)[1:]), [max(s0, f0), min(s1, f1)]
+        elif kind in ("close", "reaction"):  # held still: the face does the work
             z, cx, cy = close(subj)
             if kind == "reaction":
                 z *= 0.85
-            c0, c1 = cam(z, cx, cy), cam(z * 1.04, cx, cy)
+            c0 = c1 = cam(z, cx, cy)
         elif kind == "insert":
             x, y, s = subj.get("mark") or (subj["transform"]["x"], subj["transform"]["y"], subj["transform"]["scale"])
             pw, ph = prop_box(subj["asset"])
@@ -1218,42 +1221,32 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             near_by = subject if subject is not None and subject in people else None
             if near_by is not None:  # the person the line is about stays in the shot with the thing
                 z, cx, cy = fit([at(near_by), (x, y, s * max(1.0, ph / 200))], 0.62)
-                c0, c1 = cam(z, cx, cy), cam(z * 1.04, cx, cy)
-            else:
+                c0 = c1 = cam(z, cx, cy)
+            else:  # the thing alone: a slow look closer
                 z = max(base, min(H * 0.5 / (ph * s), W * 0.5 / (pw * s), 4.0))
-                c0, c1 = cam(z, x, y - ph * s * 0.45), cam(z * 1.08, x, y - ph * s * 0.45)
+                c0, c1 = cam(z, x, y - ph * s * 0.45), cam(z * (1 + 0.08 * mv), x, y - ph * s * 0.45)
         elif kind == "push":
             z0, cx0, cy0 = fit([at(subject)], 0.62)
             z1, cx1, cy1 = close(subject)
-            c0, c1 = cam(z0, at(subject)[0], cy0), cam(max(z1, z0 * 1.15), cx1, cy1)
+            z1, x0 = max(z1, z0 * 1.15), at(subject)[0]  # a calmer genre stops part way in (mv of the way, in log zoom)
+            c0, c1 = cam(z0, x0, cy0), cam(z0 * (z1 / z0) ** mv, x0 + (cx1 - x0) * mv, cy0 + (cy1 - cy0) * mv)
         elif kind == "medium":
             sx, sy, ss = at(subj)
             partner = min((at(c) for c in people if c is not subj), key=lambda p: abs(p[0] - sx), default=None)
             group = [at(c) for c in doers] if len(doers) > 1 else [(sx, sy, ss)] + ([partner] if partner and abs(partner[0] - sx) < 500 else [])
             z, cx, cy = fit(group, 0.7)
-            drift = (1 if (i + n) % 2 else -1) * 0.015 * W / z  # moving hold: alive, never a "move"
-            c0, c1 = cam(z, cx - drift, cy), cam(z * 1.02, cx + drift, cy)
+            c0 = c1 = cam(z, cx, cy)  # locked off: the acting moves, the camera does not
         elif leads or mob:  # explainer framing: people fill the frame (waist-up when they stand close)
             z, cx, cy = fit(leads + mob, 0.66)
-            drift = (1 if (i + n) % 2 else -1) * 0.012 * W / z  # never a still frame: a slow push with a little drift
-            c0, c1 = cam(z, cx - drift, cy), cam(z * 1.05, cx + drift, cy)
-            if (i + n) % 2:  # every other one eases back out instead: no move repeats three times running
-                c0, c1 = c1, c0
-        else:  # scenery or objects only: move across them so the shot is not a still picture; alternate pan / push
+            c0 = c1 = cam(z, cx, cy)
+        else:  # scenery or objects only: a slow pan across them (alternating direction), else ease in
             z, cx, cy = fit([], 0.3, focus or [960])
             z = max(z, base * 1.15)
-            if last[0] == "drift-in":
-                kind, why = "drift-out", "no one in shot, after a drift-in: ease back from the scenery"
-                c0, c1 = cam(z * 1.12, cx, cy), cam(z, cx, cy)
-            elif last[0] == "pan":
-                kind, why = "drift-in", "no one in shot, after a pan: ease in on the scenery"
-                c0, c1 = cam(z, cx, cy), cam(z * 1.12, cx, cy)
-            else:
-                kind, why = "pan", "no one in shot: travel across the scenery"
-                span = (1 if (i + n) % 2 else -1) * 0.06 * W / z
-                c0, c1 = cam(z, cx - span, cy), cam(z, cx + span, cy)
-                if c0 == c1:
-                    kind, c1 = "drift-in", cam(z * 1.12, cx, cy)
+            kind, why = "pan", "no one in shot: travel across the scenery"
+            span = (1 if (i + n) % 2 else -1) * 0.06 * mv * W / z
+            c0, c1 = cam(z, cx - span, cy), cam(z, cx + span, cy)
+            if c0 == c1:
+                kind, why, c1 = "drift-in", "no one in shot, no room to pan: ease in on the scenery", cam(z * (1 + 0.12 * mv), cx, cy)
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {})}
         if frames:
@@ -1596,7 +1589,7 @@ def reframe(shots: list[dict], notes: list[dict], lines: list[dict], items: list
                 continue
             (z0, x0, y0), (z1, x1, y1) = fit(g0, 0.62), fit(g1, 0.62)
             z = min(z0, z1, sh["camera"]["zoom"])
-            sh.update(camera=cam(z, x0, y0), camera_end=cam(z * 1.03, x1, y1), focus=False)
+            sh.update(camera=cam(z, x0, y0), camera_end=cam(z, x1, y1), focus=False)
             sh.pop("camera_frames", None)
             if sh["shot"] in ("close", "insert", "push", "medium", "reaction"):
                 sh["shot"] = notes[k]["shot"] = "full"

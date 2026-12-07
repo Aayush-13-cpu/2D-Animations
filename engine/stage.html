@@ -260,12 +260,13 @@ async function buildCharacter(d, parent, scene) {
           n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
         } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
       }
-      // Eyes: look where they walk, else mostly at the nearest figure with glances to camera; saccades are instant.
+      let expr = d.rig.expression || "neutral", mouth = "X", aim = lookDir;
+      for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; if (b.look != null) aim = b.look; }
+      // Eyes: look where they walk, else mostly at whom they attend to (the speaker, the one spoken to; at first the
+      // nearest figure) with glances to camera; saccades are instant.
       const slot = Math.floor((f + phase) / 75), glance = rand(slot, phase + 3);
-      const look = moveDir || (glance < 0.3 ? 0 : glance > 0.9 ? -lookDir : lookDir);
+      const look = moveDir || (glance < 0.3 ? 0 : glance > 0.9 ? -aim : aim);
       for (const pp of pupils) pp.setAttribute("transform", `translate(${(3.5 * look * flip).toFixed(2)} ${glance > 0.95 ? -2 : 0})`);
-      let expr = d.rig.expression || "neutral", mouth = "X";
-      for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; }
       const [eyes, brows, rest] = FACE[expr] || FACE.neutral;
       const blinking = blinkAt(f, phase);
       show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`, "eyes_neutral");
@@ -929,6 +930,8 @@ async function init() {
   if (TH.mist) {  // mist bands: mountains dissolve downward into the paper
     const mg = el("linearGradient", { id: "mist", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     for (const [o, a] of [[0, 0], [0.55, 0.85], [1, 0]]) el("stop", { offset: o, "stop-color": TH.base, "stop-opacity": a }, mg);
+    const wg = el("radialGradient", { id: "wisp" }, defs);  // a drifting wisp: dense core, soft rim
+    for (const [o, a] of [[0, 0.9], [0.6, 0.7], [1, 0]]) el("stop", { offset: o, "stop-color": TH.base, "stop-opacity": a }, wg);
   }
   if (TH.halftone) {  // a second plate at another screen angle, heavier toward the bottom (lit from above)
     const pat2 = el("pattern", { id: "dots2", width: 13, height: 13, patternUnits: "userSpaceOnUse", patternTransform: "rotate(15)" }, defs);
@@ -956,6 +959,13 @@ async function init() {
       (BG[set] ||= []).push(holder);
     }
     if (TH.mist && name !== "bg_near") el("rect", { x: -240, y: name === "bg_far" ? 420 : 630, width: 2400, height: name === "bg_far" ? 380 : 240, fill: "url(#mist)", opacity: name === "bg_far" ? 0.75 : 0.5 }, g);
+    if (TH.mist && name !== "bg_near") {  // wisps drift through the bands on ones (the figures stay on twos): the paper is never still
+      const far = name === "bg_far", r = rng(far ? 31 : 37);
+      const wisps = [...Array(4)].map(() => [el("ellipse", { rx: 260 + r() * 220, ry: 24 + r() * 22, fill: "url(#wisp)", opacity: 0.5 + r() * 0.3 }, g),
+                                              r() * 3400, (far ? 470 : 660) + r() * 140, (far ? 0.6 : 0.95) * (0.7 + 0.6 * r())]);
+      // 3400 = the 2400 layer plus a wisp's width each side: one wraps round only when it is wholly off the backdrop
+      LOOK.push(f => wisps.forEach(([e, x, y, v]) => e.setAttribute("transform", `translate(${((x + f * v) % 3400 - 740).toFixed(1)} ${y.toFixed(1)})`)));
+    }
     if (TH.gouache && name !== "bg_near") el("image", { href: gouacheUrl(), x: -240, y: 0, width: 2400, height: 1080, preserveAspectRatio: "none", class: "blend-soft-light", opacity: 0.6 }, g);  // cel: painted, not inked
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer

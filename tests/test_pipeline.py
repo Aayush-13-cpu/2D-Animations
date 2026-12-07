@@ -89,6 +89,13 @@ class Videos(unittest.TestCase):
                 lines = sum(len(sc["lines"]) for sc in m["scenes"])  # whoever speaks or acts is on screen, head in frame
                 unseen = qa.unseen(m)
                 self.assertLessEqual(len(unseen), 0.01 * lines, unseen[:5])
+                cam = qa.camera_stats(m)  # a restrained camera: most shots hold still, a push is the exception
+                self.assertLess(cam["moving"], 0.4, cam)
+                self.assertLess(cam["push"], 0.25, cam)
+                late = [a for a in adapt.ACTED if a[3] - a[2] > adapt.FPS // 2]  # actions land on their verb, not long after
+                self.assertLess(len(late), 0.3 * len(adapt.ACTED), late[:5])
+                if any(ln["by"] != "narrator" for b in flat for ln in b["lines"]):  # listeners' eyes go to the speaker
+                    self.assertTrue(any(b.get("look") is not None for sc in m["scenes"] for c in sc["characters"] for b in c["beats"]))
 
 
 if __name__ == "__main__":
