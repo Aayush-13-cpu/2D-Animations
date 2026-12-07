@@ -72,7 +72,9 @@ class Videos(unittest.TestCase):
             with self.subTest(video=video):
                 flat = SS.beats(SS.load(video))
                 timing, words = fake_timing(flat)
+                adapt.SKIPPED.clear()
                 m, notes = adapt.build(video, timing, words)
+                self.assertFalse(adapt.SKIPPED, f"scripted actions that staged nothing: {adapt.SKIPPED[:5]}")
                 m = json.loads(json.dumps(m))
                 manifest_schema.Manifest.model_validate(m)
                 errors = [i for i in qa.check(m) if i[0] == "ERROR"]

@@ -128,8 +128,12 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 ---
 
 ## 6. CURRENT VIDEO BRIEF
-- **Channels and styles** (channel -> genre = stage theme): `jesus` -> `gospel`, classical cel animation; `osho` ->
-  `zen`, philosophical ink and paper animation; `lore` -> `lore`, motion comic animation. 15-20 min long videos, 1920x1080.
+- **Channels and styles** (channel -> genre = stage theme): `jesus` -> `gospel`, gilded illumination (ultramarine sky,
+  gold stars, gold-leaf sun and border with a travelling light band, firm ink lines, white-lead edges); `osho` -> `zen`,
+  Chinese ink wash on rice paper (mist bands, figures on twos, ink-bloom scene changes, one vermilion); `lore` -> `lore`,
+  printed halftone motion comic (cream stock, heavy key line, misregistered plate, two dot screens). Style grammar after
+  lemo-opuscar's gilded-illumination / ink-wash / halftone-dossier prompts (CC BY-NC docs: ideas only, our own code).
+  15-20 min long videos, 1920x1080.
 - **Scripts:** `videos/<id>/script.json` in the genre's format (`schemas/script_schema.py`): a detailed character
   bible, then chapters -> scenes -> lines; every line (one sentence or utterance) names its speaker, actors, each
   actor's emotion (26, intensity 1-3) and action. Nothing is guessed from the wording, so fix staging in the script.
@@ -146,6 +150,12 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
 - **Directing rules (adapt.py `plan_coverage`):** each beat is cut into shots (PACE per genre); speech = close-up on
   the speaker, object = insert, action = medium, emotion = push; camera moves only when motivated; no jump cuts.
+  `reframe()` widens any shot that loses a line's speaker/actor/named prop (qa `unseen` must stay 0).
+- **Acting rules (adapt.py `perform`):** every scripted action happens: automatic gestures in its way yield, a busy
+  figure acts at the next free moment (`adapt.SKIPPED` must stay empty, tested). Figures walk forwards. Props: pick-up =
+  walk to it (setting off early), bend, lift on the verb; taking from someone = they hand it over; give = hand to hand
+  through the middle; drop = falls and bounces. Validator (script_schema): words that handle a named prop need a
+  hold/give/drop; acted verbs (kneel, embrace, ran, wept...) need the matching action or move; `o=` waives metaphors.
 - **Voices:** each character's Kokoro voice + speed is in its bible entry; the narrator is `am_michael` x0.95.
 - **Sound (workflow 2):** `engine/sound.py` synthesises music (mood per chapter, colour per genre) and effects (steps,
   whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice and normalises to -14 LUFS.

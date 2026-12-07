@@ -724,7 +724,7 @@
        },
        "intensity": 2,
        "action": {
-        "rich": "laugh"
+        "rich": "eat"
        }
       },
       {
@@ -2166,7 +2166,10 @@
        "intensity": 2,
        "action": {
         "lung": "look"
-       }
+       },
+       "offscreen": [
+        "lung"
+       ]
       },
       {
        "say": "The frog is not stupid. He knows his well perfectly. His only mistake is thinking that the well is the world.",
@@ -2300,7 +2303,7 @@
        },
        "intensity": 2,
        "action": {
-        "diogenes": "laugh"
+        "diogenes": "sleep"
        },
        "enter": [
         "j1"

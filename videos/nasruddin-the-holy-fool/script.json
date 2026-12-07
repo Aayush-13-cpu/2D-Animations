@@ -1294,6 +1294,9 @@
         "nasruddin": "amused"
        },
        "intensity": 2,
+       "action": {
+        "nasruddin": "bow"
+       },
        "exit": [
         "nasruddin:walk"
        ]
@@ -1546,7 +1549,10 @@
        "intensity": 2,
        "action": {
         "host": "raise"
-       }
+       },
+       "offscreen": [
+        "table"
+       ]
       },
       {
        "say": "Nasruddin came too, in his everyday clothes, which were old and patched.",
@@ -3571,7 +3577,10 @@
        "intensity": 2,
        "action": {
         "nasruddin": "point"
-       }
+       },
+       "offscreen": [
+        "donkey"
+       ]
       },
       {
        "say": "The pot that died is our convenient logic, and the coat that eats is a world that feeds appearances.",

@@ -1757,7 +1757,7 @@
        },
        "intensity": 2,
        "action": {
-        "nolan": "look"
+        "nolan": "eat"
        }
       },
       {
@@ -1943,7 +1943,10 @@
        "action": {
         "cecil": "point"
        },
-       "delivery": "slow"
+       "delivery": "slow",
+       "offscreen": [
+        "cecil"
+       ]
       },
       {
        "say": "Mark did not know yet that Cecil already had a plan for him, and for his father.",
@@ -3024,7 +3027,10 @@
        "action": {
         "mark": "dash:1400"
        },
-       "sfx": "ZOOM"
+       "sfx": "ZOOM",
+       "offscreen": [
+        "truck"
+       ]
       },
       {
        "say": "They only knew what he called himself. Invincible.",

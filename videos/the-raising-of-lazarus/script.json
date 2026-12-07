@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 5,
  "logline": "Jesus arrives in Bethany four days too late to save his friend; he weeps at the tomb, calls Lazarus out of death, and the miracle sets in motion the plot that will lead to the cross.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -364,7 +364,10 @@
        "intensity": 2,
        "action": {
         "martha": "hold:bread"
-       }
+       },
+       "offscreen": [
+        "martha"
+       ]
       },
       {
        "say": "Mary sat at Jesus's feet, listening to every word.",
@@ -377,7 +380,7 @@
        },
        "intensity": 2,
        "action": {
-        "mary": "listen"
+        "mary": "sit"
        },
        "verse": "Luke 10:39"
       },
@@ -1087,6 +1090,9 @@
         "jesus": "grief"
        },
        "intensity": 3,
+       "action": {
+        "jesus": "weep"
+       },
        "offscreen": [
         "tomb"
        ]
@@ -1801,7 +1807,10 @@
        "emotion": {
         "jesus": "grief"
        },
-       "intensity": 3
+       "intensity": 3,
+       "action": {
+        "jesus": "weep"
+       }
       },
       {
        "say": "Some of the mourners were touched.",
@@ -2024,7 +2033,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "raise"
+        "jesus": "pray"
        },
        "verse": "John 11:41"
       },
@@ -2986,7 +2995,10 @@
        "emotion": {
         "lazarus": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "lazarus": "run"
+       }
       },
       {
        "say": "The church of Saint Lazarus still stands in Larnaca, built over a tomb that is said to be his second, and final, grave.",

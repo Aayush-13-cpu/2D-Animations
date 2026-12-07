@@ -49,13 +49,51 @@ DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock"}, r"coins?|silver|pu
            r"jets?|fighter planes?": {"jet"}, r"helicopters?": {"helicopter"}, r"tanks?": {"tank"}, r"television|tv": {"tv"},
            r"computers?": {"computer"}, r"cameras?": {"camera"}, r"phones?": {"phone"}, r"torch(es)?": {"torch", "lamp"},
            r"(glass|display) case": {"case"}}
+# Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
+# enter/exit/move), or the prop must already be in the hands of someone in the line
+HANDLE = re.compile(r"\b(took|takes?|taking|picked|picks?|grab\w*|seiz\w*|snatch\w*|pull(?:ed|s)? out|lift\w*|carr(?:y|ied|ies|ying)|"
+                    r"held|holds?|holding|handed|gave|gives?|pass(?:ed|es)|offer(?:ed|s)|threw|throws?|toss\w*|drop(?:ped|s)?|"
+                    r"clicked|counted out|swap\w*|wrap\w*|unroll\w*|lowered|smash\w*|pour\w*|filled)\b", re.I)
+# Body verbs: when the words give one to someone in the scene (by name, or he/she/they with one actor), they act it out
+ACTED = {r"kneel\w*|knelt": {"kneel", "pray", "bow"}, r"embrac\w*|hugg?(?:ed|s|ing)?": {"embrace", "hug"},
+         r"bow(?:s|ed|ing)?": {"bow", "kneel", "pray"}, r"wept|weep\w*|sobb?(?:ed|s|ing)?": {"weep"},
+         r"fell|falls?|falling|collaps\w*": {"fall", "kneel", "lie", "sleep"}, r"jump\w*|leap\w*|leapt|sprang": {"jump", "fly", "stand", "appear"},
+         r"ran|runs?|running|rush(?:ed|es)|raced|fled": {"run", "dash", "fly", "ride"}, r"pray(?:s|ed|ing)?": {"pray", "kneel", "bow", "meditate"},
+         r"slept|sleeps?|sleeping|asleep": {"sleep", "lie"}, r"ate|eats?|eating": {"eat"}, r"danc(?:e|ed|es|ing)": {"dance"},
+         r"laugh(?:s|ed|ing)?": {"laugh"}, r"sat|sits down": {"sit", "meditate"}, r"wav(?:ed|es|ing)": {"wave"},
+         r"point(?:ed|s|ing)": {"point"}, r"struck|strikes?|hit|punch(?:ed|es)?|smash(?:ed|es)?": {"strike", "punch", "blast", "drop"}}
+NOT_DONE = re.compile(r"\b(not|no|never|nor|without|if|would|could|should|might|unless|to|cannot|can't|didn't|don't|won't|"
+                      r"a|an|the|his|her|their|its|was|were|been|be|is|are)\s+(?:\w+\s+)?$", re.I)  # negated, wished, or a noun/passive
+
+
+def acted_by(say: str, cast: dict[str, list[str]], actors: list[str], by: str) -> list[tuple[str, str, set]]:
+    """(who, verb, actions that show it) for each body verb the words give to someone in the scene."""
+    out = []
+    for rx, ok in ACTED.items():
+        for m in re.finditer(rf"\b({rx})\b", say, re.I):
+            pre = say[:m.start()].split(",")[-1].split(";")[-1]  # the verb's own clause
+            if NOT_DONE.search(pre):
+                continue
+            hits = [(n.start(), cid) for cid, words in cast.items() for w in words for n in re.finditer(rf"\b{re.escape(w)}\b", pre)]
+            pro = [n.start() for n in re.finditer(r"\b(he|she|they)\b", pre, re.I)]
+            who = max(hits)[1] if hits else None
+            if pro and len(actors) == 1 and (not hits or pro[-1] > max(hits)[0]):
+                who = actors[0]
+            if who is None and by in cast and re.search(r"\b(I|we)\b", pre):
+                who = by
+            if who:
+                out.append((who, m.group(1), ok))
+                break
+    return out
+
+
 # Timed staging moves on a cast member, `at` seconds into the scene
 MOVES = ("walk", "run", "climb", "fly", "drift", "glide", "roll", "raise", "reach", "bless", "lower", "stand", "kneel",
          "bow", "sit", "lie", "collapse", "rock", "dance", "whirl", "sink", "grow", "appear", "vanish", "breathe", "flicker")
 SKIES = ("dawn", "day", "dusk", "night", "storm")
 FX = ("rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals")
 CHANNELS = {"jesus": "gospel", "osho": "zen", "lore": "lore"}  # channel -> genre (= stage.html theme)
-STYLES = {"gospel": "classical cel animation", "zen": "philosophical ink and paper animation", "lore": "motion comic animation"}
+STYLES = {"gospel": "gilded illumination animation", "zen": "philosophical ink and paper animation", "lore": "motion comic animation"}
 QUOTES = re.compile(r"[\"“”]")
 
 
@@ -279,7 +317,35 @@ class Script(Strict):
                 used = set().union(*(ln.people() | ln.staged() for ln in sc.lines))
                 errs += [f"{where}: {w} is in the cast but no line uses them (they would stand idle)"
                          for w in here - used - {"crowd"}]
+                art_of = dict(zip(pids, (p.art for p in sc.props)))
+                cast = {cid: names[cid] for cid in here - {"crowd"}}
+                holder: dict[str, str | None] = {}  # prop id -> who has it in hand, line by line
                 for li, ln in enumerate(sc.lines, 1):
+                    handled = {e.split(":")[0] for e in ln.enter + ln.exit} | set(ln.move)
+                    for who, a in ln.action.items():
+                        verb, _, tgt = a.partition(":")
+                        if verb in PROP_ACTIONS:
+                            handled.add(tgt)
+                            holder[tgt] = None if verb == "drop" else ln.to if verb == "give" else who
+                    if HANDLE.search(ln.say):  # the words handle a thing in the scene: the staging must too
+                        for rx, need in DEMANDS.items():
+                            ids = [p for p in pids if art_of[p] in need]
+                            if not ids or need & set(ln.offscreen) or not re.search(rf"\b({rx})\b", ln.say, re.I) or handled & set(ids):
+                                continue
+                            hands = {holder[p] for p in ids if holder.get(p)}
+                            if not hands & ln.people():
+                                errs.append(f"{where} line {li}: the words handle the {rx.split('|')[0]} but no action does "
+                                            f"(hold/give/drop/shoulder it{', it is in ' + '/'.join(sorted(hands)) + ' hands' if hands else ''}; "
+                                            f"or list it in offscreen) ({ln.say[:50]!r})")
+                    verbs: dict[str, list] = {}
+                    for who, verb, ok in acted_by(ln.say, cast, ln.actors, ln.by):
+                        verbs.setdefault(who, []).append((verb.lower(), ok))
+                    for who, vs in verbs.items():  # one action a line: any one of the verbs they are given will do
+                        did = {ln.action.get(who, "").split(":")[0], ln.move.get(who, "").split(":")[0]}  # an action or a move
+                        if who not in ln.offscreen and not any(did & ok for _, ok in vs):
+                            errs.append(f"{where} line {li}: the words say {who} {'/'.join(v for v, _ in vs)} but their action is "
+                                        f"{ln.action.get(who) or 'none'} (use one of {'/'.join(sorted(set().union(*(ok for _, ok in vs))))}) "
+                                        f"({ln.say[:50]!r})")
                     for e, kind in [(e, "enter") for e in ln.enter] + [(e, "exit") for e in ln.exit]:
                         who, _, how = e.partition(":")
                         sort = "person" if who in here else "prop" if who in pids else None

@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 2,
  "logline": "A lawyer asks Jesus who counts as his neighbour; Jesus answers with a story of a man beaten on the Jericho road, two holy men who pass him by, and the enemy who stops.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -2010,7 +2010,10 @@
        "intensity": 2,
        "action": {
         "samaritan": "hold:jar"
-       }
+       },
+       "offscreen": [
+        "donkey"
+       ]
       },
       {
        "say": "He poured oil and wine on the man's wounds.",

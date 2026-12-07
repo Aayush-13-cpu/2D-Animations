@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 7,
  "logline": "A grieving Jesus tries to slip away with his disciples, but thousands follow; with a boy's five barley loaves and two fish he feeds them all, refuses their crown, and tells them he is the bread of life.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -505,7 +505,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "look"
+        "jesus": "sit"
        }
       },
       {
@@ -1794,7 +1794,10 @@
        "action": {
         "peter": "walk:1300"
        },
-       "verse": "Mark 6:39"
+       "verse": "Mark 6:39",
+       "offscreen": [
+        "peter"
+       ]
       },
       {
        "say": "Mark says they sat in companies, by hundreds and by fifties.",
@@ -1807,7 +1810,7 @@
        },
        "intensity": 2,
        "action": {
-        "crowd": "cower"
+        "crowd": "sit"
        }
       },
       {
@@ -1864,7 +1867,10 @@
        "action": {
         "jesus": "hold:bread"
        },
-       "verse": "Mark 6:41"
+       "verse": "Mark 6:41",
+       "offscreen": [
+        "fish"
+       ]
       },
       {
        "say": "He looked up to heaven, and said the blessing, as every Jewish father did at every meal.",
@@ -2174,6 +2180,9 @@
         "crowd": "happy"
        },
        "intensity": 2,
+       "action": {
+        "crowd": "eat"
+       },
        "verse": "Mark 6:42"
       },
       {
@@ -2415,7 +2424,10 @@
        "emotion": {
         "andrew": "awe"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "andrew"
+       ]
       },
       {
        "say": "Here was someone doing what the great prophets had done, on a far greater scale.",
@@ -2771,7 +2783,10 @@
         "jesus": "calm"
        },
        "intensity": 2,
-       "verse": "John 6:32"
+       "verse": "John 6:32",
+       "offscreen": [
+        "bread"
+       ]
       },
       {
        "say": "Then they asked him to give them this bread, always.",
@@ -2786,7 +2801,10 @@
        "action": {
         "crowd": "raise"
        },
-       "verse": "John 6:34"
+       "verse": "John 6:34",
+       "offscreen": [
+        "bread"
+       ]
       },
       {
        "say": "Jesus told them the bread on the hillside had been a sign, pointing beyond itself.",
@@ -3036,7 +3054,10 @@
        "emotion": {
         "peter": "hope"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "bread"
+       ]
       },
       {
        "say": "It is not a confident answer, exactly; it is the answer of a man with nowhere else to go, and no wish to.",
@@ -3159,7 +3180,7 @@
        },
        "intensity": 2,
        "action": {
-        "boy": "hold:basket"
+        "boy": "hold:bread"
        }
       },
       {

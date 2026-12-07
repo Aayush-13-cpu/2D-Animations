@@ -1813,6 +1813,7 @@
        },
        "intensity": 2,
        "offscreen": [
+        "crowd",
         "sujata"
        ]
       },
@@ -2355,7 +2356,7 @@
        },
        "intensity": 2,
        "action": {
-        "kisa": "kneel"
+        "kisa": "sit"
        }
       },
       {
@@ -3762,7 +3763,10 @@
        "action": {
         "buddha": "bless"
        },
-       "pause": 2.0
+       "pause": 2.0,
+       "offscreen": [
+        "lamp"
+       ]
       }
      ]
     }

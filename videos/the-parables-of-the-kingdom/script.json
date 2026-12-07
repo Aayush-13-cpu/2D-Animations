@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 9,
  "logline": "From a fishing boat on the Sea of Galilee, Jesus tells the crowd on the shore seven short stories about seeds, weeds, yeast, buried treasure, a priceless pearl and a fishing net, and hides in them the secret of the kingdom of heaven.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -200,6 +200,9 @@
         "peter": "curious"
        },
        "intensity": 2,
+       "action": {
+        "jesus": "sit"
+       },
        "move": {
         "jesus": "walk:650",
         "peter": "walk:450"
@@ -291,7 +294,10 @@
        "action": {
         "jesus": "walk:720"
        },
-       "verse": "Matthew 13:2"
+       "verse": "Matthew 13:2",
+       "offscreen": [
+        "jesus"
+       ]
       },
       {
        "say": "The little cove made a natural theatre; the water carried his voice to thousands on the slope.",
@@ -596,7 +602,10 @@
        "emotion": {
         "sower": "surprise"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "sower"
+       ]
       },
       {
        "say": "Galilee's hills are limestone with a thin skin of earth; a hand's depth down, the plough hits rock.",
@@ -750,14 +759,17 @@
        "say": "The crowd waited for the point; Jesus just sat there, smiling, and let them think.",
        "by": "narrator",
        "actors": [
-        "peter"
+        "peter",
+        "jesus"
        ],
        "emotion": {
-        "peter": "curious"
+        "peter": "curious",
+        "jesus": "calm"
        },
        "intensity": 2,
        "action": {
-        "peter": "look"
+        "peter": "look",
+        "jesus": "sit"
        }
       },
       {
@@ -1882,7 +1894,7 @@
        ]
       },
       {
-       "say": "It was a feast-sized baking, the kind Sarah made for the three strangers who visited Abraham. o=table",
+       "say": "It was a feast-sized baking, the kind Sarah made for the three strangers who visited Abraham.",
        "by": "narrator",
        "actors": [
         "baker"
@@ -1893,7 +1905,10 @@
        "intensity": 2,
        "action": {
         "baker": "look"
-       }
+       },
+       "offscreen": [
+        "table"
+       ]
       },
       {
        "say": "Then she covered it, and waited.",

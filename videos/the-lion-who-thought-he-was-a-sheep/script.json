@@ -481,6 +481,9 @@
         "lion": "fear"
        },
        "intensity": 3,
+       "action": {
+        "lion": "run"
+       },
        "move": {
         "lion": "run:1150",
         "sheep": "run:1000"
@@ -1037,7 +1040,10 @@
        "intensity": 2,
        "action": {
         "lion": "shake"
-       }
+       },
+       "offscreen": [
+        "lion"
+       ]
       },
       {
        "say": "The wolf darted in and carried off a lamb.",
@@ -1341,7 +1347,8 @@
         "lion": "look"
        },
        "offscreen": [
-        "elephant"
+        "elephant",
+        "rope"
        ]
       },
       {
@@ -1356,7 +1363,10 @@
        "intensity": 2,
        "action": {
         "lion": "point"
-       }
+       },
+       "offscreen": [
+        "rope"
+       ]
       }
      ]
     }
@@ -1534,6 +1544,9 @@
         "lion": "fear"
        },
        "intensity": 3,
+       "action": {
+        "lion": "run"
+       },
        "move": {
         "lion": "run:1800",
         "s1": "run:2090",

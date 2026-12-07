@@ -6,7 +6,7 @@ published as a GitHub release (H.264 High, AAC stereo, faststart: they play on i
 
 | Channel | Genre | Style |
 |---|---|---|
-| `jesus` | `gospel` | classical cel animation: inked figures, one hard shadow tone, soft painted backgrounds, warm grain |
+| `jesus` | `gospel` | gilded illumination: flat pigment in firm ink lines, white-lead edges, ultramarine sky with gold stars, gold-leaf sun and border |
 | `osho` | `zen` | philosophical ink and paper: ink wash on rice paper, one vermilion sun and seal, stillness, held silences |
 | `lore` | `lore` | motion comic: inked outlines, halftone, panel borders, caption boxes, speech balloons, sound effects |
 

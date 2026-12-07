@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 10,
  "logline": "Two days before his death, on the Mount of Olives, Jesus tells three last stories about waiting: ten young women with lamps at midnight, three servants with their master's fortune, and a king who says the hungry stranger was him.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -452,6 +452,9 @@
         "jesus": "calm"
        },
        "intensity": 2,
+       "action": {
+        "jesus": "sit"
+       },
        "verse": "Matthew 24:3"
       },
       {
@@ -669,6 +672,16 @@
         "fool2": "happy"
        },
        "intensity": 3,
+       "action": {
+        "wise": "hold:l1",
+        "fool": "hold:l3",
+        "fool2": "hold:l4"
+       },
+       "enter": [
+        "l1",
+        "l3",
+        "l4"
+       ],
        "move": {
         "wise": "walk:500",
         "wise2": "walk:700",
@@ -730,13 +743,8 @@
        },
        "intensity": 2,
        "action": {
-        "wise": "hold:l1"
-       },
-       "enter": [
-        "l1",
-        "l3",
-        "l4"
-       ]
+        "wise": "raise"
+       }
       },
       {
        "say": "Five of them were foolish, and five were wise.",
@@ -774,10 +782,12 @@
        "say": "But the wise took flasks of oil with their lamps.",
        "by": "narrator",
        "actors": [
-        "wise2"
+        "wise2",
+        "wise"
        ],
        "emotion": {
-        "wise2": "calm"
+        "wise2": "calm",
+        "wise": "serene"
        },
        "intensity": 2,
        "action": {
@@ -999,14 +1009,17 @@
        "say": "Notice that the wise ones slept too; this story does not blame anyone for sleeping.",
        "by": "narrator",
        "actors": [
-        "wise"
+        "wise",
+        "wise2"
        ],
        "emotion": {
-        "wise": "serene"
+        "wise": "serene",
+        "wise2": "amused"
        },
        "intensity": 2,
        "action": {
-        "wise": "sleep"
+        "wise": "sleep",
+        "wise2": "sleep"
        }
       },
       {
@@ -3443,7 +3456,10 @@
        "emotion": {
         "jesus": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "hold:bw"
+       }
       }
      ]
     }

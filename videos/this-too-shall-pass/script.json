@@ -499,7 +499,8 @@
        },
        "intensity": 3,
        "action": {
-        "king": "scream"
+        "king": "scream",
+        "vizier": "run"
        },
        "exit": [
         "vizier:run"
@@ -621,14 +622,17 @@
        "say": "Then he bowed, and went back to his sweeping, and the king put the ring on his finger and forgot about it.",
        "by": "narrator",
        "actors": [
-        "king"
+        "king",
+        "sufi"
        ],
        "emotion": {
-        "king": "curious"
+        "king": "curious",
+        "sufi": "calm"
        },
        "intensity": 2,
        "action": {
-        "king": "look"
+        "king": "look",
+        "sufi": "bow"
        },
        "offscreen": [
         "ring"
@@ -781,6 +785,9 @@
         "king": "despair"
        },
        "intensity": 3,
+       "action": {
+        "king": "ride:horse"
+       },
        "move": {
         "horse": "run:-170"
        }
@@ -1196,7 +1203,10 @@
        "intensity": 3,
        "action": {
         "king": "wave"
-       }
+       },
+       "offscreen": [
+        "king"
+       ]
       },
       {
        "say": "The king's heart swelled until he could hardly breathe. Victory! Glory! Surely no king had ever been so great.",
@@ -1776,7 +1786,7 @@
        },
        "intensity": 2,
        "action": {
-        "ayaz": "bow"
+        "ayaz": "strike"
        }
       },
       {
@@ -1904,6 +1914,9 @@
         "courtier": "cunning"
        },
        "intensity": 2,
+       "action": {
+        "courtier": "hold:lamp"
+       },
        "move": {
         "courtier": "walk:800"
        }

@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 3,
  "logline": "Two nights on the Sea of Galilee: Jesus sleeps through a storm that terrifies seasoned fishermen and silences it with a word; then he walks to his disciples across the waves, and Peter steps out of the boat.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -765,7 +765,10 @@
         "jesus": "walk:1150",
         "peter": "walk:1250",
         "john": "walk:1400"
-       }
+       },
+       "offscreen": [
+        "boat"
+       ]
       },
       {
        "say": "Other boats went with them, and the crowd drifted home.",
@@ -3282,7 +3285,10 @@
        "intensity": 3,
        "action": {
         "peter": "run:1500"
-       }
+       },
+       "offscreen": [
+        "boat"
+       ]
       },
       {
        "say": "The same man who had once sunk among the waves now plunged in on purpose, to reach Jesus a little sooner.",

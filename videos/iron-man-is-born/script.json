@@ -600,7 +600,10 @@
        "intensity": 2,
        "action": {
         "tony": "laugh"
-       }
+       },
+       "offscreen": [
+        "truck"
+       ]
       },
       {
        "say": "Then the road exploded in front of them.",
@@ -1898,6 +1901,9 @@
         "tony": "joy"
        },
        "intensity": 3,
+       "action": {
+        "rhodey": "run"
+       },
        "enter": [
         "rhodey:run"
        ],
@@ -2908,7 +2914,7 @@
        },
        "intensity": 2,
        "action": {
-        "raza": "point"
+        "raza": "laugh"
        },
        "offscreen": [
         "tony"
@@ -3235,7 +3241,10 @@
        "intensity": 2,
        "action": {
         "tony": "hold:rc"
-       }
+       },
+       "offscreen": [
+        "tony"
+       ]
       },
       {
        "say": "It was weaker than the new one. It would not last long. It would have to be enough.",

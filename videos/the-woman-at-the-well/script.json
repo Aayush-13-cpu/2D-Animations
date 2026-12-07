@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 8,
  "logline": "At noon by Jacob's well, a tired Jewish teacher asks a Samaritan woman for a drink, breaks three taboos in one sentence, offers her living water, and turns the outcast of a village into its first evangelist.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -2001,6 +2001,9 @@
         "woman": "joy"
        },
        "intensity": 3,
+       "action": {
+        "woman": "run"
+       },
        "move": {
         "woman": "run:800"
        }
@@ -2817,7 +2820,8 @@
        },
        "offscreen": [
         "bread",
-        "cup"
+        "cup",
+        "crowd"
        ]
       },
       {
@@ -2865,7 +2869,10 @@
        "emotion": {
         "john": "love"
        },
-       "intensity": 2
+       "intensity": 2,
+       "offscreen": [
+        "fire"
+       ]
       }
      ]
     }

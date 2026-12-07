@@ -924,7 +924,10 @@
        "intensity": 2,
        "action": {
         "chuang": "look"
-       }
+       },
+       "offscreen": [
+        "chuang"
+       ]
       },
       {
        "say": "Anger needs two things: an injury, and somebody to blame.",
@@ -1456,7 +1459,7 @@
        },
        "intensity": 2,
        "action": {
-        "envoy": "hold:scroll"
+        "envoy": "bow"
        },
        "enter": [
         "scroll"
@@ -1475,6 +1478,9 @@
         "chuang": "serene"
        },
        "intensity": 2,
+       "action": {
+        "envoy": "hold:scroll"
+       },
        "delivery": "slow"
       },
       {
@@ -2686,7 +2692,10 @@
        "emotion": {
         "chuang": "serene"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "point"
+       }
       },
       {
        "say": "The next time something strikes your boat, he suggested, do not jump up at once.",

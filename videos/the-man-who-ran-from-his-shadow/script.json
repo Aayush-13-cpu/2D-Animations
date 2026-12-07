@@ -434,7 +434,7 @@
        },
        "intensity": 3,
        "action": {
-        "runner": "look"
+        "runner": "run"
        }
       },
       {
@@ -566,7 +566,10 @@
         "runner": "calm"
        },
        "intensity": 2,
-       "pause": 2.0
+       "pause": 2.0,
+       "offscreen": [
+        "runner"
+       ]
       },
       {
        "say": "And if he had sat still, there would have been no more footprints.",
@@ -578,7 +581,10 @@
         "runner": "calm"
        },
        "intensity": 2,
-       "pause": 1.0
+       "pause": 1.0,
+       "offscreen": [
+        "runner"
+       ]
       },
       {
        "say": "Sit in the shade, and the shadow disappears.",
@@ -1049,7 +1055,10 @@
        "action": {
         "grandma": "point"
        },
-       "delivery": "soft"
+       "delivery": "soft",
+       "offscreen": [
+        "rope"
+       ]
       },
       {
        "say": "He looks again, in the light of the lamp, and it is a rope. It always was a rope.",
@@ -1697,6 +1706,9 @@
         "teamaster": "despair"
        },
        "intensity": 3,
+       "action": {
+        "teamaster": "run"
+       },
        "move": {
         "teamaster": "run:2090"
        },
@@ -2022,6 +2034,9 @@
         "ronin": "fear"
        },
        "intensity": 3,
+       "action": {
+        "ronin": "run"
+       },
        "move": {
         "ronin": "run:2090"
        }
@@ -2040,7 +2055,8 @@
         "teamaster": "nod"
        },
        "offscreen": [
-        "teapot"
+        "teapot",
+        "teamaster"
        ]
       }
      ]
@@ -2538,6 +2554,9 @@
        "intensity": 2,
        "exit": [
         "plague:vanish"
+       ],
+       "offscreen": [
+        "plague"
        ]
       }
      ]

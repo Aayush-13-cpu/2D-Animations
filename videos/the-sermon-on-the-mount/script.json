@@ -5,7 +5,7 @@
  "channel": "jesus",
  "order": 6,
  "logline": "On a hillside above the Sea of Galilee, Jesus turns the world's values upside down: blessed are the poor, love your enemies, carry the pack a second mile, pray in secret, stop worrying, and build your life on rock.",
- "style": "classical cel animation",
+ "style": "gilded illumination animation",
  "characters": {
   "jesus": {
    "name": "Jesus",
@@ -1626,7 +1626,10 @@
        "intensity": 2,
        "action": {
         "pharisee": "give:coin"
-       }
+       },
+       "offscreen": [
+        "bowl"
+       ]
       },
       {
        "say": "Jesus said, they have their reward already: the applause of the street.",
@@ -2386,7 +2389,10 @@
        "action": {
         "jesus": "point"
        },
-       "verse": "Matthew 7:9"
+       "verse": "Matthew 7:9",
+       "offscreen": [
+        "bread"
+       ]
       },
       {
        "say": "Of course not.",

@@ -60,6 +60,7 @@ def unseen(m: dict) -> list[tuple[str, str, str]]:
             fs = range(ln["start_frame"], max(ln["start_frame"] + 1, ln["end_frame"]), 8)
             for i in ln["show"]:
                 r = ["in" if camera_at(s, f)[1] == "reaction" else framed(items[i], f, s, m["width"], m["height"]) for f in fs]
+                r = [x for x in r if x != "gone"] or r  # arriving (or leaving) on a word mid-line: judged while it is there
                 if sum(x == "in" for x in r) < SEEN * len(r):
                     out.append(("WARN", s["id"], f"{i} {max(set(r), key=r.count)} while '{ln['say']}'"))
     return out

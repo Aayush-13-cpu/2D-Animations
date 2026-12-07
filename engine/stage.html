@@ -53,25 +53,34 @@ const INK_SKIES = {
   night: { top: "#8e877b", bottom: "#c8bfae", orb: [1680, 180, 46, "#f4eee2"], tint: ["#2a2620", 0.12] },
   storm: { top: "#9a9488", bottom: "#cec6b6", orb: null, tint: ["#2a2620", 0.1] },
 };
+// illumination: an ultramarine ground (gold stars and a gold-leaf sun are drawn in buildSky); night sinks to lapis, never black
+const GILT_SKIES = {
+  dawn:  { top: "#22379a", bottom: "#d97a8a", orb: [1700, 600, 70], tint: ["#c8321f", 0.05] },
+  day:   { top: "#22379a", bottom: "#5f7fd0", orb: [1650, 220, 64], tint: ["#000000", 0] },
+  dusk:  { top: "#1b2a7a", bottom: "#c8642f", orb: [520, 640, 78], tint: ["#c8321f", 0.08] },
+  night: { top: "#0c1446", bottom: "#1b2a6e", orb: [1680, 180, 50], tint: ["#0c1446", 0.22] },
+  storm: { top: "#2a2f6a", bottom: "#5c5a78", orb: null, tint: ["#1b2a6e", 0.18] },
+};
 // Look of each channel, made for its genre: title font and weight, text colours (fill/accent/cc), text outline, title
 // plate, chapter-dip colour, vignette, contact-shadow strength; then the animation style:
 //   style    class on the stage (CSS above), filter  how the figures are inked (defs in init), grade  blend layers over
 //   the world, letterbox/bars, deco  title decoration, and each style's texture: paper (ink), grain + gouache (cel),
 //   halftone + panel (comic), motes (gospel's dust in the light), film (old-film flicker), handheld (camera drift, px).
 const THEMES = {
-  // the gospels as classical cel animation: clean inked figures with one hard shadow tone over soft painted
-  // backgrounds (no lines), warm light, 35 mm grain, engraved Roman capitals, slow dissolves through umber
-  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#FFF4DC", accent: "#E9B949", cc: "#FFFDF6", ink: "#24160A", plate: "#24160A", dip: "#140D07", vignette: ["#2A1606", 0.4], shadow: 0.3,
-            grade: [["#ffcf8a", 0.14, "soft-light"]], letterbox: true, motes: true, deco: "rules", style: "cel", filter: "cel", grain: 0.08, gouache: true },
-  // the legends as a motion comic: inked outlines, spot-black shading, halftone dots, panel borders, caption boxes,
-  // speech balloons and sound effects; the camera moves across still-held panels
+  // the gospels as a gilded illumination (after late-medieval miniatures): flat pigment inside firm ink lines (the
+  // backgrounds too), a darker rim inside every shape and white-lead light on its lit edge, an ultramarine sky with
+  // gold stars, a sun of laid gold leaf, the picture held in its own gilded border where a band of light travels
+  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#C99A3E", cc: "#FFFDF6", ink: "#2A1A10", plate: "#1B2A6E", dip: "#0F1A4F", vignette: ["#0F1A4F", 0.3], shadow: 0.3,
+            grade: [], deco: "rules", style: "gilt", filter: "gilt", skies: GILT_SKIES, gilt: true, pigment: true },
+  // the legends as a printed motion comic (halftone dossier grammar): cream print stock, heavy key lines with a
+  // misregistered colour plate, two Ben-Day dot screens at different angles, panel borders, boxes, balloons, sound effects
   lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#000000", 0.28], shadow: 0.4,
-            grade: [], deco: "burst", style: "comic", filter: "inks", halftone: true, panel: true },
-  // zen parables as philosophical ink and paper: everything in ink wash on rice paper, distance fading into the
-  // paper, one vermilion sun and seal, dark ink lettering, stillness
+            grade: [], deco: "burst", style: "comic", filter: "inks", halftone: true, panel: true, paper: "print" },
+  // zen parables as Chinese ink wash on rice paper: distance fading into the paper, mountains dissolving into mist
+  // bands, one vermilion sun and seal, figures drawn on twos (12 a second), scenes blooming in from the paper
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 600, fill: "#1E1A17", accent: "#B5352A", cc: "#1E1A17", ink: "#F4EEE2", plate: "#EFE6D3", dip: "#EFE6D3", vignette: ["#5a4630", 0.3], shadow: 0.16,
-            grade: [["#808080", 1, "saturation"]], letterbox: true, bars: "#2e251d", deco: "enso", style: "ink", filter: null, paper: true,
-            base: "#EFE6D3", layerAlpha: [0.42, 0.75, 1], skies: INK_SKIES, sun: true },
+            grade: [["#808080", 1, "saturation"]], letterbox: true, bars: "#2e251d", deco: "enso", style: "ink", filter: null, paper: "rice",
+            base: "#EFE6D3", layerAlpha: [0.42, 0.75, 1], skies: INK_SKIES, sun: true, twos: true, bloom: true, mist: true },
 };
 let TH = THEMES.gospel;
 const TEXT_STYLES = {  // fill names a theme colour
@@ -212,7 +221,7 @@ async function buildCharacter(d, parent, scene) {
   const phase = hash(d.id);
   const self = {
     g, id: d.id, at: null, render(s, f, t) {
-      const life = lifetime(d, s, f);
+      const life = lifetime(d, s, f), fp = TH.twos ? f - (f % 2) : f;  // ink: drawn on twos
       self.at = null;
       if (!life || d.rig.visible === false) return hide(g);
       g.setAttribute("display", "inline");
@@ -226,7 +235,7 @@ async function buildCharacter(d, parent, scene) {
       if (gait) {
         const run = gait.gait !== "walk", dx = tr.x - transformAt(d, base, f - 1).x;
         const k = EASE.easeInOutCubic(clamp01(Math.abs(dx) / tr.scale / (run ? 1.6 : 0.7)));
-        const ph = ((f - gait.frame) / (run ? 12 : 18)) * 2 * Math.PI;
+        const ph = ((fp - gait.frame) / (run ? 12 : 18)) * 2 * Math.PI;
         swing = (run ? 34 : 24) * k * Math.sin(ph);
         bob = (run ? 9 : 5) * tr.scale * k * Math.abs(Math.sin(ph));
         moveDir = Math.sign(dx); lean = (run ? 7 : 3) * k * moveDir;
@@ -240,14 +249,14 @@ async function buildCharacter(d, parent, scene) {
         shadow.setAttribute("opacity", (TH.shadow * an.o * life.pOut * k).toFixed(3));
       }
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
-      const torso = track(d.beats, b => b.pose?.torso, 0, f) + 0.6 * Math.sin((f / 90) * 2 * Math.PI + phase);
+      const torso = track(d.beats, b => b.pose?.torso, 0, fp) + 0.6 * Math.sin((fp / 90) * 2 * Math.PI + phase);
       const cycle = { leg_left: swing, leg_right: -swing, arm_left: -0.6 * swing, arm_right: -0.6 * swing, head: -0.12 * swing };
       for (const [j, { n, pivot }] of Object.entries(joints)) {
         if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
         const legs = j.startsWith("leg");
-        let deg = track(d.beats, b => b.pose?.[j], 0, f - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
+        let deg = track(d.beats, b => b.pose?.[j], 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
         if (j === "head") {
-          deg += 1.2 * Math.sin((f / 70) * 2 * Math.PI + phase * 1.3);
+          deg += 1.2 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
           n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
         } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
       }
@@ -748,6 +757,32 @@ const gouacheUrl = () => canvasUrl(1200, 540, (x, w, h) => {  // painted backgro
   }
 });
 
+const leafUrl = () => canvasUrl(256, 256, (x, w, h) => {  // gold leaf laid in squares: each its own tone, seams with a bright overlap ridge, specks of red bole
+  const r = rng(53), q = 64;
+  for (let i = 0; i < w; i += q) for (let j = 0; j < h; j += q) {
+    const t = r(), g = x.createLinearGradient(i, j, i + q, j + q);
+    x.fillStyle = `rgb(${190 + t * 40 | 0},${140 + t * 34 | 0},${50 + t * 22 | 0})`; x.fillRect(i, j, q, q);
+    g.addColorStop(0, `rgba(255,240,190,${(0.1 + 0.25 * r()).toFixed(2)})`); g.addColorStop(1, "rgba(90,50,10,0.2)"); x.fillStyle = g; x.fillRect(i, j, q, q);
+  }
+  const grid = (style, wd, off) => { x.strokeStyle = style; x.lineWidth = wd; x.beginPath(); for (let i = off; i <= w; i += q) { x.moveTo(i, 0); x.lineTo(i, h); x.moveTo(0, i); x.lineTo(w, i); } x.stroke(); };
+  grid("rgba(90,55,15,0.55)", 1.5, 0); grid("rgba(255,236,170,0.5)", 1, 2);
+  for (let k = 0; k < 40; k++) { x.fillStyle = r() < 0.5 ? "rgba(160,40,20,0.45)" : "rgba(80,45,10,0.4)"; x.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); }
+});
+const printUrl = () => canvasUrl(W, H, (x, w, h) => {  // print stock: a cream sheet, soft mottling, fine grain, a faint centre fold
+  const r = rng(59);
+  x.fillStyle = "#f8f2e4"; x.fillRect(0, 0, w, h);
+  blobs(x, w, h, r, 60, [120, 320], "rgba(150,120,80,0.07)", "rgba(255,255,250,0.1)");
+  for (let i = 0; i < 9000; i++) { x.fillStyle = r() < 0.5 ? "rgba(90,70,40,0.1)" : "rgba(255,255,255,0.25)"; x.fillRect(r() * w, r() * h, 1.2, 1.2); }
+  const fold = x.createLinearGradient(w / 2 - 40, 0, w / 2 + 40, 0);
+  fold.addColorStop(0, "rgba(0,0,0,0)"); fold.addColorStop(0.5, "rgba(80,60,30,0.08)"); fold.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = fold; x.fillRect(w / 2 - 40, 0, 80, h);
+});
+const pigmentUrl = () => canvasUrl(W, H, (x, w, h) => {  // ground mineral pigment: coarse grains, not noise
+  const r = rng(61);
+  x.fillStyle = "#ffffff"; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 16000; i++) { x.fillStyle = r() < 0.6 ? `rgba(40,30,70,${(0.06 + 0.1 * r()).toFixed(3)})` : "rgba(255,250,235,0.5)"; x.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); }
+});
+
 // ---------- sky and full-frame effects (screen space, driven only by frame number) ----------
 const skyOf = name => (TH.skies || SKIES)[name];
 function buildSky(name, parent) {
@@ -755,8 +790,20 @@ function buildSky(name, parent) {
   const grad = el("linearGradient", { id: `sky_${name}`, x1: 0, y1: 0, x2: 0, y2: 1 }, el("defs", {}, g));
   el("stop", { offset: 0, "stop-color": sk.top }, grad); el("stop", { offset: 1, "stop-color": sk.bottom }, grad);
   el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: `url(#sky_${name})` }, g);
-  if (sk.stars) { const r = rng(7); for (let i = 0; i < 90; i++) el("circle", { cx: -240 + r() * 2400, cy: r() * 620, r: 1 + r() * 2.2, fill: "#f6efd2", opacity: 0.5 + r() * 0.5 }, g); }
-  if (sk.orb && !(TH.sun && name !== "night")) { const [x, y, rad, c] = sk.orb; el("circle", { cx: x, cy: y, r: rad * 1.8, fill: c, opacity: 0.25 }, g); el("circle", { cx: x, cy: y, r: rad, fill: c }, g); }
+  if (TH.gilt) {  // gold stars on the blue ground; the sun or moon a disc of laid leaf in an ink ring with a row of white-lead pearls
+    const r = rng(7);
+    if (name !== "storm") for (let i = 0; i < 46; i++) {
+      const x = -240 + r() * 2400, y = 20 + r() * 560, a = 5 + r() * 8, b = a * 0.28;
+      el("path", { d: `M${x} ${y - a}L${x + b} ${y - b}L${x + a} ${y}L${x + b} ${y + b}L${x} ${y + a}L${x - b} ${y + b}L${x - a} ${y}L${x - b} ${y - b}Z`, fill: "url(#leaf)", stroke: "#2a1a10", "stroke-width": 1.2 }, g);
+    }
+    if (sk.orb) {
+      const [x, y, rad] = sk.orb;
+      el("circle", { cx: x, cy: y, r: rad, fill: "url(#leaf)", stroke: "#2a1a10", "stroke-width": 4 }, g);
+      el("circle", { cx: x, cy: y, r: rad, fill: "url(#sheen)" }, g);
+      el("circle", { cx: x, cy: y, r: rad - 9, fill: "none", stroke: "#fff6dc", "stroke-width": 3, "stroke-dasharray": "0.1 11", "stroke-linecap": "round" }, g);
+    }
+  } else if (sk.stars) { const r = rng(7); for (let i = 0; i < 90; i++) el("circle", { cx: -240 + r() * 2400, cy: r() * 620, r: 1 + r() * 2.2, fill: "#f6efd2", opacity: 0.5 + r() * 0.5 }, g); }
+  if (sk.orb && !TH.gilt && !(TH.sun && name !== "night")) { const [x, y, rad, c] = sk.orb; el("circle", { cx: x, cy: y, r: rad * 1.8, fill: c, opacity: 0.25 }, g); el("circle", { cx: x, cy: y, r: rad, fill: c }, g); }
   if (name === "storm") { const r = rng(3); for (let i = 0; i < 6; i++) el("ellipse", { cx: -240 + r() * 2400, cy: 80 + r() * 260, rx: 260 + r() * 200, ry: 60 + r() * 40, fill: "#5a6472", opacity: 0.8 }, g); }
   return g;
 }
@@ -809,7 +856,7 @@ const FX_BUILDERS = {
 
 // ---------- stage ----------
 let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, LOOK = [], current = -1;
-let SUN = null, PANEL = null;  // ink: the vermilion sun over the grade; comic: the panel border and gutters
+let SUN = null, PANEL = null, BLOOM = null;  // ink: the vermilion sun over the grade; comic: the panel border and gutters
 async function init() {
   const video = PARAMS.get("video");
   if (!video || !/^[a-z0-9-]+$/.test(video)) throw new Error("open stage.html?video=<video-id>");
@@ -839,20 +886,56 @@ async function init() {
   const m1 = el("feMerge", {}, cel); for (const n of ["SourceGraphic", "shade", "hi"]) el("feMergeNode", { in: n }, m1);
   // inks   comic inking: a heavy black contour round every figure, and a spot-black shadow edge
   const inks = el("filter", { id: "inks", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
-  el("feMorphology", { in: "SourceAlpha", operator: "dilate", radius: 2.2, result: "fat" }, inks);
+  el("feMorphology", { in: "SourceAlpha", operator: "dilate", radius: 3, result: "fat" }, inks);
+  el("feOffset", { in: "SourceAlpha", dx: 6, dy: 5, result: "mis" }, inks);
+  el("feFlood", { "flood-color": "#2f6bd8", "flood-opacity": 0.45, result: "k3" }, inks);
+  el("feComposite", { in: "k3", in2: "mis", operator: "in", result: "plate" }, inks);
   el("feFlood", { "flood-color": "#0b0b0d", result: "k" }, inks);
   el("feComposite", { in: "k", in2: "fat", operator: "in", result: "line" }, inks);
   el("feOffset", { in: "SourceAlpha", dx: -7, dy: -4, result: "o3" }, inks);
   el("feComposite", { in: "SourceAlpha", in2: "o3", operator: "out", result: "rim3" }, inks);
   el("feFlood", { "flood-color": "#0b0b0d", "flood-opacity": 0.42, result: "k2" }, inks);
   el("feComposite", { in: "k2", in2: "rim3", operator: "in", result: "spot" }, inks);
-  const m2 = el("feMerge", {}, inks); for (const n of ["line", "SourceGraphic", "spot"]) el("feMergeNode", { in: n }, m2);
+  const m2 = el("feMerge", {}, inks); for (const n of ["plate", "line", "SourceGraphic", "spot"]) el("feMergeNode", { in: n }, m2);
   if (TH.halftone) {  // printed comic: a Ben-Day dot screen, strongest toward the panel edges
     const pat = el("pattern", { id: "dots", width: 11, height: 11, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
     el("circle", { cx: 5.5, cy: 5.5, r: 2.4, fill: "#141414" }, pat);
     const hm = el("radialGradient", { id: "dotfade", cx: 0.5, cy: 0.45, r: 0.75 }, defs);
     el("stop", { offset: 0.35, "stop-color": "#fff", "stop-opacity": 0 }, hm); el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 1 }, hm);
     el("rect", { width: W, height: H, fill: "url(#dotfade)" }, el("mask", { id: "dotmask", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs));
+  }
+  if (TH.gilt) {
+    el("image", { href: leafUrl(), width: 256, height: 256 }, el("pattern", { id: "leaf", width: 256, height: 256, patternUnits: "userSpaceOnUse" }, defs));
+    const sheen = el("linearGradient", { id: "sheen", gradientUnits: "userSpaceOnUse", x1: -380, y1: 0, x2: 380, y2: 300 }, defs);
+    for (const [o, a] of [[0, 0], [0.5, 0.6], [1, 0]]) el("stop", { offset: o, "stop-color": "#fff3c4", "stop-opacity": a }, sheen);
+    LOOK.push(f => sheen.setAttribute("gradientTransform", `translate(${((f * 7) % (W + 1600)) - 800} 0)`));  // a band of light crosses the gold every ~16 s
+    // flat pigment: a darker band just inside every outline, white lead along the edges that face the light (upper left)
+    const gilt = el("filter", { id: "gilt", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
+    el("feMorphology", { in: "SourceAlpha", operator: "erode", radius: 3, result: "thin" }, gilt);
+    el("feComposite", { in: "SourceAlpha", in2: "thin", operator: "out", result: "band" }, gilt);
+    el("feFlood", { "flood-color": "#2a1a10", "flood-opacity": 0.3, result: "c1" }, gilt);
+    el("feComposite", { in: "c1", in2: "band", operator: "in", result: "rim" }, gilt);
+    el("feOffset", { in: "SourceAlpha", dx: 3, dy: 3, result: "o2" }, gilt);
+    el("feComposite", { in: "SourceAlpha", in2: "o2", operator: "out", result: "lit" }, gilt);
+    el("feFlood", { "flood-color": "#fffaf0", "flood-opacity": 0.6, result: "c2" }, gilt);
+    el("feComposite", { in: "c2", in2: "lit", operator: "in", result: "hi" }, gilt);
+    const m3 = el("feMerge", {}, gilt); for (const n of ["SourceGraphic", "rim", "hi"]) el("feMergeNode", { in: n }, m3);
+  }
+  if (TH.bloom) {  // ink bloom: a noisy edge for the circle the next scene grows inside
+    const rg = el("filter", { id: "ragged", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
+    el("feTurbulence", { type: "fractalNoise", baseFrequency: 0.011, numOctaves: 2, seed: 4, result: "n" }, rg);
+    el("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 90, xChannelSelector: "R", yChannelSelector: "G" }, rg);
+  }
+  if (TH.mist) {  // mist bands: mountains dissolve downward into the paper
+    const mg = el("linearGradient", { id: "mist", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    for (const [o, a] of [[0, 0], [0.55, 0.85], [1, 0]]) el("stop", { offset: o, "stop-color": TH.base, "stop-opacity": a }, mg);
+  }
+  if (TH.halftone) {  // a second plate at another screen angle, heavier toward the bottom (lit from above)
+    const pat2 = el("pattern", { id: "dots2", width: 13, height: 13, patternUnits: "userSpaceOnUse", patternTransform: "rotate(15)" }, defs);
+    el("circle", { cx: 6.5, cy: 6.5, r: 2.8, fill: "#2f6bd8" }, pat2);
+    const ramp = el("linearGradient", { id: "dotramp", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: 0.35, "stop-color": "#fff", "stop-opacity": 0 }, ramp); el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 1 }, ramp);
+    el("rect", { width: W, height: H, fill: "url(#dotramp)" }, el("mask", { id: "dotmask2", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs));
   }
   if (TH.grain) el("image", { href: grainUrl(), width: 256, height: 256 }, el("pattern", { id: "grain", width: 256, height: 256, patternUnits: "userSpaceOnUse" }, defs));
   const vig = el("radialGradient", { id: "vignette", cx: 0.5, cy: 0.5, r: 0.75 }, defs);
@@ -872,6 +955,7 @@ async function init() {
       holder.append(svg);
       (BG[set] ||= []).push(holder);
     }
+    if (TH.mist && name !== "bg_near") el("rect", { x: -240, y: name === "bg_far" ? 420 : 630, width: 2400, height: name === "bg_far" ? 380 : 240, fill: "url(#mist)", opacity: name === "bg_far" ? 0.75 : 0.5 }, g);
     if (TH.gouache && name !== "bg_near") el("image", { href: gouacheUrl(), x: -240, y: 0, width: 2400, height: 1080, preserveAspectRatio: "none", class: "blend-soft-light", opacity: 0.6 }, g);  // cel: painted, not inked
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
@@ -883,9 +967,13 @@ async function init() {
     SUN = el("g", { class: "blend-multiply" }, stage);
     for (const [name, sk] of Object.entries(TH.skies)) if (name !== "night" && sk.orb) { const [x, y, r, c] = sk.orb; el("circle", { cx: x, cy: y, r, fill: c, opacity: 0.88, "data-sky": name }, SUN); }
   }
-  if (TH.paper) el("image", { href: paperUrl(), width: W, height: H, preserveAspectRatio: "none", class: "blend-multiply" }, stage);  // the sheet it is all painted on
+  if (TH.pigment) el("image", { href: pigmentUrl(), width: W, height: H, preserveAspectRatio: "none", class: "blend-multiply", opacity: 0.7 }, stage);
+  if (TH.paper) el("image", { href: (TH.paper === "print" ? printUrl : paperUrl)(), width: W, height: H, preserveAspectRatio: "none", class: "blend-multiply" }, stage);  // the sheet it is all painted on
   const look = el("g", {}, stage);  // film texture of the theme (screen space, frame-driven)
-  if (TH.halftone) el("rect", { width: W, height: H, fill: "url(#dots)", mask: "url(#dotmask)", opacity: 0.22, class: "blend-multiply" }, look);
+  if (TH.halftone) {
+    el("rect", { width: W, height: H, fill: "url(#dots)", mask: "url(#dotmask)", opacity: 0.22, class: "blend-multiply" }, look);
+    el("rect", { width: W, height: H, fill: "url(#dots2)", mask: "url(#dotmask2)", opacity: 0.16, class: "blend-multiply" }, look);
+  }
   if (TH.grain) {  // 35 mm grain, a new patch of it every frame
     const gr = el("rect", { width: W, height: H, fill: "url(#grain)", opacity: TH.grain, class: "blend-overlay" }, look);
     const pat = defs.querySelector("#grain");
@@ -907,6 +995,22 @@ async function init() {
     LOOK.push(f => { const t = f / 30; motes.forEach(([c, x, y, ph]) => { c.setAttribute("cx", (x + 14 * Math.sin(t * 0.4 + ph)).toFixed(1)); c.setAttribute("cy", (((y - t * 10) % H + H) % H).toFixed(1)); c.setAttribute("opacity", (0.18 + 0.22 * Math.max(0, Math.sin(t * 0.7 + ph))).toFixed(3)); }); });
   }
   DIPR = el("rect", { width: W, height: H, fill: TH.dip, opacity: 0 }, stage);  // chapter change: dip through the theme colour
+  if (TH.bloom) {  // ink: the next scene grows inside a spreading bloom on the paper, a dark tide-line at its edge
+    const m = el("mask", { id: "bloom", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs);
+    el("rect", { width: W, height: H, fill: "#fff" }, m);
+    BLOOM = [el("circle", { cx: W / 2, cy: H * 0.48, r: 0, fill: "#000", filter: "url(#ragged)" }, m),
+             el("circle", { cx: W / 2, cy: H * 0.48, r: 0, fill: "none", stroke: "#2a241e", "stroke-width": 14, opacity: 0, filter: "url(#ragged)" }, stage)];
+    DIPR.setAttribute("mask", "url(#bloom)");
+  }
+  if (TH.gilt) {  // the picture's own border: laid gold between ink rules, a vermilion fillet, a row of white-lead pearls
+    const b = Math.round(Math.min(W, H) * 0.042), fr = `M0 0H${W}V${H}H0Z M${b} ${b}V${H - b}H${W - b}V${b}Z`, bg = el("g", {}, stage);
+    el("path", { d: fr, fill: "url(#leaf)", "fill-rule": "evenodd" }, bg);
+    el("path", { d: fr, fill: "url(#sheen)", "fill-rule": "evenodd" }, bg);
+    el("rect", { x: 4, y: 4, width: W - 8, height: H - 8, fill: "none", stroke: "#2a1a10", "stroke-width": 5 }, bg);
+    el("rect", { x: b / 2, y: b / 2, width: W - b, height: H - b, fill: "none", stroke: "#fff6dc", "stroke-width": 4, "stroke-dasharray": "0.1 17", "stroke-linecap": "round", opacity: 0.9 }, bg);
+    el("rect", { x: b, y: b, width: W - 2 * b, height: H - 2 * b, fill: "none", stroke: "#2a1a10", "stroke-width": 6 }, bg);
+    el("rect", { x: b + 7, y: b + 7, width: W - 2 * b - 14, height: H - 2 * b - 14, fill: "none", stroke: "#c8321f", "stroke-width": 4 }, bg);
+  }
   if (TH.letterbox && W > H) {  // cinema bars on long videos; captions sit just above the lower one
     const bar = Math.round(H * 0.06);
     el("rect", { width: W, height: bar, fill: TH.bars || "#000" }, stage); el("rect", { y: H - bar, width: W, height: bar, fill: TH.bars || "#000" }, stage);
@@ -996,7 +1100,14 @@ function renderFrame(frameNumber, fps = 30) {
   if (next?.transition === "dip") dip = Math.max(dip, 1 - (s.end_frame - 1 - f) / DIP);
   const last = SCENES[SCENES.length - 1].d.end_frame;
   dip = Math.max(dip, 1 - f / 15, 1 - (last - 1 - f) / 24);  // fade up from the theme colour at the start, out at the end
-  DIPR.setAttribute("opacity", EASE.easeInOutCubic(clamp01(dip)).toFixed(3));
+  const dd = EASE.easeInOutCubic(clamp01(dip));
+  if (BLOOM) {  // the paper closes in to a point, then the next scene blooms open from it
+    const r = (1 - dd) * 0.62 * Math.hypot(W, H);
+    DIPR.setAttribute("opacity", dd > 0 ? 1 : 0); DIPR.setAttribute("display", dd > 0 ? "inline" : "none");
+    BLOOM[0].setAttribute("r", r.toFixed(1)); BLOOM[1].setAttribute("r", r.toFixed(1));
+    BLOOM[1].setAttribute("opacity", (dd > 0 && dd < 1 ? 0.4 * Math.sin(Math.PI * dd) : 0).toFixed(3));
+    BLOOM[1].setAttribute("display", dd > 0 && dd < 1 ? "inline" : "none");
+  } else DIPR.setAttribute("opacity", dd.toFixed(3));
   for (const fn of LOOK) fn(f);
   return f;
 }
