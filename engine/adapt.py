@@ -192,6 +192,7 @@ GRAZERS = {"sheep", "flock", "pig", "oxen", "donkey", "hen", "calf", "frog", "fi
 FX_DEFAULT = "blue"
 SKIPPED = []  # scripted actions that staged nothing (test_pipeline keeps this empty)
 ACTED = []  # every scripted action: (id, act, cue frame, staged frame); a busy figure makes it land late
+LANDED = []  # frames from each scripted action's cue to the moment its pose lands (0 = on the word)
 
 
 def F(t: float) -> int:
@@ -424,11 +425,20 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         was, scripted[0] = scripted[0], True
         staged = lambda: (sum(len(q["item"]["beats"]) for q in people), len(extra_props), len(attached), len(riding),
                           sum(len(t["item"]["beats"]) for t in (things or {}).values()))
-        n = staged()
+        n, before = staged(), {id(b) for b in p["item"]["beats"]}
         try:
             _perform(p, act, f, to)
         finally:
             scripted[0] = was
+        new = [b for b in p["item"]["beats"] if id(b) not in before]
+        land = lambda: min((b["frame"] + (b.get("ease") or 8) for b in new if set(b.get("pose") or {}) - {"head", "torso"}), default=None)
+        if f == cue and new and land() is not None and staged()[1:] == n[1:] and staged()[0] - n[0] == len(new):
+            # anticipation: only this figure moved, so start it early enough that its pose lands on the word, not after it
+            lead = max(0, min(20, land() - cue, cue - start_f))
+            for b in new:
+                b["frame"] -= lead
+        if land() is not None:
+            LANDED.append(land() - cue)
         if staged() == n and act.partition(":")[0] not in ("appear", "vanish", "stand", "sit", "kneel", "ride"):  # those may already hold
             SKIPPED.append((p["item"]["id"], act, f))
 
@@ -1482,6 +1492,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
     video's beats.json/timestamps.json (tests pass synthetic ones)."""
     vdir = ROOT / "videos" / video
     ACTED.clear()
+    LANDED.clear()
     script = SS.load(video, ROOT)
     flat = SS.beats(script)
     timing = timing or json.loads((vdir / "beats.json").read_text(encoding="utf-8"))
@@ -1638,7 +1649,8 @@ def main() -> int:
     print(f"{out.relative_to(ROOT)}: {len(sc)} scenes, {sc[-1]['end_frame']} frames ({sc[-1]['end_frame'] / FPS / 60:.1f} min)")
     late = [f - cue for *_, cue, f in ACTED]
     print(f"cue timing: {len(late)} scripted actions, {sum(d > FPS // 2 for d in late)} land over 0.5 s after their cue"
-          f" (busy figure), worst {max(late, default=0) / FPS:.1f} s")
+          f" (busy figure), worst {max(late, default=0) / FPS:.1f} s; poses land a median {sorted(LANDED)[len(LANDED) // 2] if LANDED else 0:+d} f"
+          f" from their word, {sum(-6 <= d <= 3 for d in LANDED)}/{len(LANDED)} within -6..+3 f")
     return 0
 
 

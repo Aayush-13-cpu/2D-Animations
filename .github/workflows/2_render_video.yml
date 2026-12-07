@@ -264,6 +264,18 @@ jobs:
             /freeze_start/ {n++; open=$2} /freeze_end/ {s+=$2-open; printf "  %.2f-%.2f s\n", open, $2 > "/dev/stderr"; open=""}
             END {if (open != "") {s+=len-open; printf "  %.2f s-end of clip\n", open > "/dev/stderr"}
                  printf "frozen intervals (0.5 s+, n=-60dB): %d, %.1f s in all (seconds from the window start)\n", n, s}' freeze.txt 2> intervals.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          python engine/adapt.py "$VIDEO" >/dev/null  # name each frozen interval by its scene and shot
+          python - >> intervals.txt <<'PY'
+          import json, os, re, sys
+          sys.path.insert(0, "engine")
+          import ast
+          tree = ast.parse(open("engine/render_chunk.py").read())  # shot_at without importing Playwright
+          exec(compile(ast.Module([n for n in tree.body if getattr(n, "name", "") == "shot_at"], []), "shot_at", "exec"))
+          m = json.load(open(f"videos/{os.environ['VIDEO']}/manifest.json"))
+          for t in re.findall(r"freeze_start: ([0-9.]+)", open("freeze.txt").read()):
+              f = int(os.environ["FIRST"]) + round(float(t) * 30)
+              print(f"  frozen from {float(t):.2f} s (frame {f}): {shot_at(m, f)}")
+          PY
           cat intervals.txt; { echo '```'; head -40 intervals.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Score, sound effects and final mix
@@ -279,6 +291,39 @@ jobs:
           ffmpeg -y -loglevel error -i concatenated.mp4 -ss "$ss" -i voiceover.m4a -ss "$ss" -i music.wav -ss "$ss" -i sfx.wav -filter_complex \
             "[1:a]aresample=44100,asplit=2[v][key];[2:a][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][3:a]amix=inputs=3:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
             -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
+
+      - name: Export check (streams, loudness, layout)
+        run: |
+          # measure the delivered file itself: the mix was normalised, this proves what came out
+          secs() { awk -F: '{print $1*3600+$2*60+$3}'; }
+          v=$(ffmpeg -hide_banner -i final_video.mp4 -map 0:v -c copy -f null - 2>&1 | grep -o 'time=[0-9:.]*' | tail -1 | cut -d= -f2 | secs)
+          ffmpeg -hide_banner -i final_video.mp4 2>&1 | grep -q 'Video: h264.*yuv420p' || { echo "::error::final video is not h264 yuv420p"; exit 1; }
+          python - <<'PY'  # faststart: walk the top-level MP4 atoms, the index (moov) must come before the media (mdat)
+          import struct, sys
+          with open("final_video.mp4", "rb") as f:
+              while (h := f.read(8)) and len(h) == 8:
+                  size, kind = struct.unpack(">I4s", h)
+                  hdr = 8
+                  if size == 1:
+                      size, hdr = struct.unpack(">Q", f.read(8))[0], 16
+                  if kind in (b"moov", b"mdat"):
+                      sys.exit(0 if kind == b"moov" else "::error::moov after mdat (no faststart)")
+                  if size < hdr:
+                      break
+                  f.seek(size - hdr, 1)
+          sys.exit("::error::no moov or mdat atom found")
+          PY
+          if ffmpeg -hide_banner -i final_video.mp4 2>&1 | grep -q 'Audio:'; then
+            a=$(ffmpeg -hide_banner -i final_video.mp4 -map 0:a -c copy -f null - 2>&1 | grep -o 'time=[0-9:.]*' | tail -1 | cut -d= -f2 | secs)
+            ffmpeg -hide_banner -nostats -i final_video.mp4 -map 0:a -af ebur128=peak=true -f null - 2> loud.log
+            lufs=$(grep -A1 'Integrated loudness' loud.log | grep -o 'I: *-\?[0-9.]*' | tr -dc '0-9.-')
+            peak=$(grep -A1 'True peak' loud.log | grep -o 'Peak: *-\?[0-9.]*' | tr -dc '0-9.-')
+            echo "export: video ${v} s, audio ${a} s, loudness ${lufs} LUFS, true peak ${peak} dBFS, h264 yuv420p, faststart" | tee -a "$GITHUB_STEP_SUMMARY"
+            awk -v v="$v" -v a="$a" 'BEGIN{d=v-a; if (d<0) d=-d; exit !(d < 0.12)}' || { echo "::error::audio and video lengths differ by 0.12 s or more"; exit 1; }
+            awk -v l="$lufs" -v p="$peak" 'BEGIN{exit !(l > -15.5 && l < -12.5 && p <= -0.5)}' || echo "::warning::loudness ${lufs} LUFS / true peak ${peak} outside -14 +-1.5 LUFS, <= -0.5 dBTP"
+          else
+            echo "export: video ${v} s, silent (no voiceover), h264 yuv420p, faststart" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Extract preview stills
         env:

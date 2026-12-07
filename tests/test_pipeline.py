@@ -94,6 +94,8 @@ class Videos(unittest.TestCase):
                 self.assertLess(cam["push"], 0.25, cam)
                 late = [a for a in adapt.ACTED if a[3] - a[2] > adapt.FPS // 2]  # actions land on their verb, not long after
                 self.assertLess(len(late), 0.3 * len(adapt.ACTED), late[:5])
+                if adapt.LANDED:  # poses land on their word (anticipated), not half a second after it
+                    self.assertLess(sorted(adapt.LANDED)[len(adapt.LANDED) // 2], adapt.FPS // 2, adapt.LANDED[:10])
                 if any(ln["by"] != "narrator" for b in flat for ln in b["lines"]):  # listeners' eyes go to the speaker
                     self.assertTrue(any(b.get("look") is not None for sc in m["scenes"] for c in sc["characters"] for b in c["beats"]))
 

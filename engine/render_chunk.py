@@ -34,6 +34,13 @@ def serve_repo() -> http.server.ThreadingHTTPServer:
     return server
 
 
+def shot_at(m: dict, f: int) -> str:
+    """Scene id and shot (kind, subject) at frame f of a manifest: names a flagged frame in QA reports."""
+    s = next((s for s in m["scenes"] if f < s["end_frame"]), m["scenes"][-1])
+    k = max((k for k in s.get("shots") or [] if k["start_frame"] <= f), key=lambda k: k["start_frame"], default={})
+    return f"scene {s['id']}, {k.get('shot', '-')} shot from frame {k.get('start_frame', s['start_frame'])}" + (f" on {k['subject']}" if k.get("subject") else "")
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--video", required=True, help="folder under videos/ holding manifest.json")
@@ -74,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
             page.on("pageerror", lambda exc: errors.append(f"page error: {exc}"))
             page.on("console", lambda msg: errors.append(f"console {msg.type}: {msg.text}") if msg.type == "error" else None)
             page.on("requestfailed", lambda req: errors.append(f"request failed: {req.url}"))
+            local = f"http://127.0.0.1:{server.server_address[1]}/"  # rendering needs no network: anything else fails the chunk
+            page.route("**/*", lambda route: route.continue_() if route.request.url.startswith((local, "data:", "blob:")) else route.abort())
             page.goto(url, wait_until="load")
             page.evaluate("window.stageReady")
             cdp = page.context.new_cdp_session(page)
@@ -86,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
                 return base64.b64decode(cdp.send("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})["data"])
 
             first = prev = None
+            holds: list[int] = []  # first frame of each run of identical frames
             dups, run, hold = 0, 0, (0, 0)  # identical consecutive frames (same PNG bytes = same pixels), longest hold
             for k, frame in enumerate(frames):
                 png = shoot(frame)
@@ -93,6 +103,8 @@ def main(argv: list[str] | None = None) -> int:
                 if not stills:
                     run = run + 1 if png == prev else 0
                     dups += run > 0
+                    if run == 1:
+                        holds.append(frame - 1)
                     hold = max(hold, (run + 1, frame - run))
                     prev = png
                 if stills:
@@ -110,6 +122,7 @@ def main(argv: list[str] | None = None) -> int:
             peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024  # largest single browser/driver process
             line = (f"frames {frames[0]}-{frames[-1]}: {dups} identical to the frame before (longest hold {hold[0]} frames"
                     f" from {hold[1]}); {len(frames) / took:.1f} fps, {took:.0f} s; peak process {peak} MB")
+            line += "".join(f"\n  identical from frame {f}: {shot_at(size, f)}" for f in holds[:20])
             print(("::warning::" if dups else "") + line, flush=True)
             if os.environ.get("GITHUB_STEP_SUMMARY"):
                 with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
