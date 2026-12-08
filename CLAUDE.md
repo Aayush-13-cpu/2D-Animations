@@ -155,7 +155,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Sets (build_cutout.py LANDS):** every land is dressed in three depths like the reference (far silhouettes in haze, the
   place's things in the y 450-850 band behind the figures, a textured ground); groups marked `sway`/`bob`/`ripple`
   (`data-p` = pivot) move in stage.html, so a set is never still. Inserts slide ~1 px/frame (slower encodes as frozen).
-  A land `<place>_<theme>` is a genre's own version (zen: East Asian palace/town/city; lore: press hall, modern home); scene `era: levant` keeps the
+  A land `<place>_<theme>` is a genre's own version (zen: East Asian palace/town/city/tatami room; gospel: Judean house; lore: press hall, modern home); scene `era: levant` keeps the
   Near-Eastern set (Nasruddin, the Sufi king).
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
