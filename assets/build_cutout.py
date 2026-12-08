@@ -1775,6 +1775,37 @@ LANDS["palace_zen"] = (  # an emperor's hall: gold-tiled roof, red lacquer colum
     + '<path d="M1000 850 L1400 850 L1520 1080 L880 1080 Z" fill="#9c3a2e" stroke="#2b2118" stroke-width="3"/><path d="M1030 850 L1370 850 L1480 1080 L920 1080 Z" fill="none" stroke="#e8c050" stroke-width="4"/>',
 )
 
+
+LANDS["hall_lore"] = (  # a modern press hall: a blue backdrop of logo panels, flags, a podium on a low stage, spotlights
+    f'<rect width="2400" height="860" fill="#2c3a52"/><rect y="0" width="2400" height="120" fill="#1e2838"/>'
+    + "".join(f'<path d="M{x} 120 L{x - 60} 0 L{x + 60} 0 Z" fill="#fff6d0" opacity="0.08"/><circle cx="{x}" cy="110" r="16" fill="#fff2b0"/>' for x in range(200, 2400, 400)),
+    f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round"><path d="M300 760 L300 240 L2100 240 L2100 760 Z" fill="#3e5a86"/>'
+    + "".join(f'<rect x="{x}" y="{y}" width="160" height="90" rx="10" fill="#4f6fa0" stroke-width="3"/><circle cx="{x + 80}" cy="{y + 45}" r="24" fill="none" stroke="#c9d6ea" stroke-width="5"/>' for x in range(340, 2060, 200) for y in (280, 420, 560))
+    + "".join(f'<path d="M{x} 860 L{x} 300" stroke="#8a8a90" stroke-width="8"/><g class="sway" data-p="{x} 310"><path d="M{x} 310 L{x + 110} 320 L{x + 104} 420 L{x} 410 Z" fill="{c}"/><path d="M{x} 345 L{x + 108} 355 M{x} 380 L{x + 106} 390" stroke="#f4f4f4" stroke-width="10"/></g>' for x, c in ((120, "#c0392b"), (2200, "#c0392b")))
+    + '<path d="M200 860 L220 800 L2180 800 L2200 860 Z" fill="#46505e"/><path d="M1110 800 L1130 640 L1270 640 L1290 800 Z" fill="#5a4636"/><path d="M1120 640 L1280 640 L1280 620 L1120 620 Z" fill="#7a5e48"/>'
+    + '<circle cx="1200" cy="720" r="34" fill="#c9d6ea" stroke-width="3"/><path d="M1180 620 L1170 580 M1220 620 L1230 580" stroke-width="4"/></g>',
+    f'<rect y="850" width="2400" height="230" fill="#3a3e48" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M{x} 1080 L{x} 1000 Q{x + 40} 980 {x + 80} 1000 L{x + 80} 1080" fill="#2a2e36" stroke="{INK}" stroke-width="3"/>' for x in range(30, 2400, 130)),
+)
+
+LANDS["room_lore"] = (  # a modern family home: a big window on the suburb, a sofa, lamp, shelves, framed photos, a TV
+    '<path d="M-20 -20 L2420 -20 L2420 870 L-20 870 Z M1500 180 L1500 580 L2060 580 L2060 180 Z" fill="#d9cdb8" fill-rule="evenodd"/><rect y="640" width="2400" height="220" fill="#c9bca4"/><path d="M0 640 L2400 640" stroke="#a89a80" stroke-width="6"/>'
+    '<path d="M1500 580 L1500 470 L1600 470 L1600 420 L1700 420 L1700 500 L1800 500 L1800 450 L1900 450 L1900 520 L2060 520 L2060 580 Z" fill="#5a6a80"/>'  # the suburb, under whatever sky the scene has
+    + f'<g stroke="{INK}" stroke-width="5" fill="none"><rect x="1500" y="180" width="560" height="400"/><path d="M1780 180 L1780 580 M1500 380 L2060 380" stroke-width="8" stroke="#f4f0e6"/></g>',
+    f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round">'
+    + '<path d="M560 850 L560 690 Q560 650 600 650 L1120 650 Q1160 650 1160 690 L1160 850 Z" fill="#5a7a9a"/><path d="M600 760 L1120 760 L1120 850 L600 850 Z" fill="#4a6a8a"/>'
+    + '<path d="M520 700 L600 700 L600 850 L520 850 Z M1120 700 L1200 700 L1200 850 L1120 850 Z" fill="#4a6a8a"/><path d="M660 690 L780 690 L780 740 L660 740 Z" fill="#f2c14e"/>'
+    + '<path d="M1300 850 L1300 500 M1250 860 L1350 860" stroke-width="6"/><path d="M1250 500 L1350 500 L1320 430 L1280 430 Z" fill="#f4e6c8"/>'
+    + '<path d="M120 860 L120 300 L440 300 L440 860 Z" fill="#8a6a4c"/>' + "".join(f'<path d="M120 {y} L440 {y}" stroke-width="5"/>' for y in (420, 540, 660, 780))
+    + "".join(f'<rect x="{x}" y="{y - h}" width="22" height="{h}" fill="{c}" stroke-width="2"/>' for y in (420, 540, 660) for x, h, c in ((140, 80, "#c0503a"), (166, 90, "#4f7fc0"), (192, 70, "#e8c85a"), (300, 86, "#6aa84f"), (330, 76, "#8a77b8")))
+    + "".join(f'<rect x="{x}" y="260" width="{w}" height="{h}" fill="#f4f0e6" stroke-width="6"/><rect x="{x + 14}" y="274" width="{w - 28}" height="{h - 28}" fill="{c}" stroke-width="2"/>' for x, w, h, c in ((640, 160, 120, "#9cc8ec"), (860, 120, 150, "#e8c0a0"), (1040, 160, 120, "#b8d8a0")))
+    + '<path d="M1820 860 L1820 760 L2180 760 L2180 860 Z" fill="#6e5a46"/><path d="M1860 760 L1860 600 L2140 600 L2140 760 Z" fill="#22262e"/><path d="M1876 616 L2124 616 L2124 744 L1876 744 Z" fill="#3a5a7a"/></g>'
+    + scatter("plant", [470], 860, 1.4),
+    f'<rect y="850" width="2400" height="230" fill="#b08a62" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M0 {y} L2400 {y}" stroke="#8e6c48" stroke-width="3"/>' for y in range(890, 1080, 45))
+    + '<ellipse cx="860" cy="960" rx="420" ry="60" fill="#a8463a" stroke="#2b2118" stroke-width="3"/><ellipse cx="860" cy="960" rx="360" ry="44" fill="none" stroke="#e8c050" stroke-width="4"/>',
+)
+
 RAGGED = ("man", "woman", "seeker", "child", "farmer", "beggar")
 
 
