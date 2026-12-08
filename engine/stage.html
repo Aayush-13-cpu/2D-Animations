@@ -56,7 +56,7 @@ const INK_SKIES = {
 // illumination: an ultramarine ground (gold stars and a gold-leaf sun are drawn in buildSky); night sinks to lapis, never black
 const GILT_SKIES = {
   dawn:  { top: "#1f3292", bottom: "#6a4a8c", orb: [1700, 600, 70], tint: ["#c8321f", 0.05], cloud: "#e7b8c2" },
-  day:   { top: "#1f3292", bottom: "#3450b0", orb: [1650, 220, 64], tint: ["#000000", 0], cloud: "#e8e6f2" },
+  day:   { top: "#2a4db4", bottom: "#86a6dd", orb: [1650, 220, 64], tint: ["#000000", 0], cloud: "#f4f1e6" },  // day reads as day: no stars
   dusk:  { top: "#18266f", bottom: "#8c3b2c", orb: [520, 640, 78], tint: ["#c8321f", 0.08], cloud: "#e3a27c" },
   night: { top: "#0c1446", bottom: "#1b2a6e", orb: [1680, 180, 50], tint: ["#0c1446", 0.22] },
   storm: { top: "#2a2f6a", bottom: "#5c5a78", orb: null, tint: ["#1b2a6e", 0.18] },
@@ -817,7 +817,8 @@ function buildSky(name, parent) {
   el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: `url(#sky_${name})` }, g);
   if (TH.gilt) {  // gold stars on the blue ground; the sun or moon a disc of laid leaf in an ink ring with a row of white-lead pearls
     const r = rng(7);
-    if (name !== "storm") for (let i = 0; i < 46; i++) {
+    const stars = { night: 46, dusk: 14, dawn: 14 }[name] || 0;  // the time of day must read at a glance
+    for (let i = 0; i < stars; i++) {
       const x = -240 + r() * 2400, y = 20 + r() * 560, a = 5 + r() * 8, b = a * 0.28;
       el("path", { d: `M${x} ${y - a}L${x + b} ${y - b}L${x + a} ${y}L${x + b} ${y + b}L${x} ${y + a}L${x - b} ${y + b}L${x - a} ${y}L${x - b} ${y - b}Z`, fill: "url(#leaf)", stroke: "#2a1a10", "stroke-width": 1.2 }, g);
     }

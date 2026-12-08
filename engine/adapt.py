@@ -1375,6 +1375,8 @@ def lettering(beat: dict, chars: dict, said: list[dict], sid: str, s0: float, s1
             if ws and who in chars and who not in named and who not in (ln.get("offscreen") or []):
                 named.add(who)
                 name = chars[who].name.lower()
+                if re.match(r"(first|second|third|fourth|fifth|another|other|a|an|the)\b", name):  # "second robber" is no name
+                    continue
                 out.append({"text": name if len(name) <= 16 else name.split()[0], "x": 0, "y": 0, "enter_frame": clip(F(ws[0]["start"]) + 6),
                             "exit_frame": clip(F(ws[0]["start"]) + 6 + 3 * FPS), "style": "label", "animation": "none", "speaker": f"{sid}-{who}"})
     if theme != "lore":

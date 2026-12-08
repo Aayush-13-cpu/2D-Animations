@@ -2169,7 +2169,7 @@
    "ref": "Luke 10:34-35",
    "scenes": [
     {
-     "place": "town",
+     "place": "hall",
      "sky": "night",
      "fx": [
       "fireflies"
@@ -2191,14 +2191,8 @@
      ],
      "props": [
       {
-       "art": "house",
-       "x": 1650.0,
-       "s": 0.9
-      },
-      {
        "art": "lamp",
-       "x": 1200.0,
-       "y": 700.0
+       "x": 1200.0
       },
       {
        "art": "donkey",
@@ -2230,7 +2224,8 @@
        "enter": [
         "samaritan:walk",
         "traveller:walk"
-       ]
+       ],
+       "cut": "town/night"
       },
       {
        "say": "The innkeeper came out with a lamp to see who was knocking so late.",
@@ -3331,7 +3326,7 @@
    "ref": "Luke 10:37",
    "scenes": [
     {
-     "place": "city",
+     "place": "lab",
      "sky": "day",
      "fx": [],
      "cast": [
@@ -3351,11 +3346,6 @@
       }
      ],
      "props": [
-      {
-       "art": "house",
-       "x": 1350.0,
-       "s": 0.9
-      },
       {
        "art": "scroll",
        "x": 200.0,
@@ -3563,8 +3553,7 @@
       },
       {
        "art": "lamp",
-       "x": 1300.0,
-       "y": 700.0
+       "x": 1300.0
       },
       {
        "art": "coins",
