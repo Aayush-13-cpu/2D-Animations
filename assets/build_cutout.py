@@ -949,7 +949,7 @@ def houses(xs, y, s, seed):
 
 
 def bamboo(xs, y):
-    return "".join(f'<g stroke="{INK}" stroke-width="3"><path d="M{x} {y} L{x} {y - 420}" stroke="#7da55a" stroke-width="16"/>'
+    return "".join(f'<g class="sway" data-p="{x} {y}" stroke="{INK}" stroke-width="3"><path d="M{x} {y} L{x} {y - 420}" stroke="#7da55a" stroke-width="16"/>'
                    + "".join(f'<path d="M{x - 9} {y - k} L{x + 9} {y - k}"/>' for k in range(60, 420, 70))
                    + f'<path d="M{x} {y - 300} q40 -10 60 10 q-30 6 -60 -10 Z" fill="{PAL["leaf"]}"/></g>' for x in xs)
 
@@ -1461,6 +1461,230 @@ PROPS.update({  # things the narration names (an explainer shows every one): sch
     "phone": ("-16 -52 32 54", g('<path d="M-13 0 L-13 -50 L13 -50 L13 0 Z" fill="#2c3440"/><path d="M-10 -6 L-10 -44 L10 -44 L10 -6 Z" fill="#7fb6e0"/>'), "0 0"),
     "torch": ("-18 -104 36 106", two("M0 0 L0 -64", 7, "#9a6a3c") + g('<path d="M0 -62 Q-16 -76 -6 -96 Q-2 -84 4 -100 Q16 -80 6 -62 Z" fill="#ff9a3c"/><path d="M0 -64 Q-6 -74 0 -84 Q6 -74 0 -64 Z" fill="#ffe066"/>'), "0 0"),
 })
+
+
+# ---------------------------------------------------------------- dressed lands (v3): the reference fills every frame
+# Most screen time sits in the band y 450..850 behind the figures, so each land puts its place's things there, in
+# three depths: far = silhouettes in haze (no ink line), mid = the place itself, near = the ground they stand on.
+def cypress(x, y, h, col="#4a6e3a"):
+    return f'<path d="M{x} {y} Q{x - h * 0.14:.0f} {y - h * 0.5:.0f} {x} {y - h} Q{x + h * 0.14:.0f} {y - h * 0.5:.0f} {x} {y} Z" fill="{col}"/>'
+
+
+def far_town(x, y, s, col, win):  # a walled hill town in the haze: flat roofs, a tower, a few lit windows
+    r, out = rng(int(x)), [f'<path d="M{x - 230 * s:.0f} {y} L{x - 210 * s:.0f} {y - 60 * s:.0f} L{x + 210 * s:.0f} {y - 60 * s:.0f} L{x + 230 * s:.0f} {y} Z" fill="{col}"/>']
+    for k in range(9):
+        bx, bw, bh = x - 200 * s + k * 45 * s, (34 + 20 * r()) * s, (40 + 70 * r()) * s
+        out.append(f'<rect x="{bx:.0f}" y="{y - 60 * s - bh:.0f}" width="{bw:.0f}" height="{bh:.0f}" fill="{col}"/>'
+                   f'<rect x="{bx + bw * 0.35:.0f}" y="{y - 60 * s - bh * 0.7:.0f}" width="{6 * s:.0f}" height="{9 * s:.0f}" fill="{win}"/>')
+    out.append(f'<rect x="{x + 40 * s:.0f}" y="{y - 230 * s:.0f}" width="{40 * s:.0f}" height="{170 * s:.0f}" fill="{col}"/>')
+    return "".join(out)
+
+
+def stone_wall(x0, x1, y, h, fill, line):  # a dry-stone field wall running along the ground
+    r = rng(int(x0 + y))
+    d = "".join(f'<path d="M{x:.0f} {y - h * r() * 0.5:.0f} L{x:.0f} {y - h:.0f}" stroke="{line}" stroke-width="3"/>' for x in range(int(x0) + 30, int(x1), 46))
+    return (f'<path d="M{x0} {y} L{x0} {y - h} Q{(x0 + x1) / 2} {y - h - 8} {x1} {y - h} L{x1} {y} Z" fill="{fill}" stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round"/>'
+            f'<path d="M{x0} {y - h / 2} L{x1} {y - h / 2}" stroke="{line}" stroke-width="3"/>' + d)
+
+
+def crag(x, y, w, h, fill, line):  # a layered rock outcrop with strata
+    return (f'<path d="M{x - w / 2} {y} L{x - w * 0.42:.0f} {y - h * 0.55:.0f} L{x - w * 0.2:.0f} {y - h * 0.62:.0f} L{x - w * 0.1:.0f} {y - h:.0f} L{x + w * 0.22:.0f} {y - h * 0.92:.0f} L{x + w * 0.3:.0f} {y - h * 0.5:.0f} L{x + w / 2} {y} Z" fill="{fill}" stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round"/>'
+            + "".join(f'<path d="M{x - w * (0.4 - k * 0.04):.0f} {y - h * (0.2 + k * 0.17):.0f} Q{x:.0f} {y - h * (0.26 + k * 0.17):.0f} {x + w * (0.3 - k * 0.03):.0f} {y - h * (0.18 + k * 0.17):.0f}" fill="none" stroke="{line}" stroke-width="3"/>' for k in range(4)))
+
+
+def flat_houses(xs, y, seed, s=1.0, walls=("#e8d4ac", "#dcc496", "#efe0c0", "#d2b88a")):  # Near-Eastern town: flat roofs, arched doors, awnings, outside stairs
+    r, out = rng(seed), []
+    for x in xs:
+        w, h = (150 + 110 * r()) * s, (140 + 140 * r()) * s
+        wall, top = walls[int(r() * len(walls))], y - h
+        out.append(f'<path d="M{x - w / 2:.0f} {y} L{x - w / 2:.0f} {top:.0f} L{x + w / 2:.0f} {top:.0f} L{x + w / 2:.0f} {y} Z" fill="{wall}"/>'
+                   f'<path d="M{x - w / 2 - 8:.0f} {top:.0f} L{x + w / 2 + 8:.0f} {top:.0f} L{x + w / 2 + 8:.0f} {top - 14 * s:.0f} L{x - w / 2 - 8:.0f} {top - 14 * s:.0f} Z" fill="{darken(wall, 0.18)}"/>'
+                   f'<path d="M{x - 22 * s:.0f} {y} L{x - 22 * s:.0f} {y - 60 * s:.0f} Q{x:.0f} {y - 84 * s:.0f} {x + 22 * s:.0f} {y - 60 * s:.0f} L{x + 22 * s:.0f} {y} Z" fill="#5a3e28"/>')
+        for wx in (x - w / 3, x + w / 3):
+            if r() > 0.3:
+                out.append(f'<path d="M{wx - 14 * s:.0f} {top + 70 * s:.0f} L{wx - 14 * s:.0f} {top + 44 * s:.0f} Q{wx:.0f} {top + 30 * s:.0f} {wx + 14 * s:.0f} {top + 44 * s:.0f} L{wx + 14 * s:.0f} {top + 70 * s:.0f} Z" fill="#4a3526"/>')
+        if r() > 0.55:  # a striped market awning over the door
+            out.append(f'<path d="M{x - 60 * s:.0f} {y - 92 * s:.0f} L{x + 60 * s:.0f} {y - 92 * s:.0f} L{x + 70 * s:.0f} {y - 62 * s:.0f} L{x - 70 * s:.0f} {y - 62 * s:.0f} Z" fill="#c0503a"/>'
+                       + "".join(f'<path d="M{x + k * s:.0f} {y - 92 * s:.0f} L{x + k * 1.16 * s:.0f} {y - 62 * s:.0f}" stroke="#f4e6c8" stroke-width="{9 * s:.0f}"/>' for k in (-40, 0, 40)))
+        elif r() > 0.5:  # an outside stair to the roof
+            out.append(f'<path d="M{x + w / 2:.0f} {y} L{x + w / 2 + 50 * s:.0f} {y} L{x + w / 2:.0f} {top + 20 * s:.0f} Z" fill="{darken(wall, 0.1)}"/>')
+    return f'<g stroke="{INK}" stroke-width="3" stroke-linejoin="round">{"".join(out)}</g>'
+
+
+def scrub(n, y0, y1, seed, col):  # low dry bushes scattered on the ground
+    r = rng(seed)
+    return "".join(f'<path d="M{x:.0f} {y:.0f} q-6 -{k:.0f} 8 -{k * 1.3:.0f} q6 {k * 0.5:.0f} 10 -{k * 0.4:.0f} q10 {k * 0.6:.0f} 14 {k * 1.7:.0f} Z" fill="{col}" stroke="{INK}" stroke-width="2.5"/>'
+                   for x, y, k in ((r() * 2400, y0 + r() * (y1 - y0), 12 + 14 * r()) for _ in range(n)))
+
+
+def pebbles(n, y0, y1, seed, col):
+    r = rng(seed)
+    return "".join(f'<ellipse cx="{r() * 2400:.0f}" cy="{y0 + r() * (y1 - y0):.0f}" rx="{5 + 9 * r():.0f}" ry="{3 + 4 * r():.0f}" fill="{col}" stroke="{INK}" stroke-width="2"/>' for _ in range(n))
+
+
+def road(y0, y1, fill, rut):  # a beaten road across the ground, wheel ruts and edges
+    return (f'<path d="M0 {y0} Q1200 {y0 - 14} 2400 {y0} L2400 {y1} Q1200 {y1 + 10} 0 {y1} Z" fill="{fill}" stroke="{INK}" stroke-width="3"/>'
+            + "".join(f'<path d="M0 {y} Q1200 {y - 8} 2400 {y}" fill="none" stroke="{rut}" stroke-width="4" stroke-dasharray="90 40"/>' for y in (y0 + (y1 - y0) // 3, y0 + 2 * (y1 - y0) // 3)))
+
+
+def palms(spots):
+    return "".join(f'<g class="sway" data-p="{x} {y}"><g transform="translate({x} {y}) scale({s})">{PROPS["palm"][1]}</g></g>' for x, y, s in spots)
+
+
+def olives(spots):
+    return "".join(f'<g class="sway" data-p="{x} {y}"><g transform="translate({x} {y}) scale({s / 1.6:.3f})">{PROPS["tree"][1]}</g></g>' for x, y, s in spots)
+
+
+def flowers(n, y0, y1, seed, cols=("#f2a6c0", "#f4c542", "#fbf7ee", "#c98ad8")):
+    r = rng(seed)
+    return "".join(f'<circle cx="{r() * 2400:.0f}" cy="{y0 + r() * (y1 - y0):.0f}" r="{4 + 3 * r():.0f}" fill="{cols[int(r() * len(cols))]}" stroke="{INK}" stroke-width="1.5"/>' for _ in range(n))
+
+
+LANDS["desert"] = (  # the Judean wilderness: far purple ranges, a hill town, an oasis, a rocky road down to Jericho
+    ridge(560, 140, 5, 40, "#d8b9a8") + ridge(640, 90, 6, 41, "#e2c39c") + far_town(1750, 640, 0.9, "#d9bc94", "#a88a64")
+    + "".join(f'<g opacity="0.8">{cypress(x, 660, h, "#b9a57c")}</g>' for x, h in ((560, 90), (590, 70), (1380, 80))),
+    ridge(780, 70, 4, 42, "#e6bd84", True) + crag(260, 800, 520, 330, "#d9a86c", "#b98a52") + crag(2180, 800, 380, 220, "#d4a066", "#b0844e")
+    + palms([(1180, 790, 1.5), (1270, 800, 1.9), (1360, 785, 1.3)]) + scatter("rock", [760, 1620], 805, 0.8) + scatter("well", [1470], 812, 0.9)
+    + stone_wall(600, 1000, 830, 34, "#cdb48c", "#a8916a") + scrub(14, 790, 830, 43, "#a8a060"),
+    ridge(860, 18, 6, 11, "#e3c08a", True) + road(905, 985, "#ecd3a4", "#c9a874") + pebbles(70, 870, 1070, 44, "#c9a476")
+    + scrub(10, 880, 1060, 45, "#9a9a58") + scatter("thorns", [420, 1880], 1010, 1.0),
+)
+
+LANDS["hills"] = (  # Galilee: blue far hills with a white village and cypresses, olive groves on terraces, a shepherd's path
+    ridge(580, 120, 6, 46, "#a9c4c8") + ridge(660, 80, 7, 47, "#9cc0a0") + far_town(620, 670, 0.7, "#e8e2d0", "#8a9a90")
+    + "".join(cypress(x, 690, h, "#6f9670") for x, h in ((1500, 110), (1530, 90), (1560, 120), (2060, 100))),
+    ridge(790, 80, 5, 2, "#86b56c", True) + olives([(380, 805, 0.75), (820, 790, 0.6), (1650, 800, 0.8), (2150, 795, 0.65)])
+    + stone_wall(0, 700, 815, 30, "#c9c0a8", "#a39a80") + stone_wall(1250, 2400, 820, 30, "#c9c0a8", "#a39a80")
+    + scatter("fold", [1150], 812, 0.8) + scatter("bush", [1000, 1900], 815, 0.7) + flowers(30, 790, 830, 48),
+    ridge(860, 20, 8, 3, "#6f9e57", True) + road(930, 990, "#c9b88e", "#a8976c") + tufts(880, 1060, 70, 4, "#4f7a3c") + flowers(40, 870, 1070, 49)
+    + scatter("stones", [300, 2000], 1030, 1.0),
+)
+
+LANDS["field"] = (  # a farm at harvest: far hills and a farmstead under trees, wheat in rows, stooks, a fence
+    ridge(620, 80, 6, 50, "#b9cfa6") + ridge(690, 50, 6, 51, "#a9c48e") + far_town(1900, 700, 0.5, "#e6dcc6", "#8a8070")
+    + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#8fb07a"/>' for x, y, r in ((520, 670, 50), (590, 680, 40), (1720, 680, 44), (2120, 690, 36))),
+    ridge(800, 30, 6, 6, "#e8c85a", True) + "".join(f'<path d="M0 {y} Q1200 {y - 10} 2400 {y}" fill="none" stroke="#c9a640" stroke-width="3"/>' for y in range(770, 850, 14))
+    + "".join(f'<path d="M{x - 40} 830 L{x} 742 L{x + 40} 830 Z" fill="#e8c85a" stroke="{INK}" stroke-width="3"/><path d="M{x - 30} 800 L{x + 30} 800" stroke="#b08d3a" stroke-width="5"/>' for x in (340, 520, 1500, 1660, 2200))
+    + "".join(f'<path d="M{x} 840 L{x} 790" stroke="{P["wood_dark"]}" stroke-width="8"/>' for x in range(760, 1340, 96)) + '<path d="M760 800 L1316 800 M760 822 L1316 822" stroke="#9a6a3c" stroke-width="6"/>'
+    + scatter("tree", [1000], 790, 0.45) + scatter("hut", [2000], 800, 0.8),
+    ridge(860, 16, 8, 7, "#c9a95a", True) + tufts(880, 1060, 90, 8, "#a8862e") + "".join(f'<path d="M{x} 1080 l-8 -70 M{x + 10} 1080 l4 -80 M{x + 20} 1080 l12 -66" stroke="#b08d3a" stroke-width="4"/>' for x in range(20, 2400, 140)),
+)
+
+LANDS["zen"] = (  # a mountain temple's open pavilion: far misty peaks and a pagoda, posts and eaves, paper screens, a round window
+    ridge(520, 200, 4, 52, "#c8d0d6") + ridge(600, 140, 5, 23, "#b8c4cc") + ridge(690, 90, 6, 24, "#a8b6c0")
+    + f'<g transform="translate(1660 620) scale(0.55)" opacity="0.7">{PROPS["pagoda"][1]}</g>'
+    + "".join(f'<path d="M{x} 700 L{x - 34} 700 L{x} 600 L{x + 34} 700 Z M{x} 640 L{x - 26} 640 L{x} 570 L{x + 26} 640 Z" fill="#8a9a92"/>' for x in (420, 470, 2050)),
+    f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round">'
+    + '<path d="M-40 250 L2440 250 L2440 330 L-40 330 Z" fill="#3e3026"/><path d="M-60 330 L2460 330 L2400 362 L0 362 Z" fill="#5a4a3a"/>'
+    + "".join(f'<path d="M{x - 18} 860 L{x - 18} 362 L{x + 18} 362 L{x + 18} 860 Z" fill="#6e5a44"/>' for x in (120, 780, 1620, 2280))
+    + "".join(f'<path d="M{x0} 860 L{x0} 380 L{x1} 380 L{x1} 860 Z" fill="#eee6d2"/>' + "".join(f'<path d="M{x} 380 L{x} 860" stroke-width="3"/>' for x in range(x0 + 66, x1, 66))
+              + "".join(f'<path d="M{x0} {y} L{x1} {y}" stroke-width="3"/>' for y in range(440, 860, 70)) for x0, x1 in ((138, 762),))
+    + '<path d="M1638 860 L1638 380 L2262 380 L2262 860 Z M1950 470 A170 170 0 1 0 1950 810 A170 170 0 1 0 1950 470 Z" fill="#d9ccb2" fill-rule="evenodd"/>'
+    + '<circle cx="1950" cy="640" r="170" fill="none" stroke-width="10"/>'
+    + '<path d="M798 760 L1602 760 M798 790 L1602 790" stroke-width="6"/>' + "".join(f'<path d="M{x} 760 L{x} 860" stroke-width="5"/>' for x in range(860, 1600, 110))
+    + '<path d="M1200 362 L1200 420" stroke-width="3"/><path d="M1170 420 L1230 420 L1222 500 L1178 500 Z" fill="#f4e6c8"/><path d="M1180 450 L1220 450" stroke="#c0392b" stroke-width="4"/>'
+    + '<path d="M400 420 L500 420 L500 640 L400 640 Z" fill="#f6f0e2"/><path d="M450 460 Q420 520 456 560 Q480 590 440 620" fill="none" stroke-width="5"/><path d="M394 414 L506 414 M394 646 L506 646" stroke-width="6"/>'
+    + '</g>' + bamboo([40, 2360], 860),
+    f'<path d="M0 840 L2400 840 L2400 1080 L0 1080 Z" fill="#cdb28a" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M0 {y} L2400 {y}" stroke="#a88c64" stroke-width="3"/>' for y in range(880, 1080, 44))
+    + "".join(f'<path d="M{x + 120 * (k % 3)} {880 + 44 * k} l0 44" stroke="#a88c64" stroke-width="3"/>' for k in range(5) for x in range(60, 2400, 420))
+    + f'<path d="M0 840 L2400 840 L2400 856 L0 856 Z" fill="#8a6e4c" stroke="{INK}" stroke-width="3"/>',
+)
+
+LANDS["town"] = (  # a Near-Eastern market town: far domes and a tower, flat-roofed houses with awnings and stairs, a paved street
+    ridge(640, 60, 8, 28, "#cbb79a") + "".join(f'<path d="M{x - r} 700 A{r} {r} 0 0 1 {x + r} 700 Z" fill="#d6c4a6"/>' for x, r in ((500, 60), (1400, 80), (2000, 50)))
+    + flat_houses(range(40, 2480, 170), 720, 53, 0.55, ("#d9c8a8", "#cfbd9c", "#e0d0b2")).replace(f'stroke="{INK}"', 'stroke="none"')
+    + '<rect x="1120" y="440" width="70" height="280" fill="#cbb79a"/><path d="M1110 440 L1200 440 L1155 400 Z" fill="#cbb79a"/>',
+    flat_houses(range(80, 2480, 260), 850, 54) + palms([(700, 850, 1.6), (1860, 850, 1.4)]) + scatter("jar", [420, 1290, 2140], 850, 0.9) + scatter("basket", [470, 1340], 850, 0.8),
+    f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#b8a688" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M{x + (y // 40 % 2) * 50} {y} l90 0" stroke="#988868" stroke-width="3"/>' for y in range(880, 1080, 40) for x in range(0, 2400, 100))
+    + pebbles(30, 880, 1060, 55, "#a89878"),
+)
+
+
+def sails(spots, col="#f4ecd8"):  # far fishing boats under a sail
+    return "".join(f'<g class="bob"><path d="M{x - 30 * s:.0f} {y} L{x + 30 * s:.0f} {y} L{x + 22 * s:.0f} {y + 12 * s:.0f} L{x - 22 * s:.0f} {y + 12 * s:.0f} Z" fill="#7a5a3a"/>'
+                   f'<path d="M{x:.0f} {y} L{x:.0f} {y - 70 * s:.0f} L{x + 34 * s:.0f} {y - 8 * s:.0f} Z" fill="{col}"/></g>' for x, y, s in spots)
+
+
+def reeds(xs, y, col="#5e8a3a"):
+    return "".join(f'<g class="sway" data-p="{x} {y}"><path d="M{x} {y} q-6 -60 -2 -110 M{x + 10} {y} q4 -50 14 -96 M{x + 20} {y} q-2 -40 -12 -80" fill="none" stroke="{col}" stroke-width="5"/>'
+                   f'<path d="M{x - 6} {y - 104} l0 -24 M{x + 20} {y - 90} l2 -22" stroke="#7a5a32" stroke-width="9" stroke-linecap="round"/></g>' for x in xs)
+
+
+LANDS["city"] = (  # Jerusalem: the temple mount and its walls above tiers of houses, a city gate onto a paved square
+    ridge(660, 60, 8, 12, "#d6c3a0") + flat_houses(range(30, 2480, 140), 700, 56, 0.5, ("#e6d8bc", "#dccdaf")).replace(f'stroke="{INK}"', 'stroke="none"')
+    + '<path d="M1300 600 L1300 470 L1780 470 L1780 600 Z" fill="#e8dcc0"/><path d="M1280 470 L1800 470 L1780 440 L1300 440 Z" fill="#d4c4a0"/>'
+    + "".join(f'<rect x="{x}" y="490" width="22" height="90" fill="#cbb994"/>' for x in range(1330, 1760, 60)) + '<path d="M1500 440 L1500 380 L1580 380 L1580 440 Z" fill="#f0c860"/>',
+    f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round"><path d="M-20 860 L-20 640 L2420 640 L2420 860 Z" fill="#d9c49a"/>'
+    + "".join(f'<path d="M{x} 640 L{x} 610 L{x + 50} 610 L{x + 50} 640" fill="#d9c49a"/>' for x in range(0, 2400, 100))
+    + "".join(f'<path d="M0 {y} L2400 {y}" stroke="#b9a47a" stroke-width="3"/>' for y in (700, 760, 820))
+    + '<path d="M1000 860 L1000 600 L1400 600 L1400 860 Z" fill="#cdb68a"/><path d="M1110 860 L1110 720 Q1200 620 1290 720 L1290 860 Z" fill="#4a3526"/>'
+    + '<path d="M980 600 L1420 600 L1420 560 L980 560 Z" fill="#bfa77a"/>' + "".join(f'<path d="M{x} 560 L{x} 530 L{x + 40} 530 L{x + 40} 560" fill="#bfa77a"/>' for x in range(990, 1400, 80)) + '</g>'
+    + flat_houses((180, 460, 1650, 1950, 2250), 860, 57, 0.8) + palms([(820, 860, 1.5)]) + scatter("jar", [700, 1540], 860, 0.9),
+    f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#c9b48e" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M{x + (y // 40 % 2) * 60} {y} l110 0" stroke="#a8946e" stroke-width="3"/>' for y in range(880, 1080, 40) for x in range(0, 2400, 120)) + pebbles(24, 880, 1060, 58, "#b09c78"),
+)
+
+LANDS["sea"] = (  # the Sea of Galilee: far hills and a lakeside town, fishing boats under sail, a rocky shore, gulls
+    f'<path d="M0 700 L2400 700 L2400 1080 L0 1080 Z" fill="#7ab8de"/>' + ridge(705, 80, 5, 17, "#9db8a8", bottom=706) + far_town(1800, 704, 0.55, "#e8e2d0", "#7a8a88").replace("fill", "fill-opacity=\"0.9\" fill", 1)
+    + sails([(400, 730, 0.7), (1200, 724, 0.55), (2150, 734, 0.6)]) + scatter("birds", [700, 1500], 520, 1.2),
+    f'<path d="M0 760 L2400 760 L2400 1080 L0 1080 Z" fill="{PAL["water"]}"/>' + '<g class="ripple">' + "".join(f'<path d="M{x} {y} q30 -14 60 0" fill="none" stroke="#d6ecf8" stroke-width="4"/>' for x, y in ((r * 211 % 2400, 780 + r * 29 % 70) for r in range(1, 40))) + '</g>'
+    + crag(150, 860, 420, 160, "#a89a86", "#86796a") + sails([(1650, 800, 1.2)]),
+    f'<path d="M0 840 L2400 840 L2400 1080 L0 1080 Z" fill="{PAL["water_dark"]}" stroke="{INK}" stroke-width="{BG_SW}"/>' + '<g class="ripple">' + "".join(f'<path d="M{x} {y} q40 -18 80 0" fill="none" stroke="#e8f6fc" stroke-width="5"/>' for x, y in ((r * 157 % 2400, 880 + r * 41 % 180) for r in range(1, 46))) + '</g>',
+)
+
+LANDS["river"] = (  # a river valley: far hills and trees, a footbridge, reeds and willows on the banks, stepping stones
+    ridge(640, 100, 6, 14, "#a8c9a0") + ridge(700, 60, 7, 59, "#98bc8e") + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#86ad78"/>' for x, y, r in ((300, 690, 50), (360, 700, 38), (1500, 690, 46), (2200, 700, 54)))
+    + far_town(900, 712, 0.4, "#e8e2d0", "#7a8a88"),
+    ridge(770, 40, 6, 15, "#86b56c", True) + olives([(240, 780, 0.7), (2050, 775, 0.8)]) + f'<path d="M0 790 Q600 770 1200 795 T2400 785 L2400 850 L0 850 Z" fill="{PAL["water"]}" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + '<g class="ripple">' + "".join(f'<path d="M{x} 815 q24 -8 48 0" fill="none" stroke="#cfe8f6" stroke-width="3"/>' for x in range(60, 2400, 150)) + '</g>' + (f'<g stroke="{INK}" stroke-width="3" stroke-linejoin="round"><path d="M1020 806 Q1250 770 1480 806 L1480 820 Q1250 784 1020 820 Z" fill="{P["wood"]}"/>'
+       + "".join(f'<path d="M{x} {808 - 26 * (1 - ((x - 1250) / 230) ** 2):.0f} l0 -44" stroke="{P["wood_dark"]}" stroke-width="7"/>' for x in range(1040, 1480, 70))
+       + f'<path d="M1030 764 Q1250 728 1470 764" fill="none" stroke="{P["wood_dark"]}" stroke-width="6"/></g>') + reeds([620, 680, 1700, 1760, 2300], 820),
+    f'<path d="M0 845 Q1200 835 2400 848 L2400 1080 L0 1080 Z" fill="#7aa85c" stroke="{INK}" stroke-width="{BG_SW}"/>' + reeds([60, 900, 1500, 2350], 880) + tufts(900, 1060, 60, 16, "#4f7a3c") + flowers(24, 880, 1070, 60)
+    + scatter("stones", [500, 1900], 1000, 1.0),
+)
+
+
+def pines(spots, col="#4f7a4a", trunk="#6e4a28"):  # layered conifers, each swaying a little
+    return "".join(f'<g class="sway" data-p="{x} {y}"><g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="3" stroke-linejoin="round">'
+                   f'<path d="M-9 0 L-9 -60 L9 -60 L9 0 Z" fill="{trunk}"/><path d="M0 -300 L70 -150 L30 -160 L90 -60 L-90 -60 L-30 -160 L-70 -150 Z" fill="{col}"/></g></g>' for x, y, s in spots)
+
+
+def stone_lantern(x, y, s=1.0):
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="3" stroke-linejoin="round"><path d="M-30 0 L-22 -20 L22 -20 L30 0 Z M-8 -20 L-8 -70 L8 -70 L8 -20 Z" fill="#b9ad99"/>'
+            '<path d="M-26 -70 L26 -70 L26 -110 L-26 -110 Z" fill="#c9bfae"/><path d="M-12 -80 L12 -80 L12 -100 L-12 -100 Z" fill="#f4d68a"/><path d="M-46 -110 L46 -110 L0 -146 Z" fill="#9c9282"/></g>')
+
+
+LANDS["mountain"] = (  # high country: snowy peaks behind peaks, a pine forest climbing the slope, a path of switchbacks, boulders
+    f'<path d="M0 760 L300 420 L520 600 L900 300 L1250 620 L1600 380 L2000 640 L2400 460 L2400 1080 L0 1080 Z" fill="#9aa8c0"/>'
+    '<path d="M900 300 L980 380 L940 370 L900 400 L860 370 L820 380 Z M1600 380 L1670 450 L1600 440 L1530 450 Z M300 420 L350 480 L300 470 L260 485 Z" fill="#fbf7ee"/>'
+    + ridge(700, 90, 6, 61, "#8a9cb0") + "".join(f'<path d="M{x} 720 L{x - 22} 720 L{x} 650 L{x + 22} 720 Z" fill="#6f8296"/>' for x in range(80, 2400, 75)),
+    ridge(800, 110, 5, 18, "#a8977a", True) + pines([(150, 790, 0.9), (290, 770, 0.7), (1850, 780, 0.8), (2000, 800, 1.0), (2150, 770, 0.7)])
+    + crag(1100, 800, 600, 260, "#9a8a70", "#7a6c56") + '<path d="M600 800 Q800 760 760 720 Q700 690 900 660" fill="none" stroke="#c9b894" stroke-width="10" stroke-linecap="round"/>',
+    ridge(860, 24, 7, 19, "#8c7d66", True) + scatter("rock", [220, 2150], 905, 0.9) + scatter("stones", [700, 1100, 1700], 930, 0.9) + pebbles(40, 880, 1070, 62, "#7a6c58")
+    + tufts(890, 1060, 40, 63, "#5e6a3a"),
+)
+
+LANDS["garden"] = (  # a walled garden: far trees over a wall, an arbour of vines, flower beds, a pool and a lantern
+    ridge(640, 70, 10, 20, "#6f9a66") + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#5e8a58"/>' for x, y, r in ((300, 620, 80), (420, 640, 60), (1300, 610, 90), (1430, 630, 70), (2100, 620, 80))),
+    f'<path d="M-20 800 L-20 690 L2420 690 L2420 800 Z" fill="#d9ccb0" stroke="{INK}" stroke-width="{BG_SW}"/><path d="M-20 690 L2420 690 L2420 672 L-20 672 Z" fill="#b9a888" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + olives([(300, 830, 0.9), (1800, 830, 0.95)]) + f'<g stroke="{INK}" stroke-width="4"><path d="M900 830 L900 600 M1300 830 L1300 600" stroke="{P["wood_dark"]}" stroke-width="12"/><path d="M880 600 Q1100 540 1320 600" fill="none" stroke="{P["wood_dark"]}" stroke-width="12"/></g>'
+    + '<g class="sway" data-p="1100 600">' + "".join(f'<circle cx="{x}" cy="{590 - 30 * (1 - ((x - 1100) / 220) ** 2) + (x % 3) * 8:.0f}" r="{22 + x % 9}" fill="{P["leaf"]}" stroke="{INK}" stroke-width="2.5"/>' for x in range(890, 1320, 34)) + "</g>"
+    + "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#6a3a8a" stroke="{INK}" stroke-width="2"/>' for x, y in ((960, 620), (1040, 630), (1180, 625), (1240, 615))) + stone_lantern(1550, 830, 1.0),
+    ridge(860, 12, 8, 22, "#7fb069", True) + f'<ellipse cx="600" cy="960" rx="230" ry="44" fill="{PAL["water"]}" stroke="{INK}" stroke-width="{BG_SW}"/>' + '<g class="ripple"><path d="M480 960 q30 -8 60 0 M620 950 q30 -8 60 0" fill="none" stroke="#cfe8f6" stroke-width="3"/></g>'
+    + "".join(f'<circle cx="{r * 197 % 2400}" cy="{880 + r * 53 % 180}" r="7" fill="{c}" stroke="{INK}" stroke-width="2"/>' for r, c in zip(range(1, 60), ["#f2a6c0", "#f4c542", "#fbf7ee", "#e06a5a"] * 15)),
+)
+
+LANDS["forest"] = (  # deep woods: far tree lines in blue haze, big trunks and pines, ferns and a fallen log, light through the trees
+    ridge(680, 70, 12, 25, "#5e8a66") + pines([(x, 720, 0.6 + (x % 5) * 0.05) for x in range(40, 2400, 120)], "#6f9a76", "#5a6a50").replace('class="sway"', 'class="still"'),
+    pines([(120, 850, 1.3), (520, 840, 1.0), (980, 860, 1.4), (1500, 845, 1.1), (1950, 855, 1.35), (2300, 840, 0.95)], "#3f7a3a")
+    + "".join(f'<path d="M{x - 26} 860 L{x - 20} 360 L{x + 20} 360 L{x + 26} 860 Z" fill="#7a5a3a" stroke="{INK}" stroke-width="{BG_SW}"/>' for x in (720, 1740))
+    + "".join(f'<g class="sway" data-p="{x} 860">' + "".join(f'<circle cx="{x + dx}" cy="{cy}" r="{r}" fill="#4f8a44" stroke="{INK}" stroke-width="3"/>' for dx, cy, r in ((-110, 380, 100), (110, 370, 110), (0, 300, 130), (0, 420, 90))) + "</g>" for x in (720, 1740)),
+    ridge(860, 14, 8, 26, "#5e7a3e", True) + f'<path d="M1100 930 L1460 900 L1468 930 L1108 958 Z" fill="#8a6a44" stroke="{INK}" stroke-width="3"/><ellipse cx="1104" cy="944" rx="10" ry="15" fill="#c9a87a" stroke="{INK}" stroke-width="3"/>'
+    + "".join(f'<path d="M{x} 1000 q-30 -40 -60 -40 M{x} 1000 q0 -50 10 -70 M{x} 1000 q30 -40 64 -36" fill="none" stroke="#4f8a3a" stroke-width="6"/>' for x in (200, 860, 1900, 2250))
+    + tufts(880, 1060, 70, 27, "#3f5a2a") + flowers(16, 900, 1060, 64, ("#fbf7ee", "#f4c542")),
+)
 
 RAGGED = ("man", "woman", "seeker", "child", "farmer", "beggar")
 

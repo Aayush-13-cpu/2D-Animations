@@ -1209,7 +1209,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
     walks = sorted(((b["frame"], b["frame"] + (b.get("ease") or 8), c, b["transform"]["x"]) for c in movers
                     for b in c.get("beats", []) if b.get("gait") and "x" in (b.get("transform") or {})), key=lambda w: w[0])
     busy = lambda p, a, b: any(a <= q["frame"] < b and "transform" in q for q in p.get("beats", []))
-    shots, notes, last = [], [], (prev["shot"], prev["subject"]) if prev else (None, None)
+    shots, notes, last, shown = [], [], (prev["shot"], prev["subject"]) if prev else (None, None), {}
     pace = PACE if people else {k: (max(lo, 3.0), max(hi, 6.0)) for k, (lo, hi) in PACE.items()}  # empty set: longer moves
     segs = segments(said, lines, sf, ef, theme, pace)
     if people and new_place and (not prev or prev["shot"] != "establishing") and segs[0][3] - segs[0][2] > (EST_MAX + 2) * FPS:
@@ -1256,7 +1256,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
                 kind, why, subj = "reaction", f"{listener['asset']} listens to {spk['asset']}", listener
             else:
                 kind, why, subj = "close", f"{spk['asset']} speaks: on the speaker", spk
-        elif thing is not None and (s1 - s0) >= 1.4 * FPS and last[0] != "insert":
+        elif thing is not None and (s1 - s0) >= 1.4 * FPS and last[0] != "insert" and s0 - shown.get(thing["asset"], -10**9) > 20 * FPS:  # the same teapot once per 20 s
             kind, why, subj = "insert", f"the words name the {thing['asset']}: cut in on it", thing
         elif strong and subject is not None and last[0] != "push" and not any(w[2] is subject and w[1] > s0 for w in walks):  # no push on a walker
             kind, why = "push", f"{subject['asset']} feels {cue[3]}: move in on the line"
@@ -1293,8 +1293,10 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             twins = [(p.get("mark") or [p["transform"]["x"]])[:1] for p in props if p["asset"] == subj["asset"] and on(p, s0, s1)]  # "twelve baskets": frame them all
             if len(twins) > 1:
                 x, pw = (min(t[0] for t in twins) + max(t[0] for t in twins)) / 2, (max(t[0] for t in twins) - min(t[0] for t in twins)) / s + pw
-            z = max(base, min(H * 0.5 / (ph * s), W * 0.5 / (pw * s), 4.0))  # close on the thing, a slow look closer
-            c0, c1 = cam(z, x, y - ph * s * 0.45), {**cam(z * (1 + 0.08 * mv), x, y - ph * s * 0.45), "easing": "linear"}
+            z = max(base, min(H * 0.5 / (ph * s), W * 0.5 / (pw * s), 4.0))  # close on the thing, a look closer
+            d = (1 if (i + n) % 2 else -1) * 0.01 * W * (s1 - s0) / FPS / z  # slide ~1 px a frame: a slower push on a still prop encodes as frozen frames
+            c0, c1 = cam(z, x - d, y - ph * s * 0.45), {**cam(z * (1 + 0.08 * mv), x + d, y - ph * s * 0.45), "easing": "linear"}
+            shown[subj["asset"]] = s0
         elif kind == "push":
             z0, cx0, cy0 = fit([at(subject)], 0.62)
             z1, cx1, cy1 = close(subject)

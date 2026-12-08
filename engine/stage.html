@@ -1023,6 +1023,12 @@ async function init() {
       for (const [a, v] of [["x", -240], ["y", 0], ["width", 2400], ["height", 1080]]) svg.setAttribute(a, v);
       holder.append(svg);
       (BG[set] ||= []).push(holder);
+      const amb = [...svg.querySelectorAll(".sway,.bob,.ripple")].map((n, i) => [n, n.getAttribute("class"), n.dataset.p || "0 0", i * 1.7]);
+      if (amb.length) LOOK.push(f => {  // the set breathes: palms and reeds sway, boats bob, water runs (only while shown)
+        if (holder.getAttribute("display") === "none") return;
+        for (const [n, k, p, ph] of amb) n.setAttribute("transform", k === "sway" ? `rotate(${(1.8 * Math.sin(f / 38 + ph)).toFixed(2)} ${p})`
+          : k === "bob" ? `translate(0 ${(5 * Math.sin(f / 26 + ph)).toFixed(1)})` : `translate(${(24 * Math.sin(f / 60 + ph)).toFixed(1)} ${(3 * Math.sin(f / 21 + ph)).toFixed(1)})`);
+      });
     }
     if (TH.mist && name !== "bg_near") el("rect", { x: -240, y: name === "bg_far" ? 420 : 630, width: 2400, height: name === "bg_far" ? 380 : 240, fill: "url(#mist)", opacity: name === "bg_far" ? 0.55 : 0.38 }, g);
     if (TH.mist && name !== "bg_near") {  // wisps drift through the bands on ones (the figures stay on twos): the paper is never still

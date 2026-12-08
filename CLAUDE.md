@@ -152,6 +152,9 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   an arrow points at each person when they first appear; people fill the frame; each script opens cold on its climax.
 - **Visual Style:** original designs (big round heads, stubby bodies, mitten hands); skies dawn/day/dusk/night/storm
   set the light; THEMES in stage.html give each genre its look. Characters are not copies of any show's characters.
+- **Sets (build_cutout.py LANDS):** every land is dressed in three depths like the reference (far silhouettes in haze, the
+  place's things in the y 450-850 band behind the figures, a textured ground); groups marked `sway`/`bob`/`ripple`
+  (`data-p` = pivot) move in stage.html, so a set is never still. Inserts slide ~1 px/frame (slower encodes as frozen).
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
 - **Directing rules (adapt.py `plan_coverage`), measured on the reference (Refrence_video/, 2026-12-08):** it cuts
