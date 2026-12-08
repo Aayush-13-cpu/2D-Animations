@@ -287,7 +287,7 @@
        },
        "intensity": 3,
        "action": {
-        "jesus": "laugh"
+        "jesus": "pray"
        },
        "verse": "Luke 10:21"
       },
@@ -385,7 +385,8 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "raise"
+        "jesus": "raise",
+        "crowd": "reach"
        }
       },
       {
@@ -931,10 +932,7 @@
        "emotion": {
         "traveller": "calm"
        },
-       "intensity": 2,
-       "exit": [
-        "traveller:walk"
-       ]
+       "intensity": 2
       }
      ]
     },
@@ -1013,29 +1011,30 @@
        "say": "Then, from behind the rocks, the robbers sprang out.",
        "by": "narrator",
        "actors": [
-        "robber1"
+        "robber1",
+        "robber2"
        ],
        "emotion": {
-        "robber1": "menace"
+        "robber1": "menace",
+        "robber2": "menace"
        },
        "intensity": 2,
        "enter": [
-        "robber1:run"
+        "robber1:run",
+        "robber2:run"
        ]
       },
       {
        "say": "There were two of them, then more, faces wrapped in black.",
        "by": "narrator",
        "actors": [
+        "robber1",
         "robber2"
        ],
        "emotion": {
         "robber2": "cunning"
        },
-       "intensity": 2,
-       "enter": [
-        "robber2:run"
-       ]
+       "intensity": 2
       },
       {
        "say": "Your purse. Now.",
@@ -1082,7 +1081,8 @@
        },
        "intensity": 3,
        "action": {
-        "robber1": "punch"
+        "robber1": "punch",
+        "robber2": "punch"
        }
       },
       {
@@ -1091,15 +1091,18 @@
        "to": "robber2",
        "actors": [
         "traveller",
+        "robber1",
         "robber2"
        ],
        "emotion": {
         "traveller": "shocked",
-        "robber2": "cunning"
+        "robber2": "cunning",
+        "robber1": "menace"
        },
        "intensity": 2,
        "action": {
-        "robber2": "hold:cloak"
+        "robber2": "hold:cloak",
+        "robber1": "reach"
        }
       },
       {
@@ -1123,32 +1126,33 @@
        "say": "And then, as quickly as they had come, they were gone.",
        "by": "narrator",
        "actors": [
-        "robber1"
-       ],
-       "emotion": {
-        "robber1": "menace"
-       },
-       "intensity": 2,
-       "action": {
-        "robber1": "point"
-       }
-      },
-      {
-       "say": "They left the man lying in the dust of the road.",
-       "by": "narrator",
-       "actors": [
         "robber1",
         "robber2"
        ],
        "emotion": {
-        "robber1": "menace",
-        "robber2": "cunning"
+        "robber1": "menace"
        },
        "intensity": 2,
        "exit": [
         "robber1:run",
         "robber2:run"
        ]
+      },
+      {
+       "say": "They left the man lying in the dust of the road.",
+       "by": "narrator",
+       "actors": [
+        "traveller"
+       ],
+       "emotion": {
+        "robber1": "menace",
+        "robber2": "cunning",
+        "traveller": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "lie"
+       }
       },
       {
        "say": "Luke says they left him half dead.",
@@ -1159,10 +1163,7 @@
        "emotion": {
         "traveller": "grief"
        },
-       "intensity": 3,
-       "action": {
-        "traveller": "fall"
-       }
+       "intensity": 3
       }
      ]
     },
@@ -1941,7 +1942,8 @@
        "intensity": 2,
        "action": {
         "samaritan": "kneel"
-       }
+       },
+       "to": "traveller"
       },
       {
        "say": "Can you hear me? Hold on, friend. I have you.",
@@ -2026,7 +2028,7 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "kneel"
+        "samaritan": "reach"
        },
        "verse": "Luke 10:34"
       },
@@ -2055,7 +2057,7 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "drop:jar"
+        "samaritan": "work"
        }
       },
       {
@@ -2110,7 +2112,8 @@
        },
        "intensity": 2,
        "action": {
-        "traveller": "stand"
+        "traveller": "stand",
+        "samaritan": "carry"
        }
       },
       {
@@ -2126,7 +2129,11 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "walk:500"
+        "samaritan": "walk:500",
+        "traveller": "ride:donkey"
+       },
+       "move": {
+        "donkey": "walk:650"
        }
       },
       {
@@ -2145,7 +2152,13 @@
         "samaritan:walk",
         "traveller:walk",
         "donkey:walk"
-       ]
+       ],
+       "action": {
+        "samaritan": "walk:1700"
+       },
+       "move": {
+        "donkey": "walk:1700"
+       }
       }
      ]
     }
@@ -2195,6 +2208,10 @@
        "art": "fire",
        "x": 1150.0,
        "s": 0.6
+      },
+      {
+       "art": "mat",
+       "x": 950.0
       }
      ],
      "lines": [
@@ -2239,7 +2256,13 @@
        "emotion": {
         "innkeeper": "surprise"
        },
-       "intensity": 3
+       "intensity": 3,
+       "action": {
+        "samaritan": "walk:700"
+       },
+       "move": {
+        "traveller": "lift:700"
+       }
       },
       {
        "say": "The Samaritan carried him inside.",
@@ -2257,7 +2280,7 @@
         "samaritan": "walk:950"
        },
        "move": {
-        "traveller": "walk:1050"
+        "traveller": "lift:950"
        }
       },
       {
@@ -2428,6 +2451,16 @@
       {
        "art": "donkey",
        "x": 150.0
+      },
+      {
+       "art": "coins",
+       "x": 1160.0,
+       "s": 0.6
+      },
+      {
+       "art": "purse",
+       "x": 760.0,
+       "s": 0.6
       }
      ],
      "lines": [
@@ -2454,7 +2487,7 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "walk:1000"
+        "samaritan": "hold:purse"
        }
       },
       {
@@ -2471,13 +2504,10 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "give:coin"
+        "samaritan": "give:coins"
        },
        "enter": [
-        "coin"
-       ],
-       "offscreen": [
-        "purse"
+        "coins"
        ]
       },
       {
@@ -2763,7 +2793,11 @@
        "emotion": {
         "jesus": "calm"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "jesus": "look"
+       },
+       "to": "lawyer"
       },
       {
        "say": "The lawyer had asked, who is my neighbour, so that he would know whom he had to love.",
@@ -3037,9 +3071,14 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "shake"
+        "jesus": "shake",
+        "john": "walk:1600"
        },
-       "verse": "Luke 9:55"
+       "verse": "Luke 9:55",
+       "move": {
+        "jesus": "walk:1500"
+       },
+       "cut": "town/day"
       },
       {
        "say": "And now Jesus had made a Samaritan the hero of his story.",
@@ -3334,7 +3373,8 @@
        "emotion": {
         "slumped": "despair"
        },
-       "intensity": 3
+       "intensity": 3,
+       "graphic": "year:early 1970s"
       },
       {
        "say": "They asked a group of seminary students, young men training to be ministers, to prepare a short talk.",
@@ -3500,7 +3540,7 @@
    "scenes": [
     {
      "place": "town",
-     "sky": "dusk",
+     "sky": "night",
      "fx": [
       "fireflies"
      ],
@@ -3525,6 +3565,11 @@
        "art": "lamp",
        "x": 1300.0,
        "y": 700.0
+      },
+      {
+       "art": "coins",
+       "x": 1050.0,
+       "s": 0.6
       }
      ],
      "lines": [
@@ -3565,11 +3610,13 @@
        },
        "intensity": 2,
        "action": {
-        "traveller": "embrace"
+        "traveller": "embrace",
+        "samaritan": "kneel"
        },
        "offscreen": [
         "jesus"
-       ]
+       ],
+       "to": "traveller"
       },
       {
        "say": "Mercy, in this story, is not a feeling; it is something done with hands and money and time.",
@@ -3595,11 +3642,8 @@
        },
        "intensity": 2,
        "action": {
-        "samaritan": "work"
-       },
-       "offscreen": [
-        "coin"
-       ]
+        "samaritan": "hold:coins"
+       }
       },
       {
        "say": "On the night before he was killed in April 1968, Martin Luther King Jr. preached about this road.",
@@ -3675,7 +3719,7 @@
        },
        "intensity": 2,
        "action": {
-        "traveller": "bless"
+        "traveller": "lie"
        }
       },
       {

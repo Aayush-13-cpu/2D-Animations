@@ -31,9 +31,9 @@ const PARAMS = new URLSearchParams(location.search);
 const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
 // emotion -> [eyes, eyebrows, resting mouth]; the same names as adapt.EMOTION_BODY and manifest_schema.Expression
 const FACE = {
-  neutral: ["neutral", "neutral", "X"], calm: ["closed", "neutral", "X"], serene: ["neutral", "neutral", "X"], happy: ["happy", "neutral", "S"],
-  joy: ["happy", "raised", "S"], love: ["happy", "worried", "X"], hope: ["neutral", "raised", "X"], awe: ["shocked", "raised", "E"],
-  curious: ["neutral", "raised", "X"], amused: ["happy", "neutral", "smirk"], surprise: ["shocked", "raised", "E"], shocked: ["shocked", "worried", "E"],
+  neutral: ["neutral", "neutral", "X"], calm: ["neutral", "neutral", "X"], serene: ["neutral", "neutral", "X"], happy: ["happy", "neutral", "S"],
+  joy: ["happy", "raised", "S"], love: ["neutral", "worried", "X"], hope: ["neutral", "raised", "X"], awe: ["shocked", "raised", "E"],
+  curious: ["neutral", "raised", "X"], amused: ["neutral", "neutral", "smirk"], surprise: ["shocked", "raised", "E"], shocked: ["shocked", "worried", "E"],
   fear: ["shocked", "worried", "frown"], worried: ["neutral", "worried", "frown"], sad: ["sad", "worried", "frown"], grief: ["closed", "worried", "frown"],
   shame: ["sad", "worried", "frown"], weary: ["sad", "neutral", "X"], despair: ["sad", "worried", "E"], angry: ["angry", "angry", "frown"],
   rage: ["angry", "angry", "grit"], contempt: ["narrow", "neutral", "smirk"], pride: ["neutral", "raised", "smirk"], cunning: ["narrow", "angry", "smirk"],
@@ -87,8 +87,8 @@ const THEMES = {
   // zen parables as Chinese ink wash on rice paper: distance fading into the paper, mountains dissolving into mist
   // bands, one vermilion sun and seal, figures drawn on twos (12 a second), scenes blooming in from the paper
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 600, fill: "#1E1A17", accent: "#B5352A", cc: "#1E1A17", ink: "#F4EEE2", plate: "#EFE6D3", dip: "#EFE6D3", vignette: ["#5a4630", 0.3], shadow: 0.16,
-            grade: [["#808080", 1, "saturation"]], letterbox: true, bars: "#2e251d", deco: "enso", style: "ink", filter: "brush", paper: "rice", seal: true,
-            base: "#EFE6D3", layerAlpha: [0.42, 0.75, 1], skies: INK_SKIES, sun: true, twos: true, bloom: true, mist: true },
+            grade: [["#808080", 0.8, "saturation"]], letterbox: true, bars: "#2e251d", deco: "enso", style: "ink", filter: "brush", paper: "rice", seal: true,
+            base: "#EFE6D3", layerAlpha: [0.5, 0.8, 1], skies: INK_SKIES, sun: true, twos: true, bloom: true, mist: true },
 };
 let TH = THEMES.gospel;
 const TEXT_STYLES = {  // fill names a theme colour
@@ -339,6 +339,12 @@ function buildText(d, parent, sc) {
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   // chapter card: the title on a full frame of the theme's ink with a soft vignette, not over the action
   const card = d.card ? el("rect", { width: W, height: H, fill: TH.plate, display: "none" }, parent) : null;
+  let sweep = null;  // a soft band of light travels across the card, so its frame is never still
+  if (card) {
+    const gid = `sweep${++SWEEPS}`, lg = el("linearGradient", { id: gid, gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 700, y2: 260 }, parent);
+    for (const [o, a] of [[0, 0], [0.5, 0.16], [1, 0]]) el("stop", { offset: o, "stop-color": TH.accent, "stop-opacity": a }, lg);
+    sweep = [el("rect", { width: W, height: H, fill: `url(#${gid})`, display: "none" }, parent), lg];
+  }
   const g = el("g", {}, parent);
   const n = el("text", {
     "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.display ? TH.display : BODY, "font-weight": st.display ? TH.weight : 700,
@@ -354,7 +360,10 @@ function buildText(d, parent, sc) {
     g, fit() {  // shrink long lines to the style's max width (needs layout, so runs while visible)
       const len = n.getComputedTextLength();
       const max = Math.min(st.max, W * 0.9);
-      if (len > max) n.setAttribute("font-size", (st.size * max / len).toFixed(1));
+      if (len > max) {  // shrink the outline with the letters, or it eats them
+        n.setAttribute("font-size", (st.size * max / len).toFixed(1));
+        n.setAttribute("stroke-width", Math.max(2, Math.round(st.size * max / len / 8)));
+      }
       const bb = (d.style === "title" || d.style === "subtitle") ? n.getBBox() : null;
       if (bb && d.style === "title" && TH.deco === "rules") {  // thin accent rules above and below, like an engraved card
         for (const y of [bb.y - 14, bb.y + bb.height + 10]) g.insertBefore(el("rect", { x: bb.x + bb.width * 0.15, y, width: bb.width * 0.7, height: 3, fill: TH.accent, stroke: TH.ink, "stroke-width": 1 }), n);
@@ -379,10 +388,15 @@ function buildText(d, parent, sc) {
     },
     render(s, f) {
       const life = lifetime(d, s, f);
-      if (card) { card.setAttribute("display", life ? "inline" : "none"); if (life) card.setAttribute("opacity", (0.96 * life.pOut).toFixed(3)); }
+      if (card) {  // the opening reveal reads faintly through the plate
+        card.setAttribute("display", life ? "inline" : "none"); if (life) card.setAttribute("opacity", (0.84 * life.pOut).toFixed(3));
+        sweep[0].setAttribute("display", life ? "inline" : "none");
+        const x = -900 + 22 * (f - d.enter_frame);
+        sweep[1].setAttribute("gradientTransform", `translate(${x} 0)`);
+      }
       if (!life) return hide(g);
       g.setAttribute("display", "inline");
-      const an = animate(d.animation, life.pIn), push = card ? 1 + 0.012 * Math.max(0, f - d.enter_frame) / 30 : 1;  // a chapter card pushes in slowly (the reference's 1.2 %/s): never a still frame
+      const an = animate(d.animation, life.pIn), push = card ? 1 + 0.025 * Math.max(0, f - d.enter_frame) / 30 : 1;  // a chapter card pushes in (2.5 %/s): never a still frame
       g.setAttribute("transform", `translate(${d.x} ${d.y + an.dy}) rotate(${g.getAttribute("data-tilt") || 0}) scale(${an.s * an.sx * push} ${an.s * push})`);
       g.setAttribute("opacity", an.o * life.pOut);
       if (words) {
@@ -812,8 +826,10 @@ function buildSky(name, parent) {
       let d = `M${x0.toFixed(0)} ${y0.toFixed(0)}`, x = x0;
       for (let k = 0; k < n; k++) { const q = 22 + r() * 18; d += ` a${q.toFixed(0)} ${(q * 0.9).toFixed(0)} 0 0 1 ${(2 * q).toFixed(0)} 0`; x += 2 * q; }
       d += ` Q${((x0 + x) / 2).toFixed(0)} ${(y0 + 16).toFixed(0)} ${x0.toFixed(0)} ${y0.toFixed(0)}Z`;
-      el("path", { d, fill: sk.cloud, stroke: "#2a1a10", "stroke-width": 3.5, "stroke-linejoin": "round" }, g);
-      el("path", { d, fill: "none", stroke: "#fffaf0", "stroke-width": 2.5, "stroke-dasharray": "0.1 9", "stroke-linecap": "round", transform: "translate(0 7)", opacity: 0.85 }, g);
+      const cg = el("g", {}, g), v = 0.25 + 0.2 * r();  // each cloud drifts on its own wind, wrapping round the backdrop
+      el("path", { d, fill: sk.cloud, stroke: "#2a1a10", "stroke-width": 3.5, "stroke-linejoin": "round" }, cg);
+      el("path", { d, fill: "none", stroke: "#fffaf0", "stroke-width": 2.5, "stroke-dasharray": "0.1 9", "stroke-linecap": "round", transform: "translate(0 7)", opacity: 0.85 }, cg);
+      LOOK.push(f => cg.setAttribute("transform", `translate(${(((x0 + 740 + f * v) % 3400) - 740 - x0).toFixed(1)} 0)`));
     }
     if (sk.orb) {
       const [x, y, rad] = sk.orb;
@@ -893,7 +909,7 @@ const FX_BUILDERS = {
 };
 
 // ---------- stage ----------
-let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, LOOK = [], current = -1;
+let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, LOOK = [], current = -1;
 let SUN = null, PANEL = null, BLOOM = null;  // ink: the vermilion sun over the grade; comic: the panel border and gutters
 async function init() {
   const video = PARAMS.get("video");
@@ -993,12 +1009,13 @@ async function init() {
   el("stop", { offset: 0.55, "stop-color": TH.vignette[0], "stop-opacity": 0 }, vig);
   el("stop", { offset: 1, "stop-color": TH.vignette[0], "stop-opacity": TH.vignette[1] }, vig);
   const world = el("g", {}, stage);
-  const sets = [...new Set(M.scenes.map(s => s.background))];
+  const cutSets = M.scenes.flatMap(s => s.cutaways || []);  // B-roll: other sets and skies a scene cuts away to
+  const sets = [...new Set([...M.scenes.map(s => s.background), ...cutSets.map(c => c.background)])];
   for (const [name, k] of PARALLAX) {
     if (name === "bg_near") HAZE = el("rect", { width: W, height: H, opacity: 0 }, world);  // depth: air between backdrop and actors
     const g = el("g", TH.layerAlpha ? { opacity: TH.layerAlpha[LAYERS.length] } : {}, world);  // ink: distance fades into the paper
     LAYERS.push({ g, k });
-    if (name === "bg_far") for (const sky of new Set(M.scenes.map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
+    if (name === "bg_far") for (const sky of new Set([...M.scenes, ...cutSets].map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
     for (const set of sets) {
       const holder = el("g", { display: "none", class: "bgset" }, g);
       const svg = await loadSvg(`backgrounds/${set}/${name}.svg`);
@@ -1006,7 +1023,7 @@ async function init() {
       holder.append(svg);
       (BG[set] ||= []).push(holder);
     }
-    if (TH.mist && name !== "bg_near") el("rect", { x: -240, y: name === "bg_far" ? 420 : 630, width: 2400, height: name === "bg_far" ? 380 : 240, fill: "url(#mist)", opacity: name === "bg_far" ? 0.75 : 0.5 }, g);
+    if (TH.mist && name !== "bg_near") el("rect", { x: -240, y: name === "bg_far" ? 420 : 630, width: 2400, height: name === "bg_far" ? 380 : 240, fill: "url(#mist)", opacity: name === "bg_far" ? 0.55 : 0.38 }, g);
     if (TH.mist && name !== "bg_near") {  // wisps drift through the bands on ones (the figures stay on twos): the paper is never still
       const far = name === "bg_far", r = rng(far ? 31 : 37);
       const wisps = [...Array(4)].map(() => [el("ellipse", { rx: 260 + r() * 220, ry: 24 + r() * 22, fill: "url(#wisp)", opacity: 0.5 + r() * 0.3 }, g),
@@ -1017,6 +1034,31 @@ async function init() {
     if (TH.gouache && name !== "bg_near") el("image", { href: gouacheUrl(), x: -240, y: 0, width: 2400, height: 1080, preserveAspectRatio: "none", class: "blend-soft-light", opacity: 0.6 }, g);  // cel: painted, not inked
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
+  // depth: a foreground in front of the actors at 1.35x parallax (grass and a rock outdoors, a pillar indoors), soft
+  // and dark like something close to the lens; wide shots only, so it never covers a face
+  FRONT = el("g", { opacity: TH.style === "ink" ? 0.55 : 0.92 }, world);
+  el("filter", { id: "fgsoft", x: -0.2, y: -0.2, width: 1.4, height: 1.4 }, defs).append(el("feGaussianBlur", { stdDeviation: 3 }));
+  const fgc = TH.style === "ink" ? "#2a241e" : TH.ink, INDOOR = new Set(["room", "hall", "meadhall", "palace", "throne", "lab", "attic", "castle", "labyrinth", "metro", "cave", "zen"]);
+  for (const set of sets) {
+    const g = el("g", { display: "none", filter: "url(#fgsoft)" }, FRONT), r = rng(hash(set) + 7), blades = [];
+    for (const [side, x0] of [[-1, -20], [1, 1940]]) {
+      if (INDOOR.has(set)) {  // a pillar at the frame edge, its capital and base
+        const px = x0 - side * 60;
+        el("rect", { x: px - 90, y: -40, width: 180, height: 1200, fill: fgc }, g);
+        el("rect", { x: px - 120, y: 60, width: 240, height: 46, rx: 8, fill: fgc }, g);
+        el("rect", { x: px - 120, y: 990, width: 240, height: 60, rx: 8, fill: fgc }, g);
+        continue;
+      }
+      el("ellipse", { cx: x0 + side * -40, cy: 1080, rx: 230 + 60 * r(), ry: 120 + 40 * r(), fill: fgc }, g);  // a rock
+      for (let k = 0; k < 9; k++) {  // a tuft of grass leaning out of the frame, each blade on its own sway
+        const bx = x0 - side * (60 + 24 * k + 10 * r()), h = 120 + 130 * r(), lean = side * (20 + 30 * r());
+        const blade = el("path", { d: `M${bx - 16} 1090 Q${bx + lean * 0.4} ${1090 - h * 0.6} ${bx + lean} ${1090 - h} Q${bx + lean * 0.3} ${1090 - h * 0.5} ${bx + 16} 1090Z`, fill: fgc }, g);
+        blades.push([blade, bx, r() * 6]);
+      }
+    }
+    FG[set] = g;
+    LOOK.push(f => { if (g.getAttribute("display") !== "none") blades.forEach(([b, bx, ph]) => b.setAttribute("transform", `rotate(${(2.2 * Math.sin(f / 26 + ph)).toFixed(2)} ${bx} 1090)`)); });
+  }
   TINT = el("rect", { width: W, height: H, opacity: 0 }, stage);  // light/mood wash over the world, under fx and text
   el("rect", { width: W, height: H, fill: "url(#vignette)" }, stage);
   const fxLayer = el("g", {}, stage);
@@ -1102,6 +1144,12 @@ async function init() {
     ].sort((a, b) => a.z - b.z);
     for (const it of items) { const a = it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s); sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a; }
     for (const name of s.fx || []) sc.fxs.push(FX_BUILDERS[name](el("g", {}, sc.fx)));
+    sc.cuts = [];
+    for (const c of s.cutaways || []) {  // each cutaway: its own world of props, shown only during its shot
+      const cw = { world: el("g", { display: "none", ...(TH.filter ? { filter: `url(#${TH.filter})` } : {}) }, near), actors: [] };
+      for (const d of [...c.props].sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) cw.actors.push(await buildProp(d, cw.world));
+      sc.cuts.push(cw);
+    }
     for (const t of s.text) sc.texts.push(buildText(t, sc.overlay, sc));
     sc.texts.sort((a, b) => (b.box ? 1 : 0) - (a.box ? 1 : 0));  // caption boxes first: balloons keep clear of them
     SCENES.push(sc);
@@ -1118,20 +1166,27 @@ function renderFrame(frameNumber, fps = 30) {
   let i = SCENES.findIndex(sc => f < sc.d.end_frame);
   if (i < 0) i = SCENES.length - 1;
   const sc = SCENES[i], s = sc.d;
-  if (i !== current) {
-    SCENES.forEach((o, j) => { for (const k of ["world", "fx", "overlay"]) o[k].setAttribute("display", j === i ? "inline" : "none"); });
-    for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === s.background ? "inline" : "none"));
-    for (const [name, g] of Object.entries(SKY)) g.setAttribute("display", name === s.sky ? "inline" : "none");
-    const [color, alpha] = s.sky ? skyOf(s.sky).tint : ["#000", 0];
-    if (SUN) for (const c of SUN.children) c.setAttribute("display", c.getAttribute("data-sky") === s.sky ? "inline" : "none");
-    TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);
-    current = i;
-  }
   // coverage: the scene's shots cut on their start frames; each shot eases its own camera move
   const shots = s.shots || [{ start_frame: s.start_frame, camera: s.camera, camera_end: s.camera_end, camera_frames: s.camera_frames }];
   let k = 0;
   while (k + 1 < shots.length && shots[k + 1].start_frame <= f) k++;
   const sh = shots[k], shotEnd = k + 1 < shots.length ? shots[k + 1].start_frame : s.end_frame;
+  const cut = sh.cutaway != null ? s.cutaways[sh.cutaway] : null, view = cut ? sc.cuts[sh.cutaway] : sc;
+  const bg = cut ? cut.background : s.background, sky = cut ? cut.sky || s.sky : s.sky, key = `${i}|${bg}|${sky}|${sh.cutaway ?? -1}`;
+  if (key !== current) {  // a new scene, or a cutaway to (or back from) another set
+    SCENES.forEach((o, j) => {
+      for (const n of ["world", "fx", "overlay"]) o[n].setAttribute("display", j === i ? "inline" : "none");
+      o.cuts.forEach(c => c.world.setAttribute("display", "none"));
+    });
+    if (cut) { sc.world.setAttribute("display", "none"); view.world.setAttribute("display", "inline"); if (sky !== s.sky) sc.fx.setAttribute("display", "none"); }
+    for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === bg ? "inline" : "none"));
+    for (const [set, g] of Object.entries(FG)) g.setAttribute("display", set === bg ? "inline" : "none");
+    for (const [name, g] of Object.entries(SKY)) g.setAttribute("display", name === sky ? "inline" : "none");
+    const [color, alpha] = sky ? skyOf(sky).tint : ["#000", 0];
+    if (SUN) for (const c of SUN.children) c.setAttribute("display", c.getAttribute("data-sky") === sky ? "inline" : "none");
+    TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);
+    current = key;
+  }
   const c0 = sh.camera, c1 = sh.camera_end || sh.camera;
   const [ca, cb] = sh.camera_frames || [sh.start_frame, shotEnd];
   const e = EASE[c1.easing || "easeInOutCubic"](clamp01((f - ca) / Math.max(1, cb - ca)));
@@ -1149,11 +1204,14 @@ function renderFrame(frameNumber, fps = 30) {
   // visible in a close-up anyway, so close shots go without it
   if (TH.filter) {
     const ink = cam.zoom > 2 ? "none" : `url(#${TH.filter})`;
-    if (sc.world.getAttribute("filter") !== ink) sc.world.setAttribute("filter", ink);
+    if (view.world.getAttribute("filter") !== ink) view.world.setAttribute("filter", ink);
   }
-  HAZE.setAttribute("fill", TH.haze || (s.sky ? skyOf(s.sky).bottom : TH.dip));  // gilt: distance is paler pigment, never a blue veil
+  HAZE.setAttribute("fill", TH.haze || (sky ? skyOf(sky).bottom : TH.dip));  // gilt: distance is paler pigment, never a blue veil
   HAZE.setAttribute("opacity", sh.focus ? (sh.shot === "medium" ? 0.2 : 0.32) : 0);  // medium: a lighter softening
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
+  const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
+  FRONT.setAttribute("display", wide ? "inline" : "none");
+  if (wide) FRONT.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * 1.35} ${-540 - cam.y * 1.35})`);
   if (SUN) SUN.setAttribute("transform", LAYERS[0].g.getAttribute("transform"));
   CAM = cam; BOXBOTTOM = 0;
   if (PANEL) {  // each new shot lands as a new panel: the gutter closes in over 7 frames; some panels cut on a slant
@@ -1165,7 +1223,7 @@ function renderFrame(frameNumber, fps = 30) {
     PANEL.gutter.setAttribute("d", `M0 0 H${W} V${H} H0 Z ${poly}`);
     PANEL.border.setAttribute("d", poly);
   }
-  for (const a of sc.actors) a.render(s, f, t);
+  for (const a of view.actors) a.render(s, f, t);
   for (const fx of sc.fxs) fx((f - s.start_frame) / M.fps);
   for (const a of sc.texts) a.render(s, f, t);
   const next = SCENES[i + 1]?.d;

@@ -34,6 +34,12 @@ One self-contained repo: every video is a hand-written, fully labelled `videos/<
 │   ├── characters/ props/ backgrounds/<land>/bg_{far,mid,near}.svg  fonts/ (OFL)
 │   └── preview_assets.html
 ├── tests/test_pipeline.py            # every script: validate, build on synthetic timing, QA, every labelled person drawn
+├── review/                           # the three-AI council (local, decode-only; out/ is not committed)
+│   ├── council.py                    # stills + reference stills -> Codex (fidelity, code) and agy (visual) reviews
+│   ├── study.py                      # the reference's numbers on any video: cuts, motion inside the frame, frame use
+│   ├── fidelity.md                   # Codex prompt: line-by-line script edits as JSON (review/out/<id>/edits.json)
+│   ├── apply_edits.py                # applies those edits, keeping only the ones the script validator accepts
+│   └── audit.py                      # automatic gaps: places/props/interaction the words name and the picture lacks
 ├── videos/<id>/
 │   ├── script.json                   # the only authored file: character bible + chapters -> scenes -> labelled lines
 │   ├── beats.json timestamps.json    # narration timing (committed by workflow 1); voice.wav is never committed
@@ -167,5 +173,11 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Voices:** each character's Kokoro voice + speed is in its bible entry; the narrator is `am_michael` x0.95.
 - **Sound (workflow 2):** `engine/sound.py` synthesises music (mood per chapter, colour per genre) and effects (steps,
   whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice; two-pass gain to -14 LUFS + limiter (fails outside -14 +-1, peak > -0.5 dBTP).
+- **Story on screen (adapt.py):** a narrated line naming another place or a thing the scene lacks cuts away to it
+  (`cutaways`: 1.1-1.8 s, the place's centrepiece + dressing or the thing popping in; line `cut` sets or waives one);
+  every set is furnished (`dress`, by place and period), a foreground at 1.35x parallax frames wide shots; a change of
+  sky re-establishes; speaker and addressee turn to each other; lying figures are framed where they lie.
+- **Review loop:** render, `review/study.py` vs the reference, `review/council.py` (Codex + agy), Codex edits via
+  `review/fidelity.md` -> `review/apply_edits.py`, tests, render again. agy runs headless with read-only allow rules.
 - **Explainer graphics:** years, big numbers and "on the news" in the narration become a year card / counter / TV
   frame automatically; `g=map:Place` on a line drops a map pin. Script DEMANDS: a named object must be in the scene.

@@ -440,7 +440,11 @@
        "emotion": {
         "professor": "pride"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "professor": "walk:1120"
+       },
+       "cut": "city"
       },
       {
        "say": "He had read a great deal about Zen, and he came to inquire about it, as one more subject to master.",
@@ -483,7 +487,8 @@
        },
        "intensity": 2,
        "action": {
-        "professor": "sit"
+        "professor": "sit",
+        "nanin": "hold:teapot"
        },
        "enter": [
         "teapot"
@@ -1037,7 +1042,7 @@
        },
        "intensity": 2,
        "action": {
-        "nanin": "reach"
+        "nanin": "hold:teapot"
        },
        "offscreen": [
         "teapot"
@@ -1175,7 +1180,8 @@
        },
        "enter": [
         "seed"
-       ]
+       ],
+       "cut": "city"
       },
       {
        "say": "He wrote that tea kept monks awake through the long hours of meditation, and he praised it as medicine for body and mind.",
@@ -1316,7 +1322,7 @@
        },
        "intensity": 2,
        "action": {
-        "nanin": "drop:teapot"
+        "nanin": "reach"
        }
       },
       {
@@ -1445,6 +1451,9 @@
        "intensity": 2,
        "action": {
         "ekido": "pray"
+       },
+       "move": {
+        "ekido": "walk:850"
        }
       },
       {
@@ -1459,6 +1468,9 @@
        "intensity": 2,
        "action": {
         "tanzan": "laugh"
+       },
+       "move": {
+        "tanzan": "walk:1100"
        }
       },
       {
@@ -1525,7 +1537,8 @@
         "tanzan": "carry"
        },
        "move": {
-        "girl": "lift:1420"
+        "girl": "lift:1420",
+        "tanzan": "walk:1420"
        }
       },
       {
@@ -1608,15 +1621,14 @@
        },
        "intensity": 2,
        "exit": [
-        "ekido:walk",
-        "girl:walk"
+        "ekido:run"
        ]
       }
      ]
     },
     {
      "place": "mountain",
-     "sky": "night",
+     "sky": "dusk",
      "fx": [],
      "cast": [
       {
@@ -1654,7 +1666,11 @@
         "tanzan": "serene",
         "ekido": "worried"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "tanzan": "walk:760",
+        "ekido": "walk:1080"
+       }
       },
       {
        "say": "Ekido was not silent inside; inside, he was arguing all day long.",
@@ -2111,7 +2127,7 @@
        },
        "intensity": 2,
        "action": {
-        "joshu": "hold:teapot"
+        "joshu": "give:cup"
        }
       },
       {
@@ -2237,7 +2253,8 @@
        "action": {
         "joshu": "point"
        },
-       "delivery": "shout"
+       "delivery": "shout",
+       "to": "headmonk"
       },
       {
        "say": "Yes, master?",
@@ -2270,7 +2287,7 @@
        },
        "intensity": 2,
        "action": {
-        "joshu": "drop:teapot"
+        "joshu": "hold:teapot"
        },
        "delivery": "soft"
       },
@@ -2278,8 +2295,7 @@
        "say": "And the head monk, despite himself, sat down and drank.",
        "by": "narrator",
        "actors": [
-        "headmonk",
-        "visitor"
+        "headmonk"
        ],
        "emotion": {
         "headmonk": "amused",
@@ -2287,7 +2303,7 @@
        },
        "intensity": 3,
        "action": {
-        "headmonk": "sit",
+        "headmonk": "hold:cup",
         "visitor": "laugh"
        }
       },
@@ -2594,7 +2610,8 @@
        "by": "narrator",
        "actors": [
         "crowd",
-        "parent"
+        "parent",
+        "hakuin"
        ],
        "emotion": {
         "crowd": "contempt",
@@ -2604,7 +2621,10 @@
        "exit": [
         "parent:walk",
         "mother:walk"
-       ]
+       ],
+       "action": {
+        "hakuin": "walk:430"
+       }
       }
      ]
     },
@@ -2728,7 +2748,8 @@
        "move": {
         "parent": "walk:1000",
         "mother": "walk:1180"
-       }
+       },
+       "to": "hakuin"
       },
       {
        "say": "Hakuin was willing, and in yielding the child, all he said was this.",
@@ -2911,7 +2932,8 @@
        },
        "intensity": 2,
        "action": {
-        "banzo": "hold:sw"
+        "banzo": "hold:sw",
+        "matajuro": "walk:1120"
        }
       },
       {
@@ -3096,7 +3118,7 @@
        },
        "intensity": 2,
        "action": {
-        "matajuro": "drop:bucket"
+        "matajuro": "hold:bucket"
        }
       },
       {
@@ -3117,14 +3139,16 @@
        "say": "Then one day Banzo crept up behind him and struck him with a wooden sword.",
        "by": "narrator",
        "actors": [
-        "banzo"
+        "banzo",
+        "matajuro"
        ],
        "emotion": {
         "banzo": "determined"
        },
        "intensity": 2,
        "action": {
-        "banzo": "strike"
+        "banzo": "strike",
+        "matajuro": "fall"
        },
        "move": {
         "banzo": "walk:850"
@@ -3134,15 +3158,18 @@
        "say": "After that, the attacks came at any moment, day and night.",
        "by": "narrator",
        "actors": [
-        "matajuro"
+        "matajuro",
+        "banzo"
        ],
        "emotion": {
         "matajuro": "shocked"
        },
        "intensity": 3,
        "action": {
-        "matajuro": "jump"
-       }
+        "matajuro": "jump",
+        "banzo": "strike"
+       },
+       "cut": "-"
       },
       {
        "say": "At the stove, in the garden, even in sleep, the wooden sword could fall.",
@@ -3159,7 +3186,8 @@
        "action": {
         "matajuro": "cower",
         "banzo": "strike"
-       }
+       },
+       "cut": "garden"
       },
       {
        "say": "Matajuro had to be ready every second, with no room left in his mind for ambition, only attention.",
@@ -3287,6 +3315,7 @@
        "say": "And he found a thief rummaging through his hut.",
        "by": "narrator",
        "actors": [
+        "ryokan",
         "thief"
        ],
        "emotion": {
@@ -3294,7 +3323,8 @@
        },
        "intensity": 3,
        "action": {
-        "thief": "look"
+        "thief": "work",
+        "ryokan": "look"
        },
        "enter": [
         "thief:appear"
@@ -3377,7 +3407,7 @@
        },
        "intensity": 3,
        "exit": [
-        "thief:run"
+        "thief:walk"
        ]
       },
       {
@@ -3407,10 +3437,7 @@
        "action": {
         "ryokan": "look"
        },
-       "delivery": "soft",
-       "offscreen": [
-        "moon"
-       ]
+       "delivery": "soft"
       },
       {
        "say": "The thief went away with the clothes, and missed the only treasure in the place.",
@@ -3745,9 +3772,10 @@
        },
        "intensity": 2,
        "action": {
-        "nanin": "hold:teapot"
+        "nanin": "drop:teapot"
        },
-       "pause": 1.0
+       "pause": 1.0,
+       "cut": "-"
       }
      ]
     },
@@ -3829,7 +3857,7 @@
        },
        "intensity": 2,
        "action": {
-        "professor": "bow"
+        "professor": "hold:cup"
        },
        "pause": 2.0
       },

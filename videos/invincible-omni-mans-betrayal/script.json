@@ -252,7 +252,7 @@
    "ref": "Invincible (2021)",
    "scenes": [
     {
-     "place": "city",
+     "place": "metro",
      "sky": "day",
      "fx": [
       "rays"
@@ -357,7 +357,8 @@
        "intensity": 2,
        "action": {
         "nolan": "wave"
-       }
+       },
+       "cut": "cosmos/night"
       },
       {
        "say": "And in all those years, no one ever asked him whether that was true.",
@@ -395,7 +396,15 @@
        "art": "man"
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "id": "bag",
+       "art": "bag",
+       "x": 760,
+       "y": 850,
+       "s": 0.7
+      }
+     ],
      "lines": [
       {
        "say": "At home he was Nolan Grayson. He wrote travel books, he was married to a woman named Debbie, and he loved her very much.",
@@ -504,7 +513,8 @@
        },
        "intensity": 2,
        "action": {
-        "nolan": "laugh"
+        "nolan": "laugh",
+        "mark": "look"
        }
       },
       {
@@ -532,13 +542,16 @@
        },
        "intensity": 2,
        "action": {
-        "mark": "walk:600"
-       }
+        "mark": "hold:bag"
+       },
+       "exit": [
+        "mark:walk"
+       ]
       }
      ]
     },
     {
-     "place": "town",
+     "place": "metro",
      "sky": "night",
      "fx": [
       "sparkle"
@@ -553,10 +566,17 @@
      "props": [
       {
        "art": "basket",
-       "x": 900.0,
+       "x": 900,
        "id": "bg",
-       "y": 850.0,
+       "y": 850,
        "s": 0.8
+      },
+      {
+       "id": "bag",
+       "art": "bag",
+       "x": 700,
+       "y": 850,
+       "s": 0.65
       }
      ],
      "lines": [
@@ -585,10 +605,11 @@
        },
        "intensity": 3,
        "action": {
-        "mark": "raise"
+        "mark": "hold:bag"
        },
        "move": {
-        "bg": "fly:1200"
+        "bg": "fly:1200",
+        "bag": "fly:1200"
        },
        "sfx": "FWOOOSH",
        "focus": true
@@ -618,7 +639,7 @@
        },
        "intensity": 2,
        "action": {
-        "mark": "reach"
+        "mark": "hold:bg"
        }
       },
       {
@@ -676,7 +697,7 @@
    "ref": "Invincible (2021)",
    "scenes": [
     {
-     "place": "city",
+     "place": "metro",
      "sky": "dawn",
      "fx": [
       "rays"
@@ -705,7 +726,11 @@
         "nolan": "happy",
         "mark": "joy"
        },
-       "intensity": 3
+       "intensity": 3,
+       "action": {
+        "nolan": "fly:700",
+        "mark": "fly:950"
+       }
       },
       {
        "say": "He showed him how to rise, how to turn, how to land without breaking the street in half.",
@@ -767,7 +792,8 @@
        "action": {
         "mark": "punch"
        },
-       "sfx": "WHUMP"
+       "sfx": "WHUMP",
+       "cut": "isle/day"
       },
       {
        "say": "With these powers comes something, Mark. You will have to make choices that no one else can make.",
@@ -813,7 +839,7 @@
        },
        "intensity": 2,
        "action": {
-        "mark": "look"
+        "mark": "nod"
        }
       },
       {
@@ -855,7 +881,15 @@
        "flip": true
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "id": "mirror",
+       "art": "mirror",
+       "x": 1260,
+       "y": 850,
+       "s": 0.9
+      }
+     ],
      "lines": [
       {
        "say": "His mother made him a suit: yellow and blue, with dark goggles, and Mark tried it on in front of the bathroom glass.",
@@ -868,7 +902,8 @@
        },
        "intensity": 3,
        "action": {
-        "mark": "raise"
+        "mark": "raise",
+        "debbie": "work"
        }
       },
       {
@@ -938,7 +973,7 @@
      ]
     },
     {
-     "place": "city",
+     "place": "metro",
      "sky": "day",
      "fx": [
       "rays"
@@ -965,10 +1000,12 @@
        "say": "His first day as a hero, a bank was being robbed by a gang in metal suits. Mark flew down to stop them.",
        "by": "narrator",
        "actors": [
-        "mark"
+        "mark",
+        "crowd"
        ],
        "emotion": {
-        "mark": "determined"
+        "mark": "determined",
+        "crowd": "menace"
        },
        "intensity": 2,
        "enter": [
@@ -977,7 +1014,11 @@
        "move": {
         "mark": "fly:600"
        },
-       "sfx": "WHOOSH"
+       "sfx": "WHOOSH",
+       "action": {
+        "mark": "fly:600",
+        "crowd": "strike"
+       }
       },
       {
        "say": "The robbers were strong, and they were fast, and for a few terrible seconds it looked as if the new hero was going to lose.",
@@ -1004,7 +1045,8 @@
        },
        "intensity": 3,
        "action": {
-        "mark": "fall"
+        "mark": "fall",
+        "crowd": "strike"
        },
        "sfx": "BLAM"
       },
@@ -1019,7 +1061,7 @@
        },
        "intensity": 2,
        "action": {
-        "mark": "stand"
+        "mark": "punch"
        }
       },
       {
@@ -1060,8 +1102,8 @@
    "ref": "Invincible (2021)",
    "scenes": [
     {
-     "place": "hall",
-     "sky": "day",
+     "place": "lab",
+     "sky": "night",
      "fx": [],
      "cast": [
       {
@@ -1084,7 +1126,15 @@
        "flip": true
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "id": "staff",
+       "art": "staff",
+       "x": 1050,
+       "y": 850,
+       "s": 0.9
+      }
+     ],
      "lines": [
       {
        "say": "The greatest heroes of the world belonged to a team called the Guardians of the Globe.",
@@ -1147,7 +1197,8 @@
        "intensity": 2,
        "action": {
         "darkwing": "look"
-       }
+       },
+       "cut": "lab/night"
       },
       {
        "say": "There was Red Rush, so fast that to him the whole world stood still.",
@@ -1193,7 +1244,7 @@
        },
        "intensity": 2,
        "action": {
-        "warwoman": "raise"
+        "warwoman": "hold:staff"
        }
       },
       {
@@ -1236,7 +1287,8 @@
        },
        "offscreen": [
         "nolan"
-       ]
+       ],
+       "cut": "lab/night"
       },
       {
        "say": "Darkwing frowned. Omni-Man had never asked anyone for help before.",
@@ -1258,7 +1310,7 @@
      ]
     },
     {
-     "place": "hall",
+     "place": "lab",
      "sky": "night",
      "fx": [
       "lightning"
@@ -1286,7 +1338,15 @@
        "x": -170.0
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "id": "staff",
+       "art": "staff",
+       "x": 940,
+       "y": 850,
+       "s": 0.9
+      }
+     ],
      "lines": [
       {
        "say": "Omni-Man came down through the roof of their headquarters.",
@@ -1374,7 +1434,8 @@
        },
        "intensity": 3,
        "action": {
-        "warwoman": "strike"
+        "warwoman": "hold:staff",
+        "nolan": "fall"
        },
        "sfx": "KLANG"
       },
@@ -1391,7 +1452,10 @@
        },
        "intensity": 3,
        "action": {
-        "immortal": "fly:900"
+        "immortal": "fly:900",
+        "darkwing": "fly:950",
+        "redrush": "fly:1000",
+        "warwoman": "fly:1050"
        }
       },
       {
@@ -1427,7 +1491,12 @@
         "immortal": "fall"
        },
        "sfx": "KRA-KOOM",
-       "focus": true
+       "focus": true,
+       "exit": [
+        "immortal:fly",
+        "redrush:fly",
+        "warwoman:fly"
+       ]
       },
       {
        "say": "Darkwing tried to hide in the shadows, the way he always did. It made no difference.",
@@ -1442,7 +1511,10 @@
        "action": {
         "darkwing": "fall"
        },
-       "sfx": "THOOM"
+       "sfx": "THOOM",
+       "exit": [
+        "darkwing:fly"
+       ]
       },
       {
        "say": "Then Omni-Man did something strange. He tore his own suit, and lay down among the ruins, and waited to be found.",
@@ -1455,13 +1527,13 @@
        },
        "intensity": 2,
        "action": {
-        "nolan": "look"
+        "nolan": "lie"
        }
       }
      ]
     },
     {
-     "place": "hall",
+     "place": "lab",
      "sky": "dawn",
      "fx": [
       "mist"
@@ -1511,15 +1583,18 @@
        "by": "narrator",
        "actors": [
         "cecil",
-        "crowd"
+        "crowd",
+        "nolan"
        ],
        "emotion": {
         "cecil": "shocked",
-        "crowd": "grief"
+        "crowd": "grief",
+        "nolan": "weary"
        },
        "intensity": 3,
        "action": {
-        "crowd": "bow"
+        "crowd": "bow",
+        "nolan": "lie"
        }
       },
       {
@@ -1571,7 +1646,7 @@
      ]
     },
     {
-     "place": "hall",
+     "place": "metro",
      "sky": "day",
      "fx": [],
      "cast": [
@@ -1713,8 +1788,15 @@
      "props": [
       {
        "art": "bed",
-       "x": 1500.0,
-       "s": 1.0
+       "x": 1500,
+       "s": 1
+      },
+      {
+       "id": "computer",
+       "art": "computer",
+       "x": 760,
+       "y": 850,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -1779,14 +1861,17 @@
        "say": "Nolan only shrugged, and said he was tired, and went upstairs to bed.",
        "by": "narrator",
        "actors": [
+        "nolan",
         "debbie"
        ],
        "emotion": {
-        "debbie": "worried"
+        "debbie": "worried",
+        "nolan": "calm"
        },
        "intensity": 2,
        "action": {
-        "debbie": "look"
+        "debbie": "look",
+        "nolan": "walk:1500"
        }
       },
       {
@@ -1835,7 +1920,7 @@
      ]
     },
     {
-     "place": "city",
+     "place": "metro",
      "sky": "day",
      "fx": [
       "rays"
@@ -1976,8 +2061,9 @@
        },
        "intensity": 2,
        "action": {
-        "cecil": "look"
-       }
+        "cecil": "read"
+       },
+       "cut": "lab/day"
       }
      ]
     },
@@ -2151,7 +2237,11 @@
         "nolan": "calm",
         "mark": "worried"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "nolan": "fly:760",
+        "mark": "fly:1020"
+       }
       },
       {
        "say": "Mom says it was you. Tell me she's wrong, Dad. Please. Tell me she's wrong.",
@@ -2367,7 +2457,7 @@
    "ref": "Invincible (2021)",
    "scenes": [
     {
-     "place": "city",
+     "place": "metro",
      "sky": "day",
      "fx": [
       "lightning"
@@ -2375,12 +2465,17 @@
      "cast": [
       {
        "who": "mark",
-       "x": 500.0
+       "x": 500
       },
       {
        "who": "nolan",
-       "x": 1300.0,
+       "x": 1300,
        "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600,
+       "n": 5
       }
      ],
      "props": [],
@@ -2434,7 +2529,7 @@
        },
        "intensity": 2,
        "action": {
-        "mark": "stand"
+        "mark": "fly:1200"
        }
       },
       {
@@ -2465,7 +2560,8 @@
        },
        "intensity": 2,
        "action": {
-        "nolan": "punch"
+        "nolan": "punch",
+        "crowd": "scream"
        },
        "sfx": "WHAM"
       },
@@ -2480,8 +2576,13 @@
        },
        "intensity": 3,
        "action": {
-        "mark": "look"
-       }
+        "mark": "look",
+        "nolan": "walk:900"
+       },
+       "move": {
+        "mark": "lift:900"
+       },
+       "cut": "river/day"
       },
       {
        "say": "Look at what you made me do! You did this, by fighting me!",
@@ -2551,9 +2652,12 @@
        },
        "intensity": 3,
        "action": {
-        "nolan": "punch"
+        "nolan": "walk:900"
        },
-       "sfx": "SKREEE"
+       "sfx": "SKREEE",
+       "move": {
+        "mark": "lift:900"
+       }
       },
       {
        "say": "The people on the street screamed. Mark could barely lift his head.",
@@ -2645,7 +2749,7 @@
        },
        "intensity": 3,
        "action": {
-        "nolan": "look"
+        "nolan": "stand"
        }
       },
       {
@@ -2665,7 +2769,7 @@
      ]
     },
     {
-     "place": "city",
+     "place": "metro",
      "sky": "dusk",
      "fx": [
       "mist"
@@ -2701,7 +2805,8 @@
        "intensity": 3,
        "action": {
         "nolan": "kneel"
-       }
+       },
+       "to": "mark"
       },
       {
        "say": "For a long moment, the strongest man in the universe did not know what to do.",
@@ -2759,7 +2864,8 @@
        "exit": [
         "nolan:fly"
        ],
-       "sfx": "WHOOOSH"
+       "sfx": "WHOOOSH",
+       "cut": "cosmos/night"
       },
       {
        "say": "Mark lay in the ruins of the city and watched him go.",
@@ -2772,7 +2878,7 @@
        },
        "intensity": 3,
        "action": {
-        "mark": "lie"
+        "mark": "look"
        }
       },
       {
@@ -2820,9 +2926,16 @@
      "props": [
       {
        "art": "bed",
-       "x": 600.0,
-       "y": 862.0,
+       "x": 600,
+       "y": 862,
        "s": 1.1
+      },
+      {
+       "id": "ring",
+       "art": "ring",
+       "x": 980,
+       "y": 760,
+       "s": 0.35
       }
      ],
      "lines": [
@@ -2915,7 +3028,7 @@
        },
        "intensity": 2,
        "action": {
-        "debbie": "look"
+        "debbie": "drop:ring"
        }
       },
       {
@@ -2955,7 +3068,7 @@
      ]
     },
     {
-     "place": "city",
+     "place": "metro",
      "sky": "dawn",
      "fx": [
       "rays"
@@ -3061,7 +3174,8 @@
        },
        "offscreen": [
         "nolan"
-       ]
+       ],
+       "cut": "cosmos/night"
       },
       {
        "say": "And when he did, Mark Grayson would be ready.",

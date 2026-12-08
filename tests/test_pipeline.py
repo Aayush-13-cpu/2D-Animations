@@ -54,6 +54,18 @@ class Tables(unittest.TestCase):
             self.assertIn(genre, manifest_schema.Manifest.model_fields["theme"].annotation.__args__)
 
 
+class Cutaways(unittest.TestCase):  # B-roll is cut from what the words name, never from an idiom
+    def test_named(self):
+        self.assertEqual(adapt.named_place("monsters climbed out of the sea", "metro"), ("sea", 5))
+        self.assertIsNone(adapt.named_place("he made space for her", "room"))  # space only as a place
+        self.assertIsNone(adapt.named_place("the town square", "city"))  # town and city: close enough
+        words = lambda t: [{"word": w} for w in t.split()]
+        self.assertEqual(adapt.named_props(words("he gave him two silver coins"), set(), set()), [("coins", 4)])
+        self.assertEqual(adapt.named_props(words("the sick were made well"), set(), set()), [])  # no determiner: not a well
+        self.assertEqual(adapt.named_props(words("simple to a child"), set(), set()), [])
+        self.assertEqual(adapt.named_props(words("he lit the lamp"), {"lamp"}, set()), [])  # already in the scene
+
+
 class Videos(unittest.TestCase):
     def test_have_videos(self):
         self.assertTrue(VIDEOS, "no videos/*/script.json")

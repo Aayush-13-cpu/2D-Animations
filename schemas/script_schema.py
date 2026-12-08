@@ -212,6 +212,9 @@ class Line(Strict):
     # an explainer graphic over the shot: "year:30 AD", "map:Jericho", "count:5000 fed", "tv:Breaking news".
     # Years, big numbers and "on the news" are found in the narration without one (engine/adapt.py graphics)
     graphic: str | None = Field(default=None, pattern=r"^(year|map|count|tv):.{1,40}$")
+    # B-roll: cut away to another set for a moment: "sea", "cave/night"; "-" waives the one the engine would make
+    # (a narrated line naming another place or a thing the scene lacks cuts away to it by itself: adapt.cutaways)
+    cut: str | None = Field(default=None, pattern=r"^(-|[a-z]+(/(dawn|day|dusk|night|storm))?)$")
     # a prompt to the viewer after this line: "ask:Which son are you more like?" (a comment question card) or
     # "pause:Where is your boat still full?" (the frame dims: pause and think). Every video also ends on a question.
     prompt: str | None = Field(default=None, pattern=r"^(ask|pause):.{3,110}$")
@@ -222,6 +225,13 @@ class Line(Strict):
         v = " ".join(v.split())
         if not v or QUOTES.search(v):
             raise ValueError(f"line must be plain text without quote marks (speech is its own line): {v[:60]!r}")
+        return v
+
+    @field_validator("cut")
+    @classmethod
+    def cut_set(cls, v: str | None) -> str | None:
+        if v and v != "-" and not (ASSETS / "backgrounds" / v.split("/")[0] / "bg_far.svg").exists():
+            raise ValueError(f"cut: no backdrop assets/backgrounds/{v.split('/')[0]}")
         return v
 
     @field_validator("action")

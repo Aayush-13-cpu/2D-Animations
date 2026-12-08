@@ -112,6 +112,7 @@ class Shot(BaseModel):
     camera_frames: tuple[int, int] | None = None
     subject: str | None = None
     focus: bool = False  # shallow depth of field: the backdrop softens behind the subject
+    cutaway: int | None = None  # B-roll: this shot shows the scene's cutaways[k] (another set, sky, props), not its people
 
 
 class Line(BaseModel):  # one spoken line: when it is heard and who/what must be on screen meanwhile (for QA)
@@ -119,6 +120,12 @@ class Line(BaseModel):  # one spoken line: when it is heard and who/what must be
     end_frame: int
     show: list[str] = Field(default_factory=list)  # character / prop ids
     say: str = ""
+
+
+class Cutaway(BaseModel):  # what a cutaway shot shows: a set, its light, the things popping in
+    background: str
+    sky: Sky | None = None
+    props: list[Prop] = Field(default_factory=list)
 
 
 class Scene(BaseModel):
@@ -139,6 +146,7 @@ class Scene(BaseModel):
     props: list[Prop] = Field(default_factory=list)
     text: list[KineticText] = Field(default_factory=list)
     lines: list[Line] = Field(default_factory=list)
+    cutaways: list[Cutaway] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_frame_range(self) -> "Scene":
@@ -159,6 +167,9 @@ class Scene(BaseModel):
             for frame in (enter, exit_):
                 if frame is not None and not self.start_frame <= frame <= self.end_frame:
                     raise ValueError(f"Scene {self.id}: {label} frame {frame} outside [{self.start_frame}, {self.end_frame}]")
+        for sh in self.shots or []:
+            if sh.cutaway is not None and not 0 <= sh.cutaway < len(self.cutaways):
+                raise ValueError(f"Scene {self.id}: shot at {sh.start_frame} shows cutaway {sh.cutaway} of {len(self.cutaways)}")
         ids = [c.id for c in self.characters] + [p.id for p in self.props]
         if len(ids) != len(set(ids)):
             raise ValueError(f"Scene {self.id}: duplicate character/prop ids")

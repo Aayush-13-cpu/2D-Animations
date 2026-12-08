@@ -310,6 +310,8 @@ jobs:
           secs() { awk -F: '{print $1*3600+$2*60+$3}'; }
           v=$(ffmpeg -hide_banner -i final_video.mp4 -map 0:v -c copy -f null - 2>&1 | grep -o 'time=[0-9:.]*' | tail -1 | cut -d= -f2 | secs)
           ffmpeg -hide_banner -i final_video.mp4 2>&1 | grep -q 'Video: h264.*yuv420p' || { echo "::error::final video is not h264 yuv420p"; exit 1; }
+          frames() { ffmpeg -hide_banner -i "$1" -map 0:v -c copy -f null - 2>&1 | grep -o 'frame= *[0-9]*' | tail -1 | tr -dc 0-9; }
+          [ "$(frames final_video.mp4)" = "$(frames concatenated.mp4)" ] || { echo "::error::the mux (-t) dropped frames: $(frames final_video.mp4) of $(frames concatenated.mp4)"; exit 1; }
           python - <<'PY'  # faststart: walk the top-level MP4 atoms, the index (moov) must come before the media (mdat)
           import struct, sys
           with open("final_video.mp4", "rb") as f:

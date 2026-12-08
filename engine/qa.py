@@ -11,6 +11,7 @@ It checks the plan, not pixels: look at the contact sheet (workflow 2, preview) 
 from __future__ import annotations
 
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -44,22 +45,23 @@ def framed(it: dict, f: int, s: dict, W: int, H: int) -> str:  # in / out / head
         tr.update(b.get("transform") or {})
     cam, _ = camera_at(s, f)
     sc, z = tr.get("scale", 1), cam["zoom"]
-    sx = W / 2 + z * (tr["x"] - 960 - cam["x"])
-    hy = H / 2 + z * (tr["y"] - (138 if "rig" in it else 40) * sc - 540 - cam["y"])
+    r, up = math.radians(tr.get("rotation", 0)), (138 if "rig" in it else 40) * sc  # the head, also when lying down
+    sx = W / 2 + z * (tr["x"] + up * math.sin(r) - 960 - cam["x"])
+    hy = H / 2 + z * (tr["y"] - up * math.cos(r) - 540 - cam["y"])
     half = z * 46 * sc
     return "out" if not -half < sx < W + half else "headcut" if hy - half < -10 else "in"
 
 
 def unseen(m: dict) -> list[tuple[str, str, str]]:
     """Lines whose speaker, actors or props are off screen (or cut at the head) for most of the line. A reaction
-    shot inside a speech may leave the speaker off screen: that is the point of it."""
+    shot inside a speech may leave the speaker off screen: that is the point of it (and a cutaway, to another set)."""
     out = []
     for s in m["scenes"]:
         items = {c["id"]: c for c in s["characters"] + s["props"]}
         for ln in s.get("lines") or []:
             fs = range(ln["start_frame"], max(ln["start_frame"] + 1, ln["end_frame"]), 8)
             for i in ln["show"]:
-                r = ["in" if camera_at(s, f)[1] == "reaction" else framed(items[i], f, s, m["width"], m["height"]) for f in fs]
+                r = ["in" if camera_at(s, f)[1] in ("reaction", "cutaway", "insert") else framed(items[i], f, s, m["width"], m["height"]) for f in fs]
                 r = [x for x in r if x != "gone"] or r  # arriving (or leaving) on a word mid-line: judged while it is there
                 if sum(x == "in" for x in r) < SEEN * len(r):
                     out.append(("WARN", s["id"], f"{i} {max(set(r), key=r.count)} while '{ln['say']}'"))
