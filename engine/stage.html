@@ -652,7 +652,8 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
       const k = EASE.easeOutCubic(clamp01(p / 18));
       dim.setAttribute("opacity", (0.86 * k).toFixed(3));
       t.setAttribute("opacity", k.toFixed(3));
-      slots.forEach(([s, cx], j) => { const q = EASE.easeOutBack(clamp01((p - 10 - 6 * j) / 14)); s.setAttribute("transform", `translate(${cx} ${620}) scale(${q.toFixed(3)})`); });
+      slots.forEach(([s, cx], j) => { const q = EASE.easeOutBack(clamp01((p - 10 - 6 * j) / 14)); s.setAttribute("transform", `translate(${cx} ${620}) scale(${q.toFixed(3)})`);
+        s.firstChild.setAttribute("stroke-dashoffset", (-1.5 * p).toFixed(1)); });  // the slot borders march: an end screen is never a frozen frame
     };
   } else {  // tv: the shot becomes a news broadcast, a bezel round the frame, a LIVE bug and a red ticker
     const frame = el("g", {}, g), m = 46;

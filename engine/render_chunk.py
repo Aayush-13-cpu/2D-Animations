@@ -11,9 +11,11 @@ import functools
 import http.server
 import json
 import os
+import re
 import resource
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -94,10 +96,6 @@ def main(argv: list[str] | None = None) -> int:
                 # the capture Playwright's page.screenshot() makes, minus its per-call setup; fast PNG encoder (lossless)
                 return base64.b64decode(cdp.send("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})["data"])
 
-            # the first capture of a fresh page could miss textures still decoding (chunk-start frames differed on a
-            # re-render): decode every image, then take one throwaway capture so the GPU surfaces are warm
-            page.evaluate("Promise.all([...document.querySelectorAll('image')].map(i => i.decode ? i.decode().catch(() => {}) : 0))")
-            shoot(frames[0])
             first = prev = None
             holds: list[int] = []  # first frame of each run of identical frames
             dups, run, hold = 0, 0, (0, 0)  # identical consecutive frames (same PNG bytes = same pixels), longest hold
@@ -118,8 +116,14 @@ def main(argv: list[str] | None = None) -> int:
                     ffmpeg.stdin.write(png)
                 if (k + 1) % 150 == 0 or k + 1 == len(frames):
                     print(f"{k + 1}/{len(frames)} frames ({(k + 1) / (time.time() - started):.1f} fps)", flush=True)
-            if shoot(frames[0]) != first:  # same frame after hundreds of others must be identical: deterministic engine
-                print(f"::warning::frame {frames[0]} rendered differently the second time (non-deterministic stage)", flush=True)
+            again = shoot(frames[0])
+            if again != first:  # same frame after hundreds of others: identical DOM, so how far apart are the pixels?
+                with tempfile.TemporaryDirectory() as tmp:
+                    (Path(tmp) / "a.png").write_bytes(first); (Path(tmp) / "b.png").write_bytes(again)
+                    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{tmp}/a.png", "-i", f"{tmp}/b.png", "-lavfi", "psnr", "-f", "null", "-"],
+                                         capture_output=True, text=True).stderr
+                psnr = (re.findall(r"average:(\S+)", log) or ["?"])[-1]  # 50+ dB: rasteriser noise nobody can see
+                print(f"::warning::frame {frames[0]} rendered differently the second time: PSNR {psnr} dB", flush=True)
             browser.close()
         if not stills:
             took = time.time() - started
