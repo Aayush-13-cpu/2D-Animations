@@ -291,13 +291,18 @@ jobs:
           ffmpeg -y -loglevel error -ss "$ss" -i voiceover.m4a -ss "$ss" -i music.wav -ss "$ss" -i sfx.wav -filter_complex \
             "[0:a]aresample=48000,asplit=2[v][key];[1:a]aresample=48000[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][2:a]amix=inputs=3:normalize=0:duration=longest[a]" \
             -map "[a]" -ac 2 -c:a pcm_s24le mix.wav
-          # two passes, not one-pass loudnorm (which lands 1.5-2 LU low on long speech with pauses): measure the mix, then
-          # apply the exact gain to -14 LUFS and a limiter that keeps true peaks under -1 dBTP
-          lufs=$(ffmpeg -hide_banner -nostats -i mix.wav -af ebur128 -f null - 2>&1 | grep -A1 'Integrated loudness' | grep -o 'I: *-\?[0-9.]*' | tr -dc '0-9.-')
-          gain=$(awk -v l="$lufs" 'BEGIN{print -14 - l}')
-          echo "mix measured ${lufs} LUFS: gain ${gain} dB"
-          ffmpeg -y -loglevel error -i concatenated.mp4 -i mix.wav -filter_complex "[1:a]volume=${gain}dB,alimiter=limit=0.84:attack=1:release=60:level=false,aresample=48000[a]" \
-            -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
+          # measured gain, not one-pass loudnorm (which lands 1.5-2 LU low on long speech with pauses): gain the mix to
+          # -14 LUFS through a limiter (true peaks under -1 dBTP), measure what came out, correct the gain, up to 3 passes
+          loud() { ffmpeg -hide_banner -nostats -i "$1" -af ebur128 -f null - 2>&1 | grep -A1 'Integrated loudness' | grep -o 'I: *-\?[0-9.]*' | tr -dc '0-9.-'; }
+          gain=$(awk -v l="$(loud mix.wav)" 'BEGIN{print -14 - l}')
+          for pass in 1 2 3; do
+            ffmpeg -y -loglevel error -i mix.wav -af "volume=${gain}dB,alimiter=limit=0.84:attack=1:release=60:level=false" -c:a pcm_s24le norm.wav
+            got=$(loud norm.wav); echo "pass ${pass}: gain ${gain} dB -> ${got} LUFS"
+            awk -v l="$got" 'BEGIN{exit !(l > -14.25 && l < -13.75)}' && break
+            gain=$(awk -v g="$gain" -v l="$got" 'BEGIN{print g + (-14 - l)}')
+          done
+          ffmpeg -y -loglevel error -i concatenated.mp4 -i norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest \
+            -movflags +faststart -tag:v avc1 final_video.mp4
 
       - name: Export check (streams, loudness, layout)
         run: |
