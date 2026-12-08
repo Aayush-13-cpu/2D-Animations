@@ -301,7 +301,7 @@ jobs:
             awk -v l="$got" 'BEGIN{exit !(l > -14.25 && l < -13.75)}' && break
             gain=$(awk -v g="$gain" -v l="$got" 'BEGIN{print g + (-14 - l)}')
           done
-          ffmpeg -y -loglevel error -i concatenated.mp4 -i norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest \
+          ffmpeg -y -loglevel error -i concatenated.mp4 -i norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -t "$dur" \
             -movflags +faststart -tag:v avc1 final_video.mp4
 
       - name: Export check (streams, loudness, layout)

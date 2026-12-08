@@ -1229,7 +1229,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         elif strong and subject is not None and last[0] != "push" and not any(w[2] is subject and w[1] > s0 for w in walks):  # no push on a walker
             kind, why = "push", f"{subject['asset']} feels {cue[3]}: move in on the line"
             a = max(s0, cue[0] - 6)
-            frames = [a, min(s1, max(a + 45, cue[0] + 75))]
+            frames = [a, s1]  # in at one speed to the cut: an eased push stopped dead and held still
         elif mob:  # the crowd acts and no one named leads the line: show the crowd doing it
             kind, why, subj = "full", "the crowd acts: frame them with the people", None
         elif (acting or cue and cue[2] is not None) and subject is not None:
@@ -1242,14 +1242,14 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
 
         if kind == "establishing":
             z, cx, cy = fit(leads, 0.3, focus)
-            c0, c1, frames = cam(z * (1 + 0.12 * mv), cx, cy), cam(z, cx, cy), [s0, min(s1, s0 + 120)]
+            c0, c1 = cam(z * (1 + 0.12 * mv), cx, cy), {**cam(z, cx, cy), "easing": "linear"}  # the reveal runs the whole shot at one speed
         elif kind == "tracking":
             f0, f1, mover, x1 = walking
             group = people + ([] if mover in people else [mover])
             start = [at(c, max(s0, f0) - 1) for c in group]
             moved = [(x1, at(c, min(s1, f1))[1], p[2]) if c is mover else p for c, p in zip(group, start)]
             z, cx, cy = fit(start + moved, 0.5)
-            c0, c1, frames = cam(z, *fit(start, 0.5)[1:]), cam(z, *fit(moved, 0.5)[1:]), [max(s0, f0), min(s1, f1)]
+            c0, c1 = cam(z, *fit(start, 0.5)[1:]), {**cam(z, *fit(moved, 0.5)[1:]), "easing": "linear"}  # whole shot: no still head or tail
         elif kind in ("close", "reaction"):  # the face does the work, the camera drifts
             z, cx, cy = close(subj)
             if kind == "reaction":
@@ -1272,7 +1272,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             z0, cx0, cy0 = fit([at(subject)], 0.62)
             z1, cx1, cy1 = close(subject)
             z1, x0 = max(z1, z0 * 1.15), at(subject)[0]  # a calmer genre stops part way in (mv of the way, in log zoom)
-            c0, c1 = cam(z0, x0, cy0), cam(z0 * (z1 / z0) ** mv, x0 + (cx1 - x0) * mv, cy0 + (cy1 - cy0) * mv)
+            c0, c1 = cam(z0, x0, cy0), {**cam(z0 * (z1 / z0) ** mv, x0 + (cx1 - x0) * mv, cy0 + (cy1 - cy0) * mv), "easing": "linear"}
         elif kind == "medium":
             sx, sy, ss = at(subj)
             partner = min((at(c) for c in people if c is not subj), key=lambda p: abs(p[0] - sx), default=None)
@@ -1290,7 +1290,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             c0, c1 = cam(z, cx - span, cy), cam(z, cx + span, cy)
             if c0 == c1:
                 kind, why, c1 = "drift-in", "no one in shot, no room to pan: ease in on the scenery", cam(z * (1 + 0.12 * mv), cx, cy)
-        if c0 == c1:  # a walk too short to follow, a fit the backdrop clamps: still never a locked frame
+        if all(c0[k] == c1[k] for k in ("x", "y", "zoom")):  # a walk too short to follow, a fit the backdrop clamps: still never a locked frame
             c0, c1, frames = *drift(c0["zoom"], c0["x"] + 960, c0["y"] + 540, (s1 - s0) / FPS, i + n, theme), None
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {})}
