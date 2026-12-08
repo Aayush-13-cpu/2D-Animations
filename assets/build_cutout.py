@@ -1686,6 +1686,35 @@ LANDS["forest"] = (  # deep woods: far tree lines in blue haze, big trunks and p
     + tufts(880, 1060, 70, 27, "#3f5a2a") + flowers(16, 900, 1060, 64, ("#fbf7ee", "#f4c542")),
 )
 
+
+LANDS["cave"] = (  # a cave: layered rock, a mouth open to the sky, firelight on the walls, stalactites and ledges
+    f'<path d="M-20 -20 L2420 -20 L2420 870 L-20 870 Z M1820 870 L1840 560 Q1900 330 2060 300 Q2240 330 2290 560 L2300 870 Z" fill="#4a4036" fill-rule="evenodd"/>'
+    + "".join(f'<path d="M0 {y} Q600 {y - 30} 1200 {y + 10} T{1800} {y}" fill="none" stroke="#5c5044" stroke-width="8"/>' for y in (200, 330, 470, 610))
+    + '<ellipse cx="900" cy="700" rx="700" ry="360" fill="#e8823a" opacity="0.16"/><ellipse cx="900" cy="760" rx="380" ry="200" fill="#ffb060" opacity="0.14"/>',
+    f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round">'
+    + "".join(f'<path d="M{x} -10 L{x + w * 0.3:.0f} {h * 0.6:.0f} L{x + w / 2:.0f} {h} L{x + w * 0.7:.0f} {h * 0.55:.0f} L{x + w} -10 Z" fill="#5e5246"/>' for x, w, h in ((40, 120, 300), (420, 90, 200), (760, 140, 340), (1240, 100, 240), (1600, 120, 300), (2280, 110, 220)))
+    + "".join(f'<path d="M{x} 870 L{x + w * 0.25:.0f} {870 - h * 0.6:.0f} L{x + w / 2:.0f} {870 - h} L{x + w * 0.75:.0f} {870 - h * 0.5:.0f} L{x + w} 870 Z" fill="#665848"/>' for x, w, h in ((200, 160, 260), (1450, 140, 200), (2100, 120, 170)))
+    + '<path d="M-20 600 L420 600 L460 640 L-20 640 Z M1560 560 L1800 560 L1780 600 L1600 600 Z" fill="#776a5a"/></g>'
+    + scatter("basket", [560], 864, 1.0) + scatter("jar", [340, 1700], 600, 0.8),
+    f'<path d="M0 850 Q1200 830 2400 850 L2400 1080 L0 1080 Z" fill="#5a4e42" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M{x} {y} q50 -14 100 0" fill="none" stroke="#463c32" stroke-width="4"/>' for x, y in ((r * 233 % 2400, 900 + r * 47 % 160) for r in range(1, 30)))
+    + pebbles(50, 880, 1070, 65, "#7a6c5a") + scatter("stones", [300, 1300, 2000], 960, 0.9),
+)
+
+_LAB_BENCH = (  # the lab's lower wall: shelves of bottles, a long bench of flasks and books, a cabinet
+    f'<g stroke="{INK}" stroke-width="4" stroke-linejoin="round">'
+    + '<path d="M680 540 L1560 540 L1560 556 L680 556 Z" fill="#8a6a44"/>'
+    + "".join(f'<path d="M{x} 540 L{x} {540 - h} L{x + 26} {540 - h} L{x + 26} 540 Z" fill="{c}"/>' for x, h, c in ((700, 60, "#c0503a"), (740, 80, "#4f7fc0"), (790, 50, "#e8c85a"), (1000, 70, "#6aa84f"), (1040, 56, "#8a77b8"), (1300, 74, "#c0503a"), (1350, 60, "#e6e0d0"), (1500, 66, "#4f7fc0")))
+    + '<path d="M640 700 L1580 700 L1580 724 L640 724 Z" fill="#6e5a46"/><path d="M670 724 L670 850 M1550 724 L1550 850 M1100 724 L1100 850" stroke-width="10"/>'
+    + "".join(f'<path d="M{x - 12} 700 L{x - 12} 650 L{x - 32} 700 Z M{x + 12} 700 L{x + 12} 650 L{x + 32} 700 Z" fill="#cfe8f6" opacity="0.9"/><path d="M{x - 30} 700 L{x - 22} 680 L{x + 22} 680 L{x + 30} 700 Z" fill="{c}"/><path d="M{x - 12} 650 L{x + 12} 650" stroke-width="4"/>'
+              for x, c in ((760, "#7dff9a"), (900, "#ff8a5a"), (1380, "#7fd8ff")))
+    + '<path d="M1020 700 L1020 690 L1160 690 L1160 700 Z M1030 690 L1030 676 L1150 676 L1150 690 Z" fill="#c9a640"/><path d="M1220 700 L1240 640 L1260 640 L1270 620" fill="none" stroke-width="6"/><circle cx="1240" cy="700" r="8" fill="#5a6470"/>'
+    + '<path d="M2240 860 L2240 560 L2380 560 L2380 860 Z" fill="#8a96a2"/><path d="M2240 660 L2380 660 M2240 760 L2380 760" stroke-width="3"/><circle cx="2360" cy="610" r="6" fill="#ffd060"/></g>'
+)
+_lab = list(LANDS["lab"])
+_lab[1] = _lab[1] + _LAB_BENCH
+LANDS["lab"] = tuple(_lab)
+
 RAGGED = ("man", "woman", "seeker", "child", "farmer", "beggar")
 
 
