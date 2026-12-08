@@ -287,9 +287,16 @@ jobs:
           dur=$(ffmpeg -hide_banner -i concatenated.mp4 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1 | awk -F: '{print $1*3600+$2*60+$3}')
           ss=$(awk -v f="${FIRST:-0}" 'BEGIN{print f/30}')  # a benchmark window starts mid-video: so must its sound
           python engine/sound.py "$VIDEO" "$(awk -v d="$dur" -v s="$ss" 'BEGIN{print d+s}')"
-          # music ducks under the voice (sidechain), effects sit on top, the whole mix is loudness-normalised for YouTube
-          ffmpeg -y -loglevel error -i concatenated.mp4 -ss "$ss" -i voiceover.m4a -ss "$ss" -i music.wav -ss "$ss" -i sfx.wav -filter_complex \
-            "[1:a]aresample=44100,asplit=2[v][key];[2:a][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][3:a]amix=inputs=3:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
+          # music ducks under the voice (sidechain), effects sit on top
+          ffmpeg -y -loglevel error -ss "$ss" -i voiceover.m4a -ss "$ss" -i music.wav -ss "$ss" -i sfx.wav -filter_complex \
+            "[0:a]aresample=48000,asplit=2[v][key];[1:a]aresample=48000[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][2:a]amix=inputs=3:normalize=0:duration=longest[a]" \
+            -map "[a]" -ac 2 -c:a pcm_s24le mix.wav
+          # two passes, not one-pass loudnorm (which lands 1.5-2 LU low on long speech with pauses): measure the mix, then
+          # apply the exact gain to -14 LUFS and a limiter that keeps true peaks under -1 dBTP
+          lufs=$(ffmpeg -hide_banner -nostats -i mix.wav -af ebur128 -f null - 2>&1 | grep -A1 'Integrated loudness' | grep -o 'I: *-\?[0-9.]*' | tr -dc '0-9.-')
+          gain=$(awk -v l="$lufs" 'BEGIN{print -14 - l}')
+          echo "mix measured ${lufs} LUFS: gain ${gain} dB"
+          ffmpeg -y -loglevel error -i concatenated.mp4 -i mix.wav -filter_complex "[1:a]volume=${gain}dB,alimiter=limit=0.84:attack=1:release=60:level=false,aresample=48000[a]" \
             -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
 
       - name: Export check (streams, loudness, layout)
@@ -320,7 +327,7 @@ jobs:
             peak=$(grep -A1 'True peak' loud.log | grep -o 'Peak: *-\?[0-9.]*' | tr -dc '0-9.-')
             echo "export: video ${v} s, audio ${a} s, loudness ${lufs} LUFS, true peak ${peak} dBFS, h264 yuv420p, faststart" | tee -a "$GITHUB_STEP_SUMMARY"
             awk -v v="$v" -v a="$a" 'BEGIN{d=v-a; if (d<0) d=-d; exit !(d < 0.12)}' || { echo "::error::audio and video lengths differ by 0.12 s or more"; exit 1; }
-            awk -v l="$lufs" -v p="$peak" 'BEGIN{exit !(l > -15.5 && l < -12.5 && p <= -0.5)}' || echo "::warning::loudness ${lufs} LUFS / true peak ${peak} outside -14 +-1.5 LUFS, <= -0.5 dBTP"
+            awk -v l="$lufs" -v p="$peak" 'BEGIN{exit !(l > -15 && l < -13 && p <= -0.5)}' || { echo "::error::loudness ${lufs} LUFS / true peak ${peak} outside -14 +-1 LUFS, <= -0.5 dBTP"; exit 1; }
           else
             echo "export: video ${v} s, silent (no voiceover), h264 yuv420p, faststart" | tee -a "$GITHUB_STEP_SUMMARY"
           fi

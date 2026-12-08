@@ -89,9 +89,11 @@ class Videos(unittest.TestCase):
                 lines = sum(len(sc["lines"]) for sc in m["scenes"])  # whoever speaks or acts is on screen, head in frame
                 unseen = qa.unseen(m)
                 self.assertLessEqual(len(unseen), 0.01 * lines, unseen[:5])
-                cam = qa.camera_stats(m)  # a restrained camera: most shots hold still, a push is the exception
-                self.assertLess(cam["moving"], 0.4, cam)
-                self.assertLess(cam["push"], 0.25, cam)
+                cam = qa.camera_stats(m)  # as the reference explainer: the camera moves in nearly every shot, in and out alike
+                self.assertGreaterEqual(cam["moving"], 0.9, cam)
+                self.assertLess(cam["push"], 0.6, cam)
+                cuts = [k["start_frame"] for sc in m["scenes"] for k in sc.get("shots") or [sc]]  # reference: a cut every 2.1 s
+                self.assertLessEqual(m["scenes"][-1]["end_frame"] / len(cuts) / adapt.FPS, 3.0)
                 late = [a for a in adapt.ACTED if a[3] - a[2] > adapt.FPS // 2]  # actions land on their verb, not long after
                 self.assertLess(len(late), 0.3 * len(adapt.ACTED), late[:5])
                 if adapt.LANDED:  # poses land on their word (anticipated), not half a second after it

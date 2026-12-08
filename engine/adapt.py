@@ -141,6 +141,15 @@ def stresses(ws: list[dict], lo: int, hi: int, gap: int, lead: int = 8) -> list[
     return sorted(out + [g for g in fill if lo <= g <= hi])
 
 
+def talk_pose(body: dict, k: int) -> dict:
+    """The k-th talking gesture: the feeling's pose, open hands, a smaller feeling with the head tilted, open hands
+    mirrored, the smaller feeling tilted the other way."""
+    small = lambda tilt: {**{j: round(v * 0.75, 1) for j, v in body.items()}, "head": tilt}
+    o = POSES["open"]
+    mirrored = {"arm_left": -o["arm_right"], "forearm_left": -o["forearm_right"], "arm_right": -o["arm_left"], "forearm_right": -o["forearm_left"]}
+    return [body, o, small(4), mirrored, small(-4)][k % 5]
+
+
 def on_verb(ws: list[dict], act: str, after: int = 0) -> int | None:
     """The frame of the first word (from `after`) that says this action happens, if the line has one."""
     rx = VERB_WORDS.get(act.partition(":")[0])
@@ -151,8 +160,13 @@ STRIKE_L, STRIKE_R = {"arm_left": 95, "forearm_left": 10, "arm_right": 20}, {"ar
 LEGS_KNEEL = {"leg_left": -40, "leg_right": 40}
 SINK = {"stand": 0, "sit": 28, "kneel": 14}  # how far the hips drop (x figure scale)
 MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "b": "A", "p": "A", "f": "G", "v": "G", "l": "H", "w": "F"}
-PACE = {"lore": (1.4, 3.0), "gospel": (1.8, 3.4), "zen": (2.2, 4.0)}  # seconds per shot: min, max (explainer pace)
+# seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
+PACE = {"lore": (1.1, 2.6), "gospel": (1.2, 2.8), "zen": (1.4, 3.2)}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
+# a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
+# 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
+DRIFT = {"lore": 1.0, "gospel": 0.9, "zen": 0.75}
+DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.007  # per second: zoom factor, pan in frame widths
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
 JOIN = {"and", "but", "then", "when", "while", "so", "until", "because", "as", "who", "which"}
 PROP_WORDS = {"lamp": r"lamps?|lanterns?", "candle": r"candles?", "scroll": r"scrolls?|parchment|letters?|books?",
@@ -863,9 +877,11 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 if after - b > 4:
                     add(speaker, b, mouth="X")
             body = EMOTION_BODY.get(feeling.get(speaker["who"])) or POSES["explain"]
-            for k, g in enumerate(stresses(ws, f0 - 6, f1 - 10, 30)):  # hands beat on the stressed words
-                if not near(speaker, g, 10):
-                    add(speaker, g, ease=10, pose=body if k % 2 == 0 else POSES["open"])
+            # hands beat on the stressed words, about every 0.6 s as a reference explainer's speaker does, through
+            # five shapes of the line's feeling so the rhythm never reads as a loop
+            for k, g in enumerate(stresses(ws, f0 - 6, f1 - 10, 18)):
+                if not near(speaker, g, 8):
+                    add(speaker, g, ease=8, pose=talk_pose(body, k))
             add(speaker, f1 + 6, ease=10, pose=rest_arms(posture(speaker["item"]["beats"], f1)))
             if ln.get("to") in byid:  # face the one spoken to
                 o = byid[ln["to"]]
@@ -1103,6 +1119,22 @@ def cam(z: float, cx: float, cy: float) -> dict:  # keep the 2400x1080 backdrop 
             "zoom": round(z, 3), "easing": "easeInOutCubic"}
 
 
+def drift(z: float, cx: float, cy: float, secs: float, k: int, theme: str) -> tuple[dict, dict]:
+    """The camera of a held shot: eases in, slides, eases out or slides back by turns (k), at the reference rate, at
+    constant speed. A slide the backdrop has no room for becomes the next kind."""
+    r = DRIFT.get(theme, 1.0) * secs
+    for m in (k % 4, (k + 1) % 4, (k + 2) % 4, (k + 3) % 4):
+        if m in (0, 2):
+            a, b = cam(z, cx, cy), cam(z * (1 + DRIFT_ZOOM * r), cx, cy)
+            c0, c1 = (a, b) if m == 0 else (b, a)
+        else:
+            d = (1 if m == 1 else -1) * DRIFT_PAN * r * FR["W"] / (2 * z)
+            c0, c1 = cam(z, cx - d, cy), cam(z, cx + d, cy)
+        if c0 != c1:
+            break
+    return c0, {**c1, "easing": "linear"}
+
+
 def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict], lines: list[dict], talk: list, cues: list,
                   new_place: bool, prev: dict | None, i: int, sf: int, ef: int, theme: str) -> tuple[list[dict], list[dict]]:
     """Cover one scene like a film editor: cut it into shots at its lines, and frame each on what that line does.
@@ -1114,7 +1146,8 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
     insert        the words name a prop in the shot: cut in on it
     push          a strong feeling (intensity 2-3): move in from medium to close on who feels it
     medium        a line acted by someone: on them (and who they face), knees up
-    full          otherwise: the people framed full-figure, held still
+    full          otherwise: the people framed full-figure
+    Held shots (close, reaction, medium, full, insert with its person) drift at the reference rate (drift()).
     pan/drift-in  no one in the shot: travel across or ease into the scenery
     Two shots in a row never have the same size on the same subject (no jump cuts)."""
     W, H = FR["W"], FR["H"]
@@ -1177,7 +1210,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         walking = max((w for w in walks if min(w[1], s1) - max(w[0], s0) >= 12 and on(w[2], s0, s1)),
                       key=lambda w: min(w[1], s1) - max(w[0], s0), default=None)  # overlapping moves: follow the longest
         frames = None
-        kind, why, subj = "full", "the people in the scene, held still", subject
+        kind, why, subj = "full", "the people in the scene", subject
         if n == 0 and new_place and (not prev or prev["shot"] != "establishing"):
             kind, why = "establishing", "new place: show where we are"
         elif walking:
@@ -1217,11 +1250,11 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             moved = [(x1, at(c, min(s1, f1))[1], p[2]) if c is mover else p for c, p in zip(group, start)]
             z, cx, cy = fit(start + moved, 0.5)
             c0, c1, frames = cam(z, *fit(start, 0.5)[1:]), cam(z, *fit(moved, 0.5)[1:]), [max(s0, f0), min(s1, f1)]
-        elif kind in ("close", "reaction"):  # held still: the face does the work
+        elif kind in ("close", "reaction"):  # the face does the work, the camera drifts
             z, cx, cy = close(subj)
             if kind == "reaction":
                 z *= 0.85
-            c0 = c1 = cam(z, cx, cy)
+            c0, c1 = drift(z, cx, cy, (s1 - s0) / FPS, i + n, theme)
         elif kind == "insert":
             x, y, s = subj.get("mark") or (subj["transform"]["x"], subj["transform"]["y"], subj["transform"]["scale"])
             pw, ph = prop_box(subj["asset"])
@@ -1231,7 +1264,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             near_by = subject if subject is not None and subject in people else None
             if near_by is not None:  # the person the line is about stays in the shot with the thing
                 z, cx, cy = fit([at(near_by), (x, y, s * max(1.0, ph / 200))], 0.62)
-                c0 = c1 = cam(z, cx, cy)
+                c0, c1 = drift(z, cx, cy, (s1 - s0) / FPS, i + n, theme)
             else:  # the thing alone: a slow look closer
                 z = max(base, min(H * 0.5 / (ph * s), W * 0.5 / (pw * s), 4.0))
                 c0, c1 = cam(z, x, y - ph * s * 0.45), cam(z * (1 + 0.08 * mv), x, y - ph * s * 0.45)
@@ -1245,10 +1278,10 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             partner = min((at(c) for c in people if c is not subj), key=lambda p: abs(p[0] - sx), default=None)
             group = [at(c) for c in doers] if len(doers) > 1 else [(sx, sy, ss)] + ([partner] if partner and abs(partner[0] - sx) < 500 else [])
             z, cx, cy = fit(group, 0.7)
-            c0 = c1 = cam(z, cx, cy)  # locked off: the acting moves, the camera does not
+            c0, c1 = drift(z, cx, cy, (s1 - s0) / FPS, i + n, theme)
         elif leads or mob:  # explainer framing: people fill the frame (waist-up when they stand close)
             z, cx, cy = fit(leads + mob, 0.66)
-            c0 = c1 = cam(z, cx, cy)
+            c0, c1 = drift(z, cx, cy, (s1 - s0) / FPS, i + n, theme)
         else:  # scenery or objects only: a slow pan across them (alternating direction), else ease in
             z, cx, cy = fit([], 0.3, focus or [960])
             z = max(z, base * 1.15)
@@ -1257,11 +1290,13 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             c0, c1 = cam(z, cx - span, cy), cam(z, cx + span, cy)
             if c0 == c1:
                 kind, why, c1 = "drift-in", "no one in shot, no room to pan: ease in on the scenery", cam(z * (1 + 0.12 * mv), cx, cy)
+        if c0 == c1:  # a walk too short to follow, a fit the backdrop clamps: still never a locked frame
+            c0, c1, frames = *drift(c0["zoom"], c0["x"] + 960, c0["y"] + 540, (s1 - s0) / FPS, i + n, theme), None
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {})}
         if frames:
             shot["camera_frames"] = frames
-        if kind in ("close", "reaction", "insert", "push"):
+        if kind in ("close", "reaction", "insert", "push", "medium"):  # the reference softens the set behind a medium too
             shot["focus"] = True  # shallow depth of field: the backdrop softens behind the subject
         shots.append(shot)
         notes.append({"shot": kind, "why": why, "subject": sub_name, "start": round(s0 / FPS, 2), "end": round(s1 / FPS, 2),

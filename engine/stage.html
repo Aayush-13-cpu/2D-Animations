@@ -79,7 +79,7 @@ const THEMES = {
   // backgrounds too), a darker rim inside every shape and white-lead light on its lit edge, an ultramarine sky with
   // gold stars, a sun of laid gold leaf, the picture held in its own gilded border where a band of light travels
   gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#C99A3E", cc: "#FFFDF6", ink: "#2A1A10", plate: "#1B2A6E", dip: "#0F1A4F", vignette: ["#0F1A4F", 0.3], shadow: 0.3,
-            grade: [], deco: "rules", style: "gilt", filter: "gilt", skies: GILT_SKIES, gilt: true, pigment: true, rays: "#e2b453" },
+            grade: [], deco: "rules", style: "gilt", filter: "gilt", skies: GILT_SKIES, gilt: true, pigment: true, rays: "#e2b453", haze: "#e8dcc0" },
   // the legends as a printed motion comic (halftone dossier grammar): cream print stock, heavy key lines with a
   // misregistered colour plate, two Ben-Day dot screens at different angles, panel borders, boxes, balloons, sound effects
   lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#000000", 0.28], shadow: 0.4,
@@ -1149,8 +1149,8 @@ function renderFrame(frameNumber, fps = 30) {
     const ink = cam.zoom > 2 ? "none" : `url(#${TH.filter})`;
     if (sc.world.getAttribute("filter") !== ink) sc.world.setAttribute("filter", ink);
   }
-  HAZE.setAttribute("fill", s.sky ? skyOf(s.sky).bottom : TH.dip);
-  HAZE.setAttribute("opacity", sh.focus ? 0.32 : 0);
+  HAZE.setAttribute("fill", TH.haze || (s.sky ? skyOf(s.sky).bottom : TH.dip));  // gilt: distance is paler pigment, never a blue veil
+  HAZE.setAttribute("opacity", sh.focus ? (sh.shot === "medium" ? 0.2 : 0.32) : 0);  // medium: a lighter softening
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   if (SUN) SUN.setAttribute("transform", LAYERS[0].g.getAttribute("transform"));
   CAM = cam; BOXBOTTOM = 0;

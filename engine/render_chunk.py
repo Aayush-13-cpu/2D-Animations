@@ -94,6 +94,10 @@ def main(argv: list[str] | None = None) -> int:
                 # the capture Playwright's page.screenshot() makes, minus its per-call setup; fast PNG encoder (lossless)
                 return base64.b64decode(cdp.send("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})["data"])
 
+            # the first capture of a fresh page could miss textures still decoding (chunk-start frames differed on a
+            # re-render): decode every image, then take one throwaway capture so the GPU surfaces are warm
+            page.evaluate("Promise.all([...document.querySelectorAll('image')].map(i => i.decode ? i.decode().catch(() => {}) : 0))")
+            shoot(frames[0])
             first = prev = None
             holds: list[int] = []  # first frame of each run of identical frames
             dups, run, hold = 0, 0, (0, 0)  # identical consecutive frames (same PNG bytes = same pixels), longest hold

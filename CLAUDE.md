@@ -148,11 +148,14 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   set the light; THEMES in stage.html give each genre its look. Characters are not copies of any show's characters.
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
-- **Directing rules (adapt.py `plan_coverage`):** each beat is cut into shots (PACE per genre); speech = close-up on
-  the speaker, object = insert, action = medium, emotion = push; camera moves only when motivated (new-place reveal,
-  follow a walk, push on a feeling, object insert, scenery pan; `MOVE` scales them per genre); medium/full/close hold
-  still, so life comes from acting and ambient motion (gospel light band + motes, zen mist on ones, lore drifting
-  clouds); no jump cuts. Eyes go to the speaker (`look` beats); a scripted action pre-empts automatic gestures.
+- **Directing rules (adapt.py `plan_coverage`), measured on the reference (Refrence_video/, 2026-12-08):** it cuts
+  every 2.1 s (28/min, 90% of shots under 3.2 s), moves the camera in 96% of shots (median zoom 1.2 %/s or pan 0.7 %
+  of width/s, in and out alike), never holds a still frame 0.5 s, and its speaker changes pose about every 0.6 s.
+  So: PACE per genre (lore ~2.1 s, gospel ~2.3, zen ~2.7 a shot); speech = close-up on the speaker, object = insert,
+  action = medium, emotion = push; motivated moves (reveal, follow a walk, push, insert, scenery pan; `MOVE` per
+  genre) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
+  talking hands beat on stressed words ~0.6 s apart through five shapes (`talk_pose`); medium and closer shots soften
+  the set behind (haze); no jump cuts. Eyes go to the speaker (`look` beats); a scripted action pre-empts gestures.
 - **Motion QA (workflow 2):** per chunk, frames identical to the one before; on the joined video, a frame-count check
   (fails on drift) and ffmpeg freezedetect (0.5 s+). `frames=start-end` renders a benchmark window. Keep both at 0.
   `reframe()` widens any shot that loses a line's speaker/actor/named prop (qa `unseen` must stay 0).
@@ -163,6 +166,6 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   hold/give/drop; acted verbs (kneel, embrace, ran, wept...) need the matching action or move; `o=` waives metaphors.
 - **Voices:** each character's Kokoro voice + speed is in its bible entry; the narrator is `am_michael` x0.95.
 - **Sound (workflow 2):** `engine/sound.py` synthesises music (mood per chapter, colour per genre) and effects (steps,
-  whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice and normalises to -14 LUFS.
+  whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice; two-pass gain to -14 LUFS + limiter (fails outside -14 +-1, peak > -0.5 dBTP).
 - **Explainer graphics:** years, big numbers and "on the news" in the narration become a year card / counter / TV
   frame automatically; `g=map:Place` on a line drops a map pin. Script DEMANDS: a named object must be in the scene.
