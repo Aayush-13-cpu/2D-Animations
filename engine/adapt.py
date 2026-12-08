@@ -914,16 +914,16 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                     for k, d in enumerate((5, -1, 4, 0)):
                         add(q, f1 + 6 + k * 6, ease=5, pose={"head": d})
             talk.append((speaker["item"], f0, f1))
-        if f1 - f0 > 100:  # sub-beats: a long line's actors keep acting through it, not only on its first word
+        if f1 - f0 > 45:  # sub-beats: a line's actors keep acting through it on its stressed words (~1 s apart, the reference's subject ~0.6 s)
             for i, w in enumerate(a for a in ln["actors"] if a in byid and byid[a] is not speaker):
                 p, done = byid[w], False
                 body = EMOTION_BODY.get(feeling.get(w)) or POSES["explain"]
-                for n, g in enumerate(stresses(ws, f0 + 40 + 9 * i, f1 - 25, 50)):  # on the stressed words
+                for n, g in enumerate(stresses(ws, f0 + 14 + 9 * i, f1 - 12, 28)):  # on the stressed words
                     if not free(p, g):
                         continue
                     o = other(p, f=g)
                     look = (-6 if o["x"] > p["x"] else 6) if o and n % 2 else 3
-                    add(p, g, ease=14, pose={**({j: round(v * 0.6, 1) for j, v in body.items()} if n % 2 == 0 else POSES["open"]), "head": look})
+                    add(p, g, ease=12, pose={**({j: round(v * (0.8 if n % 4 == 0 else 0.55), 1) for j, v in body.items()} if n % 2 == 0 else POSES["open"]), "head": look})
                     done = True
                 if done:
                     add(p, f1 + 12 + 4 * i, ease=14, pose=rest_arms(posture(p["item"]["beats"], f1)))
@@ -946,7 +946,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                      "crowd" in ln["actors"] or "crowd" in ln["action"], [byid[w]["item"] for w in ln["action"] if w in byid]))
 
     for k, p in enumerate(people):  # small life between bigger moves: head tilts, weight shifts, every third a body sub-beat
-        for n, g in enumerate(range(start_f + 20 + 11 * k, end_f - 20, 80)):
+        for n, g in enumerate(range(start_f + 20 + 11 * k, end_f - 20, 52)):
             if n % 3 == 2 and free(p, g) and free(p, g + 50):
                 emo = next((b["expression"] for b in sorted(p["item"]["beats"], key=lambda b: -b["frame"]) if b["frame"] <= g and b.get("expression")),
                            p["item"]["rig"].get("expression"))  # the feeling at that moment, not the scene's last
@@ -954,7 +954,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 add(p, g, ease=20, pose={**{j: round(v * 0.5, 1) for j, v in body.items()}, "head": 4 if n % 2 else -4})
                 add(p, g + 50, ease=20, pose=rest_arms(posture(p["item"]["beats"], g)))
             elif not near(p, g, 26):
-                add(p, g, ease=20, pose={"head": 3 if n % 2 else -3, "torso": 1.2 if n % 2 else -1.2})
+                add(p, g, ease=18, pose={"head": 4 if n % 2 else -4, "torso": 1.8 if n % 2 else -1.8})
     for k, c in enumerate(crowd):
         for n, g in enumerate(range(start_f + (k * 17) % 90, end_f - 10, 90)):
             c["beats"].append({"frame": g, "ease": 20, "pose": {"head": 4 if (n + k) % 2 else -4}})
