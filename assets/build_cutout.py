@@ -1715,6 +1715,66 @@ _lab = list(LANDS["lab"])
 _lab[1] = _lab[1] + _LAB_BENCH
 LANDS["lab"] = tuple(_lab)
 
+
+def eastern_houses(xs, y, seed, s=1.0):  # an East Asian street: plaster and timber, curved tile roofs with lifted eaves, lanterns
+    r, out = rng(seed), []
+    for x in xs:
+        w, h = (180 + 100 * r()) * s, (130 + 90 * r()) * s
+        top, e = y - h, 40 * s
+        out.append(f'<path d="M{x - w / 2:.0f} {y} L{x - w / 2:.0f} {top:.0f} L{x + w / 2:.0f} {top:.0f} L{x + w / 2:.0f} {y} Z" fill="#efe8d8"/>'
+                   f'<path d="M{x - w / 2:.0f} {y} L{x - w / 2:.0f} {y - 26 * s:.0f} L{x + w / 2:.0f} {y - 26 * s:.0f} L{x + w / 2:.0f} {y} Z" fill="#8a7a6a"/>'
+                   + "".join(f'<path d="M{px:.0f} {y - 26 * s:.0f} L{px:.0f} {top:.0f}" stroke="#5a3e2c" stroke-width="{8 * s:.0f}"/>' for px in (x - w / 2 + 5, x, x + w / 2 - 5))
+                   + f'<path d="M{x - w / 2 - e:.0f} {top + 6 * s:.0f} Q{x - w / 2:.0f} {top - 8 * s:.0f} {x - w / 2 + 16 * s:.0f} {top - 56 * s:.0f} L{x + w / 2 - 16 * s:.0f} {top - 56 * s:.0f} Q{x + w / 2:.0f} {top - 8 * s:.0f} {x + w / 2 + e:.0f} {top + 6 * s:.0f} Z" fill="#4e5560"/>'
+                   + "".join(f'<path d="M{tx:.0f} {top - 50 * s:.0f} l0 {44 * s:.0f}" stroke="#383d46" stroke-width="3"/>' for tx in [x - w / 2 + 20 * s + k * 22 * s for k in range(int((w - 40 * s) / (22 * s)) + 1)])
+                   + f'<path d="M{x - w / 2 + 10 * s:.0f} {top - 58 * s:.0f} L{x + w / 2 - 10 * s:.0f} {top - 58 * s:.0f}" stroke="{INK}" stroke-width="{10 * s:.0f}"/>'
+                   f'<path d="M{x - 20 * s:.0f} {y} L{x - 20 * s:.0f} {y - 74 * s:.0f} L{x + 20 * s:.0f} {y - 74 * s:.0f} L{x + 20 * s:.0f} {y} Z" fill="#9c3a2e"/>')
+        wx = x + (w / 4 if r() > 0.5 else -w / 4)
+        if r() > 0.5:
+            out.append(f'<circle cx="{wx:.0f}" cy="{top + h * 0.4:.0f}" r="{24 * s:.0f}" fill="#c9b894"/><path d="M{wx - 24 * s:.0f} {top + h * 0.4:.0f} L{wx + 24 * s:.0f} {top + h * 0.4:.0f} M{wx:.0f} {top + h * 0.4 - 24 * s:.0f} L{wx:.0f} {top + h * 0.4 + 24 * s:.0f}" stroke-width="3"/>')
+        else:
+            out.append(f'<path d="M{wx - 26 * s:.0f} {top + h * 0.25:.0f} l{52 * s:.0f} 0 l0 {44 * s:.0f} l-{52 * s:.0f} 0 Z" fill="#c9b894"/>'
+                       + "".join(f'<path d="M{wx - 26 * s + k * 13 * s:.0f} {top + h * 0.25:.0f} l0 {44 * s:.0f}" stroke-width="2"/>' for k in (1, 2, 3)))
+        if r() > 0.45:  # a red lantern under the eave
+            lx = x + (-w / 2 + 30 * s if r() > 0.5 else w / 2 - 30 * s)
+            out.append(f'<g class="sway" data-p="{lx:.0f} {top:.0f}"><path d="M{lx:.0f} {top:.0f} l0 {16 * s:.0f}" stroke-width="2"/><ellipse cx="{lx:.0f}" cy="{top + 36 * s:.0f}" rx="{16 * s:.0f}" ry="{20 * s:.0f}" fill="#d0402e"/>'
+                       f'<path d="M{lx - 8 * s:.0f} {top + 56 * s:.0f} L{lx + 8 * s:.0f} {top + 56 * s:.0f}" stroke="{P["gold"]}" stroke-width="4"/></g>')
+    return f'<g stroke="{INK}" stroke-width="3" stroke-linejoin="round">{"".join(out)}</g>'
+
+
+_ZEN_FAR = (ridge(560, 160, 4, 66, "#c4ccd2") + ridge(650, 100, 6, 67, "#b0bcc4")
+            + f'<g transform="translate(1900 700) scale(0.5)" opacity="0.6">{PROPS["pagoda"][1]}</g>' + "".join(f'<path d="M{x} 700 L{x - 30} 700 L{x} 620 L{x + 30} 700 Z" fill="#8a9a92"/>' for x in (300, 340, 1300)))
+
+LANDS["town_zen"] = (_ZEN_FAR + eastern_houses(range(60, 2480, 210), 720, 68, 0.5).replace(f'stroke="{INK}"', 'stroke="none"'),
+                     eastern_houses(range(100, 2480, 300), 850, 69) + pines([(560, 850, 0.8), (1820, 850, 0.9)]) + scatter("basket", [380, 1400], 850, 0.9) + scatter("jar", [1100, 2050], 850, 0.9),
+                     f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#b4aa98" stroke="{INK}" stroke-width="{BG_SW}"/>'
+                     + "".join(f'<path d="M{x + (y // 40 % 2) * 60} {y} l110 0" stroke="#968c7a" stroke-width="3"/>' for y in range(880, 1080, 40) for x in range(0, 2400, 120)) + pebbles(24, 880, 1060, 70, "#9c927e"))
+
+LANDS["city_zen"] = (_ZEN_FAR + '<path d="M900 560 Q1000 520 1020 480 L1380 480 Q1400 520 1500 560 Z M980 560 L980 690 L1420 690 L1420 560 Z" fill="#a8b0b6"/>'
+                     + eastern_houses(range(40, 2480, 170), 720, 71, 0.45).replace(f'stroke="{INK}"', 'stroke="none"'),
+                     f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round"><path d="M-20 860 L-20 620 L2420 620 L2420 860 Z" fill="#b8a890"/>'
+                     + "".join(f'<path d="M0 {y} L2400 {y}" stroke="#968a72" stroke-width="3"/>' for y in (680, 740, 800))
+                     + '<path d="M900 860 L900 560 L1500 560 L1500 860 Z" fill="#9c3a2e"/><path d="M1080 860 L1080 700 Q1200 620 1320 700 L1320 860 Z" fill="#3a2a20"/>'
+                     + '<path d="M820 570 Q900 560 920 500 L1480 500 Q1500 560 1580 570 Z" fill="#4e5560"/><path d="M930 496 L1470 496" stroke-width="10"/></g>'
+                     + eastern_houses((200, 520, 1800, 2150), 860, 72, 0.85),
+                     LANDS["town_zen"][2])
+
+LANDS["palace_zen"] = (  # an emperor's hall: gold-tiled roof, red lacquer columns, lattice screens, a gold screen behind the dais
+    _ZEN_FAR,
+    f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round"><path d="M-20 860 L-20 380 L2420 380 L2420 860 Z" fill="#e8dcc4"/>'
+    + '<path d="M-80 380 Q100 360 200 250 L2200 250 Q2300 360 2480 380 Z" fill="#d9a83a"/>' + "".join(f'<path d="M{x} 262 l0 104" stroke="#b08624" stroke-width="4"/>' for x in range(220, 2200, 40))
+    + '<path d="M180 244 L2220 244" stroke-width="14"/><path d="M-40 380 L2440 380 L2440 410 L-40 410 Z" fill="#7a2a22"/>'
+    + "".join(f'<path d="M{x0} 860 L{x0} 430 L{x1} 430 L{x1} 860 Z" fill="#c9a060"/>' + "".join(f'<path d="M{x} 430 L{x} 860" stroke="#8a6a30" stroke-width="4"/>' for x in range(x0 + 40, x1, 40))
+              + "".join(f'<path d="M{x0} {y} L{x1} {y}" stroke="#8a6a30" stroke-width="4"/>' for y in range(470, 860, 40)) for x0, x1 in ((380, 620), (1780, 2020)))
+    + '<path d="M960 800 L960 470 L1440 470 L1440 800 Z" fill="#e8c050"/>' + "".join(f'<path d="M{x} 470 L{x} 800" stroke="#b08624" stroke-width="4"/>' for x in (1080, 1200, 1320))
+    + '<path d="M1010 560 Q1060 520 1110 560 T1210 560 T1310 560 T1390 560 M1010 680 Q1060 640 1110 680 T1210 680 T1310 680 T1390 680" fill="none" stroke="#b0402e" stroke-width="6"/>'
+    + '<path d="M900 860 L920 800 L1480 800 L1500 860 Z" fill="#9c3a2e"/>'
+    + "".join(f'<path d="M{x - 30} 860 L{x - 30} 420 L{x + 30} 420 L{x + 30} 860 Z" fill="#b8382e"/><path d="M{x - 40} 420 L{x + 40} 420 L{x + 40} 440 L{x - 40} 440 Z" fill="{P["gold"]}"/>' for x in (300, 760, 1640, 2100))
+    + '</g>' + "".join(f'<g class="sway" data-p="{x} 410"><path d="M{x} 410 l0 30" stroke="{INK}" stroke-width="3"/><ellipse cx="{x}" cy="470" rx="26" ry="32" fill="#d0402e" stroke="{INK}" stroke-width="3"/><path d="M{x - 12} 504 L{x + 12} 504" stroke="{P["gold"]}" stroke-width="5"/></g>' for x in (530, 1870)),
+    f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#a89a84" stroke="{INK}" stroke-width="{BG_SW}"/>'
+    + "".join(f'<path d="M0 {y} L2400 {y}" stroke="#8a7e6a" stroke-width="3"/>' for y in range(900, 1080, 50)) + "".join(f'<path d="M{x} 850 l{(x - 1200) * 0.3:.0f} 230" stroke="#8a7e6a" stroke-width="3"/>' for x in range(0, 2400, 200))
+    + '<path d="M1000 850 L1400 850 L1520 1080 L880 1080 Z" fill="#9c3a2e" stroke="#2b2118" stroke-width="3"/><path d="M1030 850 L1370 850 L1480 1080 L920 1080 Z" fill="none" stroke="#e8c050" stroke-width="4"/>',
+)
+
 RAGGED = ("man", "woman", "seeker", "child", "farmer", "beggar")
 
 

@@ -269,7 +269,7 @@ class Scene(Strict):
     place: str  # assets/backgrounds/<place>
     sky: Literal[SKIES] = "day"  # type: ignore[valid-type]
     fx: list[Literal[FX]] = Field(default_factory=list)  # type: ignore[valid-type]
-    era: Literal["victorian", "prague"] | None = None  # period dress for the crowd
+    era: Literal["victorian", "prague", "levant"] | None = None  # period dress for the crowd; levant: Near-Eastern sets, not the genre's Eastern ones
     cast: list[CastMember] = Field(default_factory=list)
     props: list[Prop] = Field(default_factory=list)
     lines: list[Line] = Field(min_length=1)

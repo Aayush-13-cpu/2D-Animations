@@ -1600,7 +1600,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
         notes += shot_notes
         lines = must_show(beat["lines"], said, sid, chars, props, beat["props"])
         reframe(shots, shot_notes, lines, chars + props, sf, ef, theme)
-        scenes.append({"id": sid, "start_frame": sf, "end_frame": ef, "background": beat["place"], "sky": beat["sky"],
+        scenes.append({"id": sid, "start_frame": sf, "end_frame": ef, "background": setting(beat["place"], theme, beat.get("era")), "sky": beat["sky"],
                        "fx": [x for x in beat["fx"] if not (beat["place"] in INDOOR and x in ("mist", "rain", "snow"))], "transition": "dip" if bi == 0 and ci > 0 else "cut", "shot": shots[0]["shot"],
                        "camera": shots[0]["camera"], "camera_end": shots[0]["camera_end"],
                        **({"camera_frames": shots[0]["camera_frames"]} if "camera_frames" in shots[0] else {}),
@@ -1777,6 +1777,10 @@ def named_props(ws: list[dict], have: set, off: set) -> list[tuple[str, int]]:
     return out[:2]
 
 
+def setting(place: str, theme: str, era: str | None = None) -> str:  # a genre's own version of a place (zen: an Eastern palace)
+    return f"{place}_{theme}" if era != "levant" and (ASSETS / "backgrounds" / f"{place}_{theme}").is_dir() else place
+
+
 def cutaways(beat: dict, said: list[dict], shots: list[dict], notes: list[dict], chars: list, props: list, sid: str,
              sf: int, ef: int, theme: str, i: int, texts: list[dict], last: dict) -> list[dict]:
     """Explainer B-roll: a narrated line that names another place (the sea, a cave, space) or a thing the scene does
@@ -1852,7 +1856,7 @@ def cutaways(beat: dict, said: list[dict], shots: list[dict], notes: list[dict],
         if b < s1:
             nn.append({**notes[j], "start": round(b / FPS, 2)})
         shots[j:j + 1], notes[j:j + 1] = new, nn
-        out.append({"background": place, "sky": sky, "props": items})
+        out.append({"background": setting(place, theme, beat.get("era")), "sky": sky, "props": items})
         last["f"] = a
     return out
 
