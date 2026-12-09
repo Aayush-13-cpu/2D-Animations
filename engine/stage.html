@@ -258,14 +258,14 @@ async function buildCharacter(d, parent, scene) {
         shadow.setAttribute("opacity", (TH.shadow * an.o * life.pOut * k).toFixed(3));
       }
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
-      const torso = track(d.beats, b => b.pose?.torso, 0, fp) + 0.6 * Math.sin((fp / 90) * 2 * Math.PI + phase);
+      const torso = track(d.beats, b => b.pose?.torso, 0, fp) + 1.0 * Math.sin((fp / 90) * 2 * Math.PI + phase);
       const cycle = { leg_left: swing, leg_right: -swing, arm_left: -0.6 * swing, arm_right: -0.6 * swing, head: -0.12 * swing };
       for (const [j, { n, pivot }] of Object.entries(joints)) {
         if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
         const legs = j.startsWith("leg");
         let deg = track(d.beats, b => b.pose?.[j], 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
         if (j === "head") {
-          deg += 1.2 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
+          deg += 2.0 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
           n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
         } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
       }

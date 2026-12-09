@@ -147,7 +147,8 @@ def talk_pose(body: dict, k: int) -> dict:
     small = lambda tilt: {**{j: round(v * 0.75, 1) for j, v in body.items()}, "head": tilt}
     o = POSES["open"]
     mirrored = {"arm_left": -o["arm_right"], "forearm_left": -o["forearm_right"], "arm_right": -o["arm_left"], "forearm_right": -o["forearm_left"]}
-    return [body, o, small(4), mirrored, small(-4)][k % 5]
+    # the reference's speaker moves the head with every pose change, not only the hands
+    return [body, {**o, "head": -3}, small(7), {**mirrored, "head": 3}, small(-7)][k % 5]
 
 
 def on_verb(ws: list[dict], act: str, after: int = 0) -> int | None:
@@ -1325,6 +1326,13 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
                 kind, why, c1 = "drift-in", "no one in shot, no room to pan: ease in on the scenery", cam(z * (1 + 0.12 * mv), cx, cy)
         if all(c0[k] == c1[k] for k in ("x", "y", "zoom")):  # a walk too short to follow, a fit the backdrop clamps: still never a locked frame
             c0, c1, frames = *drift(c0["zoom"], c0["x"] + 960, c0["y"] + 540, (s1 - s0) / FPS, i + n, theme), None
+        pe = shots[-1]["camera_end"] if shots else None
+        if pe and kind not in ("establishing", "insert") and 1 / 1.3 < c0["zoom"] / pe["zoom"] < 1.3 \
+                and abs(c0["x"] - pe["x"]) * c0["zoom"] < 0.25 * W and abs(c0["y"] - pe["y"]) * c0["zoom"] < 0.25 * H:
+            # a cut that hardly changes the picture reads as a jump: the reference's every cut moves 1.3x+ in size or a
+            # quarter frame. Step 1.4x in, or out when already in close (reframe() widens again if someone is lost)
+            f = 1.4 if c0["zoom"] >= pe["zoom"] and c0["zoom"] * 1.4 <= 4.0 or c0["zoom"] / 1.4 < base else 1 / 1.4
+            c0, c1 = cam(c0["zoom"] * f, c0["x"] + 960, c0["y"] + 540), {**cam(c1["zoom"] * f, c1["x"] + 960, c1["y"] + 540), "easing": c1["easing"]}
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {})}
         if frames:
