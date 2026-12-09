@@ -166,7 +166,7 @@ PACE = {"lore": (1.1, 2.6), "gospel": (1.2, 2.8), "zen": (1.4, 3.2)}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
-DRIFT = {"lore": 1.0, "gospel": 0.9, "zen": 0.75}
+DRIFT = {"lore": 1.15, "gospel": 1.15, "zen": 0.9}  # raised 2026-12-09: the reference gate measured gospel camera 0.36 (bar 0.39), inside motion 36-39 (bar 40)
 DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.015  # per second: zoom factor, pan in frame widths (study.py at 640 px: the
 # reference camera slides in 74% of moments, median ~1.4 % of the width a second; its pushes slide too)
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
@@ -1329,12 +1329,16 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         if all(c0[k] == c1[k] for k in ("x", "y", "zoom")):  # a walk too short to follow, a fit the backdrop clamps: still never a locked frame
             c0, c1, frames = *drift(c0["zoom"], c0["x"] + 960, c0["y"] + 540, (s1 - s0) / FPS, i + n, theme), None
         pe = shots[-1]["camera_end"] if shots else None
-        if pe and kind not in ("establishing", "insert") and 1 / 1.3 < c0["zoom"] / pe["zoom"] < 1.3 \
-                and abs(c0["x"] - pe["x"]) * c0["zoom"] < 0.25 * W and abs(c0["y"] - pe["y"]) * c0["zoom"] < 0.25 * H:
-            # a cut that hardly changes the picture reads as a jump: the reference's every cut moves 1.3x+ in size or a
-            # quarter frame. Step 1.4x in, or out when already in close (reframe() widens again if someone is lost)
-            f = 1.4 if c0["zoom"] >= pe["zoom"] and c0["zoom"] * 1.4 <= 4.0 or c0["zoom"] / 1.4 < base else 1 / 1.4
-            c0, c1 = cam(c0["zoom"] * f, c0["x"] + 960, c0["y"] + 540), {**cam(c1["zoom"] * f, c1["x"] + 960, c1["y"] + 540), "easing": c1["easing"]}
+        if pe and kind not in ("establishing", "insert") and max(c0["zoom"], pe["zoom"]) / min(c0["zoom"], pe["zoom"]) < 1.75 \
+                and abs(c0["x"] - pe["x"]) * c0["zoom"] < 0.3 * W and abs(c0["y"] - pe["y"]) * c0["zoom"] < 0.3 * H:
+            # a cut must change the picture: ffmpeg's scene score (study.py; the reference's every cut passes 0.3) measured
+            # on our renders passes at ~1.8x in size or a third of the frame across; 1.4x steps scored 0.25-0.38.
+            # Step 1.8x from the last shot, in or out (reframe() widens again if someone is lost)
+            zin, zout = pe["zoom"] * 1.8, pe["zoom"] / 1.8
+            z = (zin if zin <= 3.6 else zout) if c0["zoom"] >= pe["zoom"] or zout < base else zout
+            if base <= z <= 3.6:
+                f = z / c0["zoom"]
+                c0, c1 = cam(c0["zoom"] * f, c0["x"] + 960, c0["y"] + 540), {**cam(c1["zoom"] * f, c1["x"] + 960, c1["y"] + 540), "easing": c1["easing"]}
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {})}
         if frames:
