@@ -1709,9 +1709,9 @@ DRESS = {"town": ["jar", "basket", "lamp", "crate"], "city": ["jar", "basket", "
          "river": ["rock", "lily", "plant"], "fen": ["plant", "rock", "lily"], "isle": ["palm", "rock", "bush"], "cave": ["rock", "stones", "torch"],
          "forest": ["bush", "plant", "rock"], "castle": ["torch", "crate", "drum"], "attic": ["crate", "chest", "lamp", "book"],
          "labyrinth": ["torch", "stones"], "zen": ["lotus", "bamboo", "cushion", "bell"], "lab": ["computer", "case", "crate"],
-         "metro": ["lamp", "crate"]}
+         "metro": ["lamp", "crate"], "downtown": ["lamp", "crate"]}
 DRESS_MODERN = {"city": ["crate", "lamp", "car", "plant"], "room": ["lamp", "table", "tv", "plant"], "town": ["crate", "lamp", "car", "plant"],
-                "hall": ["lamp", "table", "plant"], "metro": ["car", "lamp", "crate", "plant"],
+                "hall": ["lamp", "table", "plant"], "metro": ["car", "lamp", "crate", "plant"], "downtown": ["car", "lamp", "plant", "crate"],
                 "lab": ["computer", "case", "crate", "tv"]}  # lore is today: no clay jars in a superhero's city
 DRESS_ZEN = {"room": ["cushion", "lamp", "bamboo", "bowl"], "mountain": ["rock", "bamboo", "stones"], "hills": ["rock", "bamboo", "bush"]}
 DRESS_H = {"rock": 70, "stones": 45, "bush": 90, "thorns": 70, "jar": 62, "basket": 52, "lamp": 74, "crate": 72, "table": 86,
@@ -1719,7 +1719,7 @@ DRESS_H = {"rock": 70, "stones": 45, "bush": 90, "thorns": 70, "jar": 62, "baske
            "bamboo": 260, "cushion": 30, "bell": 90, "computer": 70, "case": 50, "car": 120, "tv": 80, "bowl": 30}
 HERO = {"town": "house", "city": "house", "desert": "palm", "cave": "torch", "mountain": "stones", "hills": "tree", "sea": "boat",
         "river": "bridge", "garden": "tree", "field": "stalk", "isle": "palm", "forest": "tree", "lab": "reactor", "castle": "gate",
-        "zen": "pagoda", "room": "table", "hall": "table", "palace": "throne", "fen": "lily", "metro": "lamp"}  # a cutaway's centrepiece
+        "zen": "pagoda", "room": "table", "hall": "table", "palace": "throne", "fen": "lily", "metro": "lamp", "downtown": "lamp"}  # a cutaway's centrepiece
 HERO_H = {"house": 330, "palm": 380, "tree": 360, "boat": 190, "bridge": 170, "reactor": 260, "gate": 300, "pagoda": 380, "throne": 200,
           "stalk": 160, "stones": 70, "torch": 150, "table": 100, "lily": 50, "lamp": 140}
 SLOTS = (-140, 130, 400, 1520, 1790, 2060, 700, 1220)  # the backdrop's edges first, then mid-set where no one stands
@@ -1753,7 +1753,7 @@ PLACE_WORDS = {"cave": r"\bcaves?\b|\bcaverns?\b", "mountain": r"\bmountains?\b|
                "forest": r"\bforests?\b|\bwoods\b", "lab": r"\blab\b|\blaboratory\b", "castle": r"\bcastles?\b|\bfortress\b",
                "isle": r"\bislands?\b", "metro": r"\bsubway\b|\bmetro\b",
                "cosmos": r"\b(?:into|in|from|through|outer|deep) space\b|\bgalax(?:y|ies)\b|\bplanets?\b"}
-SAME_PLACE = [{"town", "city", "metro"}, {"hills", "mountain"}, {"field", "garden"}, {"sea", "isle"}]  # close enough: no cutaway
+SAME_PLACE = [{"town", "city", "metro", "downtown"}, {"hills", "mountain"}, {"field", "garden"}, {"sea", "isle"}]  # close enough: no cutaway
 DET = {"the", "a", "an", "his", "her", "their", "its", "my", "your", "our", "this", "that", "two", "three", "old", "gold",
        "golden", "silver", "wooden", "small", "little", "great", "big", "one", "of"}
 AMBIG = {"well", "case", "ring", "key", "palm", "palms", "staff", "chest", "rock", "plant", "plants", "cross", "pot", "money",

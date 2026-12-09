@@ -1870,6 +1870,38 @@ LANDS["metro"] = (  # New York: a skyline of towers; brownstones, a diner and sh
 )
 
 
+def glass_tower(x, w, h):  # an office tower's base: a grid of blue-green glass panes, a revolving door
+    return (f'<rect x="{x}" y="{850 - h}" width="{w}" height="{h}" fill="#5f7f9a"/>'
+            + "".join(f'<rect x="{x + 14 + 56 * i}" y="{850 - h + 16 + 70 * j}" width="44" height="58" fill="{"#9fc3d8" if (i + 2 * j) % 5 else "#d9ecf2"}" stroke-width="2"/>'
+                      for i in range(int((w - 14) // 56)) for j in range(int((h - 130) // 70)))
+            + f'<rect x="{x + w / 2 - 50:.0f}" y="740" width="100" height="110" fill="#bcd8e4"/><path d="M{x + w / 2:.0f} 740 L{x + w / 2:.0f} 850" stroke-width="3"/>')
+
+
+LANDS["downtown"] = (  # downtown: glass towers, a columned bank, a newsstand and a bus stop, a cafe, a traffic light; the sidewalk
+    LANDS["metro"][0],
+    f'<g stroke="{INK}" stroke-width="4">'
+    + glass_tower(-20, 420, 480)
+    + '<path d="M420 850 L420 560 L960 560 L960 850 Z" fill="#e2dccd"/><path d="M400 560 L690 470 L980 560 Z" fill="#d4ccba"/>'
+    + '<text x="690" y="545" font-family="Oswald, sans-serif" font-size="34" fill="#5a4a3a" stroke="none" text-anchor="middle">BANK</text>'
+    + "".join(f'<rect x="{x}" y="575" width="34" height="245" fill="#f2ede2"/>' for x in range(450, 940, 96))
+    + '<rect x="400" y="820" width="580" height="14" fill="#cfc6b4"/><rect x="380" y="834" width="620" height="16" fill="#bfb6a4"/>'
+    + '<rect x="1010" y="650" width="230" height="200" fill="#2f6a4a"/><rect x="996" y="620" width="258" height="40" fill="#24553a"/>'
+    + '<text x="1125" y="651" font-family="Oswald, sans-serif" font-size="28" fill="#fff6dc" stroke="none" text-anchor="middle">NEWS</text>'
+    + "".join(f'<rect x="{1026 + 42 * i}" y="{672 + 52 * j}" width="34" height="44" fill="{("#e85d4a", "#f4c542", "#5b8fd6", "#f2f0e6")[(i + j) % 4]}" stroke-width="2"/>'
+              for i in range(5) for j in range(2))
+    + '<path d="M1290 850 L1290 640 M1490 850 L1490 640" stroke-width="6"/><rect x="1280" y="626" width="220" height="20" fill="#3a3f48"/>'
+    + '<rect x="1300" y="660" width="180" height="120" fill="#cfe4ee" opacity="0.6"/><rect x="1310" y="790" width="160" height="14" fill="#6a4a30"/>'
+    + '<rect x="1468" y="600" width="44" height="26" fill="#2a4f8a"/><text x="1490" y="620" font-family="Oswald, sans-serif" font-size="16" fill="#fff" stroke="none" text-anchor="middle">BUS</text>'
+    + storefront(1560, 340, "#8a5a2e", "#d97b2b", "CAFE")
+    + glass_tower(1930, 480, 420)
+    + '<path d="M1540 850 L1540 600" stroke-width="7"/><rect x="1524" y="560" width="32" height="76" rx="6" fill="#2b2b2b"/>'
+    + '<circle cx="1540" cy="574" r="8" fill="#e04a3a"/><circle cx="1540" cy="598" r="8" fill="#5a4a20"/><circle cx="1540" cy="622" r="8" fill="#2a5a32"/>'
+    + '<path d="M990 850 L990 822 Q1002 806 1014 822 L1014 850 Z" fill="#c0392b"/>'
+    + '</g>' + "".join(f'<g class="sway" data-p="{x} 850"><path d="M{x} 850 L{x} 730" stroke="#5a3e28" stroke-width="10"/><circle cx="{x}" cy="700" r="52" fill="#5f8f4a" stroke="{INK}" stroke-width="4"/></g>' for x in (380, 1900)),
+    LANDS["metro"][2],
+)
+
+
 def cloud_pine(x, y, s=1.0):  # a garden pine pruned into cloud pads on a leaning trunk
     pads = ((-60, -250, 90, 34), (70, -300, 100, 38), (-20, -360, 80, 30), (110, -200, 70, 26))
     return (f'<g class="sway" data-p="{x} {y}"><g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="4" stroke-linejoin="round">'
