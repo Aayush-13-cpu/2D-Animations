@@ -1150,7 +1150,14 @@ async function init() {
       ...s.props.map(d => ({ d, z: d.z ?? 0, prop: true })),
       ...s.characters.map(d => ({ d, z: d.z ?? 2, prop: false })),
     ].sort((a, b) => a.z - b.z);
-    for (const it of items) { const a = it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s); sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a; }
+    for (const it of items) {
+      const last = sc.world.lastChild;
+      const a = it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s);
+      sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a;
+      it.node = last ? last.nextSibling : sc.world.firstChild;  // its first node (a figure's shadow, else its group)
+      it.cur = it.z;
+    }
+    sc.items = items;  // draw order; a prop's `layer` [[frame, z], ...] moves it (picked up: in front of the holder)
     for (const name of s.fx || []) sc.fxs.push(FX_BUILDERS[name](el("g", {}, sc.fx)));
     sc.cuts = [];
     for (const c of s.cutaways || []) {  // each cutaway: its own world of props, shown only during its shot
@@ -1167,6 +1174,19 @@ async function init() {
   if (TH.style === "comic") { await document.fonts.load("700 36px 'Comic Neue'"); await document.fonts.load("130px 'Bangers'"); }
   await document.fonts.ready;
   for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.fx); hide(sc.overlay); }
+}
+function layer(sc, f) {  // depth at frame f from each prop's `layer` (a function of f alone: chunks render the same)
+  const moved = [];
+  for (const it of sc.items) {
+    if (!it.d.layer?.length) continue;
+    let z = it.z;
+    for (const [fr, zz] of it.d.layer) if (fr <= f) z = zz;
+    if (z !== it.cur) { it.cur = z; moved.push(it); }
+  }
+  for (const it of moved) {
+    const next = sc.items.reduce((m, o) => o !== it && o.cur > it.cur && (!m || o.cur < m.cur) ? o : m, null);  // (DOM order = cur order)
+    sc.world.insertBefore(it.node, next ? next.node : null);
+  }
 }
 function renderFrame(frameNumber, fps = 30) {
   if (!M) throw new Error("stage not ready: await window.stageReady first");
@@ -1231,6 +1251,7 @@ function renderFrame(frameNumber, fps = 30) {
     PANEL.gutter.setAttribute("d", `M0 0 H${W} V${H} H0 Z ${poly}`);
     PANEL.border.setAttribute("d", poly);
   }
+  if (view === sc) layer(sc, f);
   for (const a of view.actors) a.render(s, f, t);
   for (const fx of sc.fxs) fx((f - s.start_frame) / M.fps);
   for (const a of sc.texts) a.render(s, f, t);

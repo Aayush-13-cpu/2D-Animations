@@ -126,6 +126,99 @@ def check(m: dict) -> list[tuple[str, str, str]]:
     return out + unseen(m)
 
 
+GF = 850  # the floor (head size: adapt.HEAD_Y, adapt.HEAD_R)
+FX = {"impact", "beam", "aura", "streak", "bolt"}  # effects (beam_<colour> too): they hit faces on purpose
+def zat(it: dict, f: int) -> float:
+    """An item's draw order at frame f (stage.html: `layer` entries switch it, as a picked-up thing comes forward)."""
+    return next((z for fr, z in reversed(it.get("layer") or []) if fr <= f), it.get("z") or 0)
+
+
+def at(it: dict, f: int) -> dict:
+    """An item's transform at frame f, eased between beats as stage.html track() does (easeInOutCubic)."""
+    base = it["rig"]["transform"] if "rig" in it else it.get("transform") or {}
+    e = lambda t: 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
+    out = {}
+    for k, d in (("x", 0), ("y", 0), ("scale", 1), ("rotation", 0)):
+        frm = to = base.get(k, d)
+        t0, n = -10 ** 9, 8
+        for b in sorted(it.get("beats") or [], key=lambda b: b["frame"]):
+            if b["frame"] > f:
+                break
+            v = (b.get("transform") or {}).get(k)
+            if v is None:
+                continue
+            frm = frm + (to - frm) * e(min(1, max(0, (b["frame"] - t0) / n)))
+            to, t0, n = v, b["frame"], max(1, b.get("ease") or 8)
+        out[k] = frm + (to - frm) * e(min(1, max(0, (f - t0) / n)))
+    return out
+
+
+def props(m: dict) -> list[tuple[str, str, str]]:
+    """Where the props are, by the numbers: each rests where its `rest` says (the floor at GF, a support's top), a held
+    one is at its holder's hand, none covers a face, nothing hand-held is giant, and no story prop is sliced by the
+    frame edge. One finding per prop and kind."""
+    import adapt  # noqa: PLC0415  (adapt imports this module)
+    out, W = [], m["width"]
+    for s in m["scenes"]:
+        items = {c["id"]: c for c in s["characters"] + s["props"]}
+        people = [c for c in s["characters"] if not c["asset"].startswith("crowd")]
+        for p in s["props"]:
+            if p["asset"].partition("_")[0] in FX or not (ROOT / "assets" / "props" / f"{p['asset']}.svg").is_file():
+                continue
+            l, t, r, b = adapt.art_box(p["asset"])
+            f0, f1 = p.get("enter_frame") or s["start_frame"], min(p.get("exit_frame") or s["end_frame"], s["end_frame"])
+            found, covered = {}, {}
+            for f in range(f0 + 12, f1, 15):
+                tr, held = at(p, f), next((h for h in p.get("held") or [] if h[1] + 4 <= f < h[2]), None)  # (the lift into the hand starts 4 frames after the grip)
+                sc = tr["scale"]
+                busy = any(bt["frame"] - 1 <= f < bt["frame"] + (bt.get("ease") or 8) + 2 for bt in p.get("beats") or [] if bt.get("transform"))
+                if held and not busy and abs(tr["rotation"]) < 5:  # (tipped on purpose: pouring)
+                    ht = at(items[held[0]], f)
+                    dx, dy, _ = adapt.carry_spot({"art": p["asset"], "s": sc}, {"s": ht["scale"]}, held[3])
+                    if abs(abs(tr["x"] - ht["x"]) - abs(dx)) > 12 or abs(tr["y"] - (ht["y"] + dy)) > 12:
+                        found.setdefault("hand", f"{p['id']} is {tr['x'] - ht['x']:.0f}/{tr['y'] - ht['y']:.0f} from {held[0]}'s feet, not in the hand (frame {f})")
+                rest = next((r for fr, r in reversed(p.get("rests") or []) if fr <= f), p.get("rest"))  # dropped: where it landed
+                if not held and not busy and rest == "floor" and tr["y"] < GF - 2:
+                    found.setdefault("float", f"{p['id']} floats {GF - tr['y']:.0f} above the floor (frame {f})")
+                elif not held and not busy and rest in items:
+                    u = items[rest]
+                    ut = at(u, f)
+                    top, half = adapt.SURFACE.get(u["asset"], (-adapt.art_box(u["asset"])[1], 30))  # a stand: its top is its height
+                    if abs(tr["y"] - (ut["y"] - top * ut["scale"])) > 3 or abs(tr["x"] - ut["x"]) > half * ut["scale"] + 2:
+                        found.setdefault("float", f"{p['id']} is off its support {u['id']} by {ut['y'] - top * ut['scale'] - tr['y']:.0f} (frame {f})")
+                if p["asset"] in adapt.HANDHELD and "-dress" not in p["id"] and (b - t) * sc > adapt.HAND_MAX:
+                    found.setdefault("giant", f"{p['id']} is {(b - t) * sc:.0f} tall: a hand-held thing bigger than a person's torso")
+                box = (tr["x"] + l * sc, tr["y"] + t * sc, tr["x"] + r * sc, tr["y"] + b * sc)
+                for c in people:
+                    if (c.get("z") or 0) >= zat(p, f) or not (c.get("enter_frame") or s["start_frame"]) <= f < (c.get("exit_frame") or s["end_frame"]):
+                        covered[c["id"]] = 0
+                        continue
+                    ct = at(c, f)
+                    hx, hy, rr = ct["x"], ct["y"] - adapt.HEAD_Y * ct["scale"], 0.7 * adapt.HEAD_R * ct["scale"]
+                    if abs(ct["rotation"]) <= 20 and box[0] < hx + rr and box[2] > hx - rr and box[1] < hy + rr and box[3] > hy - rr:
+                        covered[c["id"]] = covered.get(c["id"], 0) + 1
+                        if covered[c["id"]] >= 2:  # held over a face for a second (passing in front of a mover is fine)
+                            found.setdefault("face", f"{p['id']} covers {c['id']}'s face (frame {f})")
+                    else:
+                        covered[c["id"]] = 0
+            for k, sh in enumerate(s.get("shots") or []):  # an insert shows its subject whole (sets cut by the frame are framing)
+                end = s["shots"][k + 1]["start_frame"] if k + 1 < len(s["shots"]) else s["end_frame"]
+                if sh.get("shot") != "insert" or sh.get("subject") not in (p["asset"], p["id"].partition("-p")[2].partition("-")[2]):
+                    continue
+                for f in (sh["start_frame"] + 2, (sh["start_frame"] + end) // 2, end - 2):
+                    if not f0 <= f < f1:
+                        continue
+                    cam, _ = camera_at(s, f)
+                    tr = at(p, f)
+                    x0, x1 = (W / 2 + cam["zoom"] * (tr["x"] + e * tr["scale"] - 960 - cam["x"]) for e in (l, r))
+                    y0, y1 = (m["height"] / 2 + cam["zoom"] * (tr["y"] + e * tr["scale"] - 540 - cam["y"]) for e in (t, b))
+                    seen = (min(x1, W) - max(x0, 0)) / max(1, x1 - x0) * (min(y1, m["height"]) - max(y0, 0)) / max(1, y1 - y0)
+                    if seen < 0.9:
+                        found.setdefault("edge", f"{p['id']}: the insert on it shows {max(seen, 0):.0%} of it (frame {f})")
+            out += [("WARN", s["id"], v) for v in found.values()]
+    return out
+
+
 def camera_stats(m: dict) -> dict:
     """How much the camera moves: share of shots with any move, share that push in, mean zoom change of the moving ones."""
     n = moving = push = 0

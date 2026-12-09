@@ -81,6 +81,7 @@ class Prop(BaseModel):
     text: dict[str, str] = Field(default_factory=dict)  # <text id> -> replacement string
     flip: bool = False
     z: float | None = None
+    layer: list[tuple[int, float]] = Field(default_factory=list)  # [frame, z]: draw order from that frame (picked up)
     beats: list[CharacterBeat] = Field(default_factory=list)  # transform beats (pose/expression ignored)
     idle: Literal["flicker", "sway", "bob", "graze"] | None = None
 

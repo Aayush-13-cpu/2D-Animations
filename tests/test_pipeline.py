@@ -4,6 +4,7 @@ Narration is not needed: each script is timed synthetically (about 150 words a m
 built into a manifest the way workflow 2 builds the real one.
 """
 import json
+import math
 import re
 import sys
 import unittest
@@ -53,6 +54,31 @@ class Tables(unittest.TestCase):
             self.assertRegex(themes, rf"\b{genre}:\s*\{{")
             self.assertIn(genre, adapt.PACE)
             self.assertIn(genre, manifest_schema.Manifest.model_fields["theme"].annotation.__args__)
+
+
+class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, by forward kinematics
+    def test_rig(self):
+        svg = (ROOT / "assets" / "characters" / "man.svg").read_text()
+        piv = {j: tuple(map(float, re.search(rf'id="{j}" data-pivot="([^"]+)"', svg).group(1).split()))
+               for j in ("arm_left", "forearm_left", "arm_right", "forearm_right")}
+        hand = tuple(map(float, re.search(r'id="forearm_right".*?<circle cx="([-\d.]+)" cy="([-\d.]+)"', svg).group(1, 2)))
+
+        def rot(p, deg, c):  # SVG rotate(deg cx cy): clockwise on screen (y down)
+            a, (x, y) = math.radians(deg), (p[0] - c[0], p[1] - c[1])
+            return c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a)
+
+        def at(pose, side):
+            h = hand if side == "right" else (-hand[0], hand[1])
+            h = rot(h, pose.get(f"forearm_{side}", 0), piv[f"forearm_{side}"])
+            return rot(h, pose.get(f"arm_{side}", 0), piv[f"arm_{side}"])
+        for k, v in zip(at(adapt.POSES["hold"], "right"), adapt.HOLD_HAND):
+            self.assertAlmostEqual(k, v, delta=1.5)
+        for side in ("left", "right"):
+            x, y = at(adapt.POSES["carry"], side)
+            self.assertLess(abs(x), 6)
+            self.assertAlmostEqual(y, adapt.CARRY_Y, delta=3)
+        cy, rx, ry = map(float, re.search(r'<g id="head"[^>]*><ellipse cx="0" cy="([-\d.]+)" rx="([\d.]+)" ry="([\d.]+)"', svg).group(1, 2, 3))
+        self.assertEqual((-cy, (rx + ry) / 2), (adapt.HEAD_Y, adapt.HEAD_R))
 
 
 class ReferenceGate(unittest.TestCase):  # review/gate.py: the reference passes its own bars, a still slow film fails
@@ -109,6 +135,7 @@ class Videos(unittest.TestCase):
                             self.assertIn(f'{sc["id"]}-{who}', drawn, f"{video} {sc['id']}: {who} not drawn")
                 self.assertTrue(all(n.get("shot") for n in notes))
                 lines = sum(len(sc["lines"]) for sc in m["scenes"])  # whoever speaks or acts is on screen, head in frame
+                self.assertEqual(qa.props(m), [])  # every prop rests, is held or floats where it should; none hides a face
                 unseen = qa.unseen(m)
                 self.assertLessEqual(len(unseen), 0.01 * lines, unseen[:5])
                 cam = qa.camera_stats(m)  # as the reference explainer: the camera moves in nearly every shot, in and out alike

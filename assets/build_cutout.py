@@ -878,6 +878,12 @@ PROPS.update({  # things the narration names (an explainer shows every one): sch
                                    f'<path d="M-56 -70 L-56 -200 L56 -200 L56 -70 Z" fill="{GLASS}" fill-opacity="0.35"/><path d="M-40 -186 L-20 -186 L-44 -110 Z" fill="#ffffff" opacity="0.5" stroke="none"/>'), "0 0"),
     "phone": ("-16 -52 32 54", g('<path d="M-13 0 L-13 -50 L13 -50 L13 0 Z" fill="#2c3440"/><path d="M-10 -6 L-10 -44 L10 -44 L10 -6 Z" fill="#7fb6e0"/>'), "0 0"),
     "torch": ("-18 -104 36 106", two("M0 0 L0 -64", 7, "#9a6a3c") + g('<path d="M0 -62 Q-16 -76 -6 -96 Q-2 -84 4 -100 Q16 -80 6 -62 Z" fill="#ff9a3c"/><path d="M0 -64 Q-6 -74 0 -84 Q6 -74 0 -64 Z" fill="#ffe066"/>'), "0 0"),
+    # supports: what a raised lamp or camera stands on (adapt.settle), scaled to the height it needs; top at y=-300 / -180
+    "stand": ("-30 -302 60 304", g(f'<path d="M-26 0 Q-26 -12 -8 -14 L8 -14 Q26 -12 26 0 Z" fill="{P["wood_dark"]}"/><path d="M-5 -14 L-5 -290 L5 -290 L5 -14 Z" fill="{P["wood"]}"/>'
+              f'<ellipse cx="0" cy="-110" rx="9" ry="5" fill="{P["wood_dark"]}"/><ellipse cx="0" cy="-210" rx="9" ry="5" fill="{P["wood_dark"]}"/>'
+              '<path d="M-22 -292 L22 -292 L16 -300 L-16 -300 Z" fill="#b08624"/>'), "0 0"),
+    "tripod": ("-56 -182 112 184", g('<path d="M0 -168 L-50 0 M0 -168 L50 0 M0 -168 L0 0" fill="none" stroke="#3a3a40" stroke-width="6"/>'
+               '<path d="M-20 -180 L20 -180 L20 -168 L-20 -168 Z" fill="#2c3440"/><path d="M-8 -120 L8 -120" stroke="#3a3a40" stroke-width="5"/>'), "0 0"),
 })
 
 

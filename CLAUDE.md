@@ -173,6 +173,15 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Motion QA (workflow 2):** per chunk, frames identical to the one before; on the joined video, a frame-count check
   (fails on drift) and ffmpeg freezedetect (0.5 s+). `frames=start-end` renders a benchmark window. Keep both at 0.
   `reframe()` widens any shot that loses a line's speaker/actor/named prop (qa `unseen` must stay 0).
+- **Prop placement (adapt.py `settle`/`carry_spot`, checked by qa `props`, tested at 0 findings):** props ride the 1.0x
+  layer, so a prop rests on the floor (y >= 850) or on a prop in `SURFACE` (a table's top), never on painted furniture;
+  a raised lamp/camera with nothing under it gets a `stand`/`tripod`; a cued symbol well above ground floats (`icon`).
+  A held thing sits at the hand the rig puts there (`HOLD_HAND`, `CARRY_Y`, `HEAD_Y`/`HEAD_R`: test recomputes them by
+  FK); loads, cloth and anything whose hand spot is in someone's face are held close in both arms; long tools stand in
+  the forward hand. A thing someone will pick up rests clear of other faces; people come in front of tall things they
+  stand at (a boat's mast); a prop's draw order switches at the grip (`layer`: [frame, z]); drops record `rests`. Held
+  things never take their own moves; a grabbed thing that `fly`s is thrown (arm swing, out of frame). Inserts frame
+  their subject whole, on stage, where it is during the shot.
 - **Acting rules (adapt.py `perform`):** every scripted action happens: automatic gestures in its way yield, a busy
   figure acts at the next free moment (`adapt.SKIPPED` must stay empty, tested). Figures walk forwards. Props: pick-up =
   walk to it (setting off early), bend, lift on the verb; taking from someone = they hand it over; give = hand to hand
