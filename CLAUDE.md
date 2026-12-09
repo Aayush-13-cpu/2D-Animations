@@ -37,6 +37,8 @@ One self-contained repo: every video is a hand-written, fully labelled `videos/<
 ├── review/                           # the three-AI council (local, decode-only; out/ is not committed)
 │   ├── council.py                    # stills + reference stills -> Codex (fidelity, code) and agy (visual) reviews
 │   ├── study.py                      # the reference's numbers on any video: cuts, motion inside the frame, frame use
+│   ├── target.json + gate.py         # the reference gate: the reference's study.py numbers, bars per genre (workflow 2 summary)
+│   ├── validate.py                   # Codex as checker/validator: gate + motion sheets + stills -> verdict.md (PASS or ranked changes)
 │   ├── fidelity.md                   # Codex prompt: line-by-line script edits as JSON (review/out/<id>/edits.json)
 │   ├── apply_edits.py                # applies those edits, keeping only the ones the script validator accepts
 │   └── audit.py                      # automatic gaps: places/props/interaction the words name and the picture lacks
@@ -183,7 +185,10 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   (`cutaways`: 1.1-1.8 s, the place's centrepiece + dressing or the thing popping in; line `cut` sets or waives one);
   every set is furnished (`dress`, by place and period), a foreground at 1.35x parallax frames wide shots; a change of
   sky re-establishes; speaker and addressee turn to each other; lying figures are framed where they lie.
-- **Review loop:** render (workflow 2 prints `review/study.py` numbers vs the reference in its summary), `review/council.py` (Codex + agy), Codex edits via
-  `review/fidelity.md` -> `review/apply_edits.py`, tests, render again. agy runs headless with read-only allow rules.
+- **Review loop (target: the reference):** workflow 2 grades every full render with `review/gate.py` (bars in
+  `review/target.json`; zen gets a calmer allowance). Codex is the checker and validator: `python review/validate.py
+  <render run id> <video>` -> `review/out/<id>/verdict.md` (VERDICT PASS/FAIL + ranked engine changes). Claude
+  implements them (engine first, every video gains), tests, renders, and validates again until Codex says PASS.
+  `review/council.py` (Codex fidelity + agy visual) and `review/fidelity.md` -> `review/apply_edits.py` check the script.
 - **Explainer graphics:** years, big numbers and "on the news" in the narration become a year card / counter / TV
   frame automatically; `g=map:Place` on a line drops a map pin. Script DEMANDS: a named object must be in the scene.

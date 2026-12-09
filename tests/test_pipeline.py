@@ -10,8 +10,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "engine"), str(ROOT / "schemas")]
+sys.path[:0] = [str(ROOT / "engine"), str(ROOT / "schemas"), str(ROOT / "review")]
 import adapt  # noqa: E402
+import gate  # noqa: E402
 import manifest_schema  # noqa: E402
 import qa  # noqa: E402
 import script_schema as SS  # noqa: E402
@@ -52,6 +53,15 @@ class Tables(unittest.TestCase):
             self.assertRegex(themes, rf"\b{genre}:\s*\{{")
             self.assertIn(genre, adapt.PACE)
             self.assertIn(genre, manifest_schema.Manifest.model_fields["theme"].annotation.__args__)
+
+
+class ReferenceGate(unittest.TestCase):  # review/gate.py: the reference passes its own bars, a still slow film fails
+    def test_bars(self):
+        ref = gate.TARGET["reference"]
+        for genre in gate.TARGET["genre_allowance"]:
+            self.assertTrue(gate.gate(ref, genre)["pass"], genre)
+        slow = {**ref, "cuts_per_min": 6, "inside_motion_median": 10}
+        self.assertEqual({r["metric"] for r in gate.gate(slow, "lore")["rows"] if not r["pass"]}, {"cuts_per_min", "inside_motion_median"})
 
 
 class Cutaways(unittest.TestCase):  # B-roll is cut from what the words name, never from an idiom

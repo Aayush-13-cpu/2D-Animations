@@ -355,7 +355,9 @@ jobs:
         run: |
           # reference (Refrence_video, 2026-12-08): camera moving 0.46, inside motion median 50, frame use 0.77, saturation 0.40
           python review/study.py final_video.mp4 stills --name study
-          { echo '### study.py (reference: camera_moving_share 0.46, inside_motion_median 50, frame_use 0.77)'; echo '```'; cat stills/study.json; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          genre=$(python -c "import json; print(json.load(open('videos/${VIDEO}/script.json'))['format'].split('/')[0])")
+          # the reference gate (review/target.json); then locally: python review/validate.py <this run id> <video> (Codex verdict)
+          { echo '### Reference gate (review/gate.py)'; echo '```'; python review/gate.py stills/study.json "$genre"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Prune previous final artifacts
         env:
