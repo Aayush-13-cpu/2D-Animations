@@ -969,6 +969,12 @@ async function init() {
     el("path", { d: "M48 0L96 48L48 96L0 48Z", fill: "none", stroke: "#0b1440", "stroke-width": 4, opacity: 0.38 }, dia);
     el("path", { d: "M48 8L88 48L48 88L8 48Z", fill: "none", stroke: "#e8dcc0", "stroke-width": 1.5, opacity: 0.16 }, dia);
     el("circle", { cx: 48, cy: 48, r: 4.5, fill: "#c99a3e", stroke: "#2a1a10", "stroke-width": 1.2, opacity: 0.75 }, dia);
+    // a close-up sets the figure on an ultramarine ground tooled with gold, as a miniature does its saint: the step from
+    // the pale town to it is what makes a close<->wide cut read as a cut (gate scene score; beige-on-beige cuts scored 0.26)
+    const gr = el("pattern", { id: "ground", width: 96, height: 96, patternUnits: "userSpaceOnUse" }, defs);
+    el("rect", { width: 96, height: 96, fill: "#16226e" }, gr);
+    el("path", { d: "M48 0L96 48L48 96L0 48Z", fill: "none", stroke: "#c99a3e", "stroke-width": 2.5, opacity: 0.55 }, gr);
+    el("circle", { cx: 48, cy: 48, r: 5, fill: "#e2b453", stroke: "#2a1a10", "stroke-width": 1.2 }, gr);
     const sheen = el("linearGradient", { id: "sheen", gradientUnits: "userSpaceOnUse", x1: -380, y1: 0, x2: 380, y2: 300 }, defs);
     for (const [o, a] of [[0, 0], [0.5, 0.6], [1, 0]]) el("stop", { offset: o, "stop-color": "#fff3c4", "stop-opacity": a }, sheen);
     LOOK.push(f => sheen.setAttribute("gradientTransform", `translate(${((f * 7) % (W + 1600)) - 800} 0)`));  // a band of light crosses the gold every ~16 s
@@ -1241,10 +1247,12 @@ function renderFrame(frameNumber, fps = 30) {
     const ink = cam.zoom > 2 ? "none" : `url(#${TH.filter})`;
     if (view.world.getAttribute("filter") !== ink) view.world.setAttribute("filter", ink);
   }
-  HAZE.setAttribute("fill", TH.haze || (sky ? skyOf(sky).bottom : TH.dip));  // gilt: distance is paler pigment, never a blue veil
+  const icon = TH.gilt && sh.focus && sh.shot !== "medium";  // gilt close-ups: the figure on its tooled ground (above)
+  HAZE.setAttribute("fill", icon ? "url(#ground)" : TH.haze || (sky ? skyOf(sky).bottom : TH.dip));  // gilt: distance is paler pigment, never a blue veil
+  if (icon) document.getElementById("ground").setAttribute("patternTransform", `translate(${(-cam.x * 0.6 * cam.zoom).toFixed(1)} ${(-cam.y * 0.6 * cam.zoom).toFixed(1)}) scale(${(0.6 * cam.zoom).toFixed(3)})`);  // the ground keeps parallax
   // medium: a lighter softening; wide: a little air so the figures stand out. The step between them is what makes a cut
   // read as a cut (the gate's scene score: 0.1 -> 0.2 left medium/full cuts at 0.27, under the 0.3 every reference cut passes)
-  HAZE.setAttribute("opacity", sh.focus ? (sh.shot === "medium" ? 0.34 : 0.44) : TH.mist ? 0 : 0.08);
+  HAZE.setAttribute("opacity", icon ? 0.82 : sh.focus ? (sh.shot === "medium" ? 0.34 : 0.44) : TH.mist ? 0 : 0.08);
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
   FRONT.setAttribute("display", wide ? "inline" : "none");
