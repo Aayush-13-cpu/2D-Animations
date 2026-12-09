@@ -167,7 +167,8 @@ MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera m
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
 DRIFT = {"lore": 1.0, "gospel": 0.9, "zen": 0.75}
-DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.007  # per second: zoom factor, pan in frame widths
+DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.015  # per second: zoom factor, pan in frame widths (study.py at 640 px: the
+# reference camera slides in 74% of moments, median ~1.4 % of the width a second; its pushes slide too)
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
 JOIN = {"and", "but", "then", "when", "while", "so", "until", "because", "as", "who", "which"}
 PROP_WORDS = {"lamp": r"lamps?|lanterns?", "candle": r"candles?", "scroll": r"scrolls?|parchment|letters?|books?",
@@ -915,11 +916,11 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                     for k, d in enumerate((5, -1, 4, 0)):
                         add(q, f1 + 6 + k * 6, ease=5, pose={"head": d})
             talk.append((speaker["item"], f0, f1))
-        if f1 - f0 > 45:  # sub-beats: a line's actors keep acting through it on its stressed words (~1 s apart, the reference's subject ~0.6 s)
+        if f1 - f0 > 36:  # sub-beats: a line's actors keep acting through it on its stressed words (~0.7 s apart, the reference's subject ~0.6 s)
             for i, w in enumerate(a for a in ln["actors"] if a in byid and byid[a] is not speaker):
                 p, done = byid[w], False
                 body = EMOTION_BODY.get(feeling.get(w)) or POSES["explain"]
-                for n, g in enumerate(stresses(ws, f0 + 14 + 9 * i, f1 - 12, 28)):  # on the stressed words
+                for n, g in enumerate(stresses(ws, f0 + 14 + 9 * i, f1 - 12, 20)):  # on the stressed words
                     if not free(p, g):
                         continue
                     o = other(p, f=g)
@@ -1142,11 +1143,12 @@ def drift(z: float, cx: float, cy: float, secs: float, k: int, theme: str) -> tu
     constant speed. A slide the backdrop has no room for becomes the next kind."""
     r = DRIFT.get(theme, 1.0) * secs
     for m in (k % 4, (k + 1) % 4, (k + 2) % 4, (k + 3) % 4):
-        if m in (0, 2):
-            a, b = cam(z, cx, cy), cam(z * (1 + DRIFT_ZOOM * r), cx, cy)
+        d = (1 if k % 2 else -1) * DRIFT_PAN * r * FR["W"] / (2 * z)
+        if m in (0, 2):  # a push or pull that also slides half as far
+            a, b = cam(z, cx - d / 2, cy), cam(z * (1 + DRIFT_ZOOM * r), cx + d / 2, cy)
             c0, c1 = (a, b) if m == 0 else (b, a)
         else:
-            d = (1 if m == 1 else -1) * DRIFT_PAN * r * FR["W"] / (2 * z)
+            d = abs(d) if m == 1 else -abs(d)
             c0, c1 = cam(z, cx - d, cy), cam(z, cx + d, cy)
         if c0 != c1:
             break
