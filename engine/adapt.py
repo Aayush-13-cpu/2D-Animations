@@ -1447,11 +1447,16 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             kind, why, subj = "full", "the crowd acts: frame them with the people", None
         elif (acting or cue and cue[2] is not None) and subject is not None:
             subj = subject if cue and cue[2] is not None else acting
-            kind, why = "medium", f"{subj['asset']} acts: on the action"
+            if doers:  # a scripted action: the body must be seen
+                kind, why = "medium", f"{subj['asset']} acts: on the action"
+            else:  # told about them, no action: on their face (as the reference: close-ups, and a close<->full cut reads as a cut)
+                kind, why = "close", f"the line is about {subj['asset']}: on their face"
+        # the same subject twice: change the size. A full answers with a close-up, not a medium: on the 2026-12-10 Samaritan
+        # render medium<->full cuts passed the gate's cut detector 30% of the time, close<->full 71-100% (a face fills it)
         if subj is not None and kind in ("medium", "close", "full") and last == (kind, subj["asset"]):
-            kind, why = ("full" if kind != "full" else "medium"), why + " (size changed: no jump cut)"
+            kind, why = ("full" if kind != "full" else "close" if "rig" in subj else "medium"), why + " (size changed: no jump cut)"
         if kind == "full" and len(people) == 1 and last[0] == "full" and subj is not None:
-            kind = "medium"
+            kind = "close" if "rig" in subj else "medium"
 
         if kind == "establishing":
             z, cx, cy = fit(leads, 0.3, focus)
@@ -1463,6 +1468,9 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             moved = [(x1, at(c, min(s1, f1))[1], p[2]) if c is mover else p for c, p in zip(group, start)]
             z, cx, cy = fit(start + moved, 0.5)
             c0, c1 = cam(z, *fit(start, 0.5)[1:]), {**cam(z, *fit(moved, 0.5)[1:]), "easing": "linear"}  # whole shot: no still head or tail
+            if last == ("tracking", mover["asset"]) and "rig" in mover:  # a second follow in a row: on the walker's face as they go
+                zc, _, yc = close(mover)  # (wide-to-wide follows passed the gate's cut detector 38% of the time)
+                c0, c1 = cam(zc, at(mover, max(s0, f0))[0], yc), {**cam(zc, at(mover, min(s1, f1))[0], yc), "easing": "linear"}
         elif kind in ("close", "reaction"):  # the face does the work, the camera drifts
             z, cx, cy = close(subj)
             if kind == "reaction":
