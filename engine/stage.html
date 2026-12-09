@@ -15,6 +15,7 @@
   .blend-multiply { mix-blend-mode: multiply; } .blend-soft-light { mix-blend-mode: soft-light; } .blend-saturation { mix-blend-mode: saturation; }
   .blend-overlay { mix-blend-mode: overlay; }
   .cel .bgset * { stroke-opacity: 0.3; }  /* cel: painted backgrounds carry no ink lines, only the figures do */
+  .gilt .bgset * { stroke-opacity: 0.5; } .comic .bgset * { stroke-opacity: 0.6; }  /* the set's line sits back behind the figures' (as the reference) */
   #error { position: absolute; top: 20px; left: 20px; color: #E2572B; font: 28px sans-serif; white-space: pre-wrap; }
 </style>
 </head>
@@ -1214,7 +1215,7 @@ function renderFrame(frameNumber, fps = 30) {
     if (view.world.getAttribute("filter") !== ink) view.world.setAttribute("filter", ink);
   }
   HAZE.setAttribute("fill", TH.haze || (sky ? skyOf(sky).bottom : TH.dip));  // gilt: distance is paler pigment, never a blue veil
-  HAZE.setAttribute("opacity", sh.focus ? (sh.shot === "medium" ? 0.2 : 0.32) : 0);  // medium: a lighter softening
+  HAZE.setAttribute("opacity", sh.focus ? (sh.shot === "medium" ? 0.2 : 0.32) : TH.mist ? 0 : 0.1);  // medium: a lighter softening; wide: a little air so the figures stand out
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
   FRONT.setAttribute("display", wide ? "inline" : "none");
