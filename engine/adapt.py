@@ -160,7 +160,7 @@ LEGS_KNEEL = {"leg_left": -40, "leg_right": 40}
 SINK = {"stand": 0, "sit": 28, "kneel": 14}  # how far the hips drop (x figure scale)
 MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "b": "A", "p": "A", "f": "G", "v": "G", "l": "H", "w": "F"}
 # seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
-PACE = {"lore": (1.1, 2.6), "gospel": (1.2, 2.8), "zen": (1.4, 3.2)}
+PACE = {"lore": (1.1, 2.6), "gospel": (1.0, 2.2), "zen": (1.4, 3.2)}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
