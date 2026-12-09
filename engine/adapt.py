@@ -1288,6 +1288,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
                 z *= 0.85
             c0, c1 = drift(z, cx, cy, (s1 - s0) / FPS, i + n, theme)
         elif kind == "insert":
+            s0 = min(max(s0, (subj.get("enter_frame") or 0) - 4), s0 + 18) if n else s0  # a thing that pops in on its word: cut as it appears, not to an empty frame
             x, y, s = subj.get("mark") or (subj["transform"]["x"], subj["transform"]["y"], subj["transform"]["scale"])
             pw, ph = prop_box(subj["asset"])
             twins = [(p.get("mark") or [p["transform"]["x"]])[:1] for p in props if p["asset"] == subj["asset"] and on(p, s0, s1)]  # "twelve baskets": frame them all
