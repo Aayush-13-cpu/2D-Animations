@@ -25,10 +25,10 @@ PROPS = {p.stem for p in (ROOT / "assets" / "props").glob("*.svg")}
 PLACES = {p.name for p in (ROOT / "assets" / "backgrounds").iterdir() if p.is_dir()}
 PLACE_WORDS = {"cave": r"caves?|caverns?", "mountain": r"mountains?|peaks?|summit", "hills": r"hills?|hillside",
                "city": r"city|cities|streets?", "sea": r"seas?|ocean|waves", "river": r"rivers?|stream|banks?",
-               "desert": r"desert|wilderness|plain", "town": r"towns?|village", "palace": r"palace|court",
-               "throne": r"throne ?room", "garden": r"garden|orchard", "field": r"fields?|farm", "forest": r"forest|woods",
+               "desert": r"desert|wilderness|plain", "town": r"towns?|village", "palace": r"palace|court|throne ?room",
+               "garden": r"garden|orchard", "field": r"fields?|farm", "forest": r"forest|woods",
                "room": r"room|house|home", "hall": r"hall", "lab": r"lab|laboratory", "cosmos": r"space|stars|universe|galaxy",
-               "castle": r"castle|fortress", "isle": r"island|isle", "metro": r"subway|metro|station"}
+               "isle": r"island|isle", "metro": r"subway|metro|station"}
 TOUCH = re.compile(r"^(give|hand|take|embrace|hug|help|lift|carry|hit|strike|punch|push|pull|kneel|heal|touch|lead|bless|wash|reach|grab|fight|bandage|pour)", re.I)
 TIME = re.compile(r"\b(years? later|months? later|days? later|the next (day|morning)|that night|at dawn|by evening|"
                   r"long ago|years? (before|earlier)|as a (boy|girl|child)|in (the )?(1[0-9]{3}|20[0-9]{2})|decades?|centuries)\b", re.I)

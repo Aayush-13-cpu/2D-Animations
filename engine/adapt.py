@@ -25,18 +25,13 @@ import script_schema as SS  # noqa: E402
 
 FPS, GF = 30, 850  # frame rate, world ground line
 FR = dict(W=1920, H=1080, S0=1.5, CY=-20, CS=0.8, title_y=400)  # frame, default scale, crowd, text
-SIZES = {"child": 0.62, "urchin": 0.7, "master": 1.06, "jesus": 1.06, "golem": 2.0, "jack": 1.15, "duke": 1.02,
-         "ben": 1.12, "mephisto": 1.1, "doom_god": 1.1, "king": 1.04,
-         **{d: 1.04 for d in ("doom", "doombot", "doom_ultimate", "doom_1602", "doom_iron", "doom_2099", "doom_6160")}}
+SIZES = {"child": 0.62, "master": 1.06, "jesus": 1.06, "mephisto": 1.1, "king": 1.04}
 # performance: (gesture size, tempo) per art. Holy figures and elders move less and slower, a child bigger and
 # quicker; every instance also gets a seeded +-8% so two figures of one kind never gesture identically.
-PROFILE = {"jesus": (0.85, 1.5), "master": (0.75, 1.6), "angel": (0.9, 1.3), "elder": (0.85, 1.3), "monk": (0.8, 1.4),
-           "nun": (0.85, 1.3), "widow": (0.85, 1.3), "child": (1.15, 0.75), "nasruddin": (1.15, 0.9), "dancer": (1.1, 0.8),
-           "golem": (1.2, 1.7), "rabbi": (0.85, 1.3), "jack": (1.25, 0.65), "herojack": (1.15, 0.75),
-           "mayor": (0.8, 1.4), "duke": (0.8, 1.3), "emperor": (0.8, 1.5), "urchin": (1.15, 0.75), "soldier": (1.0, 0.85),
-           "king": (0.8, 1.4), "householder": (0.95, 1.1), "pharisee": (0.85, 1.3), "beggar": (0.9, 1.2), "blind": (0.8, 1.3),
-           "mephisto": (1.1, 0.9), "ben": (1.15, 1.2), "johnny": (1.15, 0.8), "strange": (0.9, 1.1), "cynthia": (0.95, 1.1),
-           **{d: (0.85, 1.3) for d in ("doom", "doombot", "doom_ultimate", "doom_1602", "doom_god", "doom_iron", "doom_2099", "doom_6160")}}
+PROFILE = {"jesus": (0.85, 1.5), "master": (0.75, 1.6), "elder": (0.85, 1.3), "monk": (0.8, 1.4), "nun": (0.85, 1.3),
+           "widow": (0.85, 1.3), "child": (1.15, 0.75), "nasruddin": (1.15, 0.9), "dancer": (1.1, 0.8), "emperor": (0.8, 1.5),
+           "soldier": (1.0, 0.85), "king": (0.8, 1.4), "householder": (0.95, 1.1), "pharisee": (0.85, 1.3), "beggar": (0.9, 1.2),
+           "blind": (0.8, 1.3), "mephisto": (1.1, 0.9)}
 GESTURE_JOINTS = {"arm_left", "forearm_left", "arm_right", "forearm_right", "head"}
 VEHICLES = {"jet", "helicopter", "tank", "truck", "car"}  # arrive when the narration names them
 SKY_OBJECTS = {"star", "moon", "sun", "cloud", "dove", "birds", "eagle"}  # never framed by the camera
@@ -98,7 +93,6 @@ TENDER = {"love", "sad", "grief", "worried", "hope", "calm", "serene", "weary", 
 HOSTILE = {"angry", "rage", "menace", "contempt", "cunning", "pride", "determined"}  # point at the other
 CONTACT = {"give", "embrace", "hug", "reach", "punch", "strike", "point", "walk", "run", "fly", "dash", "kneel", "help", "lift", "carry"}
 STRONG = {"joy", "love", "awe", "surprise", "shocked", "fear", "sad", "grief", "despair", "angry", "rage", "shame", "menace", "hope"}
-LEAP = {"jack": 300, "herojack": 220}  # how high a leap goes (x figure scale); others hop ~30
 LEGS_STAND = {"leg_left": 0, "leg_right": 0}
 LEGS_SIT = {"leg_left": -75, "leg_right": 75}  # folded inward: reads as cross-legged in front view
 LEGS_RIDE = {"leg_left": 38, "leg_right": -38}  # astride: one leg down each flank
@@ -179,7 +173,7 @@ PROP_WORDS = {"lamp": r"lamps?|lanterns?", "candle": r"candles?", "scroll": r"sc
               "cross": r"cross", "net": r"nets?", "boat": r"boats?", "bell": r"bells?", "drum": r"drums?",
               "mirror": r"mirror", "bucket": r"bucket", "stone": r"stone|boulder", "lotus": r"lotus|flower",
               "sheep": r"sheep|lambs?|flock", "donkey": r"donkey", "manger": r"manger", "tomb": r"tomb|grave",
-              "table": r"table|desk", "mask": r"mask", "crown": r"crown", "portal": r"portal|gate",
+              "table": r"table|desk", "crown": r"crown", "portal": r"portal",
               "basket": r"baskets?", "fish": r"fish|fishes", "coin": r"coins?|denarii|denarius", "coins": r"coins?|silver|denarii",
               "purse": r"purse|money", "ring": r"ring", "robe": r"robe", "sandals": r"sandals?", "broom": r"brooms?",
               "calf": r"calf", "horse": r"horses?", "pods": r"pods", "pig": r"pigs?|swine", "jar": r"jars?",
@@ -535,7 +529,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         elif act == "weep":
             transient(p, f, EMOTION_BODY["grief"], 75)
         elif act == "jump" and standing and not near(p, f, 24):
-            up = LEAP.get(p["kind"], 30) * s
+            up = 30 * s
             add(p, f, ease=4, pose={"leg_left": 12, "leg_right": -12, **POSES["fear"]}, transform={"y": p["y"] + 6 * s})
             add(p, f + 4, ease=10, pose={"leg_left": -25, "leg_right": 25, **POSES["raise"]}, transform={"y": p["y"] - up})
             add(p, f + 22, ease=9, transform={"y": p["y"]})
@@ -1022,11 +1016,10 @@ def build_cast(beat: dict, chars: dict, t0: float, t1: float, start_f: int, end_
         x, y = c["x"], c["y"] if c.get("y") is not None else GF
         if c["who"] == "crowd":
             n, cs, cy = c.get("n") or 12, c.get("s") or FR["CS"], c["y"] if c.get("y") is not None else GF + FR["CY"]
-            prefix = {"victorian": "crowd_v", "prague": "crowd_p"}.get(beat.get("era"), "crowd_")  # period dress
             for i in range(n):
                 h = (i * 7919 + len(sid) * 31) % 97 / 97  # deterministic jitter
                 fx = x + (i - (n - 1) / 2) * 62 * cs + (h - 0.5) * 20
-                characters.append({"id": f"{sid}-crowd{j}-{i}", "asset": f"{prefix}{1 + (i + j) % 6}", "z": cy + h * 14 - 30,
+                characters.append({"id": f"{sid}-crowd{j}-{i}", "asset": f"crowd_{1 + (i + j) % 6}", "z": cy + h * 14 - 30,
                                    "rig": {"transform": {"x": fx, "y": cy + h * 14, "scale": cs * (0.85 + 0.25 * h)}},
                                    "animation": "none", "beats": []})
                 crowd.append(characters[-1])
@@ -1730,11 +1723,9 @@ def must_show(lines: list[dict], said: list[dict], sid: str, chars: list, props:
 # Back row, behind the people, clear of the cast and the story's own props; plants sway and lamps flicker.
 DRESS = {"town": ["jar", "basket", "lamp", "crate"], "city": ["jar", "basket", "lamp", "crate"], "hills": ["rock", "bush", "thorns", "stones"],
          "desert": ["rock", "thorns", "stones", "bush"], "mountain": ["rock", "stones", "bush"], "room": ["jar", "lamp", "table", "basket"],
-         "hall": ["lamp", "jar", "table"], "meadhall": ["torch", "table", "drum"], "palace": ["lamp", "jar", "drum"],
-         "throne": ["torch", "drum", "jar"], "garden": ["bush", "plant", "lily"], "field": ["stalk", "bush", "rock", "plant"],
-         "river": ["rock", "lily", "plant"], "fen": ["plant", "rock", "lily"], "isle": ["palm", "rock", "bush"], "cave": ["rock", "stones", "torch"],
-         "forest": ["bush", "plant", "rock"], "castle": ["torch", "crate", "drum"], "attic": ["crate", "chest", "lamp", "book"],
-         "labyrinth": ["torch", "stones"], "zen": ["lotus", "bamboo", "cushion", "bell"], "lab": ["computer", "case", "crate"],
+         "hall": ["lamp", "jar", "table"], "palace": ["lamp", "jar", "drum"], "garden": ["bush", "plant", "lily"],
+         "field": ["stalk", "bush", "rock", "plant"], "river": ["rock", "lily", "plant"], "cave": ["rock", "stones", "torch"],
+         "forest": ["bush", "plant", "rock"], "zen": ["lotus", "bamboo", "cushion", "bell"], "lab": ["computer", "case", "crate"],
          "metro": ["lamp", "crate"], "downtown": ["lamp", "crate"]}
 DRESS_MODERN = {"city": ["crate", "lamp", "car", "plant"], "room": ["lamp", "table", "tv", "plant"], "town": ["crate", "lamp", "car", "plant"],
                 "hall": ["lamp", "table", "plant"], "metro": ["car", "lamp", "crate", "plant"], "downtown": ["car", "lamp", "plant", "crate"],
@@ -1744,12 +1735,12 @@ DRESS_H = {"rock": 70, "stones": 45, "bush": 90, "thorns": 70, "jar": 62, "baske
            "drum": 70, "torch": 120, "plant": 95, "lily": 40, "stalk": 110, "palm": 330, "chest": 60, "book": 30, "lotus": 50,
            "bamboo": 260, "cushion": 30, "bell": 90, "computer": 70, "case": 50, "car": 120, "tv": 80, "bowl": 30}
 HERO = {"town": "house", "city": "house", "desert": "palm", "cave": "torch", "mountain": "stones", "hills": "tree", "sea": "boat",
-        "river": "bridge", "garden": "tree", "field": "stalk", "isle": "palm", "forest": "tree", "lab": "reactor", "castle": "gate",
-        "zen": "pagoda", "room": "table", "hall": "table", "palace": "throne", "fen": "lily", "metro": "lamp", "downtown": "lamp"}  # a cutaway's centrepiece
-HERO_H = {"house": 330, "palm": 380, "tree": 360, "boat": 190, "bridge": 170, "reactor": 260, "gate": 300, "pagoda": 380, "throne": 200,
-          "stalk": 160, "stones": 70, "torch": 150, "table": 100, "lily": 50, "lamp": 140}
-SLOTS = (-140, 130, 400, 1520, 1790, 2060, 700, 1220)  # the backdrop's edges first, then mid-set where no one stands
-INDOOR = {"room", "hall", "meadhall", "palace", "throne", "lab", "attic", "castle", "labyrinth", "metro", "cave", "zen"}  # no weather  # the backdrop's edges (it spans -240..2160): the people stand between
+        "river": "bridge", "garden": "tree", "field": "stalk", "isle": "palm", "forest": "tree", "lab": "reactor", "zen": "pagoda", "room": "table",
+        "hall": "table", "palace": "throne", "metro": "lamp", "downtown": "lamp"}  # a cutaway's centrepiece
+HERO_H = {"house": 330, "palm": 380, "tree": 360, "boat": 190, "bridge": 170, "reactor": 260, "pagoda": 380, "throne": 200,
+          "stalk": 160, "stones": 70, "torch": 150, "table": 100, "lamp": 140}
+SLOTS = (-140, 130, 400, 1520, 1790, 2060, 700, 1220)  # the backdrop's edges (it spans -240..2160) first, then mid-set where no one stands
+INDOOR = {"room", "hall", "palace", "lab", "cave", "zen"}  # under a roof: no weather
 
 
 def dress(beat: dict, theme: str, chars: list, props: list, sid: str) -> list[dict]:
@@ -1776,8 +1767,7 @@ PLACE_WORDS = {"cave": r"\bcaves?\b|\bcaverns?\b", "mountain": r"\bmountains?\b|
                "hills": r"\bhills?\b|\bhillsides?\b", "city": r"\bcity\b|\bcities\b|\bstreets?\b", "sea": r"\bseas?\b|\boceans?\b",
                "river": r"\brivers?\b|\briverbank\b", "desert": r"\bdeserts?\b|\bwilderness\b", "town": r"\btowns?\b|\bvillages?\b",
                "palace": r"\bpalaces?\b", "garden": r"\bgardens?\b|\borchards?\b", "field": r"\bfields?\b|\bfarms?\b",
-               "forest": r"\bforests?\b|\bwoods\b", "lab": r"\blab\b|\blaboratory\b", "castle": r"\bcastles?\b|\bfortress\b",
-               "isle": r"\bislands?\b", "metro": r"\bsubway\b|\bmetro\b",
+               "forest": r"\bforests?\b|\bwoods\b", "lab": r"\blab\b|\blaboratory\b", "isle": r"\bislands?\b", "metro": r"\bsubway\b|\bmetro\b",
                "cosmos": r"\b(?:into|in|from|through|outer|deep) space\b|\bgalax(?:y|ies)\b|\bplanets?\b"}
 SAME_PLACE = [{"town", "city", "metro", "downtown"}, {"hills", "mountain"}, {"field", "garden"}, {"sea", "isle"}]  # close enough: no cutaway
 DET = {"the", "a", "an", "his", "her", "their", "its", "my", "your", "our", "this", "that", "two", "three", "old", "gold",

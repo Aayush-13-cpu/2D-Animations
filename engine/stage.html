@@ -1046,11 +1046,11 @@ async function init() {
   // and dark like something close to the lens; wide shots only, so it never covers a face
   FRONT = el("g", { opacity: TH.style === "ink" ? 0.55 : 0.92 }, world);
   el("filter", { id: "fgsoft", x: -0.2, y: -0.2, width: 1.4, height: 1.4 }, defs).append(el("feGaussianBlur", { stdDeviation: 3 }));
-  const fgc = TH.style === "ink" ? "#2a241e" : TH.ink, INDOOR = new Set(["room", "hall", "meadhall", "palace", "throne", "lab", "attic", "castle", "labyrinth", "metro", "cave", "zen"]);
+  const fgc = TH.style === "ink" ? "#2a241e" : TH.ink, PILLARED = new Set(["room", "hall", "palace", "lab", "cave", "zen", "metro", "downtown"]);  // interiors and streets
   for (const set of sets) {
     const g = el("g", { display: "none", filter: "url(#fgsoft)" }, FRONT), r = rng(hash(set) + 7), blades = [];
     for (const [side, x0] of [[-1, -20], [1, 1940]]) {
-      if (INDOOR.has(set)) {  // a pillar at the frame edge, its capital and base
+      if (PILLARED.has(set.split("_")[0])) {  // a pillar (a lamppost on a street) at the frame edge, its capital and base
         const px = x0 - side * 60;
         el("rect", { x: px - 90, y: -40, width: 180, height: 1200, fill: fgc }, g);
         el("rect", { x: px - 120, y: 60, width: 240, height: 46, rx: 8, fill: fgc }, g);

@@ -37,14 +37,13 @@ ENTERS = {"person": ("walk", "run", "appear", "fly"), "prop": ("pop", "fade", "w
 EXITS = {"person": ("walk", "run", "vanish", "fly"), "prop": ("vanish", "walk", "run", "fly")}
 # Things the words name that must be on screen (a prop of one of these arts), or listed in the line's `offscreen`
 DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock"}, r"coins?|silver|purse|denarii|drachmas?": {"coin", "coins", "purse"},
-           r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "blue_fire"},
+           r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire"},
            r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar"}, r"boats?|ships?": {"boat", "hull"},
            r"nets?": {"net"}, r"crowns?": {"crown"}, r"scrolls?|letters?|deeds?": {"scroll"}, r"pigs?|swine|pods": {"pig", "pods"},
            r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf"}, r"tables?|feast": {"table"}, r"bells?": {"bell"},
            r"drums?": {"drum"}, r"mirrors?": {"mirror"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"fish": {"fish"},
            r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup"},
-           r"lotus": {"lotus"}, r"cage": {"cage"}, r"masks?": {"mask"}, r"shields?": {"shield", "mirror"}, r"hammer": {"hammer"},
-           r"gauntlet|infinity stones?": {"gauntlet"}, r"swords?": {"sword"}, r"bowls?": {"bowl"}, r"knife|knives": {"knife", "sword"},
+           r"lotus": {"lotus"}, r"swords?": {"sword"}, r"bowls?": {"bowl"}, r"knife|knives": {"knife", "sword"},
            r"beds?": {"bed", "mat"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car"}, r"trucks?": {"truck"},
            r"jets?|fighter planes?": {"jet"}, r"helicopters?": {"helicopter"}, r"tanks?": {"tank"}, r"television|tv": {"tv"},
            r"computers?": {"computer"}, r"cameras?": {"camera"}, r"phones?": {"phone"}, r"torch(es)?": {"torch", "lamp"},
@@ -269,7 +268,7 @@ class Scene(Strict):
     place: str  # assets/backgrounds/<place>
     sky: Literal[SKIES] = "day"  # type: ignore[valid-type]
     fx: list[Literal[FX]] = Field(default_factory=list)  # type: ignore[valid-type]
-    era: Literal["victorian", "prague", "levant"] | None = None  # period dress for the crowd; levant: Near-Eastern sets, not the genre's Eastern ones
+    era: Literal["levant"] | None = None  # levant: the Near-Eastern sets (palace, hall, room), not the genre's own Eastern ones
     cast: list[CastMember] = Field(default_factory=list)
     props: list[Prop] = Field(default_factory=list)
     lines: list[Line] = Field(min_length=1)
