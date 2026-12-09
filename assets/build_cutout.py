@@ -1869,6 +1869,24 @@ LANDS["metro"] = (  # New York: a skyline of towers; brownstones, a diner and sh
     LANDS["metro"][2],
 )
 
+
+def cloud_pine(x, y, s=1.0):  # a garden pine pruned into cloud pads on a leaning trunk
+    pads = ((-60, -250, 90, 34), (70, -300, 100, 38), (-20, -360, 80, 30), (110, -200, 70, 26))
+    return (f'<g class="sway" data-p="{x} {y}"><g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="4" stroke-linejoin="round">'
+            '<path d="M-14 0 Q-30 -120 10 -200 Q40 -260 0 -340 L14 -340 Q56 -260 26 -196 Q-6 -120 14 0 Z" fill="#6e5a44"/>'
+            '<path d="M8 -220 Q60 -230 90 -200 M0 -280 Q-40 -260 -60 -250" fill="none" stroke="#6e5a44" stroke-width="12"/>'
+            + "".join(f'<ellipse cx="{px}" cy="{py}" rx="{rx}" ry="{ry}" fill="#4f6e4a"/><path d="M{px - rx * 0.7:.0f} {py - 4} Q{px} {py - ry * 0.7:.0f} {px + rx * 0.7:.0f} {py - 4}" fill="none" stroke="#6f8e66" stroke-width="5"/>' for px, py, rx, ry in pads)
+            + '</g></g>')
+
+
+_ZEN_GARDEN = (cloud_pine(1020, 770, 1.0) + stone_lantern(1420, 770, 1.3)
+               + "".join(f'<ellipse cx="{x}" cy="760" rx="{r}" ry="{r * 0.6:.0f}" fill="#5e7a56" stroke="{INK}" stroke-width="3"/>' for x, r in ((880, 46), (1240, 38), (1540, 50)))
+               + '<path d="M800 770 L1600 770" stroke="#b8ae9a" stroke-width="14"/>')
+_z = list(LANDS["zen"])
+assert '<path d="M798 760 L1602 760' in _z[1]
+_z[1] = _z[1].replace('<path d="M798 760 L1602 760', _ZEN_GARDEN + '<path d="M798 760 L1602 760', 1)
+LANDS["zen"] = tuple(_z)
+
 RAGGED = ("man", "woman", "seeker", "child", "farmer", "beggar")
 
 
