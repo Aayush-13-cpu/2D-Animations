@@ -50,8 +50,8 @@ def cuts(mp4: str) -> list[float]:
 
 
 def study(mp4: str, out: Path, name: str) -> dict:
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
-                               capture_output=True, text=True).stdout)
+    h, m_, sec = re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run(["ffmpeg", "-hide_banner", "-i", mp4], capture_output=True, text=True).stderr).groups()
+    dur = int(h) * 3600 + int(m_) * 60 + float(sec)  # ffmpeg, not ffprobe: the runners' PyPI ffmpeg has no ffprobe
     g = frames(mp4, "gray")
     c = cuts(mp4)
     shots = np.diff([0, *c, dur])
