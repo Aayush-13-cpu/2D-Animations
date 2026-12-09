@@ -816,6 +816,7 @@ function buildSky(name, parent) {
   const grad = el("linearGradient", { id: `sky_${name}`, x1: 0, y1: 0, x2: 0, y2: 1 }, el("defs", {}, g));
   el("stop", { offset: 0, "stop-color": sk.top }, grad); el("stop", { offset: 1, "stop-color": sk.bottom }, grad);
   el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: `url(#sky_${name})` }, g);
+  if (TH.gilt) el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: "url(#diaper)" }, g);
   if (TH.gilt) {  // gold stars on the blue ground; the sun or moon a disc of laid leaf in an ink ring with a row of white-lead pearls
     const r = rng(7);
     const stars = { night: 46, dusk: 14, dawn: 14 }[name] || 0;  // the time of day must read at a glance
@@ -962,6 +963,12 @@ async function init() {
   }
   if (TH.gilt) {
     el("image", { href: leafUrl(), width: 256, height: 256 }, el("pattern", { id: "leaf", width: 256, height: 256, patternUnits: "userSpaceOnUse" }, defs));
+    // a diapered ground, as illuminators patterned their skies: a lattice of lozenges with a gold dot in each. It also
+    // gives the sky detail that scales with the camera, so a cut changes it (a flat gradient looks the same at any zoom)
+    const dia = el("pattern", { id: "diaper", width: 96, height: 96, patternUnits: "userSpaceOnUse" }, defs);
+    el("path", { d: "M48 0L96 48L48 96L0 48Z", fill: "none", stroke: "#0b1440", "stroke-width": 4, opacity: 0.38 }, dia);
+    el("path", { d: "M48 8L88 48L48 88L8 48Z", fill: "none", stroke: "#e8dcc0", "stroke-width": 1.5, opacity: 0.16 }, dia);
+    el("circle", { cx: 48, cy: 48, r: 4.5, fill: "#c99a3e", stroke: "#2a1a10", "stroke-width": 1.2, opacity: 0.75 }, dia);
     const sheen = el("linearGradient", { id: "sheen", gradientUnits: "userSpaceOnUse", x1: -380, y1: 0, x2: 380, y2: 300 }, defs);
     for (const [o, a] of [[0, 0], [0.5, 0.6], [1, 0]]) el("stop", { offset: o, "stop-color": "#fff3c4", "stop-opacity": a }, sheen);
     LOOK.push(f => sheen.setAttribute("gradientTransform", `translate(${((f * 7) % (W + 1600)) - 800} 0)`));  // a band of light crosses the gold every ~16 s
