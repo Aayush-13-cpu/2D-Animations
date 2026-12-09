@@ -165,7 +165,8 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Directing rules (adapt.py `plan_coverage`), measured on the reference (Refrence_video/, 2026-12-08):** it cuts
   every 2.1 s (28/min, 90% of shots under 3.2 s), moves the camera in 96% of shots (median zoom 1.2 %/s or pan 0.7 %
   of width/s, in and out alike), never holds a still frame 0.5 s, and its speaker changes pose about every 0.6 s.
-  So: PACE per genre (lore ~2.1 s, gospel ~2.3, zen ~2.7 a shot); speech = close-up on the speaker, object = insert,
+  So: PACE per genre (lore ~2.1 s, gospel ~1.9, zen ~2.7 a shot; gospel close-ups sit on a tooled ultramarine ground
+  and its shots alternate tight/loose, so its pale-town cuts register on the gate); speech = close-up on the speaker, object = insert,
   action = medium, emotion = push; motivated moves (reveal, follow a walk, push, insert, scenery pan; `MOVE` per
   genre) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
   talking hands beat on stressed words ~0.6 s apart through five shapes (`talk_pose`); medium and closer shots soften
