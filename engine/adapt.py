@@ -1459,10 +1459,11 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             kind = "close" if "rig" in subj else "medium"
         if last[0] == "push" and kind in ("close", "reaction"):  # a push ends on the face: the next shot opens wide
             kind, why = "full", why + " (after a push: wide)"
-        elif kind in ("full", "medium") and last[0] in ("full", "medium") and subj is not None and "rig" in subj \
-                and not (kind == "medium" and doers):  # two loose shots in a row look alike (a cut the eye barely
-            kind, why = "close", why + " (after a wide: on the face)"  # registers, 0.24-0.28 on the gate's detector)
+        elif theme == "gospel" and kind in ("full", "medium") and last[0] in ("full", "medium") and subj is not None \
+                and "rig" in subj and not (kind == "medium" and doers):  # two loose shots look alike in the pale town (0.24-0.28
+            kind, why = "close", why + " (after a wide: on the face)"  # on the gate's detector); zen's ink reads best wide (2026-12-10)
 
+        face = False  # a follow on the walker's face (softened behind like a close-up)
         if kind == "establishing":
             z, cx, cy = fit(leads, 0.3, focus)
             c0, c1 = cam(z * (1 + 0.12 * mv), cx, cy), {**cam(z, cx, cy), "easing": "linear"}  # the reveal runs the whole shot at one speed
@@ -1473,8 +1474,8 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             moved = [(x1, at(c, min(s1, f1))[1], p[2]) if c is mover else p for c, p in zip(group, start)]
             z, cx, cy = fit(start + moved, 0.5)
             c0, c1 = cam(z, *fit(start, 0.5)[1:]), {**cam(z, *fit(moved, 0.5)[1:]), "easing": "linear"}  # whole shot: no still head or tail
-            if last[0] == "tracking" and "rig" in mover:  # a second follow in a row: on the walker's face as they go
-                zc, _, yc = close(mover)  # (wide-to-wide follows passed the gate's cut detector 38% of the time)
+            if last[0] == "tracking" and not (shots[-1] if shots else prev).get("focus") and "rig" in mover:  # a second follow in a row: on the walker's
+                face, (zc, _, yc) = True, close(mover)  # face as they go  # (wide-to-wide follows passed the gate's cut detector 38% of the time)
                 c0, c1 = cam(zc, at(mover, max(s0, f0))[0], yc), {**cam(zc, at(mover, min(s1, f1))[0], yc), "easing": "linear"}
         elif kind in ("close", "reaction"):  # the face does the work, the camera drifts
             z, cx, cy = close(subj)
@@ -1539,7 +1540,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {})}
         if frames:
             shot["camera_frames"] = frames
-        if kind in ("close", "reaction", "insert", "push", "medium"):  # the reference softens the set behind a medium too
+        if face or kind in ("close", "reaction", "insert", "push", "medium"):  # the reference softens the set behind a medium too
             shot["focus"] = True  # shallow depth of field: the backdrop softens behind the subject
         shots.append(shot)
         notes.append({"shot": kind, "why": why, "subject": sub_name, "start": round(s0 / FPS, 2), "end": round(s1 / FPS, 2),
