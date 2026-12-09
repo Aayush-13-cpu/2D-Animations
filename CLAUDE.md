@@ -182,7 +182,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   (`cutaways`: 1.1-1.8 s, the place's centrepiece + dressing or the thing popping in; line `cut` sets or waives one);
   every set is furnished (`dress`, by place and period), a foreground at 1.35x parallax frames wide shots; a change of
   sky re-establishes; speaker and addressee turn to each other; lying figures are framed where they lie.
-- **Review loop:** render, `review/study.py` vs the reference, `review/council.py` (Codex + agy), Codex edits via
+- **Review loop:** render (workflow 2 prints `review/study.py` numbers vs the reference in its summary), `review/council.py` (Codex + agy), Codex edits via
   `review/fidelity.md` -> `review/apply_edits.py`, tests, render again. agy runs headless with read-only allow rules.
 - **Explainer graphics:** years, big numbers and "on the news" in the narration become a year card / counter / TV
   frame automatically; `g=map:Place` on a line drops a map pin. Script DEMANDS: a named object must be in the scene.
