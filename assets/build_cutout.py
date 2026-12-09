@@ -1839,6 +1839,36 @@ LANDS["room_zen"] = (  # a tatami room: sliding paper walls, an alcove with a ha
     + "".join(f'<path d="M0 {y} L2400 {y}" stroke="#b8ae80" stroke-width="2"/>' for y in range(870, 1080, 14)),
 )
 
+
+def brownstone(x, w, h, c):  # a city walk-up: rows of lit and dark windows, a cornice, stoop steps
+    return (f'<rect x="{x}" y="{850 - h}" width="{w}" height="{h}" fill="{c}"/><rect x="{x - 8}" y="{850 - h - 18}" width="{w + 16}" height="22" fill="#5a3a2e"/>'
+            + "".join(f'<rect x="{x + 26 + 84 * i}" y="{850 - h + 36 + 86 * j}" width="46" height="58" fill="{"#f4c95d" if (i * 3 + j + x // 7) % 3 else "#2a3040"}" stroke-width="3"/>'
+                      for i in range(int((w - 30) // 84)) for j in range(int((h - 150) // 86)))
+            + f'<path d="M{x + w / 2 - 40:.0f} 850 L{x + w / 2 - 30:.0f} 790 L{x + w / 2 + 30:.0f} 790 L{x + w / 2 + 40:.0f} 850 Z" fill="#8a7a6a"/><rect x="{x + w / 2 - 22:.0f}" y="730" width="44" height="60" fill="#3a2a22"/>')
+
+
+def storefront(x, w, sign, awning, text):  # a shop: sign band, big lit window, a striped awning
+    return (f'<rect x="{x}" y="560" width="{w}" height="290" fill="#c9bfae"/><rect x="{x}" y="600" width="{w}" height="56" fill="{sign}"/>'
+            f'<text x="{x + w / 2:.0f}" y="640" font-family="Oswald, sans-serif" font-size="34" fill="#fff6dc" stroke="none" text-anchor="middle">{text}</text>'
+            f'<rect x="{x + 24}" y="700" width="{w - 120}" height="120" fill="#f6dc9a"/><rect x="{x + w - 80}" y="700" width="56" height="150" fill="#3a2a22"/>'
+            f'<path d="M{x - 10} 668 L{x + w + 10} 668 L{x + w + 30} 700 L{x - 30} 700 Z" fill="{awning}"/>'
+            + "".join(f'<path d="M{x + k} 668 L{x + k * 1.04:.0f} 700" stroke="#f4f0e6" stroke-width="14"/>' for k in range(30, w, 60))
+            + f'<rect x="{x}" y="500" width="{w}" height="60" fill="#a89a86"/>' + "".join(f'<rect x="{x + 30 + 90 * i}" y="512" width="46" height="40" fill="#2a3040" stroke-width="3"/>' for i in range(int((w - 30) // 90))))
+
+
+LANDS["metro"] = (  # New York: a skyline of towers; brownstones, a diner and shops, the university portico off to one side; the sidewalk
+    LANDS["metro"][0],
+    f'<g stroke="{INK}" stroke-width="4">'
+    + brownstone(-20, 300, 420, "#8a4a3a") + brownstone(300, 260, 360, "#7a4436")
+    + storefront(590, 420, "#c0392b", "#c0392b", "DINER") + storefront(1030, 300, "#2f6a4a", "#2f6a4a", "BOOKS") + storefront(1350, 300, "#2a4f8a", "#2a4f8a", "DELI")
+    + '<path d="M1700 850 L1700 560 L2420 560 L2420 850 Z" fill="#d8d0c0"/><path d="M1670 560 L2060 440 L2440 560 Z" fill="#c8c0b0"/>'
+    + "".join(f'<rect x="{x}" y="580" width="36" height="270" fill="#ece6d8"/>' for x in range(1740, 2420, 100))
+    + '<path d="M1660 850 L1660 620" stroke-width="8"/><path d="M1636 620 L1684 620 L1676 590 L1644 590 Z" fill="#f4e6a0"/>'
+    + '<path d="M560 850 L560 820 Q575 800 590 820 L590 850 Z" fill="#c0392b"/><rect x="1300" y="790" width="40" height="60" rx="6" fill="#2a4f8a"/>'
+    + '</g>' + "".join(f'<g class="sway" data-p="{x} 850"><path d="M{x} 850 L{x} 720" stroke="#5a3e28" stroke-width="10"/><circle cx="{x}" cy="690" r="54" fill="#5f8f4a" stroke="{INK}" stroke-width="4"/></g>' for x in (240, 1560)),
+    LANDS["metro"][2],
+)
+
 RAGGED = ("man", "woman", "seeker", "child", "farmer", "beggar")
 
 
