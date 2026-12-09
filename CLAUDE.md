@@ -176,7 +176,9 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Acting rules (adapt.py `perform`):** every scripted action happens: automatic gestures in its way yield, a busy
   figure acts at the next free moment (`adapt.SKIPPED` must stay empty, tested). Figures walk forwards. Props: pick-up =
   walk to it (setting off early), bend, lift on the verb; taking from someone = they hand it over; give = hand to hand
-  through the middle; drop = falls and bounces. Validator (script_schema): words that handle a named prop need a
+  through the middle; drop = falls and bounces. People on stage together deal with each other: on a narrated line the
+  first actor turns to the one addressed (else the nearest) and reaches/points/opens a hand by feeling, the other looks
+  back and nods (`TENDER`/`HOSTILE`, once a line, never over a scripted action). Validator (script_schema): words that handle a named prop need a
   hold/give/drop; acted verbs (kneel, embrace, ran, wept...) need the matching action or move; `o=` waives metaphors.
 - **Voices:** each character's Kokoro voice + speed is in its bible entry; the narrator is `am_michael` x0.95.
 - **Sound (workflow 2):** `engine/sound.py` synthesises music (mood per chapter, colour per genre) and effects (steps,

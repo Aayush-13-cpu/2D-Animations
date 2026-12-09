@@ -94,6 +94,9 @@ EMOTION_BODY = {
     "determined": {"arm_left": 8, "forearm_left": 6, "arm_right": -8, "forearm_right": -6, "head": -3},
     "menace": {"arm_left": 30, "forearm_left": 30, "arm_right": -30, "forearm_right": -30, "head": 6},
 }
+TENDER = {"love", "sad", "grief", "worried", "hope", "calm", "serene", "weary", "shame", "despair", "fear"}  # reach out to the other
+HOSTILE = {"angry", "rage", "menace", "contempt", "cunning", "pride", "determined"}  # point at the other
+CONTACT = {"give", "embrace", "hug", "reach", "punch", "strike", "point", "walk", "run", "fly", "dash", "kneel", "help", "lift", "carry"}
 STRONG = {"joy", "love", "awe", "surprise", "shocked", "fear", "sad", "grief", "despair", "angry", "rage", "shame", "menace", "hope"}
 LEAP = {"jack": 300, "herojack": 220}  # how high a leap goes (x figure scale); others hop ~30
 LEGS_STAND = {"leg_left": 0, "leg_right": 0}
@@ -916,14 +919,33 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                     for k, d in enumerate((5, -1, 4, 0)):
                         add(q, f1 + 6 + k * 6, ease=5, pose={"head": d})
             talk.append((speaker["item"], f0, f1))
+        # two or more people on stage and no scripted contact: they deal with each other, not stand side by side - the
+        # line's first actor turns to the one addressed (else the nearest) and reaches (tender), points (hostile) or opens
+        # a hand (else); the other looks back and nods
+        on_line = [q for q in people if (q["item"].get("enter_frame") or 0) <= f0 and (q["item"].get("exit_frame") or 10 ** 9) > f1]  # on stage
+        contact = any(str(v).partition(":")[0] in CONTACT for v in (ln.get("action") or {}).values())
         if f1 - f0 > 36:  # sub-beats: a line's actors keep acting through it on its stressed words (~0.7 s apart, the reference's subject ~0.6 s)
+            met = False  # one exchange a line
             for i, w in enumerate(a for a in ln["actors"] if a in byid and byid[a] is not speaker):
                 p, done = byid[w], False
                 body = EMOTION_BODY.get(feeling.get(w)) or POSES["explain"]
                 for n, g in enumerate(stresses(ws, f0 + 14 + 9 * i, f1 - 12, 20)):  # on the stressed words
                     if not free(p, g):
                         continue
-                    o = other(p, f=g)
+                    o = other(p, ln.get("to"), f=g)
+                    if i == 0 and not met and len(on_line) > 1 and not contact and o in on_line and free(o, g) and 0 < abs(o["x"] - p["x"]) < 900 \
+                            and not {w, o["who"]} & set(ln.get("action") or {}):  # a scripted action of either comes first
+                        if facing_left(p, g) != (o["x"] < p["x"]):
+                            add(p, g - 4, flip=o["x"] < p["x"])
+                        how = feeling.get(w)
+                        aim = POSES["reach"] if how in TENDER else {"arm_right": -90, "forearm_right": 0, "head": -3} if how in HOSTILE else POSES["open"]
+                        add(p, g, ease=10, pose={**aim, "head": aim.get("head", 0) - 3})
+                        add(o, g + 6, look=(p["x"] > o["x"]) - (p["x"] < o["x"]))
+                        if not near(o, g + 10, 10):
+                            add(o, g + 10, ease=8, pose={"head": 5})
+                            add(o, g + 18, ease=8, pose={"head": 0})
+                        done = met = True
+                        continue
                     look = (-6 if o["x"] > p["x"] else 6) if o and n % 2 else 3
                     add(p, g, ease=12, pose={**({j: round(v * (0.8 if n % 4 == 0 else 0.55), 1) for j, v in body.items()} if n % 2 == 0 else POSES["open"]), "head": look})
                     done = True
@@ -1763,6 +1785,7 @@ DET = {"the", "a", "an", "his", "her", "their", "its", "my", "your", "our", "thi
 AMBIG = {"well", "case", "ring", "key", "palm", "palms", "staff", "chest", "rock", "plant", "plants", "cross", "pot", "money",
          "silver", "letter", "letters", "screen", "screens", "blade", "branch", "treasure", "child", "court", "table", "stone",
          "fire", "net", "tea", "rod", "seed", "seeds", "news"}  # a prop only after a determiner ("the well", not "made well")
+BODY, OWNER = {"chest", "palm", "palms", "heart", "hand", "hands"}, {"his", "her", "their", "my", "your", "our", "its", "own"}
 NO_AUTO = {"child", "wine"}  # "like a child", wine (in the jar the scene already shows): never a cutaway on their own
 GESTURES = {"nod", "look", "listen", "raise", "point", "shake", "bow", "wave", "laugh", "read", "eat", "work", "pray", "bless",
             "weep", "power", "meditate"}  # small acting a cutaway may cover; a move, a hand-over, a fall or a blow it may not
@@ -1783,8 +1806,9 @@ def named_props(ws: list[dict], have: set, off: set) -> list[tuple[str, int]]:
     """[(prop art, word index)] the words name that the scene does not show (at most two)."""
     plain, out = [norm(w["word"]) for w in ws], []
     for k, w in enumerate(plain):
-        if w in NO_AUTO or w in AMBIG and (k == 0 or plain[k - 1] not in DET):
-            continue
+        if w in NO_AUTO or w in AMBIG and (k == 0 or plain[k - 1] not in DET) \
+                or w in BODY and any(x in OWNER for x in plain[max(0, k - 2):k]) or w == "car" and plain[k + 1:k + 2] == ["battery"]:
+            continue  # "his chest", "her palms": the body, not a treasure chest or a palm tree
         art = next((a for a, rx in PROP_WORDS.items() if re.fullmatch(rx, w)), None)
         same = {a.rstrip("s") for a in have | off} | {o.rstrip("s") for o, _ in out}  # coin and coins are one thing
         if art and art not in SKY_OBJECTS and art.rstrip("s") not in same and (ASSETS / "props" / f"{art}.svg").is_file():
@@ -1827,7 +1851,14 @@ def cutaways(beat: dict, said: list[dict], shots: list[dict], notes: list[dict],
         j = max(n for n, sh in enumerate(shots) if sh["start_frame"] <= a)
         s0, s1 = shots[j]["start_frame"], shots[j + 1]["start_frame"] if j + 1 < len(shots) else ef
         a = s0 if a - s0 < 15 else a
+        if b > s1 and j + 1 < len(shots) and shots[j + 1]["shot"] in CUTTABLE and shots[j + 1].get("cutaway") is None \
+                and (shots[j + 2]["start_frame"] if j + 2 < len(shots) else ef) - b >= 24:
+            shots[j + 1]["start_frame"] = notes[j + 1]["start"] = b  # the next shot gives up its head: the place is named late
+            notes[j + 1]["start"] = round(b / FPS, 2)
+            s1 = b
         b = s1 if s1 - b < 15 else min(b, s1)
+        if b - a < CUT_MIN and b - CUT_MIN >= max(s0, a - 30):  # named at a shot's tail: start up to 1 s before the word
+            a = b - CUT_MIN
         if (b - a < CUT_MIN or a - last.get("f", -CUT_GAP) < CUT_GAP or shots[j]["shot"] not in CUTTABLE
                 or any(a - 24 <= f <= b + 6 for f in acted) or any(x < b and y > a for x, y in blocked)):
             continue
