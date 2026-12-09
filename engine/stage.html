@@ -1235,7 +1235,9 @@ function renderFrame(frameNumber, fps = 30) {
     if (view.world.getAttribute("filter") !== ink) view.world.setAttribute("filter", ink);
   }
   HAZE.setAttribute("fill", TH.haze || (sky ? skyOf(sky).bottom : TH.dip));  // gilt: distance is paler pigment, never a blue veil
-  HAZE.setAttribute("opacity", sh.focus ? (sh.shot === "medium" ? 0.2 : 0.32) : TH.mist ? 0 : 0.1);  // medium: a lighter softening; wide: a little air so the figures stand out
+  // medium: a lighter softening; wide: a little air so the figures stand out. The step between them is what makes a cut
+  // read as a cut (the gate's scene score: 0.1 -> 0.2 left medium/full cuts at 0.27, under the 0.3 every reference cut passes)
+  HAZE.setAttribute("opacity", sh.focus ? (sh.shot === "medium" ? 0.34 : 0.44) : TH.mist ? 0 : 0.08);
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
   FRONT.setAttribute("display", wide ? "inline" : "none");

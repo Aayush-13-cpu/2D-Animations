@@ -164,7 +164,8 @@ PACE = {"lore": (1.1, 2.6), "gospel": (1.2, 2.8), "zen": (1.4, 3.2)}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
-DRIFT = {"lore": 1.15, "gospel": 1.15, "zen": 0.9}  # raised 2026-12-09: the reference gate measured gospel camera 0.36 (bar 0.39), inside motion 36-39 (bar 40)
+DRIFT = {"lore": 1.15, "gospel": 1.3, "zen": 1.05}  # raised 2026-12-09 (twice): gate inside motion gospel 37, zen 21.6 (bars 40, 24)
+CUT_STEP = 2.3  # the least change in shot size at a cut
 DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.015  # per second: zoom factor, pan in frame widths (study.py at 640 px: the
 # reference camera slides in 74% of moments, median ~1.4 % of the width a second; its pushes slide too)
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
@@ -1318,8 +1319,8 @@ def drift(z: float, cx: float, cy: float, secs: float, k: int, theme: str) -> tu
     r = DRIFT.get(theme, 1.0) * secs
     for m in (k % 4, (k + 1) % 4, (k + 2) % 4, (k + 3) % 4):
         d = (1 if k % 2 else -1) * DRIFT_PAN * r * FR["W"] / (2 * z)
-        if m in (0, 2):  # a push or pull that also slides half as far
-            a, b = cam(z, cx - d / 2, cy), cam(z * (1 + DRIFT_ZOOM * r), cx + d / 2, cy)
+        if m in (0, 2):  # a push or pull that also slides: parallax is the motion inside the frame (a zoom alone measured
+            a, b = cam(z, cx - d, cy), cam(z * (1 + DRIFT_ZOOM * r), cx + d, cy)  # 33 on the gate, a slide 39)
             c0, c1 = (a, b) if m == 0 else (b, a)
         else:
             d = abs(d) if m == 1 else -abs(d)
@@ -1511,12 +1512,12 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         if all(c0[k] == c1[k] for k in ("x", "y", "zoom")):  # a walk too short to follow, a fit the backdrop clamps: still never a locked frame
             c0, c1, frames = *drift(c0["zoom"], c0["x"] + 960, c0["y"] + 540, (s1 - s0) / FPS, i + n, theme), None
         pe = shots[-1]["camera_end"] if shots else None
-        if pe and kind not in ("establishing", "insert") and max(c0["zoom"], pe["zoom"]) / min(c0["zoom"], pe["zoom"]) < 1.75 \
+        if pe and kind not in ("establishing", "insert") and max(c0["zoom"], pe["zoom"]) / min(c0["zoom"], pe["zoom"]) < CUT_STEP - 0.05 \
                 and abs(c0["x"] - pe["x"]) * c0["zoom"] < 0.3 * W and abs(c0["y"] - pe["y"]) * c0["zoom"] < 0.3 * H:
-            # a cut must change the picture: ffmpeg's scene score (study.py; the reference's every cut passes 0.3) measured
-            # on our renders passes at ~1.8x in size or a third of the frame across; 1.4x steps scored 0.25-0.38.
-            # Step 1.8x from the last shot, in or out (reframe() widens again if someone is lost)
-            zin, zout = pe["zoom"] * 1.8, pe["zoom"] / 1.8
+            # a cut must change the picture: ffmpeg's scene score (study.py; the reference's every cut passes 0.3). On the
+            # 2026-12-09 Samaritan render 1.6-1.9x steps passed 28% (median 0.26), 2.3x+ ~65%. Step CUT_STEP from the last
+            # shot, in or out (reframe() widens again if someone is lost)
+            zin, zout = pe["zoom"] * CUT_STEP, pe["zoom"] / CUT_STEP
             z = (zin if zin <= 3.6 else zout) if c0["zoom"] >= pe["zoom"] or zout < base else zout
             if base <= z <= 3.6:
                 f = z / c0["zoom"]
