@@ -45,7 +45,7 @@ def shot_at(m: dict, f: int) -> str:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--video", required=True, help="folder under videos/ holding manifest.json")
+    parser.add_argument("--video", required=True, help="video id (<genre>/videos/<id> holds manifest.json)")
     parser.add_argument("--start-frame", type=int, default=0)
     parser.add_argument("--end-frame", type=int, default=0, help="exclusive")
     parser.add_argument("--frames", default="", help="comma-separated frames: write PNG stills into --output (a folder)")
@@ -54,15 +54,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     args = parser.parse_args(argv)
     if not args.frames and (args.start_frame < 0 or args.end_frame <= args.start_frame or args.fps <= 0):
         parser.error("need 0 <= start-frame < end-frame and fps > 0, or --frames")
-    if not (ROOT / "videos" / args.video / "manifest.json").is_file():
-        parser.error(f"videos/{args.video}/manifest.json not found")
+    args.dir = next((d for d in ROOT.glob(f"*/videos/{args.video}") if (d / "manifest.json").is_file()), None)
+    if args.dir is None:
+        parser.error(f"<genre>/videos/{args.video}/manifest.json not found")
     return args
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     server = serve_repo()
-    url = f"http://127.0.0.1:{server.server_address[1]}/engine/stage.html?video={args.video}"
+    url = f"http://127.0.0.1:{server.server_address[1]}/engine/stage.html?video={args.dir.parent.parent.name}/{args.video}"
     stills = [int(f) for f in args.frames.split(",") if f.strip()]
     ffmpeg = None if stills else subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error",
@@ -78,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            size = json.loads((ROOT / "videos" / args.video / "manifest.json").read_text(encoding="utf-8"))
+            size = json.loads((args.dir / "manifest.json").read_text(encoding="utf-8"))
             page = browser.new_page(viewport={"width": size["width"], "height": size["height"]}, device_scale_factor=1)
             page.on("pageerror", lambda exc: errors.append(f"page error: {exc}"))
             page.on("console", lambda msg: errors.append(f"console {msg.type}: {msg.text}") if msg.type == "error" else None)

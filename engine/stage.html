@@ -26,7 +26,7 @@
 <script>
 "use strict";
 // Deterministic renderer: window.renderFrame(frame, fps) sets the DOM for exactly that frame. No timers, no rAF, no randomness.
-// Serve the repo root over HTTP (render_chunk.py does) and open /engine/stage.html?video=<id>&frame=N to inspect a frame.
+// Serve the repo root over HTTP (render_chunk.py does) and open /engine/stage.html?video=<genre>/<id>&frame=N to inspect a frame.
 const NS = "http://www.w3.org/2000/svg";
 const PARAMS = new URLSearchParams(location.search);
 const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
@@ -916,8 +916,9 @@ let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = 
 let SUN = null, PANEL = null, BLOOM = null;  // ink: the vermilion sun over the grade; comic: the panel border and gutters
 async function init() {
   const video = PARAMS.get("video");
-  if (!video || !/^[a-z0-9-]+$/.test(video)) throw new Error("open stage.html?video=<video-id>");
-  M = JSON.parse(await getText(`../videos/${video}/manifest.json`));
+  const [, genre, id] = /^(gospel|zen|lore)\/([a-z0-9-]+)$/.exec(video || "") || [];
+  if (!id) throw new Error("open stage.html?video=<genre>/<video-id>");
+  M = JSON.parse(await getText(`../${genre}/videos/${id}/manifest.json`));
   W = M.width; H = M.height; TH = THEMES[M.theme];
   if (!TH) throw new Error(`unknown theme ${M.theme}`);
   const stage = document.getElementById("stage");

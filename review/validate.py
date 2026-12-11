@@ -3,7 +3,7 @@
 python review/validate.py <render-run-id> <video-id> [--no-codex]
 
 1. fetches the render's stills-<id> artifact (stills, study.json, study_motion.jpg: workflow 2 makes them)
-2. review/gate.py: every metric against the reference bars (review/target.json) -> gate.json
+2. review/gate.py: every metric against the reference bars (<genre>/reference/target.json) -> gate.json
 3. Codex (read-only) reads the gate, the study numbers, our motion sheet beside the reference's, a still tile and the
    engine code, and returns a verdict: PASS, or the ranked engine changes that close each failing gap
    -> review/out/<id>/verdict.md. Claude implements them, re-renders, and runs this again until Codex says PASS.
@@ -50,7 +50,7 @@ def main() -> int:
     run, video = a[0], a[1]
     out = ROOT / "review" / "out" / video
     out.mkdir(parents=True, exist_ok=True)
-    genre = json.loads((ROOT / "videos" / video / "script.json").read_text())["format"].split("/")[0]
+    genre = json.loads((next(ROOT.glob(f"*/videos/{video}")) / "script.json").read_text())["format"].split("/")[0]
     d = fetch(run, video, out)
     g = gate.gate(json.loads((d / "study.json").read_text()), genre)
     (out / "gate.json").write_text(json.dumps(g, indent=1))

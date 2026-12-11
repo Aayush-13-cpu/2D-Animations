@@ -1,4 +1,4 @@
-"""The script format: videos/<id>/script.json, one per video, the only file a writer authors.
+"""The script format: <genre>/videos/<id>/script.json, one per video, the only file a writer authors.
 
 Each genre has its own format (gospel/1, zen/1, lore/1): a character bible (who everyone is, how they look, move and
 sound) and the story as chapters -> scenes -> lines. A line is one sentence (or one spoken utterance) and says who
@@ -398,9 +398,20 @@ FORMATS = {"gospel/1": _genre("Gospel", GospelLine, GospelCharacter), "zen/1": _
            "lore/1": _genre("Lore", LoreLine, LoreCharacter)}
 
 
+GENRES = ("gospel", "zen", "lore")  # each a folder: <genre>/videos/<id>/ and <genre>/reference/
+
+
+def video_dir(video: str, root: Path = ROOT) -> Path:
+    """<genre>/videos/<video>: every video lives under its genre's folder."""
+    hits = [root / g / "videos" / video for g in GENRES if (root / g / "videos" / video).is_dir()]
+    if len(hits) != 1:
+        raise FileNotFoundError(f"{video}: {'no' if not hits else 'more than one'} <genre>/videos/{video}")
+    return hits[0]
+
+
 def load(video: str, root: Path = ROOT) -> Script:
-    """videos/<video>/script.json, validated against its genre's format."""
-    data = json.loads((root / "videos" / video / "script.json").read_text(encoding="utf-8"))
+    """<genre>/videos/<video>/script.json, validated against its genre's format."""
+    data = json.loads((video_dir(video, root) / "script.json").read_text(encoding="utf-8"))
     model = FORMATS.get(data.get("format"))
     if model is None:
         raise ValueError(f"{video}: format must be one of {', '.join(FORMATS)}")

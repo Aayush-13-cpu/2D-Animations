@@ -83,7 +83,7 @@ def evidence(video: str, mp4: Path, ref: Path | None, out: Path, n: int = 48) ->
 
 def run_codex(video: str, out: Path) -> None:
     prompt = f"""You are the script-fidelity checker in a three-AI animation pipeline (Claude implements; you and
-Antigravity review). Repo: a deterministic 2D explainer engine. videos/{video}/script.json is the authored script
+Antigravity review). Repo: a deterministic 2D explainer engine. <genre>/videos/{video}/script.json is the authored script
 (chapters -> scenes with place/sky/cast/props -> lines with say/by/actors/emotion/action). engine/adapt.py turns it
 into a manifest (shots, staging); engine/stage.html draws it. Read CLAUDE.md first.
 Evidence in {out}: audit.json (automatic gaps: missing prop / missing place / no interaction / time shift; it has

@@ -17,12 +17,13 @@ You are a Senior Technical Director, 2D Motion Graphics Engineer, and DevOps Aut
 ---
 
 ## 2. REPOSITORY STRUCTURE
-One self-contained repo: every video is a hand-written, fully labelled `videos/<id>/script.json` (no content repos).
+One self-contained repo, one folder per genre (`gospel/`, `zen/`, `lore/`): every video is a hand-written, fully labelled
+`<genre>/videos/<id>/script.json`, and `<genre>/reference/` holds the video that genre is made to match. One `generate.py` runs all.
 
 ```text
 .
 ├── CLAUDE.md
-├── generate.py                       # ./generate.py [--per-channel N]: next scripts per channel, all on runners, published as the GitHub release videos-<date>
+├── generate.py                       # ./generate.py [--per-channel N] [--genre G]: next scripts per channel, all on runners, published as the GitHub release videos-<date>
 ├── generated.txt                     # what generate.py has made: <channel> long <id> <date>
 ├── style_guide.json                  # palettes, stroke widths, fonts, character registry (written by build_cutout.py)
 ├── requirements.txt
@@ -37,15 +38,20 @@ One self-contained repo: every video is a hand-written, fully labelled `videos/<
 ├── review/                           # the three-AI council (local, decode-only; out/ is not committed)
 │   ├── council.py                    # stills + reference stills -> Codex (fidelity, code) and agy (visual) reviews
 │   ├── study.py                      # the reference's numbers on any video: cuts, motion inside the frame, frame use
-│   ├── target.json + gate.py         # the reference gate: the reference's study.py numbers, bars per genre (workflow 2 summary)
+│   ├── gate.py                       # the reference gate: a render vs <genre>/reference/target.json (workflow 2 summary)
 │   ├── validate.py                   # Codex as checker/validator: gate + motion sheets + stills -> verdict.md (PASS or ranked changes)
 │   ├── fidelity.md                   # Codex prompt: line-by-line script edits as JSON (review/out/<id>/edits.json)
 │   ├── apply_edits.py                # applies those edits, keeping only the ones the script validator accepts
 │   └── audit.py                      # automatic gaps: places/props/interaction the words name and the picture lacks
-├── videos/<id>/
-│   ├── script.json                   # the only authored file: character bible + chapters -> scenes -> labelled lines
-│   ├── beats.json timestamps.json    # narration timing (committed by workflow 1); voice.wav is never committed
-│   └── manifest.json storyboard.json # built on the runner by engine/adapt.py (not committed)
+├── gospel/ zen/ lore/                # one folder per genre (channel jesus / osho / lore)
+│   ├── reference/                    # the target video this genre aims at (README.md says how to change it)
+│   │   ├── *.mp4 script.txt          # the target and its narration (local only: never committed)
+│   │   ├── brief.md                  # how to write our scripts like the target (length, structure, sentence shape)
+│   │   └── target.json               # the target's study.py numbers + the bars a render must reach (review/gate.py)
+│   └── videos/<id>/
+│       ├── script.json               # the only authored file: character bible + chapters -> scenes -> labelled lines
+│       ├── beats.json timestamps.json # narration timing (committed by workflow 1); voice.wav is never committed
+│       └── manifest.json storyboard.json # built on the runner by engine/adapt.py (not committed)
 ├── engine/
 │   ├── narrate.py                    # Kokoro narration per line in the speaker's voice + Whisper word times
 │   ├── adapt.py                      # script + timing -> storyboard.json + manifest (emotions, actions, shot plan, captions)
@@ -103,7 +109,7 @@ Design both workflows for `workflow_dispatch` (manual trigger button in GitHub U
 
 ### Workflow 1: `.github/workflows/1_audio_and_sync.yml`
 - Runs on `ubuntu-latest` with `permissions: { contents: write, actions: write }`.
-- Installs `ffmpeg`, `kokoro-onnx`, `faster-whisper`, `pydantic`; validates `videos/<id>/script.json`.
+- Installs `ffmpeg`, `kokoro-onnx`, `faster-whisper`, `pydantic`; validates `<genre>/videos/<id>/script.json`.
 - Voices every line with Kokoro in its speaker's voice (`engine/narrate.py`) -> `voice.wav` (never committed).
 - Runs `faster-whisper` (`int8` on CPU) -> `timestamps.json`; per-line timing -> `beats.json`.
 - Lip sync comes from the labelled speaker + word times (no Rhubarb).
@@ -142,7 +148,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   printed halftone motion comic (cream stock, heavy key line, misregistered plate, two dot screens). Style grammar after
   lemo-opuscar's gilded-illumination / ink-wash / halftone-dossier prompts (CC BY-NC docs: ideas only, our own code).
   15-20 min long videos, 1920x1080.
-- **Scripts:** `videos/<id>/script.json` in the genre's format (`schemas/script_schema.py`): a detailed character
+- **Scripts:** `<genre>/videos/<id>/script.json` in the genre's format (write to `<genre>/reference/brief.md`) (`schemas/script_schema.py`): a detailed character
   bible, then chapters -> scenes -> lines; every line (one sentence or utterance) names its speaker, actors, each
   actor's emotion (26, intensity 1-3) and action. Nothing is guessed from the wording, so fix staging in the script.
   `order` sets each channel's queue. Do not depict Osho as a character: tell traditional parables in our own words.
@@ -162,7 +168,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   Near-Eastern set (Nasruddin, the Sufi king).
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
-- **Directing rules (adapt.py `plan_coverage`), measured on the reference (Refrence_video/, 2026-12-08):** it cuts
+- **Directing rules (adapt.py `plan_coverage`), measured on the reference (lore/reference/, 2026-12-08):** it cuts
   every 2.1 s (28/min, 90% of shots under 3.2 s), moves the camera in 96% of shots (median zoom 1.2 %/s or pan 0.7 %
   of width/s, in and out alike), never holds a still frame 0.5 s, and its speaker changes pose about every 0.6 s.
   So: PACE per genre (lore ~2.1 s, gospel ~1.9, zen ~2.7 a shot; gospel close-ups sit on a tooled ultramarine ground
@@ -198,7 +204,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   every set is furnished (`dress`, by place and period), a foreground at 1.35x parallax frames wide shots; a change of
   sky re-establishes; speaker and addressee turn to each other; lying figures are framed where they lie.
 - **Review loop (target: the reference):** workflow 2 grades every full render with `review/gate.py` (bars in
-  `review/target.json`; zen gets a calmer allowance). Codex is the checker and validator: `python review/validate.py
+  `<genre>/reference/target.json`; zen gets a calmer allowance). Codex is the checker and validator: `python review/validate.py
   <render run id> <video>` -> `review/out/<id>/verdict.md` (VERDICT PASS/FAIL + ranked engine changes). Claude
   implements them (engine first, every video gains), tests, renders, and validates again until Codex says PASS.
   `review/council.py` (Codex fidelity + agy visual) and `review/fidelity.md` -> `review/apply_edits.py` check the script.

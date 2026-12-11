@@ -2,7 +2,7 @@
 
 python review/audit.py <video-id> [--json out.json]
 
-Per line of videos/<id>/script.json (no timing or render needed):
+Per line of <genre>/videos/<id>/script.json (no timing or render needed):
   missing prop   the words name a thing we have art for (assets/props, adapt.PROP_WORDS synonyms) that is not in the scene
   missing place  the words name a place we have a set for (assets/backgrounds) other than the scene's own
   no interaction a line with 2+ actors where no actor does anything to another (give/embrace/... or a move toward)
@@ -39,7 +39,7 @@ def words_hit(text: str, rx: str) -> bool:
 
 
 def audit(video: str) -> list[dict]:
-    s = json.loads((ROOT / "videos" / video / "script.json").read_text(encoding="utf-8"))
+    s = json.loads((adapt.SS.video_dir(video, ROOT) / "script.json").read_text(encoding="utf-8"))
     vocab = {**{p: re.escape(p) + "s?" for p in PROPS}, **adapt.PROP_WORDS}
     out, prev = [], None
     for ci, ch in enumerate(s["chapters"]):

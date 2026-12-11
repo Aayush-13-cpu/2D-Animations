@@ -1,4 +1,4 @@
-"""Apply a checker's script edits (review/out/<id>/edits.json, from review/fidelity.md) to videos/<id>/script.json.
+"""Apply a checker's script edits (review/out/<id>/edits.json, from review/fidelity.md) to <genre>/videos/<id>/script.json.
 
 python review/apply_edits.py <video-id> [--skip i,j]   (i, j: indexes into edits.json to leave out)
 
@@ -44,7 +44,7 @@ def main() -> int:
         print(__doc__, file=sys.stderr)
         return 2
     video, skip = a[0], {int(x) for x in (a[a.index("--skip") + 1].split(",") if "--skip" in a else [])}
-    path = ROOT / "videos" / video / "script.json"
+    path = SS.video_dir(video, ROOT) / "script.json"
     edits = json.loads((ROOT / "review" / "out" / video / "edits.json").read_text(encoding="utf-8"))
     script, done = json.loads(path.read_text(encoding="utf-8")), 0
     for i, e in enumerate(edits):

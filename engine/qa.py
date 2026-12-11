@@ -237,7 +237,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__, file=sys.stderr)
         return 2
-    m = json.loads((ROOT / "videos" / sys.argv[1] / "manifest.json").read_text(encoding="utf-8"))
+    m = json.loads((next(ROOT.glob(f"*/videos/{sys.argv[1]}")) / "manifest.json").read_text(encoding="utf-8"))
     issues = check(m)
     for sev, sid, msg in issues:
         print(f"{sev:5} {sid}  {msg}")

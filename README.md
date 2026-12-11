@@ -24,7 +24,7 @@ run per pick, waits, publishes the MP4s as the release `videos-<date>` (workflow
 records them in `generated.txt`. A failed run is not recorded, so running it again retries. To remake a video,
 delete its line. Needs `git` and the GitHub CLI (`gh auth login`) with push access.
 
-## The script: `videos/<id>/script.json`
+## The script: `<genre>/videos/<id>/script.json`
 
 The only file a writer authors; the format is `schemas/script_schema.py` (`gospel/1`, `zen/1`, `lore/1`).
 
@@ -57,7 +57,7 @@ with the video id (the voiceover from the last day is reused).
   and each beat is cut into shots (`plan_coverage`: speech = close-up, object = insert, action = medium,
   emotion = push; pace per genre in `PACE`). The shot plan goes to `storyboard.json` for review.
 - **`engine/stage.html`** draws any frame on demand (`window.renderFrame(frame)`), in the genre's look (`THEMES`).
-  Open `engine/stage.html?video=<id>&frame=300` through `python3 -m http.server` to inspect a frame.
+  Open `engine/stage.html?video=<genre>/<id>&frame=300` through `python3 -m http.server` to inspect a frame.
 - **`engine/qa.py`** flags sliding figures, lockstep gestures, repeated camera moves and framing problems
   (ERROR fails the render).
 

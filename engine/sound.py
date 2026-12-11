@@ -214,7 +214,7 @@ def main() -> int:
     if len(sys.argv) not in (2, 3):
         print(__doc__, file=sys.stderr)
         return 2
-    m = json.loads((ROOT / "videos" / sys.argv[1] / "manifest.json").read_text(encoding="utf-8"))
+    m = json.loads((next(ROOT.glob(f"*/videos/{sys.argv[1]}")) / "manifest.json").read_text(encoding="utf-8"))
     total = m["scenes"][-1]["end_frame"] / m["fps"]
     dur = min(total, float(sys.argv[2])) if len(sys.argv) == 3 else total
     write("music.wav", music(m, dur))

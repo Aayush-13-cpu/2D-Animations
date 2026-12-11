@@ -1,4 +1,4 @@
-"""Stage a video: videos/<id>/script.json plus its narration timing -> videos/<id>/manifest.json and storyboard.json.
+"""Stage a video: <genre>/videos/<id>/script.json plus its narration timing -> manifest.json and storyboard.json.
 
 python engine/adapt.py <video_id>
 
@@ -1746,7 +1746,7 @@ def engagement(beat: dict, said: list[dict], sf: int, ef: int, last: dict, final
 def build(video: str, timing: dict | None = None, words: list[dict] | None = None) -> tuple[dict, list[dict]]:
     """(manifest, storyboard): the storyboard is one reviewable line of intent per shot. timing/words default to the
     video's beats.json/timestamps.json (tests pass synthetic ones)."""
-    vdir = ROOT / "videos" / video
+    vdir = SS.video_dir(video, ROOT)
     ACTED.clear()
     LANDED.clear()
     script = SS.load(video, ROOT)
@@ -2085,7 +2085,7 @@ def main() -> int:
         print("usage: python engine/adapt.py <video_id>", file=sys.stderr)
         return 2
     manifest, storyboard = build(sys.argv[1])
-    out = ROOT / "videos" / sys.argv[1] / "manifest.json"
+    out = SS.video_dir(sys.argv[1], ROOT) / "manifest.json"
     out.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     (out.parent / "storyboard.json").write_text(json.dumps({"title": manifest["title"], "theme": manifest["theme"], "shots": storyboard},
                                                            indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

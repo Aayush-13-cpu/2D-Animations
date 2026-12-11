@@ -18,7 +18,7 @@ import manifest_schema  # noqa: E402
 import qa  # noqa: E402
 import script_schema as SS  # noqa: E402
 
-VIDEOS = sorted(p.parent.name for p in (ROOT / "videos").glob("*/script.json"))
+VIDEOS = sorted(p.parent.name for p in ROOT.glob("*/videos/*/script.json"))
 STAGE = (ROOT / "engine" / "stage.html").read_text(encoding="utf-8")
 WPS, GAP, PART_GAP, TAIL, LEAD = 2.5, 0.45, 0.12, 1.0, 1.6  # words a second; narrate.py's pauses
 
@@ -83,10 +83,9 @@ class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, 
 
 class ReferenceGate(unittest.TestCase):  # review/gate.py: the reference passes its own bars, a still slow film fails
     def test_bars(self):
-        ref = gate.TARGET["reference"]
-        for genre in gate.TARGET["genre_allowance"]:
-            self.assertTrue(gate.gate(ref, genre)["pass"], genre)
-        slow = {**ref, "cuts_per_min": 6, "inside_motion_median": 10}
+        for genre in gate.GENRES:
+            self.assertTrue(gate.gate(gate.target(genre)["reference"], genre)["pass"], genre)
+        slow = {**gate.target("lore")["reference"], "cuts_per_min": 6, "inside_motion_median": 10}
         self.assertEqual({r["metric"] for r in gate.gate(slow, "lore")["rows"] if not r["pass"]}, {"cuts_per_min", "inside_motion_median"})
 
 
@@ -104,7 +103,7 @@ class Cutaways(unittest.TestCase):  # B-roll is cut from what the words name, ne
 
 class Videos(unittest.TestCase):
     def test_have_videos(self):
-        self.assertTrue(VIDEOS, "no videos/*/script.json")
+        self.assertTrue(VIDEOS, "no <genre>/videos/*/script.json")
 
     def test_scripts(self):
         for video in VIDEOS:

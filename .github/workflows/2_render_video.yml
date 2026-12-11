@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: Video id (folder under videos/, narrated by workflow 1)
+        description: Video id (<genre>/videos/<id>, narrated by workflow 1)
         required: true
         type: string
       test_mode:
@@ -78,7 +78,7 @@ jobs:
       - name: Validate manifest
         id: validate
         run: |
-          python schemas/manifest_schema.py "videos/$VIDEO/manifest.json" > validation.json
+          python schemas/manifest_schema.py */videos/"$VIDEO"/manifest.json > validation.json
           python - <<'PY'
           import json
           import os
@@ -101,6 +101,7 @@ jobs:
           TOTAL_FRAMES: ${{ steps.validate.outputs.total_frames }}
         run: |
           python - <<'PY'
+          import glob
           import json
           import os
 
@@ -119,7 +120,7 @@ jobs:
               end = lo + round(count * (index + 1) / chunk_count)
               ranges.append({"index": index, "start": start, "end": end})
           print(json.dumps({"include": ranges}))
-          scenes = json.load(open(f'videos/{os.environ["VIDEO"]}/manifest.json', encoding="utf-8"))["scenes"]
+          scenes = json.load(open(glob.glob(f'*/videos/{os.environ["VIDEO"]}/manifest.json')[0], encoding="utf-8"))["scenes"]
           shots = ",".join(str((s["start_frame"] + s["end_frame"]) // 2) for s in scenes)  # one frame mid-shot
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("matrix=" + json.dumps({"include": ranges}) + "\n")
@@ -150,7 +151,7 @@ jobs:
           python engine/render_chunk.py --video "$VIDEO" --frames "${{ needs.validate_and_plan.outputs.shots }}" --output frames
           mkdir -p storyboard
           ffmpeg -y -loglevel error -pattern_type glob -i 'frames/*.png' -vf "scale=480:-1,tile=4x3:padding=6:color=0x222222" storyboard/sheet_%02d.png
-          cp "videos/$VIDEO/storyboard.json" storyboard/ 2>/dev/null || true
+          cp */videos/"$VIDEO"/storyboard.json storyboard/ 2>/dev/null || true
           ls storyboard
 
       - uses: actions/upload-artifact@v4
@@ -266,12 +267,12 @@ jobs:
                  printf "frozen intervals (0.5 s+, n=-60dB): %d, %.1f s in all (seconds from the window start)\n", n, s}' freeze.txt 2> intervals.txt | tee -a "$GITHUB_STEP_SUMMARY"
           python engine/adapt.py "$VIDEO" >/dev/null  # name each frozen interval by its scene and shot
           python - >> intervals.txt <<'PY'
-          import json, os, re, sys
+          import glob, json, os, re, sys
           sys.path.insert(0, "engine")
           import ast
           tree = ast.parse(open("engine/render_chunk.py").read())  # shot_at without importing Playwright
           exec(compile(ast.Module([n for n in tree.body if getattr(n, "name", "") == "shot_at"], []), "shot_at", "exec"))
-          m = json.load(open(f"videos/{os.environ['VIDEO']}/manifest.json"))
+          m = json.load(open(glob.glob(f"*/videos/{os.environ['VIDEO']}/manifest.json")[0]))
           for t in re.findall(r"freeze_start: ([0-9.]+)", open("freeze.txt").read()):
               f = int(os.environ["FIRST"]) + round(float(t) * 30)
               print(f"  frozen from {float(t):.2f} s (frame {f}): {shot_at(m, f)}")
@@ -353,10 +354,9 @@ jobs:
         if: ${{ !inputs.test_mode }}
         continue-on-error: true  # a report, never a gate
         run: |
-          # reference (Refrence_video, 2026-12-08): camera moving 0.46, inside motion median 50, frame use 0.77, saturation 0.40
           python review/study.py final_video.mp4 stills --name study
-          genre=$(python -c "import json; print(json.load(open('videos/${VIDEO}/script.json'))['format'].split('/')[0])")
-          # the reference gate (review/target.json); then locally: python review/validate.py <this run id> <video> (Codex verdict)
+          genre=$(ls -d */videos/"$VIDEO" | cut -d/ -f1)
+          # the reference gate (<genre>/reference/target.json); then locally: python review/validate.py <this run id> <video> (Codex verdict)
           { echo '### Reference gate (review/gate.py)'; echo '```'; python review/gate.py stills/study.json "$genre"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Prune previous final artifacts

@@ -2,7 +2,7 @@
 
 python engine/narrate.py <video_id> [--voice am_michael] [--speed 0.95]
 
-Reads videos/<id>/script.json. The narrator reads the narration lines; every spoken line is voiced by the character
+Reads <genre>/videos/<id>/script.json. The narrator reads the narration lines; every spoken line is voiced by the character
 the script says speaks it (their own `voice`, else VOICES by their art), with its delivery. Writes voice.wav (not
 committed), beats.json (when each scene is spoken and when each spoken line starts and ends) and timestamps.json
 (Whisper word timings).
@@ -97,7 +97,7 @@ def main() -> int:
     ap.add_argument("--voice", default="am_michael")
     ap.add_argument("--speed", type=float, default=0.95)
     args = ap.parse_args()
-    vdir = ROOT / "videos" / args.video
+    vdir = script_schema.video_dir(args.video)
     script = script_schema.load(args.video)
     cast = script.characters
 

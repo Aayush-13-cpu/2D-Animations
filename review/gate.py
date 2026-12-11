@@ -1,7 +1,7 @@
-"""The reference gate: how near a render is to the reference, metric by metric (review/target.json).
+"""The reference gate: how near a render is to its genre's target video, metric by metric (<genre>/reference/target.json).
 
 python review/gate.py <study.json> <genre> [--strict]   -> a table on stdout + gate.json beside study.json
-A metric passes at reference x min (or under reference x max); genre_allowance scales a bar for a calmer genre
+A metric passes at reference x min (or under reference x max); `allowance` scales a bar for a calmer genre
 (zen: a min bar x allowance < 1, a max bar x allowance > 1). --strict exits 1 when any metric fails (workflow 2 does not use it).
 """
 from __future__ import annotations
@@ -10,13 +10,19 @@ import json
 import sys
 from pathlib import Path
 
-TARGET = json.loads((Path(__file__).with_name("target.json")).read_text())
+ROOT = Path(__file__).resolve().parent.parent
+GENRES = ("gospel", "zen", "lore")
+
+
+def target(genre: str) -> dict:
+    return json.loads((ROOT / genre / "reference" / "target.json").read_text())
 
 
 def gate(study: dict, genre: str) -> dict:
-    ref, allow = TARGET["reference"], TARGET["genre_allowance"].get(genre, {})
+    t = target(genre)
+    ref, allow = t["reference"], t.get("allowance", {})
     rows = []
-    for k, rule in TARGET["gate"].items():
+    for k, rule in t["gate"].items():
         a, v = allow.get(k, 1.0), study.get(k)
         if "min" in rule:
             bar = ref[k] * rule["min"] * a

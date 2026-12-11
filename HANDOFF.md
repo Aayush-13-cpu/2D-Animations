@@ -4,7 +4,7 @@ The previous Claude account expired. This file says where the project stands and
 Read `CLAUDE.md` next (the rules), then the memory index the harness loads (`~/.claude/projects/-home-sisyphus-Music-live-2D-animation/memory/MEMORY.md`, same machine).
 
 ## What this is
-A free, cloud-rendered 2D explainer pipeline: one hand-labelled `videos/<id>/script.json` per video -> narration
+A free, cloud-rendered 2D explainer pipeline: one hand-labelled `<genre>/videos/<id>/script.json` per video -> narration
 (Kokoro + Whisper) and rendering (Playwright + FFmpeg) on GitHub Actions -> a GitHub release of mp4s.
 Three channels: `jesus` (genre `gospel`, 10 scripts), `osho` (`zen`, 10), `lore` (superheroes, 2).
 Goal: lift quality from ~6/10 to 10/10.
@@ -23,7 +23,7 @@ Goal: lift quality from ~6/10 to 10/10.
 ## Where things live
 | What | Where |
 |---|---|
-| Scripts (authored) | `videos/<id>/script.json` (validated by `schemas/script_schema.py`) |
+| Scripts (authored) | `<genre>/videos/<id>/script.json` (validated by `schemas/script_schema.py`) |
 | Script sources (DSL, local only) | `~/.cache/2d-anim-scratch/scripts/*.s`, compiled by `~/.cache/2d-anim-scratch/fixo.py` + `scriptc2.py` |
 | Python venv | `~/.cache/2d-anim-scratch/venv/bin/python` |
 | Engine | `engine/adapt.py` (script + timing -> manifest), `engine/stage.html` (renderer, THEMES = looks), `engine/qa.py` |
@@ -39,12 +39,12 @@ DSL line tokens: `a=` actors, `d=who:act[:arg]` actions, `e=` emotions, `o=` off
 cd "/home/sisyphus/Music/live/2D animation"
 ~/.cache/2d-anim-scratch/venv/bin/python tests/test_pipeline.py          # must be OK
 # rebuild a narrated video's manifest on its real timing + QA (videos with beats.json):
-~/.cache/2d-anim-scratch/venv/bin/python -c "import sys,json; sys.path[:0]=['engine','schemas']; import adapt,qa; v='the-prodigal-son'; m,_=adapt.build(v); json.dump(m,open(f'videos/{v}/manifest.json','w')); print([i for i in qa.check(m) if i[0]=='ERROR'][:3], len(qa.unseen(m)))"
+~/.cache/2d-anim-scratch/venv/bin/python -c "import sys,json; sys.path[:0]=['engine','schemas']; import adapt,qa; v='the-prodigal-son'; m,_=adapt.build(v); json.dump(m,open(f'gospel/videos/{v}/manifest.json','w')); print([i for i in qa.check(m) if i[0]=='ERROR'][:3], len(qa.unseen(m)))"
 # preview one frame (half size):
 python3 -m http.server 8765 --bind 127.0.0.1 &   # from the repo root
 google-chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1920,1080 --force-device-scale-factor=0.5 \
   --virtual-time-budget=20000 --screenshot=$HOME/.cache/2d-anim-scratch/shots/x.png \
-  "http://127.0.0.1:8765/engine/stage.html?video=the-prodigal-son&frame=300"
+  "http://127.0.0.1:8765/engine/stage.html?video=gospel/the-prodigal-son&frame=300"
 ```
 
 ## Render and release (GitHub Actions, repo Aayush-13-cpu/2D-Animations)

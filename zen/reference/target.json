@@ -1,0 +1,38 @@
+{
+ "about": "No zen target video yet: these are the lore target's numbers with a calmer allowance (ink wash: grey frames score lower on the same cuts). Put a zen target in zen/reference/, measure it with review/study.py and replace `reference` with its numbers.",
+ "reference": {
+  "cuts_per_min": 28.1,
+  "shot_s_median": 1.88,
+  "camera_moving_share": 0.46,
+  "inside_motion_median": 50.05,
+  "still_share (no camera, inside < 1)": 0.006,
+  "frame_use (grid cells with detail)": 0.77,
+  "saturation_mean": 0.404
+ },
+ "gate": {
+  "cuts_per_min": {
+   "min": 0.85
+  },
+  "shot_s_median": {
+   "max": 1.35
+  },
+  "camera_moving_share": {
+   "min": 0.85
+  },
+  "inside_motion_median": {
+   "min": 0.8
+  },
+  "still_share (no camera, inside < 1)": {
+   "max": 2.0
+  },
+  "frame_use (grid cells with detail)": {
+   "min": 0.92
+  }
+ },
+ "allowance": {
+  "cuts_per_min": 0.5,
+  "inside_motion_median": 0.6,
+  "camera_moving_share": 0.8,
+  "shot_s_median": 1.4
+ }
+}
