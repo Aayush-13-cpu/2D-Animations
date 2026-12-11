@@ -22,23 +22,21 @@ def gate(study: dict, genre: str) -> dict:
     t = target(genre)
     ref, allow = t["reference"], t.get("allowance", {})
     rows = []
-    for k, rule in t["gate"].items():
+    for k, rule in t["gate"].items():  # a rule has a min, a max or both (a band around the target)
         a, v = allow.get(k, 1.0), study.get(k)
-        if "min" in rule:
-            bar = ref[k] * rule["min"] * a
-            ok = v is not None and v >= bar
-        else:
-            bar = ref[k] * rule["max"] * a
-            ok = v is not None and v <= bar
-        rows.append({"metric": k, "ours": v, "reference": ref[k], "bar": round(bar, 3), "need": "min" if "min" in rule else "max", "pass": ok})
+        lo = ref[k] * rule["min"] * a if "min" in rule else None
+        hi = ref[k] * rule["max"] * a if "max" in rule else None
+        ok = v is not None and (lo is None or v >= lo) and (hi is None or v <= hi)
+        bar = " ".join(s for s in (f">={lo:.3g}" if lo is not None else "", f"<={hi:.3g}" if hi is not None else "") if s)
+        rows.append({"metric": k, "ours": v, "reference": ref[k], "bar": bar, "pass": ok})
     return {"genre": genre, "pass": all(r["pass"] for r in rows), "rows": rows}
 
 
 def table(g: dict) -> str:
     out = [f"reference gate ({g['genre']}): {'PASS' if g['pass'] else 'FAIL'}",
-           f"{'metric':38} {'ours':>8} {'bar':>8} {'ref':>8}"]
+           f"{'metric':38} {'ours':>8} {'bar':>14} {'ref':>8}"]
     for r in g["rows"]:
-        out.append(f"{r['metric']:38} {r['ours']!s:>8} {('>=' if r['need'] == 'min' else '<=') + str(r['bar']):>8} {r['reference']!s:>8}  {'ok' if r['pass'] else 'FAIL'}")
+        out.append(f"{r['metric']:38} {r['ours']!s:>8} {r['bar']:>14} {r['reference']!s:>8}  {'ok' if r['pass'] else 'FAIL'}")
     return "\n".join(out)
 
 

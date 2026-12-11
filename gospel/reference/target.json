@@ -1,32 +1,37 @@
 {
- "about": "No gospel target video yet: these are the lore target's numbers (a top 2D explainer). Put a gospel target in gospel/reference/, measure it with review/study.py and replace `reference` with its numbers.",
+ "about": "The target: gospel/reference/ (BibleProject, \"The Birth of Jesus: Luke 1-2\", 2.9M views, youtu.be/_OLezoUvOEQ): the most-watched hand-crafted 2D animation of a gospel story, measured by review/study.py on its story (0-252 s; the live-action outro left out). It holds shots long (median 7.9 s), keeps the frame spare (frame use 0.44: figures against open, painted space) and puts its energy into acting (inside motion p90 122). Each bar is a band around it: cuts may run up to 4.5x its rate, because a 15-20 min video of cut-out figures cannot hold a 5 min film's long takes.",
  "reference": {
-  "cuts_per_min": 28.1,
-  "shot_s_median": 1.88,
-  "camera_moving_share": 0.46,
-  "inside_motion_median": 50.05,
-  "still_share (no camera, inside < 1)": 0.006,
-  "frame_use (grid cells with detail)": 0.77,
-  "saturation_mean": 0.404
+  "cuts_per_min": 4.5,
+  "shot_s_median": 7.88,
+  "camera_moving_share": 0.41,
+  "inside_motion_median": 19.36,
+  "inside_motion_p90": 122.33,
+  "still_share (no camera, inside < 1)": 0.041,
+  "frame_use (grid cells with detail)": 0.44,
+  "saturation_mean": 0.334
  },
  "gate": {
   "cuts_per_min": {
-   "min": 0.85
+   "min": 1.0,
+   "max": 4.5
   },
   "shot_s_median": {
-   "max": 1.35
+   "max": 1.0
   },
   "camera_moving_share": {
    "min": 0.85
   },
   "inside_motion_median": {
+   "min": 1.0
+  },
+  "inside_motion_p90": {
    "min": 0.8
   },
   "still_share (no camera, inside < 1)": {
-   "max": 2.0
+   "max": 1.0
   },
   "frame_use (grid cells with detail)": {
-   "min": 0.92
+   "min": 1.0
   }
  },
  "allowance": {}

@@ -1,28 +1,30 @@
 # Writing zen scripts like the target
 
-No zen target video yet: write to the lore target's craft (below) until one is put in `zen/reference/`. Zen is
-calmer: its gate allows fewer cuts (`zen/reference/target.json`), so lines can run a little longer.
+**Target:** TED-Ed, *Zen kōans: Unsolvable enigmas designed to break your brain* (Puqun Li, animated by Cabong
+Studios, 3.1M views): `script.txt` here. Bars: `target.json`.
 
-## What the target does (lore/reference, measured 2026-12-11)
-- 23.9 min, ~4,700 words (~196 a minute), 517 sentences: median 8 words a sentence, 90% at 17 or fewer. Five questions in all.
-- **Cold open on the climax image, then one question.** It starts on the end state (the god on his throne, still masked),
-  asks the one question the whole video answers (why keep the mask?), then: "to answer that, we have to go back".
-- **Chronological after the open,** in short episodes. Each episode ends on a turn or a dry irony in one short sentence
-  ("Naturally, he found a way to spoil it."). Nobody is introduced without a one-line character note.
-- **One concrete fact a sentence,** said plainly, picturable (every sentence becomes a shot at ~2 s a cut). No abstract
-  summary sentences; feelings are shown by what people do.
-- **Returns to the opening image at ~80%** ("This is the throne at the center of the world"), now understood.
-- **Ends with a run of parallel short sentences** that recap the ironies, then answers the opening question in one line.
+## The voice: a calm guide who refuses to give the answer
+Unhurried, curious, a little amused. It tells short parables crisply, offers readings ("one popular reading
+suggests..."), and never claims to have solved them: the point is to sit with the puzzle.
+
+## What the target does (measured 2026-12-11)
+- **Slow:** ~137 words a minute (our lore target: ~196). Room for silence after each punch line.
+- **Opens with one big question** ("How do we explain the unexplainable?"), then turns it ("why do we need an explanation?").
+- **Context in three sentences:** who, where, when (monks in China, 9th-13th century), what the word means
+  (gong-an = "public case"), how many (1,700). Then straight into stories.
+- **Each parable is told bare:** two named people, a place, one act, one line of dialogue as the punch ("I left the
+  traveler there. Are you still carrying her?"). Then one reading, framed as a possibility, not a verdict.
+- **Two or three parables build one idea** (no attachment; no either/or thinking). It ends by turning the question back
+  on the viewer: struggling with it *is* the lesson.
+
+## Its look (what the engine must give it)
+A resting camera (moving only 21% of the time), few cuts (7.9 a minute), simple sets with air around the figures
+(frame use 0.53), and big, elastic acting when something happens (inside motion peaks 129): stillness, then a burst.
 
 ## Our format
-- `<genre>/videos/<id>/script.json`, validated by `schemas/script_schema.py`: character bible, then chapters -> scenes
-  -> lines. Every line is one sentence: `say`, `by` (speaker), `actors`, each actor's `emotion` + `intensity` and `action`.
-  Nothing is guessed from the words: a line that names a prop or an acted verb needs it in its labels.
-- Length: our voice reads ~170 words a minute, so 15-20 min = **2,600-3,400 words**, ~200 lines in 7-9 chapters.
-- Keep the target's sentence shape: one fact a line, 6-12 words typical, a short punch line ending each episode.
-
-## zen specifics
-- A traditional parable told in our own words. Never depict Osho as a character.
-- Cold open on the parable's moment of insight (the cup overflowing), then the question it answers.
-- Gentle humour and stillness; the insight lands in one plain sentence at the end.
-- Model: `zen/videos/empty-your-cup/script.json`.
+- `zen/videos/<id>/script.json` (`schemas/script_schema.py`); every line one sentence, labelled. 15-20 min =
+  ~2,200-2,800 words at a slow voice (the target's pace; set the narrator speed lower than lore's).
+- Three movements: the question and its context; the parable(s), told bare with their punch lines in direct speech;
+  the readings, then the question handed back. Humour comes from the characters, never from the narrator mocking them.
+- Never depict Osho as a character; tell traditional parables in our own words.
+- Model so far: `zen/videos/empty-your-cup/script.json` (rewrite toward this voice).

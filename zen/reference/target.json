@@ -1,38 +1,38 @@
 {
- "about": "No zen target video yet: these are the lore target's numbers with a calmer allowance (ink wash: grey frames score lower on the same cuts). Put a zen target in zen/reference/, measure it with review/study.py and replace `reference` with its numbers.",
+ "about": "The target: zen/reference/ (TED-Ed, \"Zen koans: Unsolvable enigmas designed to break your brain\", Puqun Li, Cabong Studios, 3.1M views, youtu.be/9p5Oi4wPVVo): the most-watched crafted animation of zen parables, measured by review/study.py on its story (0-281 s; the credits left out). Few cuts (7.9 a minute), a camera that mostly rests (moving 21%), still moments broken by big, rubbery acting (inside motion p90 129), simple sets with air around the figures (frame use 0.53). Each bar is a band around it: cuts up to 2x its rate for a long video.",
  "reference": {
-  "cuts_per_min": 28.1,
-  "shot_s_median": 1.88,
-  "camera_moving_share": 0.46,
-  "inside_motion_median": 50.05,
-  "still_share (no camera, inside < 1)": 0.006,
-  "frame_use (grid cells with detail)": 0.77,
-  "saturation_mean": 0.404
+  "cuts_per_min": 7.9,
+  "shot_s_median": 4.07,
+  "camera_moving_share": 0.21,
+  "inside_motion_median": 10.49,
+  "inside_motion_p90": 129.19,
+  "still_share (no camera, inside < 1)": 0.032,
+  "frame_use (grid cells with detail)": 0.53,
+  "saturation_mean": 0.375
  },
  "gate": {
   "cuts_per_min": {
-   "min": 0.85
+   "min": 1.0,
+   "max": 2.0
   },
   "shot_s_median": {
-   "max": 1.35
+   "max": 1.0
   },
   "camera_moving_share": {
    "min": 0.85
   },
   "inside_motion_median": {
+   "min": 1.0
+  },
+  "inside_motion_p90": {
    "min": 0.8
   },
   "still_share (no camera, inside < 1)": {
-   "max": 2.0
+   "max": 1.0
   },
   "frame_use (grid cells with detail)": {
    "min": 0.92
   }
  },
- "allowance": {
-  "cuts_per_min": 0.5,
-  "inside_motion_median": 0.6,
-  "camera_moving_share": 0.8,
-  "shot_s_median": 1.4
- }
+ "allowance": {}
 }

@@ -1,28 +1,33 @@
 # Writing gospel scripts like the target
 
-No gospel target video yet: write to the lore target's craft (below) until one is put in `gospel/reference/`.
+**Target:** BibleProject, *The Birth of Jesus: Luke 1-2* (2.9M views): `script.txt` here (and `script_parables.txt`,
+their *Why Jesus Told Parables*, for how they explain a parable). Bars: `target.json`.
 
-## What the target does (lore/reference, measured 2026-12-11)
-- 23.9 min, ~4,700 words (~196 a minute), 517 sentences: median 8 words a sentence, 90% at 17 or fewer. Five questions in all.
-- **Cold open on the climax image, then one question.** It starts on the end state (the god on his throne, still masked),
-  asks the one question the whole video answers (why keep the mask?), then: "to answer that, we have to go back".
-- **Chronological after the open,** in short episodes. Each episode ends on a turn or a dry irony in one short sentence
-  ("Naturally, he found a way to spoil it."). Nobody is introduced without a one-line character note.
-- **One concrete fact a sentence,** said plainly, picturable (every sentence becomes a shot at ~2 s a cut). No abstract
-  summary sentences; feelings are shown by what people do.
-- **Returns to the opening image at ~80%** ("This is the throne at the center of the world"), now understood.
-- **Ends with a run of parallel short sentences** that recap the ironies, then answers the opening question in one line.
+## The voice: a teacher reading the text with you
+Not a storyteller doing voices and not a hype explainer: a Bible teacher walking a friend through the passage and
+showing how it is *built*. The story is told in order, and every few sentences the teacher steps back to say why it
+matters: "And Luke's setting up a parallel here, with Abraham and Sarah..."
+
+## What the target does (measured 2026-12-11)
+- ~180 words a minute, conversational: contractions, "freaks him out", "their minds are blown". Questions it answers at
+  once ("What's this all about? Well...", "But how is he going to arrive?").
+- **Opens on the place and its promise,** not on the climax: Jerusalem, the temple, what the prophets said God would do there.
+- **Each scene: what happens -> what it echoes -> what it means.** It links each moment back to the Hebrew Scriptures
+  (a barren couple = Abraham and Sarah; the Spirit over Mary = the Spirit over the waters in Genesis 1). It gives what
+  names mean (Jesus = "the Lord saves"), and the political setting in one line (Herod, a puppet king under Rome).
+- **One big idea runs through it** (God's kingdom turns the world upside down) and every scene adds a piece of it. The
+  narrator says it outright at the end: "everything is backwards in Luke's story, and that's the point."
+- People's key words in direct speech (Mary: "how is this possible?"); the narration reacts like a person ("Exactly!").
+
+## Its look (what the engine must give it)
+Long shots (median 7.9 s) in open, painted space (frame use 0.44): a few figures, a lot of sky and land, light doing
+the mood. Energy comes from figures acting (a shepherd recoiling, Mary looking up), not from cutting. Maps when the
+story moves between places.
 
 ## Our format
-- `<genre>/videos/<id>/script.json`, validated by `schemas/script_schema.py`: character bible, then chapters -> scenes
-  -> lines. Every line is one sentence: `say`, `by` (speaker), `actors`, each actor's `emotion` + `intensity` and `action`.
-  Nothing is guessed from the words: a line that names a prop or an acted verb needs it in its labels.
-- Length: our voice reads ~170 words a minute, so 15-20 min = **2,600-3,400 words**, ~200 lines in 7-9 chapters.
-- Keep the target's sentence shape: one fact a line, 6-12 words typical, a short punch line ending each episode.
-
-## gospel specifics
-- A gospel story or parable retold in our own words; each line keeps its `verse` reference.
-- Cold open on the story's turning point (the father running, the stranger kneeling at the roadside), then the question
-  the teaching answers. The characters speak their key lines in their own voices.
-- End by making the teaching plain in one or two sentences, after the recap run.
-- Model: `gospel/videos/the-good-samaritan/script.json`.
+- `gospel/videos/<id>/script.json` (`schemas/script_schema.py`); every line one sentence, labelled speaker, actors,
+  emotion, action and `verse`. 15-20 min = 2,600-3,400 words at our ~170 words a minute.
+- Chapters follow the passage's own sections. In each, alternate story lines and "why it matters" lines; "why it
+  matters" lines still stage someone (the teacher points at the scroll, a map pin, the Old Testament scene as a cutaway).
+- End with the one big idea in two plain sentences, then a single line inviting the viewer to read the passage.
+- Model so far: `gospel/videos/the-good-samaritan/script.json` (rewrite toward this voice).

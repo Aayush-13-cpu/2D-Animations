@@ -204,7 +204,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   every set is furnished (`dress`, by place and period), a foreground at 1.35x parallax frames wide shots; a change of
   sky re-establishes; speaker and addressee turn to each other; lying figures are framed where they lie.
 - **Review loop (target: the reference):** workflow 2 grades every full render with `review/gate.py` (bars in
-  `<genre>/reference/target.json`; zen gets a calmer allowance). Codex is the checker and validator: `python review/validate.py
+  `<genre>/reference/target.json`, a band around each genre's own target video). Codex is the checker and validator: `python review/validate.py
   <render run id> <video>` -> `review/out/<id>/verdict.md` (VERDICT PASS/FAIL + ranked engine changes). Claude
   implements them (engine first, every video gains), tests, renders, and validates again until Codex says PASS.
   `review/council.py` (Codex fidelity + agy visual) and `review/fidelity.md` -> `review/apply_edits.py` check the script.
