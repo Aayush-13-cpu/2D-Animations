@@ -41,10 +41,10 @@ PEOPLE = {
     "farmer": ("#6aa84f", "#4f8a3a", "#e8c068", "#d9a070", "short"),
     "dancer": ("#c8408c", "#a02e6e", "#f4c542", "#e2b088", "long"),
     "widow": ("#4a3a5a", "#382a46", "#6a5a7a", "#d29a6e", "long"),
-    "workman": ("#6b5a45", "#4a4f5a", "#d8c9a8", "#e0ac7e", "short"),  # waistcoat, rolled shirt sleeves, flat cap
+    "workman": ("#6b5a45", "#4a4f5a", "#d8c9a8", "#e0ac7e", "suit"),  # waistcoat, rolled shirt sleeves, flat cap
     "lady": ("#5a4a6e", "#4a3c5c", "#e8dcc4", "#f0c8a0", "long"),  # long day dress, shawl, bonnet tied under the chin
     "maid": ("#3c4a5c", "#323e4e", "#f6f3ec", "#f0c8a0", "long"),  # dark servant's dress, white cap and apron
-    "soldier": ("#b22222", "#9a1c1c", "#f6f3ec", "#e8b88e", "short"),  # British redcoat: shako, white cross-belts
+    "soldier": ("#b22222", "#9a1c1c", "#f6f3ec", "#e8b88e", "suit"),  # British redcoat: shako, white cross-belts
     "legionary": ("#a3261c", "#86201a", "#c9a24a", "#d9a272", "short"),  # Roman legionary: bronze galea, red crest, banded armour
     "townsman": ("#3a3530", "#2c2824", "#c9b89a", "#e0ac7e", "long"),  # Prague Jewish quarter: long dark coat, flat hat, beard
     "townswoman": ("#5a3a3a", "#47302f", "#d8cfc0", "#e8b88e", "long"),  # dark dress, shawl, headscarf
@@ -56,7 +56,7 @@ PEOPLE = {
     "pharisee": ("#3a4a6e", "#2e3c5a", "#f2efe8", "#e0ac7e", "long"),  # blue robe, striped prayer shawl, phylactery
     "beggar": ("#8a7a5a", "#6e6046", "#a8946e", "#c98a5e", "short"),  # patched rags, crutch (the lame and the poor)
     "blind": ("#9a8a6a", "#7a6c50", "#e8dcc4", "#d29a6e", "long"),  # worn robe, a cloth over the eyes, a staff
-    "victor": ("#2a2a34", "#22222a", "#f2efe8", "#e8c0a0", "short"),  # young Victor at university: dark suit
+    "victor": ("#2a2a34", "#22222a", "#f2efe8", "#e8c0a0", "suit"),  # young Victor at university: dark suit
     "mephisto": ("#1a0f12", "#8a1a1e", "#c0282c", "#c4302c", "long"),  # red skin, black and crimson, high collar
     # the new gospel stories (Luke 10, 19; Mark 4; John 11)
     "priest": ("#f2efe8", "#d8d2c4", "#2f6fc0", "#e0ac7e", "long"),  # temple priest: white linen, blue sash, turban with a gold plate
@@ -64,20 +64,20 @@ PEOPLE = {
     "samaritan": ("#2f8a7a", "#236a5e", "#e8a33a", "#c98a5e", "long"),  # Samaritan trader: teal robe, striped orange head cloth
     "robber": ("#4a3e32", "#352c24", "#1e1e22", "#c98a5e", "short"),  # bandit of the Jericho road: black head wrap, stubble, scar
     # superhero lore (original stylised designs after the costumes' well-known silhouettes)
-    "tony": ("#6b7078", "#585d64", "#8fe0ff", "#e2b48c", "short"),  # Tony Stark: grey tee, goatee, the arc reactor glowing in his chest
+    "tony": ("#6b7078", "#585d64", "#8fe0ff", "#e2b48c", "suit"),  # Tony Stark: grey tee, goatee, the arc reactor glowing in his chest
     "yinsen": ("#8a7a5e", "#76684f", "#3a3a3a", "#c98a5e", "short"),  # Ho Yinsen: worn shirt, round glasses, short grey beard
-    "mk1": ("#8a9098", "#6e747c", "#9fe6ff", "#8a9098", "short"),  # Mark I: riveted scrap-iron armour, bucket helmet with slits
-    "ironman": ("#b3202a", "#8e1a22", "#e8b23a", "#b3202a", "short"),  # Mark III: red and gold, gold faceplate, white eye slits
-    "monger": ("#6f747c", "#565a61", "#9fe6ff", "#6f747c", "short"),  # Iron Monger: a hulking gunmetal suit, glowing visor
-    "obadiah": ("#34343c", "#28282f", "#f2efe8", "#e8b890", "short"),  # Obadiah Stane: bald, grey beard, dark suit
-    "pepper": ("#d9c7a8", "#c5b393", "#2f2a28", "#f3d2b0", "long"),  # Pepper Potts: strawberry-blonde hair, cream office dress
-    "rhodey": ("#3f5f8f", "#33507a", "#e0b040", "#7a4e32", "short"),  # James Rhodes: Air Force blues, ribbons, short hair
-    "omniman": ("#f2efe8", "#d9d5cb", "#c0282c", "#e8b890", "short"),  # Omni-Man: white suit, red cape, black hair, big moustache
-    "mark": ("#f2c21b", "#2a4fa0", "#1a2a5a", "#f0c8a0", "short"),  # Invincible: yellow chest, blue arms and legs, dark goggle mask
-    "debbie": ("#7a9a6a", "#66855a", "#f2efe8", "#f3d2b0", "long"),  # Debbie Grayson: auburn bob, green cardigan
-    "immortal": ("#1f2c4a", "#18233b", "#e0b040", "#e8b890", "short"),  # the Immortal: navy suit, gold emblem, widow's peak
-    "darkwing": ("#1e1e24", "#16161b", "#f2c21b", "#e8b890", "short"),  # Darkwing: black bat cowl and cape, yellow lenses
-    "redrush": ("#c0282c", "#9e1f24", "#f2c21b", "#f0c8a0", "short"),  # Red Rush: red speedster suit, yellow bolt, cowl
+    "mk1": ("#8a9098", "#6e747c", "#9fe6ff", "#8a9098", "suit"),  # Mark I: riveted scrap-iron armour, bucket helmet with slits
+    "ironman": ("#b3202a", "#8e1a22", "#e8b23a", "#b3202a", "suit"),  # Mark III: red and gold, gold faceplate, white eye slits
+    "monger": ("#6f747c", "#565a61", "#9fe6ff", "#6f747c", "suit"),  # Iron Monger: a hulking gunmetal suit, glowing visor
+    "obadiah": ("#34343c", "#28282f", "#f2efe8", "#e8b890", "suit"),  # Obadiah Stane: bald, grey beard, dark suit
+    "pepper": ("#d9c7a8", "#c5b393", "#2f2a28", "#f3d2b0", "suit"),  # Pepper Potts: strawberry-blonde hair, cream office dress
+    "rhodey": ("#3f5f8f", "#33507a", "#e0b040", "#7a4e32", "suit"),  # James Rhodes: Air Force blues, ribbons, short hair
+    "omniman": ("#f2efe8", "#d9d5cb", "#c0282c", "#e8b890", "suit"),  # Omni-Man: white suit, red cape, black hair, big moustache
+    "mark": ("#f2c21b", "#2a4fa0", "#1a2a5a", "#f0c8a0", "suit"),  # Invincible: yellow chest, blue arms and legs, dark goggle mask
+    "debbie": ("#7a9a6a", "#66855a", "#f2efe8", "#f3d2b0", "suit"),  # Debbie Grayson: auburn bob, green cardigan
+    "immortal": ("#1f2c4a", "#18233b", "#e0b040", "#e8b890", "suit"),  # the Immortal: navy suit, gold emblem, widow's peak
+    "darkwing": ("#1e1e24", "#16161b", "#f2c21b", "#e8b890", "suit"),  # Darkwing: black bat cowl and cape, yellow lenses
+    "redrush": ("#c0282c", "#9e1f24", "#f2c21b", "#f0c8a0", "suit"),  # Red Rush: red speedster suit, yellow bolt, cowl
     "warwoman": ("#b8862a", "#8e6820", "#c0282c", "#c98a5e", "short"),  # War Woman: bronze armour, winged helmet, a mace
     "innkeeper": ("#a85a2a", "#86461f", "#f2e6c8", "#e0ac7e", "short"),  # innkeeper: bald with a fringe, moustache, white apron
     "peter": ("#b0562e", "#8e4424", "#e8d8b0", "#c98a5e", "short"),  # Simon Peter: rust fisherman's tunic, curly greying hair and beard
@@ -86,7 +86,7 @@ PEOPLE = {
     "martha": ("#b8613a", "#964d2c", "#f2e6c8", "#d29a6e", "long"),  # Martha of Bethany: orange robe, white head cloth, apron
     "lazarus": ("#f2efe8", "#d8d2c4", "#e8dcc4", "#d8b090", "long"),  # Lazarus: grave linen wound in strips, dark hair
     # zen parables
-    "professor": ("#3a3a4a", "#2c2c3a", "#8a8a9a", "#e8b88e", "long"),  # Meiji professor: dark kimono and hakama, round spectacles
+    "professor": ("#3a3a4a", "#2c2c3a", "#8a8a9a", "#e8b88e", "suit"),  # Meiji professor: dark kimono and hakama, round spectacles
     "buddha": ("#d9822b", "#b86a1f", "#f4c542", "#d9a070", "long"),  # the Buddha: saffron robe, hair in curls and a topknot
     "lion": ("#d9a040", "#b8862e", "#8a4a1f", "#e0b060", "short"),  # the young lion raised by sheep: golden coat, brown mane
     "old_lion": ("#c09040", "#9a7430", "#d8d0c0", "#d8b070", "short"),  # the old lion: greying coat, white mane
@@ -112,72 +112,130 @@ def darken(hex_: str, k: float) -> str:
     return "#" + "".join(f"{round(int(hex_[i:i + 2], 16) * (1 - k)):02x}" for i in (1, 3, 5))
 
 
-def pupil(px: float, py: float, pr: float, fill: str = INK) -> str:  # class="pupil": stage.html shifts these for eye direction
-    return (f'<g class="pupil"><circle cx="{px}" cy="{py}" r="{pr}" fill="{fill}" stroke="none"/>'
-            f'<circle cx="{px + pr * 0.35:.1f}" cy="{py - pr * 0.4:.1f}" r="{max(1.0, pr * 0.38):.1f}" fill="{WHITE}" stroke="none"/></g>')
+def lighten(hex_: str, k: float) -> str:
+    return "#" + "".join(f"{round(int(hex_[i:i + 2], 16) + (255 - int(hex_[i:i + 2], 16)) * k):02x}" for i in (1, 3, 5))
 
 
-def face_groups(white: str = WHITE, ink: str = INK) -> str:
-    eye = lambda cx, rx, ry, px, pr: f'<ellipse cx="{cx}" cy="-142" rx="{rx}" ry="{ry}" fill="{white}"/>' + pupil(px, -141, pr, ink)
-    eyes = {
-        "neutral": eye(-12, 12, 14, -9, 5) + eye(12, 12, 14, 9, 5),
-        "shocked": eye(-13, 13.5, 17, -12, 2.6) + eye(13, 13.5, 17, 12, 2.6),
-        "angry": (f'<path d="M-24 -150 L0 -142 Q0 -128 -12 -128 Q-24 -128 -24 -140 Z" fill="{white}"/>'
-                  f'<path d="M24 -150 L0 -142 Q0 -128 12 -128 Q24 -128 24 -140 Z" fill="{white}"/>'
-                  + pupil(-9, -137, 4, ink) + pupil(9, -137, 4, ink)),
-        "happy": '<path d="M-22 -138 Q-12 -152 -2 -138" fill="none" stroke-width="3.4"/><path d="M2 -138 Q12 -152 22 -138" fill="none" stroke-width="3.4"/>',
-        "closed": '<path d="M-22 -141 Q-12 -134 -2 -141" fill="none"/><path d="M2 -141 Q12 -134 22 -141" fill="none"/>',
-        # sad: lids droop at the outer corners, looking down; narrow: level half-closed lids (sly, scornful, resolved)
-        "sad": (f'<path d="M-24 -139 L-1 -149 Q1 -128 -12 -128 Q-25 -128 -24 -139 Z" fill="{white}"/>'
-                f'<path d="M24 -139 L1 -149 Q-1 -128 12 -128 Q25 -128 24 -139 Z" fill="{white}"/>'
-                + pupil(-11, -134, 4.2, ink) + pupil(11, -134, 4.2, ink)),
-        "narrow": (f'<path d="M-24 -142 L0 -142 Q0 -130 -12 -130 Q-24 -130 -24 -142 Z" fill="{white}"/>'
-                   f'<path d="M24 -142 L0 -142 Q0 -130 12 -130 Q24 -130 24 -142 Z" fill="{white}"/>'
-                   + pupil(-10, -136, 4, ink) + pupil(10, -136, 4, ink)),
-    }
+# Each genre draws people the way its own target video does (review: 2026-12-12). `lore`: big heads, clean flat shapes,
+# heavy eyelids. `gospel`: long bodies, small oval heads, almond eyes, a drawn nose. `zen`: big heads, big soft noses and
+# ears, a loose line. The joints and pivots are the same in all three; only `BUILD` scales them.
+GENRES = ("gospel", "zen", "lore")
+#        body scale, head scale x/y (about the neck), shoulder half-width
+BUILD = {"gospel": (1.4, 0.6, 0.68, 23), "zen": (1.0, 1.0, 1.0, 30), "lore": (1.0, 1.0, 1.0, 30)}
+FEMALE = {"woman", "widow", "nun", "dancer", "lady", "maid", "townswoman", "martha", "pepper", "debbie", "warwoman", "lioness"}
+BROWS = {k: "#8d867b" for k in ("master", "elder", "nasruddin", "pharisee", "priest", "blind", "obadiah")} | {"pepper": "#a5602c", "debbie": "#7a3a1c"}
+LINE = "var(--line, #2b2118)"  # contours: stage.html sets the colour per genre (a soft tone, a brush brown); features stay INK
+
+
+def face_groups(genre: str, skin: str, white: str = WHITE, ink: str = INK, iris: str = "#6b4426", female: bool = False, brow: str = INK) -> str:
+    lid, crease = darken(skin, 0.1), darken(skin, 0.38)
+    if genre == "gospel":  # almond eyes under real brows, after painted faces
+        X, Y, RX, RY, R = 19, -140, 13, 7, 6
+        ball = f'M{{l}} {Y + 1} Q{{c}} {Y - 2 * RY} {{r}} {Y - 1} Q{{c}} {Y + 1.7 * RY:.1f} {{l}} {Y + 1} Z'
+    else:
+        X, Y, RX, RY, R = (12, -142, 12, 14, 6) if genre == "lore" else (13, -144, 11.5, 13, 4.6)
+        ball = None
+
+    def eye(side, lower=0.0, ry=RY, r=R, dy=1.0, tilt=0.0):
+        """One eye: the white, the looking pupil, and an upper lid that covers `lower` of it (tilt: inner end lower)."""
+        c = X * side
+        if ball:
+            k = ry / RY
+            shape = f'<path d="{ball.format(l=c - RX, c=c, r=c + RX)}" fill="{white}" stroke="none"' + (f' transform="translate(0 {Y * (1 - k):.1f}) scale(1 {k:.2f})"' if k != 1 else "") + "/>"
+        else:
+            shape = f'<ellipse cx="{c}" cy="{Y}" rx="{RX}" ry="{ry}" fill="{white}" stroke-width="1.6"/>'
+        px = c - 2.5 * side
+        look = (f'<g class="pupil"><circle cx="{px}" cy="{Y + dy}" r="{r}" fill="{iris if ink == INK else ink}" stroke="none"/>'
+                f'<circle cx="{px}" cy="{Y + dy}" r="{r * 0.56:.1f}" fill="{ink}" stroke="none"/>'
+                f'<circle cx="{px + r * 0.35:.1f}" cy="{Y + dy - r * 0.4:.1f}" r="{max(1.0, r * 0.3):.1f}" fill="{WHITE}" stroke="none"/></g>')
+        top, cut = Y - ry - 2, Y - ry + 2 * ry * lower
+        inner, outer = cut + tilt, cut - tilt
+        xo, xi = c + side * (RX + 1.5), c - side * (RX + 1.5)
+        if not ball:  # the lid's edge is a chord of the eye, so it never runs past it
+            hw = lambda y: RX * math.sqrt(max(0.05, 1 - ((y - Y) / ry) ** 2))
+            xo, xi = c + side * (hw(outer) + 0.8), c - side * (hw(inner) + 0.3)
+        over = f"Q{c} {top - 4} {xi} {top - 1} L{xi}" if ball else f"A{RX + 0.8} {ry + 0.8} 0 0 {0 if side > 0 else 1} {xi:.1f}"
+        lids = (f'<path d="M{xo:.1f} {top - 1 if ball else round(outer, 1)} {over} {inner:.1f} Q{c} {(inner + outer) / 2 + (2 if not ball else -3):.1f} {xo:.1f} {outer:.1f} Z" fill="{lid}" stroke="none"/>' if lower else "")
+        lash = (f'<path d="M{xi:.1f} {inner:.1f} Q{c} {(inner + outer) / 2 + (2 if not ball else -3):.1f} {xo:.1f} {outer:.1f}" fill="none" stroke-width="{3.4 if female or ball else 2.4}"/>' if lower else
+                f'<path d="M{c - RX} {Y + 1} Q{c} {Y - 2 * ry:.1f} {c + RX} {Y - 1}" fill="none" stroke-width="3"/>' if ball else "")
+        if female and not (lower == 0 and not ball):
+            lash += f'<path d="M{xo - side:.1f} {outer:.1f} L{xo + 4 * side:.1f} {outer - 4:.1f}" fill="none" stroke-width="2.6"/>'
+        return shape + look + lids + lash
+    both = lambda **k: eye(-1, **k) + eye(1, **k)
+    if genre == "gospel":
+        arcs = lambda up: "".join(f'<path d="M{c - RX} {Y} Q{c} {Y + (-9 if up else 8)} {c + RX} {Y}" fill="none" stroke-width="3.2"/>' for c in (-X, X))
+        eyes = {"neutral": both(lower=0.16), "shocked": both(ry=10.5, r=4.6), "angry": both(lower=0.3, tilt=3), "happy": arcs(True), "closed": arcs(False),
+                "sad": both(lower=0.36, tilt=-2.4, dy=2.5), "narrow": both(lower=0.42, r=5)}
+    else:
+        arcs = lambda up: "".join(f'<path d="M{c - RX + 1} {Y + (4 if up else 1)} Q{c} {Y + (-11 if up else 9)} {c + RX - 1} {Y + (4 if up else 1)}" fill="none" stroke-width="3.2"/>' for c in (-X, X))
+        eyes = {"neutral": both(lower=0.2), "shocked": both(ry=RY + 3, r=R * 0.55), "angry": both(lower=0.3, tilt=4.5, dy=3), "happy": arcs(True), "closed": arcs(False),
+                "sad": both(lower=0.36, tilt=-4, dy=5), "narrow": both(lower=0.46, dy=3)}
+    bw = {"gospel": 4.2, "zen": 5.6, "lore": 4.4}[genre] - (1.6 if female else 0)
+    by = -156 if genre == "gospel" else -161
+    o = 33 if genre == "gospel" else 24
     brows = {
-        "neutral": '<path d="M-22 -161 Q-12 -165 -4 -161" fill="none"/><path d="M4 -161 Q12 -165 22 -161" fill="none"/>',
-        "angry": '<path d="M-23 -166 L-3 -157" fill="none"/><path d="M23 -166 L3 -157" fill="none"/>',
-        "worried": '<path d="M-22 -158 L-4 -166" fill="none"/><path d="M22 -158 L4 -166" fill="none"/>',
-        "raised": '<path d="M-23 -165 Q-13 -176 -3 -168" fill="none"/><path d="M3 -168 Q13 -176 23 -165" fill="none"/>',
+        "neutral": f'<path d="M-{o} {by + 2} Q-{o - 12} {by - 5} -6 {by + 1}" fill="none"/><path d="M6 {by + 1} Q{o - 12} {by - 5} {o} {by + 2}" fill="none"/>',
+        "angry": f'<path d="M-{o} {by - 4} Q-{o - 10} {by - 2} -4 {by + 8}" fill="none"/><path d="M{o} {by - 4} Q{o - 10} {by - 2} 4 {by + 8}" fill="none"/>',
+        "worried": f'<path d="M-{o} {by + 5} Q-{o - 12} {by - 2} -6 {by - 5}" fill="none"/><path d="M{o} {by + 5} Q{o - 12} {by - 2} 6 {by - 5}" fill="none"/>',
+        "raised": f'<path d="M-{o} {by - 3} Q-{o - 11} {by - 14} -5 {by - 6}" fill="none"/><path d="M5 {by - 6} Q{o - 11} {by - 14} {o} {by - 3}" fill="none"/>',
     }
+    M, T = PAL["mouth"], PAL["tongue"]
+    teeth = lambda w, y: f'<path d="M-{w} {y} L{w} {y} L{w - 1.5} {y + 3.6} L-{w - 1.5} {y + 3.6} Z" fill="{WHITE}" stroke="none"/>'
     mouths = {  # Rhubarb shapes: A=MBP B=most consonants C=EH D=AA E=AO F=UW G=F/V H=L X=rest
-        "A": '<path d="M-9 -114 L9 -114" fill="none"/>',
-        "B": f'<path d="M-10 -116 Q0 -118 10 -116 Q8 -108 0 -108 Q-8 -108 -10 -116 Z" fill="{PAL["mouth"]}"/>'
-             f'<path d="M-8 -116 L8 -116 L7 -113 L-7 -113 Z" fill="{WHITE}" stroke="none"/>',
-        "C": f'<path d="M-11 -117 Q0 -119 11 -117 Q9 -104 0 -104 Q-9 -104 -11 -117 Z" fill="{PAL["mouth"]}"/>',
-        "D": f'<path d="M-12 -119 Q0 -121 12 -119 Q11 -100 0 -100 Q-11 -100 -12 -119 Z" fill="{PAL["mouth"]}"/>'
-             f'<path d="M-7 -104 Q0 -110 7 -104 Q0 -101 -7 -104 Z" fill="{PAL["tongue"]}" stroke="none"/>',
-        "E": f'<ellipse cx="0" cy="-112" rx="7" ry="8" fill="{PAL["mouth"]}"/>',
-        "F": f'<ellipse cx="0" cy="-112" rx="4" ry="5" fill="{PAL["mouth"]}"/>',
-        "G": f'<path d="M-9 -116 Q0 -118 9 -116 Q7 -108 0 -108 Q-7 -108 -9 -116 Z" fill="{PAL["mouth"]}"/>'
-             f'<path d="M-6 -117 L6 -117 L6 -113 L-6 -113 Z" fill="{WHITE}" stroke="none"/>',
-        "H": f'<path d="M-11 -117 Q0 -119 11 -117 Q9 -104 0 -104 Q-9 -104 -11 -117 Z" fill="{PAL["mouth"]}"/>'
-             f'<path d="M-5 -110 Q0 -117 5 -110 Z" fill="{PAL["tongue"]}" stroke="none"/>',
-        "X": '<path d="M-8 -115 Q0 -110 8 -115" fill="none"/>',
-        "S": f'<path d="M-13 -118 Q0 -116 13 -118 Q8 -105 0 -105 Q-8 -105 -13 -118 Z" fill="{PAL["mouth"]}"/>',  # smile (happy, at rest)
-        # resting mouths for emotions (stage.html picks them when the character is not speaking)
-        "frown": '<path d="M-9 -109 Q0 -117 9 -109" fill="none"/>',
-        "smirk": '<path d="M-8 -114 Q3 -112 11 -119" fill="none"/>',
-        "grit": f'<path d="M-11 -118 L11 -118 L10 -108 L-10 -108 Z" fill="{WHITE}"/><path d="M-10 -113 L10 -113 M-4 -118 L-4 -108 M4 -118 L4 -108" fill="none" stroke-width="1.4"/>',
+        "A": '<path d="M-10 -113 Q0 -111 10 -113" fill="none"/>',
+        "B": f'<path d="M-12 -117 Q0 -119 12 -117 Q10 -107 0 -107 Q-10 -107 -12 -117 Z" fill="{M}"/>' + teeth(10, -117.4),
+        "C": f'<path d="M-13 -118 Q0 -120 13 -118 Q11 -102 0 -102 Q-11 -102 -13 -118 Z" fill="{M}"/>' + teeth(11, -118.4) + f'<path d="M-7 -105 Q0 -110 7 -105 Q0 -102 -7 -105 Z" fill="{T}" stroke="none"/>',
+        "D": f'<path d="M-14 -120 Q0 -122 14 -120 Q13 -98 0 -98 Q-13 -98 -14 -120 Z" fill="{M}"/>' + teeth(12, -120.4) + f'<path d="M-9 -103 Q0 -111 9 -103 Q0 -98 -9 -103 Z" fill="{T}" stroke="none"/>',
+        "E": f'<ellipse cx="0" cy="-111" rx="8" ry="9" fill="{M}"/>',
+        "F": f'<ellipse cx="0" cy="-111" rx="5" ry="6" fill="{M}"/>',
+        "G": f'<path d="M-11 -116 Q0 -118 11 -116 Q9 -108 0 -108 Q-9 -108 -11 -116 Z" fill="{M}"/>' + teeth(9, -116.6),
+        "H": f'<path d="M-13 -118 Q0 -120 13 -118 Q11 -103 0 -103 Q-11 -103 -13 -118 Z" fill="{M}"/><path d="M-6 -109 Q0 -117 6 -109 Z" fill="{T}" stroke="none"/>',
+        "X": '<path d="M-10 -114 Q1 -108 11 -115" fill="none"/>',
+        "S": f'<path d="M-16 -119 Q0 -115 16 -119 Q11 -103 0 -103 Q-11 -103 -16 -119 Z" fill="{M}"/>' + '<path d="M-14 -118 Q0 -114.500 14 -118 L12 -113.500 Q0 -110.500 -12 -113.500 Z" fill="' + WHITE + '" stroke="none"/>',
+        "frown": '<path d="M-10 -108 Q0 -117 10 -108" fill="none"/>',
+        "smirk": '<path d="M-9 -113 Q5 -110 13 -120 M13 -120 L15 -117" fill="none"/>',
+        "grit": f'<path d="M-13 -119 Q0 -121 13 -119 L12 -107 Q0 -105 -12 -107 Z" fill="{WHITE}"/><path d="M-12 -113 L12 -113 M-5 -119 L-5 -106 M5 -119 L5 -106" fill="none" stroke-width="1.4"/>',
     }
     out = [f'<g id="eyes_{k}"{"" if k == "neutral" else " display=\"none\""}>{v}</g>' for k, v in eyes.items()]
-    out += [f'<g id="eyebrows_{k}" stroke-width="3.4"{"" if k == "neutral" else " display=\"none\""}>{v}</g>' for k, v in brows.items()]
-    out += [f'<g id="mouth_{k}"{"" if k == "X" else " display=\"none\""}>{v}</g>' for k, v in mouths.items()]
-    return "".join(out)
+    out += [f'<g id="eyebrows_{k}" stroke="{brow}" stroke-width="{bw:.1f}"{"" if k == "neutral" else " display=\"none\""}>{v}</g>' for k, v in brows.items()]
+    squeeze = ' transform="translate(0 -24) scale(0.86 0.78)"' if genre == "gospel" else ""  # a painted mouth is smaller
+    out += [f'<g id="mouth_{k}"{"" if k == "X" else " display=\"none\""}><g{squeeze}>{v}</g></g>' for k, v in mouths.items()]
+    nose = {"gospel": f'<path d="M4 -144 Q7 -132 11 -126 Q5 -121 -4 -124" fill="none" stroke="{crease}" stroke-width="3"/><path d="M4 -144 Q7 -132 11 -126 Q5 -122 1 -123 Z" fill="{crease}" opacity="0.35" stroke="none"/>',
+            "zen": f'<path d="M-11 -129 Q-13 -141 0 -141 Q14 -141 13 -129 Q11 -120 0 -120 Q-10 -120 -11 -129 Z" fill="{darken(skin, 0.06)}"/><path d="M-5 -134 Q0 -138 5 -136" fill="none" stroke="{WHITE}" stroke-width="2.4" opacity="0.6"/>',
+            "lore": f'<path d="M-3 -126 Q2 -122 6 -127" fill="none" stroke="{crease}" stroke-width="2.6"/>'}[genre]
+    return f'<g stroke="{INK}">' + "".join(out) + "</g>", nose
 
 
-def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str) -> str:
+def limb(x0, y0, x1, y1, r0, r1, fill, openend=False) -> str:
+    """A tapered limb piece from (x0, y0) to (x1, y1) with round ends. `openend`: the near end is a joint hidden in the
+    piece before it, so its outline runs only along the sides and round the far end: a bent elbow shows no seam."""
+    d = math.hypot(x1 - x0, y1 - y0)
+    nx, ny = -(y1 - y0) / d, (x1 - x0) / d
+    a, b, c, e = ((x0 + nx * r0, y0 + ny * r0), (x1 + nx * r1, y1 + ny * r1), (x1 - nx * r1, y1 - ny * r1), (x0 - nx * r0, y0 - ny * r0))
+    f = lambda p: f"{p[0]:.1f} {p[1]:.1f}"
+    shape = f'M{f(a)} L{f(b)} A{r1} {r1} 0 0 0 {f(c)} L{f(e)} A{r0} {r0} 0 0 0 {f(a)} Z'
+    if not openend:
+        return f'<path d="{shape}" fill="{fill}"/>'
+    return f'<path d="{shape}" fill="{fill}" stroke="none"/><path d="M{f(a)} L{f(b)} A{r1} {r1} 0 0 0 {f(c)} L{f(e)}" fill="none"/>'
+
+
+# hands in their own coordinates: palm centre at 0,0, fingers down, thumb toward the body (mirrored for the other side);
+# stage.html shows the one the gesture needs (hanging, spread, closed)
+HANDS = {
+    "rest": '<path d="M-6 -3 Q-11 0 -10.500 5 Q-9.500 8.500 -7 6 Q-6.600 3 -4 2 Z"/><path d="M-6.500 -7 L-7 4 Q-7.400 11.500 -4.700 12 Q-2.500 12.300 -2.400 9 Q-2.200 13.600 0.200 13.600 Q2.500 13.600 2.600 9.200 Q3.200 12.400 5 11.600 Q7.400 10.600 7 3.500 L6.500 -7 Z"/><path d="M-2.400 9.500 L-2.300 4.500 M2.600 9.600 L2.500 4.800" fill="none" stroke-width="1.5"/>',
+    "open": '<path d="M-6 -7 L-7 0 L-14 2.500 Q-17 4.500 -14.500 7 Q-12.500 8 -7 6.500 L-10.500 15 Q-10.800 18.500 -7.800 18.200 Q-6 17.800 -3.400 9.500 L-3 18.500 Q-2 21.500 0.300 20 Q1.200 19 1 9.500 L4.200 17.600 Q6.400 20 8 17.800 Q8.500 16 5.200 8.200 L10.500 13.500 Q13.500 14.500 13.600 11.800 Q13 9.500 7 2 L6.500 -7 Z"/>',
+    "fist": '<path d="M-6.500 -7 L-8 2 Q-8 9.500 -1 9.800 Q8 10 8 2 L6.500 -7 Z"/><path d="M-8 2 Q-3 6.500 3 3.500 M-3.500 9.500 L-3 6 M1 9.800 L1 5.800 M5 9 L4.600 5" fill="none" stroke-width="1.5"/>',
+}
+
+
+def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str, genre: str = "lore") -> str:
     hair = HAIR["brown"] if kind in ("jesus", "shepherd") else HAIR["dark"]
     back, top, beard, held, waist, behind = [], [], "", "", "", ""  # behind: drawn first inside the torso (capes)
     front, hand_r, wide, eyes, rest, pants = "", 8, 1.0, (WHITE, INK), None, shade
     blush_off = kind in ("mephisto", "lion", "old_lion", "lioness", "shadow", "mk1", "ironman", "monger")
-    if kind in ("jesus", "master", "buddha"):  # sunburst aureole behind the head
-        rays = "".join(f'<path d="M0 -138 L{70 * math.cos(a - .1):.1f} {-138 + 70 * math.sin(a - .1):.1f} '
-                       f'L{70 * math.cos(a + .1):.1f} {-138 + 70 * math.sin(a + .1):.1f} Z"/>'
-                       for a in (i * math.pi / 8 for i in range(16)))
-        back.append(f'<g fill="{PAL["glow"]}" stroke="none" opacity="0.8">{rays}</g>'
-                    f'<circle cx="0" cy="-138" r="56" fill="{PAL["gold"]}" opacity="0.35" stroke="none"/>')
+    if kind in ("jesus", "master", "buddha"):  # a thin gold nimbus and its glow behind the head
+        back.append(f'<circle cx="0" cy="-142" r="66" fill="{PAL["glow"]}" opacity="0.28" stroke="none"/><circle cx="0" cy="-142" r="60" fill="{PAL["glow"]}" opacity="0.3" stroke="none"/>'
+                    f'<circle cx="0" cy="-142" r="60" fill="none" stroke="{PAL["gold"]}" stroke-width="3"/>')
     if kind == "jesus":
         back.append(f'<path d="M-46 -150 Q-50 -92 -40 -84 L40 -84 Q50 -92 46 -150 Z" fill="{hair}"/>')
         top.append(f'<path d="M-46 -146 Q-44 -186 0 -184 Q44 -186 46 -146 Q30 -168 0 -164 Q-30 -168 -46 -146 Z" fill="{hair}"/>')
@@ -207,8 +265,6 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         beard = f'<path d="M-40 -126 Q-38 -76 0 -64 Q38 -76 40 -126 Q22 -106 0 -106 Q-22 -106 -40 -126 Z" fill="{HAIR["white"]}"/>'
     if kind == "master":
         beard = f'<path d="M-38 -126 Q-34 -70 0 -58 Q34 -70 38 -126 Q20 -106 0 -106 Q-20 -106 -38 -126 Z" fill="{HAIR["grey"]}"/>'
-        top.append(f'<path d="M-30 -168 Q-14 -176 -4 -170" fill="none" stroke="{HAIR["grey"]}" stroke-width="5"/>'
-                   f'<path d="M30 -168 Q14 -176 4 -170" fill="none" stroke="{HAIR["grey"]}" stroke-width="5"/>')
     if kind == "shepherd":
         beard = f'<path d="M-38 -126 Q-36 -98 0 -92 Q36 -98 38 -126 Q20 -108 0 -108 Q-20 -108 -38 -126 Z" fill="{hair}"/>'
         held = f'<path d="M5 -40 L5 -210 Q5 -232 24 -226" fill="none" stroke="{PAL["wood"]}" stroke-width="7"/>'
@@ -472,45 +528,83 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         held = (f'<path d="M39 -36 L39 -112" stroke="{PAL["wood_dark"]}" stroke-width="6"/>'
                 f'<path d="M39 -146 Q55 -146 55 -130 Q55 -114 39 -114 Q23 -114 23 -130 Q23 -146 39 -146 Z" fill="#8a9098"/>'
                 f'<path d="M39 -156 L39 -146 M59 -130 L55 -130 M19 -130 L23 -130" stroke="#8a9098" stroke-width="5"/>')
-    hem = "-6" if length == "long" else "-26"
-    hx = 44 if length == "long" else 38
-    outline = f'M-30 -98 Q0 -106 30 -98 L{hx} {hem} Q0 {int(hem) + 8} -{hx} {hem} Z'
-    body = (f'<g transform="scale({wide} 1)"><path d="{outline}" fill="{robe}"/>'
-            f'<path d="M12 -101 Q22 -101 30 -98 L{hx} {hem} Q{hx - 12} {int(hem) + 4} {hx - 20} {int(hem) + 5} Z" fill="{darken(robe, 0.14)}" stroke="none"/>'
-            f'<path d="{outline}" fill="none"/></g>')
-    if kind in ("jesus", "master", "monk", "dancer"):
-        body += f'<path d="M-18 -100 L-6 -104 L30 -14 L18 -8 Z" fill="{acc}"/>'
+    female = kind in FEMALE
+    kb, kx, ky, sh = BUILD[genre]
+    sw = round(SW / kb, 2)  # the same line whatever the build's scale
+    dark, deep, light = darken(robe, 0.14), darken(robe, 0.26), lighten(robe, 0.14)
+    if length == "long":  # a robe: waist, then folds spreading to a swinging hem
+        w = 24 if female else 28
+        outline = (f'M-30 -98 Q0 -105 30 -98 Q33 -84 {w} -62 Q36 -34 43 -8 Q34 -2 22 -5 Q10 -1 -2 -4 Q-16 -1 -24 -5 Q-36 -2 -43 -8 Q-36 -34 -{w} -62 Q-33 -84 -30 -98 Z')
+        folds = (f'<path d="M14 -101 Q24 -100 30 -98 Q33 -84 {w} -62 Q36 -34 43 -8 Q34 -2 24 -5 Q20 -40 14 -62 Q18 -84 14 -101 Z" fill="{dark}"/>'
+                 f'<path d="M-6 -58 Q-4 -30 2 -4 L-8 -3 Q-12 -30 -6 -58 Z M10 -56 Q16 -30 22 -5 L14 -4 Q10 -32 10 -56 Z M-18 -58 Q-24 -30 -24 -5 L-31 -3.500 Q-28 -32 -18 -58 Z" fill="{deep}" opacity="0.55"/>'
+                 f'<path d="M-27 -94 Q-30 -80 -25 -62 Q-33 -36 -39 -10 L-34 -8 Q-28 -38 -21 -62 Q-25 -80 -22 -97 Z" fill="{light}" opacity="0.7"/>')
+    elif length == "suit":  # modern clothes: shoulders, a waist, and trousers that start at the hips
+        w, h = (22, 27) if female else (27, 27)
+        outline = f'M-31 -98 Q0 -105 31 -98 Q35 -90 33 -80 Q{w + 4} -62 {w} -54 Q{w} -46 {h} -36 Q0 -31 -{h} -36 Q-{w} -46 -{w} -54 Q-{w + 4} -62 -33 -80 Q-35 -90 -31 -98 Z'
+        folds = (f'<path d="M14 -101 Q24 -100 31 -98 Q35 -90 33 -80 Q{w + 4} -62 {w} -54 Q{w} -46 {h} -36 Q18 -34 12 -33 Q20 -70 14 -101 Z" fill="{dark}"/>'
+                 f'<path d="M-{w} -54 Q-10 -48 -2 -50 Q-12 -44 -{w} -47 Z M{w} -56 Q12 -50 6 -52 Q14 -46 {w} -48 Z" fill="{deep}" opacity="0.6"/>'
+                 f'<path d="M-29 -94 Q-32 -82 -25 -62 L-21 -62 Q-27 -80 -24 -97 Z" fill="{light}" opacity="0.7"/>')
+    else:  # a belted tunic
+        w = 25 if female else 29
+        outline = f'M-30 -98 Q0 -105 30 -98 Q34 -84 {w} -58 Q36 -42 39 -27 Q28 -20 14 -23 Q0 -18 -14 -23 Q-28 -20 -39 -27 Q-36 -42 -{w} -58 Q-34 -84 -30 -98 Z'
+        folds = (f'<path d="M14 -101 Q24 -100 30 -98 Q34 -84 {w} -58 Q36 -42 39 -27 Q30 -21 22 -22 Q20 -44 14 -58 Q18 -84 14 -101 Z" fill="{dark}"/>'
+                 f'<path d="M-8 -56 Q-8 -36 -4 -21 L-13 -22 Q-14 -38 -8 -56 Z M9 -54 Q14 -38 17 -22 L10 -22 Q8 -38 9 -54 Z M-19 -56 Q-25 -40 -26 -23 L-32 -24 Q-28 -40 -19 -56 Z" fill="{deep}" opacity="0.55"/>'
+                 f'<path d="M-27 -94 Q-31 -78 -26 -60 L-21 -60 Q-26 -78 -22 -97 Z" fill="{light}" opacity="0.7"/>')
+    if kind in ("jesus", "master", "monk", "dancer"):  # a sash over one shoulder, narrow at the top, pleated
+        folds += (f'<path d="M-24 -100 Q-14 -104 -6 -103 Q8 -60 34 -12 L14 -4 Q-6 -50 -24 -100 Z" fill="{acc}"/>'
+                  f'<path d="M-16 -100 Q-2 -54 22 -8 M-10 -102 Q6 -56 29 -10" fill="none" stroke="{darken(acc, 0.22)}" stroke-width="1.8"/>')
     elif kind in ("man", "child", "seeker", "samurai", "shepherd"):
-        body += f'<path d="M-38 -34 L38 -34 L38 -26 L-38 -26 Z" fill="{shade}"/>'
-    arm = lambda s: (f'<g id="arm_{"left" if s < 0 else "right"}" data-pivot="{30 * s} -92">'
-                     f'<path d="M{37 * s} -97 L{25 * s} -94 L{30 * s} -64 L{42 * s} -66 Z" fill="{shade}"/>'
-                     f'<g id="forearm_{"left" if s < 0 else "right"}" data-pivot="{36 * s} -65">'
-                     f'<path d="M{42 * s} -67 L{30 * s} -64 L{33 * s} -44 L{44 * s} -46 Z" fill="{shade}"/>'
-                     f'{held if s > 0 else ""}<circle cx="{39 * s}" cy="-40" r="{hand_r}" fill="{skin}"/></g></g>')
-    held = held.replace("M5 ", "M39 ").replace("L5 ", "L39 ").replace("Q5 ", "Q39 ").replace(" 24 -226", " 58 -226") if held else ""
-    foot = lambda cx: f'<ellipse cx="{cx}" cy="-4" rx="11" ry="5" fill="{INK}"/>'
-    legs = (f'<g id="legs"><g id="leg_left" data-pivot="-11 -34"><path d="M-17 -36 L-5 -36 L-5 -6 L-17 -6 Z" fill="{pants}"/>'
-            f'{foot(-13)}</g>'
-            f'<g id="leg_right" data-pivot="11 -34"><path d="M5 -36 L17 -36 L17 -6 L5 -6 Z" fill="{pants}"/>'
-            f'{foot(13)}</g></g>')
-    torso = (f'<g id="torso" data-pivot="0 -30">{behind}<path d="M-8 -104 L8 -104 L8 -90 L-8 -90 Z" fill="{darken(skin, 0.18)}"/>{body}{waist}'
-             f'{arm(-1)}{arm(1)}</g>')
-    face = face_groups(*eyes)
+        folds += f'<path d="M-40 -60 Q0 -52 40 -60 L40 -52 Q0 -44 -40 -52 Z" fill="{shade}"/><path d="M8 -54 L12 -36 L17 -37 L14 -55 Z" fill="{darken(shade, 0.15)}"/>'
+    if genre == "lore" and length != "long" or kind in ("man", "child", "seeker", "servant", "farmer", "workman"):
+        folds += f'<path d="M-13 -102 Q0 -88 13 -102" fill="{darken(skin, 0.14)}"/>'  # an open collar
+    clip = f"b-{genre}-{kind}-{robe[1:]}"
+    body = (f'<g transform="scale({wide * sh / 30:.3f} 1)"><clipPath id="{clip}"><path d="{outline}"/></clipPath><path d="{outline}" fill="{robe}"/>'
+            f'<g clip-path="url(#{clip})" stroke="none">{folds}</g><path d="{outline}" fill="none"/></g>')
+    sleeve = {"long": 8.6, "short": 6.2, "suit": 5.8}[length]
+    big = hand_r / 8 * (0.82 if genre == "gospel" else 1)
+    thick = big ** 0.5
+
+    def arm(s: int) -> str:
+        side = "left" if s < 0 else "right"
+        hands = "".join(f'<g id="hand_{side}_{k}"{"" if k == "rest" else " display=\"none\""} transform="translate({(sh + 9) * s} -42) scale({s * big:.2f} {big:.2f})">{v}</g>' for k, v in HANDS.items())
+        crook = f'<path d="M{(sh + 1) * s} -73 Q{(sh + 5) * s} -70 {(sh + 11) * s} -71" fill="none" stroke="{deep}" stroke-width="1.8"/>' if length != "suit" else ""
+        return (f'<g id="arm_{side}" data-pivot="{sh * s} -92">{limb(sh * s, -91, (sh + 6) * s, -65, 8.2 * thick, 6.8 * thick, shade)}{crook}'
+                f'<g id="forearm_{side}" data-pivot="{(sh + 6) * s} -65">{held if s > 0 else ""}<g fill="{skin}" stroke-width="{sw * 0.8:.2f}">{hands}</g>'
+                f'{limb((sh + 6) * s, -65, (sh + 8.6) * s, -51.5, 6.8 * thick, sleeve * thick, shade, True)}</g></g>')
+    held = f'<g transform="translate({sh - 30} 0)">' + held.replace("M5 ", "M39 ").replace("L5 ", "L39 ").replace("Q5 ", "Q39 ").replace(" 24 -226", " 58 -226") + "</g>" if held else ""
+    shoe = darken(pants, 0.45) if length == "suit" else "#4a3322" if genre != "lore" else "#2b2430"
+
+    def leg(s: int) -> str:
+        side = "left" if s < 0 else "right"
+        bare = skin if genre == "gospel" and length == "short" and pants == shade else pants
+        return (f'<g id="leg_{side}" data-pivot="{11 * s} -34"><g transform="scale({sh / 30:.3f} 1)"><path d="M{2 * s} -40 L{20 * s} -40 Q{20 * s} -22 {17 * s} -6 L{6 * s} -6 Q{5 * s} -22 {2 * s} -36 Z" fill="{bare}"/>'
+                f'<path d="M{3 * s} 0 L{3.5 * s} -6 Q{10 * s} -9 {17 * s} -7 Q{25 * s} -5 {25 * s} 0 Z" fill="{shoe}"/></g></g>')
+    hips = f'<path d="M-26 -46 L26 -46 L21 -30 Q0 -25 -21 -30 Z" fill="{pants}" transform="scale({sh / 30:.3f} 1)"/>' if length == "suit" else ""
+    legs = f'<g id="legs">{leg(-1)}{leg(1)}{hips}</g>'
+    deco = f'<g clip-path="url(#{clip})">{waist}</g>' if waist and not blush_off and "circle" not in waist and kind not in ("emperor",) else waist
+    neck = f'<path d="M-9 -106 L9 -106 L11 -95 Q0 -88 -11 -95 Z" fill="{darken(skin, 0.18)}" stroke="none"/>'
+    torso = f'<g id="torso" data-pivot="0 -30"><g transform="scale({sh / 30:.3f} 1)">{behind}</g>{body}<g transform="scale({sh / 30:.3f} 1)">{deco}</g>{neck}{arm(-1)}{arm(1)}</g>'
+    face, nose = face_groups(genre, skin, *eyes, female=female, brow=BROWS.get(kind, INK))
     if rest:  # a character's own resting mouth (the sneer)
-        face = re.sub(r'(<g id="mouth_X"[^>]*>).*?</g>', lambda m: m.group(1) + rest + "</g>", face)
-    blush = '' if blush_off else '<g fill="#e8806e" opacity="0.4" stroke="none"><ellipse cx="-29" cy="-121" rx="8" ry="5"/><ellipse cx="29" cy="-121" rx="8" ry="5"/></g>'
-    head = (f'<g id="head" data-pivot="0 -96">{"".join(back)}'
-            f'<ellipse cx="0" cy="-138" rx="46" ry="42" fill="{darken(skin, 0.13)}"/>'
-            f'<ellipse cx="-2.5" cy="-139.5" rx="42" ry="38" fill="{skin}" stroke="none"/>'
-            f'{blush}{beard}{"".join(top)}{face}{front}</g>')
+        face = re.sub(r'(<g id="mouth_X"[^>]*>).*?</g></g>', lambda m: m.group(1) + rest + "</g>", face)
+    blush = '' if blush_off or genre == "gospel" else f'<g fill="#e8705e" opacity="{0.4 if genre == "zen" else 0.22}" stroke="none"><ellipse cx="-31" cy="-121" rx="8" ry="5"/><ellipse cx="31" cy="-121" rx="8" ry="5"/></g>'
+    cheek, chin = (40, -93) if female else (43, -92)
+    skull = f'M-46 -144 Q-47 -181 0 -181 Q47 -181 46 -144 Q46 -124 {cheek} -114 Q34 {chin} 0 {chin} Q-34 {chin} -{cheek} -114 Q-46 -124 -46 -144 Z'
+    tone = darken(skin, 0.13)
+    ears = "" if blush_off else "".join(f'<ellipse cx="{46 * e}" cy="-134" rx="{9 if genre == "zen" else 7}" ry="{13 if genre == "zen" else 9}" fill="{tone}"/>' for e in (-1, 1))
+    cid = f"h-{genre}-{kind}-{skin[1:]}"
+    head = (f'<g id="head" data-pivot="0 -96"><g transform="translate(0 -96) scale({kx / kb:.3f} {ky / kb:.3f}) translate(0 96)" stroke-width="{SW / ((kx + ky) / 2):.2f}">{"".join(back)}{ears}'
+            f'<clipPath id="{cid}"><path d="{skull}"/></clipPath><path d="{skull}" fill="{tone}"/>'
+            f'<g clip-path="url(#{cid})"><path d="{skull}" transform="translate(-5 -3)" fill="{skin}" stroke="none"/></g>'
+            f'<path d="{skull}" fill="none"/>{blush}{beard}{"".join(top)}{"" if blush_off else nose}{face}{front}</g></g>')
     return svg("-130 -240 260 250",
-               f'<g id="char_root" data-pivot="0 0" stroke="{INK}" stroke-width="{SW}" stroke-linecap="round" stroke-linejoin="round">'
-               f'{legs}{torso}{head}</g>')
+               f'<g id="char_root" data-pivot="0 0" stroke="{LINE}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
+               f'<g transform="scale({kb})">{legs}{torso}{head}</g></g>')
 
 
 # ---------------------------------------------------------------- props (base at 0,0 unless sky objects)
 def g(body: str, sw: float = SW) -> str:
-    return f'<g stroke="{INK}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{body}</g>'
+    return f'<g stroke="{LINE}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{body}</g>'
 
 
 def star_path(cx, cy, r1, r2, n=8):
@@ -1412,28 +1506,22 @@ RAGGED = ("man", "seeker", "beggar")
 
 def main() -> None:
     written, registry = 0, {}
-    for kind, (robe, shade, acc, skin, length) in PEOPLE.items():
-        art = character(kind, robe, shade, acc, skin, length)
-        (ASSETS / "characters" / f"{kind}.svg").write_text(art)
-        registry[kind] = registry_entry(art, {"robe": robe, "shade": shade, "accent": acc, "skin": skin, "length": length})
-        written += 1
-    for base in RAGGED:  # the same person after hard times: drab robe, patches, torn hem
-        robe, shade, acc, skin, length = PEOPLE[base]
-        art = character(base, "#8a7d66", "#6e624e", acc, skin, length)
-        hem = -6 if length == "long" else -26
-        rags = (f'<path d="M-40 {hem} L-32 {hem + 9} L-24 {hem - 1} L-16 {hem + 11} L-8 {hem} L2 {hem + 10} L10 {hem - 1} L20 {hem + 12} L28 {hem} L38 {hem + 8} L42 {hem}" '
-                f'fill="#6e624e"/><path d="M-24 -84 L-8 -84 L-8 -68 L-24 -68 Z M10 -58 L24 -58 L24 -44 L10 -44 Z" fill="#a08a5e" stroke-width="1.6" stroke-dasharray="3 2"/>'
-                f'<path d="M-18 -60 L-10 -50 M16 -86 L22 -76" stroke="#4a4234" stroke-width="2"/>')
-        art = art.replace('<g id="arm_left"', rags + '<g id="arm_left"', 1)
-        (ASSETS / "characters" / f"{base}_ragged.svg").write_text(art)
-        registry[f"{base}_ragged"] = registry_entry(art, {"base": base, "ragged": True})
-        written += 1
-    for i, (base, robe, shade) in enumerate(CROWD, 1):
-        _, _, acc, skin, length = PEOPLE[base]
-        art = character(base, robe, shade, acc, skin, length)
-        (ASSETS / "characters" / f"crowd_{i}.svg").write_text(art)
-        registry[f"crowd_{i}"] = registry_entry(art, {"base": base, "robe": robe, "shade": shade, "skin": skin})
-        written += 1
+    people = {kind: (kind, *colours) for kind, colours in PEOPLE.items()}
+    people |= {f"{k}_ragged": (k, "#8a7d66", "#6e624e", *PEOPLE[k][2:]) for k in RAGGED}  # the same person after hard times
+    people |= {f"crowd_{i}": (base, robe, shade, *PEOPLE[base][2:]) for i, (base, robe, shade) in enumerate(CROWD, 1)}
+    for genre in GENRES:
+        (ASSETS / "characters" / genre).mkdir(exist_ok=True)
+        for name, look in people.items():
+            art = character(*look, genre)
+            if name.endswith("_ragged"):  # patches and a torn hem
+                hem = -6 if look[5] == "long" else -24
+                rags = (f'<path d="M-40 {hem} L-32 {hem + 9} L-24 {hem - 1} L-16 {hem + 11} L-8 {hem} L2 {hem + 10} L10 {hem - 1} L20 {hem + 12} L28 {hem} L38 {hem + 8} L42 {hem}" '
+                        f'fill="#6e624e"/><path d="M-24 -84 L-8 -84 L-8 -68 L-24 -68 Z M10 -58 L24 -58 L24 -44 L10 -44 Z" fill="#a08a5e" stroke-width="1.6" stroke-dasharray="3 2"/>'
+                        f'<path d="M-18 -60 L-10 -50 M16 -86 L22 -76" stroke="#4a4234" stroke-width="2"/>')
+                art = art.replace('<g id="arm_left"', rags + '<g id="arm_left"', 1)
+            (ASSETS / "characters" / genre / f"{name}.svg").write_text(art)
+            written += 1
+            registry.setdefault(name, registry_entry(art, dict(zip(("base", "robe", "shade", "accent", "skin", "length"), look))))
     for name, (vb, body, anchor) in PROPS.items():
         (ASSETS / "props" / f"{name}.svg").write_text(svg(vb, body, anchor))
         written += 1

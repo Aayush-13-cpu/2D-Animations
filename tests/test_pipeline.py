@@ -58,10 +58,16 @@ class Tables(unittest.TestCase):
 
 class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, by forward kinematics
     def test_rig(self):
-        svg = (ROOT / "assets" / "characters" / "man.svg").read_text()
+        for genre in adapt.RIGS:
+            with self.subTest(genre):
+                adapt.rig(genre)
+                self.check((ROOT / "assets" / "characters" / genre / "man.svg").read_text())
+
+    def check(self, svg):
+        build = float(re.search(r'<g transform="scale\(([\d.]+)\)">', svg).group(1))  # the build's body scale
         piv = {j: tuple(map(float, re.search(rf'id="{j}" data-pivot="([^"]+)"', svg).group(1).split()))
                for j in ("arm_left", "forearm_left", "arm_right", "forearm_right")}
-        hand = tuple(map(float, re.search(r'id="forearm_right".*?<circle cx="([-\d.]+)" cy="([-\d.]+)"', svg).group(1, 2)))
+        hand = tuple(map(float, re.search(r'id="hand_right_rest"[^>]*translate\(([-\d.]+) ([-\d.]+)\)', svg).group(1, 2)))
 
         def rot(p, deg, c):  # SVG rotate(deg cx cy): clockwise on screen (y down)
             a, (x, y) = math.radians(deg), (p[0] - c[0], p[1] - c[1])
@@ -70,15 +76,16 @@ class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, 
         def at(pose, side):
             h = hand if side == "right" else (-hand[0], hand[1])
             h = rot(h, pose.get(f"forearm_{side}", 0), piv[f"forearm_{side}"])
-            return rot(h, pose.get(f"arm_{side}", 0), piv[f"arm_{side}"])
+            return tuple(build * v for v in rot(h, pose.get(f"arm_{side}", 0), piv[f"arm_{side}"]))
         for k, v in zip(at(adapt.POSES["hold"], "right"), adapt.HOLD_HAND):
             self.assertAlmostEqual(k, v, delta=1.5)
         for side in ("left", "right"):
             x, y = at(adapt.POSES["carry"], side)
             self.assertLess(abs(x), 6)
             self.assertAlmostEqual(y, adapt.CARRY_Y, delta=3)
-        cy, rx, ry = map(float, re.search(r'<g id="head"[^>]*><ellipse cx="0" cy="([-\d.]+)" rx="([\d.]+)" ry="([\d.]+)"', svg).group(1, 2, 3))
-        self.assertEqual((-cy, (rx + ry) / 2), (adapt.HEAD_Y, adapt.HEAD_R))
+        sx, sy = map(float, re.search(r'<g id="head"[^>]*><g transform="translate\(0 -96\) scale\(([\d.]+) ([\d.]+)\)', svg).group(1, 2))
+        self.assertAlmostEqual(build * (96 + 42 * sy), adapt.HEAD_Y, delta=1)  # skull centre 42 above the neck, radius 44
+        self.assertAlmostEqual(build * 44 * (sx + sy) / 2, adapt.HEAD_R, delta=1)
 
 
 class ReferenceGate(unittest.TestCase):  # review/gate.py: the reference passes its own bars, a still slow film fails

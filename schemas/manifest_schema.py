@@ -199,7 +199,7 @@ class Manifest(BaseModel):
         missing = []
         for scene in self.scenes:
             missing += [f"backgrounds/{scene.background}/{layer}.svg" for layer in ("bg_far", "bg_mid", "bg_near")]
-            missing += [f"characters/{c.asset}.svg" for c in scene.characters]
+            missing += [f"characters/lore/{c.asset}.svg" for c in scene.characters]
             missing += [f"props/{p.asset}.svg" for p in scene.props]
         missing = sorted({path for path in missing if not (ASSETS / path).is_file()})
         if missing:

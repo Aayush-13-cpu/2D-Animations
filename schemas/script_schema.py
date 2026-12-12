@@ -103,7 +103,7 @@ class Strict(BaseModel):
 # ---------------------------------------------------------------- characters
 class Character(Strict):
     name: str  # as the story names them
-    art: str  # assets/characters/<art>.svg
+    art: str  # assets/characters/<genre>/<art>.svg
     role: str  # one line: who they are in this story
     description: str  # who they are, what the story needs of them
     look: str  # costume, colours, silhouette, what sets them apart
@@ -119,8 +119,8 @@ class Character(Strict):
     @field_validator("art")
     @classmethod
     def art_exists(cls, v: str) -> str:
-        if not (ASSETS / "characters" / f"{v}.svg").exists():
-            raise ValueError(f"no art assets/characters/{v}.svg (draw it in assets/build_cutout.py)")
+        if not (ASSETS / "characters" / "lore" / f"{v}.svg").exists():
+            raise ValueError(f"no art assets/characters/lore/{v}.svg (draw it in assets/build_cutout.py)")
         return v
 
 
@@ -170,8 +170,8 @@ class CastMember(Strict):
     @field_validator("art")
     @classmethod
     def costume_exists(cls, v: str | None) -> str | None:
-        if v and not (ASSETS / "characters" / f"{v}.svg").exists():
-            raise ValueError(f"no art assets/characters/{v}.svg")
+        if v and not (ASSETS / "characters" / "lore" / f"{v}.svg").exists():
+            raise ValueError(f"no art assets/characters/lore/{v}.svg")
         return v
 
 

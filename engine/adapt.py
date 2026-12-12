@@ -215,11 +215,19 @@ def carry_spot(th: dict, p: dict, kind: str) -> tuple[float, float, float]:
     return 0, -112 * s + 0.5 * ph * ps, ps
 
 
-# Hands, from the rig (assets/build_cutout.py: shoulder pivot (30, -92), elbow (36, -65), hand (39, -40); a pose
-# rotates the arm about the shoulder, then the forearm about the elbow): POSES["hold"] puts the forward hand at
-# HOLD_HAND, POSES["carry"] both hands at (0, CARRY_Y). tests/test_pipeline.py recomputes both from the angles.
-HOLD_HAND, CARRY_Y = (72, -69), -64
-HEAD_Y, HEAD_R = 138, 44  # a figure's head centre above its feet, and its radius (figure units, from the rig)
+# Hands and head, from the rig of the video's genre (assets/build_cutout.py BUILD; a pose rotates the arm about the
+# shoulder, then the forearm about the elbow): POSES["hold"] puts the forward hand at HOLD_HAND, POSES["carry"] both
+# hands at (0, CARRY_Y); HEAD_Y is the head centre above the feet, HEAD_R its radius (figure units); CLOSE is how far a
+# close-up goes in (head size against the frame, highest zoom). tests/test_pipeline.py recomputes them from the drawings.
+BIG = {"HOLD_HAND": (70, -69), "CARRY_Y": -64, "HEAD_Y": 138, "HEAD_R": 44, "CLOSE": (1.45, 4.2)}
+RIGS = {"lore": BIG, "zen": BIG, "gospel": {"HOLD_HAND": (88, -97), "CARRY_Y": -89, "HEAD_Y": 163, "HEAD_R": 28, "CLOSE": (2.0, 5.4)}}
+
+
+def rig(theme: str) -> None:  # build() and qa set it first: one video has one genre
+    globals().update(RIGS[theme])
+
+
+rig("lore")
 GRIP = {"sword": 0.15, "knife": 0.2, "torch": 0.25, "teapot": 0.7, "bucket": 0.9, "lamp": 0.6, "candle": 0.3}  # where the hand closes, up from the base
 TWO_HANDS = {"baby", "jar", "basket", "crate", "chest", "pot", "case", "bag", "bucket", "bowl", "stone", "stones", "pods", "robe", "net", "rope"}  # (cloth and rope: folded in the arms)
 LONG_TOOLS = {"broom", "spear", "staff", "crook"}
@@ -1311,7 +1319,7 @@ def fit(group: list[tuple], fill: float, xs_extra=()) -> tuple[float, float, flo
     smax = max([g[2] for g in group] or [1.5])
     width = max(xs) - min(xs) + 220 * smax if xs else 2400
     feet = max([g[1] for g in group] or [GF])
-    top = min([g[1] - 205 * g[2] for g in group] or [feet - 205 * smax])  # the highest head (someone flying, on a rock)
+    top = min([g[1] - 212 * g[2] for g in group] or [feet - 212 * smax])  # the highest head (someone flying, on a rock)
     z = max(ZMIN, min(ZMAX, W * 0.85 / width, fill * H / (200 * smax), 0.88 * H / max(1.0, feet - top)))
     cy = feet - 0.28 * H / z
     if cy - H / (2 * z) > top - 25:  # that head would leave the frame: lower the framing to keep it in
@@ -1393,8 +1401,8 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             r, s0 = math.radians(tilt(c)), s * 2
             return max(base, min(W * 0.5 / (200 * s0), 3.0)), x + 0.35 * 195 * s0 * math.sin(r), y - 60 * s0
         x, y, s = at(c)
-        z = max(base, min(1.45 * H / (200 * s), W / (150 * s), 4.2))
-        return z, x, y - 195 * s + 0.42 * H / z
+        z = max(base, min(CLOSE[0] * H / (200 * s), W / (150 * s), CLOSE[1]))
+        return z, x, y - 205 * s + 0.44 * H / z
 
     leads = [at(c) for c in people]
     main = next((c for c in people), None)
@@ -1775,6 +1783,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
         prev_end = t["end"]
     starts[0] = 0.0
     theme = SS.CHANNELS[script.channel]
+    rig(theme)
     scenes, notes = [], []
     named = set()  # who has had a name label
     last_graphic, last_cut = {"f": -GRAPHIC_GAP}, {}

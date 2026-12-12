@@ -158,6 +158,7 @@ def props(m: dict) -> list[tuple[str, str, str]]:
     one is at its holder's hand, none covers a face, nothing hand-held is giant, and no story prop is sliced by the
     frame edge. One finding per prop and kind."""
     import adapt  # noqa: PLC0415  (adapt imports this module)
+    adapt.rig(m["theme"])
     out, W = [], m["width"]
     for s in m["scenes"]:
         items = {c["id"]: c for c in s["characters"] + s["props"]}
