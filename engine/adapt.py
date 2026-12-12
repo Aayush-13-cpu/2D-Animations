@@ -160,7 +160,12 @@ LEGS_KNEEL = {"leg_left": -40, "leg_right": 40}
 SINK = {"stand": 0, "sit": 28, "kneel": 14}  # how far the hips drop (x figure scale)
 MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "b": "A", "p": "A", "f": "G", "v": "G", "l": "H", "w": "F"}
 # seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
-PACE = {"lore": (1.1, 2.6), "gospel": (1.0, 2.2), "zen": (1.4, 3.2)}
+# gospel and zen have their own targets (<genre>/reference): BibleProject holds shots ~8 s, TED-Ed ~4 s; a long video
+# cuts faster than they do, inside each genre's band (target.json)
+PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.4, 3.2)}
+# how hard figures act (vigor): feelings snap in (ease / ACT) and from intensity 2 the body takes them (hop, recoil, lean x ACT).
+# The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
+ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
@@ -385,7 +390,7 @@ def walk_frames(dist: float, how: str) -> int:
 
 def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines: list[dict], start_f: int, end_f: int,
                   things: dict | None = None, extra_props: list | None = None, fxs: dict | None = None,
-                  stay: set | None = None) -> tuple[list, list]:
+                  stay: set | None = None, vigor: float = 1.0) -> tuple[list, list]:
     """Act the scene's lines. people: {item, who, kind, x, y, s} (beats are added to item in place); things: prop id ->
     {item, id, art, x, y, s}. Everyone and everything comes on and goes off on the line that cues it (`enter`/`exit`,
     or, for a person, the first line that uses them), props move and are carried (hold/shoulder/give/drop).
@@ -816,7 +821,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         return -1 if facing_left(p, f) else 1
 
     def x_at(p, f, k="x", final=False):  # where p is at frame f, part way through any move (linear: close enough for a pickup)
-        x = p["item"]["rig"]["transform"][k]
+        x = p["item"]["rig"]["transform"].get(k, 0)
         for b in sorted(p["item"]["beats"], key=lambda b: b["frame"]):
             bx = (b.get("transform") or {}).get(k)
             if bx is None or b["frame"] > f:
@@ -885,14 +890,22 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             return
         if k >= 2 and body and not near(p, f0, 6):
             amt = 1.0 if k == 3 else 0.7
-            add(p, f0, ease=10, pose={j: round(v * amt, 1) for j, v in body.items()})
+            add(p, f0, ease=max(3, round(10 / vigor)), pose={j: round(v * amt, 1) for j, v in body.items()})
             if not keep:
                 add(p, f1 + 15, ease=14, pose=rest_arms(posture(p["item"]["beats"], f1)))
-        if k == 3 and posture(p["item"]["beats"], f0) == "stand" and not any(abs(b["frame"] - f0) <= 20 and "transform" in b for b in p["item"]["beats"]):
+        hop, s = s * vigor, s * min(vigor, 1.25)  # the take below: a hop as big as the genre acts; recoil and lean stay
+        # near their mark (2x walked a zen figure into a sword)
+        still = posture(p["item"]["beats"], f0) == "stand" and not any(abs(b["frame"] - f0) <= 20 and "transform" in b for b in p["item"]["beats"])
+        holds = any(a[1] is p and a[3] - 10 <= f0 + 7 and (a[4] is None or a[4] >= f0) for a in attached)  # a held thing keeps its spot
+        y0 = x_at(p, f0, "y", True)
+        if k == 2 and vigor > 1 and still and not holds and emo in EMOTION_BODY and abs(x_at(p, f0, "rotation", True)) < 1:
+            add(p, f0 + 1, ease=4, transform={"y": y0 - 6 * hop})  # a genre that acts big takes a smaller feeling too: a jolt
+            add(p, f0 + 7, ease=6, transform={"y": y0})  # up and back where they are (sideways walked figures into props)
+        if k == 3 and still:
             o = other(p, f=f0)
             d = 1 if o and o["x"] > p["x"] else -1
             if emo in ("joy", "happy", "amused"):  # a little hop
-                add(p, f0 + 2, ease=5, transform={"y": p["y"] - 12 * s})
+                add(p, f0 + 2, ease=5, transform={"y": p["y"] - 12 * (s if holds else hop)})
                 add(p, f0 + 9, ease=6, transform={"y": p["y"]})
             elif emo in ("fear", "shocked", "surprise"):  # recoil
                 add(p, f0 + 1, ease=5, transform={"x": p["x"] - 20 * s * d})
@@ -900,7 +913,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             elif emo in ("angry", "rage", "menace", "determined"):  # lean in
                 add(p, f0 + 2, ease=8, transform={"x": p["x"] + 16 * s * d})
                 add(p, max(f0 + 40, f1 + 10), ease=14, transform={"x": p["x"]})
-            elif emo in ("grief", "despair"):
+            elif emo in ("grief", "despair") and k == 3:  # kneeling is a story beat: only at full intensity
                 set_posture(p, f0 + 4, "kneel")
 
     def enter(who, li, how, back=False):
@@ -1027,7 +1040,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             # five shapes of the line's feeling so the rhythm never reads as a loop
             for k, g in enumerate(stresses(ws, f0 - 6, f1 - 10, 18)):
                 if not near(speaker, g, 8):
-                    add(speaker, g, ease=8, pose=talk_pose(body, k))
+                    add(speaker, g, ease=max(3, round(8 / vigor)), pose=talk_pose(body, k))
             add(speaker, f1 + 6, ease=10, pose=rest_arms(posture(speaker["item"]["beats"], f1)))
             there = [q for q in people if q is not speaker and q["item"].get("enter_frame", 0) <= f0 < (q["item"].get("exit_frame") or 10 ** 9)]
             to = ln.get("to") if ln.get("to") in byid else there[0]["who"] if len(there) == 1 else None  # two on stage: said to the other
@@ -1146,7 +1159,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
 
 
 def build_cast(beat: dict, chars: dict, t0: float, t1: float, start_f: int, end_f: int, said: list[dict], sid: str,
-               stay: set | None = None):
+               stay: set | None = None, vigor: float = 1.0):
     """Scene cast and props -> manifest characters and props, acted. Returns (characters, props, focus xs, talk, cues)."""
     characters, props, focus, people, crowd = [], [], [], [], []
     for j, c in enumerate(beat["cast"]):
@@ -1206,7 +1219,7 @@ def build_cast(beat: dict, chars: dict, t0: float, t1: float, start_f: int, end_
     stands = settle(things, cued, people, picked)
     fxs = {cid: getattr(ch, "fx", None) for cid, ch in chars.items()}
     extra_props: list = []
-    talk, cues = perform_lines(people, crowd, said, beat["lines"], start_f, end_f, things, extra_props, fxs, stay)
+    talk, cues = perform_lines(people, crowd, said, beat["lines"], start_f, end_f, things, extra_props, fxs, stay, vigor)
     for t in things.values():
         t["item"].get("layer", []).sort(key=lambda e: e[0])  # (stage.html and qa read it in frame order)
     on = {t["item"]["rest"]: t["item"] for t in things.values()}
@@ -1778,7 +1791,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
             gone = {e.partition(":")[0] for ln in flat[i - 1]["lines"] for e in ln.get("exit") or []}
             stay = {c["who"] for c in flat[i - 1]["cast"]} - gone
             stay -= {c["who"] for c in beat["cast"] if not 0 <= c.get("x", 960) <= 1920}  # marked offscreen: walks on again
-        chars, props, focus, talk, cues = build_cast(beat, script.characters, t["start"], s1, sf, ef, said, sid, stay)
+        chars, props, focus, talk, cues = build_cast(beat, script.characters, t["start"], s1, sf, ef, said, sid, stay, ACT[theme])
         props += dress(beat, theme, chars, props, sid)
         new_place = i == 0 or bi == 0 or beat["place"] != flat[i - 1]["place"] or beat["sky"] != flat[i - 1]["sky"]  # new light: re-establish
         shots, shot_notes = plan_coverage(chars, props, focus, said, beat["lines"], talk, cues, new_place,

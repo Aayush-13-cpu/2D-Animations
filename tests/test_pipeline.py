@@ -140,8 +140,8 @@ class Videos(unittest.TestCase):
                 cam = qa.camera_stats(m)  # as the reference explainer: the camera moves in nearly every shot, in and out alike
                 self.assertGreaterEqual(cam["moving"], 0.9, cam)
                 self.assertLess(cam["push"], 0.6, cam)
-                cuts = [k["start_frame"] for sc in m["scenes"] for k in sc.get("shots") or [sc]]  # reference: a cut every 2.1 s
-                self.assertLessEqual(m["scenes"][-1]["end_frame"] / len(cuts) / adapt.FPS, 3.0)
+                cuts = [k["start_frame"] for sc in m["scenes"] for k in sc.get("shots") or [sc]]  # each genre's pace (adapt.PACE)
+                self.assertLessEqual(m["scenes"][-1]["end_frame"] / len(cuts) / adapt.FPS, adapt.PACE[m["theme"]][1])
                 late = [a for a in adapt.ACTED if a[3] - a[2] > adapt.FPS // 2]  # actions land on their verb, not long after
                 self.assertLess(len(late), 0.3 * len(adapt.ACTED), late[:5])
                 if adapt.LANDED:  # poses land on their word (anticipated), not half a second after it
