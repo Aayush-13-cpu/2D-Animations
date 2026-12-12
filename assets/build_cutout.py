@@ -12,9 +12,12 @@ import hashlib
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent
+sys.path.insert(0, str(ASSETS))
+import cast  # noqa: E402
 INK = "#2b2118"
 SW = 2.6  # character outline (x1.5 stage scale = ~4 px)
 BG_SW = 4
@@ -122,8 +125,8 @@ def lighten(hex_: str, k: float) -> str:
 GENRES = ("gospel", "zen", "lore")
 #        body scale, head scale x/y (about the neck), shoulder half-width
 BUILD = {"gospel": (1.4, 0.6, 0.68, 23), "zen": (1.0, 1.0, 1.0, 30), "lore": (1.0, 1.0, 1.0, 30)}
-FEMALE = {"woman", "widow", "nun", "dancer", "lady", "maid", "townswoman", "martha", "pepper", "debbie", "warwoman", "lioness"}
-BROWS = {k: "#8d867b" for k in ("master", "elder", "nasruddin", "pharisee", "priest", "blind", "obadiah")} | {"pepper": "#a5602c", "debbie": "#7a3a1c"}
+FEMALE = {"woman", "widow", "nun", "dancer", "lady", "maid", "townswoman", "martha", "pepper", "debbie", "warwoman", "lioness"} | cast.FEMALE
+BROWS = {k: "#8d867b" for k in ("master", "elder", "nasruddin", "pharisee", "priest", "blind", "obadiah")} | {"pepper": "#a5602c", "debbie": "#7a3a1c"} | cast.BROWS
 LINE = "var(--line, #2b2118)"  # contours: stage.html sets the colour per genre (a soft tone, a brush brown); features stay INK
 
 
@@ -528,6 +531,10 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         held = (f'<path d="M39 -36 L39 -112" stroke="{PAL["wood_dark"]}" stroke-width="6"/>'
                 f'<path d="M39 -146 Q55 -146 55 -130 Q55 -114 39 -114 Q23 -114 23 -130 Q23 -146 39 -146 Z" fill="#8a9098"/>'
                 f'<path d="M39 -156 L39 -146 M59 -130 L55 -130 M19 -130 L23 -130" stroke="#8a9098" stroke-width="5"/>')
+    if look := cast.looks(kind, robe, shade, acc, skin):  # a person drawn for one story (cast.py)
+        back.append(look.get("back", "")); top.append(look.get("top", ""))
+        beard, front, waist, behind, held = (look.get(k, "") for k in ("beard", "front", "waist", "behind", "held"))
+        wide, hand_r, pants, eyes, blush_off = look.get("wide", 1.0), look.get("hand", 8), look.get("pants", shade), look.get("eyes", eyes), look.get("bare", False)
     female = kind in FEMALE
     kb, kx, ky, sh = BUILD[genre]
     sw = round(SW / kb, 2)  # the same line whatever the build's scale
@@ -584,7 +591,7 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     deco = f'<g clip-path="url(#{clip})">{waist}</g>' if waist and not blush_off and "circle" not in waist and kind not in ("emperor",) else waist
     neck = f'<path d="M-9 -106 L9 -106 L11 -95 Q0 -88 -11 -95 Z" fill="{darken(skin, 0.18)}" stroke="none"/>'
     torso = f'<g id="torso" data-pivot="0 -30"><g transform="scale({sh / 30:.3f} 1)">{behind}</g>{body}<g transform="scale({sh / 30:.3f} 1)">{deco}</g>{neck}{arm(-1)}{arm(1)}</g>'
-    face, nose = face_groups(genre, skin, *eyes, female=female, brow=BROWS.get(kind, INK))
+    face, nose = face_groups(genre, skin, *eyes, female=female, brow=BROWS.get(kind, INK), iris=cast.IRIS.get(kind, "#6b4426"))
     if rest:  # a character's own resting mouth (the sneer)
         face = re.sub(r'(<g id="mouth_X"[^>]*>).*?</g></g>', lambda m: m.group(1) + rest + "</g>", face)
     blush = '' if blush_off or genre == "gospel" else f'<g fill="#e8705e" opacity="{0.4 if genre == "zen" else 0.22}" stroke="none"><ellipse cx="-31" cy="-121" rx="8" ry="5"/><ellipse cx="31" cy="-121" rx="8" ry="5"/></g>'
@@ -1506,6 +1513,7 @@ RAGGED = ("man", "seeker", "beggar")
 
 def main() -> None:
     written, registry = 0, {}
+    PEOPLE.update(cast.PEOPLE)
     people = {kind: (kind, *colours) for kind, colours in PEOPLE.items()}
     people |= {f"{k}_ragged": (k, "#8a7d66", "#6e624e", *PEOPLE[k][2:]) for k in RAGGED}  # the same person after hard times
     people |= {f"crowd_{i}": (base, robe, shade, *PEOPLE[base][2:]) for i, (base, robe, shade) in enumerate(CROWD, 1)}
