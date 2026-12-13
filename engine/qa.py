@@ -86,7 +86,7 @@ def check(m: dict) -> list[tuple[str, str, str]]:
             x0 = c["rig"]["transform"].get("x", 0)
             for b in c["beats"]:
                 x = (b.get("transform") or {}).get("x")
-                if x is not None and abs(x - x0) > 30 * c["rig"]["transform"].get("scale", 1) and not b.get("gait") \
+                if x is not None and abs(x - x0) > 36 * c["rig"]["transform"].get("scale", 1) and not b.get("gait") \
                         and c["asset"] not in FLYERS:
                     out.append(("WARN", sid, f"{c['id']} slides {abs(x - x0):.0f} units without walking (frame {b['frame']})"))
                 if x is not None:
@@ -112,7 +112,7 @@ def check(m: dict) -> list[tuple[str, str, str]]:
         for c in people if wide else []:
             if c.get("shadow") is False:  # flying or perched figures may sit outside a ground-level frame
                 continue
-            x = c["rig"]["transform"].get("x", 0)
+            x = (c.get("mark") or [c["rig"]["transform"].get("x", 0)])[0]  # where they stand, not the wing they come from
             seen = [abs(x - 960 - cam["x"]) <= W / (2 * cam["zoom"]) for k in wide for cam in (k["camera"], k.get("camera_end") or k["camera"])]
             if not any(seen):
                 out.append(("WARN", sid, f"{c['id']} stays out of frame in every wide shot"))

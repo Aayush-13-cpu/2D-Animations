@@ -58,6 +58,8 @@ PEOPLE = {
     "nat_kid": ("#5b6fb0", "#e9e4d6", "#f4c542", "#f2c9a8", "suit"),
     "yelena": ("#6d7a4a", "#efefea", "#2b2d33", "#f6d3b4", "suit"),
     "yelena_black": ("#2a2c33", "#202228", "#c9a24a", "#f6d3b4", "suit"),
+    "anya": ("#8a6a4a", "#6b4f38", "#c9b48a", "#efcbaa", "suit"),
+    "antonia_kid": ("#b23a3a", "#8a2a2a", "#f4ecdc", "#f0cdae", "short"),
     "yelena_kid": ("#f08aa8", "#fbe3ea", "#7cc6d8", "#f6d3b4", "suit"),
     "alexei": ("#a3222a", "#831a21", "#e9e4d6", "#eabf9c", "suit"),
     "alexei_dad": ("#3f5f46", "#34503b", "#c9b89a", "#eabf9c", "suit"),
@@ -116,8 +118,9 @@ PEOPLE = {
     "polycarp": ("#b9a98a", "#a09072", "#6a5a42", "#d2a078", "long"),
 }
 PEOPLE = {k: v for k, v in PEOPLE.items() if v}
-FEMALE = {"nat", "nat_white", "nat_kid", "yelena", "yelena_black", "yelena_kid", "melina", "valentina", "ghost", "grandma", "sannyasini", "laxmi", "sheela",
+FEMALE = {"nat", "nat_white", "nat_kid", "yelena", "yelena_black", "yelena_kid", "anya", "antonia_kid", "melina", "valentina", "ghost", "grandma", "sannyasini", "laxmi", "sheela",
           "townslady", "reporter", "shashi", "magdalene", "martyr", "red_agent"}
+YOUNG = {"child", "nat_kid", "yelena_kid", "anya", "antonia_kid", "osho_boy", "shashi"}  # wide open eyes
 BROWS = {"nat": "#7a2a16", "nat_white": "#7a2a16", "nat_kid": "#7a2a16", "yelena": "#a8823a", "yelena_black": "#a8823a", "yelena_kid": "#a8823a", "osho": "#b9b2a4",
          "osho_robe": "#b9b2a4", "grandpa": "#c9c3b6", "grandma": "#b9b2a4", "dreykov": "#8d867b", "moses": "#b9b0a0", "caiaphas": "#8d867b", "polycarp": "#c9c3b6", "judge": "#8d867b", "isaiah": "#5a4a3a"}
 IRIS = {"nat": "#3f7a52", "nat_white": "#3f7a52", "nat_kid": "#3f7a52", "yelena": "#4a7a4a", "yelena_black": "#4a7a4a", "yelena_kid": "#4a7a4a", "steve": "#3a6fb0", "bob": "#4a6f9a", "taskmaster": "#d9822b"}
@@ -133,6 +136,8 @@ def looks(kind: str, robe: str, shade: str, acc: str, skin: str) -> dict:
         "nat_kid": lambda: dict(back=long_back(RED, -84), top=fringe(RED) + p("M-47 -138 Q-54 -184 -22 -192 Q-34 -170 -40 -156 Z M30 -158 Q52 -150 47 -120 Q40 -130 36 -150 Z", blue), waist=p("M-18 -100 L-10 -60 L10 -60 L18 -100 L12 -100 L8 -74 L-8 -74 L-12 -100 Z", robe), pants=robe),
         "yelena": lambda: dict(back=bob_back(BLOND), top=swept(BLOND) + braid(BLOND, plait), waist=p("M-33 -99 L-12 -101 L-10 -50 L-30 -50 Z M33 -99 L12 -101 L10 -50 L30 -50 Z", robe) + p("M-12 -101 L12 -101 L10 -50 L-10 -50 Z", "#efefea") + "".join(p(f"M{x} {y} h13 v11 h-13 Z", "#5a6640") for x in (-28, 15) for y in (-84, -66)), pants="#efefea"),
         "yelena_black": lambda: dict(back=bob_back(BLOND), top=p("M-47 -140 Q-52 -192 0 -192 Q52 -192 47 -140 Q40 -166 6 -170 L0 -178 L-6 -170 Q-40 -166 -47 -140 Z", BLOND), waist=straps("#44474f") + belt("#15161b", acc) + line("M0 -100 L0 -52", "#555962"), pants=robe),
+        "anya": lambda: dict(back=long_back(BROWN, -88), top=fringe(BROWN), waist=p("M-24 -100 L-10 -100 L0 -84 L10 -100 L24 -100 L16 -88 L0 -72 L-16 -88 Z", acc), pants="#4a4f5c"),
+        "antonia_kid": lambda: dict(back=tails(DARK, acc), top=fringe(DARK), waist=p("M-24 -101 Q0 -84 24 -101 L22 -92 Q0 -74 -22 -92 Z", acc) + dot(0, -66, 3, acc) + dot(0, -54, 3, acc)),
         "yelena_kid": lambda: dict(back=tails(BLOND, acc), top=fringe(BLOND), waist=p("M-20 -101 L-12 -62 L12 -62 L20 -101 L13 -101 L8 -78 L-8 -78 L-13 -101 Z", robe) + dot(0, -70, 4, acc), pants=robe),
         "alexei": lambda: dict(top=swept("#4a3a30"), beard=beard("#4a3a30", -80), waist=hourglass(-76, acc, 0.0) + p("M0 -92 L5 -80 L18 -80 L8 -72 L12 -59 L0 -67 L-12 -59 L-8 -72 L-18 -80 L-5 -80 Z", acc) + belt("#e9e4d6", "#c9a24a"), wide=1.32, hand=10.5, pants=robe),
         "alexei_dad": lambda: dict(top=parted("#4a3a30"), beard=tache("#4a3a30"), waist=line("M-30 -86 L30 -86 M-30 -72 L30 -72 M-28 -58 L28 -58 M-18 -100 L-18 -50 M16 -100 L16 -50", "#2c4432", 3), wide=1.28, hand=10, pants="#5a4a3a"),
@@ -153,6 +158,7 @@ def looks(kind: str, robe: str, shade: str, acc: str, skin: str) -> dict:
         "ghost": lambda: dict(back=p("M-52 -90 Q-62 -200 0 -206 Q62 -200 52 -90 Z", "#c2c4cc"), top=fringe(DARK), waist=line("M-30 -90 L0 -70 L30 -90 M0 -70 L0 -50", acc, 4) + belt(acc), pants=robe),
         "bucky": lambda: dict(back=bob_back("#4a3428"), top=parted("#4a3428"), beard=beard("#4a3428", -88, 'opacity="0.7"'), waist=jacket("#2a2a32", "#4a4a56"), pants="#26262e"),
         "teen": lambda: dict(top=messy(DARK), waist=line("M-12 -101 Q0 -88 12 -101", WHITE, 3) + p("M-20 -66 L20 -66 L24 -50 L-24 -50 Z", shade), pants="#3f5f8f"),
+        "ballet": lambda: dict(back=bun(BROWN), top=parted(BROWN), waist=p("M-30 -60 L30 -60 L44 -40 L-44 -40 Z", "#d8ccd0"), pants="#f0e6e0"),
         "osho_boy": lambda: dict(top=messy(DARK), waist=line("M0 -100 L0 -76", "#b9a988", 2) + dot(0, -92, 1.8, "#8a5a32") + dot(0, -82, 1.8, "#8a5a32")),
         "osho_young": lambda: dict(back=long_back(DARK, -98), top=p("M-47 -138 Q-52 -192 0 -192 Q52 -192 47 -138 Q44 -166 24 -176 Q0 -184 -24 -176 Q-44 -166 -47 -138 Z", DARK), beard=long_beard("#33291f", -58).replace("#c9c4b6", "#54473a"), waist=p("M-33 -99 L-18 -102 L26 -20 L6 -12 Z", "#d9c79a") + line("M-22 -96 L18 -18", "#b9a678", 2)),
         "osho": lambda: dict(back=long_back("#d9d4c8", -92), top=sides("#e4dfd3") + p("M-30 -172 Q0 -186 30 -172 Q0 -180 -30 -172 Z", "#e4dfd3"), beard=long_beard("#f1ede2", -32), waist=line("M-26 -96 L-30 -14 M26 -96 L30 -14", "#c9c2b0", 2.4)),
@@ -188,3 +194,29 @@ def looks(kind: str, robe: str, shade: str, acc: str, skin: str) -> dict:
         "polycarp": lambda: dict(top=sides(WHITE), beard=long_beard("#f1ede2", -50), waist=shawl("#8a7a5c", "#6a5c42")),
     }
     return table[kind]() if kind in table else {}
+
+
+# A scene's `crowd` wears the place and time: cast art "crowd_<kind>" picks one of these (default: robed townsfolk).
+# Six to a crowd: (who they are drawn as, robe, sleeves)
+CROWDS = {
+    "modern": [("teen", "#3f7f8f", "#346a78"), ("reporter", "#c98a9a", "#b3707f"), ("agent", "#6b7486", "#586072"), ("sannyasini", "#5f8a5a", "#4e744a"),
+               ("bob", "#8a6f9a", "#735b82"), ("townslady", "#c9a24a", "#ab873a")],
+    "widow": [("red_agent", "#30242a", "#261c21")] * 6,
+    "ballet": [("ballet", c, d) for c, d in (("#3a3a44", "#f0e6e0"), ("#4a3a4a", "#efe0dc"), ("#34404a", "#f0e6e0")) * 2],
+    "agents": [("agent", "#2c2f3a", "#23262f"), ("marshal", "#4a5568", "#3c4656")] * 3,
+    "india": [("merchant", "#c9a86a", "#b09052"), ("grandma", "#e9d8d0", "#d6c2b8"), ("grandpa", "#e8dcc4", "#d2c4a6"), ("shashi", "#4f9a8a", "#3f8072"),
+              ("minister", "#f6f3ea", "#e0dccf"), ("shashi", "#c9603a", "#ad4e2c")],
+    "orange": [("sannyasin", "#f07a2a", "#d8641a"), ("sannyasini", "#e8582e", "#cc4720"), ("swami", "#d8482e", "#bd3a22"), ("laxmi", "#f59a3a", "#dc8326"),
+               ("sannyasini", "#f28a4a", "#d87436"), ("sannyasin", "#c93a2a", "#ad2e20")],
+    "west": [("rancher", "#7a94b0", "#677f9a"), ("townslady", "#b08a9a", "#97727f"), ("rancher", "#a8745a", "#8e5f48"), ("townslady", "#8fae8a", "#7a9a76"),
+             ("marshal", "#7a6a4a", "#66583c"), ("rancher", "#6a8a6a", "#587458")],
+    "council": [("pharisee", "#3a4a6e", "#2e3c5a"), ("isaiah", "#6e5a4a", "#5a483a"), ("pharisee", "#5a3a4a", "#482e3c"), ("caiaphas", "#d8ccb0", "#bfb092"),
+                ("pharisee", "#4a5a4a", "#3a483a"), ("elder", "#7a6a8a", "#645672")],
+    "bishops": [("athanasius", "#7a2f2a", "#642622"), ("polycarp", "#c9bea2", "#b0a486"), ("arius", "#4a4a5a", "#3c3c4a"), ("athanasius", "#3a5a6a", "#2e4856"),
+                ("polycarp", "#8a6a8a", "#725672"), ("arius", "#5a4a3a", "#483a2c")],
+    "disciples": [("peter", "#5a7a9a", "#486480"), ("john", "#a3483f", "#873a32"), ("thomas", "#6a7a52", "#566442"), ("daniel", "#8a6a4a", "#70543a"),
+                  ("thomas", "#8a5a6a", "#704856"), ("john", "#5a8a7a", "#487264")],
+    "soldiers": [("legionary", "#a3261c", "#86201a")] * 6,
+}
+PEOPLE["ballet"] = ("#3a3a44", "#f0e6e0", "#a3222a", "#f2cdb0", "suit")
+FEMALE.add("ballet")

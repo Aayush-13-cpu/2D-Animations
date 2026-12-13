@@ -30,24 +30,37 @@ Emotion = Literal[EMOTIONS]  # type: ignore[valid-type]
 ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "bless", "embrace", "nod", "shake", "look",
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
            "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
-           "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power")
+           "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power",
+           "hang")
 PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
 # How someone or something comes on and goes off on a line's cue ("id" or "id:how"; first listed how is the default)
 ENTERS = {"person": ("walk", "run", "appear", "fly"), "prop": ("pop", "fade", "walk", "run", "fly")}
-EXITS = {"person": ("walk", "run", "vanish", "fly"), "prop": ("vanish", "walk", "run", "fly")}
+EXITS = {"person": ("walk", "run", "vanish", "fly", "fall"), "prop": ("vanish", "walk", "run", "fly", "fall")}
 # Things the words name that must be on screen (a prop of one of these arts), or listed in the line's `offscreen`
-DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock"}, r"coins?|silver|purse|denarii|drachmas?": {"coin", "coins", "purse"},
-           r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire"},
+DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock", "lamb"}, r"coins?|silver|purse|denarii|drachmas?": {"coin", "coins", "purse"},
+           r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "bonfire", "firecoals", "burningbush"},
            r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar"}, r"boats?|ships?": {"boat", "hull"},
-           r"nets?": {"net"}, r"crowns?": {"crown"}, r"scrolls?|letters?|deeds?": {"scroll"}, r"pigs?|swine|pods": {"pig", "pods"},
-           r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf"}, r"tables?|feast": {"table"}, r"bells?": {"bell"},
-           r"drums?": {"drum"}, r"mirrors?": {"mirror"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"fish": {"fish"},
+           r"nets?": {"net"}, r"crowns?": {"crown", "crown_gold"}, r"scrolls?|letters?|deeds?": {"scroll", "creed", "codex"}, r"pigs?|swine|pods": {"pig", "pods"},
+           r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf", "oxcart"}, r"tables?|feast": {"table", "desk"}, r"bells?": {"bell"},
+           r"drums?": {"drum"}, r"mirrors?": {"mirror", "mirror_tall"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"fish": {"fish"},
            r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup"},
            r"lotus": {"lotus"}, r"swords?": {"sword"}, r"bowls?": {"bowl"}, r"knife|knives": {"knife", "sword"},
-           r"beds?": {"bed", "mat"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car"}, r"trucks?": {"truck"},
-           r"jets?|fighter planes?": {"jet"}, r"helicopters?": {"helicopter"}, r"tanks?": {"tank"}, r"television|tv": {"tv"},
+           r"beds?": {"bed", "mat", "bunkbed", "pallet"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car", "rolls"}, r"trucks?": {"truck"},
+           r"jets?|fighter planes?": {"jet", "quinjet", "jetliner"}, r"helicopters?": {"helicopter"}, r"tanks?": {"tank"}, r"television|tv": {"tv"},
            r"computers?": {"computer"}, r"cameras?": {"camera"}, r"phones?": {"phone"}, r"torch(es)?": {"torch", "lamp"},
            r"(glass|display) case": {"case"}}
+# How the words name a thing whose art has another name (engine/adapt.py frames what the words name; `unacted` asks that
+# every prop is used or named)
+SAID = {"townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"fire|bonfire|burns?|burned|burnt", "jetliner": r"jets?|planes?", "propplane": r"planes?",
+        "quinjet": r"jets?|planes?", "armchair": r"chairs?", "rolls": r"rolls-royces?|rolls|cars?", "oxcart": r"cart|ox", "woolcap": r"caps?|hats?", "mirror_tall": r"mirrors?",
+        "sandalpair": r"sandals|shoes", "bunkbed": r"beds?", "burningbush": r"bush", "gravestone": r"graves?|gravestones?|headstones?", "soulstone": r"stone", "vialcase": r"vials?|case",
+        "photostrip": r"photos?|photographs?|pictures?", "crown_gold": r"crowns?", "signboard": r"signs?|board", "stonepile": r"stones", "lightfigure": r"angels?|light", "dovelight": r"dove|spirit",
+        "firecoals": r"fire|coals", "podium": r"podium|lectern|pulpit", "newspaper": r"newspapers?|papers|press|headlines?", "garland": r"garlands?|flowers", "mala": r"beads|mala",
+        "tape": r"tapes?|wiretaps?|recordings?", "passport": r"passports?|visas?", "gavel": r"gavel", "chains": r"chains|handcuffs", "linen": r"linens?|cloths?", "codex": r"books?|codex",
+        "creed": r"creed|words", "pallet": r"mat|bed|stretcher", "nails": r"nails", "ladder": r"ladder", "tablets": r"tablets|law", "scales": r"scales", "quill": r"pen|quill", "seal": r"seal",
+        "swing": r"swing", "bike": r"bike|bicycle", "vest": r"vest", "parachute": r"parachute", "bomb": r"bombs?", "drive": r"drive|list", "vial": r"vials?|dust", "desk": r"desk",
+        "dossier": r"files?|folder|secrets?", "suitcase": r"suitcase|bags?", "batons": r"batons|sticks", "bow": r"bow|arrow", "books": r"books", "slate": r"slate", "flask": r"flask|bottle",
+        "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
 # Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
 # enter/exit/move), or the prop must already be in the hands of someone in the line
 HANDLE = re.compile(r"\b(took|takes?|taking|picked|picks?|grab\w*|seiz\w*|snatch\w*|pull(?:ed|s)? out|lift\w*|carr(?:y|ied|ies|ying)|"
@@ -159,7 +172,7 @@ class Move(Strict):
 
 class CastMember(Strict):
     who: str  # a character id, or "crowd"
-    art: str | None = None  # wear other art in this scene (the son in rags), default the character's own
+    art: str | None = None  # wear other art in this scene (the son in rags), default the character's own; a crowd's: crowd_modern...
     x: float = Field(ge=-200, le=2120)
     y: float | None = None  # feet (ground is 850)
     s: float | None = Field(default=None, gt=0)
@@ -170,7 +183,7 @@ class CastMember(Strict):
     @field_validator("art")
     @classmethod
     def costume_exists(cls, v: str | None) -> str | None:
-        if v and not (ASSETS / "characters" / "lore" / f"{v}.svg").exists():
+        if v and not any((ASSETS / "characters" / "lore" / f"{a}.svg").exists() for a in (v, f"{v}_1")):
             raise ValueError(f"no art assets/characters/lore/{v}.svg")
         return v
 
@@ -303,6 +316,7 @@ class Script(Strict):
     order: int = 0  # place in the channel's queue (generate.py)
     logline: str  # the video in one or two sentences
     style: str  # the genre's animation style (fixed per format)
+    standard: Literal[1, 2] = 1  # 2: every line is acted out (unacted() below must find nothing); all new scripts are 2
     characters: dict[str, Character]
     chapters: list[Chapter] = Field(min_length=1)
 
@@ -381,9 +395,64 @@ class Script(Strict):
                         for cid, words in names.items():
                             if cid not in here and cid not in ln.offscreen and any(re.search(rf"\b{re.escape(w)}\b", ln.say) for w in words):
                                 errs.append(f"{where} line {li}: names {cid} who is not drawn (add to cast or offscreen)")
+        if self.standard == 2:
+            errs += unacted(self)
         if errs:
             raise ValueError("\n" + "\n".join(errs))
         return self
+
+
+SMALL = {"nod", "shake", "look", "listen", "stand", "point", "raise"}  # gestures: they colour a line, they do not act it out
+BETWEEN = {"give", "embrace", "hug", "reach", "bless", "strike", "punch", "blast", "bow", "kneel", "wave", "point", "dance", "weep", "cower"}
+
+
+def unacted(s: "Script") -> list[str]:
+    """Standard 2, the rules a script is written to so that nothing said is left unseen and nothing seen is idle:
+    every line has something happen (an act, an entrance, an exit, a move, a cut, a graphic); small gestures never carry
+    two lines running; nobody repeats an act on the next line; people who share a scene deal with each other; every prop
+    is used or named; people stand apart; a set is never shown twice running and never more than three times; a line is
+    short enough for its one act."""
+    out, sets = [], []
+    for ci, ch in enumerate(s.chapters, 1):
+        for si, sc in enumerate(ch.scenes, 1):
+            where, quiet, last, dealt = f"chapter {ci} scene {si}", 0, {}, 0
+            if sets and sets[-1] == (sc.place, sc.sky):
+                out.append(f"{where}: the same set and sky as the scene before ({sc.place} {sc.sky})")
+            sets.append((sc.place, sc.sky))
+            used = set().union(*(ln.staged() for ln in sc.lines))
+            for li, ln in enumerate(sc.lines, 1):
+                at = f"{where} line {li}"
+                acts = {w: a.split(":")[0] for w, a in ln.action.items()}
+                events = [a for a in acts.values() if a not in SMALL] + ln.enter + ln.exit + list(ln.move.values()) + [x for x in (ln.graphic, ln.prompt) if x] \
+                    + ([ln.cut] if ln.cut not in (None, "-") else [])
+                if not events and not acts:
+                    out.append(f"{at}: nothing happens ({ln.say[:50]!r})")
+                quiet = 0 if events else quiet + 1
+                if quiet == 2:
+                    out.append(f"{at}: second line running with only a small gesture ({ln.say[:50]!r})")
+                for w, a in ln.action.items():
+                    if last.get(w) == a and a not in ("ride", "meditate", "sleep", "lie"):
+                        out.append(f"{at}: {w} does {a!r} again ({ln.say[:50]!r})")
+                last = dict(ln.action)
+                dealt += ln.to is not None or bool(BETWEEN & set(acts.values())) or len(ln.action) >= 2
+                if len(ln.say.split()) > 24:
+                    out.append(f"{at}: {len(ln.say.split())} words, split it: one line, one act ({ln.say[:50]!r})")
+                busy = [m.x for m in sc.cast if acts.get(m.who) and acts[m.who] not in SMALL - {"stand", "raise", "point"}]
+                used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(x - pr.x) <= 170 for x in busy)  # someone acts at it: sits in the chair, speaks at the stand
+                         or re.search(rf"\b(?:{re.escape(pr.art.rstrip('s'))}|(?:{SAID.get(pr.art, '-')})\b)", ln.say, re.I)}
+            people = [m for m in sc.cast if m.who != "crowd"]
+            if len(people) >= 2 and dealt * 3 < len(sc.lines):
+                out.append(f"{where}: {len(people)} people but only {dealt} of {len(sc.lines)} lines have them deal with each other")
+            for pid in set(sc.prop_ids()) - used:
+                out.append(f"{where}: prop {pid} is never used or named")
+            xs = sorted((m.x, m.who) for m in people if 0 <= m.x <= 1920)
+            out += [f"{where}: {a[1]} and {b[1]} stand {b[0] - a[0]:.0f} apart (200 or more, or the rig's shoulders overlap)"
+                    for a, b in zip(xs, xs[1:]) if b[0] - a[0] < 200 and not (a[1] == b[1])]
+    for place in {p for p, _ in sets}:
+        n = sum(p == place for p, _ in sets)
+        if n > 3:
+            out.append(f"{place} is the set of {n} scenes (3 at most: give each scene its own place)")
+    return out
 
 
 def _genre(base: str, line: type, char: type) -> type:
@@ -425,6 +494,8 @@ def beats(s: Script) -> list[dict]:
     """The script flattened: one beat per scene, with each line's word range in the joined narration ("say", where
     spoken lines are quoted for the captions)."""
     out = []
+    own = sorted({sc.place for ch in s.chapters for sc in ch.scenes}) if s.standard == 2 else None
+    arts = sorted({p.art for ch in s.chapters for sc in ch.scenes for p in sc.props}) if s.standard == 2 else None
     for ci, ch in enumerate(s.chapters):
         for si, sc in enumerate(ch.scenes):
             lines, words = [], 0
@@ -434,7 +505,7 @@ def beats(s: Script) -> list[dict]:
                               "art": s.characters[ln.by].art if ln.by != "narrator" else None})
                 words += n
             say = " ".join(ln.say if ln.by == "narrator" else f'"{ln.say}"' for ln in sc.lines)
-            out.append({"chapter": ci, "beat": si, "say": say, "lines": lines, "place": sc.place, "sky": sc.sky,
+            out.append({"chapter": ci, "beat": si, "say": say, "lines": lines, "place": sc.place, "sky": sc.sky, "places": own, "arts": arts,
                         "fx": list(sc.fx), "era": sc.era, "cast": [m.model_dump() for m in sc.cast],
                         "props": [{**p.model_dump(), "id": pid} for p, pid in zip(sc.props, sc.prop_ids())]})
     return out

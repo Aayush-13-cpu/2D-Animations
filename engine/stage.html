@@ -316,6 +316,7 @@ async function buildProp(d, parent) {
   const anchor = svg.getAttribute("data-anchor");  // base point in content coords; default = centre of the art
   const [ax, ay] = anchor ? anchor.split(" ").map(Number).map((v, i) => v - (i ? svg.vb.y : svg.vb.x)) : [w / 2, h / 2];
   const flame = svg.querySelector("#flame");
+  const wheels = [...svg.querySelectorAll(".wheel")], rotors = [...svg.querySelectorAll(".rotor")];  // a vehicle: they turn, it does not trot
   const grazers = [...svg.querySelectorAll(".graze")];  // a flock: every animal grazes on its own rhythm
   (d.beats ||= []).sort((a, b) => a.frame - b.frame);
   const phase = hash(d.id);
@@ -328,7 +329,13 @@ async function buildProp(d, parent) {
       let rot = tr.rotation, dy = an.dy, idleS = 1;
       let moving = null;
       for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) moving = b.gait ? b : null; }
-      if (moving) {  // an animal trots: a quick hop and rock while it is actually moving
+      if (wheels.length || rotors.length) {
+        for (const n of wheels) { const [x, y, r] = n.dataset.c.split(" "); n.setAttribute("transform", `rotate(${(flip * tr.x / tr.scale / r * 180 / Math.PI).toFixed(2)} ${x} ${y})`); }
+        for (const n of rotors) { const [x, y] = n.dataset.c.split(" "), long = n.getBBox().width > n.getBBox().height, k = (0.25 + 0.75 * Math.abs(Math.cos(f * 1.9))).toFixed(3);
+          n.setAttribute("transform", `translate(${x} ${y}) scale(${long ? k : 1} ${long ? 1 : k}) translate(${-x} ${-y})`); }
+        if (moving) dy += 1.4 * Math.sin(f * 1.1 + phase);  // the road under it
+      } else if (moving && moving.gait === "fly") { dy += 5 * Math.sin(f / 14 + phase); rot += 1.5 * Math.sin(f / 19 + phase);
+      } else if (moving) {  // an animal trots: a quick hop and rock while it is actually moving
         const dx = Math.abs(tr.x - transformAt(d, d.transform || {}, f - 1).x), k = clamp01(dx / 2);
         dy -= 7 * tr.scale * k * Math.abs(Math.sin(f * 0.55 + phase));
         rot += 4 * k * Math.sin(f * 0.55 + phase);
@@ -938,11 +945,11 @@ async function init() {
   // and dark like something close to the lens; wide shots only, so it never covers a face
   FRONT = el("g", { opacity: 0.8 }, world);
   el("filter", { id: "fgsoft", x: -0.2, y: -0.2, width: 1.4, height: 1.4 }, defs).append(el("feGaussianBlur", { stdDeviation: 3 }));
-  const fgc = TH.fg, INDOORS = new Set(["room", "hall", "palace", "lab", "cave", "metro", "downtown", "redroom", "office"]);  // rooms and streets: nothing stands before the lens
+  const fgc = TH.fg, GRASSY = new Set(["hills", "field", "garden", "river", "forest", "mountain", "isle", "suburb", "farm", "graveyard", "gardentomb", "lakehouse", "indriver", "nightgarden", "ranch"]);  // where grass grows; nothing stands before the lens elsewhere
   for (const set of sets) {
     const g = el("g", { display: "none", filter: "url(#fgsoft)" }, FRONT), r = rng(hash(set) + 7), blades = [];
     for (const [side, x0] of [[-1, -20], [1, 1940]]) {
-      if (INDOORS.has(set.split("_")[0])) continue;
+      if (!GRASSY.has(set.split("_")[0])) continue;
       for (let k = 0; k < 9; k++) {  // a tuft of grass leaning out of the frame, each blade on its own sway
         const bx = x0 - side * (60 + 24 * k + 10 * r()), h = 120 + 130 * r(), lean = side * (20 + 30 * r());
         const blade = el("path", { d: `M${bx - 16} 1090 Q${bx + lean * 0.4} ${1090 - h * 0.6} ${bx + lean} ${1090 - h} Q${bx + lean * 0.3} ${1090 - h * 0.5} ${bx + 16} 1090Z`, fill: fgc }, g);

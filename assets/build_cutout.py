@@ -18,6 +18,10 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent
 sys.path.insert(0, str(ASSETS))
 import cast  # noqa: E402
+import kit
+import sets_gospel  # noqa: E402
+import sets_lore  # noqa: E402
+import sets_zen  # noqa: E402
 INK = "#2b2118"
 SW = 2.6  # character outline (x1.5 stage scale = ~4 px)
 BG_SW = 4
@@ -130,7 +134,7 @@ BROWS = {k: "#8d867b" for k in ("master", "elder", "nasruddin", "pharisee", "pri
 LINE = "var(--line, #2b2118)"  # contours: stage.html sets the colour per genre (a soft tone, a brush brown); features stay INK
 
 
-def face_groups(genre: str, skin: str, white: str = WHITE, ink: str = INK, iris: str = "#6b4426", female: bool = False, brow: str = INK) -> str:
+def face_groups(genre: str, skin: str, white: str = WHITE, ink: str = INK, iris: str = "#6b4426", female: bool = False, brow: str = INK, young: bool = False) -> str:
     lid, crease = darken(skin, 0.1), darken(skin, 0.38)
     if genre == "gospel":  # almond eyes under real brows, after painted faces
         X, Y, RX, RY, R = 19, -140, 13, 7, 6
@@ -171,7 +175,7 @@ def face_groups(genre: str, skin: str, white: str = WHITE, ink: str = INK, iris:
                 "sad": both(lower=0.36, tilt=-2.4, dy=2.5), "narrow": both(lower=0.42, r=5)}
     else:
         arcs = lambda up: "".join(f'<path d="M{c - RX + 1} {Y + (4 if up else 1)} Q{c} {Y + (-11 if up else 9)} {c + RX - 1} {Y + (4 if up else 1)}" fill="none" stroke-width="3.2"/>' for c in (-X, X))
-        eyes = {"neutral": both(lower=0.2), "shocked": both(ry=RY + 3, r=R * 0.55), "angry": both(lower=0.3, tilt=4.5, dy=3), "happy": arcs(True), "closed": arcs(False),
+        eyes = {"neutral": both(lower=0 if young else 0.12), "shocked": both(ry=RY + 3, r=R * 0.55), "angry": both(lower=0.3, tilt=4.5, dy=3), "happy": arcs(True), "closed": arcs(False),
                 "sad": both(lower=0.36, tilt=-4, dy=5), "narrow": both(lower=0.46, dy=3)}
     bw = {"gospel": 4.2, "zen": 5.6, "lore": 4.4}[genre] - (1.6 if female else 0)
     by = -156 if genre == "gospel" else -161
@@ -591,7 +595,7 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     deco = f'<g clip-path="url(#{clip})">{waist}</g>' if waist and not blush_off and "circle" not in waist and kind not in ("emperor",) else waist
     neck = f'<path d="M-9 -106 L9 -106 L11 -95 Q0 -88 -11 -95 Z" fill="{darken(skin, 0.18)}" stroke="none"/>'
     torso = f'<g id="torso" data-pivot="0 -30"><g transform="scale({sh / 30:.3f} 1)">{behind}</g>{body}<g transform="scale({sh / 30:.3f} 1)">{deco}</g>{neck}{arm(-1)}{arm(1)}</g>'
-    face, nose = face_groups(genre, skin, *eyes, female=female, brow=BROWS.get(kind, INK), iris=cast.IRIS.get(kind, "#6b4426"))
+    face, nose = face_groups(genre, skin, *eyes, female=female, brow=BROWS.get(kind, INK), iris=cast.IRIS.get(kind, "#6b4426"), young=kind in cast.YOUNG)
     if rest:  # a character's own resting mouth (the sneer)
         face = re.sub(r'(<g id="mouth_X"[^>]*>).*?</g></g>', lambda m: m.group(1) + rest + "</g>", face)
     blush = '' if blush_off or genre == "gospel" else f'<g fill="#e8705e" opacity="{0.4 if genre == "zen" else 0.22}" stroke="none"><ellipse cx="-31" cy="-121" rx="8" ry="5"/><ellipse cx="31" cy="-121" rx="8" ry="5"/></g>'
@@ -925,7 +929,7 @@ PROPS.update({
 
 METAL, STEEL, OLIVE, GLASS = "#c9ced6", "#8a9098", "#6b7a4a", "#cfe9f7"
 two = lambda d, w, col: f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 5}"/><path d="{d}" fill="none" stroke="{col}" stroke-width="{w}"/>'
-wheel = lambda x, r: f'<circle cx="{x}" cy="{-r}" r="{r}" fill="#3a3a40"/><circle cx="{x}" cy="{-r}" r="{r * 0.45}" fill="{STEEL}"/>'
+wheel = lambda x, r: kit.wheel(x, -r, r, "#3a3a40", STEEL)  # turns as it rolls (stage.html)
 PROPS.update({  # things the narration names (an explainer shows every one): schema DEMANDS makes scripts place them
     "sword": ("-24 -152 48 154", g('<path d="M-6 -44 L-6 -136 L0 -150 L6 -136 L6 -44 Z" fill="#dfe4ea"/><path d="M0 -138 L0 -50" stroke="#aab2bc" stroke-width="2"/>'
                                    '<path d="M-22 -44 L22 -44 L22 -36 L-22 -36 Z" fill="#c9a23a"/><path d="M-4 -36 L-4 -8 L4 -8 L4 -36 Z" fill="#6e4a28"/><circle cx="0" cy="-5" r="6" fill="#c9a23a"/>'), "0 0"),
@@ -961,7 +965,7 @@ PROPS.update({  # things the narration names (an explainer shows every one): sch
                                    f'<path d="M60 -46 Q100 -66 140 -46 Z" fill="#4a6fa0"/><path d="M-220 -36 L-200 -36 L-200 -26 L-220 -26 Z" fill="#ffb347"/>'), "0 0"),
     "helicopter": ("-204 -158 408 160", g(f'<path d="M-40 -40 Q-60 -110 20 -110 L80 -110 Q130 -100 130 -60 Q120 -30 70 -30 L-20 -30 Z" fill="{OLIVE}"/>'
                                           f'<path d="M30 -100 L76 -100 Q116 -92 114 -64 L30 -64 Z" fill="{GLASS}"/><path d="M-40 -70 L-180 -84 L-180 -72 L-40 -50 Z" fill="{OLIVE}"/>'
-                                          f'<path d="M-184 -110 L-176 -50" stroke="{INK}" stroke-width="6"/><path d="M-190 -146 L190 -138" stroke="#3a3a40" stroke-width="6"/>'
+                                          f'<path d="M-184 -110 L-176 -50" stroke="{INK}" stroke-width="6"/><g class="rotor" data-c="30 -142"><path d="M-190 -146 L190 -138" stroke="#3a3a40" stroke-width="6"/></g>'
                                           f'<path d="M30 -110 L30 -140" stroke="{INK}" stroke-width="6"/><path d="M-30 -2 L110 -2 M0 -30 L-6 -2 M80 -30 L86 -2" stroke="{INK}" stroke-width="5"/>'), "0 0"),
     "tank": ("-182 -134 364 136", g(f'<path d="M-160 -8 Q-176 -30 -150 -50 L150 -50 Q176 -30 160 -8 Q150 0 120 0 L-120 0 Q-150 0 -160 -8 Z" fill="#3a3a40"/>'
                                     + "".join(wheel(x, 18) for x in (-120, -70, -20, 30, 80, 126)) +
@@ -1508,6 +1512,15 @@ assert '<path d="M798 760 L1602 760' in _z[1]
 _z[1] = _z[1].replace('<path d="M798 760 L1602 760', _ZEN_GARDEN + '<path d="M798 760 L1602 760', 1)
 LANDS["zen"] = tuple(_z)
 
+for _sets in (sets_gospel, sets_zen, sets_lore):  # each title's own places and things, one file per genre
+    assert not set(_sets.SETS) & set(LANDS) and not set(_sets.PROPS) & set(PROPS), "a set or prop is drawn twice"
+    LANDS.update(_sets.SETS)
+    for _name, (_vb, _body, _anchor) in _sets.PROPS.items():  # drawn at any size, filed at the size it has beside a person (BOXES)
+        _x, _y, _w, _h = map(float, _vb.split())
+        _k = _sets.BOXES[_name] / _h
+        PROPS[_name] = (" ".join(f"{v * _k:.1f}" for v in (_x, _y, _w, _h)), f'<g transform="scale({_k:.3f})">{_body}</g>',
+                        " ".join(f"{float(v) * _k:.1f}" for v in _anchor.split()))
+
 RAGGED = ("man", "seeker", "beggar")
 
 
@@ -1517,6 +1530,7 @@ def main() -> None:
     people = {kind: (kind, *colours) for kind, colours in PEOPLE.items()}
     people |= {f"{k}_ragged": (k, "#8a7d66", "#6e624e", *PEOPLE[k][2:]) for k in RAGGED}  # the same person after hard times
     people |= {f"crowd_{i}": (base, robe, shade, *PEOPLE[base][2:]) for i, (base, robe, shade) in enumerate(CROWD, 1)}
+    people |= {f"crowd_{kind}_{i}": (base, robe, shade, *PEOPLE[base][2:]) for kind, six in cast.CROWDS.items() for i, (base, robe, shade) in enumerate(six, 1)}
     for genre in GENRES:
         (ASSETS / "characters" / genre).mkdir(exist_ok=True)
         for name, look in people.items():
