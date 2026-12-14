@@ -183,10 +183,46 @@ def train():
         + "".join(wheel(x, -22, 22, "#2b2a33", "#c98a4a", 6) for x in (-210, -150, -40, 20, 130, 186, 232)) + "".join(C(x, y, r, "#e9e6e2", f'{N} opacity="0.85"') for x, y, r in ((206, -196, 18), (184, -222, 26), (148, -244, 33)))
 
 
-def water():  # in front of whoever is in it up to the chest
+def water():  # the whole width of the stage, in front of whoever is in it; its bands run (stage.html .ripple)
     c = "#4f9fb8"
-    wave = lambda y, k, o: P("M-320 8V" + f"{y}" + "".join(f"q20-16 40 0t40 0" for _ in range(8)) + "V8Z", k, f'{N} opacity="{o}"')
-    return wave(-58, c, .9) + wave(-40, dk(c, .14), .9) + S("M-270-62q20-14 40 0M-120-60q20-14 40 0M60-62q20-14 40 0M210-60q20-14 40 0M-200-40q18-12 36 0M10-36q18-12 36 0M150-40q18-12 36 0", "#dff3f7", 5) + E(0, -56, 92, 10, "#eaf8fb", f'{N} opacity="0.75"')
+    band = lambda y, k, o, n, amp: '<g class="ripple">' + P(f"M-1400 20V{y}" + "".join(f"q{1400 / n:.0f}-{amp} {2800 / n:.0f} 0" + f"t{2800 / n:.0f} 0" for _ in range(n // 2)) + "V20Z", k, f'{N} opacity="{o}"') \
+        + "".join(S(f"M{x} {y + 26 + (x * 7) % 34}q30-16 60 0t60 0", "#e4f5f8", 5, 'opacity="0.8"') for x in range(-1330 + (y % 90), 1300, 260)) + "</g>"
+    return band(-300, lt(c, .12), .94, 26, 22) + band(-232, c, .95, 20, 26) + band(-150, dk(c, .12), .96, 16, 30) + band(-66, dk(c, .24), 1, 14, 30)
+
+
+def cellbars():  # the front of a whole cell, for someone to sit behind
+    st = "#6d7a84"
+    bar = lambda x: R(x - 9, -470, 18, 470, st, 'rx="4"') + R(x - 6, -466, 5, 462, lt(st, .45), N)
+    rail = lambda y: R(-560, y, 1120, 20, dk(st, .12), 'rx="4"') + R(-556, y + 2, 1112, 5, lt(st, .35), N)
+    return "".join(bar(x) for x in range(-540, 560, 90)) + rail(-440) + rail(-60) + R(150, -290, 62, 78, dk(st, .2), 'rx="6"') + C(181, -258, 9, "#20262b") + R(177, -256, 8, 24, "#20262b", N)
+
+
+def hull():  # a fishing boat big enough to fill the frame: planks, ribs, a rope and oars along its side (same size as the old one)
+    w, d = "#9a6436", "#5d3a20"
+    planks = "".join(P(f"M{-640 + 22 * i} {-196 + 34 * i}Q0 {-168 + 36 * i} {640 - 22 * i} {-196 + 34 * i}L{636 - 22 * i - 18} {-164 + 34 * i}Q0 {-134 + 36 * i} {-636 + 22 * i + 18} {-164 + 34 * i}Z", (w, lt(w, .09), w, dk(w, .1), dk(w, .18))[i]) for i in range(5))
+    nails_ = "".join(C(x, -168 + 34 * i - abs(x) * .045, 4, d, N) for i in range(4) for x in range(-520 + 40 * i, 540 - 40 * i, 130))
+    grain = "".join(S(f"M{x} {-178 + 34 * i}q60 8 120 4", dk(w, .22), 3) for i in range(4) for x in range(-470 + 70 * (i % 2), 420, 230))
+    rim = P("M-660-214Q0-178 660-214L652-190Q0-154-652-190Z", lt(w, .25)) + S("M-640-204Q0-170 640-204", lt(w, .5), 4)
+    rope = S("M-560-180Q-500-120-440-176T-320-166T-200-160T-80-156T40-156T160-158T280-164T400-172T540-182", "#d9c48f", 8) + C(-560, -182, 11, "#c9a24a") + C(540, -184, 11, "#c9a24a")
+    ends = P("M-660-214Q-690-250-676-268L-640-252L-626-206Z", dk(w, .1)) + P("M660-214Q690-250 676-268L640-252L626-206Z", dk(w, .22))
+    oar = lambda x, f: f'<g transform="translate({x} -190) rotate({f * 24}) ">' + R(-8, -30, 14, 210, "#c99a5c", 'rx="6"') + P("M-20 170Q-26 250 0 262Q26 250 18 170Z", "#d9b27a") + "</g>"
+    return oar(-250, 1) + planks + grain + nails_ + rope + rim + ends + oar(300, -1)
+
+
+def dog():
+    c = "#b5793f"
+    return shadow(0, 0, 60) + S("M-46-18Q-84-30-78-62", c, 13) + P("M-50 0Q-62-60-22-78Q18-92 34-60L40 0Z", c) + P("M6-84Q30-84 34-60L40 0H14Q22-40 6-84Z", dk(c, .18), N) + P("M10 0V-46Q22-56 34-46V0Z", lt(c, .15)) + P("M-52 0Q-58-30-34-34Q-8-32-8 0Z", lt(c, .08)) + R(6, -8, 34, 9, "#f1ddb0", 'rx="4"') + R(-52, -8, 46, 9, "#f1ddb0", 'rx="4"') \
+        + P("M4-84Q-6-128 26-136Q58-142 66-112L86-100Q90-84 70-82Q44-72 22-76Z", c) + P("M8-124Q-14-118-12-84Q2-74 14-96Z", dk(c, .3)) + E(82, -100, 9, 7, INKY) + C(48, -114, 4.6, INKY, N) + P("M62-86Q72-62 60-60Q50-64 54-84Z", "#e2607a") + S("M44-84Q62-78 78-88", INKY, 3) + S("M8-76Q22-66 38-72", "#c23a2e", 8) + C(24, -64, 6, "#e6c368")
+
+
+def glow():  # light with no edge
+    return "".join(C(0, -300, r, k, f'{N} opacity="{o}"') for r, k, o in ((300, "#ffe9a0", .14), (236, "#ffe9a0", .16), (172, "#fff0b8", .2), (112, "#fff6d6", .28), (62, "#fffdf2", .35))) + "".join(P(f"M{x} {y - 13}l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z", "#fffdf2", N) for x, y in ((-190, -420), (170, -470), (220, -250), (-230, -210), (60, -560), (-70, -60)))
+
+
+def reddust():  # the antidote in the air: a room full of it
+    import random
+    r = random.Random(4)
+    return "".join(C(r.uniform(-560, 560), r.uniform(-420, -60), r.uniform(60, 150), k, f'{N} opacity="{o}"') for k, o in (("#e0392c", .16), ("#ff6a4a", .15), ("#c22a22", .14)) * 9) + "".join(C(r.uniform(-600, 600), r.uniform(-470, -20), r.uniform(3, 8), "#ff8a6a", f'{N} opacity="0.9"') for _ in range(70))
 
 
 def earth():  # the planet, with room for someone to sit on top of it
@@ -435,7 +471,7 @@ PROPS = {
     "syringe": prop(syringe(), 226, 112, 40), "bus": prop(bus(), 480, 196), "ballotbox": prop(ballotbox(), 170, 156), "mala": prop(mala(), 150, 180, 50), "flask": prop(flask(), 92, 112), "tape": prop(tape(), 140, 88),
     "podium": prop(podium(), 150, 178), "saladbar": prop(saladbar(), 364, 176), "townsign": prop(townsign(), 260, 162), "bonfire": prop(bonfire(), 250, 224, 16), "garland": prop(flower_string(), 160, 76, 10), "woolcap": prop(woolcap(), 116, 114),
     "microphone": prop(microphone(), 110, 200), "slate": prop(slate(), 124, 92), "mirror_tall": prop(mirror_tall(), 140, 240), "grave": prop(grave(), 440, 118), "dam": prop(dam(), 400, 158), "barn": prop(barn(), 310, 220),
-    "shopfront": prop(shopfront(), 290, 212), "cityblock": prop(cityblock(), 350, 270), "train": prop(train(), 580, 284), "earth": prop(earth(), 640, 606, 24), "exam": prop(exam(), 100, 120), "letter": prop(letter(), 160, 74), "water": prop(water(), 640, 80, 10),
+    "shopfront": prop(shopfront(), 290, 212), "cityblock": prop(cityblock(), 350, 270), "train": prop(train(), 580, 284), "earth": prop(earth(), 640, 606, 24), "exam": prop(exam(), 100, 120), "letter": prop(letter(), 160, 74), "water": prop(water(), 2800, 330, 20), "glow": prop(glow(), 620, 610), "cellbars": prop(cellbars(), 1130, 476), "hull": ("-700 -218 1400 280", G(hull()), "0 0"), "dog": prop(dog(), 190, 146), "reddust": prop(reddust(), 1400, 560),
     # gospel
     "burningbush": prop(burningbush(), 270, 240), "tablets": prop(tablets(), 160, 134), "linen": prop(linen(), 164, 54), "codex": prop(codex(), 176, 100), "creed": prop(creed(), 176, 186), "nails": prop(nails(), 230, 62, 14),
     "pallet": prop(pallet(), 356, 60), "crown_gold": prop(crown_gold(), 152, 110), "signboard": prop(signboard(), 196, 80), "lamb": prop(lamb(), 172, 98), "crossking": prop(crossking(), 236, 324), "firecoals": prop(firecoals(), 196, 76, 14), "chains": prop(chains(), 176, 52), "scales": prop(scales(), 210, 162),
@@ -448,7 +484,7 @@ PROPS = {
 }
 BOXES = {  # height beside a 190-tall person
     "oxcart": 176, "oxcart_front": 88, "newspaper": 66, "sandalpair": 26, "passport": 56, "gavel": 52, "syringe": 58, "bus": 196, "ballotbox": 88, "mala": 78, "flask": 60, "tape": 50, "podium": 150, "saladbar": 132, "townsign": 150, "bonfire": 170,
-    "garland": 56, "woolcap": 54, "microphone": 150, "slate": 60, "mirror_tall": 214, "grave": 104, "dam": 190, "barn": 230, "shopfront": 210, "cityblock": 250, "train": 220, "water": 74, "earth": 620, "exam": 62, "letter": 44,
+    "garland": 56, "woolcap": 54, "microphone": 150, "slate": 60, "mirror_tall": 214, "grave": 104, "dam": 190, "barn": 230, "shopfront": 210, "cityblock": 250, "train": 220, "water": 350, "glow": 420, "cellbars": 480, "hull": 65.6, "dog": 78, "reddust": 560, "earth": 620, "exam": 62, "letter": 44,
     "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "crossking": 330, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,
     "idol_spring": 96, "idol_goat": 106, "statue": 264,
     "vial": 58, "drive": 24, "vest": 92, "soulstone": 64, "batons": 88, "vialcase": 92, "gravestone": 168, "quinjet": 190, "bomb": 72, "shield": 100, "fridge": 226, "skullflag": 190, "arrow": 30,

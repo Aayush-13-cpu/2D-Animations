@@ -31,8 +31,8 @@ ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "b
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
            "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
            "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power",
-           "hang", "throw", "swim", "sink", "rise")
-PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride", "throw"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
+           "hang", "throw", "swim", "sink", "rise", "wear")
+PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride", "throw", "wear"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
 # How someone or something comes on and goes off on a line's cue ("id" or "id:how"; first listed how is the default)
 ENTERS = {"person": ("walk", "run", "appear", "fly", "lower"), "prop": ("pop", "fade", "walk", "run", "fly", "land", "lower")}
 EXITS = {"person": ("walk", "run", "vanish", "fly", "fall"), "prop": ("vanish", "walk", "run", "fly", "fall", "takeoff")}
@@ -61,8 +61,8 @@ SAID = {"townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"f
         "swing": r"swing", "bike": r"bike|bicycle", "vest": r"vest", "parachute": r"parachute", "bomb": r"bombs?", "drive": r"drive|list", "vial": r"vials?|dust", "desk": r"desk",
         "dossier": r"files?|folder|secrets?", "suitcase": r"suitcase|bags?", "batons": r"batons|sticks", "bow": r"bow|arrow", "books": r"books", "slate": r"slate", "flask": r"flask|bottle",
         "grave": r"graves?|riddle|marble", "earth": r"earth|planet|world", "exam": r"exams?", "letter": r"letters?|complaints", "bus": r"bus|buses", "ballotbox": r"votes?|voted|elections?", "syringe": r"injections?|syringe",
-        "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "water": r"river|water|waves|sea", "bars": r"jails?|prison|cell",
-        "cabrio": r"cars?", "policecar": r"police", "sandwich": r"sandwich", "chip": r"chip|tracker", "pistols": r"pistols?|guns?", "aura_gold": r"light|lit|glow\w*", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
+        "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "water": r"river|water|waves|sea", "cellbars": r"jails?|prison|cell|serves",
+        "house": r"home|house", "cabrio": r"cars?", "policecar": r"police", "sandwich": r"sandwich", "chip": r"chip|tracker", "pistols": r"pistols?|guns?", "glow": r"light|lit|glow\w*", "reddust": r"dust", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
 # Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
 # enter/exit/move), or the prop must already be in the hands of someone in the line
 HANDLE = re.compile(r"\b(took|takes?|taking|picked|picks?|grab\w*|seiz\w*|snatch\w*|pull(?:ed|s)? out|lift\w*|carr(?:y|ied|ies|ying)|"
@@ -243,14 +243,14 @@ def steps(action: dict[str, str] | None) -> list[Step]:
     return out
 
 
-GRAPHICS = {"year": 1, "map": 1, "count": 1, "tv": 1, "headline": 3, "carve": 3, "many": 3, "list": 5, "route": 2, "stamp": 1, "think": 2}  # kind -> parts
+GRAPHICS = {"year": 1, "map": 1, "count": 1, "tv": 1, "headline": 3, "carve": 3, "many": 3, "list": 5, "route": 2, "stamp": 1, "think": 2, "whistle": 1, "sing": 1}  # kind -> parts
 
 
 def graphics(g: str | None) -> list[tuple[str, list[str], str]]:
     """A line's explainer graphics: "year:1984+stamp:DENIED~refused" -> [(kind, parts, the word it lands on)].
     year:1984 | map:Jericho | count:5000 fed | tv:Breaking news | headline:BIG WORDS/a deck/@character | carve:LINE/LINE |
     many:art/93/label | list:art=label~word/art=label (two to five, each on its word) | route:A>B>C/vehicle art |
-    stamp:DENIED | think:who/art (what is on their mind: a prop, or @character)"""
+    stamp:DENIED | think:who/art (what is on their mind: a prop, or @character) | whistle:who (two notes, heard) | sing:who"""
     out = []
     for one in (g or "").split("+"):
         kind, _, text = one.partition(":")
@@ -295,7 +295,7 @@ class Line(Strict):
     offscreen: list[str] = Field(default_factory=list)  # characters (or prop arts) named here but rightly not drawn
     enter: list[str] = Field(default_factory=list)  # who/what comes on: "id" or "id:how", at the first word or "@word"
     exit: list[str] = Field(default_factory=list)  # who/what goes off: "id" or "id:how" (+ "@word")
-    move: dict[str, str] = Field(default_factory=dict)  # prop/person -> "walk:x" | "run:x" | "fly:x" | "lift:x" (carried) | "hop" (+ "@word")
+    move: dict[str, str] = Field(default_factory=dict)  # prop/person -> "walk:x" | "run:x" | "fly:x" | "lift:x" (carried) | "hop" | "flip" (+ "@word")
     # an explainer graphic over the shot: "year:30 AD", "map:Jericho", "count:5000 fed", "tv:Breaking news".
     # Years, big numbers and "on the news" are found in the narration without one (engine/adapt.py graphics)
     # The other devices (headline, carve, many, list, route, stamp, think) and several at once: graphics() above.
@@ -345,7 +345,7 @@ class Line(Strict):
         return ({self.by} - {"narrator"}) | ({self.to} - {None}) | set(self.actors) | set(self.emotion) | set(self.action)
 
     def staged(self) -> set[str]:  # ids this line brings on, takes off, moves or hands around
-        return {cue(e)[0] for e in self.enter + self.exit} | set(self.move) | {st.arg for st in steps(self.action) if st.verb in PROP_ACTIONS}
+        return {cue(e)[0] for e in self.enter + self.exit} | set(self.move) | {st.arg for st in steps(self.action) if st.verb in PROP_ACTIONS} | {st.whom for st in steps(self.action) if st.whom}
 
 
 class GospelLine(Line):
@@ -463,16 +463,16 @@ class Script(Strict):
                         if not CUE_RX.fullmatch(e) or sort is None or (how and how not in table[sort]):
                             errs.append(f"{where} line {li}: {kind} {e!r} (not in the scene, or not one of {table.get(sort, ())})")
                     for who, m in ln.move.items():
-                        if who not in here | set(pids) or not re.fullmatch(r"((walk|run|fly|lift):-?\d+|hop)(@[a-z]+)?", m):
+                        if who not in here | set(pids) or not re.fullmatch(r"((walk|run|fly|lift):-?\d+|hop|flip)(@[a-z]+)?", m):
                             errs.append(f"{where} line {li}: move {who}={m!r} (scene id + walk:x / run:x / fly:x / lift:x / hop)")
                     for st in steps(ln.action):
                         if st.verb in PROP_ACTIONS and st.arg not in pids:
                             errs.append(f"{where} line {li}: {st.who} {st.verb} needs a prop of this scene ({st.act!r})")
                         if st.verb == "give" and not (st.whom or ln.to):
                             errs.append(f"{where} line {li}: give needs someone to give it to (give:{st.arg}:person, or the line's `to`)")
-                        if st.whom and (st.whom not in (here - {"crowd", st.who}) | (set(pids) if st.verb == "throw" else set()) or st.verb in PROP_ACTIONS - {"give", "throw"}):
-                            errs.append(f"{where} line {li}: {st.who} {st.verb} at {st.whom!r}: not a person in this scene")
-                    errs += [f"{where} line {li}: think: {parts[0]} is not in the scene" for kind, parts, _ in graphics(ln.graphic) if kind == "think" and parts[0] not in here]
+                        if st.whom and (st.whom not in (here - {"crowd", st.who}) | set(pids) or st.verb in PROP_ACTIONS - {"give", "throw"}):
+                            errs.append(f"{where} line {li}: {st.who} {st.verb} at {st.whom!r}: no such person or thing in this scene")
+                    errs += [f"{where} line {li}: think: {parts[0]} is not in the scene" for kind, parts, _ in graphics(ln.graphic) if kind in ("think", "whistle", "sing") and parts[0] not in here]
                     spoken = [w for _, _, w in graphics(ln.graphic)] + [q.partition("~")[2] for kind, parts, _ in graphics(ln.graphic) if kind == "list" for q in parts]
                     errs += [f"{where} line {li}: graphic word ~{w} is not in the line ({ln.say[:50]!r})" for w in spoken if w and w not in said]
                     for rx, need in DEMANDS.items():  # the words name a thing: it must be in the scene, or on a card
@@ -530,7 +530,7 @@ def unacted(s: "Script") -> list[str]:
                 dealt += ln.to is not None or any(st.whom or st.verb in BETWEEN for st in did) or len(ln.action) >= 2
                 others = {w for w in ln.actors if w in {m.who for m in sc.cast}} - {"crowd"}
                 out += [f"{at}: {st.who} does {st.verb!r}, but to whom? ({st.verb}:person) ({ln.say[:50]!r})" for st in did
-                        if st.verb in AIMED and not (st.whom or ln.to) and len(others - {st.who}) > 1]
+                        if st.verb in AIMED and st.who != "crowd" and not (st.whom or ln.to) and len(others - {st.who}) > 1]
                 if len(ln.say.split()) > 24:
                     out.append(f"{at}: {len(ln.say.split())} words, split it: one line, one act ({ln.say[:50]!r})")
                 busy = [m.x for m in sc.cast if any(st.who == m.who and st.verb not in SMALL - {"stand", "raise", "point"} for st in did)]
@@ -543,8 +543,9 @@ def unacted(s: "Script") -> list[str]:
             for pid in set(sc.prop_ids()) - used:
                 out.append(f"{where}: prop {pid} is never used or named")
             xs = sorted((m.x, m.who) for m in people if 0 <= m.x <= 1920)
+            swap = [{cue(e)[0] for e in ln.enter} | {cue(e)[0] for e in ln.exit} for ln in sc.lines if ln.enter and ln.exit]  # one takes the other's place
             out += [f"{where}: {a[1]} and {b[1]} stand {b[0] - a[0]:.0f} apart (200 or more, or the rig's shoulders overlap)"
-                    for a, b in zip(xs, xs[1:]) if b[0] - a[0] < 200 and not (a[1] == b[1])]
+                    for a, b in zip(xs, xs[1:]) if b[0] - a[0] < 200 and a[1] != b[1] and not any({a[1], b[1]} <= w for w in swap)]
     for place in {p for p, _ in sets}:
         n = sum(p == place for p, _ in sets)
         if n > 3:

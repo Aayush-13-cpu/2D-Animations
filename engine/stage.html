@@ -56,7 +56,7 @@ const BRUSH_SKIES = {
   dawn:  { top: "#f4a98c", bottom: "#fde3b4", orb: [1660, 560, 74, "#f2603c"], tint: ["#ffe0c0", 0.5], cloud: "#fff3df" },
   day:   { top: "#6fc7bb", bottom: "#c9efe2", orb: [1650, 220, 60, "#f2603c"], tint: ["#ffffff", 0], cloud: "#f6fffb" },
   dusk:  { top: "#d9577c", bottom: "#f9b56a", orb: [430, 620, 84, "#ffe07a"], tint: ["#ffb894", 0.6], cloud: "#ffd9b0" },
-  night: { top: "#3d3a94", bottom: "#8a86dc", orb: [1660, 190, 58, "#ffe98a"], tint: ["#8e8be6", 0.8], stars: true, cloud: "#6f6cc8" },
+  night: { top: "#3d3a94", bottom: "#8a86dc", orb: [1660, 190, 58, "#ffe98a"], tint: ["#c9c6f6", 0.62], stars: true, cloud: "#6f6cc8" },
   storm: { top: "#4f7590", bottom: "#9cc4c8", orb: null, tint: ["#9db8cc", 0.8], cloud: "#5d7486" },
 };
 // paint (BibleProject's light): bleached gold days, ember dusks, deep teal nights full of stars
@@ -64,8 +64,8 @@ const PAINT_SKIES = {
   dawn:  { top: "#4a6478", bottom: "#f7cf94", orb: [1560, 640, 90, "#fff0c0"], tint: ["#ffd9ae", 0.55], cloud: "#f3d3b4", stars: 20 },
   day:   { top: "#86b4c4", bottom: "#fdeec0", orb: [1600, 190, 84, "#fffbe4"], tint: ["#fff4dc", 0.45], cloud: "#fdf3d8" },
   dusk:  { top: "#2c3350", bottom: "#e0763f", orb: [500, 650, 96, "#ffd48a"], tint: ["#f3bd9c", 0.75], cloud: "#a8584a", stars: 30 },
-  night: { top: "#04141b", bottom: "#17484d", orb: [1640, 190, 50, "#eaf6ee"], tint: ["#86afc0", 0.8], cloud: "#0f3038", stars: 190 },
-  storm: { top: "#1a262e", bottom: "#5f7274", orb: null, tint: ["#a3b6be", 0.8], cloud: "#27343c" },
+  night: { top: "#04141b", bottom: "#17484d", orb: [1640, 190, 50, "#eaf6ee"], tint: ["#b9cfdf", 0.62], cloud: "#0f3038", stars: 190 },
+  storm: { top: "#1a262e", bottom: "#5f7274", orb: null, tint: ["#c2ced6", 0.62], cloud: "#27343c" },
 };
 // flat (the lore target): clean saturated gradients
 const FLAT_SKIES = {
@@ -84,7 +84,7 @@ const THEMES = {
   // dust in the beam, chiaroscuro close-ups
   gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.4], shadow: 0.42,
             moods: { joy: "#b07a1f", love: "#a04a3c", calm: "#2f7466", sad: "#2d5278", fear: "#4b3d70", anger: "#8e2f25", will: "#9a5f22" }, card: 0.86,
-            deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.3, 0.5], fg: "#120c0a" },
+            deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.16, 0.42], fg: "#120c0a" },
   // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette
   lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.42], shadow: 0.34,
             moods: { joy: "#f0a92e", love: "#d4567a", calm: "#2f7fae", sad: "#2f5590", fear: "#57408f", anger: "#c23a2e", will: "#d9702a" }, card: 0.9,
@@ -352,6 +352,7 @@ async function buildProp(d, parent) {
   const [ax, ay] = anchor ? anchor.split(" ").map(Number).map((v, i) => v - (i ? svg.vb.y : svg.vb.x)) : [w / 2, h / 2];
   const flame = svg.querySelector("#flame");
   const wheels = [...svg.querySelectorAll(".wheel")], rotors = [...svg.querySelectorAll(".rotor")];  // a vehicle: they turn, it does not trot
+  const ripples = [...svg.querySelectorAll(".ripple")];  // water runs, each band on its own
   const grazers = [...svg.querySelectorAll(".graze")];  // a flock: every animal grazes on its own rhythm
   (d.beats ||= []).sort((a, b) => a.frame - b.frame);
   const phase = hash(d.id);
@@ -375,6 +376,7 @@ async function buildProp(d, parent) {
         dy -= 7 * tr.scale * k * Math.abs(Math.sin(f * 0.55 + phase));
         rot += 4 * k * Math.sin(f * 0.55 + phase);
       }
+      ripples.forEach((n, i) => n.setAttribute("transform", `translate(${(34 * Math.sin(f / (34 + 7 * i) + i * 2)).toFixed(1)} ${(7 * Math.sin(f / (15 + 3 * i) + i)).toFixed(1)})`));
       if (d.idle === "graze") { dy += 1.5 * Math.sin(f / 23 + phase); rot += 1.5 * Math.sin(f / 37 + phase); }
       grazers.forEach((n, i) => n.setAttribute("transform", `translate(0 ${(1.8 * Math.sin(f / (18 + i % 7) + i * 1.7)).toFixed(2)}) rotate(${(2 * Math.sin(f / (29 + i % 5) + i)).toFixed(2)} ${n.dataset.c || "0 0"})`));
       if (d.idle === "sway") rot += 3 * Math.sin(f / 45 + phase);
@@ -424,6 +426,10 @@ function buildText(d, parent, sc) {
       if (len > max) {  // shrink the outline with the letters, or it eats them
         n.setAttribute("font-size", (st.size * max / len).toFixed(1));
         n.setAttribute("stroke-width", Math.max(2, Math.round(st.size * max / len / 8)));
+      }
+      if (d.style === "quote") {
+        const q = n.getBBox();
+        g.insertBefore(el("rect", { x: q.x - 46, y: q.y - 18, width: q.width + 92, height: q.height + 36, rx: 18, fill: TH.plate, opacity: 0.88, stroke: TH.accent, "stroke-width": 4 }), n);
       }
       const bb = (d.style === "title" || d.style === "subtitle") ? n.getBBox() : null;
       if (bb && d.style === "title" && TH.deco === "rules") {  // thin accent rules above and below, like an engraved card
@@ -650,10 +656,10 @@ async function buildDevice(d, parent, sc) {
     el("rect", { x: x0, y: y0, width: PW, height: PH, fill: "#f4ecd8", stroke: ink, "stroke-width": 5 }, page);
     T(0, y0 + 62, 62, "#2a2522", { "font-family": "'Cinzel', serif", "font-weight": 700, "letter-spacing": 6 }, page).textContent = "THE MORNING NEWS";
     el("path", { d: `M${x0 + 40} ${y0 + 106} H${-x0 - 40} M${x0 + 40} ${y0 + 114} H${-x0 - 40}`, stroke: "#2a2522", "stroke-width": 3 }, page);
-    const photo = who ? await artOf(who) : null, left = photo ? x0 + 460 : x0 + 50, mid = photo ? (left - x0 - 50) / 2 : 0;
+    const photo = who ? await artOf(who) : null, mid = photo ? (x0 + 460 - x0 - 50) / 2 : 0;
     const ls = head.split(" "), half = ls.length > 2 ? Math.ceil(ls.length / 2) : ls.length, rows = [ls.slice(0, half).join(" "), ls.slice(half).join(" ")].filter(Boolean);
-    rows.forEach((row, i) => { const t = T(mid + (photo ? 180 : 0), y0 + 206 + i * 122 + (rows.length < 2 ? 50 : 0), 138, "#16120f", { "font-family": BODY, "font-weight": 800, "letter-spacing": 1 }, page); t.textContent = row.toUpperCase(); shrink(t, photo ? 620 : PW - 120); });
-    if (deck) { const t = T(mid + (photo ? 180 : 0), y0 + 420, 44, "#4a423a", { "font-family": "'Cormorant Garamond', serif", "font-weight": 700, "font-style": "italic" }, page); t.textContent = deck; shrink(t, photo ? 600 : PW - 160); }
+    rows.forEach((row, i) => { const t = T(mid, y0 + 206 + i * 122 + (rows.length < 2 ? 50 : 0), 138, "#16120f", { "font-family": BODY, "font-weight": 800, "letter-spacing": 1 }, page); t.textContent = row.toUpperCase(); shrink(t, photo ? 590 : PW - 120); });
+    if (deck) { const t = T(mid, y0 + 420, 44, "#4a423a", { "font-family": "'Cormorant Garamond', serif", "font-weight": 700, "font-style": "italic" }, page); t.textContent = deck; shrink(t, photo ? 600 : PW - 160); }
     if (photo) {
       el("rect", { x: x0 + 50, y: y0 + 140, width: 380, height: 430, fill: "#b9b2a2", stroke: "#2a2522", "stroke-width": 4 }, page);
       const pic = placeArt(photo, page, x0 + 240, y0 + 372, 360, 392); pic.setAttribute("filter", "url(#newsprint)");
@@ -679,11 +685,11 @@ async function buildDevice(d, parent, sc) {
       const y = (i - (parts.length - 1) / 2) * 170, size = 150, words = row.toUpperCase();
       const lit = T(0, y + 4, size, mix(stone, "#ffffff", 0.7), { "letter-spacing": 10 }, slab), cut = T(0, y, size, mix(stone, ink, 0.78), { "letter-spacing": 10 }, slab);
       for (const n of [lit, cut]) [...words].forEach(ch => { const t = el("tspan", {}, n); t.textContent = ch === " " ? "\u00a0" : ch; });
-      shrink(lit, SW_ - 180); shrink(cut, SW_ - 180);
+      shrink(lit, SW_ - 270); shrink(cut, SW_ - 270);
       [...words].forEach((_, j) => cuts.push([lit.children[j], cut.children[j], cut, j, y]));
     });
     const dust = [...Array(16)].map(() => [el("circle", { r: 3 + 5 * r(), fill: mix(stone, "#ffffff", 0.3) }, slab), r(), r()]);
-    const t0 = 8, t1 = Math.max(t0 + 14, Math.min(span * 0.62, 70));
+    const t0 = 4, t1 = t0 + Math.max(12, Math.min(span * 0.4, 2.2 * cuts.length));
     draw = p => {
       const k = EASE.easeOutCubic(clamp01(p / 10)), n = cuts.length * clamp01((p - t0) / (t1 - t0));
       turn(p);
@@ -695,20 +701,20 @@ async function buildDevice(d, parent, sc) {
     };
   } else if (d.graphic === "many") {  // one becomes a crowd: copies pop in across the frame while the number runs up
     const [art, count, label = ""] = parts, N = parseInt(count, 10) || 10, turn = ground(tone), a = await artOf(art);
-    const shown = Math.min(N, 60), cols = Math.ceil(Math.sqrt(shown * 1.9 * a.vh / a.vw * 1.4)) || 1, rows = Math.ceil(shown / cols), cw = 1720 / cols, ch = 700 / rows;
+    const shown = Math.min(N, a.vw > 1.6 * a.vh ? 28 : 40), cols = Math.ceil(Math.sqrt(shown * 1.9 * a.vh / a.vw * 1.4)) || 1, rows = Math.ceil(shown / cols), cw = 1720 / cols, ch = 690 / rows;
     const items = [];
     for (let i = 0; i < shown; i++) {
       const c = i % cols, q = Math.floor(i / cols), n = el("g", {}, g), last = q === rows - 1 ? (shown - cols * q) : cols;
       placeArt(a, n, 0, 0, cw * 0.86, ch * 0.86);
       items.push([n, W / 2 + (c - (last - 1) / 2) * cw, 70 + ch * (q + 0.5)]);
     }
-    const num = T(W / 2, 880, 190, TH.fill, { stroke: ink, "stroke-width": 18, "paint-order": "stroke", "stroke-linejoin": "round" }), lab = T(W / 2, 1010, 64, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: ink, "stroke-width": 12, "paint-order": "stroke", "stroke-linejoin": "round" });
+    const num = T(W / 2, 838, 170, TH.fill, { stroke: ink, "stroke-width": 18, "paint-order": "stroke", "stroke-linejoin": "round" }), lab = T(W / 2, 990, 62, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: ink, "stroke-width": 12, "paint-order": "stroke", "stroke-linejoin": "round" });
     lab.textContent = label;
     draw = p => {
       turn(p);
-      items.forEach(([n, x, y], i) => { const k = EASE.easeOutBack(clamp01((p - 4 - (i * 34) / shown) / 9)); n.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.12 + i * 0.7)).toFixed(1)}) scale(${Math.max(0, k).toFixed(3)})`); });
-      num.textContent = Math.round(N * EASE.easeOutCubic(clamp01((p - 4) / 40))).toLocaleString("en-US");
-      num.setAttribute("transform", `translate(${W / 2} 880) scale(${(0.7 + 0.3 * EASE.easeOutBack(clamp01(p / 12))).toFixed(3)}) translate(${-W / 2} -880)`);
+      items.forEach(([n, x, y], i) => { const k = EASE.easeOutBack(clamp01((p + 5 - (i * 34) / shown) / 9)); n.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.12 + i * 0.7)).toFixed(1)}) scale(${Math.max(0, k).toFixed(3)})`); });
+      num.textContent = Math.round(N * EASE.easeOutCubic(clamp01((p + 4) / 40))).toLocaleString("en-US");
+      num.setAttribute("transform", `translate(${W / 2} 838) scale(${(0.7 + 0.3 * EASE.easeOutBack(clamp01(p / 12))).toFixed(3)}) translate(${-W / 2} -838)`);
       lab.setAttribute("opacity", clamp01((p - 14) / 10).toFixed(2));
     };
   } else if (d.graphic === "list") {  // two to five things, each slapped down on the word that names it
@@ -762,7 +768,28 @@ async function buildDevice(d, parent, sc) {
     m.insertBefore(box, t); m.insertBefore(inner, t); shrink(t, 1300);
     fits.push(() => { const w = t.getComputedTextLength() + 110; for (const [n, i] of [[box, 0], [inner, 18]]) { n.setAttribute("x", -w / 2 + i); n.setAttribute("y", -110 + i); n.setAttribute("width", w - 2 * i); n.setAttribute("height", 220 - 2 * i); } });
     draw = p => { const k = clamp01(p / 5), z = lerp(2.6, 1, EASE.easeInCubic ? EASE.easeInCubic(k) : k * k * k), jig = p > 5 && p < 13 ? 5 * (1 - (p - 5) / 8) * Math.sin(p * 2.6) : 0;
-      m.setAttribute("transform", `translate(${(W / 2 + jig).toFixed(1)} ${H * 0.2}) rotate(-7) scale(${(z * (1 + 0.0004 * p)).toFixed(4)})`); m.setAttribute("opacity", clamp01(p / 3).toFixed(2)); };
+      m.setAttribute("transform", `translate(${(W / 2 + jig).toFixed(1)} ${H * 0.8}) rotate(-6) scale(${(z * (1 + 0.0004 * p)).toFixed(4)})`); m.setAttribute("opacity", clamp01(p / 3).toFixed(2)); };
+  } else if (d.graphic === "whistle" || d.graphic === "sing") {  // notes drift up from someone's lips: two for the whistle (sound.py plays them), a trail for a song
+    const n = d.graphic === "whistle" ? 2 : 5, gap = d.graphic === "whistle" ? 13 : 15;
+    const notes = [...Array(n)].map((_, i) => {
+      const c = el("g", {}, g), fill = Object.values(TH.moods)[(i * 3) % 7], two = n > 2 && i % 2;
+      for (const [w, col] of [[16, "#ffffff"], [0, fill]]) {
+        el("path", { d: two ? "M-30 34V-40L34-52V22" : "M14 34V-50Q22-30 44-26", fill: "none", stroke: col, "stroke-width": 11 + w, "stroke-linecap": "round", "stroke-linejoin": "round" }, c);
+        for (const [x, y] of two ? [[-44, 36], [20, 24]] : [[0, 36]]) el("ellipse", { cx: x, cy: y, rx: 21, ry: 15, transform: `rotate(-18 ${x} ${y})`, fill: col, stroke: col, "stroke-width": w }, c);
+      }
+      return c;
+    });
+    draw = p => {
+      const a = sc.byId[d.speaker]?.at;
+      if (!a) return g.setAttribute("opacity", 0);
+      const [hx, hy] = toScreen(a.x, a.y - 120 * a.s), hr = 48 * a.s * CAM.zoom, side = hx > W * 0.62 ? -1 : 1, size = Math.min(1.5, Math.max(0.85, hr / 130));
+      notes.forEach((c, i) => {
+        const q = p - 2 - i * gap, k = clamp01(q / 8), up = Math.max(0, q);
+        const x = hx + side * (hr * 1.05 + 60 * size + i * 74 * size + up * 0.9), y = Math.max(90, hy - 18 * size * i - up * 1.9 + 12 * Math.sin(p * 0.14 + i));
+        c.setAttribute("opacity", (k * clamp01((58 + i * gap - q) / 16)).toFixed(2));
+        c.setAttribute("transform", `translate(${Math.min(W - 70, Math.max(70, x)).toFixed(1)} ${y.toFixed(1)}) rotate(${(8 * Math.sin(p * 0.12 + i * 2)).toFixed(1)}) scale(${(size * Math.max(0.01, EASE.easeOutBack(k))).toFixed(3)})`);
+      });
+    };
   } else {  // think: what is on someone's mind, in a cloud by their head
     const [who, art] = parts, cloud = el("g", {}, g), dots = [0, 1].map(i => el("ellipse", { rx: 25 - 9 * i, ry: 20 - 7 * i, fill: "#fff", stroke: ink, "stroke-width": 6 }, g));
     const lob = []; for (let i = 0; i < 11; i++) { const a = i / 11 * 2 * Math.PI; lob.push([215 * Math.cos(a), 150 * Math.sin(a), 74 + 16 * r()]); }
@@ -775,7 +802,8 @@ async function buildDevice(d, parent, sc) {
       const x = Math.min(W - 330 * size, Math.max(330 * size, hx + side * (hr + 300 * size))), y = Math.min(H * 0.5, Math.max(250 * size, hy - hr * 0.7)), k = EASE.easeOutBack(clamp01((p - 6) / 12));
       cloud.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.07)).toFixed(1)}) scale(${(size * Math.max(0.01, k)).toFixed(3)})`);
       pic.setAttribute("transform", `rotate(${(2 * Math.sin(p * 0.08)).toFixed(2)})`);
-      dots.forEach((c, i) => { const q = 0.30 - 0.14 * i, ex = hx + side * hr * 0.9, ey = hy - hr * 0.5; c.setAttribute("cx", lerp(ex, x, q + 0.12).toFixed(1)); c.setAttribute("cy", lerp(ey, y, q).toFixed(1)); c.setAttribute("opacity", clamp01((p - 5 * (1 - i)) / 4).toFixed(2)); });
+      const ex = hx + side * hr * 0.95, ey = hy - hr * 0.35, rim = x - side * 295 * size, room = side * (rim - ex);  // two puffs between the head and the cloud, if there is room
+      dots.forEach((c, i) => { const q = i ? 0.28 : 0.72; c.setAttribute("cx", lerp(ex, rim, q).toFixed(1)); c.setAttribute("cy", lerp(ey, y + 60 * size, q).toFixed(1)); c.setAttribute("opacity", room > 50 ? clamp01((p - 5 * (1 - i)) / 4).toFixed(2) : 0); });
     };
   }
   return {
@@ -788,7 +816,7 @@ async function buildDevice(d, parent, sc) {
     },
   };
 }
-const DEVICES = new Set(["headline", "carve", "many", "list", "route", "stamp", "think"]);
+const DEVICES = new Set(["headline", "carve", "many", "list", "route", "stamp", "think", "whistle", "sing"]);
 function buildGraphic(d, parent) {  // explainer graphics over the shot: a year card, a counter, a map pin, a TV frame
   const g = el("g", {}, parent), r = rng(hash(d.text) + 7), sh = { "paint-order": "stroke", "stroke-linejoin": "round" };
   const font = TH.display, ink = "#1e1a17", paper = TH.style === "brush" ? "#efe6d3" : "#f6efdc";
@@ -803,7 +831,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     let w = 360;
     draw = (p, life) => {
       const k = EASE.easeOutBack(clamp01(p / 12));
-      card.setAttribute("transform", `translate(${lerp(-w - 40, 70, k).toFixed(1)} 70)`);
+      card.setAttribute("transform", `translate(${(d.x ? lerp(W + 40, W - w - 70, k) : lerp(-w - 40, 70, k)).toFixed(1)} 70)`);
       rule.setAttribute("stroke-dashoffset", (280 * (1 - clamp01((p - 8) / 14))).toFixed(1));
       g.setAttribute("opacity", life.pOut.toFixed(3));
     };
@@ -819,6 +847,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
       const pop = 0.6 + 0.4 * EASE.easeOutBack(clamp01(p / 10));
       big.setAttribute("transform", `translate(${W / 2} 150) scale(${pop.toFixed(3)}) translate(${-W / 2} -150)`);
       lab.setAttribute("opacity", clamp01((p - 20) / 10).toFixed(3));
+      g.setAttribute("transform", d.x ? "translate(0 690)" : "");  // a head is up there: at the foot of the frame
       g.setAttribute("opacity", (clamp01(p / 4) * life.pOut).toFixed(3));
     };
   } else if (d.graphic === "map") {  // an inset map slides in at top right; a pin drops on the place and rings out
@@ -837,7 +866,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     tag.textContent = d.text;
     draw = (p, life) => {
       const k = EASE.easeOutCubic(clamp01(p / 12));
-      map.setAttribute("transform", `translate(${lerp(W + 40, W - bw - 70, k).toFixed(1)} 60)`);
+      map.setAttribute("transform", `translate(${(d.x ? lerp(-bw - 40, 70, k) : lerp(W + 40, W - bw - 70, k)).toFixed(1)} 60)`);
       const q = clamp01((p - 10) / 14);
       pin.setAttribute("transform", `translate(${px.toFixed(1)} ${lerp(py - 160, py, EASE.easeOutBack(q)).toFixed(1)})`);
       pin.setAttribute("opacity", q > 0 ? 1 : 0);

@@ -155,6 +155,13 @@ def sfx(m: dict, dur: float) -> np.ndarray:
     thunder = noise(3.0, 5, 0.995) * np.exp(-tt(3.0) * 1.2) * (1 - np.exp(-tt(3.0) * 20))
     rain = noise(6.0, 6, 0.5) * np.sin(np.pi * tt(6.0) / 6.0)
     chime = tone(1174.66, 3, harm=(1, .2, .4), decay=1.2) + tone(1567.98, 3, harm=(1, .2, .3), decay=1.4)
+    def call(hz: float, slide: float, d: float) -> np.ndarray:  # one note of a human whistle: a breathy sine that slides into pitch
+        x = tt(d)
+        f = hz * (1 - slide * np.exp(-x * 22)) * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * x))
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.05 * noise(d, 8, 0.4)) * np.minimum(1, x / 0.03) * np.minimum(1, (d - x) / 0.09)
+    whistle = np.zeros(int(1.2 * SR))
+    for at, note_ in ((0.0, call(1318.5, 0.08, 0.36)), (0.43, call(1760.0, 0.05, 0.6))):
+        whistle[int(at * SR):int(at * SR) + len(note_)] += note_[:len(whistle) - int(at * SR)]
     for s in m["scenes"]:
         s0, s1 = s["start_frame"] / fps, s["end_frame"] / fps
         if s0 >= dur:
@@ -196,6 +203,10 @@ def sfx(m: dict, dur: float) -> np.ndarray:
                 add(buf, f + 44 / fps, chime, 0.12)
             elif t["style"] == "graphic" and t.get("graphic") in ("pause", "end"):
                 add(buf, f, chime, 0.1)
+            elif t.get("graphic") == "whistle":
+                add(buf, f, whistle, 0.16)
+            elif t.get("graphic") == "sing":
+                pass  # (the narrator tells it; the notes are only seen)
             elif t.get("graphic") == "stamp":
                 add(buf, f + 4 / fps, impact, 0.4)
             elif t.get("graphic") in ("headline", "route"):

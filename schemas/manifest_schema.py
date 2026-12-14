@@ -94,7 +94,7 @@ class KineticText(BaseModel):
     exit_frame: int | None = None
     style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus", "label", "graphic"] = "title"
     graphic: Literal["year", "map", "count", "tv", "ask", "pause", "subscribe", "end",
-                     "headline", "carve", "many", "list", "route", "stamp", "think"] | None = None  # style graphic: which explainer graphic (text = its words)
+                     "headline", "carve", "many", "list", "route", "stamp", "think", "whistle", "sing"] | None = None  # style graphic: which explainer graphic (text = its words)
     marks: list[int] | None = None  # graphic list: the frame each item is spoken on
     speaker: str | None = None  # balloon / sfx / label: the character id it belongs to (follows them on screen)
     kind: Literal["speech", "shout", "whisper", "thought"] | None = None  # balloon shape

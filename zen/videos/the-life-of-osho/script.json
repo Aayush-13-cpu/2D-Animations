@@ -407,7 +407,7 @@
      "cast": [
       {
        "who": "osho",
-       "x": 420.0
+       "x": -200.0
       },
       {
        "who": "seekress",
@@ -424,7 +424,7 @@
      "props": [
       {
        "art": "rolls",
-       "x": 420.0,
+       "x": -200.0,
        "y": 870.0
       }
      ],
@@ -449,7 +449,7 @@
         "crowd": "raise"
        },
        "move": {
-        "rolls": "run:740"
+        "rolls": "run:700@thousands"
        }
       },
       {
@@ -721,9 +721,9 @@
      "props": [
       {
        "art": "water",
-       "x": 900.0,
-       "y": 1000.0,
-       "s": 2.0
+       "x": 960.0,
+       "y": 1150.0,
+       "s": 1.0
       }
      ],
      "lines": [
@@ -802,13 +802,13 @@
        "emotion": {
         "nana": "weary",
         "osho": "fear",
-        "nani": "worried"
+        "nani": "grief"
        },
        "intensity": 3,
        "action": {
         "nana": "fall@falls",
-        "osho": "run:nana@ill",
-        "nani": "reach:nana"
+        "osho": "kneel:nana@ill",
+        "nani": "weep@doctor"
        }
       }
      ]
@@ -1014,24 +1014,22 @@
      ]
     },
     {
-     "place": "garden",
-     "sky": "day",
-     "fx": [
-      "petals"
-     ],
+     "place": "indriver",
+     "sky": "dusk",
+     "fx": [],
      "cast": [
       {
        "who": "osho",
-       "x": 520.0,
+       "x": 640.0,
        "art": "osho_boy",
        "y": 850.0,
-       "s": 0.95
+       "s": 1.05
       },
       {
        "who": "shashi",
-       "x": 1120.0,
+       "x": 980.0,
        "y": 850.0,
-       "s": 0.95,
+       "s": 1.05,
        "flip": true
       }
      ],
@@ -1050,8 +1048,8 @@
        },
        "intensity": 3,
        "action": {
-        "shashi": "wave",
-        "osho": "run:shashi@waits"
+        "shashi": "wave:osho",
+        "osho": "walk:shashi@waits"
        },
        "enter": [
         "osho:run"
@@ -1268,12 +1266,12 @@
       },
       {
        "who": "father",
-       "x": 1120.0,
+       "x": 1000.0,
        "flip": true
       },
       {
        "who": "nani",
-       "x": 1420.0,
+       "x": 1260.0,
        "flip": true
       }
      ],
@@ -1310,10 +1308,14 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "walk:340@miles",
-        "father": "reach:nani@family",
+        "osho": "walk:640@walks",
+        "father": "reach:osho@losing",
         "nani": "weep@mind"
-       }
+       },
+       "enter": [
+        "father:walk@family",
+        "nani:walk@family"
+       ]
       }
      ]
     },
@@ -1336,16 +1338,18 @@
        "x": 780.0
       },
       {
-       "art": "aura_gold",
+       "art": "glow",
        "x": 950.0,
-       "id": "glow"
+       "id": "halo",
+       "y": 850.0,
+       "s": 1.2
       },
       {
-       "art": "aura_gold",
+       "art": "glow",
        "x": 950.0,
        "id": "treelight",
-       "y": 560.0,
-       "s": 3.0
+       "y": 850.0,
+       "s": 2.1
       }
      ],
      "lines": [
@@ -1382,7 +1386,7 @@
         "osho": "look"
        },
        "enter": [
-        "glow:fade@stopped"
+        "halo:fade@stopped"
        ],
        "pause": 2.0
       },
@@ -1617,7 +1621,7 @@
      "cast": [
       {
        "who": "osho",
-       "x": 420.0,
+       "x": 560.0,
        "art": "osho_young"
       },
       {
@@ -1644,10 +1648,7 @@
        "action": {
         "osho": "pray",
         "crowd": "wave@friend"
-       },
-       "enter": [
-        "crowd:walk"
-       ]
+       }
       }
      ]
     },
@@ -1765,7 +1766,8 @@
         "osho": "give:globe:seekress@keep"
        },
        "enter": [
-        "seekress:walk"
+        "seekress:walk",
+        "globe:pop@keep"
        ]
       }
      ]
@@ -2320,11 +2322,12 @@
        },
        "intensity": 3,
        "action": {
-        "laxmi": "run:osho",
-        "teacher": "run:120"
+        "laxmi": "run:osho@silent",
+        "teacher": "cower@misses",
+        "osho": "look:knife@floor"
        },
        "exit": [
-        "teacher:run@silent"
+        "teacher:run@hall"
        ]
       },
       {
@@ -2340,7 +2343,7 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "look:laxmi+bless@sentence"
+        "osho": "bow@looks+bless@sentence"
        },
        "pause": 1.2
       },
@@ -3365,7 +3368,7 @@
         "osho": "look"
        },
        "enter": [
-        "plane:land",
+        "plane:land@on",
         "osho:appear@him"
        ],
        "graphic": "year:1985"
@@ -3431,10 +3434,9 @@
      ],
      "props": [
       {
-       "art": "bars",
+       "art": "cellbars",
        "x": 900.0,
-       "y": 880.0,
-       "s": 1.6
+       "y": 905.0
       },
       {
        "art": "chains",
@@ -3504,7 +3506,7 @@
        "action": {
         "judge": "hold:gavel"
        },
-       "graphic": "list:ring=fake marriages~marriages/passport=a visa lie~visa"
+       "graphic": "list:ring=arranged marriages~marriages/passport=a visa lie~visa"
       },
       {
        "say": "How do you plead?",
@@ -3597,10 +3599,9 @@
      ],
      "props": [
       {
-       "art": "bars",
+       "art": "cellbars",
        "x": 940.0,
-       "y": 880.0,
-       "s": 1.6
+       "y": 905.0
       }
      ],
      "lines": [
@@ -3848,7 +3849,7 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "hold:woolcap@cold",
+        "osho": "wear:woolcap@cap",
         "seekress": "run:osho"
        },
        "enter": [
@@ -4157,9 +4158,11 @@
        "x": 740.0
       },
       {
-       "art": "aura_gold",
+       "art": "glow",
        "x": 950.0,
-       "id": "glow"
+       "id": "halo",
+       "y": 850.0,
+       "s": 1.2
       }
      ],
      "lines": [
@@ -4200,7 +4203,7 @@
         "sheela": "reach:osho@grew"
        },
        "enter": [
-        "glow:fade@awake",
+        "halo:fade@awake",
         "sheela:walk@power",
         "swami:walk@dark"
        ],
@@ -4223,7 +4226,7 @@
         "sheela": "cower@blame"
        },
        "exit": [
-        "glow:vanish",
+        "halo:vanish",
         "swami:walk"
        ],
        "pause": 0.8,

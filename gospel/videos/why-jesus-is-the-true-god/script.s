@@ -96,15 +96,15 @@ props: pallet@720
 [a=paralytic,peter,scribe,crowd e=paralytic:joy,peter:joy,scribe:shocked,crowd:joy d=paralytic:shoulder:pallet@carrying,peter:raise,crowd:wave v=Mark_2:12] He walks out through the front door, carrying the bed that had been carrying him.
 -- sea storm fx=rain,lightning
 cast: jesus@620,800 peter@950,800 john@1250,800
-props: hull@960,870,4 waves=water@960,1080,3 cushion@620,860,0.8
+props: hull@960,870,4 waves=water@960,1160,1 cushion@620,860,0.8
 [a=peter,john e=peter:fear,john:fear d=peter:work,john:cower@terrifies v=Mark_4:37] Then there's the night on the lake, in a storm that terrifies men who grew up on it.
 [a=jesus e=jesus:serene d=jesus:sleep v=Mark_4:38] And Jesus is asleep on a cushion.
 [peter>jesus e=peter:fear d=peter:reach:jesus dl=shout v=Mark_4:38] Teacher! Don't you care if we drown?
-[a=jesus,john e=jesus:calm d=jesus:stand@up,john:raise@weather g=think:john/wolf~dog v=Mark_4:39] He gets up, and he talks to the weather, the way you'd talk to a dog.
+[a=jesus,john e=jesus:calm d=jesus:stand@up,john:raise@weather g=think:john/dog~dog v=Mark_4:39] He gets up, and he talks to the weather, the way you'd talk to a dog.
 [jesus e=jesus:determined d=jesus:raise v=Mark_4:39] Quiet! Be still!
 -- sea dawn
 cast: jesus@620,800 peter@950,800 john@1250,800
-props: hull@960,870,4 waves=water@960,1080,3
+props: hull@960,870,4 waves=water@960,1160,1
 [a=peter,john,jesus e=peter:awe,john:awe,jesus:serene d=peter:kneel@frightened,john:bow:jesus@storm v=Mark_4:41] And the sea lies down. Now they're more frightened than they were in the storm.
 [john>peter e=john:awe d=john:reach:peter dl=soft v=Mark_4:41] Who is this? Even the wind and the sea obey him.
 [a=peter,john e=peter:awe d=peter:hug:john g=carve:HE_MADE_THE_STORM/BE_STILL~cried v=Psalm_107:28-29] They're Jewish. They know the song. Psalm 107. They cried out to the Lord in their trouble, and he made the storm be still.
@@ -112,7 +112,7 @@ props: hull@960,870,4 waves=water@960,1080,3
 [a=jesus,john e=jesus:love,john:awe d=jesus:sit@sitting,john:reach:jesus@hair v=Mark_4:41] And he's sitting in their boat, and his hair is wet.
 -- sea night
 cast: jesus@300 peter@1200< john@1500<
-props: hull@1360,872,2.7 waves=water@960,1075,3
+props: hull@1360,872,2.7 waves=water@960,1162,1
 [a=peter,john e=peter:weary,john:weary d=peter:work@rowing,john:work@wind v=Mark_6:48] It happens again, on another night. This time they're alone, rowing into the wind, and getting nowhere.
 [a=jesus,john,peter e=jesus:serene,john:shocked,peter:fear in=jesus:walk d=john:point:jesus@walking,peter:cower@water v=Mark_6:48] And somebody comes walking to them, on top of the water.
 [a=john,peter e=john:fear d=john:scream@scream,peter:scream@ghost v=Mark_6:49-50] They think it's a ghost, and they scream. Wouldn't you?

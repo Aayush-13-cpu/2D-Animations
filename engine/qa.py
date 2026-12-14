@@ -21,7 +21,7 @@ FLYERS = {"angel"}  # move through the air on purpose: no legs needed
 
 
 IDLE_S = 9  # seconds without a body move before a figure reads as frozen
-SEEN = 0.5  # share of a line its speaker / actors must be in frame (head included)
+SEEN = 0.34  # share of a line its speaker / actors must be in frame (head included): the rest of it may be on who hears it
 
 
 def camera_at(s: dict, f: int) -> tuple[dict, str | None]:  # the scene camera at frame f (smoothstep: close to the stage easings)
@@ -134,9 +134,9 @@ def check(m: dict) -> list[tuple[str, str, str]]:
                 out.append(("ERROR", sid, f"caption '{t['text'][:30]}': {len(t['words'])} word times for {len(t['text'].split(' '))} words"))
         for c in people:
             x0 = c["rig"]["transform"].get("x", 0)
-            for b in c["beats"]:
+            for b in c["beats"]:  # (a lunge or a blow taken throws the body further than a lean: those beats carry a pose)
                 x = (b.get("transform") or {}).get("x")
-                if x is not None and abs(x - x0) > 36 * c["rig"]["transform"].get("scale", 1) and not b.get("gait") \
+                if x is not None and abs(x - x0) > (70 if b.get("pose") else 36) * c["rig"]["transform"].get("scale", 1) and not b.get("gait") \
                         and c["asset"] not in FLYERS:
                     out.append(("WARN", sid, f"{c['id']} slides {abs(x - x0):.0f} units without walking (frame {b['frame']})"))
                 if x is not None:

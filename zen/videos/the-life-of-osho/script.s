@@ -31,9 +31,9 @@ cast: osho@960,505!sit
 props: earth@960,1060,0.9
 [a=osho e=osho:serene d=osho:bless g=year:1931_-_1990~december p=1] Only visited this planet Earth, between December 1931 and January 1990.
 -- commune day fx=rays
-cast: osho@420 seekress@1130< crowd~crowd_orange@1500*12
-props: rolls@420,870
-[a=osho,crowd,seekress e=osho:calm,crowd:joy,seekress:joy d=osho:ride:rolls+wave@thousands,seekress:wave,crowd:raise m=rolls:run:740] The visitor had many names. Thousands of people stood in the dust just to watch him drive by.
+cast: osho@-200 seekress@1130< crowd~crowd_orange@1500*12
+props: rolls@-200,870
+[a=osho,crowd,seekress e=osho:calm,crowd:joy,seekress:joy d=osho:ride:rolls+wave@thousands,seekress:wave,crowd:raise m=rolls:run:700@thousands] The visitor had many names. Thousands of people stood in the dust just to watch him drive by.
 [a=osho,seekress,crowd e=osho:love d=osho:pray,seekress:bow:osho,crowd:kneel] To them he was an enlightened master, the freest human being they had ever met.
 -- smalltown dusk
 cast: rancher@740 lady@1120<
@@ -56,12 +56,12 @@ props: book@1050
 [a=osho,nani e=osho:joy,nani:pride d=osho:hold:book@reads,nani:laugh] So nobody does. He reads whatever he likes.
 -- indriver day
 cast: osho~osho_boy@640,965,0.95 nana@1420<
-props: water@900,1000,2
+props: water@960,1150,1
 [a=osho,nana e=osho:joy,nana:fear d=osho:swim:1120,nana:wave@high] And he swims when the river is too high for grown men.
 -- indhome night
 cast: nana@640 nani@1260< osho~osho_boy@950,850,0.9
 [a=osho,nana,nani e=osho:cunning,nana:shocked,nani:amused d=osho:point:nana@question,nana:cower@rude,nani:laugh@rude p=0.8] He grows up without ever learning that a question could be rude.
-[a=nana,osho,nani e=nana:weary,osho:fear,nani:worried d=nana:fall@falls,osho:run:nana@ill,nani:reach:nana] Then his grandfather falls ill, and there is no doctor.
+[a=nana,osho,nani e=nana:weary,osho:fear,nani:grief d=nana:fall@falls,osho:kneel:nana@ill,nani:weep@doctor] Then his grandfather falls ill, and there is no doctor.
 -- field dusk
 cast: nana@640 osho~osho_boy@420,850,0.85
 props: oxcart@620,850,1.5
@@ -76,9 +76,9 @@ props: slate@620
 [osho>teacher e=osho:curious d=osho:point:teacher] Have you seen God yourself? Or did someone tell you?
 [teacher>osho e=teacher:rage d=teacher:walk:osho+point:osho@down dl=shout] Sit down!
 [a=osho,teacher e=osho:amused,teacher:shame d=osho:sit@sits,teacher:cower@answer] He sits down. He had not heard an answer, and everybody in the room knew it.
--- garden day fx=petals
-cast: osho~osho_boy@520,850,0.95 shashi@1120,850,0.95<
-[a=osho,shashi e=osho:happy,shashi:joy in=osho:run d=shashi:wave,osho:run:shashi@waits] There is one person he doesn't argue with, a girl called Shashi, who waits for him after class.
+-- indriver dusk
+cast: osho~osho_boy@640,850,1.05 shashi@980,850,1.05<
+[a=osho,shashi e=osho:happy,shashi:joy in=osho:run d=shashi:wave:osho,osho:walk:shashi@waits] There is one person he doesn't argue with, a girl called Shashi, who waits for him after class.
 -- indhome dusk
 cast: shashi@1180,795,0.95!lie osho~osho_boy@760,850,1
 props: bed@1020,850,1.6
@@ -96,14 +96,14 @@ cast: osho~osho_young@700 teacher@1080<
 props: exam@1080
 [a=teacher,osho e=teacher:cunning,osho:amused d=teacher:give:exam:osho,osho:nod g=stamp:EXCUSED~lectures] The second college finds a better way. It tells him that he needn't come to lectures at all, only to the exams.
 -- field night fx=fireflies
-cast: osho~osho_young@460 father@1120< nani@1420<
+cast: osho~osho_young@460 father@1000< nani@1260<
 [a=osho e=osho:curious d=osho:walk:700 g=think:osho/@osho_young~whoever p=0.8] So he has his days to himself, and he spends them looking for whoever it is inside him that keeps asking.
-[a=osho,father,nani e=osho:weary,father:worried,nani:fear d=osho:walk:340@miles,father:reach:nani@family,nani:weep@mind] He can't rest. He walks for miles. His family thinks he is losing his mind, and he isn't sure they are wrong.
+[a=osho,father,nani e=osho:weary,father:worried,nani:fear in=father:walk@family,nani:walk@family d=osho:walk:640@walks,father:reach:osho@losing,nani:weep@mind] He can't rest. He walks for miles. His family thinks he is losing his mind, and he isn't sure they are wrong.
 -- nightgarden night fx=fireflies
 cast: osho~osho_young@420
-props: sandalpair@780 glow=aura_gold@950 treelight=aura_gold@950,560,3
+props: sandalpair@780 halo=glow@950,850,1.2 treelight=glow@950,850,2.1
 [a=osho e=osho:weary in=osho:walk,sandalpair:fade@sandals d=osho:walk:950@walks+meditate@sits p=1] Then, on the night of the twenty-first of March, he walks to a garden, leaves his sandals, and sits down under a tree.
-[a=osho e=osho:awe in=glow:fade@stopped d=osho:look p=2] He said later that everything he had been looking for simply stopped. And so did the one who was looking.
+[a=osho e=osho:awe in=halo:fade@stopped d=osho:look p=2] He said later that everything he had been looking for simply stopped. And so did the one who was looking.
 [a=osho e=osho:serene in=treelight:fade@tree d=osho:bless@lit p=1.5] The tree was lit up. He was lit up. He was twenty-one years old, and he told nobody about it for years.
 [a=osho e=osho:calm d=osho:pray g=list:@osho_young=a_man~man/lily=a_garden~garden/bodhi=a_tree~tree p=1] Was it true? There were no witnesses. There was a man, a garden, and a tree. That is all anyone has ever had.
 
@@ -122,15 +122,15 @@ props: microphone@740
 [a=teacher,osho e=teacher:rage,osho:calm in=teacher:run@respectable d=teacher:point:osho@sin,osho:reach g=year:1968] In 1968 he tells a hall of respectable people that sex is not a sin. It is where the road to God begins.
 [a=crowd,teacher,osho e=crowd:angry,osho:calm d=crowd:point,teacher:shake g=headline:THE_SEX_GURU/Bombay,_1968/@osho_young~newspapers] Half of the audience stands up shouting. The newspapers give him a title that he never gets rid of. The sex guru.
 -- lecturehall night
-cast: osho~osho_young@420 crowd~crowd_india@1180*15
-[a=osho,crowd e=osho:amused,crowd:joy in=crowd:walk d=osho:pray,crowd:wave@friend] The other half comes back the next night, and brings a friend.
+cast: osho~osho_young@560 crowd~crowd_india@1180*15
+[a=osho,crowd e=osho:amused,crowd:joy d=osho:pray,crowd:wave@friend] The other half comes back the next night, and brings a friend.
 -- bombayflat dusk
 cast: osho@1140 laxmi@760 seekress@420
 props: armchair@1140 bookshelf=books@1500 mala@1140 globe=earth@1140,850,0.14
 [a=osho e=osho:calm in=osho:walk d=osho:sit g=year:1970] He stops travelling. He takes a flat in Bombay, with a chair by the window and a room full of books.
 [a=laxmi,osho e=laxmi:joy in=laxmi:run d=laxmi:kneel:osho,osho:bless:laxmi] A small, fierce woman named Laxmi becomes his first disciple, and his secretary.
 [a=osho,laxmi d=osho:give:mala:laxmi@beads g=list:scroll=a_new_name~name/@sannyasini=orange_clothes~clothes/mala=his_picture~picture] Each disciple gets a new name, orange clothes, and a string of beads with his picture on it.
-[a=osho,seekress,laxmi e=osho:love,seekress:curious in=seekress:walk d=osho:give:globe:seekress@keep] For a thousand years in India, that colour had meant giving up the world. He says, keep the world. Give up yourself.
+[a=osho,seekress,laxmi e=osho:love,seekress:curious in=seekress:walk,globe:pop@keep d=osho:give:globe:seekress@keep] For a thousand years in India, that colour had meant giving up the world. He says, keep the world. Give up yourself.
 -- bombayflat night
 cast: osho@1120 laxmi@740 seekress@420
 props: armchair@1120 sack=bag@560
@@ -165,8 +165,8 @@ props: newspaper@1480
 cast: osho~osho_robe@1180< laxmi@900 teacher@420 crowd~crowd_orange@1640*8
 props: knife@420
 [a=teacher,osho,crowd e=teacher:rage,osho:calm,crowd:fear in=teacher:run d=teacher:throw:knife:osho@throws,crowd:cower@knife g=year:1980] In May 1980 a man stands up in the middle of a lecture, and throws a knife at him.
-[a=laxmi,osho,teacher e=laxmi:shocked,teacher:fear d=laxmi:run:osho,teacher:run:120 out=teacher:run@silent] It misses. It lands on the floor, and the hall goes completely silent.
-[a=osho,laxmi e=osho:serene d=osho:look:laxmi+bless@sentence p=1.2] He looks at it for a moment. Then he goes on with his sentence.
+[a=laxmi,osho,teacher e=laxmi:shocked,teacher:fear d=laxmi:run:osho@silent,teacher:cower@misses,osho:look:knife@floor out=teacher:run@hall] It misses. It lands on the floor, and the hall goes completely silent.
+[a=osho,laxmi e=osho:serene d=osho:bow@looks+bless@sentence p=1.2] He looks at it for a moment. Then he goes on with his sentence.
 [a=osho,crowd e=crowd:sad,osho:calm d=osho:meditate@stops,crowd:bow p=1.5] A year later, he does something nobody expects from a man who had talked every day for fifteen years. He stops talking.
 
 == The City in the Desert | Oregon, 1981
@@ -242,24 +242,24 @@ props: bonfire@960,850,1.4 book@560 robe@480
 -- runway night
 cast: osho@860 marshal@1340< crowd~crowd_agents@1660*4
 props: plane=jetliner@560,850,1.2
-[a=osho e=osho:calm in=plane:land,osho:appear@him d=osho:look g=year:1985] On the twenty-eighth of October 1985, a hired jet lands in North Carolina to refuel, with him on board.
+[a=osho e=osho:calm in=plane:land@on,osho:appear@him d=osho:look g=year:1985] On the twenty-eighth of October 1985, a hired jet lands in North Carolina to refuel, with him on board.
 [a=marshal,crowd,osho e=marshal:determined,crowd:angry in=marshal:run,crowd:run d=crowd:point@guns,osho:bow:marshal] The men waiting on the runway have guns.
 [marshal>osho e=marshal:angry d=marshal:point:osho dl=shout] Hands where I can see them!
 -- jailcell night
 cast: osho@900!sit
-props: bars@900,880,1.6 chains@1060
+props: cellbars@900,905 chains@1060
 [a=osho e=osho:weary d=osho:pray g=count:12_days~twelve] He is fifty-three, with a bad back and bad lungs. He spends twelve days in jails, in chains, on the way to Oregon.
 -- courtroom day
 cast: osho@740 judge@1160< marshal@420
 props: gavel@1160 chains@740
-[a=judge,osho e=judge:calm,osho:weary d=judge:hold:gavel g=list:ring=fake_marriages~marriages/passport=a_visa_lie~visa] The charge is not poison. It is immigration: arranged marriages, and a lie on a visa form.
+[a=judge,osho e=judge:calm,osho:weary d=judge:hold:gavel g=list:ring=arranged_marriages~marriages/passport=a_visa_lie~visa] The charge is not poison. It is immigration: arranged marriages, and a lie on a visa form.
 [judge>osho e=judge:contempt d=judge:point:osho] How do you plead?
 [a=osho,judge e=osho:calm d=osho:pray,judge:read] He says he is innocent. His lawyers say he may not survive a trial.
 [a=osho,marshal e=osho:weary,marshal:calm d=osho:hold:chains@deal,marshal:hold:chains@off] So he takes a deal that lets a man say he is innocent, and be convicted. The chains come off.
 [a=judge,osho e=judge:determined,osho:amused d=judge:raise,osho:walk:200@leaves out=osho:walk@same g=count:400000_dollars] He pays four hundred thousand dollars, and he leaves the country the same day.
 -- jailcell day
 cast: sheela@940 marshal@1380<
-props: bars@940,880,1.6
+props: cellbars@940,905
 [a=sheela,marshal e=sheela:weary,marshal:calm in=marshal:walk d=sheela:sit@serves,marshal:point:sheela g=stamp:GUILTY~guilty+count:29_months~twentynine p=0.8] Sheela, arrested in Germany, pleads guilty to attempted murder, and to the poisoning. She serves twenty-nine months.
 -- runway day
 cast: osho@1060 seeker@700 teacher@1480<
@@ -277,7 +277,7 @@ props: earth@960,1120,1 plane=jetliner@420,470,0.6
 -- ashram night fx=fireflies
 cast: osho~osho_robe@1060< seekress@660 seeker@340 crowd~crowd_orange@1560*8
 props: woolcap@1060 armchair@1120
-[a=osho,seekress e=osho:weary,seekress:love in=osho:walk d=osho:hold:woolcap@cold,seekress:run:osho g=year:1987] He comes home to Pune sick. His bones ache, and he is always cold, even in a wool cap.
+[a=osho,seekress e=osho:weary,seekress:love in=osho:walk d=osho:wear:woolcap@cap,seekress:run:osho g=year:1987] He comes home to Pune sick. His bones ache, and he is always cold, even in a wool cap.
 [a=osho,seeker e=osho:determined,seeker:shocked d=osho:point:seeker,seeker:cower@poisoned g=stamp:NEVER_PROVED~proved] He says that he was poisoned in an American jail. The American prosecutor calls that a complete fiction. Nobody has ever proved it.
 [a=osho,seekress,crowd e=osho:amused,crowd:joy d=osho:raise@jokes,seekress:laugh@jokes,crowd:laugh@terrible] Every night he talks about Zen, and he tells terrible jokes.
 -- zen dusk
@@ -301,10 +301,10 @@ props: bonfire@480,850,1.5
 == Never Born, Never Died | The question
 -- nightgarden dawn fx=petals
 cast: osho~osho_young@950 sheela@360 swami@1560<
-props: sandalpair@740 glow=aura_gold@950
+props: sandalpair@740 halo=glow@950,850,1.2
 [a=osho e=osho:serene in=osho:appear d=osho:meditate p=1.2] So who was the man who left his sandals under the tree?
-[a=osho,sheela,swami e=sheela:cunning,swami:menace in=glow:fade@awake,sheela:walk@power,swami:walk@dark d=osho:pray,sheela:reach:osho@grew p=0.8] One reading says he was awake, and that power grew up around him in the dark, the way it always does.
-[a=osho,sheela e=osho:cunning,sheela:shame out=glow:vanish,swami:walk d=osho:point:sheela@blame,sheela:cower@blame g=many:coins/1000/in_gold~pay p=0.8] Another says that a brilliant talker found out what lonely people will pay for, and then let others carry the blame.
+[a=osho,sheela,swami e=sheela:cunning,swami:menace in=halo:fade@awake,sheela:walk@power,swami:walk@dark d=osho:pray,sheela:reach:osho@grew p=0.8] One reading says he was awake, and that power grew up around him in the dark, the way it always does.
+[a=osho,sheela e=osho:cunning,sheela:shame out=halo:vanish,swami:walk d=osho:point:sheela@blame,sheela:cower@blame g=many:coins/1000/in_gold~pay p=0.8] Another says that a brilliant talker found out what lonely people will pay for, and then let others carry the blame.
 [a=osho,sheela e=osho:calm out=sheela:walk d=osho:stand g=list:bodhi=awake~uncomfortable/coins=a_salesman~both p=1.2] And a third says something more uncomfortable. That both of those can be true of the same man.
 -- indvillage night fx=fireflies
 cast: osho~osho_boy@620,850,0.9 nani@1060<
