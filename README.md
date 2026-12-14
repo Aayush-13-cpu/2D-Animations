@@ -65,7 +65,7 @@ with the video id (the voiceover from the last day is reused).
 
 1. `python -m unittest discover tests`: every script validates, builds on synthetic timing, passes QA, and draws
    every labelled person (also run by workflow 2).
-2. **2 - Render Video** with *preview*: one frame per shot as contact sheets; then *test_mode* for 10 s; then the
+2. **2 - Render Video** with *preview*: four moments of every scripted line (`python review/lines.py check <run id> <video>` has Codex judge each); then *test_mode* for 10 s; then the
    full render.
 
 ## Art

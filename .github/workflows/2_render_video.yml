@@ -13,7 +13,7 @@ on:
         default: true
         type: boolean
       preview:
-        description: Storyboard preview only - one frame per shot as a contact sheet (no audio needed)
+        description: Line strips only - four moments of every scripted line, for review/lines.py (no audio needed)
         required: false
         default: false
         type: boolean
@@ -48,7 +48,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
-      shots: ${{ steps.plan.outputs.shots }}
       sha: ${{ steps.pin.outputs.sha }}
       total_frames: ${{ steps.validate.outputs.total_frames }}
       frame_start: ${{ steps.plan.outputs.frame_start }}
@@ -101,7 +100,6 @@ jobs:
           TOTAL_FRAMES: ${{ steps.validate.outputs.total_frames }}
         run: |
           python - <<'PY'
-          import glob
           import json
           import os
 
@@ -120,18 +118,16 @@ jobs:
               end = lo + round(count * (index + 1) / chunk_count)
               ranges.append({"index": index, "start": start, "end": end})
           print(json.dumps({"include": ranges}))
-          scenes = json.load(open(glob.glob(f'*/videos/{os.environ["VIDEO"]}/manifest.json')[0], encoding="utf-8"))["scenes"]
-          shots = ",".join(str((s["start_frame"] + s["end_frame"]) // 2) for s in scenes)  # one frame mid-shot
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("matrix=" + json.dumps({"include": ranges}) + "\n")
               output.write(f"frame_start={lo}\nframe_end={hi}\n")
-              output.write(f"shots={shots}\n")
           PY
 
-  storyboard_preview:
+  line_strips:  # every scripted line in four moments, for Codex to judge: python review/lines.py check <this run id> <video>
     needs: validate_and_plan
     if: inputs.preview
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -143,21 +139,25 @@ jobs:
 
       - name: Install render dependencies
         run: |
-          BROWSER=1 bash engine/setup_runner.sh "pydantic>=2,<3" "playwright>=1.48,<2"  # no apt: hung mirrors stalled chunks
+          BROWSER=1 bash engine/setup_runner.sh "pydantic>=2,<3" "playwright>=1.48,<2" pillow  # no apt: hung mirrors stalled chunks
 
-      - name: Render one frame per shot and tile a contact sheet
+      - name: Draw four moments of every line, one strip a line
         run: |
           python engine/adapt.py "$VIDEO"
-          python engine/render_chunk.py --video "$VIDEO" --frames "${{ needs.validate_and_plan.outputs.shots }}" --output frames
-          mkdir -p storyboard
-          ffmpeg -y -loglevel error -pattern_type glob -i 'frames/*.png' -vf "scale=480:-1,tile=4x3:padding=6:color=0x222222" storyboard/sheet_%02d.png
-          cp */videos/"$VIDEO"/storyboard.json storyboard/ 2>/dev/null || true
-          ls storyboard
+          python engine/render_chunk.py --video "$VIDEO" --frames "$(python review/lines.py plan "$VIDEO")" --output frames
+          python review/lines.py strip "$VIDEO" frames lines
+
+      - name: Prune previous line strips
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?name=lines-$VIDEO&per_page=100" --jq '.artifacts[] | select(.expired==false) | .id' |
+          while read -r id; do gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: storyboard-${{ inputs.video }}
-          path: storyboard/
+          name: lines-${{ inputs.video }}
+          path: lines/
           retention-days: 1
 
   render_chunks:
