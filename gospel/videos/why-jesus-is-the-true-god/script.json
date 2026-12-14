@@ -1914,7 +1914,7 @@
        "action": {
         "caiaphas": "scream",
         "crowd": "point",
-        "scribe": "strike"
+        "scribe": "strike:jesus"
        },
        "verse": "Mark 14:63-64"
       }
@@ -2322,7 +2322,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "hug"
+        "peter": "hug:jesus"
        },
        "verse": "John 14:9"
       }
@@ -2459,7 +2459,7 @@
        },
        "intensity": 2,
        "action": {
-        "john": "hug"
+        "john": "hug:magdalene"
        },
        "verse": "Mark 15:39"
       }
@@ -2816,7 +2816,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "hug"
+        "jesus": "hug:thomas"
        },
        "verse": "John 20:29"
       }
@@ -3165,7 +3165,7 @@
        },
        "intensity": 3,
        "action": {
-        "lydia": "hug"
+        "lydia": "hug:felix"
        },
        "enter": [
         "pliny:walk"

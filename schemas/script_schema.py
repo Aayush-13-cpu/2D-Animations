@@ -13,7 +13,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -26,7 +26,7 @@ EMOTIONS = ("neutral", "calm", "serene", "happy", "joy", "love", "hope", "awe", 
             "shocked", "fear", "worried", "sad", "grief", "shame", "weary", "despair", "angry", "rage", "contempt",
             "pride", "cunning", "determined", "menace")
 Emotion = Literal[EMOTIONS]  # type: ignore[valid-type]
-# What a character does on a line, at its first word ("walk:900" / "run:300" = to that x)
+# What a character does on a line ("walk:900" = to that x; steps() below: targets, exact words, several in a row)
 ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "bless", "embrace", "nod", "shake", "look",
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
            "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
@@ -205,7 +205,44 @@ class Prop(Strict):
         return v
 
 
-ACTION_RX = re.compile(rf"^({'|'.join(ACTIONS)})(:-?\d+|:[a-z][a-z0-9_]*)?$")  # walk:900, hold:coin
+STEP_RX = re.compile(rf"({'|'.join(ACTIONS)})(:-?\d+|(:[a-z][a-z0-9_]*){{1,2}})?(@[a-z]+)?")
+CUE_RX = re.compile(r"[a-z][a-z0-9_]*(:[a-z]+)?(@[a-z]+)?")
+
+
+class Step(NamedTuple):
+    who: str
+    verb: str
+    arg: str  # a prop ("hold:coin"), an x ("walk:900") or ""
+    whom: str  # who it is aimed at ("strike:jesus", "run:father", "give:coin:beggar") or ""
+    word: str  # the word it lands on ("fall@ground") or "": on its verb if the line has it, else the first word
+
+    @property
+    def act(self) -> str:
+        return f"{self.verb}:{self.arg}" if self.arg else self.verb
+
+
+def steps(action: dict[str, str] | None) -> list[Step]:
+    """A line's actions, in order. One person may do several: "hold:vial@vial+run:900@ran"."""
+    out = []
+    for who, a in (action or {}).items():
+        for one in a.split("+"):
+            body, _, word = one.partition("@")
+            verb, arg, whom = (body.split(":") + ["", ""])[:3]
+            if arg and verb not in PROP_ACTIONS and not re.fullmatch(r"-?\d+(\.\d+)?", arg):
+                arg, whom = "", arg
+            out.append(Step(who, verb, arg, whom, word))
+    return out
+
+
+def cue(e: str) -> tuple[str, str, str]:
+    """An entrance, an exit or a move: "void:appear@darkness" -> (who, how, the word it happens on)."""
+    body, _, word = e.partition("@")
+    who, _, how = body.partition(":")
+    return who, how, word
+
+
+def norm(w: str) -> str:
+    return re.sub(r"[^a-z]", "", w.lower())
 
 
 class Line(Strict):
@@ -215,12 +252,12 @@ class Line(Strict):
     actors: list[str] = Field(default_factory=list)  # who acts it out on screen
     emotion: dict[str, Emotion] = Field(default_factory=dict)  # character -> feeling from this line on
     intensity: int = Field(default=2, ge=1, le=3)  # 1 face only, 2 face and body, 3 a full reaction
-    action: dict[str, str] = Field(default_factory=dict)  # character -> ACTIONS entry, at the line's first word
+    action: dict[str, str] = Field(default_factory=dict)  # character -> what they do: steps() reads it
     delivery: Literal["normal", "soft", "whisper", "shout", "slow", "fast"] = "normal"
     offscreen: list[str] = Field(default_factory=list)  # characters (or prop arts) named here but rightly not drawn
-    enter: list[str] = Field(default_factory=list)  # who/what comes on at this line's first word: "id" or "id:how"
-    exit: list[str] = Field(default_factory=list)  # who/what goes off at this line: "id" or "id:how"
-    move: dict[str, str] = Field(default_factory=dict)  # prop/person -> "walk:x" | "run:x" | "fly:x" | "lift:x" (carried) | "hop"
+    enter: list[str] = Field(default_factory=list)  # who/what comes on: "id" or "id:how", at the first word or "@word"
+    exit: list[str] = Field(default_factory=list)  # who/what goes off: "id" or "id:how" (+ "@word")
+    move: dict[str, str] = Field(default_factory=dict)  # prop/person -> "walk:x" | "run:x" | "fly:x" | "lift:x" (carried) | "hop" (+ "@word")
     # an explainer graphic over the shot: "year:30 AD", "map:Jericho", "count:5000 fed", "tv:Breaking news".
     # Years, big numbers and "on the news" are found in the narration without one (engine/adapt.py graphics)
     graphic: str | None = Field(default=None, pattern=r"^(year|map|count|tv):.{1,40}$")
@@ -249,17 +286,16 @@ class Line(Strict):
     @field_validator("action")
     @classmethod
     def actions(cls, v: dict[str, str]) -> dict[str, str]:
-        bad = [a for a in v.values() if not ACTION_RX.match(a)]
+        bad = [a for a in v.values() if not all(STEP_RX.fullmatch(one) for one in a.split("+"))]
         if bad:
-            raise ValueError(f"unknown action {bad}; use one of {', '.join(ACTIONS)} (walk/run may add :x)")
+            raise ValueError(f"unknown action {bad}; use one of {', '.join(ACTIONS)} (walk:x, strike:person, hold:prop, act@word, act+act)")
         return v
 
     def people(self) -> set[str]:
         return ({self.by} - {"narrator"}) | ({self.to} - {None}) | set(self.actors) | set(self.emotion) | set(self.action)
 
     def staged(self) -> set[str]:  # ids this line brings on, takes off, moves or hands around
-        targets = {a.split(":")[1] for a in self.action.values() if a.split(":")[0] in PROP_ACTIONS and ":" in a}
-        return {e.split(":")[0] for e in self.enter + self.exit} | set(self.move) | targets
+        return {cue(e)[0] for e in self.enter + self.exit} | set(self.move) | {st.arg for st in steps(self.action) if st.verb in PROP_ACTIONS}
 
 
 class GospelLine(Line):
@@ -344,12 +380,13 @@ class Script(Strict):
                 cast = {cid: names[cid] for cid in here - {"crowd"}}
                 holder: dict[str, str | None] = {}  # prop id -> who has it in hand, line by line
                 for li, ln in enumerate(sc.lines, 1):
-                    handled = {e.split(":")[0] for e in ln.enter + ln.exit} | set(ln.move)
-                    for who, a in ln.action.items():
-                        verb, _, tgt = a.partition(":")
-                        if verb in PROP_ACTIONS:
-                            handled.add(tgt)
-                            holder[tgt] = None if verb == "drop" else ln.to if verb == "give" else who
+                    handled = ln.staged()
+                    for st in steps(ln.action):
+                        if st.verb in PROP_ACTIONS:
+                            holder[st.arg] = None if st.verb == "drop" else st.whom or ln.to if st.verb == "give" else st.who
+                    said = {norm(w) for w in ln.say.split()}
+                    cues = [cue(e)[2] for e in ln.enter + ln.exit + list(ln.move.values())] + [st.word for st in steps(ln.action)]
+                    errs += [f"{where} line {li}: cue word @{w} is not in the line ({ln.say[:50]!r})" for w in cues if w and w not in said]
                     if HANDLE.search(ln.say):  # the words handle a thing in the scene: the staging must too
                         for rx, need in DEMANDS.items():
                             ids = [p for p in pids if art_of[p] in need]
@@ -364,26 +401,27 @@ class Script(Strict):
                     for who, verb, ok in acted_by(ln.say, cast, ln.actors, ln.by):
                         verbs.setdefault(who, []).append((verb.lower(), ok))
                     for who, vs in verbs.items():  # one action a line: any one of the verbs they are given will do
-                        did = {ln.action.get(who, "").split(":")[0], ln.move.get(who, "").split(":")[0]}  # an action or a move
+                        did = {st.verb for st in steps(ln.action) if st.who == who} | {ln.move.get(who, "").split(":")[0]}  # actions or a move
                         if who not in ln.offscreen and not any(did & ok for _, ok in vs):
                             errs.append(f"{where} line {li}: the words say {who} {'/'.join(v for v, _ in vs)} but their action is "
                                         f"{ln.action.get(who) or 'none'} (use one of {'/'.join(sorted(set().union(*(ok for _, ok in vs))))}) "
                                         f"({ln.say[:50]!r})")
                     for e, kind in [(e, "enter") for e in ln.enter] + [(e, "exit") for e in ln.exit]:
-                        who, _, how = e.partition(":")
+                        who, how, _ = cue(e)
                         sort = "person" if who in here else "prop" if who in pids else None
                         table = ENTERS if kind == "enter" else EXITS
-                        if sort is None or (how and how not in table[sort]):
+                        if not CUE_RX.fullmatch(e) or sort is None or (how and how not in table[sort]):
                             errs.append(f"{where} line {li}: {kind} {e!r} (not in the scene, or not one of {table.get(sort, ())})")
                     for who, m in ln.move.items():
-                        if who not in here | set(pids) or not re.fullmatch(r"(walk|run|fly|lift):-?\d+|hop", m):
+                        if who not in here | set(pids) or not re.fullmatch(r"((walk|run|fly|lift):-?\d+|hop)(@[a-z]+)?", m):
                             errs.append(f"{where} line {li}: move {who}={m!r} (scene id + walk:x / run:x / fly:x / lift:x / hop)")
-                    for who, a in ln.action.items():
-                        verb, _, tgt = a.partition(":")
-                        if verb in PROP_ACTIONS and tgt not in pids:
-                            errs.append(f"{where} line {li}: {who} {verb} needs a prop of this scene ({a!r})")
-                        if verb == "give" and not ln.to:
-                            errs.append(f"{where} line {li}: give needs the line's `to`")
+                    for st in steps(ln.action):
+                        if st.verb in PROP_ACTIONS and st.arg not in pids:
+                            errs.append(f"{where} line {li}: {st.who} {st.verb} needs a prop of this scene ({st.act!r})")
+                        if st.verb == "give" and not (st.whom or ln.to):
+                            errs.append(f"{where} line {li}: give needs someone to give it to (give:{st.arg}:person, or the line's `to`)")
+                        if st.whom and (st.whom not in here - {"crowd", st.who} or st.verb in PROP_ACTIONS - {"give"}):
+                            errs.append(f"{where} line {li}: {st.who} {st.verb} at {st.whom!r}: not a person in this scene")
                     for rx, need in DEMANDS.items():  # the words name a thing: it must be in the scene
                         if re.search(rf"\b({rx})\b", ln.say, re.I) and not (need & arts) and not (need & set(ln.offscreen)):
                             errs.append(f"{where} line {li}: names {rx.split('|')[0]} but no {'/'.join(sorted(need))} prop "
@@ -404,6 +442,7 @@ class Script(Strict):
 
 SMALL = {"nod", "shake", "look", "listen", "stand", "point", "raise"}  # gestures: they colour a line, they do not act it out
 BETWEEN = {"give", "embrace", "hug", "reach", "bless", "strike", "punch", "blast", "bow", "kneel", "wave", "point", "dance", "weep", "cower"}
+AIMED = {"strike", "punch", "embrace", "hug", "blast"}  # done to someone: with two or more to choose from, the script says whom
 
 
 def unacted(s: "Script") -> list[str]:
@@ -422,8 +461,9 @@ def unacted(s: "Script") -> list[str]:
             used = set().union(*(ln.staged() for ln in sc.lines))
             for li, ln in enumerate(sc.lines, 1):
                 at = f"{where} line {li}"
-                acts = {w: a.split(":")[0] for w, a in ln.action.items()}
-                events = [a for a in acts.values() if a not in SMALL] + ln.enter + ln.exit + list(ln.move.values()) + [x for x in (ln.graphic, ln.prompt) if x] \
+                did = steps(ln.action)
+                acts = {st.who: st.verb for st in did}
+                events = [st.act for st in did if st.verb not in SMALL] + ln.enter + ln.exit + list(ln.move.values()) + [x for x in (ln.graphic, ln.prompt) if x] \
                     + ([ln.cut] if ln.cut not in (None, "-") else [])
                 if not events and not acts:
                     out.append(f"{at}: nothing happens ({ln.say[:50]!r})")
@@ -434,10 +474,13 @@ def unacted(s: "Script") -> list[str]:
                     if last.get(w) == a and a not in ("ride", "meditate", "sleep", "lie"):
                         out.append(f"{at}: {w} does {a!r} again ({ln.say[:50]!r})")
                 last = dict(ln.action)
-                dealt += ln.to is not None or bool(BETWEEN & set(acts.values())) or len(ln.action) >= 2
+                dealt += ln.to is not None or any(st.whom or st.verb in BETWEEN for st in did) or len(ln.action) >= 2
+                others = {w for w in ln.actors if w in {m.who for m in sc.cast}} - {"crowd"}
+                out += [f"{at}: {st.who} does {st.verb!r}, but to whom? ({st.verb}:person) ({ln.say[:50]!r})" for st in did
+                        if st.verb in AIMED and not (st.whom or ln.to) and len(others - {st.who}) > 1]
                 if len(ln.say.split()) > 24:
                     out.append(f"{at}: {len(ln.say.split())} words, split it: one line, one act ({ln.say[:50]!r})")
-                busy = [m.x for m in sc.cast if acts.get(m.who) and acts[m.who] not in SMALL - {"stand", "raise", "point"}]
+                busy = [m.x for m in sc.cast if any(st.who == m.who and st.verb not in SMALL - {"stand", "raise", "point"} for st in did)]
                 used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(x - pr.x) <= 170 for x in busy)  # someone acts at it: sits in the chair, speaks at the stand
                          or re.search(rf"\b(?:{re.escape(pr.art.rstrip('s'))}|(?:{SAID.get(pr.art, '-')})\b)", ln.say, re.I)}
             people = [m for m in sc.cast if m.who != "crowd"]

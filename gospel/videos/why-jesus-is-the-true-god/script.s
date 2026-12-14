@@ -131,7 +131,7 @@ props: torch@1560
 [a=jesus,scribe e=jesus:calm d=scribe:walk:260 v=Mark_14:62] All he has to do is say no. He's been silent all night. He could just stay silent.
 [jesus>caiaphas e=jesus:calm d=jesus:raise v=Mark_14:62] I am. And you will see the Son of Man sitting at the right hand of Power, and coming on the clouds of heaven.
 [a=jesus,caiaphas e=caiaphas:shocked d=caiaphas:cower v=Mark_14:62 o=throne] The name from the bush, and the man from Daniel's dream, in one breath. He's saying, that throne is mine.
-[a=caiaphas,crowd,scribe e=caiaphas:rage,crowd:angry d=caiaphas:scream,crowd:point,scribe:strike v=Mark_14:63-64] Caiaphas tears his own clothes. And they don't condemn him for something he did. They condemn him for who he said he was.
+[a=caiaphas,crowd,scribe e=caiaphas:rage,crowd:angry d=caiaphas:scream,crowd:point,scribe:strike:jesus v=Mark_14:63-64] Caiaphas tears his own clothes. And they don't condemn him for something he did. They condemn him for who he said he was.
 
 == Then Who Is He Praying To? | Deuteronomy 6, John 17
 -- garden night
@@ -160,7 +160,7 @@ props: bowl@980 linen@760
 [peter>jesus e=peter:shocked d=peter:raise v=John_13:8] You're not washing my feet. Not ever!
 [jesus>peter e=jesus:love d=jesus:reach dl=soft v=John_13:7] You don't understand now what I'm doing. Later, you will.
 [a=john,thomas e=john:curious,thomas:worried d=john:walk:660,thomas:walk:1400 v=John_13:12-15] We tend to think that God is the one with the most power, so he'd be the last to get on his knees.
-[a=jesus,peter,john e=jesus:love,peter:grief d=peter:hug v=John_14:9] And Jesus says, anyone who has seen me has seen the Father. This isn't God in disguise. This is what God is like.
+[a=jesus,peter,john e=jesus:love,peter:grief d=peter:hug:jesus v=John_14:9] And Jesus says, anyone who has seen me has seen the Father. This isn't God in disguise. This is what God is like.
 -- golgotha storm fx=lightning
 cast: centurion@620 magdalene@360 john@1660<
 props: cross@1120,850,2.4
@@ -169,7 +169,7 @@ props: cross@1120,850,2.4
 [a=centurion,magdalene e=centurion:worried d=centurion:walk:860,magdalene:reach v=Mark_15:39] But there's a Roman officer standing right in front of him. He's seen a lot of men die, and he has never seen this.
 [centurion e=centurion:awe d=centurion:kneel v=Mark_15:39] Truly, this man was the Son of God.
 [a=centurion,john e=john:surprise d=john:look v=Mark_15:39] Mark waits his whole book for a human being to say that.
-[a=john,magdalene,centurion e=john:awe d=john:hug v=Mark_15:39] And he gives the line to the enemy, at the foot of the cross.
+[a=john,magdalene,centurion e=john:awe d=john:hug:magdalene v=Mark_15:39] And he gives the line to the enemy, at the foot of the cross.
 
 == My Lord and My God | John 20
 -- gardentomb dawn fx=petals
@@ -192,7 +192,7 @@ cast: thomas@820 peter@480 john@1560< jesus@1180<
 [a=peter,john e=peter:worried d=peter:walk:600,john:kneel v=Acts_10:25-26] When a soldier kneels to Peter, Peter pulls him up, and says, I'm only a man.
 [a=john,peter e=john:surprise d=john:shake,peter:stand v=Revelation_22:8-9] In Revelation, even an angel won't have it. Don't do that, he says. Worship God.
 [a=jesus,thomas e=jesus:serene d=jesus:walk:1080 v=Matthew_4:10] Every good Jew knew that you worship God, and nobody else. Jesus knew it better than anyone.
-[a=jesus,thomas,john e=jesus:love,thomas:love d=jesus:hug v=John_20:29] And he says, blessed are those who haven't seen, and believe it anyway.
+[a=jesus,thomas,john e=jesus:love,thomas:love d=jesus:hug:thomas v=John_20:29] And he says, blessed are those who haven't seen, and believe it anyway.
 -- city day
 cast: stephen@820 scribe@1200< crowd@1660*5
 props: stonepile@1360
@@ -217,7 +217,7 @@ props: scroll@860
 cast: lydia@480 felix@760 pliny@1300< crowd@1760*4
 props: bread@620 scroll@1440
 [a=crowd,lydia,felix e=crowd:hope,lydia:hope,felix:hope d=crowd:pray,felix:kneel] And they kept singing it, before dawn, in rooms like this one, for nearly three hundred years.
-[a=pliny,lydia,felix e=pliny:angry,lydia:fear,felix:fear in=pliny:walk d=lydia:hug g=year:112] In the year 112 a Roman governor called Pliny arrests some of them. He wants to know what they actually do.
+[a=pliny,lydia,felix e=pliny:angry,lydia:fear,felix:fear in=pliny:walk d=lydia:hug:felix g=year:112] In the year 112 a Roman governor called Pliny arrests some of them. He wants to know what they actually do.
 [pliny>lydia e=pliny:curious d=pliny:point] What was your crime, then?
 [lydia>pliny e=lydia:serene d=lydia:walk:620] We met before it was light, and we sang a hymn to Christ, as to a god.
 [a=pliny,crowd e=pliny:weary d=pliny:hold:scroll,crowd:raise] He writes that down in a letter to the emperor. It still exists, and you can read it.

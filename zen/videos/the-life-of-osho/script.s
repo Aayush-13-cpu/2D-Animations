@@ -99,7 +99,7 @@ props: armchair@1180 mala@700 bookshelf=books@1600
 [a=osho,laxmi e=osho:calm in=osho:walk d=osho:sit g=year:1970] He stops travelling. He takes a flat in Bombay, with a chair by the window and a room full of books.
 [a=laxmi,osho e=laxmi:joy in=laxmi:walk d=laxmi:kneel,osho:bless] A small, fierce woman named Laxmi becomes his first disciple, and his secretary.
 [narrator>laxmi a=osho,laxmi d=osho:reach,laxmi:hold:mala] Each disciple gets a new name, orange clothes, and a string of beads with his picture on it.
-[a=seekress,laxmi,osho e=seekress:curious in=seekress:walk d=laxmi:hug] For a thousand years in India, that colour had meant giving up the world. He says, keep the world. Give up yourself.
+[a=seekress,laxmi,osho e=seekress:curious in=seekress:walk d=laxmi:hug:seekress] For a thousand years in India, that colour had meant giving up the world. He says, keep the world. Give up yourself.
 [a=osho,laxmi,seekress e=osho:cunning,laxmi:surprise d=osho:stand,laxmi:raise g=year:1971] Then he takes a new name of his own. Bhagwan. It can mean the blessed one. To most of India, it means God.
 [a=laxmi,osho e=laxmi:worried d=laxmi:walk:940,osho:laugh p=0.8] The complaints come in by the sackful. He had chosen the one word that would send the merely curious away.
 [osho>seekress e=osho:amused d=osho:raise t p=1.5] Don't follow me. I am lost too. I simply enjoy it.
@@ -198,7 +198,7 @@ props: gavel@1300 chains@460
 [judge>osho d=judge:point] How do you plead?
 [a=osho,judge e=osho:calm d=osho:pray,judge:read] He says he is innocent. His lawyers say he may not survive a trial.
 [a=osho,judge,marshal e=osho:weary d=osho:walk:920,marshal:drop:chains] So he takes a deal that lets a man say he is innocent, and be convicted. The chains come off.
-[a=judge,osho,marshal e=judge:determined d=judge:strike,osho:bow g=count:400000_dollars] He pays four hundred thousand dollars, and he leaves the country the same day.
+[a=judge,osho,marshal e=judge:determined d=judge:strike:osho,osho:bow g=count:400000_dollars] He pays four hundred thousand dollars, and he leaves the country the same day.
 [a=marshal,osho e=marshal:calm d=marshal:walk:620 p=0.8] Sheela, arrested in Germany, pleads guilty to attempted murder, and to the poisoning. She serves twenty-nine months.
 -- runway day
 cast: osho@1060 teacher@1560< seeker@720

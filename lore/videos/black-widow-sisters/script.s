@@ -330,7 +330,7 @@ props: mirror@420
 [yelena>bob e=yelena:love d=yelena:kneel dl=soft] You are not alone. I know it feels like it. But look. I'm right here.
 [a=bob,void e=bob:rage,void:menace in=void:appear d=bob:punch,void:stand] He tries to beat the darkness with his fists, and every blow makes it bigger.
 [a=yelena,bob e=yelena:determined d=yelena:hug] So she does what somebody once did for her, when she was six, and her knee was bleeding.
-[a=alexei,yelena,bob e=alexei:love,bob:hope in=alexei:run d=alexei:hug] She holds on until it stops hurting. And one by one, all the others do too.
+[a=alexei,yelena,bob e=alexei:love,bob:hope in=alexei:run d=alexei:hug:yelena] She holds on until it stops hurting. And one by one, all the others do too.
 [a=void,bob e=bob:hope d=bob:stand out=void:vanish] And the lights come back on.
 
 == Two Notes Back | Ohio
@@ -340,7 +340,7 @@ props: camera@340
 [a=val,crowd,yelena e=val:joy,crowd:joy,yelena:shocked d=val:raise,crowd:wave] And then a curtain opens, the cameras flash, and Valentina tells the world to meet the new Avengers.
 [a=alexei,yelena e=alexei:joy d=alexei:jump] Alexei has waited for this his entire life.
 [yelena>val e=yelena:menace d=yelena:walk:760 dl=soft] We own you now.
-[a=yelena,bob,alexei e=yelena:pride,bob:worried d=yelena:walk:1180,bob:wave,alexei:hug] It is the same tower, and the same name. The seat she is standing in front of used to be her sister's.
+[a=yelena,bob,alexei e=yelena:pride,bob:worried d=yelena:walk:1180,bob:wave,alexei:hug:bob] It is the same tower, and the same name. The seat she is standing in front of used to be her sister's.
 -- suburb day
 cast: nat~nat_kid@700,850,1.15 yelena~yelena_kid@1000,850,0.95
 props: swing@1400

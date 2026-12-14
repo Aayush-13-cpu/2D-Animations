@@ -52,6 +52,60 @@ def framed(it: dict, f: int, s: dict, W: int, H: int) -> str:  # in / out / head
     return "out" if not -half < sx < W + half else "headcut" if hy - half < -10 else "in"
 
 
+def composition(m: dict) -> dict:
+    """How the shots are framed, sampled at each shot's middle: the share with someone sliced by the frame's edge, the
+    share (establishing shots aside) whose biggest whole figure is under 40% of the frame, and shots showing nobody and
+    nothing. Lists the worst by scene and frame."""
+    W, H = m["width"], m["height"]
+    out = {"shots": 0, "sliced": [], "small": [], "empty": []}
+    for s in m["scenes"]:
+        shots = s.get("shots") or [s]
+        for k, sh in enumerate(shots):
+            if sh.get("shot") == "cutaway":
+                continue
+            b = shots[k + 1]["start_frame"] if k + 1 < len(shots) else s["end_frame"]
+            f = (sh["start_frame"] + b) // 2
+            cam, kind = camera_at(s, f)
+            z, big, seen, cut = cam["zoom"], 0.0, 0, None
+            for it in s["characters"] + s["props"]:
+                if not (it.get("enter_frame") or s["start_frame"]) <= f < (it.get("exit_frame") or s["end_frame"]):
+                    continue
+                x, y, sc, r = pose_at(it, f)
+                sx = W / 2 + z * (x - 960 - cam["x"])
+                if "rig" not in it:
+                    seen += 0 <= sx <= W and -0.2 * H < H / 2 + z * (y - 540 - cam["y"]) < 1.5 * H
+                    continue
+                half = 54 * sc * z if abs(r) < 45 else 100 * sc * z
+                v = max(0.0, min(sx + half, W) - max(sx - half, 0)) / (2 * half)
+                seen += v > 0.3
+                if 0.12 < v < 0.85 and not (it["asset"].startswith("crowd") and kind != "full"):
+                    cut = it["id"]
+                elif v >= 0.85:
+                    big = max(big, 212 * sc * z / H * (0.5 if abs(r) > 45 else 1))
+            out["shots"] += 1
+            if cut:
+                out["sliced"].append((s["id"], f, kind, cut))
+            if not seen:
+                out["empty"].append((s["id"], f, kind, None))
+            elif kind not in ("establishing", "insert", "pan", "drift-in") and s["characters"] and big < 0.4:
+                out["small"].append((s["id"], f, kind, round(big, 2)))
+    return out
+
+
+def pose_at(it: dict, f: int) -> tuple[float, float, float, float]:
+    """x, y, scale and rotation of a figure or a thing at frame f, part way through any move."""
+    tr = (it["rig"] if "rig" in it else it)["transform"]
+    v = {"x": tr["x"], "y": tr["y"], "scale": tr.get("scale", 1), "rotation": tr.get("rotation", 0)}
+    for b in sorted((b for b in it.get("beats", []) if b.get("transform")), key=lambda b: b["frame"]):
+        if b["frame"] > f:
+            break
+        t = min(1.0, (f - b["frame"]) / (b.get("ease") or 8))
+        for q, x in b["transform"].items():
+            if q in v:
+                v[q] += (x - v[q]) * t
+    return v["x"], v["y"], v["scale"], v["rotation"]
+
+
 def unseen(m: dict) -> list[tuple[str, str, str]]:
     """Lines whose speaker, actors or props are off screen (or cut at the head) for most of the line. A reaction
     shot inside a speech may leave the speaker off screen: that is the point of it (and a cutaway, to another set)."""
