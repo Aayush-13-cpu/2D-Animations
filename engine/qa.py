@@ -38,16 +38,12 @@ def camera_at(s: dict, f: int) -> tuple[dict, str | None]:  # the scene camera a
 def framed(it: dict, f: int, s: dict, W: int, H: int) -> str:  # in / out / headcut / gone
     if not (it.get("enter_frame") or s["start_frame"]) <= f < (it.get("exit_frame") or s["end_frame"]):
         return "gone"
-    tr = dict(it["rig"]["transform"] if "rig" in it else it["transform"])
-    for b in sorted(it.get("beats", []), key=lambda b: b["frame"]):
-        if b["frame"] > f:
-            break
-        tr.update(b.get("transform") or {})
+    x, y, sc, rot = pose_at(it, f)  # where they are on their way, not where they are going
     cam, _ = camera_at(s, f)
-    sc, z = tr.get("scale", 1), cam["zoom"]
-    r, up = math.radians(tr.get("rotation", 0)), (138 if "rig" in it else 40) * sc  # the head, also when lying down
-    sx = W / 2 + z * (tr["x"] + up * math.sin(r) - 960 - cam["x"])
-    hy = H / 2 + z * (tr["y"] - up * math.cos(r) - 540 - cam["y"])
+    z = cam["zoom"]
+    r, up = math.radians(rot), (138 if "rig" in it else 40) * sc  # the head, also when lying down
+    sx = W / 2 + z * (x + up * math.sin(r) - 960 - cam["x"])
+    hy = H / 2 + z * (y - up * math.cos(r) - 540 - cam["y"])
     half = z * 46 * sc
     return "out" if not -half < sx < W + half else "headcut" if hy - half < -10 else "in"
 

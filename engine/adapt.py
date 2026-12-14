@@ -36,9 +36,9 @@ GESTURE_JOINTS = {"arm_left", "forearm_left", "arm_right", "forearm_right", "hea
 # Where riders sit in a thing that carries people: (x, height, posture) in its own drawing units from its foot, in the
 # order they climb in. They are drawn behind its body, or between its two halves when the near side is a drawing of its
 # own (FRONTS); the scene may open with them already in.
-RIDERS = {"rolls": [(0, 15, "stand"), (-62, 15, "stand")], "oxcart": [(8, 64, "lie"), (-62, 66, "sit"), (-130, 66, "sit")], "crossking": [(0, 237, "cross")]}
+RIDERS = {"rolls": [(0, 15, "stand"), (-62, 15, "stand")], "cabrio": [(-18, 14, "stand"), (-86, 14, "stand")], "oxcart": [(8, 64, "lie"), (-62, 66, "sit"), (-130, 66, "sit")], "crossking": [(0, 237, "cross")]}
 FRONTS = {"oxcart": "oxcart_front"}
-VEHICLES = {"jet", "helicopter", "tank", "truck", "car", "rolls", "propplane", "quinjet", "jetliner", "oxcart"}  # arrive when the narration names them
+VEHICLES = {"cabrio", "policecar", "bus", "jet", "helicopter", "tank", "truck", "car", "rolls", "propplane", "quinjet", "jetliner", "oxcart"}  # arrive when the narration names them
 SKY_OBJECTS = {"star", "moon", "sun", "cloud", "dove", "birds", "eagle"}  # never framed by the camera
 FLICKER = {"lamp", "candle", "fire"}
 FLYERS = {"angel"}  # no contact shadow
@@ -2222,9 +2222,9 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
         high = max(q[3] - q[1] for q in span)
         old0, old1 = sh["camera"], sh["camera_end"]
         ratio = old1["zoom"] / old0["zoom"]
-        # how the camera travels: with the walker, in on a face, or the planner's drift
+        # how the camera travels: with whoever it is on as they move, and the planner's drift on top
         along = [0.5 * (q[0] + q[2]) for q in span]
-        slide = along[2] - along[0] if kind == "tracking" else max(-60.0, min(60.0, (old1["x"] - old0["x"]) if not extra else 0)) or 24.0
+        slide = max(-60.0, min(60.0, (old1["x"] - old0["x"]) if kind != "tracking" and not extra else 0)) or 24.0
         size_ = SIZE[kind] * (CLOSE[0] / 1.45 if tight else 1)  # a small-headed rig (gospel) comes closer for a face
         goal = size_ * H / tall
         z0s = SIZE["medium"] * 0.86 * H / tall
@@ -2243,7 +2243,7 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
             for u in (0, -0.07, 0.07, -0.14, 0.14, -0.21, 0.21):
                 cs = []
                 for z, j, half in ((za, 0, -0.5), (zb, 2, 0.5)):
-                    cx = (along[j] if kind == "tracking" else 0.5 * (min(q[0] for q in span) + max(q[2] for q in span)) + half * slide) + u * W / z
+                    cx = along[j] + half * slide + u * W / z
                     top, foot = min(q[1] for q in span), max(q[3] for q in span)
                     cy = foot - 0.38 * H / z if (foot - top) * z < 0.86 * H and not tight else top + 0.43 * H / z  # feet low in the frame, or the head just under its top
                     cs.append(cam(z, cx, cy))
@@ -2353,7 +2353,7 @@ HERO_H = {"house": 330, "palm": 380, "tree": 360, "boat": 190, "bridge": 170, "r
 SLOTS = (-140, 130, 400, 1520, 1790, 2060, 700, 1220)  # the backdrop's edges (it spans -240..2160) first, then mid-set where no one stands
 INDOOR = {"room", "hall", "palace", "lab", "cave", "zen", "redroom", "command", "skyfort", "tower", "schoolroom", "railcar",
           "lecturehall", "bombayflat", "diner", "courtroom", "samadhi", "sanhedrin", "upperroom", "throneroom", "nicaea",
-          "studyroom", "catacomb", "capernaum", "rink", "indhome", "jailcell"}  # under a roof: no weather
+          "studyroom", "catacomb", "capernaum", "rink", "indhome", "jailcell", "kitchen", "bathroom"}  # under a roof: no weather
 
 
 def dress(beat: dict, theme: str, chars: list, props: list, sid: str) -> list[dict]:
@@ -2416,7 +2416,7 @@ def named_props(ws: list[dict], have: set, off: set, indoor: bool = True, own: l
             continue  # "his chest", "her palms": the body, not a treasure chest or a palm tree
         art = next((a for a, rx in PROP_WORDS.items() if (own is None or a in own) and re.fullmatch(rx, w)), None)
         same = {a.rstrip("s") for a in have | off} | {o.rstrip("s") for o, _ in out}  # coin and coins are one thing
-        if art and art not in SKY_OBJECTS and art.rstrip("s") not in same and (ASSETS / "props" / f"{art}.svg").is_file() \
+        if art and art not in SKY_OBJECTS and not art.startswith("aura_") and art.rstrip("s") not in same and (ASSETS / "props" / f"{art}.svg").is_file() \
                 and (indoor or art not in {"tv", "computer", "bed"}):
             out.append((art, k))
     return out[:2]

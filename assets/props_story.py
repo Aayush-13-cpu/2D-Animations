@@ -387,6 +387,48 @@ def arrow():
     return f'<g transform="rotate(-8 0 -20)">' + S("M-72-20H62", "#8a6a48", 6) + P("M60-32L92-20L60-8L68-20Z", "#c5ccd2") + P("M-72-20L-92-34H-70L-56-20L-70-6H-92Z", "#6a4fa8") + "</g>"
 
 
+def hammer():  # a storm god's, our own: a stone block on a strapped haft, sparking
+    return f'<g transform="rotate(18 0 -60)">' + R(-9, -78, 18, 82, "#7a4f30", 'rx="5"') + S("M-9-64L9-54M-9-46L9-36M-9-28L9-18", "#d8a84a", 4) + C(0, 8, 9, "#8a949c") + P("M-62-138L-52-148H52L62-138V-88L52-78H-52L-62-88Z", "#8d97a1") + P("M18-148H52L62-138V-88L52-78H24Z", dk("#8d97a1", .2), N) + S("M-40-132H38M-40-94H38M-30-113q12-12 24 0t24 0", "#c5ced6", 4) + "</g>" + S("M-84-128l16 8-8 8 16 8M86-150l-14 12 10 4-14 12", "#8fe0ff", 5)
+
+
+def helmet():  # a flying suit's
+    c = "#c9402f"
+    return P("M-50-20Q-58-118 0-122Q58-118 50-20L30 0H-30Z", c) + P("M14-121Q58-112 50-20L30 0H14Q34-60 14-121Z", dk(c, .22), N) + P("M-34-88Q0-100 34-88L30-36L18-8H-18L-30-36Z", "#e8b23a") + P("M-28-66L-8-60L-10-50L-28-54ZM28-66L8-60L10-50L28-54Z", "#d9f6ff") + S("M-14-24H14M-10-16H10", "#8a5f1c", 4) + P("M-42-90Q-34-112-10-116Q-30-100-34-84Z", "#ffffff", f'{N} opacity="0.35"')
+
+
+def greenfist():
+    c = "#6fae4a"
+    return P("M-34 0L-40-58Q-48-112-20-114H30Q56-112 50-70L38 0Z", c) + "".join(P(f"M{x}-112Q{x - 4}-134 {x + 9}-134Q{x + 22}-134 {x + 20}-110V-84Q{x + 10}-76 {x}-84Z", lt(c, .08 * i)) for i, x in enumerate((-32, -11, 10, 30))) + P("M-46-84Q-62-70-46-54L6-58Q18-70 6-82Z", lt(c, .12)) + P("M-38-14L-60-2 -44-30ZM38-14L58-2 44-30Z", "#6a4fa8") + S("M-26-40q8-10 18-4M4-34q10-8 20 0", dk(c, .3), 4)
+
+
+def pistols():
+    one = lambda a, x: f'<g transform="translate({x} -44) rotate({a})">' + R(-20, -20, 92, 21, "#3a434c", 'rx="3"') + R(-20, -20, 92, 7, "#6d7a86", N) + R(-14, 0, 60, 9, "#2b323a") + P("M-16 6L-30 46H-6L6 6Z", "#22272e") + S("M6 10q4 18 18 16l4-16", "#22272e", 5) + S("M-20 18l14 2M-23 28l14 2", "#566270", 3) + "</g>"
+    return one(-32, -26) + f'<g transform="scale(-1 1)">{one(-32, -26)}</g>'
+
+
+def bulb():
+    return C(0, -86, 62, "#ffe9a0", f'{N} opacity="0.35"') + P("M-40-88Q-40-130 0-132Q40-130 40-88Q40-64 20-46V-30H-20V-46Q-40-64-40-88Z", "#ffd94a") + P("M-24-96Q-22-118-4-120Q-16-104-14-84Z", "#fff6d6", N) + S("M-12-46V-70L-18-80L0-72L18-80L12-70V-46", "#c9821c", 4) + R(-20, -30, 40, 9, "#aeb7be") + R(-18, -21, 36, 9, "#8a949c") + R(-12, -12, 24, 9, "#6d7a86") + S("M-66-128l-12-10M66-128l12-10M0-146v-14M-74-84h-14M74-84h14", "#ffc24a", 6)
+
+
+def policecar():
+    c = "#f1f3f4"
+    return shadow(0, 0, 170) + P("M-168-26V-64Q-164-78-140-80L-96-86L-56-122Q-50-128-40-128H40Q52-128 60-120L96-84L146-76Q168-72 168-50V-26Z", c) + P("M-168-52H168V-26H-168Z", "#23364e", N) + P("M-86-86L-50-118H-6V-86ZM6-86V-118H40Q48-118 54-112L80-86Z", "#8fc4d8") + words(0, -58, "POLICE", 19, "#23364e") + R(-30, -144, 28, 16, "#d8342c", 'rx="4"') + R(2, -144, 28, 16, "#2f7fd8", 'rx="4"') \
+        + '<g id="flame">' + C(-16, -138, 34, "#ff6a5a", f'{N} opacity="0.35"') + C(16, -138, 34, "#6ab8ff", f'{N} opacity="0.35"') + "</g>" + C(160, -56, 8, "#fff0b0") + R(-170, -62, 8, 14, "#d8342c") + wheel(-104, -26, 26) + wheel(104, -26, 26)
+
+
+def cabrio():  # an open car that has had a bad day: riders sit in it (adapt.RIDERS); one door is gone
+    c = "#e0b23a"
+    return shadow(0, 0, 190) + P("M44-76L78-120L86-120L64-76Z", "#bfe0ea") + S("M78-120L58-76", "#6d7a86", 5) + P("M-186-34Q-192-74-158-80L-100-84Q-84-72-50-72L48-78L150-70Q186-66 190-40V-26H-186Z", c) + P("M-60-72L40-77L34-30H-54Z", "#4a3a36") + P("M-60-72L-50-30H-40L-46-72Z", dk(c, .3), N) + P("M-186-42H190V-26H-186Z", dk(c, .2), N) + S("M-150-60l18-8 8 12 20-10M96-58l14-6 6 10", dk(c, .45), 4) + C(180, -56, 10, "#ffe9a8") + R(-192, -62, 9, 14, "#d8342c") + S("M-194-24H194", "#8a949c", 7) + wheel(-116, -27, 28) + wheel(116, -27, 28)
+
+
+def sandwich():
+    return E(0, -5, 66, 9, "#e9e2d2") + P("M-46-10L0-62L46-10Z", "#f1ddb0") + P("M-46-10L0-62L4-50L-30-10Z", "#c98f52", N) + P("M-40-18Q-20-8 0-18T40-18L46-10H-46Z", "#7fae5a") + P("M-30-27H30L36-20H-36Z", "#e8592c") + P("M-24-34H24L30-27H-30Z", "#ffd94a")
+
+
+def chip():
+    return C(0, -36, 46, "#ff5a4a", f'{N} opacity="0.22"') + "".join(S(f"M{x}-72V-62M{x}-10V0M-36 {y}H-26M26 {y}H36", "#c9a24a", 5) for x, y in ((-14, -50), (0, -36), (14, -22))) + R(-27, -63, 54, 54, "#2b3440", 'rx="5"') + R(-15, -51, 30, 30, "#3f4c5c", 'rx="3"') + C(0, -36, 7, "#ff5a4a")
+
+
 PROPS = {
     # zen
     "oxcart": prop(oxcart(), 610, 226), "oxcart_front": ("-240 -110 276 116", G(oxcart(True)), "0 0"), "newspaper": prop(newspaper(), 132, 98), "sandalpair": prop(sandalpair(), 156, 42), "passport": prop(passport(), 92, 108), "gavel": prop(gavel(), 208, 104),
@@ -401,11 +443,14 @@ PROPS = {
     # lore
     "vial": prop(vial(), 108, 108), "drive": prop(drive(), 124, 42), "vest": prop(vest(), 140, 168), "soulstone": prop(soulstone(), 124, 108), "batons": prop(batons(), 170, 130), "vialcase": prop(vialcase(), 226, 148),
     "gravestone": prop(gravestone(), 190, 180), "quinjet": prop(quinjet(), 590, 194), "bomb": prop(bomb(), 130, 116), "shield": prop(shield(), 124, 132), "fridge": prop(fridge(), 160, 240), "skullflag": prop(skullflag(), 260, 212), "arrow": prop(arrow(), 196, 56),
+    "hammer": prop(hammer(), 190, 166), "helmet": prop(helmet(), 124, 126), "greenfist": prop(greenfist(), 136, 138), "pistols": prop(pistols(), 190, 108), "bulb": prop(bulb(), 190, 164),
+    "policecar": prop(policecar(), 356, 178), "cabrio": prop(cabrio(), 400, 126), "sandwich": prop(sandwich(), 136, 66), "chip": prop(chip(), 96, 84),
 }
 BOXES = {  # height beside a 190-tall person
     "oxcart": 176, "oxcart_front": 88, "newspaper": 66, "sandalpair": 26, "passport": 56, "gavel": 52, "syringe": 58, "bus": 196, "ballotbox": 88, "mala": 78, "flask": 60, "tape": 50, "podium": 150, "saladbar": 132, "townsign": 150, "bonfire": 170,
     "garland": 56, "woolcap": 54, "microphone": 150, "slate": 60, "mirror_tall": 214, "grave": 104, "dam": 190, "barn": 230, "shopfront": 210, "cityblock": 250, "train": 220, "water": 74, "earth": 620, "exam": 62, "letter": 44,
     "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "crossking": 330, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,
     "idol_spring": 96, "idol_goat": 106, "statue": 264,
-    "vial": 58, "drive": 24, "vest": 112, "soulstone": 64, "batons": 96, "vialcase": 92, "gravestone": 168, "quinjet": 190, "bomb": 72, "shield": 100, "fridge": 226, "skullflag": 190, "arrow": 30,
+    "vial": 58, "drive": 24, "vest": 92, "soulstone": 64, "batons": 88, "vialcase": 92, "gravestone": 168, "quinjet": 190, "bomb": 72, "shield": 100, "fridge": 226, "skullflag": 190, "arrow": 30,
+    "hammer": 110, "helmet": 84, "greenfist": 100, "pistols": 74, "bulb": 90, "policecar": 150, "cabrio": 118, "sandwich": 44, "chip": 46,
 }

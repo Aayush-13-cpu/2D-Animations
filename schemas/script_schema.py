@@ -45,7 +45,7 @@ DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock", "lamb"}, r"coins?|s
            r"drums?": {"drum"}, r"mirrors?": {"mirror", "mirror_tall"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"buses": {"bus"}, r"fish": {"fish"},
            r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup"},
            r"lotus": {"lotus"}, r"swords?": {"sword"}, r"bowls?": {"bowl"}, r"knife|knives": {"knife", "sword"},
-           r"beds?": {"bed", "mat", "bunkbed", "pallet"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car", "rolls"}, r"trucks?": {"truck"},
+           r"beds?": {"bed", "mat", "bunkbed", "pallet"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car", "rolls", "cabrio", "policecar"}, r"trucks?": {"truck"},
            r"jets?|fighter planes?": {"jet", "quinjet", "jetliner"}, r"helicopters?": {"helicopter"}, r"tanks?": {"tank"}, r"television|tv": {"tv"},
            r"computers?": {"computer"}, r"cameras?": {"camera"}, r"phones?": {"phone"}, r"torch(es)?": {"torch", "lamp"},
            r"(glass|display) case": {"case"}}
@@ -62,7 +62,7 @@ SAID = {"townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"f
         "dossier": r"files?|folder|secrets?", "suitcase": r"suitcase|bags?", "batons": r"batons|sticks", "bow": r"bow|arrow", "books": r"books", "slate": r"slate", "flask": r"flask|bottle",
         "grave": r"graves?|riddle|marble", "earth": r"earth|planet|world", "exam": r"exams?", "letter": r"letters?|complaints", "bus": r"bus|buses", "ballotbox": r"votes?|voted|elections?", "syringe": r"injections?|syringe",
         "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "water": r"river|water|waves|sea", "bars": r"jails?|prison|cell",
-        "aura_gold": r"light|lit|glow\w*", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
+        "cabrio": r"cars?", "policecar": r"police", "sandwich": r"sandwich", "chip": r"chip|tracker", "pistols": r"pistols?|guns?", "aura_gold": r"light|lit|glow\w*", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
 # Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
 # enter/exit/move), or the prop must already be in the hands of someone in the line
 HANDLE = re.compile(r"\b(took|takes?|taking|picked|picks?|grab\w*|seiz\w*|snatch\w*|pull(?:ed|s)? out|lift\w*|carr(?:y|ied|ies|ying)|"

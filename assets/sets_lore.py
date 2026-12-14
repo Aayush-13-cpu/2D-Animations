@@ -2,6 +2,23 @@
 from kit import *
 from kit import far as air
 
+def kitchen():  # a Budapest safe house: old tiles, a sink, cupboards, one long curtain
+    wallc,tile,wood,red,teal="#c9b48a","#8fb0a6","#7a5638","#b5483a","#4f7f7a"
+    far=wall(wallc,"paper",31)+R(0,520,2400,262,tile,N)+"".join(S(f"M{x} 520V782",dk(tile,.18),2.5) for x in range(0,2400,64))+"".join(S(f"M0 {y}H2400",dk(tile,.18),2.5) for y in range(520,782,64))+window(1560,130,380,330,"#b9d3e2","#8a6a4a",(2,2))
+    cup=lambda x,w: block(x,180,w,210,wood)+R(x+10,192,w/2-16,186,lt(wood,.14),'rx="4"')+R(x+w/2+6,192,w/2-16,186,lt(wood,.14),'rx="4"')+C(x+w/2-12,290,5,"#e6c368")+C(x+w/2+12,290,5,"#e6c368")
+    counter=block(420,600,1120,180,"#6a4a34")+R(410,586,1140,20,"#d9d2c2")+"".join(R(x,622,170,146,lt("#6a4a34",.12),'rx="4"')+C(x+150,694,6,"#e6c368") for x in range(436,1500,186))
+    sink=R(880,586,220,14,"#9aa4ac")+P("M900 600H1080L1066 650H914Z","#b9c2c8")+S("M990 586V520Q990 496 1016 496T1042 520","#8a949c",11)+R(960,560,60,10,"#8a949c")
+    stove=block(1260,560,200,220,"#e3ded0")+R(1280,640,160,112,"#3a3f46",'rx="6"')+"".join(C(x,588,9,"#3a3f46") for x in(1292,1330,1388,1426))+P("M1300 560V528H1400V560Z",red)+S("M1290 530H1410M1400 536h34","#7a2f28",8)
+    plates="".join(C(470+i*52,470,24,"#f2ede0")+C(470+i*52,470,14,c) for i,c in enumerate((red,teal,"#e0b23a",red,teal)))
+    mid=cup(440,330)+cup(1140,330)+G(R(440,494,290,10,wood)+plates)+G(counter+stove+sink)+curtain(1960,2230,red,790,5)+G(R(60,330,250,450,"#dfe6e2",'rx="10"')+S("M60 500H310","#8a949c",4)+R(84,380,10,80,"#8a949c")+R(84,540,10,130,"#8a949c"))+hang(1000,120,"pendant","#e0b23a")
+    near=floor("#b08a68","tiles",31,"#8f6a4c")+table(1830,260,90,wood,None,FRONT)
+    return far,mid,near
+def bathroom():  # white tiles, one basin, the mirror over it
+    tile,aqua,steel="#e6eeee","#8fc0c4","#8a949c"
+    far=R(0,0,2400,790,tile,N)+"".join(S(f"M{x} 0V782",dk(tile,.1),2.5) for x in range(0,2400,80))+"".join(S(f"M0 {y}H2400",dk(tile,.1),2.5) for y in range(0,782,80))+R(0,470,2400,36,aqua)+window(380,120,230,200,"#b9d3e2",steel,(2,1))
+    mid=G(R(1040,150,320,300,steel,'rx="14"')+R(1056,166,288,268,"#bfe0e6",'rx="8"')+P("M1080 420L1230 180H1280L1130 420Z","#e6f6f8",N)+R(1120,128,160,16,"#fff3c9",'rx="8"'))+G(P("M1020 560H1380L1340 640H1060Z","#ffffff")+R(1170,640,60,140,"#f2f4f3")+S("M1200 560V520Q1200 500 1222 500",steel,11)+S("M1150 560v-16M1250 560v-16",steel,9))+G(R(1700,150,300,629,aqua,'opacity="0.5"')+S("M1700 150H2010",steel,10)+curtain(1710,1990,"#e8a6a0",779,6))+G(R(560,520,110,16,steel)+P("M574 532H656V650H574Z","#e0b23a"))+hang(1200,40,"bulb","#ffe39a")
+    near=floor("#c9d6d6","tiles",32,"#9fb4b6")+E(1200,920,300,34,"#7fb0b6",N)
+    return far,mid,near
 def palace(x,y,w,h,c,seed=1):
     o=shadow(x,y,w*.6)+block(x-w/2,y-h,w,h,c)+P(f"M{x-w/2-30} {y-h} L{x} {y-h-110} L{x+w/2+30} {y-h}Z",dk(c,.3))
     for yy in range(int(y-h+52),int(y-30),62):
@@ -118,7 +135,7 @@ def farm():
 def tower():
     far=R(0,0,2400,785,"#bde8ee",N)+clouds(190,"#eef9fa",3,5)+skyline(0,2400,740,4,"#6f8b9c","#ffe7a3",lo=200,hi=520)+"".join(R(x-9,0,18,785,"#edf8f4")for x in (220,690,1160,1630,2100))+R(0,88,2400,16,"#edf8f4")+R(0,0,2400,40,"#3c4c58")
     mid=shelf(1760,FOOT,300,400,5,"trophies","#5b4a40",5)+plant(100,220,"#54856b",y=FOOT)+sofa(420,400,"#507087",FOOT)+lamp(680,260,y=FOOT)+screen(1290,330,420,230,"map","#1f5366","#4aaeb7",3)+desk(1290,360,100,"#8a6a4c",FOOT)+armchair(2240,"#8a4a3c",FOOT)+plant(2060,190,"#54856b",y=FOOT)
-    near=floor("#d7e2e1","tiles",7,"#bdcbd0")+rug(1200,945,360,"#668ea0","#e8dfca")+table(230,220,60,"#a77b51",y=FRONT)
+    near=floor("#d7e2e1","tiles",7,"#bdcbd0")+table(230,220,60,"#a77b51",y=FRONT)
     return far,mid,near
 
 def vormiredge():  # a shelf of rock that ends at stage x 1180 (1420 here): past it there is only sky, and the far peaks a long way down
@@ -135,7 +152,7 @@ def openair():
     near=clouds(990,"#f4f3df",8,7,1.2)+G(P("M0 950l180-70 110 90-170 110Z","#566977")+P("M2300 940l100-80 120 70-95 130Z","#566977"))
     return far,mid,near
 
-SETS={n:f()for n,f in {'suburb':suburb,'redroom':redroom,'airstrip':airstrip,'budapest':budapest,'command':command,'skyfort':skyfort,'vormir':vormir,'graveyard':graveyard,'rink':rink,'shadowcity':shadowcity,'snowprison':snowprison,'farm':farm,'tower':tower,'vormiredge':vormiredge,'openair':openair}.items()}
+SETS={n:f()for n,f in {'kitchen':kitchen,'bathroom':bathroom,'suburb':suburb,'redroom':redroom,'airstrip':airstrip,'budapest':budapest,'command':command,'skyfort':skyfort,'vormir':vormir,'graveyard':graveyard,'rink':rink,'shadowcity':shadowcity,'snowprison':snowprison,'farm':farm,'tower':tower,'vormiredge':vormiredge,'openair':openair}.items()}
 
 def prop(body,view,height):return view,G(body),'0 0'
 PLANE=(P('M-330-108Q-344-196-300-206L-258-204L-214-128Z','#c84b43')+P('M-330-104Q-200-150-40-156L60-158Q150-156 200-138Q262-128 268-100Q262-72 190-60L-60-58Q-220-70-330-92Z','#efe8d4')+P('M-330-98Q-200-96 268-92Q258-70 190-60L-60-58Q-220-70-330-92Z',dk('#efe8d4',.14),N)
