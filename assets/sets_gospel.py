@@ -22,6 +22,24 @@ def throne(x,y):
  return G(o)
 def boatmast(x,y,w=330,c="#714a33"): return boat(x,w,c,y,"#d7c69b")+S(f'M{x} {y-250}V{y-420}M{x} {y-410}l{w*.4:.0f} 250','#5d4635',6)
 
+def caesarea():  # the cliff at Caesarea Philippi: Pan's cave with the spring running out of it, gods in their niches, Caesar's temple
+ from props_story import idol
+ sky,rock,moss,marble,waterc="#a9d3e0","#cf9f6b","#6f9455","#f3eee0","#5aa5bd"
+ far=clouds(110,"#fff2d4",9,4)+hills(560,150,air("#8fa78a",sky,.5),4,"soft",10)+shade()
+ cliff=P('M-10 782V250L120 190L300 210L420 120L640 150L820 90L1010 120L1180 70L1340 130L1480 110L1560 230L1660 300V782Z',rock)+P('M820 90L1010 120L1180 70L1340 130L1480 110L1560 230L1660 300V782H1420L1380 520L1290 330L1120 240L900 260L760 200Z',dk(rock,.13),N)+P('M-10 250L120 190L300 210L420 120L640 150L600 190L420 180L300 270L130 250L-10 320Z',lt(rock,.28),N)+S('M180 330l70 60l-20 90M700 260l50 70l-10 60M1480 330l-40 70l30 80M1010 190l30 70',dk(rock,.3),5)+"".join(E(x,y,r,r*.3,moss,N) for x,y,r in((160,196,90),(520,132,120),(920,104,110),(1250,96,120),(1500,150,70)))
+ def niche(x,y,w,h,kind): return P(f'M{x-w/2} {y}V{y-h+w/2}Q{x-w/2} {y-h} {x} {y-h}Q{x+w/2} {y-h} {x+w/2} {y-h+w/2}V{y}Z',dk(rock,.5))+P(f'M{x-w/2-12} {y-h+w/2}Q{x-w/2-12} {y-h-16} {x} {y-h-16}Q{x+w/2+12} {y-h-16} {x+w/2+12} {y-h+w/2}',"none",f'stroke="{lt(rock,.35)}" stroke-width="10"')+(at(x,y-2,idol(kind),h/190) if kind else "")+R(x-w/2-14,y-2,w+28,14,lt(rock,.25))
+ cave=P('M700 782V560Q720 400 880 380Q1050 390 1080 560V782Z',"#2a1f2c")+P('M760 782V590Q780 470 880 455Q980 470 1010 590V782Z',"#17101c",N)+P('M800 782Q820 700 890 690Q960 700 980 782Z',waterc,N)+S('M820 760q30-14 60 0t60 0M850 730q20-10 40 0t40 0',"#dff3f7",4)
+ temple=G(shadow(1960,FOOT,330)+steps(1960,640,4,marble,FOOT)+R(1700,330,520,370,dk(marble,.12))+door(1960,"#5d4636",130,270,700,False)+"".join(column(x,370,46,marble,700,"ionic") for x in(1710,1810,2110,2210))+R(1660,300,600,42,marble)+P('M1650 302L1960 170L2270 302Z',marble)+P('M1720 290L1960 190L2200 290Z',dk(marble,.12),N)+C(1960,254,24,"#e2b752"))
+ mid=G(cliff+cave+niche(300,560,110,210,"goat")+niche(500,520,120,230,"spring")+niche(1230,540,120,230,"goat")+niche(1420,580,110,200,"spring")+niche(620,330,80,130,"spring")+niche(1130,310,80,120,"goat"))+temple+tree(60,"olive" if False else "round",300,moss,y=FOOT,seed=3)
+ near=floor("#b9a06e","dirt",5)+P('M830 776Q880 850 800 900T620 1080H1010Q1020 960 1000 900T960 776Z',waterc,N)+S('M850 820q30-12 60 0M780 900q40-14 80 0t80 0M700 1000q50-16 100 0t100 0',"#dff3f7",5)+rocks(700,150,"#a98a62",FRONT,3)+rocks(1090,170,"#a98a62",FRONT,8)+bush(380,160,moss,FRONT,4,"#f4c542")+bush(1480,170,moss,FRONT,6)+flowers(1150,1440,14,820,880,("#e85d6a","#fff4dc"),3)
+ return far,mid,near
+def arena():  # sand, a ring wall, and every seat taken
+ sky,stone,sandc,red="#e8b27a","#c9a777","#dcb980","#9b2f28"
+ tiers="".join(R(0,y,2400,62,mix(stone,"#8a6a4a",i*.12),N)+heads(20,2390,y+30,3+i,("#6b4f44","#5d4550","#70564a","#604a3c","#6f5048")[i],24,50,1)+S(f"M0 {y+62}H2400",dk(stone,.3),5) for i,y in enumerate(range(210,520,62)))
+ far=R(0,90,2400,150,air(stone,sky,.35))+"".join(P(f"M{x} 240V150Q{x+45} 96 {x+90} 150V240Z",dk(stone,.35),N) for x in range(30,2400,150))+tiers
+ mid=R(0,520,2400,262,stone)+R(0,520,2400,24,lt(stone,.3))+"".join(S(f"M{x} 544V782",dk(stone,.14),3) for x in range(80,2400,170))+G(P("M980 782V620Q1060 560 1200 556Q1340 560 1420 620V782Z",dk(stone,.45))+"".join(S(f"M{x} 590V782","#5d5148",9) for x in range(1020,1410,48))+S("M990 660H1410M990 730H1410","#5d5148",8))+"".join(banner(x,470,90,200,red,C(x,560,20,"#e2b752",N)) for x in(430,760,1640,1970))+at(1200,520,G(P("M-210 0V-70H210V0Z",red)+P("M-230-70L0-150L230-70Z",lt(red,.1))+R(-60,-60,120,60,"#e2b752")))
+ near=floor(sandc,"sand",7)+rocks(300,120,"#b89468",FRONT,2)+rocks(2080,140,"#b89468",FRONT,3)+E(1200,960,620,60,lt(sandc,.2),N)
+ return far,mid,near
 def templecourt():
  sky,stone,gold,red,ink="#b8d4df","#d7c08b","#e2b752","#9e4b38","#45352f"
  far=clouds(125,"#fff3d2",2,4)+hills(650,55,air("#a89977",sky,.5),3,"soft",8)+R(0,470,2400,312,air(stone,"#8a7350",.35))+''.join(R(x,520,54,262,air("#6d5a44",stone,.3),N)+R(x-9,505,72,18,lt(stone,.1),N) for x in range(40,2400,118))+shade()
@@ -63,7 +81,7 @@ def upperroom():
  wallc,beam,night,tablec,red="#72594a","#44362e","#172638","#815333","#8f3c35"
  far=wall(wallc,"plaster",8,782,dado="#493a33")+''.join(window(x,180,250,270,night,"#9d815f",(2,2),True,None,True) for x in (250,2150))+R(0,0,2400,120,beam)+''.join(S(f'M{x} 0L{x+170} 230M{x+280} 0L{x+105} 230',beam,20) for x in range(-80,2400,430))+door(1200,"#694633",180,280,FOOT,False,False,"#9d805d")+shade()
  mid=''.join(hang(x,120,"oil","#d9a34a") for x in (480,900,1500,1920))+table(1200,1040,115,tablec,"#e5c985",FOOT,things=''.join(E(-410+i*95,-15,20,8,"#e9d08c")+C(-410+i*95,-29,4,"#a55532") for i in range(9)))+''.join(P(f'M{x} 780l90-58l90 58z',red) for x in (430,660,1740,1970))+jars(280,4,"#b56b3d",2,FOOT)+jars(2060,4,"#b56b3d",3,FOOT)+light(180,80,640,350,220,850,"#e8cf8a",.1)
- near=floor("#60483b","boards",8)+rug(1200,950,360,"#7d5440","#c9a06a")+bench(410,260,beam,FRONT,True)+bench(1990,260,beam,FRONT,True)+crates(610,2,"#9a6d43",FRONT,2)+crates(1790,2,"#9a6d43",FRONT,3)
+ near=floor("#60483b","boards",8)+bench(410,260,beam,FRONT,True)+bench(1990,260,beam,FRONT,True)+crates(610,2,"#9a6d43",FRONT,2)+crates(1790,2,"#9a6d43",FRONT,3)
  return far,mid,near
 def capernaum():
  sky,plaster,reeds,lightc,wood="#b8d7df","#b7a17b","#826849","#fff0b5","#704b34"
@@ -72,7 +90,7 @@ def capernaum():
  mid=P(hole,plaster,'fill-rule="evenodd"')+P('M0 0H620V782H0Z',lt(plaster,.1),N)+P('M1780 0H2400V782H1780Z',dk(plaster,.14),N)+R(0,600,2400,182,dk(plaster,.2),N)+S('M0 600H2400',dk(plaster,.4),5)
  mid+=''.join(R(x,0,34,150,wood)+R(x-12,150,58,16,dk(wood,.2)) for x in (80,330,580,1790,2040,2290))+R(0,96,880,30,wood)+R(1540,96,860,30,wood)+''.join(S(f'M{x} {y}l{dx} {dy}',reeds,9) for x,y,dx,dy in ((890,100,-34,66),(950,146,-20,74),(1070,130,14,60),(1200,166,-16,70),(1330,142,24,64),(1450,158,10,76),(1530,100,36,60)))+S('M1010 0V330M1390 0V330','#8a6b45',7)
  mid+=door(420,"#5b3d2b",210,340,FOOT,True,True,"#8f7a56")+heads(340,500,560,7,"#5b4a44",22,52)+window(2080,300,170,150,"#a9d4ea",wood,(2,2),False,None,True)+shelf(1660,FOOT,190,250,3,"jars",wood,3)+light(960,470,820,780,60,850,lightc,.3)+P('M640 600h60l-16 20h-30z',dk(plaster,.35),N)+sconce(690,420)
- near=floor("#8b7961","dirt",9)+rug(1200,940,330,"#9b6a44","#d6b26d")+''.join(S(f'M{x} {y}l{dx} 10',reeds,8) for x,y,dx in ((930,860,60),(1100,905,-46),(1330,875,54),(1500,930,-60),(1010,960,40)))+bench(330,230,wood,FRONT)+jars(2080,4,"#b1683b",3)
+ near=floor("#8b7961","dirt",9)+''.join(S(f'M{x} {y}l{dx} 10',reeds,8) for x,y,dx in ((930,860,60),(1100,905,-46),(1330,875,54),(1500,930,-60),(1010,960,40)))+bench(330,230,wood,FRONT)+jars(2080,4,"#b1683b",3)
  return far,mid,near
 def throneroom():
  night,cloud,fire,pale,river="#142239","#45566c","#e86b2f","#fff1b8","#e2592c"
@@ -115,7 +133,7 @@ def catacomb():
  mid+=P('M300 230q34-44 80 0q-46 44-80 0l-26-22v44z','none','stroke="#d8b570" stroke-width="8"')+S('M1640 190v76m-30-50h60m-56 30q26 44 52 0','#d8b570',8)+S('M2050 190l60 80m0-80l-60 80m30-86v92q0-40 30-46','#d8b570',7)+''.join(hang(x,300,"oil",amber) for x in (620,1780))+light(1120,160,1010,420,330,850,"#e8b45a",.16)
  near=floor("#55463e","flags",7)+rocks(250,220,stone,FRONT,2)+jars(2130,4,"#aa633b",3)+table(1900,250,80,tablec,"#d9cdb2",FRONT,things=E(0,-14,34,12,"#c58a4a")+P('M-84-10v-30h24v30z',"#b9814a"))
  return far,mid,near
-SETS={n:globals()[n]() for n in ('templecourt','sinai','sanhedrin','golgotha','gardentomb','upperroom','capernaum','throneroom','nicaea','deep','studyroom','lakehouse','catacomb')}
+SETS={n:globals()[n]() for n in ('caesarea','arena','templecourt','sinai','sanhedrin','golgotha','gardentomb','upperroom','capernaum','throneroom','nicaea','deep','studyroom','lakehouse','catacomb')}
 
 def prop(b,h,v='-110 -240 220 240'): return (v,G(b),'0 0')
 PROPS={

@@ -257,6 +257,12 @@ def signboard():  # the charge nailed over the cross
     return R(-92, -74, 184, 74, c, 'rx="3"') + S("M-86-52q60 8 120 0M-60-20q70-8 140 2", dk(c, .2), 2.5) + words(0, -44, "KING OF", 25, "#3a2418", "l1", "Cinzel", 700) + words(0, -16, "THE JEWS", 25, "#3a2418", "l2", "Cinzel", 700) + "".join(C(x, y, 4, "#565d64") for x, y in ((-82, -64), (82, -64), (-82, -10), (82, -10)))
 
 
+def crossking():  # the cross with the charge over it; its bar is 237 above the foot (adapt RIDERS "cross")
+    w = "#7a5233"
+    return shadow(0, 0, 90) + P("M-74 0Q-60-26-26-24Q0-38 26-24Q60-26 74 0Z", "#8f8676") + R(-15, -318, 30, 306, w) + R(6, -318, 9, 306, dk(w, .25), N) + R(-112, -252, 224, 28, lt(w, .06)) + R(-112, -233, 224, 9, dk(w, .25), N) + S("M-6-300V-40M-96-243H-20M24-243H98", dk(w, .3), 2.5) \
+        + R(-40, -316, 80, 34, "#c9a56a") + words(0, -302, "KING OF", 11, "#3a2418", "l1", "Cinzel", 700) + words(0, -289, "THE JEWS", 11, "#3a2418", "l2", "Cinzel", 700)
+
+
 def lamb():
     w = "#fbf6ea"
     curl = "".join(C(x, y, r, w) for x, y, r in ((-44, -52, 20), (-24, -66, 20), (2, -68, 20), (26, -62, 18), (36, -44, 17), (-50, -36, 17), (14, -38, 22), (-18, -38, 24)))
@@ -390,7 +396,7 @@ PROPS = {
     "shopfront": prop(shopfront(), 290, 212), "cityblock": prop(cityblock(), 350, 270), "train": prop(train(), 580, 284), "earth": prop(earth(), 640, 606, 24), "exam": prop(exam(), 100, 120), "letter": prop(letter(), 160, 74), "water": prop(water(), 640, 80, 10),
     # gospel
     "burningbush": prop(burningbush(), 270, 240), "tablets": prop(tablets(), 160, 134), "linen": prop(linen(), 164, 54), "codex": prop(codex(), 176, 100), "creed": prop(creed(), 176, 186), "nails": prop(nails(), 230, 62, 14),
-    "pallet": prop(pallet(), 356, 60), "crown_gold": prop(crown_gold(), 152, 110), "signboard": prop(signboard(), 196, 80), "lamb": prop(lamb(), 172, 98), "firecoals": prop(firecoals(), 196, 76, 14), "chains": prop(chains(), 176, 52), "scales": prop(scales(), 210, 162),
+    "pallet": prop(pallet(), 356, 60), "crown_gold": prop(crown_gold(), 152, 110), "signboard": prop(signboard(), 196, 80), "lamb": prop(lamb(), 172, 98), "crossking": prop(crossking(), 236, 324), "firecoals": prop(firecoals(), 196, 76, 14), "chains": prop(chains(), 176, 52), "scales": prop(scales(), 210, 162),
     "quill": prop(quill(), 150, 142), "dovelight": prop(dovelight(), 192, 112, 18), "seal": prop(seal(), 140, 74), "idol_spring": prop(idol("spring"), 130, 136), "idol_goat": prop(idol("goat"), 100, 160), "statue": prop(statue(), 170, 264),
     # lore
     "vial": prop(vial(), 108, 108), "drive": prop(drive(), 124, 42), "vest": prop(vest(), 140, 168), "soulstone": prop(soulstone(), 124, 108), "batons": prop(batons(), 170, 130), "vialcase": prop(vialcase(), 226, 148),
@@ -399,7 +405,7 @@ PROPS = {
 BOXES = {  # height beside a 190-tall person
     "oxcart": 176, "oxcart_front": 88, "newspaper": 66, "sandalpair": 26, "passport": 56, "gavel": 52, "syringe": 58, "bus": 196, "ballotbox": 88, "mala": 78, "flask": 60, "tape": 50, "podium": 150, "saladbar": 132, "townsign": 150, "bonfire": 170,
     "garland": 56, "woolcap": 54, "microphone": 150, "slate": 60, "mirror_tall": 214, "grave": 104, "dam": 190, "barn": 230, "shopfront": 210, "cityblock": 250, "train": 220, "water": 74, "earth": 620, "exam": 62, "letter": 44,
-    "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,
+    "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "crossking": 330, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,
     "idol_spring": 96, "idol_goat": 106, "statue": 264,
     "vial": 58, "drive": 24, "vest": 112, "soulstone": 64, "batons": 96, "vialcase": 92, "gravestone": 168, "quinjet": 190, "bomb": 72, "shield": 100, "fridge": 226, "skullflag": 190, "arrow": 30,
 }

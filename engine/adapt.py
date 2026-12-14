@@ -36,7 +36,7 @@ GESTURE_JOINTS = {"arm_left", "forearm_left", "arm_right", "forearm_right", "hea
 # Where riders sit in a thing that carries people: (x, height, posture) in its own drawing units from its foot, in the
 # order they climb in. They are drawn behind its body, or between its two halves when the near side is a drawing of its
 # own (FRONTS); the scene may open with them already in.
-RIDERS = {"rolls": [(0, 15, "stand"), (-62, 15, "stand")], "oxcart": [(8, 64, "lie"), (-62, 66, "sit"), (-130, 66, "sit")]}
+RIDERS = {"rolls": [(0, 15, "stand"), (-62, 15, "stand")], "oxcart": [(8, 64, "lie"), (-62, 66, "sit"), (-130, 66, "sit")], "crossking": [(0, 237, "cross")]}
 FRONTS = {"oxcart": "oxcart_front"}
 VEHICLES = {"jet", "helicopter", "tank", "truck", "car", "rolls", "propplane", "quinjet", "jetliner", "oxcart"}  # arrive when the narration names them
 SKY_OBJECTS = {"star", "moon", "sun", "cloud", "dove", "birds", "eagle"}  # never framed by the camera
@@ -500,6 +500,10 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             it["beats"] += [{"frame": f, "ease": 96, "transform": {"x": x}, "gait": "fly"}, {"frame": f, "ease": 60, "transform": {"y": y}},
                             {"frame": f + 58, "ease": 16, "transform": {"rotation": 0}}]
             it.update(enter_frame=f, animation="none")
+        elif how == "lower":  # let down slowly on ropes, as they are (lying on their mat, say)
+            end_y = next((b["transform"]["y"] for b in reversed(it["beats"]) if b["frame"] <= f and "y" in (b.get("transform") or {})), y)
+            it["beats"] += [{"frame": f, "ease": 1, "transform": {"y": end_y - 760}}, {"frame": f + 2, "ease": 100, "transform": {"y": end_y}, "gait": "fly"}]
+            it.update(enter_frame=f + 1, animation="none")
         elif how == "fly":
             tr["y"], tr["x"] = y - 900, x
             it["beats"].append({"frame": f, "ease": 30, "transform": {"y": y}, "gait": "fly"})
@@ -632,11 +636,12 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 k, way = sum(r[1] is thing for r in riding), -1 if thing["item"].get("flip") else 1
                 x, up, how = RIDERS[thing["art"]][min(k, len(RIDERS[thing["art"]]) - 1)]
                 dur, dx = 1 if f == start_f else 14, x * thing["s"] * way
-                pose, dy = {"stand": (LEGS_STAND, 0), "sit": ({**LEGS_SIT, **POSES["sit_arms"]}, SINK["sit"] * s), "lie": ({**LEGS_STAND, **POSES["rest"]}, -40 * s)}[how]
+                pose, dy = {"stand": (LEGS_STAND, 0), "sit": ({**LEGS_SIT, **POSES["sit_arms"]}, SINK["sit"] * s), "lie": ({**LEGS_STAND, **POSES["rest"]}, -40 * s),
+                            "cross": ({**LEGS_STAND, "arm_left": 88, "forearm_left": 2, "arm_right": -88, "forearm_right": -2, "head": 11}, (HEAD_Y - HEAD_R - 6) * s)}[how]
                 add(p, f, ease=dur, pose=pose, transform={"x": thing["x"] + dx, "y": thing["y"] - up * thing["s"] + dy, "rotation": -88 * way if how == "lie" else 0},
                     **({} if dur == 1 else {"gait": "walk"}))
                 p["x"] = thing["x"] + dx
-                p["item"]["z"] = thing["item"]["z"] + (0.6 - 0.1 * k if thing["art"] in FRONTS else -0.5)
+                p["item"]["z"] = thing["item"]["z"] + (0.6 - 0.1 * k if thing["art"] in FRONTS else 0.5 if how == "cross" else -0.5)
                 riding.append([p, thing, facing_left(p, f) != bool(thing["item"].get("flip")), dx])
                 return
             back = 0.55 * prop_box(thing["art"])[1] * thing["s"]
@@ -764,7 +769,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         elif act == "cower":
             o = other(p, to, f)
             d = -1 if o and o["x"] > p["x"] else 1
-            add(p, f, ease=6, pose={**POSES["fear"], "head": 8}, transform={"x": p["x"] + 22 * s * d, "y": p["y"] + 8 * s})
+            add(p, f, ease=6, pose={**POSES["fear"], "head": 8}, transform={"x": x_at(p, f, "x", True) + 22 * s * d, "y": p["y"] + 8 * s})
             add(p, f + 60, ease=14, pose=rest_arms(posture(p["item"]["beats"], f)), transform={"x": p["x"], "y": p["y"]})
         elif act == "scream":
             add(p, f, mouth="D")
@@ -860,6 +865,14 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                                        {"frame": f + 22, "ease": 4, "transform": {"y": GF - 18 * thing["s"]}}, {"frame": f + 26, "ease": 4, "transform": {"y": GF}}]
             thing["item"].setdefault("rests", []).append([f, "floor"])
             thing["x"], thing["y"] = x1, GF
+        elif act == "sink":  # through the surface (the script's water prop stands in front): down, arms up, until someone lifts them (rise)
+            add(p, f, ease=34, pose={"arm_left": 150, "forearm_left": 20, "arm_right": -150, "forearm_right": -20, "head": -14}, transform={"y": p["y"] + 120 * s}, _keep=True)
+            for k in range(1, 4):
+                add(p, f + 24 + 12 * k, ease=11, pose={"arm_left": 125 if k % 2 else 160, "arm_right": -160 if k % 2 else -125}, _keep=True)
+            p["item"]["shadow"], p["sunk"] = False, True
+        elif act == "rise":  # up out of the water, onto their feet
+            add(p, f, ease=22, pose={**LEGS_STAND, **rest_arms("stand"), "head": 0}, transform={"y": p["y"], "rotation": 0})
+            p["sunk"] = False
         elif act == "swim":  # arm over arm, the body rolling; the script's water prop stands in front of them
             tx = target if target is not None else p["x"] + 260 * s * side(p, f)
             dur = max(44, round(abs(tx - p["x"]) / 3.6))
@@ -2191,8 +2204,8 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
         else:
             ids = heard | extra | ({subj["id"]} if subj is not None else set()) | {c["id"] for c in there if sh.get("_mob") and c["asset"].startswith("crowd")}
             must = [it for it in items.values() if it["id"] in ids and any(here(it, f) for f in fs)] or there
-        if kind == "establishing" and not there:  # an empty set: frame the things in it
-            must = [p for p in props if any(here(p, f) for f in fs)] or must
+        if kind == "establishing":  # the place: who is there and the things that make it
+            must = there + [p for p in props if here(p, fs[1]) and p["asset"] not in SKY_OBJECTS and 0 < place(p, fs[1])[0] < W] or must
         if subj is not None and not extra and kind not in ("establishing", "close", "reaction", "push"):
             mid = lambda it: 0.5 * (box(it, fs[1])[0] + box(it, fs[1])[2])
             tall_ = TALL * max([place(it, fs[1])[2] for it in must if "rig" in it], default=1.5)

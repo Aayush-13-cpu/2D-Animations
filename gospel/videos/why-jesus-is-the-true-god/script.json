@@ -361,17 +361,17 @@
    "ref": "Mark 8",
    "scenes": [
     {
-     "place": "hills",
+     "place": "caesarea",
      "sky": "day",
      "fx": [],
      "cast": [
       {
        "who": "jesus",
-       "x": 960.0
+       "x": 980.0
       },
       {
        "who": "peter",
-       "x": 620.0
+       "x": 640.0
       },
       {
        "who": "john",
@@ -379,7 +379,15 @@
        "flip": true
       }
      ],
-     "props": [],
+     "props": [
+      {
+       "art": "statue",
+       "x": 1640.0,
+       "id": "emperor",
+       "y": 850.0,
+       "s": 1.1
+      }
+     ],
      "lines": [
       {
        "say": "In the far north of Israel there's a town called Caesarea Philippi, built up against a cliff.",
@@ -392,9 +400,12 @@
        "emotion": {
         "jesus": "calm",
         "peter": "curious",
-        "john": "love"
+        "john": "curious"
        },
        "intensity": 2,
+       "action": {
+        "peter": "point@cliff"
+       },
        "enter": [
         "jesus:walk",
         "peter:walk",
@@ -412,14 +423,15 @@
        ],
        "emotion": {
         "peter": "surprise",
-        "john": "love"
+        "john": "curious"
        },
        "intensity": 2,
        "action": {
-        "peter": "point",
-        "john": "walk:1480"
+        "peter": "walk:420+point@gods",
+        "john": "look:peter"
        },
-       "verse": "Mark 8:27"
+       "verse": "Mark 8:27",
+       "graphic": "list:idol_spring=the spring~spring/idol_goat=the goats~goats"
       },
       {
        "say": "There's even a marble temple for the emperor, who thought rather highly of himself.",
@@ -430,13 +442,16 @@
        ],
        "emotion": {
         "john": "amused",
-        "peter": "surprise"
+        "peter": "amused"
        },
        "intensity": 2,
        "action": {
-        "john": "bow",
-        "peter": "laugh"
+        "john": "walk:1440+bow@himself",
+        "peter": "laugh@highly"
        },
+       "enter": [
+        "emperor:pop@emperor"
+       ],
        "verse": "Mark 8:27",
        "offscreen": [
         "constantine"
@@ -447,15 +462,19 @@
        "by": "narrator",
        "actors": [
         "jesus",
-        "peter"
+        "peter",
+        "john"
        ],
        "emotion": {
         "jesus": "calm",
-        "peter": "surprise"
+        "peter": "curious",
+        "john": "amused"
        },
        "intensity": 2,
        "action": {
-        "jesus": "walk:1060"
+        "jesus": "walk:860+raise@question",
+        "peter": "walk:600@friends",
+        "john": "walk:1180@friends"
        },
        "verse": "Mark 8:27"
       },
@@ -468,12 +487,12 @@
         "peter"
        ],
        "emotion": {
-        "jesus": "calm",
-        "peter": "surprise"
+        "jesus": "love",
+        "peter": "curious"
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach"
+        "jesus": "reach:peter"
        },
        "verse": "Mark 8:29"
       },
@@ -490,29 +509,57 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "raise",
-        "john": "walk:1300"
+        "peter": "shake@question",
+        "john": "reach:peter@already"
        },
        "verse": "Mark 8:28"
+      }
+     ]
+    },
+    {
+     "place": "nicaea",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "crowd",
+       "x": 960.0,
+       "art": "crowd_modern",
+       "n": 14
       },
+      {
+       "who": "john",
+       "x": 420.0
+      }
+     ],
+     "props": [
+      {
+       "art": "codex",
+       "x": 420.0
+      }
+     ],
+     "lines": [
       {
        "say": "Jesus is God. We sing it, and we pray it. But where does the Bible actually show us that?",
        "by": "narrator",
        "actors": [
-        "jesus",
-        "peter",
+        "crowd",
         "john"
        ],
        "emotion": {
-        "jesus": "calm",
-        "peter": "worried",
+        "crowd": "joy",
         "john": "curious"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "peter": "kneel"
+        "crowd": "raise@sing",
+        "john": "hold:codex@bible"
        },
-       "verse": "Mark 8:29"
+       "verse": "Mark 8:29",
+       "graphic": "carve:JESUS IS GOD~god",
+       "offscreen": [
+        "jesus"
+       ]
       }
      ]
     },
@@ -529,7 +576,7 @@
      "props": [
       {
        "art": "codex",
-       "x": 1120.0
+       "x": 1060.0
       },
       {
        "art": "scroll",
@@ -544,12 +591,13 @@
         "john"
        ],
        "emotion": {
-        "john": "curious"
+        "john": "worried"
        },
        "intensity": 2,
        "action": {
-        "john": "hold:codex"
-       }
+        "john": "hold:codex@verse+shake@worship"
+       },
+       "graphic": "stamp:NO SUCH VERSE~words"
       },
       {
        "say": "What there is instead is bigger. The writers build a case, and they build it out of the Hebrew Scriptures, piece by piece.",
@@ -562,8 +610,9 @@
        },
        "intensity": 2,
        "action": {
-        "john": "work"
-       }
+        "john": "drop:codex@instead+work@build"
+       },
+       "graphic": "list:scroll=Exodus~case/creed=Isaiah~hebrew/codex=Daniel~piece"
       },
       {
        "say": "In those Scriptures, there are things that belong to God and to nobody else. His name. His works. His throne. His worship.",
@@ -578,9 +627,7 @@
        "action": {
         "john": "walk:700"
        },
-       "offscreen": [
-        "throne"
-       ]
+       "graphic": "list:burningbush=his name~name/earth=his works~works/throne=his throne~throne/lamp=his worship~worship"
       },
       {
        "say": "So here's the plan. We follow those four things through the story, and we see whose hands they end up in.",
@@ -593,8 +640,9 @@
        },
        "intensity": 2,
        "action": {
-        "john": "hold:scroll"
-       }
+        "john": "hold:scroll@plan"
+       },
+       "graphic": "think:john/@jesus~hands"
       }
      ]
     }
@@ -611,17 +659,19 @@
      "cast": [
       {
        "who": "moses",
-       "x": 620.0
+       "x": 560.0
       }
      ],
      "props": [
       {
        "art": "burningbush",
-       "x": 1200.0
+       "x": 1160.0,
+       "y": 850.0,
+       "s": 1.4
       },
       {
        "art": "sandals",
-       "x": 860.0
+       "x": 560.0
       }
      ],
      "lines": [
@@ -635,6 +685,9 @@
         "moses": "curious"
        },
        "intensity": 2,
+       "action": {
+        "moses": "walk:760@bush+cower@fire"
+       },
        "enter": [
         "moses:walk"
        ],
@@ -651,7 +704,7 @@
        },
        "intensity": 3,
        "action": {
-        "moses": "cower"
+        "moses": "drop:sandals@sandals+kneel@holy"
        },
        "verse": "Exodus 3:5"
       },
@@ -662,11 +715,11 @@
         "moses"
        ],
        "emotion": {
-        "moses": "fear"
+        "moses": "worried"
        },
        "intensity": 2,
        "action": {
-        "moses": "kneel"
+        "moses": "raise"
        },
        "verse": "Exodus 3:13"
       },
@@ -681,9 +734,10 @@
        },
        "intensity": 2,
        "action": {
-        "moses": "bow"
+        "moses": "bow@answers"
        },
-       "verse": "Exodus 3:14"
+       "verse": "Exodus 3:14",
+       "graphic": "carve:I AM/WHO I AM~am"
       },
       {
        "say": "Every other god in that cliff has a birthday. This one just is. He never started, and nobody made him.",
@@ -696,9 +750,10 @@
        },
        "intensity": 2,
        "action": {
-        "moses": "raise"
+        "moses": "pray"
        },
-       "verse": "Exodus 3:14"
+       "verse": "Exodus 3:14",
+       "graphic": "list:idol_goat=had a birthday~birthday/burningbush=just is~is"
       }
      ]
     },
@@ -715,19 +770,20 @@
       },
       {
        "who": "scribe",
-       "x": 1240.0,
+       "x": 1140.0,
        "flip": true
       },
       {
        "who": "crowd",
-       "x": 1700.0,
-       "n": 4
+       "x": 1600.0,
+       "art": "crowd_council",
+       "n": 6
       }
      ],
      "props": [
       {
        "art": "stonepile",
-       "x": 1460.0
+       "x": 1300.0
       }
      ],
      "lines": [
@@ -742,12 +798,12 @@
        "emotion": {
         "jesus": "calm",
         "scribe": "contempt",
-        "crowd": "neutral"
+        "crowd": "contempt"
        },
        "intensity": 2,
        "action": {
-        "scribe": "point",
-        "crowd": "listen"
+        "scribe": "point:jesus@argument",
+        "crowd": "point@abraham"
        },
        "enter": [
         "jesus:walk"
@@ -763,14 +819,15 @@
         "jesus"
        ],
        "emotion": {
-        "scribe": "contempt",
+        "scribe": "amused",
         "jesus": "calm"
        },
        "intensity": 2,
        "action": {
-        "scribe": "shake"
+        "scribe": "laugh"
        },
-       "verse": "John 8:57"
+       "verse": "John 8:57",
+       "graphic": "count:50 years old~fifty"
       },
       {
        "say": "Truly, I tell you, before Abraham was born, I am.",
@@ -782,11 +839,11 @@
        ],
        "emotion": {
         "jesus": "calm",
-        "scribe": "contempt"
+        "scribe": "amused"
        },
        "intensity": 2,
        "action": {
-        "jesus": "walk:900"
+        "jesus": "walk:860+raise@am"
        },
        "verse": "John 8:58"
       },
@@ -799,13 +856,15 @@
        ],
        "emotion": {
         "scribe": "shocked",
-        "jesus": "calm"
+        "jesus": "serene"
        },
        "intensity": 3,
        "action": {
-        "scribe": "cower"
+        "scribe": "cower@bush",
+        "jesus": "bless@name"
        },
-       "verse": "John 8:58"
+       "verse": "John 8:58",
+       "graphic": "think:scribe/burningbush~bush"
       },
       {
        "say": "And do they understand him? Oh, they understand him. They pick up stones.",
@@ -818,12 +877,12 @@
        "emotion": {
         "scribe": "rage",
         "crowd": "angry",
-        "jesus": "calm"
+        "jesus": "serene"
        },
        "intensity": 3,
        "action": {
-        "scribe": "hold:stonepile",
-        "crowd": "raise"
+        "scribe": "hold:stonepile@stones",
+        "crowd": "raise@oh"
        },
        "verse": "John 8:59"
       },
@@ -832,20 +891,24 @@
        "by": "narrator",
        "actors": [
         "jesus",
-        "scribe"
+        "scribe",
+        "crowd"
        ],
        "emotion": {
         "jesus": "serene",
-        "scribe": "rage"
+        "scribe": "rage",
+        "crowd": "angry"
        },
        "intensity": 2,
        "action": {
-        "scribe": "walk:980"
+        "scribe": "walk:1000@stone",
+        "crowd": "point@god"
        },
        "exit": [
-        "jesus:walk"
+        "jesus:walk@law"
        ],
-       "verse": "John 8:59"
+       "verse": "John 8:59",
+       "graphic": "stamp:BLASPHEMY~god"
       }
      ]
     },
@@ -856,14 +919,23 @@
      "cast": [
       {
        "who": "john",
-       "x": 700.0
+       "x": 640.0
       }
      ],
      "props": [
       {
        "art": "dovelight",
-       "x": 1240.0,
-       "y": 620.0
+       "x": 1080.0,
+       "id": "spirit",
+       "y": 560.0,
+       "s": 1.6
+      },
+      {
+       "art": "earth",
+       "x": 1180.0,
+       "id": "world",
+       "y": 850.0,
+       "s": 0.4
       }
      ],
      "lines": [
@@ -877,10 +949,14 @@
         "john": "awe"
        },
        "intensity": 2,
+       "action": {
+        "john": "shake@shepherds"
+       },
        "enter": [
-        "john:appear"
+        "john:walk"
        ],
-       "verse": "John 1:1"
+       "verse": "John 1:1",
+       "graphic": "list:manger=not a stable~stable/sheep=not shepherds~shepherds"
       },
       {
        "say": "In the beginning was the Word. And the Word was with God. And the Word was God.",
@@ -908,10 +984,10 @@
        },
        "intensity": 2,
        "action": {
-        "john": "reach"
+        "john": "cower@light"
        },
        "enter": [
-        "dovelight:fade"
+        "spirit:fly@light"
        ],
        "verse": "Genesis 1:1-3"
       },
@@ -926,23 +1002,57 @@
        },
        "intensity": 2,
        "action": {
-        "john": "walk:940"
+        "john": "walk:820+reach@nothing"
        },
+       "enter": [
+        "world:pop@made"
+       ],
        "verse": "John 1:3"
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 700.0
       },
+      {
+       "who": "crowd",
+       "x": 1260.0,
+       "n": 6
+      },
+      {
+       "who": "john",
+       "x": 340.0
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "And then the sentence that nobody saw coming. The Word became flesh, and moved into the neighbourhood.",
        "by": "narrator",
        "actors": [
-        "john"
+        "jesus",
+        "john",
+        "crowd"
        ],
        "emotion": {
-        "john": "joy"
+        "jesus": "love",
+        "john": "joy",
+        "crowd": "surprise"
        },
        "intensity": 3,
        "action": {
-        "john": "kneel"
+        "john": "point:jesus@word",
+        "crowd": "wave@neighbourhood"
        },
+       "enter": [
+        "jesus:walk@flesh"
+       ],
        "verse": "John 1:14"
       }
      ]
@@ -962,12 +1072,12 @@
      "cast": [
       {
        "who": "jesus",
-       "x": 1180.0,
+       "x": 1060.0,
        "flip": true
       },
       {
        "who": "paralytic",
-       "x": 720.0,
+       "x": 820.0,
        "acts": [
         {
          "do": "lie",
@@ -977,12 +1087,17 @@
       },
       {
        "who": "peter",
-       "x": 1480.0,
+       "x": 1380.0,
        "flip": true
       },
       {
        "who": "scribe",
-       "x": 380.0
+       "x": 400.0
+      },
+      {
+       "who": "crowd",
+       "x": 1720.0,
+       "n": 4
       }
      ],
      "props": [
@@ -997,15 +1112,19 @@
        "by": "narrator",
        "actors": [
         "jesus",
-        "peter"
+        "peter",
+        "crowd"
        ],
        "emotion": {
         "jesus": "calm",
-        "peter": "surprise"
+        "peter": "surprise",
+        "crowd": "shocked"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "peter": "point"
+        "jesus": "raise@teaching",
+        "peter": "point@ceiling",
+        "crowd": "cower@ceiling"
        },
        "verse": "Mark 2:1-4"
       },
@@ -1014,16 +1133,23 @@
        "by": "narrator",
        "actors": [
         "paralytic",
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
-        "paralytic": "shame",
-        "jesus": "calm"
+        "paralytic": "fear",
+        "jesus": "love",
+        "peter": "surprise"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "jesus": "walk:980"
+        "jesus": "reach:paralytic@front",
+        "peter": "raise"
        },
+       "enter": [
+        "paralytic:lower@hole",
+        "pallet:lower@hole"
+       ],
        "verse": "Mark 2:4"
       },
       {
@@ -1036,11 +1162,11 @@
        ],
        "emotion": {
         "jesus": "love",
-        "paralytic": "shame"
+        "paralytic": "fear"
        },
        "intensity": 2,
        "action": {
-        "jesus": "bless"
+        "jesus": "kneel:paralytic"
        },
        "delivery": "soft",
        "verse": "Mark 2:5"
@@ -1050,15 +1176,16 @@
        "by": "narrator",
        "actors": [
         "peter",
-        "paralytic"
+        "crowd"
        ],
        "emotion": {
         "peter": "worried",
-        "paralytic": "surprise"
+        "crowd": "surprise"
        },
        "intensity": 2,
        "action": {
-        "peter": "raise"
+        "peter": "shake@awkward",
+        "crowd": "point@anybody"
        },
        "verse": "Mark 2:5"
       },
@@ -1075,10 +1202,10 @@
        },
        "intensity": 2,
        "action": {
-        "scribe": "walk:500",
-        "jesus": "look"
+        "scribe": "walk:560@corner"
        },
-       "verse": "Mark 2:6-7"
+       "verse": "Mark 2:6-7",
+       "graphic": "think:scribe/slate~maths"
       },
       {
        "say": "Who can forgive sins, except God alone?",
@@ -1094,29 +1221,93 @@
        },
        "intensity": 2,
        "action": {
-        "scribe": "point"
+        "scribe": "point:jesus"
        },
        "verse": "Mark 2:7"
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "peter",
+       "x": 760.0
       },
+      {
+       "who": "thomas",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "Exactly! If I hurt you, only you can forgive me. Nobody else gets to. Unless every wrong ever done was done to him.",
        "by": "narrator",
        "actors": [
-        "scribe",
-        "jesus",
-        "peter"
+        "peter",
+        "thomas"
        ],
        "emotion": {
-        "scribe": "contempt",
-        "jesus": "calm",
-        "peter": "worried"
+        "peter": "angry",
+        "thomas": "love"
        },
        "intensity": 2,
        "action": {
-        "jesus": "kneel"
+        "peter": "punch:thomas@hurt",
+        "thomas": "hug:peter@forgive"
        },
        "verse": "Mark 2:7"
+      }
+     ]
+    },
+    {
+     "place": "capernaum",
+     "sky": "dusk",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 1060.0,
+       "flip": true
       },
+      {
+       "who": "paralytic",
+       "x": 820.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "peter",
+       "x": 1380.0,
+       "flip": true
+      },
+      {
+       "who": "scribe",
+       "x": 400.0
+      },
+      {
+       "who": "crowd",
+       "x": 1720.0,
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "pallet",
+       "x": 720.0
+      }
+     ],
+     "lines": [
       {
        "say": "Which is easier? To say, you're forgiven, or to say, get up and walk? So that you may know. Get up.",
        "by": "jesus",
@@ -1127,11 +1318,11 @@
        ],
        "emotion": {
         "jesus": "love",
-        "paralytic": "surprise"
+        "paralytic": "hope"
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach"
+        "jesus": "reach:paralytic@up"
        },
        "verse": "Mark 2:9-11"
       },
@@ -1140,16 +1331,19 @@
        "by": "narrator",
        "actors": [
         "paralytic",
-        "jesus"
+        "jesus",
+        "crowd"
        ],
        "emotion": {
-        "paralytic": "joy",
-        "jesus": "love"
+        "paralytic": "surprise",
+        "jesus": "love",
+        "crowd": "shocked"
        },
        "intensity": 3,
        "action": {
-        "paralytic": "stand",
-        "jesus": "stand"
+        "paralytic": "stand@gets",
+        "jesus": "raise",
+        "crowd": "raise"
        },
        "verse": "Mark 2:12"
       },
@@ -1159,17 +1353,20 @@
        "actors": [
         "paralytic",
         "peter",
-        "scribe"
+        "scribe",
+        "crowd"
        ],
        "emotion": {
         "paralytic": "joy",
         "peter": "joy",
-        "scribe": "shocked"
+        "scribe": "shocked",
+        "crowd": "joy"
        },
        "intensity": 3,
        "action": {
-        "paralytic": "shoulder:pallet",
-        "peter": "raise"
+        "paralytic": "shoulder:pallet@carrying",
+        "peter": "raise",
+        "crowd": "wave"
        },
        "verse": "Mark 2:12"
       }
@@ -1207,6 +1404,13 @@
        "s": 4.0
       },
       {
+       "art": "water",
+       "x": 960.0,
+       "id": "waves",
+       "y": 1080.0,
+       "s": 3.0
+      },
+      {
        "art": "cushion",
        "x": 620.0,
        "y": 860.0,
@@ -1228,7 +1432,7 @@
        "intensity": 3,
        "action": {
         "peter": "work",
-        "john": "work"
+        "john": "cower@terrifies"
        },
        "verse": "Mark 4:37"
       },
@@ -1261,7 +1465,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "reach"
+        "peter": "reach:jesus"
        },
        "delivery": "shout",
        "verse": "Mark 4:38"
@@ -1279,10 +1483,11 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "stand",
-        "john": "cower"
+        "jesus": "stand@up",
+        "john": "raise@weather"
        },
-       "verse": "Mark 4:39"
+       "verse": "Mark 4:39",
+       "graphic": "think:john/wolf~dog"
       },
       {
        "say": "Quiet! Be still!",
@@ -1328,6 +1533,13 @@
        "x": 960.0,
        "y": 870.0,
        "s": 4.0
+      },
+      {
+       "art": "water",
+       "x": 960.0,
+       "id": "waves",
+       "y": 1080.0,
+       "s": 3.0
       }
      ],
      "lines": [
@@ -1346,8 +1558,8 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "kneel",
-        "john": "bow"
+        "peter": "kneel@frightened",
+        "john": "bow:jesus@storm"
        },
        "verse": "Mark 4:41"
       },
@@ -1365,7 +1577,7 @@
        },
        "intensity": 2,
        "action": {
-        "john": "reach"
+        "john": "reach:peter"
        },
        "delivery": "soft",
        "verse": "Mark 4:41"
@@ -1383,9 +1595,10 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "hug"
+        "peter": "hug:john"
        },
-       "verse": "Psalm 107:28-29"
+       "verse": "Psalm 107:28-29",
+       "graphic": "carve:HE MADE THE STORM/BE STILL~cried"
       },
       {
        "say": "In the song, the one who does that isn't a prophet, or an angel. It's the Lord.",
@@ -1400,9 +1613,10 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "kneel"
+        "peter": "kneel:jesus@lord"
        },
-       "verse": "Psalm 107:29"
+       "verse": "Psalm 107:29",
+       "graphic": "list:@isaiah=not a prophet~prophet/lightfigure=not an angel~angel/@jesus=the Lord~lord"
       },
       {
        "say": "And he's sitting in their boat, and his hair is wet.",
@@ -1417,8 +1631,8 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "sit",
-        "john": "reach"
+        "jesus": "sit@sitting",
+        "john": "reach:jesus@hair"
        },
        "verse": "Mark 4:41"
       }
@@ -1431,28 +1645,32 @@
      "cast": [
       {
        "who": "jesus",
-       "x": 340.0,
-       "y": 850.0
+       "x": 300.0
       },
       {
        "who": "peter",
-       "x": 1080.0,
-       "y": 800.0,
+       "x": 1200.0,
        "flip": true
       },
       {
        "who": "john",
-       "x": 1380.0,
-       "y": 800.0,
+       "x": 1500.0,
        "flip": true
       }
      ],
      "props": [
       {
        "art": "hull",
-       "x": 1180.0,
-       "y": 870.0,
-       "s": 4.0
+       "x": 1360.0,
+       "y": 872.0,
+       "s": 2.7
+      },
+      {
+       "art": "water",
+       "x": 960.0,
+       "id": "waves",
+       "y": 1075.0,
+       "s": 3.0
       }
      ],
      "lines": [
@@ -1469,8 +1687,8 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "work",
-        "john": "work"
+        "peter": "work@rowing",
+        "john": "work@wind"
        },
        "verse": "Mark 6:48"
       },
@@ -1489,7 +1707,8 @@
        },
        "intensity": 3,
        "action": {
-        "john": "point"
+        "john": "point:jesus@walking",
+        "peter": "cower@water"
        },
        "enter": [
         "jesus:walk"
@@ -1509,8 +1728,8 @@
        },
        "intensity": 3,
        "action": {
-        "john": "cower",
-        "peter": "scream"
+        "john": "scream@scream",
+        "peter": "scream@ghost"
        },
        "verse": "Mark 6:49-50"
       },
@@ -1546,9 +1765,10 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "walk:600"
+        "jesus": "walk:440"
        },
-       "verse": "Job 9:8"
+       "verse": "Job 9:8",
+       "graphic": "carve:HE TREADS ON/THE WAVES~treads"
       },
       {
        "say": "So Peter, being Peter, climbs over the side. And for a few steps, the water holds.",
@@ -1563,7 +1783,7 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "walk:840"
+        "peter": "walk:700@climbs"
        },
        "verse": "Matthew 14:28-29"
       },
@@ -1581,7 +1801,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "fall"
+        "peter": "sink"
        },
        "delivery": "shout",
        "verse": "Matthew 14:30"
@@ -1599,7 +1819,8 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "hug"
+        "jesus": "reach:peter@catches",
+        "peter": "rise@hand"
        },
        "verse": "Matthew 14:31"
       },
@@ -1618,8 +1839,8 @@
        },
        "intensity": 2,
        "action": {
-        "john": "kneel",
-        "peter": "bow"
+        "john": "kneel:jesus@worship",
+        "peter": "bow:jesus@man"
        },
        "verse": "Matthew 14:33"
       }
@@ -1632,21 +1853,28 @@
    "ref": "Daniel 7, Mark 14",
    "scenes": [
     {
-     "place": "throneroom",
+     "place": "room",
      "sky": "night",
-     "fx": [
-      "rays"
-     ],
+     "fx": [],
      "cast": [
       {
        "who": "daniel",
-       "x": 560.0
+       "x": 1240.0,
+       "y": 795.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
       }
      ],
      "props": [
       {
-       "art": "lightfigure",
-       "x": 1330.0
+       "art": "bed",
+       "x": 1080.0,
+       "y": 850.0,
+       "s": 1.7
       }
      ],
      "lines": [
@@ -1657,14 +1885,49 @@
         "daniel"
        ],
        "emotion": {
-        "daniel": "curious"
+        "daniel": "calm"
        },
        "intensity": 2,
-       "enter": [
-        "daniel:walk"
-       ],
-       "verse": "Daniel 7:1"
+       "action": {
+        "daniel": "sleep"
+       },
+       "verse": "Daniel 7:1",
+       "graphic": "count:500 years before~five"
+      }
+     ]
+    },
+    {
+     "place": "throneroom",
+     "sky": "night",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "daniel",
+       "x": 520.0
       },
+      {
+       "who": "crowd",
+       "x": 1560.0,
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "lightfigure",
+       "x": 1320.0,
+       "id": "son"
+      },
+      {
+       "art": "crown_gold",
+       "x": 1320.0,
+       "id": "crown",
+       "y": 470.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
       {
        "say": "He sees a throne made of fire, with God himself on it.",
        "by": "narrator",
@@ -1676,8 +1939,11 @@
        },
        "intensity": 2,
        "action": {
-        "daniel": "point"
+        "daniel": "point@throne"
        },
+       "enter": [
+        "daniel:walk"
+       ],
        "verse": "Daniel 7:9",
        "offscreen": [
         "throne",
@@ -1695,10 +1961,10 @@
        },
        "intensity": 2,
        "action": {
-        "daniel": "cower"
+        "daniel": "cower@riding"
        },
        "enter": [
-        "lightfigure:fade"
+        "son:fly@clouds"
        ],
        "verse": "Daniel 7:13"
       },
@@ -1709,7 +1975,7 @@
         "daniel"
        ],
        "emotion": {
-        "daniel": "surprise"
+        "daniel": "awe"
        },
        "intensity": 2,
        "action": {
@@ -1721,20 +1987,55 @@
        "say": "He's given a kingdom that never ends, and all the nations serve him. A man, on a cloud, beside the throne of God.",
        "by": "narrator",
        "actors": [
-        "daniel"
+        "daniel",
+        "crowd"
        ],
        "emotion": {
-        "daniel": "awe"
+        "daniel": "awe",
+        "crowd": "awe"
        },
        "intensity": 2,
        "action": {
-        "daniel": "kneel"
+        "daniel": "kneel@serve",
+        "crowd": "bow@serve"
        },
+       "enter": [
+        "crown:pop@kingdom",
+        "crowd:walk@nations"
+       ],
        "verse": "Daniel 7:14",
        "offscreen": [
         "throne"
        ]
-      },
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "daniel",
+       "x": 1240.0,
+       "y": 795.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "bed",
+       "x": 1080.0,
+       "y": 850.0,
+       "s": 1.7
+      }
+     ],
+     "lines": [
       {
        "say": "In the Bible there's only one person who rides on the clouds. So who is this? Daniel wakes up pale, and he doesn't know.",
        "by": "narrator",
@@ -1746,9 +2047,10 @@
        },
        "intensity": 2,
        "action": {
-        "daniel": "walk:800"
+        "daniel": "stand@wakes+walk:760@pale+shake@know"
        },
-       "verse": "Psalm 104:3"
+       "verse": "Psalm 104:3",
+       "graphic": "think:daniel/lightfigure~who"
       }
      ]
     },
@@ -1763,26 +2065,21 @@
       },
       {
        "who": "caiaphas",
-       "x": 1240.0,
+       "x": 1180.0,
        "flip": true
       },
       {
        "who": "scribe",
-       "x": 400.0
+       "x": 420.0
       },
       {
        "who": "crowd",
-       "x": 1700.0,
+       "x": 1640.0,
        "art": "crowd_council",
-       "n": 4
+       "n": 6
       }
      ],
-     "props": [
-      {
-       "art": "torch",
-       "x": 1560.0
-      }
-     ],
+     "props": [],
      "lines": [
       {
        "say": "Now it's the middle of the night, and Jesus is on trial. The witnesses can't even agree with each other.",
@@ -1790,16 +2087,19 @@
        "actors": [
         "jesus",
         "caiaphas",
-        "scribe"
+        "scribe",
+        "crowd"
        ],
        "emotion": {
         "jesus": "serene",
         "caiaphas": "determined",
-        "scribe": "contempt"
+        "scribe": "contempt",
+        "crowd": "awe"
        },
        "intensity": 2,
        "action": {
-        "scribe": "point"
+        "scribe": "point:jesus@trial",
+        "crowd": "point@agree"
        },
        "enter": [
         "jesus:walk"
@@ -1819,7 +2119,7 @@
        },
        "intensity": 2,
        "action": {
-        "caiaphas": "walk:1080"
+        "caiaphas": "walk:jesus@gets"
        },
        "verse": "Mark 14:60-61"
       },
@@ -1837,7 +2137,7 @@
        },
        "intensity": 2,
        "action": {
-        "caiaphas": "point"
+        "caiaphas": "point:jesus"
        },
        "verse": "Mark 14:61"
       },
@@ -1846,15 +2146,18 @@
        "by": "narrator",
        "actors": [
         "jesus",
-        "scribe"
+        "scribe",
+        "caiaphas"
        ],
        "emotion": {
         "jesus": "calm",
-        "scribe": "contempt"
+        "scribe": "cunning",
+        "caiaphas": "determined"
        },
        "intensity": 2,
        "action": {
-        "scribe": "walk:260"
+        "scribe": "walk:260@silent",
+        "jesus": "look:caiaphas@no"
        },
        "verse": "Mark 14:62"
       },
@@ -1872,9 +2175,10 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "raise"
+        "jesus": "raise@son"
        },
-       "verse": "Mark 14:62"
+       "verse": "Mark 14:62",
+       "graphic": "think:jesus/lightfigure~man"
       },
       {
        "say": "The name from the bush, and the man from Daniel's dream, in one breath. He's saying, that throne is mine.",
@@ -1889,11 +2193,11 @@
        },
        "intensity": 3,
        "action": {
-        "caiaphas": "cower"
+        "caiaphas": "cower@throne"
        },
        "verse": "Mark 14:62",
+       "graphic": "list:burningbush=the name~name/lightfigure=the man~man/throne=the throne~throne",
        "offscreen": [
-        "throne",
         "daniel"
        ]
       },
@@ -1903,20 +2207,23 @@
        "actors": [
         "caiaphas",
         "crowd",
-        "scribe"
+        "scribe",
+        "jesus"
        ],
        "emotion": {
         "caiaphas": "rage",
         "crowd": "angry",
-        "scribe": "contempt"
+        "scribe": "cunning",
+        "jesus": "serene"
        },
        "intensity": 3,
        "action": {
-        "caiaphas": "scream",
-        "crowd": "point",
-        "scribe": "strike:jesus"
+        "caiaphas": "scream@tears+point:jesus@condemn",
+        "crowd": "point@condemn",
+        "scribe": "strike:jesus@said"
        },
-       "verse": "Mark 14:63-64"
+       "verse": "Mark 14:63-64",
+       "graphic": "stamp:GUILTY~said"
       }
      ]
     }
@@ -1933,24 +2240,24 @@
      "cast": [
       {
        "who": "jesus",
-       "x": 700.0
+       "x": 620.0
       },
       {
        "who": "peter",
-       "x": 1260.0,
+       "x": 1240.0,
        "acts": [
         {
-         "do": "sit",
+         "do": "lie",
          "at": 0
         }
        ]
       },
       {
        "who": "john",
-       "x": 1480.0,
+       "x": 1560.0,
        "acts": [
         {
-         "do": "sit",
+         "do": "lie",
          "at": 0
         }
        ]
@@ -1973,8 +2280,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "sleep",
-        "john": "sleep"
+        "jesus": "look:peter@same+kneel@praying"
        },
        "enter": [
         "jesus:walk"
@@ -1992,7 +2298,7 @@
        },
        "intensity": 3,
        "action": {
-        "jesus": "kneel"
+        "jesus": "raise"
        },
        "verse": "Mark 14:36"
       },
@@ -2009,7 +2315,8 @@
        "action": {
         "jesus": "pray"
        },
-       "verse": "John 14:28"
+       "verse": "John 14:28",
+       "graphic": "think:jesus/@jesus~himself"
       },
       {
        "say": "Father, give me the glory I had with you, before the world was made.",
@@ -2022,25 +2329,64 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "raise"
+        "jesus": "stand+reach@glory"
        },
        "verse": "John 17:5"
+      }
+     ]
+    },
+    {
+     "place": "cosmos",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 1180.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lightfigure",
+       "x": 700.0,
+       "id": "father",
+       "y": 850.0,
+       "s": 1.3
       },
+      {
+       "art": "dovelight",
+       "x": 940.0,
+       "id": "spirit",
+       "y": 520.0,
+       "s": 1.5
+      },
+      {
+       "art": "earth",
+       "x": 940.0,
+       "id": "world",
+       "y": 850.0,
+       "s": 0.22
+      }
+     ],
+     "lines": [
       {
        "say": "Listen to that. Before there was a world, there was a Father, and a Son, and love going between them.",
        "by": "narrator",
        "actors": [
-        "jesus",
-        "peter"
+        "jesus"
        ],
        "emotion": {
-        "jesus": "love",
-        "peter": "weary"
+        "jesus": "love"
        },
        "intensity": 2,
        "action": {
-        "jesus": "walk:1080"
+        "jesus": "walk:1120+reach@love"
        },
+       "enter": [
+        "world:pop@world",
+        "spirit:fade@love"
+       ],
        "verse": "John 17:24"
       }
      ]
@@ -2052,18 +2398,18 @@
      "cast": [
       {
        "who": "moses",
-       "x": 700.0
+       "x": 640.0
       },
       {
        "who": "crowd",
-       "x": 1500.0,
-       "n": 5
+       "x": 1280.0,
+       "n": 10
       }
      ],
      "props": [
       {
-       "art": "scroll",
-       "x": 940.0
+       "art": "tablets",
+       "x": 640.0
       }
      ],
      "lines": [
@@ -2080,8 +2426,8 @@
        },
        "intensity": 2,
        "action": {
-        "moses": "hold:scroll",
-        "crowd": "listen"
+        "moses": "hold:tablets@moses",
+        "crowd": "kneel@prayer"
        },
        "verse": "Deuteronomy 6:4"
       },
@@ -2101,7 +2447,8 @@
        "action": {
         "moses": "raise"
        },
-       "verse": "Deuteronomy 6:4"
+       "verse": "Deuteronomy 6:4",
+       "graphic": "carve:THE LORD IS ONE~one"
       },
       {
        "say": "One. Christians never gave that up. They pray to one God, not to three.",
@@ -2116,25 +2463,42 @@
        },
        "intensity": 2,
        "action": {
-        "crowd": "bow"
+        "crowd": "pray",
+        "moses": "bless"
        },
        "verse": "1 Corinthians 8:6"
-      },
+      }
+     ]
+    },
+    {
+     "place": "studyroom",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "john",
+       "x": 760.0
+      }
+     ],
+     "props": [
+      {
+       "art": "scroll",
+       "x": 760.0
+      }
+     ],
+     "lines": [
       {
        "say": "But watch what Paul does with it. He opens that prayer up, and he finds room inside for two names.",
        "by": "narrator",
        "actors": [
-        "moses",
-        "crowd"
+        "john"
        ],
        "emotion": {
-        "moses": "curious",
-        "crowd": "awe"
+        "john": "curious"
        },
        "intensity": 2,
        "action": {
-        "moses": "walk:1060",
-        "crowd": "pray"
+        "john": "hold:scroll@prayer"
        },
        "verse": "1 Corinthians 8:6"
       },
@@ -2142,16 +2506,17 @@
        "say": "One God, the Father, from whom are all things. And one Lord, Jesus Christ, through whom are all things.",
        "by": "narrator",
        "actors": [
-        "moses"
+        "john"
        ],
        "emotion": {
-        "moses": "awe"
+        "john": "awe"
        },
        "intensity": 2,
        "action": {
-        "moses": "kneel"
+        "john": "raise"
        },
        "verse": "1 Corinthians 8:6",
+       "graphic": "list:lightfigure=one God~god/@jesus=one Lord~lord",
        "offscreen": [
         "jesus"
        ]
@@ -2160,18 +2525,17 @@
        "say": "Not a second god standing next to the first. One God, who was never lonely. Father, Son, and Spirit.",
        "by": "narrator",
        "actors": [
-        "crowd",
-        "moses"
+        "john"
        ],
        "emotion": {
-        "crowd": "joy",
-        "moses": "joy"
+        "john": "joy"
        },
        "intensity": 3,
        "action": {
-        "crowd": "raise"
+        "john": "bow@lonely"
        },
-       "verse": "Matthew 28:19"
+       "verse": "Matthew 28:19",
+       "graphic": "list:lightfigure=Father~father/@jesus=Son~son/dovelight=Spirit~spirit"
       }
      ]
     }
@@ -2188,31 +2552,43 @@
      "cast": [
       {
        "who": "jesus",
-       "x": 900.0
+       "x": 820.0
       },
       {
        "who": "peter",
-       "x": 1220.0,
-       "flip": true
+       "x": 1140.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
       },
       {
        "who": "john",
-       "x": 500.0
+       "x": 460.0
       },
       {
        "who": "thomas",
-       "x": 1520.0,
-       "flip": true
+       "x": 1460.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
       }
      ],
      "props": [
       {
        "art": "bowl",
-       "x": 980.0
+       "x": 1010.0
       },
       {
        "art": "linen",
-       "x": 760.0
+       "x": 820.0
       }
      ],
      "lines": [
@@ -2227,11 +2603,12 @@
        "emotion": {
         "jesus": "love",
         "peter": "surprise",
-        "john": "weary"
+        "john": "joy"
        },
        "intensity": 2,
        "action": {
-        "jesus": "hold:linen"
+        "jesus": "hold:linen@supper",
+        "john": "walk:540"
        },
        "verse": "John 13:3-5"
       },
@@ -2248,7 +2625,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "kneel"
+        "jesus": "walk:930@gets+kneel:peter@washes"
        },
        "verse": "John 13:3-5"
       },
@@ -2284,7 +2661,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach"
+        "jesus": "reach:peter"
        },
        "delivery": "soft",
        "verse": "John 13:7"
@@ -2294,18 +2671,21 @@
        "by": "narrator",
        "actors": [
         "john",
-        "thomas"
+        "thomas",
+        "jesus"
        ],
        "emotion": {
         "john": "curious",
-        "thomas": "worried"
+        "thomas": "worried",
+        "jesus": "serene"
        },
        "intensity": 2,
        "action": {
-        "john": "walk:660",
-        "thomas": "walk:1400"
+        "john": "kneel:jesus@knees",
+        "thomas": "shake@power"
        },
-       "verse": "John 13:12-15"
+       "verse": "John 13:12-15",
+       "graphic": "think:john/crown_gold~power"
       },
       {
        "say": "And Jesus says, anyone who has seen me has seen the Father. This isn't God in disguise. This is what God is like.",
@@ -2322,7 +2702,8 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "hug:jesus"
+        "peter": "hug:jesus@father",
+        "jesus": "bless"
        },
        "verse": "John 14:9"
       }
@@ -2336,25 +2717,34 @@
      ],
      "cast": [
       {
+       "who": "jesus",
+       "x": 960.0
+      },
+      {
        "who": "centurion",
-       "x": 620.0
+       "x": 1340.0,
+       "flip": true
       },
       {
        "who": "magdalene",
-       "x": 360.0
+       "x": 560.0
       },
       {
        "who": "john",
-       "x": 1660.0,
-       "flip": true
+       "x": 320.0
       }
      ],
      "props": [
       {
-       "art": "cross",
-       "x": 1120.0,
+       "art": "crossking",
+       "x": 960.0,
+       "id": "cross",
        "y": 850.0,
-       "s": 2.4
+       "s": 1.7
+      },
+      {
+       "art": "nails",
+       "x": 720.0
       }
      ],
      "lines": [
@@ -2362,18 +2752,22 @@
        "say": "And then they take him outside the city, and they nail the hands that stopped the storm to a piece of wood.",
        "by": "narrator",
        "actors": [
+        "jesus",
         "magdalene",
         "centurion",
         "john"
        ],
        "emotion": {
+        "jesus": "grief",
         "magdalene": "grief",
         "centurion": "calm",
         "john": "despair"
        },
        "intensity": 3,
        "action": {
-        "magdalene": "kneel"
+        "jesus": "ride:cross",
+        "magdalene": "kneel:jesus@hands",
+        "john": "weep@wood"
        },
        "verse": "Mark 15:25"
       },
@@ -2382,15 +2776,18 @@
        "by": "narrator",
        "actors": [
         "john",
-        "magdalene"
+        "magdalene",
+        "jesus"
        ],
        "emotion": {
         "john": "grief",
-        "magdalene": "grief"
+        "magdalene": "grief",
+        "jesus": "grief"
        },
        "intensity": 3,
        "action": {
-        "john": "walk:1480"
+        "john": "walk:magdalene@midday",
+        "magdalene": "weep@dark"
        },
        "verse": "Mark 15:33"
       },
@@ -2399,16 +2796,15 @@
        "by": "narrator",
        "actors": [
         "centurion",
-        "magdalene"
+        "jesus"
        ],
        "emotion": {
         "centurion": "worried",
-        "magdalene": "grief"
+        "jesus": "grief"
        },
        "intensity": 2,
        "action": {
-        "centurion": "walk:860",
-        "magdalene": "reach"
+        "centurion": "walk:1230@standing+look:jesus@seen"
        },
        "verse": "Mark 15:39"
       },
@@ -2423,7 +2819,7 @@
        },
        "intensity": 2,
        "action": {
-        "centurion": "kneel"
+        "centurion": "kneel:jesus"
        },
        "verse": "Mark 15:39"
       },
@@ -2432,15 +2828,18 @@
        "by": "narrator",
        "actors": [
         "centurion",
-        "john"
+        "john",
+        "magdalene"
        ],
        "emotion": {
         "centurion": "awe",
-        "john": "surprise"
+        "john": "surprise",
+        "magdalene": "grief"
        },
        "intensity": 2,
        "action": {
-        "john": "look"
+        "john": "hug:magdalene@human",
+        "centurion": "bow:jesus@say"
        },
        "verse": "Mark 15:39"
       },
@@ -2449,17 +2848,17 @@
        "by": "narrator",
        "actors": [
         "john",
-        "magdalene",
-        "centurion"
+        "centurion",
+        "magdalene"
        ],
        "emotion": {
         "john": "awe",
-        "magdalene": "grief",
-        "centurion": "awe"
+        "centurion": "awe",
+        "magdalene": "grief"
        },
        "intensity": 2,
        "action": {
-        "john": "hug:magdalene"
+        "john": "point:centurion@enemy"
        },
        "verse": "Mark 15:39"
       }
@@ -2480,22 +2879,24 @@
      "cast": [
       {
        "who": "magdalene",
-       "x": 700.0
+       "x": 560.0
       },
       {
        "who": "jesus",
-       "x": 1300.0,
+       "x": 1240.0,
        "flip": true
       }
      ],
      "props": [
       {
        "art": "linen",
-       "x": 1000.0
+       "x": 860.0
       },
       {
        "art": "stone",
-       "x": 1560.0
+       "x": 1500.0,
+       "y": 850.0,
+       "s": 1.3
       }
      ],
      "lines": [
@@ -2510,7 +2911,7 @@
        },
        "intensity": 3,
        "action": {
-        "magdalene": "weep"
+        "magdalene": "weep@dead"
        },
        "enter": [
         "magdalene:walk"
@@ -2528,7 +2929,7 @@
        },
        "intensity": 3,
        "action": {
-        "magdalene": "hold:linen"
+        "magdalene": "hold:linen@cloths"
        },
        "verse": "John 20:6-7"
       },
@@ -2546,7 +2947,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach"
+        "jesus": "reach:magdalene"
        },
        "delivery": "soft",
        "enter": [
@@ -2567,7 +2968,7 @@
        },
        "intensity": 3,
        "action": {
-        "magdalene": "run:1060"
+        "magdalene": "drop:linen+run:jesus@knows"
        },
        "verse": "John 20:16"
       },
@@ -2584,12 +2985,11 @@
        },
        "intensity": 3,
        "action": {
-        "jesus": "bless"
+        "jesus": "bless",
+        "magdalene": "kneel:jesus@alive"
        },
-       "exit": [
-        "magdalene:run"
-       ],
-       "verse": "John 20:17-18"
+       "verse": "John 20:17-18",
+       "graphic": "stamp:SIGNED, GOD~signed"
       }
      ]
     },
@@ -2608,12 +3008,12 @@
       },
       {
        "who": "john",
-       "x": 1560.0,
+       "x": 1480.0,
        "flip": true
       },
       {
        "who": "jesus",
-       "x": 1180.0,
+       "x": 1160.0,
        "flip": true
       }
      ],
@@ -2632,7 +3032,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "hug"
+        "peter": "hug:thomas@tell"
        },
        "verse": "John 20:25"
       },
@@ -2652,25 +3052,29 @@
        "action": {
         "thomas": "shake"
        },
-       "verse": "John 20:25"
+       "verse": "John 20:25",
+       "graphic": "think:thomas/nails~nails"
       },
       {
        "say": "Eight days go by. The doors are locked.",
        "by": "narrator",
        "actors": [
         "thomas",
-        "john"
+        "john",
+        "peter"
        ],
        "emotion": {
         "thomas": "worried",
-        "john": "awe"
+        "john": "worried",
+        "peter": "joy"
        },
        "intensity": 2,
        "action": {
-        "thomas": "walk:760",
-        "john": "walk:1700"
+        "thomas": "walk:660@days",
+        "john": "walk:1600@doors"
        },
-       "verse": "John 20:26"
+       "verse": "John 20:26",
+       "graphic": "count:8 days~eight"
       },
       {
        "say": "Peace be with you. Thomas, put your finger here. Look at my hands.",
@@ -2686,7 +3090,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "raise"
+        "jesus": "raise+reach:thomas@hands"
        },
        "enter": [
         "jesus:appear"
@@ -2708,8 +3112,8 @@
        },
        "intensity": 3,
        "action": {
-        "thomas": "walk:960",
-        "peter": "raise"
+        "thomas": "walk:jesus",
+        "peter": "raise@thomas"
        },
        "verse": "John 20:27"
       },
@@ -2727,7 +3131,7 @@
        },
        "intensity": 2,
        "action": {
-        "thomas": "kneel"
+        "thomas": "kneel:jesus"
        },
        "verse": "John 20:28"
       },
@@ -2744,61 +3148,129 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "bless"
+        "jesus": "bless:thomas"
        },
        "verse": "John 20:29"
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "peter",
+       "x": 760.0
       },
+      {
+       "who": "centurion",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "When a soldier kneels to Peter, Peter pulls him up, and says, I'm only a man.",
        "by": "narrator",
        "actors": [
         "peter",
-        "john"
+        "centurion"
        ],
        "emotion": {
-        "peter": "worried",
-        "john": "awe"
+        "peter": "shocked",
+        "centurion": "awe"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "peter": "walk:600",
-        "john": "kneel"
+        "centurion": "kneel:peter@kneels",
+        "peter": "reach:centurion@pulls+shake@only"
        },
        "verse": "Acts 10:25-26"
-      },
+      }
+     ]
+    },
+    {
+     "place": "cosmos",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "john",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "lightfigure",
+       "x": 1140.0,
+       "id": "angel",
+       "y": 850.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
       {
        "say": "In Revelation, even an angel won't have it. Don't do that, he says. Worship God.",
        "by": "narrator",
        "actors": [
-        "john",
-        "peter"
+        "john"
        ],
        "emotion": {
-        "john": "surprise",
-        "peter": "worried"
+        "john": "awe"
        },
        "intensity": 2,
        "action": {
-        "john": "shake",
-        "peter": "stand"
+        "john": "kneel@angel"
        },
-       "verse": "Revelation 22:8-9"
+       "verse": "Revelation 22:8-9",
+       "graphic": "stamp:DON'T DO THAT~dont"
+      }
+     ]
+    },
+    {
+     "place": "lakehouse",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "jesus",
+       "x": 1040.0,
+       "flip": true
       },
+      {
+       "who": "thomas",
+       "x": 700.0
+      },
+      {
+       "who": "john",
+       "x": 380.0
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "Every good Jew knew that you worship God, and nobody else. Jesus knew it better than anyone.",
        "by": "narrator",
        "actors": [
         "jesus",
-        "thomas"
+        "thomas",
+        "john"
        ],
        "emotion": {
         "jesus": "serene",
-        "thomas": "awe"
+        "thomas": "love",
+        "john": "love"
        },
        "intensity": 2,
        "action": {
-        "jesus": "walk:1080"
+        "thomas": "kneel:jesus@worship",
+        "john": "bow:jesus@nobody"
        },
+       "enter": [
+        "jesus:walk"
+       ],
        "verse": "Matthew 4:10"
       },
       {
@@ -2812,11 +3284,11 @@
        "emotion": {
         "jesus": "love",
         "thomas": "love",
-        "john": "surprise"
+        "john": "love"
        },
        "intensity": 2,
        "action": {
-        "jesus": "hug:thomas"
+        "jesus": "hug:thomas@blessed"
        },
        "verse": "John 20:29"
       }
@@ -2824,28 +3296,29 @@
     },
     {
      "place": "city",
-     "sky": "day",
+     "sky": "dusk",
      "fx": [],
      "cast": [
       {
        "who": "stephen",
-       "x": 820.0
+       "x": 760.0
       },
       {
        "who": "scribe",
-       "x": 1200.0,
+       "x": 1140.0,
        "flip": true
       },
       {
        "who": "crowd",
-       "x": 1660.0,
-       "n": 5
+       "x": 1600.0,
+       "art": "crowd_council",
+       "n": 8
       }
      ],
      "props": [
       {
        "art": "stonepile",
-       "x": 1360.0
+       "x": 1300.0
       }
      ],
      "lines": [
@@ -2864,7 +3337,9 @@
        },
        "intensity": 3,
        "action": {
-        "crowd": "point"
+        "crowd": "point@drag",
+        "scribe": "point:stephen@city",
+        "stephen": "look@looking"
        },
        "enter": [
         "stephen:walk"
@@ -2884,7 +3359,8 @@
        "action": {
         "stephen": "raise"
        },
-       "verse": "Acts 7:56"
+       "verse": "Acts 7:56",
+       "graphic": "think:stephen/lightfigure~son"
       },
       {
        "say": "It's Daniel's dream, in daylight. They cover their ears, and they reach for the stones.",
@@ -2901,8 +3377,8 @@
        },
        "intensity": 3,
        "action": {
-        "scribe": "hold:stonepile",
-        "crowd": "scream"
+        "scribe": "hold:stonepile@stones",
+        "crowd": "scream@cover"
        },
        "verse": "Acts 7:57-58",
        "offscreen": [
@@ -2933,11 +3409,12 @@
        ],
        "emotion": {
         "stephen": "serene",
-        "scribe": "rage"
+        "scribe": "surprise"
        },
        "intensity": 2,
        "action": {
-        "stephen": "pray"
+        "stephen": "pray",
+        "scribe": "walk:960"
        },
        "verse": "Psalm 31:5",
        "offscreen": [
@@ -2949,16 +3426,19 @@
        "by": "narrator",
        "actors": [
         "scribe",
-        "crowd"
+        "crowd",
+        "stephen"
        ],
        "emotion": {
         "scribe": "shame",
-        "crowd": "angry"
+        "crowd": "angry",
+        "stephen": "serene"
        },
        "intensity": 2,
        "action": {
         "scribe": "drop:stonepile",
-        "crowd": "cower"
+        "stephen": "fall@dies",
+        "crowd": "cower@mouth"
        },
        "verse": "Acts 7:60"
       }
@@ -2977,18 +3457,18 @@
      "cast": [
       {
        "who": "isaiah",
-       "x": 1260.0,
+       "x": 1240.0,
        "flip": true
       },
       {
        "who": "john",
-       "x": 620.0
+       "x": 640.0
       }
      ],
      "props": [
       {
        "art": "scroll",
-       "x": 860.0
+       "x": 640.0
       }
      ],
      "lines": [
@@ -2996,17 +3476,16 @@
        "say": "Maybe you've heard that all this was invented later. That he was just a good teacher, and the church made him God by committee.",
        "by": "narrator",
        "actors": [
-        "john",
-        "isaiah"
+        "john"
        ],
        "emotion": {
-        "john": "curious",
-        "isaiah": "awe"
+        "john": "curious"
        },
        "intensity": 2,
        "action": {
         "john": "hold:scroll"
-       }
+       },
+       "graphic": "list:@jesus=a good teacher~teacher/ballotbox=a committee~committee"
       },
       {
        "say": "So look at the dates. Paul writes to the Philippians about thirty years after the cross. And he quotes a song they already know.",
@@ -3019,10 +3498,10 @@
        },
        "intensity": 2,
        "action": {
-        "john": "walk:880"
+        "john": "walk:860@dates"
        },
        "verse": "Philippians 2:6-11",
-       "graphic": "year:60"
+       "graphic": "count:30 years~thirty"
       },
       {
        "say": "At the name of Jesus every knee should bow, and every tongue confess that Jesus Christ is Lord.",
@@ -3031,13 +3510,14 @@
         "john"
        ],
        "emotion": {
-        "john": "determined"
+        "john": "awe"
        },
        "intensity": 2,
        "action": {
         "john": "raise"
        },
-       "verse": "Philippians 2:10-11"
+       "verse": "Philippians 2:10-11",
+       "graphic": "carve:EVERY KNEE/SHOULD BOW~knee"
       },
       {
        "say": "And where did they get that line? From Isaiah, where God says it about himself.",
@@ -3048,14 +3528,15 @@
        ],
        "emotion": {
         "isaiah": "awe",
-        "john": "determined"
+        "john": "awe"
        },
        "intensity": 2,
        "action": {
-        "isaiah": "raise"
+        "isaiah": "raise@god",
+        "john": "look:isaiah"
        },
        "enter": [
-        "isaiah:appear"
+        "isaiah:appear@isaiah"
        ],
        "verse": "Isaiah 45:23"
       },
@@ -3087,7 +3568,8 @@
        },
        "intensity": 2,
        "action": {
-        "john": "kneel"
+        "john": "kneel@singing",
+        "isaiah": "bow:john@jesus"
        },
        "verse": "Philippians 2:9-11",
        "offscreen": [
@@ -3103,31 +3585,31 @@
      "cast": [
       {
        "who": "lydia",
-       "x": 480.0
+       "x": 560.0
       },
       {
        "who": "felix",
-       "x": 760.0
+       "x": 860.0
       },
       {
        "who": "pliny",
-       "x": 1300.0,
+       "x": 1240.0,
        "flip": true
       },
       {
        "who": "crowd",
-       "x": 1760.0,
-       "n": 4
+       "x": 1640.0,
+       "n": 6
       }
      ],
      "props": [
       {
        "art": "bread",
-       "x": 620.0
+       "x": 860.0
       },
       {
        "art": "scroll",
-       "x": 1440.0
+       "x": 1240.0
       }
      ],
      "lines": [
@@ -3146,8 +3628,9 @@
        },
        "intensity": 2,
        "action": {
-        "crowd": "pray",
-        "felix": "kneel"
+        "crowd": "raise@singing",
+        "felix": "kneel@rooms",
+        "lydia": "pray@dawn"
        }
       },
       {
@@ -3165,7 +3648,8 @@
        },
        "intensity": 3,
        "action": {
-        "lydia": "hug:felix"
+        "lydia": "hug:felix@arrests",
+        "pliny": "point:lydia@know"
        },
        "enter": [
         "pliny:walk"
@@ -3186,7 +3670,7 @@
        },
        "intensity": 2,
        "action": {
-        "pliny": "point"
+        "pliny": "walk:1120"
        }
       },
       {
@@ -3203,7 +3687,7 @@
        },
        "intensity": 2,
        "action": {
-        "lydia": "walk:620"
+        "lydia": "raise"
        }
       },
       {
@@ -3219,8 +3703,8 @@
        },
        "intensity": 2,
        "action": {
-        "pliny": "hold:scroll",
-        "crowd": "raise"
+        "pliny": "hold:scroll@letter",
+        "crowd": "bow"
        },
        "offscreen": [
         "constantine"
@@ -3239,7 +3723,7 @@
        },
        "intensity": 2,
        "action": {
-        "pliny": "shake",
+        "pliny": "shake@madness",
         "felix": "kneel"
        }
       },
@@ -3259,13 +3743,14 @@
        },
        "intensity": 2,
        "action": {
-        "felix": "give:bread"
+        "felix": "give:bread:lydia",
+        "pliny": "look:lydia@sang"
        }
       }
      ]
     },
     {
-     "place": "city",
+     "place": "arena",
      "sky": "dusk",
      "fx": [],
      "cast": [
@@ -3275,19 +3760,17 @@
       },
       {
        "who": "centurion",
-       "x": 1240.0,
+       "x": 1120.0,
        "flip": true
-      },
-      {
-       "who": "crowd",
-       "x": 1700.0,
-       "n": 5
       }
      ],
      "props": [
       {
-       "art": "fire",
-       "x": 1020.0
+       "art": "bonfire",
+       "x": 1480.0,
+       "id": "pyre",
+       "y": 850.0,
+       "s": 1.3
       }
      ],
      "lines": [
@@ -3296,17 +3779,15 @@
        "by": "narrator",
        "actors": [
         "polycarp",
-        "centurion",
-        "crowd"
+        "centurion"
        ],
        "emotion": {
         "polycarp": "serene",
-        "centurion": "angry",
-        "crowd": "angry"
+        "centurion": "angry"
        },
        "intensity": 2,
        "action": {
-        "crowd": "point"
+        "centurion": "point:polycarp@arena"
        },
        "enter": [
         "polycarp:walk"
@@ -3330,7 +3811,7 @@
        },
        "intensity": 2,
        "action": {
-        "centurion": "reach"
+        "centurion": "reach:polycarp"
        }
       },
       {
@@ -3348,7 +3829,8 @@
        "intensity": 2,
        "action": {
         "polycarp": "pray"
-       }
+       },
+       "graphic": "count:86 years~eightysix"
       },
       {
        "say": "They light the fire. People don't do that for a good teacher.",
@@ -3363,9 +3845,12 @@
        },
        "intensity": 2,
        "action": {
-        "polycarp": "walk:900",
-        "centurion": "kneel"
-       }
+        "polycarp": "walk:940+raise@good",
+        "centurion": "kneel@people"
+       },
+       "enter": [
+        "pyre:pop@fire"
+       ]
       }
      ]
     }
@@ -3384,22 +3869,22 @@
      "cast": [
       {
        "who": "constantine",
-       "x": 1240.0,
-       "flip": true
+       "x": 960.0
       },
       {
        "who": "arius",
-       "x": 860.0
+       "x": 1300.0,
+       "flip": true
       },
       {
        "who": "athanasius",
-       "x": 480.0
+       "x": 420.0
       },
       {
        "who": "crowd",
-       "x": 1720.0,
+       "x": 1700.0,
        "art": "crowd_bishops",
-       "n": 5
+       "n": 6
       }
      ],
      "props": [],
@@ -3417,10 +3902,12 @@
        },
        "intensity": 2,
        "action": {
+        "constantine": "bless@killing",
         "crowd": "bow"
        },
        "enter": [
-        "constantine:walk"
+        "constantine:walk",
+        "crowd:walk@bishops"
        ],
        "graphic": "year:325"
       },
@@ -3437,10 +3924,10 @@
        },
        "intensity": 2,
        "action": {
-        "constantine": "bless",
-        "crowd": "raise"
+        "constantine": "bow",
+        "crowd": "reach@hands"
        },
-       "graphic": "count:300 bishops"
+       "graphic": "many:@polycarp/300/bishops~three"
       },
       {
        "say": "They got those scars for saying, Jesus is Lord.",
@@ -3455,7 +3942,8 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "bow"
+        "athanasius": "kneel@scars",
+        "crowd": "raise@lord"
        },
        "offscreen": [
         "jesus"
@@ -3470,12 +3958,15 @@
        ],
        "emotion": {
         "arius": "cunning",
-        "constantine": "pride"
+        "constantine": "curious"
        },
        "intensity": 2,
        "action": {
-        "arius": "walk:960"
-       }
+        "arius": "bow:constantine@easier"
+       },
+       "enter": [
+        "arius:walk"
+       ]
       },
       {
        "say": "The Son is great. But God made him. There was a time when he was not.",
@@ -3491,7 +3982,7 @@
        },
        "intensity": 2,
        "action": {
-        "arius": "point"
+        "arius": "raise"
        }
       },
       {
@@ -3507,9 +3998,10 @@
        },
        "intensity": 2,
        "action": {
-        "arius": "dance",
-        "crowd": "shake"
+        "arius": "dance@music",
+        "crowd": "point"
        },
+       "graphic": "stamp:JUST A CREATURE~thing",
        "offscreen": [
         "jesus"
        ]
@@ -3527,7 +4019,7 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "walk:680"
+        "athanasius": "stand+walk:680@stubborn"
        }
       },
       {
@@ -3544,7 +4036,7 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "point"
+        "athanasius": "point:arius"
        }
       },
       {
@@ -3560,9 +4052,10 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "walk:740",
-        "arius": "walk:1020"
-       }
+        "athanasius": "walk:800",
+        "arius": "cower@instead"
+       },
+       "graphic": "think:athanasius/letter~sent"
       }
      ]
     },
@@ -3573,28 +4066,32 @@
      "cast": [
       {
        "who": "constantine",
-       "x": 1240.0,
-       "flip": true
+       "x": 1060.0
       },
       {
        "who": "arius",
-       "x": 860.0
+       "x": 1340.0,
+       "flip": true
       },
       {
        "who": "athanasius",
-       "x": 480.0
+       "x": 640.0
       },
       {
        "who": "crowd",
-       "x": 1720.0,
+       "x": 1700.0,
        "art": "crowd_bishops",
-       "n": 5
+       "n": 6
       }
      ],
      "props": [
       {
        "art": "creed",
-       "x": 1060.0
+       "x": 640.0
+      },
+      {
+       "art": "quill",
+       "x": 820.0
       }
      ],
      "lines": [
@@ -3613,7 +4110,8 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "hold:creed"
+        "athanasius": "hold:creed@write",
+        "crowd": "point@word"
        }
       },
       {
@@ -3628,7 +4126,8 @@
        "intensity": 2,
        "action": {
         "athanasius": "raise"
-       }
+       },
+       "graphic": "carve:TRUE GOD/FROM TRUE GOD~true"
       },
       {
        "say": "Nearly all of them sign. Only two bishops stand with Arius to the end.",
@@ -3640,14 +4139,16 @@
        ],
        "emotion": {
         "crowd": "joy",
-        "constantine": "pride",
+        "constantine": "curious",
         "arius": "contempt"
        },
        "intensity": 3,
        "action": {
-        "crowd": "raise",
-        "arius": "walk:260"
-       }
+        "crowd": "raise@sign",
+        "constantine": "hold:quill@sign",
+        "arius": "walk:1500@arius"
+       },
+       "graphic": "count:2 refuse~two"
       },
       {
        "say": "And notice what they didn't do. They didn't vote Jesus into being God. They wrote down what people had been dying for.",
@@ -3658,13 +4159,14 @@
        ],
        "emotion": {
         "athanasius": "calm",
-        "constantine": "pride"
+        "constantine": "curious"
        },
        "intensity": 2,
        "action": {
-        "athanasius": "walk:900",
-        "constantine": "nod"
+        "athanasius": "walk:constantine",
+        "constantine": "bow:athanasius@wrote"
        },
+       "graphic": "list:ballotbox=not a vote~vote/quill=written down~wrote/chains=died for~dying",
        "offscreen": [
         "jesus"
        ]
@@ -3682,7 +4184,8 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "pray"
+        "athanasius": "pray@john",
+        "crowd": "kneel@true"
        },
        "offscreen": [
         "john"
@@ -3705,32 +4208,26 @@
      "cast": [
       {
        "who": "jesus",
-       "x": 1200.0,
+       "x": 1100.0,
        "flip": true
       },
       {
        "who": "peter",
-       "x": 760.0
+       "x": 700.0
       },
       {
        "who": "john",
-       "x": 460.0
+       "x": 400.0
       }
      ],
      "props": [
       {
        "art": "firecoals",
-       "x": 1000.0
+       "x": 920.0
       },
       {
        "art": "fish",
-       "x": 1300.0
-      },
-      {
-       "art": "boat",
-       "x": 1780.0,
-       "y": 870.0,
-       "s": 1.6
+       "x": 1100.0
       }
      ],
      "lines": [
@@ -3749,12 +4246,11 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "kneel"
+        "jesus": "kneel@together",
+        "peter": "sit@name"
        },
        "verse": "John 21:9-12",
-       "offscreen": [
-        "throne"
-       ]
+       "graphic": "list:burningbush=the name~name/earth=the works~works/throne=the throne~throne/lamp=the worship~worship"
       },
       {
        "say": "In this story they all end up in the same pair of hands. And there are holes in them.",
@@ -3769,7 +4265,8 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "walk:880"
+        "jesus": "raise@hands",
+        "peter": "reach:jesus@holes"
        },
        "verse": "John 21:12"
       },
@@ -3783,12 +4280,12 @@
        ],
        "emotion": {
         "jesus": "love",
-        "john": "love",
+        "john": "curious",
         "peter": "awe"
        },
        "intensity": 2,
        "action": {
-        "john": "walk:640",
+        "john": "walk:560+sit@question",
         "jesus": "bless"
        },
        "verse": "John 21:12"
@@ -3806,7 +4303,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "hug"
+        "peter": "stand+hug:jesus@god"
        },
        "verse": "John 14:9"
       },
@@ -3824,49 +4321,49 @@
        },
        "intensity": 3,
        "action": {
-        "jesus": "give:fish"
+        "jesus": "give:fish:john@breakfast"
        },
-       "verse": "John 21:13"
-      },
-      {
-       "say": "Every god in the cliff at Caesarea was made by people reaching up. This one came down.",
-       "by": "narrator",
-       "actors": [
-        "jesus",
-        "peter",
-        "john"
-       ],
-       "emotion": {
-        "jesus": "serene",
-        "peter": "joy",
-        "john": "joy"
-       },
-       "intensity": 2,
-       "action": {
-        "jesus": "walk:1060",
-        "john": "kneel"
-       },
-       "verse": "Philippians 2:6-8"
+       "verse": "John 21:13",
+       "graphic": "list:boat=the boat~boat/bowl=the feet~feet/firecoals=the fire~fire"
       }
      ]
     },
     {
-     "place": "hills",
+     "place": "caesarea",
      "sky": "dawn",
      "fx": [],
      "cast": [
       {
        "who": "jesus",
-       "x": 1040.0,
+       "x": 1180.0,
        "flip": true
       },
       {
        "who": "peter",
-       "x": 640.0
+       "x": 820.0
       }
      ],
      "props": [],
      "lines": [
+      {
+       "say": "Every god in the cliff at Caesarea was made by people reaching up. This one came down.",
+       "by": "narrator",
+       "actors": [
+        "jesus",
+        "peter"
+       ],
+       "emotion": {
+        "jesus": "serene",
+        "peter": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "jesus": "bow@down",
+        "peter": "point@cliff"
+       },
+       "verse": "Philippians 2:6-8",
+       "graphic": "list:idol_goat=reaching up~up/@jesus=came down~down"
+      },
       {
        "say": "So we're back at the cliff. All the little gods are still standing in their holes, and one carpenter is standing in the road.",
        "by": "narrator",
@@ -3879,9 +4376,9 @@
         "peter": "calm"
        },
        "intensity": 2,
-       "enter": [
-        "jesus:walk"
-       ],
+       "action": {
+        "jesus": "walk:1080@carpenter"
+       },
        "verse": "Mark 8:29"
       },
       {
@@ -3898,7 +4395,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach"
+        "jesus": "reach:peter"
        },
        "verse": "Mark 8:29"
       },
@@ -3916,7 +4413,7 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "kneel"
+        "peter": "kneel:jesus"
        },
        "verse": "Matthew 16:16"
       },
@@ -3929,11 +4426,11 @@
        ],
        "emotion": {
         "jesus": "love",
-        "peter": "awe"
+        "peter": "joy"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "jesus": "hug"
+        "jesus": "hug:peter@end"
        },
        "verse": "Mark 8:29"
       },
@@ -3941,14 +4438,17 @@
        "say": "So do that. Open John, chapter one, and read it slowly, as if you'd never heard it before.",
        "by": "narrator",
        "actors": [
-        "jesus"
+        "jesus",
+        "peter"
        ],
        "emotion": {
-        "jesus": "love"
+        "jesus": "love",
+        "peter": "joy"
        },
        "intensity": 2,
        "action": {
-        "jesus": "bless"
+        "jesus": "bless",
+        "peter": "walk:600@slowly"
        },
        "verse": "John 1:1",
        "prompt": "ask:Who do you say he is?",

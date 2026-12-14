@@ -31,14 +31,14 @@ ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "b
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
            "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
            "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power",
-           "hang", "throw", "swim")
+           "hang", "throw", "swim", "sink", "rise")
 PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride", "throw"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
 # How someone or something comes on and goes off on a line's cue ("id" or "id:how"; first listed how is the default)
-ENTERS = {"person": ("walk", "run", "appear", "fly"), "prop": ("pop", "fade", "walk", "run", "fly", "land")}
+ENTERS = {"person": ("walk", "run", "appear", "fly", "lower"), "prop": ("pop", "fade", "walk", "run", "fly", "land", "lower")}
 EXITS = {"person": ("walk", "run", "vanish", "fly", "fall"), "prop": ("vanish", "walk", "run", "fly", "fall", "takeoff")}
 # Things the words name that must be on screen (a prop of one of these arts), or listed in the line's `offscreen`
 DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock", "lamb"}, r"coins?|silver|purse|denarii|drachmas?": {"coin", "coins", "purse"},
-           r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "bonfire", "firecoals", "burningbush"},
+           r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "bonfire", "firecoals", "burningbush", "torch"},
            r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar"}, r"boats?|ships?": {"boat", "hull"},
            r"nets?": {"net"}, r"crowns?": {"crown", "crown_gold"}, r"scrolls?|letters?|deeds?": {"scroll", "creed", "codex", "letter"}, r"pigs?|swine|pods": {"pig", "pods"},
            r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf", "oxcart"}, r"tables?|feast": {"table", "desk"}, r"bells?": {"bell"},
@@ -62,7 +62,7 @@ SAID = {"townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"f
         "dossier": r"files?|folder|secrets?", "suitcase": r"suitcase|bags?", "batons": r"batons|sticks", "bow": r"bow|arrow", "books": r"books", "slate": r"slate", "flask": r"flask|bottle",
         "grave": r"graves?|riddle|marble", "earth": r"earth|planet|world", "exam": r"exams?", "letter": r"letters?|complaints", "bus": r"bus|buses", "ballotbox": r"votes?|voted|elections?", "syringe": r"injections?|syringe",
         "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "water": r"river|water|waves|sea", "bars": r"jails?|prison|cell",
-        "aura_gold": r"light|lit|glow\w*", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
+        "aura_gold": r"light|lit|glow\w*", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
 # Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
 # enter/exit/move), or the prop must already be in the hands of someone in the line
 HANDLE = re.compile(r"\b(took|takes?|taking|picked|picks?|grab\w*|seiz\w*|snatch\w*|pull(?:ed|s)? out|lift\w*|carr(?:y|ied|ies|ying)|"
@@ -535,7 +535,7 @@ def unacted(s: "Script") -> list[str]:
                     out.append(f"{at}: {len(ln.say.split())} words, split it: one line, one act ({ln.say[:50]!r})")
                 busy = [m.x for m in sc.cast if any(st.who == m.who and st.verb not in SMALL - {"stand", "raise", "point"} for st in did)]
                 used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(x - pr.x) <= 170 for x in busy)  # someone acts at it: sits in the chair, speaks at the stand
-                         or re.search(rf"\b(?:{re.escape(pr.art.rstrip('s'))}|(?:{SAID.get(pr.art, '-')})\b)", ln.say, re.I)}
+                         or re.search(rf"\b(?:{re.escape(pr.art.rstrip('s'))}|(?:{SAID.get(pr.art, '-')}|{re.escape(p)})\b)", ln.say, re.I)}
             used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(m.x - pr.x) <= 260 and any(a.do in ("lie", "sit") for a in m.acts) for m in sc.cast)}  # what they lie or sit on
             people = [m for m in sc.cast if m.who != "crowd"]
             if len(people) >= 2 and dealt * 3 < len(sc.lines):
