@@ -108,6 +108,36 @@ class Cutaways(unittest.TestCase):  # B-roll is cut from what the words name, ne
         self.assertEqual(adapt.named_props(words("he lit the lamp"), {"lamp"}, set()), [])  # already in the scene
 
 
+class Staging(unittest.TestCase):  # the script's staging language: who does what to whom, on which word
+    def test_parsing(self):
+        st = SS.steps({"nat": "hold:vial@vial+run:900@ran", "scribe": "strike:jesus", "osho": "give:coin:beggar", "peter": "run:father"})
+        self.assertEqual([(q.who, q.act, q.whom, q.word) for q in st], [("nat", "hold:vial", "", "vial"), ("nat", "run:900", "", "ran"),
+                         ("scribe", "strike", "jesus", ""), ("osho", "give:coin", "beggar", ""), ("peter", "run", "father", "")])
+        self.assertEqual(SS.cue("void:appear@darkness"), ("void", "appear", "darkness"))
+        self.assertEqual(SS.graphics("year:1984+stamp:DENIED~refused+list:flask=poison~poisoned/tape=tapes"),
+                         [("year", ["1984"], ""), ("stamp", ["DENIED"], "refused"), ("list", ["flask=poison~poisoned", "tape=tapes"], "")])
+        self.assertEqual(SS.graphic_arts("headline:BIG/deck/@osho+many:rolls/93/cars"), ["@osho", "rolls"])
+
+    def test_devices_on_their_words(self):  # a device comes in on its word, holds long enough to read, and leaves the next line alone
+        ws = [{"word": w, "start": k * 0.4, "end": k * 0.4 + 0.35} for k, w in enumerate("They list the poison and the tapes and then at last they say no".split())]
+        d = adapt.device("list", ["flask=poison", "tape=tapes"], "", ws, "c01b01", 0, 900)
+        self.assertEqual(d["marks"], [36, 72])  # "poison" at 1.2 s, "tapes" at 2.4 s
+        late = adapt.device("stamp", ["NO"], "no", ws, "c01b01", 0, 900)
+        self.assertGreaterEqual(late["exit_frame"] - late["enter_frame"], adapt.HOLD["stamp"][0])
+        self.assertLessEqual(late["exit_frame"], adapt.F(ws[-1]["end"]) + 12)
+
+    def test_standard_2_frames(self):  # every shot of a standard 2 film shows someone or something, whole
+        for video in VIDEOS:
+            if SS.load(video).standard < 2:
+                continue
+            with self.subTest(video=video):
+                flat = SS.beats(SS.load(video))
+                c = qa.composition(json.loads(json.dumps(adapt.build(video, *fake_timing(flat))[0])))
+                self.assertLess(len(c["sliced"]) / c["shots"], 0.08, c["sliced"][:5])
+                self.assertLess(len(c["small"]) / c["shots"], 0.15, c["small"][:5])
+                self.assertLessEqual(len(c["empty"]), 3, c["empty"])
+
+
 class Videos(unittest.TestCase):
     def test_have_videos(self):
         self.assertTrue(VIDEOS, "no <genre>/videos/*/script.json")

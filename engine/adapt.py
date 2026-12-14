@@ -1179,12 +1179,13 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             else:
                 how, x = m.split(":")
                 lift = how == "lift"  # carried in someone's arms: raised and tipped back, at the carrier's walking pace
-                go(ent["item"], float(x), ent["y"] - (200 if how == "fly" else max(70 * ent["s"], 105) if lift else 0), fm, how, ent["s"])
+                dur = go(ent["item"], float(x), ent["y"] - (200 if how == "fly" else max(70 * ent["s"], 105) if lift else 0), fm, how, ent["s"])
                 if how == "fly" and who in things:  # a thing in flight rests on nothing
                     ent["item"]["rest"] = "air"
                 for rp, an, back, dx in riding:  # a rider goes where the animal goes (facing its way, or the other way)
                     if an is ent:
                         go(rp["item"], float(x) + dx, None, fm, "ride", rp["s"])
+                        rp["item"]["beats"][-1]["ease"] = dur  # as fast as it goes
                         rp["x"] = float(x) + dx
                         fl = [b for b in rp["item"]["beats"] if b.get("flip") is not None and b["frame"] == fm]
                         for b in fl:
@@ -1703,6 +1704,8 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
                       and any(re.fullmatch(PROP_WORDS[p["asset"]], x) for x in wl)), None)
         if thing is not None and doers and all(abs(at(c)[0] - (thing.get("mark") or [thing["transform"]["x"]])[0]) > 700 for c in doers):
             thing = None  # the action is the story: do not cut away to a thing across the set
+        if thing is None and n:  # a thing taken in hand is shown as the hand closes on it
+            thing = next((p for p in props if p["asset"] not in SKY_OBJECTS | SETTING and any(s0 - 10 <= h[1] < s1 - 24 for h in p.get("held") or []) and onstage(p)), None)
         if thing is None:  # a small thing that appears on this line is shown appearing
             thing = next((p for p in props if p["asset"] not in SKY_OBJECTS and s0 - 4 <= (p.get("enter_frame") or -99) < s1 - 20 and onstage(p)
                           and prop_box(p["asset"])[1] * p["transform"]["scale"] < 140), None)
@@ -1963,7 +1966,7 @@ def count_in(ws: list[dict]) -> tuple[int, int, str] | None:
 
 
 FULL_CARDS = {"headline", "carve", "many", "list", "route"}  # devices that take the whole frame
-HOLD = {"whistle": (54, 70), "sing": (70, 150), "stamp": (60, 90), "think": (50, 900), "headline": (66, 100), "carve": (66, 96), "many": (60, 100), "list": (60, 900), "route": (80, 160)}  # frames: least, most
+HOLD = {"whistle": (54, 70), "sing": (70, 150), "stamp": (26, 80), "think": (50, 900), "headline": (66, 100), "carve": (66, 96), "many": (60, 100), "list": (60, 900), "route": (80, 160)}  # frames: least, most
 
 
 def device(kind: str, parts: list[str], word: str, ws: list[dict], sid: str, sf: int, ef: int) -> dict:
@@ -1983,7 +1986,7 @@ def device(kind: str, parts: list[str], word: str, ws: list[dict], sid: str, sf:
     a = min(max(a if a is not None else first, sf), ef - 1) - (3 if kind == "stamp" and a else 0)
     least, most = HOLD[kind]
     b = min(ef, max(a + least, min(end + 5, a + most), (marks or [0])[-1] + 34))
-    if kind not in ("whistle", "list") and b > end + 12:  # named late in its line: come in early enough to be read, not over the next line
+    if kind not in ("whistle", "list", "stamp") and b > end + 12:  # named late in its line: come in early enough to be read, not over the next line
         a, b = max(sf, min(a, max(first, end + 8 - least))), min(b, max(end + 8, min(a, max(first, end + 8 - least)) + least))
     if b - a < least:
         a = max(sf, b - least)
@@ -2007,6 +2010,9 @@ def graphics(beat: dict, said: list[dict], sf: int, ef: int, last: dict, sid: st
             if k in HOLD:
                 out.append(device(k, parts, cue, ws, sid, sf, ef))
                 last["f"] = out[-1]["enter_frame"]
+                prev = out[-2] if len(out) > 1 and out[-2].get("graphic") in FULL_CARDS else None
+                if prev and prev["exit_frame"] > out[-1]["enter_frame"] >= prev["enter_frame"] + 30:  # two in one line: the second takes over on its word
+                    prev["exit_frame"] = out[-1]["enter_frame"]
             else:
                 simple.append((k, parts[0], cue))
         if simple:

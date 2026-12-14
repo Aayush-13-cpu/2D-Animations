@@ -106,7 +106,7 @@ def judge(batch: list[dict], d: Path, out: Path, style: str) -> list[dict]:
     asked = "\n".join(json.dumps({"at": ln["at"], "words": ln["say"], **ln["script"]}, ensure_ascii=False) for ln in batch)
     answer = out / f"_{ids[0]}.json"
     answer.unlink(missing_ok=True)
-    cmd = ["codex", "exec", "-s", "read-only", "--ephemeral", "-C", str(d), "--skip-git-repo-check",
+    cmd = ["codex", "exec", "-s", "read-only", "-C", str(d), "--skip-git-repo-check",
            "--output-schema", str(out / "_schema.json"), "-o", str(answer)]
     for i in ids:
         cmd += ["-i", str(d / f"{i}.jpg")]
