@@ -1645,16 +1645,8 @@
      ],
      "props": [
       {
-       "art": "throne",
-       "x": 1600.0
-      },
-      {
-       "art": "fire",
-       "x": 1400.0
-      },
-      {
        "art": "lightfigure",
-       "x": 1200.0
+       "x": 1330.0
       }
      ],
      "lines": [
@@ -1686,7 +1678,11 @@
        "action": {
         "daniel": "point"
        },
-       "verse": "Daniel 7:9"
+       "verse": "Daniel 7:9",
+       "offscreen": [
+        "throne",
+        "fire"
+       ]
       },
       {
        "say": "And then someone else comes in, riding on the clouds. And he looks like a human being.",
@@ -1734,7 +1730,10 @@
        "action": {
         "daniel": "kneel"
        },
-       "verse": "Daniel 7:14"
+       "verse": "Daniel 7:14",
+       "offscreen": [
+        "throne"
+       ]
       },
       {
        "say": "In the Bible there's only one person who rides on the clouds. So who is this? Daniel wakes up pale, and he doesn't know.",

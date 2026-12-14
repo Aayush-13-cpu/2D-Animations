@@ -112,7 +112,7 @@ props: garland@520
 [a=seeker,seekress e=seeker:worried,seekress:joy d=seekress:hug] They are doctors, students, film stars, and people whose marriage had just ended.
 [a=crowd,seekress,seeker e=crowd:joy d=crowd:dance,seekress:dance] He doesn't ask them to sit still. First you breathe like a storm, and you scream, and you jump.
 [a=seeker,seekress e=seeker:rage d=seeker:scream,seekress:raise] You throw it all out, everything you were ever told to swallow.
-[a=seeker,seekress,crowd e=seeker:serene,seekress:serene,crowd:calm d=seeker:meditate p=2.5] And then, when there is nothing left to throw, you stop.
+[a=seeker,seekress,crowd e=seeker:serene,seekress:serene,crowd:calm d=seeker:meditate,seekress:walk:360 p=2.5] And then, when there is nothing left to throw, you stop.
 [osho>seeker e=osho:love d=osho:bless dl=soft p=1.2] There. Who is that, who is silent now?
 [narrator>osho a=seekress,osho e=seekress:love d=seekress:give:garland p=0.8] And people who hadn't cried for twenty years cried, and laughed, and put flowers round his neck, and stayed.
 [osho>seekress e=osho:amused d=osho:raise,seekress:dance t p=1] I want Zorba the Greek and Gautama the Buddha in one body. The one with the music, and the one with the silence.
@@ -171,7 +171,7 @@ props: saladbar@900 flask@420
 -- commune storm
 cast: osho@1180 sheela@640 crowd~crowd_orange@1700*5
 props: tape@980 microphone@1320
-[a=sheela,osho e=sheela:fear in=sheela:walk d=sheela:run:300 out=sheela:run] A year later, in one weekend, Sheela and her inner circle get on a plane, and go.
+[a=sheela e=sheela:fear in=sheela:walk d=sheela:run:300 out=sheela:run o=osho] A year later, in one weekend, Sheela and her inner circle get on a plane, and go.
 [a=osho,crowd e=osho:determined,crowd:shocked in=osho:walk d=osho:raise] And the silent man walks up to a microphone. He says that his own house had been run by a gang of criminals.
 [a=osho,crowd e=osho:contempt,crowd:fear d=osho:hold:tape,crowd:cower] He lists it all. The poisoning. The wiretaps. The attempt to murder his own doctor. He asks the police to come in.
 [osho>crowd e=osho:calm d=osho:pray] I did not know. I was in silence.

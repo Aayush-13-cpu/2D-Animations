@@ -4442,18 +4442,18 @@
        "say": "It is a picture of Clint Barton.",
        "by": "narrator",
        "actors": [
-        "yelena"
+        "yelena",
+        "val"
        ],
        "emotion": {
-        "yelena": "rage"
+        "yelena": "rage",
+        "val": "cunning"
        },
        "intensity": 3,
        "action": {
-        "yelena": "hold:photostrip"
+        "yelena": "scream",
+        "val": "walk:520"
        },
-       "exit": [
-        "yelena:run"
-       ],
        "offscreen": [
         "clint"
        ]

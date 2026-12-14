@@ -1545,7 +1545,8 @@
        },
        "intensity": 2,
        "action": {
-        "seeker": "meditate"
+        "seeker": "meditate",
+        "seekress": "walk:360"
        },
        "pause": 2.5
       },
@@ -2409,12 +2410,10 @@
        "say": "A year later, in one weekend, Sheela and her inner circle get on a plane, and go.",
        "by": "narrator",
        "actors": [
-        "sheela",
-        "osho"
+        "sheela"
        ],
        "emotion": {
-        "sheela": "fear",
-        "osho": "weary"
+        "sheela": "fear"
        },
        "intensity": 3,
        "action": {
@@ -2425,6 +2424,9 @@
        ],
        "exit": [
         "sheela:run"
+       ],
+       "offscreen": [
+        "osho"
        ]
       },
       {

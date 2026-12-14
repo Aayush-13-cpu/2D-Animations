@@ -226,6 +226,10 @@ async function buildCharacter(d, parent, scene) {
     const n = svg.querySelector(`#${j}`);
     if (n) joints[j] = { n, pivot: n.getAttribute("data-pivot") };
   }
+  // what folds when someone kneels or sits: the clothes' body (not the arms), and whether it is a robe to the ground
+  const body = [...svg.querySelector("#torso").children].filter(n => !/^(arm|forearm)_/.test(n.id)).map(n => ({ n, tf: n.getAttribute("transform") || "" }));
+  const shoes = ["leg_left", "leg_right"].map(j => svg.querySelector(`#${j} > g > path:last-child`)).filter(Boolean);
+  let hem = null;
   const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
   const hands = ["left", "right"].map(s => [...svg.querySelectorAll(`[id^="hand_${s}_"]`)]);
   const pupils = [...svg.querySelectorAll(".pupil")];
@@ -270,15 +274,27 @@ async function buildCharacter(d, parent, scene) {
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
       const torso = track(d.beats, b => b.pose?.torso, 0, fp) + 1.0 * Math.sin((fp / 90) * 2 * Math.PI + phase);
       const cycle = { leg_left: swing, leg_right: -swing, arm_left: -0.6 * swing, arm_right: -0.6 * swing, head: -0.12 * swing };
+      // Front-view kneeling: the thighs foreshorten to the knees and the feet go out of sight; a robe folds wide onto
+      // the floor (sitting too). adapt.SINK lowers the hips by the same amounts.
+      const fold = (lo, hi) => track(d.beats, b => b.pose?.leg_left == null ? null : +(Math.abs(b.pose.leg_left) >= lo && Math.abs(b.pose.leg_left) < hi), 0, fp);
+      const knees = fold(30, 60), down = fold(30, 999);
+      hem ??= Math.max(...body.map(({ n }) => { const b = n.getBBox(); return b.height ? b.y + b.height : -99; }));
+      const robe = hem > -16, sy = robe ? lerp(1, (97 - 24 * knees - 20 * (down - knees)) / (98 + hem), down) : 1, sx = robe ? 1 + 0.16 * down : 1;
+      for (const { n, tf } of body) n.setAttribute("transform", `translate(0 -98) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 98) ${tf}`);
+      for (const n of shoes) n.setAttribute("display", knees > 0.6 || robe && down > 0.6 ? "none" : "inline");
       const turn = {};
       for (const [j, { n, pivot }] of Object.entries(joints)) {
         if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
         const legs = j.startsWith("leg");
-        let deg = track(d.beats, b => b.pose?.[j], 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
+        const at = b => legs && Math.abs(b.pose?.[j]) >= 30 && Math.abs(b.pose[j]) < 60 ? 0 : b.pose?.[j];  // (kneeling folds the leg, it does not swing it)
+        let deg = track(d.beats, at, 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
         turn[j] = deg;
         if (j === "head") {
           deg += 2.0 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
           n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
+        } else if (legs && knees > 0) {
+          const [px, py] = pivot.split(" ").map(Number);
+          n.setAttribute("transform", `translate(${(px + Math.sign(px) * 4 * knees).toFixed(2)} ${py}) rotate(${deg.toFixed(3)}) scale(${(1 + 0.15 * knees).toFixed(3)} ${(1 - 0.62 * knees).toFixed(3)}) translate(${-px} ${-py})`);
         } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
       }
       let expr = d.rig.expression || "neutral", mouth = "X", aim = lookDir;

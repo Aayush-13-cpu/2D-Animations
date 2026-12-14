@@ -165,7 +165,7 @@ def on_verb(ws: list[dict], act: str, after: int = 0) -> int | None:
 
 STRIKE_L, STRIKE_R = {"arm_left": 95, "forearm_left": 10, "arm_right": 20}, {"arm_right": -95, "forearm_right": -10, "arm_left": -20}
 LEGS_KNEEL = {"leg_left": -40, "leg_right": 40}
-SINK = {"stand": 0, "sit": 28, "kneel": 14}  # how far the hips drop (x figure scale)
+SINK = {"stand": 0, "sit": 28, "kneel": 34}  # how far the hips drop (x figure scale)
 MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "b": "A", "p": "A", "f": "G", "v": "G", "l": "H", "w": "F"}
 # seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
 # gospel and zen have their own targets (<genre>/reference): BibleProject holds shots ~8 s, TED-Ed ~4 s; a long video
@@ -242,7 +242,7 @@ TWO_HANDS = {"baby", "jar", "basket", "crate", "chest", "pot", "case", "bag", "b
 LONG_TOOLS = {"broom", "spear", "staff", "crook"}
 HANDHELD = {"cup", "bread", "coin", "coins", "ring", "key", "phone", "scroll", "book", "pearl", "bowl", "knife", "seed", "fish",
             "teapot", "candle", "lamp", "purse", "bag", "sandal", "sandals", "reactor", "torch", "vial", "drive", "photostrip", "soulstone", "bomb", "dossier",
-            "icepick", "mala", "flask", "tape", "passport", "gavel", "newspaper", "garland", "woolcap", "slate", "codex", "quill", "nails", "seal", "linen", "crown_gold", "tablets", "chains"}
+            "icepick", "mala", "flask", "tape", "passport", "gavel", "newspaper", "garland", "woolcap", "slate", "codex", "quill", "nails", "seal", "linen", "crown_gold", "tablets", "chains", "bow", "batons", "vest", "vialcase"}
 HAND_MAX = 0.4 * 285  # a thing for one hand is never taller than a forearm and a half (a figure is ~285 tall at S0)
 # Where a prop rests. Every prop rides the 1.0x layer, so it can only stand on the floor (y >= GF: the set's floor
 # starts there) or on another prop: never on furniture painted in the set (that layer slides at 0.6x as the camera
@@ -293,16 +293,18 @@ def settle(things: dict, cued: set, people: list[dict] = (), picked: dict | None
         t["y"] = it["transform"]["y"] = it["mark"][1] = round(y, 1)
     for tid, who in (picked or {}).items():
         t, pw = things[tid], prop_box(things[tid]["art"])[0]
+        if t["item"]["rest"] != "floor":  # on its table or stand it stays
+            continue
         for q in sorted((q for q in people if q["who"] != who), key=lambda q: min(abs(x - t["x"]) for x in q["spots"])):
             for x in q["spots"]:
                 clear = 0.7 * HEAD_R * q["s"] + pw * t["s"] + 20  # (the whole width: the anchor may sit anywhere in it)
                 if abs(t["x"] - x) < clear:
                     t["x"] = t["item"]["transform"]["x"] = t["item"]["mark"][0] = round(x + (clear if t["x"] >= x else -clear), 1)
-    for q in people:  # whoever the script puts at a grounded thing tall enough to reach their face is drawn in front of it
+    for q in people:  # whoever the script puts (or sends, to pick something up) at a grounded thing tall enough to reach their face is drawn in front of it
         for t in things.values():
             l, top, r, _ = art_box(t["art"])
             if (t["item"]["rest"] not in ("air", "icon") and t["item"]["z"] >= q["item"]["z"] and t["y"] + top * t["s"] < q["y"] - (HEAD_Y - HEAD_R) * q["s"]
-                    and any(tx + l * t["s"] - HEAD_R * q["s"] < x < tx + r * t["s"] + HEAD_R * q["s"] for x in q["spots"] for tx in [t["x"], *t["spots"][1:]])):
+                    and any(tx + l * t["s"] - HEAD_R * q["s"] < x < tx + r * t["s"] + HEAD_R * q["s"] for x in q["spots"] + [things[k]["x"] for k, w in (picked or {}).items() if w == q["who"]] for tx in [t["x"], *t["spots"][1:]])):
                 q["item"]["z"] = t["item"]["z"] + 0.01  # (in the boat, at the staff: never behind its mast or shaft)
     return stands
 SWAYERS = {"tree", "bush", "plant", "bamboo", "lily", "lotus", "vine", "thorns", "reed"}
@@ -559,7 +561,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         land = lambda: min((b["frame"] + (b.get("ease") or 8) for b in new if set(b.get("pose") or {}) - {"head", "torso"}), default=None)
         if f == cue and new and land() is not None and staged()[1:] == n[1:] and staged()[0] - n[0] == len(new):
             # anticipation: only this figure moved, so start it early enough that its pose lands on the word, not after it
-            lead = max(0, min(20, land() - cue, cue - start_f))
+            lead = max(0, min(20, land() - cue, min(b["frame"] for b in new) - start_f))
             for b in new:
                 b["frame"] -= lead
         if land() is not None:
@@ -601,7 +603,13 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             f += 14
         if act == "ride" and thing and not mount:  # sit astride the animal's back, then go wherever it goes
             inside = thing["art"] in OPEN_TOP
-            back = (0.12 if inside else 0.55) * prop_box(thing["art"])[1] * thing["s"]
+            if inside:  # standing in the open car, its body hiding them to the waist; riding as the scene opens: already in
+                dur = 1 if f == start_f else 12
+                add(p, f, ease=dur, transform={"x": thing["x"], "y": thing["y"] - 12 * s}, **({} if dur == 1 else {"gait": "walk"}))
+                p["x"], p["item"]["z"] = thing["x"], thing["item"]["z"] - 0.5
+                riding.append([p, thing, facing_left(p, f) != bool(thing["item"].get("flip")), 0])
+                return
+            back = 0.55 * prop_box(thing["art"])[1] * thing["s"]
             dx = -40 * s * sum(r[1] is thing for r in riding)  # a second rider sits behind the first
             gap = thing["x"] + dx - p["x"]
             if abs(gap) > 40:  # walk up beside the animal before climbing on
@@ -611,7 +619,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 f += dur
             add(p, f, ease=14, pose={**LEGS_RIDE, **POSES["rest"]}, transform={"x": thing["x"] + dx, "y": thing["y"] - back + 34 * s})
             p["x"] = thing["x"] + dx
-            p["item"]["z"] = thing["item"]["z"] - 0.5 if inside else max(p["item"]["z"], thing["item"]["z"] + 0.5)  # astride: in front of the animal's body
+            p["item"]["z"] = max(p["item"]["z"], thing["item"]["z"] + 0.5)  # astride: in front of the animal's body
             riding.append([p, thing, facing_left(p, f) != bool(thing["item"].get("flip")), dx])
             return
         held, how = next(((a[0], a[2]) for a in attached if a[1] is p and a[4] is None), (None, None))
@@ -636,6 +644,12 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         if act == "embrace":  # two people hold each other: both step in, arms round, heads together, and stay there a moment
             o = other(p, to, f)
             mates = [q for q in (p, o) if q is p or q is not None and abs(q["x"] - p["x"]) < 320 * s and not lies_at(q, f)[1] and not moving(q, f)]
+            for q in mates:  # what they carry comes in against the chest, a long tool falls: never across the other's face
+                for a in [a for a in attached if a[1] is q and a[4] is None and a[2] == "hold"]:
+                    if a[0]["art"] in LONG_TOOLS:
+                        _perform(q, f"drop:{next(k for k, v in things.items() if v is a[0])}", f - 2)
+                    else:
+                        attach(a[0], q, "close", max(start_f, f - 16))
             for k, q in enumerate(mates):
                 with_ = mates[1 - k] if len(mates) > 1 else None
                 if with_ is not None:
@@ -1044,6 +1058,9 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             th["item"]["transform"].update(x=x_at(holder, fa) + dx * side(holder, fa), y=x_at(holder, fa, "y") + dy, scale=ps)
             attached[-1][3] = fa - 1  # the follow loop copies moves that start after fa: include the entrance itself
     talk, cues = [], []
+    for who, act in (lines[0].get("action") or {}).items() if lines else []:  # in the open car as the scene opens
+        if act.startswith("ride:") and who in byid and things.get(act[5:], {}).get("art") in OPEN_TOP:
+            _perform(byid[who], act, start_f)
     for li, ln in enumerate(lines):
         for who, el, how in returns:
             if el == li:
@@ -1335,7 +1352,7 @@ def build_cast(beat: dict, chars: dict, t0: float, t1: float, start_f: int, end_
         q["spots"] = [q["x"]] + [float(a) for ln in beat["lines"] for who, m in {**(ln.get("move") or {}), **(ln.get("action") or {})}.items()
                                  if who == q.get("who", q.get("id")) for a in [m.partition(":")[2]] if re.fullmatch(r"-?\d+(\.\d+)?", a)]
     picked = {tid: who for ln in beat["lines"] for who, a in (ln.get("action") or {}).items()
-              for v, _, tid in [a.partition(":")] if v in ("hold", "shoulder") and tid in things and things[tid]["y"] >= GF}
+              for v, _, tid in [a.partition(":")] if v in ("hold", "shoulder") and tid in things}
     stands = settle(things, cued, people, picked)
     fxs = {cid: getattr(ch, "fx", None) for cid, ch in chars.items()}
     extra_props: list = []

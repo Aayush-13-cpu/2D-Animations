@@ -293,7 +293,7 @@ props: gravestone@1100 photostrip@420
 [a=yelena e=yelena:grief d=yelena:kneel] She tidies the flowers on the gravestone. She whistles. You know the rest.
 [a=val,yelena e=val:cunning,yelena:contempt in=val:walk d=yelena:stand] Then a woman in purple blows her nose very loudly, and offers her a job.
 [val>yelena d=val:give:photostrip] This is the man who was with her when she died. Maybe you'd like to ask him about it.
-[a=yelena e=yelena:rage d=yelena:hold:photostrip out=yelena:run] It is a picture of Clint Barton.
+[a=yelena,val e=yelena:rage,val:cunning d=yelena:scream,val:walk:520] It is a picture of Clint Barton.
 -- rink night fx=sparkle
 cast: clint@1100 yelena~yelena_black@500
 props: batons@640

@@ -115,12 +115,12 @@ props: hull@1180,870,4
 == The Throne | Daniel 7, Mark 14
 -- throneroom night fx=rays
 cast: daniel@560
-props: throne@1600 fire@1400 lightfigure@1200
+props: lightfigure@1330
 [a=daniel e=daniel:curious in=daniel:walk v=Daniel_7:1] Five hundred years earlier, an exile called Daniel has a dream.
-[a=daniel e=daniel:awe d=daniel:point v=Daniel_7:9] He sees a throne made of fire, with God himself on it.
+[a=daniel e=daniel:awe d=daniel:point o=throne,fire v=Daniel_7:9] He sees a throne made of fire, with God himself on it.
 [a=daniel e=daniel:surprise d=daniel:cower in=lightfigure:fade v=Daniel_7:13] And then someone else comes in, riding on the clouds. And he looks like a human being.
 [daniel d=daniel:raise v=Daniel_7:13] One like a son of man.
-[a=daniel e=daniel:awe d=daniel:kneel v=Daniel_7:14] He's given a kingdom that never ends, and all the nations serve him. A man, on a cloud, beside the throne of God.
+[a=daniel e=daniel:awe d=daniel:kneel o=throne v=Daniel_7:14] He's given a kingdom that never ends, and all the nations serve him. A man, on a cloud, beside the throne of God.
 [a=daniel e=daniel:worried d=daniel:walk:800 v=Psalm_104:3] In the Bible there's only one person who rides on the clouds. So who is this? Daniel wakes up pale, and he doesn't know.
 -- sanhedrin night
 cast: jesus@760 caiaphas@1240< scribe@400 crowd~crowd_council@1700*4
