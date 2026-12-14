@@ -31,18 +31,18 @@ ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "b
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
            "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
            "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power",
-           "hang")
-PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
+           "hang", "throw", "swim")
+PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride", "throw"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
 # How someone or something comes on and goes off on a line's cue ("id" or "id:how"; first listed how is the default)
-ENTERS = {"person": ("walk", "run", "appear", "fly"), "prop": ("pop", "fade", "walk", "run", "fly")}
-EXITS = {"person": ("walk", "run", "vanish", "fly", "fall"), "prop": ("vanish", "walk", "run", "fly", "fall")}
+ENTERS = {"person": ("walk", "run", "appear", "fly"), "prop": ("pop", "fade", "walk", "run", "fly", "land")}
+EXITS = {"person": ("walk", "run", "vanish", "fly", "fall"), "prop": ("vanish", "walk", "run", "fly", "fall", "takeoff")}
 # Things the words name that must be on screen (a prop of one of these arts), or listed in the line's `offscreen`
 DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock", "lamb"}, r"coins?|silver|purse|denarii|drachmas?": {"coin", "coins", "purse"},
            r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "bonfire", "firecoals", "burningbush"},
            r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar"}, r"boats?|ships?": {"boat", "hull"},
-           r"nets?": {"net"}, r"crowns?": {"crown", "crown_gold"}, r"scrolls?|letters?|deeds?": {"scroll", "creed", "codex"}, r"pigs?|swine|pods": {"pig", "pods"},
+           r"nets?": {"net"}, r"crowns?": {"crown", "crown_gold"}, r"scrolls?|letters?|deeds?": {"scroll", "creed", "codex", "letter"}, r"pigs?|swine|pods": {"pig", "pods"},
            r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf", "oxcart"}, r"tables?|feast": {"table", "desk"}, r"bells?": {"bell"},
-           r"drums?": {"drum"}, r"mirrors?": {"mirror", "mirror_tall"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"fish": {"fish"},
+           r"drums?": {"drum"}, r"mirrors?": {"mirror", "mirror_tall"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"buses": {"bus"}, r"fish": {"fish"},
            r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup"},
            r"lotus": {"lotus"}, r"swords?": {"sword"}, r"bowls?": {"bowl"}, r"knife|knives": {"knife", "sword"},
            r"beds?": {"bed", "mat", "bunkbed", "pallet"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car", "rolls"}, r"trucks?": {"truck"},
@@ -60,7 +60,9 @@ SAID = {"townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"f
         "creed": r"creed|words", "pallet": r"mat|bed|stretcher", "nails": r"nails", "ladder": r"ladder", "tablets": r"tablets|law", "scales": r"scales", "quill": r"pen|quill", "seal": r"seal",
         "swing": r"swing", "bike": r"bike|bicycle", "vest": r"vest", "parachute": r"parachute", "bomb": r"bombs?", "drive": r"drive|list", "vial": r"vials?|dust", "desk": r"desk",
         "dossier": r"files?|folder|secrets?", "suitcase": r"suitcase|bags?", "batons": r"batons|sticks", "bow": r"bow|arrow", "books": r"books", "slate": r"slate", "flask": r"flask|bottle",
-        "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
+        "grave": r"graves?|riddle|marble", "earth": r"earth|planet|world", "exam": r"exams?", "letter": r"letters?|complaints", "bus": r"bus|buses", "ballotbox": r"votes?|voted|elections?", "syringe": r"injections?|syringe",
+        "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "water": r"river|water|waves|sea", "bars": r"jails?|prison|cell",
+        "aura_gold": r"light|lit|glow\w*", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
 # Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
 # enter/exit/move), or the prop must already be in the hands of someone in the line
 HANDLE = re.compile(r"\b(took|takes?|taking|picked|picks?|grab\w*|seiz\w*|snatch\w*|pull(?:ed|s)? out|lift\w*|carr(?:y|ied|ies|ying)|"
@@ -195,7 +197,14 @@ class Prop(Strict):
     y: float | None = None
     s: float | None = Field(default=None, gt=0)
     flip: bool = False
+    text: str | None = Field(default=None, max_length=24)  # the words on it, for art that has some (townsign, gravestone, bomb)
     acts: list[Move] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def worded(self) -> "Prop":
+        if self.text and 'id="label"' not in (ASSETS / "props" / f"{self.art}.svg").read_text(encoding="utf-8"):
+            raise ValueError(f"{self.art} has no words to change (text {self.text!r})")
+        return self
 
     @field_validator("art")
     @classmethod
@@ -234,6 +243,35 @@ def steps(action: dict[str, str] | None) -> list[Step]:
     return out
 
 
+GRAPHICS = {"year": 1, "map": 1, "count": 1, "tv": 1, "headline": 3, "carve": 3, "many": 3, "list": 5, "route": 2, "stamp": 1, "think": 2}  # kind -> parts
+
+
+def graphics(g: str | None) -> list[tuple[str, list[str], str]]:
+    """A line's explainer graphics: "year:1984+stamp:DENIED~refused" -> [(kind, parts, the word it lands on)].
+    year:1984 | map:Jericho | count:5000 fed | tv:Breaking news | headline:BIG WORDS/a deck/@character | carve:LINE/LINE |
+    many:art/93/label | list:art=label~word/art=label (two to five, each on its word) | route:A>B>C/vehicle art |
+    stamp:DENIED | think:who/art (what is on their mind: a prop, or @character)"""
+    out = []
+    for one in (g or "").split("+"):
+        kind, _, text = one.partition(":")
+        if not one:
+            continue
+        word = ""
+        if kind != "list" and "~" in text:
+            text, word = text.rsplit("~", 1)
+        out.append((kind, text.split("/") if kind not in ("year", "map", "count", "tv", "stamp") else [text], word))
+    return out
+
+
+def graphic_arts(g: str | None) -> list[str]:
+    """The art a line's graphics show: prop names, and "@character" for a portrait."""
+    out = []
+    for kind, parts, _ in graphics(g):
+        out += parts[2:3] if kind == "headline" else parts[:1] if kind == "many" else [q.split("=")[0] for q in parts] if kind == "list" \
+            else parts[1:2] if kind in ("route", "think") else []
+    return out
+
+
 def cue(e: str) -> tuple[str, str, str]:
     """An entrance, an exit or a move: "void:appear@darkness" -> (who, how, the word it happens on)."""
     body, _, word = e.partition("@")
@@ -260,7 +298,8 @@ class Line(Strict):
     move: dict[str, str] = Field(default_factory=dict)  # prop/person -> "walk:x" | "run:x" | "fly:x" | "lift:x" (carried) | "hop" (+ "@word")
     # an explainer graphic over the shot: "year:30 AD", "map:Jericho", "count:5000 fed", "tv:Breaking news".
     # Years, big numbers and "on the news" are found in the narration without one (engine/adapt.py graphics)
-    graphic: str | None = Field(default=None, pattern=r"^(year|map|count|tv):.{1,40}$")
+    # The other devices (headline, carve, many, list, route, stamp, think) and several at once: graphics() above.
+    graphic: str | None = Field(default=None, max_length=240)
     # B-roll: cut away to another set for a moment: "sea", "cave/night"; "-" waives the one the engine would make
     # (a narrated line naming another place or a thing the scene lacks cuts away to it by itself: adapt.cutaways)
     cut: str | None = Field(default=None, pattern=r"^(-|[a-z]+(/(dawn|day|dusk|night|storm))?)$")
@@ -274,6 +313,17 @@ class Line(Strict):
         v = " ".join(v.split())
         if not v or QUOTES.search(v):
             raise ValueError(f"line must be plain text without quote marks (speech is its own line): {v[:60]!r}")
+        return v
+
+    @field_validator("graphic")
+    @classmethod
+    def graphic_ok(cls, v: str | None) -> str | None:
+        for kind, parts, _ in graphics(v):
+            if kind not in GRAPHICS or not all(parts) or len(parts) > GRAPHICS[kind] or kind in ("many", "think") and len(parts) < 2 or kind == "many" and not parts[1].isdigit():
+                raise ValueError(f"graphic {kind}:{'/'.join(parts)}: {graphics.__doc__}")
+        for a in graphic_arts(v):
+            if not (ASSETS / ("characters/lore" if a.startswith("@") else "props") / f"{a.lstrip('@')}.svg").exists():
+                raise ValueError(f"graphic: no art {a!r}")
         return v
 
     @field_validator("cut")
@@ -383,7 +433,7 @@ class Script(Strict):
                     handled = ln.staged()
                     for st in steps(ln.action):
                         if st.verb in PROP_ACTIONS:
-                            holder[st.arg] = None if st.verb == "drop" else st.whom or ln.to if st.verb == "give" else st.who
+                            holder[st.arg] = None if st.verb in ("drop", "throw") else st.whom or ln.to if st.verb == "give" else st.who
                     said = {norm(w) for w in ln.say.split()}
                     cues = [cue(e)[2] for e in ln.enter + ln.exit + list(ln.move.values())] + [st.word for st in steps(ln.action)]
                     errs += [f"{where} line {li}: cue word @{w} is not in the line ({ln.say[:50]!r})" for w in cues if w and w not in said]
@@ -420,10 +470,13 @@ class Script(Strict):
                             errs.append(f"{where} line {li}: {st.who} {st.verb} needs a prop of this scene ({st.act!r})")
                         if st.verb == "give" and not (st.whom or ln.to):
                             errs.append(f"{where} line {li}: give needs someone to give it to (give:{st.arg}:person, or the line's `to`)")
-                        if st.whom and (st.whom not in here - {"crowd", st.who} or st.verb in PROP_ACTIONS - {"give"}):
+                        if st.whom and (st.whom not in (here - {"crowd", st.who}) | (set(pids) if st.verb == "throw" else set()) or st.verb in PROP_ACTIONS - {"give", "throw"}):
                             errs.append(f"{where} line {li}: {st.who} {st.verb} at {st.whom!r}: not a person in this scene")
-                    for rx, need in DEMANDS.items():  # the words name a thing: it must be in the scene
-                        if re.search(rf"\b({rx})\b", ln.say, re.I) and not (need & arts) and not (need & set(ln.offscreen)):
+                    errs += [f"{where} line {li}: think: {parts[0]} is not in the scene" for kind, parts, _ in graphics(ln.graphic) if kind == "think" and parts[0] not in here]
+                    spoken = [w for _, _, w in graphics(ln.graphic)] + [q.partition("~")[2] for kind, parts, _ in graphics(ln.graphic) if kind == "list" for q in parts]
+                    errs += [f"{where} line {li}: graphic word ~{w} is not in the line ({ln.say[:50]!r})" for w in spoken if w and w not in said]
+                    for rx, need in DEMANDS.items():  # the words name a thing: it must be in the scene, or on a card
+                        if re.search(rf"\b({rx})\b", ln.say, re.I) and not (need & (arts | set(graphic_arts(ln.graphic)))) and not (need & set(ln.offscreen)):
                             errs.append(f"{where} line {li}: names {rx.split('|')[0]} but no {'/'.join(sorted(need))} prop "
                                         f"(add it, or list it in offscreen) ({ln.say[:50]!r})")
                     missing = ln.people() - here
@@ -483,6 +536,7 @@ def unacted(s: "Script") -> list[str]:
                 busy = [m.x for m in sc.cast if any(st.who == m.who and st.verb not in SMALL - {"stand", "raise", "point"} for st in did)]
                 used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(x - pr.x) <= 170 for x in busy)  # someone acts at it: sits in the chair, speaks at the stand
                          or re.search(rf"\b(?:{re.escape(pr.art.rstrip('s'))}|(?:{SAID.get(pr.art, '-')})\b)", ln.say, re.I)}
+            used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(m.x - pr.x) <= 260 and any(a.do in ("lie", "sit") for a in m.acts) for m in sc.cast)}  # what they lie or sit on
             people = [m for m in sc.cast if m.who != "crowd"]
             if len(people) >= 2 and dealt * 3 < len(sc.lines):
                 out.append(f"{where}: {len(people)} people but only {dealt} of {len(sc.lines)} lines have them deal with each other")

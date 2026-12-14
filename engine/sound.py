@@ -196,6 +196,17 @@ def sfx(m: dict, dur: float) -> np.ndarray:
                 add(buf, f + 44 / fps, chime, 0.12)
             elif t["style"] == "graphic" and t.get("graphic") in ("pause", "end"):
                 add(buf, f, chime, 0.1)
+            elif t.get("graphic") == "stamp":
+                add(buf, f + 4 / fps, impact, 0.4)
+            elif t.get("graphic") in ("headline", "route"):
+                add(buf, f, whoosh, 0.35)
+                add(buf, f + 14 / fps, pop, 0.12)
+            elif t.get("graphic") == "carve":  # the chisel
+                for k in range(9):
+                    add(buf, f + (10 + 6 * k) / fps, tick, 0.16)
+            elif t.get("graphic") in ("many", "list"):
+                for g in t.get("marks") or [t["enter_frame"] + 4 + 5 * k for k in range(7)]:
+                    add(buf, g / fps, pop, 0.14)
             elif t["style"] == "graphic":
                 add(buf, f - 0.6, riser, 0.06)
                 add(buf, f, pop, 0.12)

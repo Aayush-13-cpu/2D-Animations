@@ -7,9 +7,11 @@ The source is what a person writes; script.json is what the pipeline reads (sche
   == Chapter title | ref
   -- place sky [fx=a,b] [era=levant]
   cast: cid@x[,y[,s]][<][!move] ... crowd~crowd_modern@x*n      ('<' faces left; !lie / !sit / !kneel: so from the start)
-  props: [id=]art@x[,y[,s]][<] ...
+  props: [id=]art@x[,y[,s]][:WORDS_ON_IT][<] ...
   [by>to a=ids e=id:emotion k=1-3 d=id:act,id:act in=id:how out=id:how m=id:walk:x g=year:1931 cut=sea/night q=ask:Why?
    dl=soft v=Luke_1:2 p=1.5 t s=KRAK! f o=ids] text        (no tag: narration by the people named in it)
+      d: act | act:x | act:person | act:prop[:person], each [@word it lands on], several in a row with +   (script_schema.steps)
+      in, out, m: [@word] too      g: explainer graphics, several with +, each [~word]                     (script_schema.graphics)
 Every line is written out with its speaker, actors and every actor's current feeling (carried from line to line)."""
 import json
 import re
@@ -77,6 +79,7 @@ def compile_(src: str) -> tuple[dict, list[str]]:
                 flip = tok.endswith("<")
                 tok = tok.rstrip("<")
                 who, pos = tok.split("@")
+                pos, _, label = pos.partition(":")  # townsign@1640:ANTELOPE
                 costume = None
                 if "~" in who:  # younger~man_ragged@400: wears other art in this scene
                     who, costume = who.split("~")
@@ -87,6 +90,8 @@ def compile_(src: str) -> tuple[dict, list[str]]:
                 m = {("who" if key == "cast" else "art"): who, "x": xs[0]}
                 if pid:
                     m["id"] = pid
+                if label:
+                    m["text"] = label.replace("_", " ")
                 if costume:
                     m["art"] = costume
                 if len(xs) > 1 and xs[1] is not None:
@@ -163,7 +168,9 @@ def compile_(src: str) -> tuple[dict, list[str]]:
             if "q" in attrs:  # q=ask:Which_son_are_you_more_like? / q=pause:Where_is_your_boat_still_full?
                 ln["prompt"] = attrs["q"].replace("_", " ")
             if "g" in attrs:  # g=map:Gulmira / g=year:30_AD / g=count:5000_fed / g=tv:Breaking_news
-                ln["graphic"] = attrs["g"].replace("_", " ")
+                keep = lambda q: q if re.fullmatch(r"@?[a-z0-9_]+", q) and (Path(__file__).parent.parent / "assets" / ("characters/lore" if q[0] == "@" else "props") / f"{q.lstrip('@')}.svg").exists() \
+                    else q.replace("_", " ")  # _ is a space, except in the name of a piece of art
+                ln["graphic"] = re.sub(r"[^:/=+~>]+", lambda m: keep(m.group(0)), attrs["g"])
             if "b" in attrs and meta["channel"] == "lore":
                 ln["balloon"] = attrs["b"]
             if "s" in attrs and meta["channel"] == "lore":

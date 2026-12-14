@@ -62,7 +62,7 @@ const BRUSH_SKIES = {
 // paint (BibleProject's light): bleached gold days, ember dusks, deep teal nights full of stars
 const PAINT_SKIES = {
   dawn:  { top: "#4a6478", bottom: "#f7cf94", orb: [1560, 640, 90, "#fff0c0"], tint: ["#ffd9ae", 0.55], cloud: "#f3d3b4", stars: 20 },
-  day:   { top: "#a9b7a4", bottom: "#fbe9b6", orb: [1600, 190, 84, "#fffbe4"], tint: ["#fff0cf", 0.6], cloud: "#fdf3d8" },
+  day:   { top: "#86b4c4", bottom: "#fdeec0", orb: [1600, 190, 84, "#fffbe4"], tint: ["#fff4dc", 0.45], cloud: "#fdf3d8" },
   dusk:  { top: "#2c3350", bottom: "#e0763f", orb: [500, 650, 96, "#ffd48a"], tint: ["#f3bd9c", 0.75], cloud: "#a8584a", stars: 30 },
   night: { top: "#04141b", bottom: "#17484d", orb: [1640, 190, 50, "#eaf6ee"], tint: ["#86afc0", 0.8], cloud: "#0f3038", stars: 190 },
   storm: { top: "#1a262e", bottom: "#5f7274", orb: null, tint: ["#a3b6be", 0.8], cloud: "#27343c" },
@@ -82,16 +82,18 @@ const FLAT_SKIES = {
 const THEMES = {
   // the gospels as BibleProject paints them: no outlines, one strong light with a warm rim, deep shade on the far side,
   // dust in the beam, chiaroscuro close-ups
-  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.55], shadow: 0.42,
+  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.4], shadow: 0.42,
+            moods: { joy: "#b07a1f", love: "#a04a3c", calm: "#2f7466", sad: "#2d5278", fear: "#4b3d70", anger: "#8e2f25", will: "#9a5f22" }, card: 0.86,
             deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.3, 0.5], fg: "#120c0a" },
   // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette
   lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.42], shadow: 0.34,
+            moods: { joy: "#f0a92e", love: "#d4567a", calm: "#2f7fae", sad: "#2f5590", fear: "#57408f", anger: "#c23a2e", will: "#d9702a" }, card: 0.9,
             deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0.12, 0.3], fg: "#161a2a" },
   // zen as TED-Ed's koans: a loose boiling brush line, two-tone grounds in mint, coral and violet, white squiggles in
   // the air, close-ups on a flat card of colour; figures drawn on twos
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 700, fill: "#FFF8E6", accent: "#E4502E", cc: "#3A1A14", ink: "#5a1f14", plate: "#1F6F6A", dip: "#F8D63A", vignette: ["#5a1f14", 0.12], shadow: 0.16,
             deco: "enso", style: "brush", filter: "brush", skies: BRUSH_SKIES, twos: true, bloom: true, squiggles: true,
-            cards: ["#f4a57e", "#8fd8c8", "#f8d977", "#a9a4ee", "#f2b7c0", "#9fd3e8"], focus: ["#ffffff", 0.16, 0.9], fg: "#2f8d84",
+            moods: { joy: "#f8d977", love: "#f2b7c0", calm: "#8fd8c8", sad: "#9fd3e8", fear: "#a9a4ee", anger: "#f08f70", will: "#f6bf86" }, card: 0.92, focus: ["#ffffff", 0.16, 0.3], fg: "#2f8d84",
             ramps: { bg_far: ["#4ea79d", "#d3f3e8"], bg_mid: ["#8a4a3c", "#fbe6bd"], bg_near: ["#a8553a", "#fbcf9c"] } },
 };
 let TH = THEMES.gospel;
@@ -227,8 +229,11 @@ async function buildCharacter(d, parent, scene) {
     if (n) joints[j] = { n, pivot: n.getAttribute("data-pivot") };
   }
   // what folds when someone kneels or sits: the clothes' body (not the arms), and whether it is a robe to the ground
-  const body = [...svg.querySelector("#torso").children].filter(n => !/^(arm|forearm)_/.test(n.id)).map(n => ({ n, tf: n.getAttribute("transform") || "" }));
+  const body = [...svg.querySelector("#torso").children].filter(n => !/^(arm|forearm|lap)_/.test(n.id)).map(n => ({ n, tf: n.getAttribute("transform") || "" }));
   const shoes = ["leg_left", "leg_right"].map(j => svg.querySelector(`#${j} > g > path:last-child`)).filter(Boolean);
+  const shins = ["leg_left", "leg_right"].map(j => svg.querySelector(`#${j} > g > path:first-child`)).filter(Boolean);
+  const laps = ["kneel", "sit", "chair"].map(k => svg.querySelector(`#lap_${k}`));
+  const rigBuild = +(svg.querySelector("#char_root > g")?.getAttribute("transform")?.match(/scale\(([\d.]+)/)?.[1] ?? 1);
   let hem = null;
   const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
   const hands = ["left", "right"].map(s => [...svg.querySelectorAll(`[id^="hand_${s}_"]`)]);
@@ -277,25 +282,39 @@ async function buildCharacter(d, parent, scene) {
       // Front-view kneeling: the thighs foreshorten to the knees and the feet go out of sight; a robe folds wide onto
       // the floor (sitting too). adapt.SINK lowers the hips by the same amounts.
       const fold = (lo, hi) => track(d.beats, b => b.pose?.leg_left == null ? null : +(Math.abs(b.pose.leg_left) >= lo && Math.abs(b.pose.leg_left) < hi), 0, fp);
-      const knees = fold(30, 60), down = fold(30, 999);
+      const folds = [fold(30, 60), fold(70, 85), fold(85, 999)], [knees, cross, chair] = folds, down = Math.max(knees, cross);
       hem ??= Math.max(...body.map(({ n }) => { const b = n.getBBox(); return b.height ? b.y + b.height : -99; }));
-      const robe = hem > -16, sy = robe ? lerp(1, (97 - 24 * knees - 20 * (down - knees)) / (98 + hem), down) : 1, sx = robe ? 1 + 0.16 * down : 1;
+      // on a seat the feet still reach the floor: the shins and a robe grow by the gap under the soles
+      const gap = chair ? Math.min(40, Math.max(0, ((base.y ?? 0) - tr.y) / tr.scale / rigBuild)) * chair : 0;
+      const robe = hem > -16, floor = down ? (34 * knees + 28 * cross) / down / rigBuild : 0;  // how far up the figure the floor now is (adapt.SINK)
+      const sy = lerp(1, Math.min(1, (96 - floor) / (98 + hem)), down) * (robe ? 1 + gap / 98 : 1), sx = robe ? 1 + 0.12 * down : 1;
       for (const { n, tf } of body) n.setAttribute("transform", `translate(0 -98) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 98) ${tf}`);
-      for (const n of shoes) n.setAttribute("display", knees > 0.6 || robe && down > 0.6 ? "none" : "inline");
+      laps.forEach((n, i) => {
+        if (!n) return;
+        n.setAttribute("display", folds[i] > 0.5 ? "inline" : "none");
+        n.setAttribute("transform", `rotate(${(-torso).toFixed(3)} 0 -30) translate(0 -34) scale(${lerp(0.8, 1, folds[i]).toFixed(3)} 1) translate(0 34)`);  // the legs stay on the floor while the body leans
+      });
+      const bent = down > 0.5 && laps[0];
+      for (const n of shoes) n.setAttribute("transform", gap ? `translate(0 ${gap.toFixed(2)})` : "");
+      for (const n of shins) n.setAttribute("transform", gap ? `translate(0 -34) scale(1 ${(1 + gap / 34).toFixed(3)}) translate(0 34)` : "");
       const turn = {};
       for (const [j, { n, pivot }] of Object.entries(joints)) {
         if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
         const legs = j.startsWith("leg");
-        const at = b => legs && Math.abs(b.pose?.[j]) >= 30 && Math.abs(b.pose[j]) < 60 ? 0 : b.pose?.[j];  // (kneeling folds the leg, it does not swing it)
+        const at = b => legs && Math.abs(b.pose?.[j]) >= 30 ? 0 : b.pose?.[j];  // (a folded leg is not swung)
         let deg = track(d.beats, at, 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
         turn[j] = deg;
         if (j === "head") {
           deg += 2.0 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
           n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
-        } else if (legs && knees > 0) {
+        } else if (legs && down > 0) {  // going down: the legs shorten toward us until the lap takes over
           const [px, py] = pivot.split(" ").map(Number);
-          n.setAttribute("transform", `translate(${(px + Math.sign(px) * 4 * knees).toFixed(2)} ${py}) rotate(${deg.toFixed(3)}) scale(${(1 + 0.15 * knees).toFixed(3)} ${(1 - 0.62 * knees).toFixed(3)}) translate(${-px} ${-py})`);
-        } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
+          n.setAttribute("display", bent ? "none" : "inline");
+          n.setAttribute("transform", `translate(${px} ${py}) rotate(${deg.toFixed(3)}) scale(1 ${(1 - 0.7 * down).toFixed(3)}) translate(${-px} ${-py})`);
+        } else {
+          if (legs) n.setAttribute("display", "inline");
+          n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
+        }
       }
       let expr = d.rig.expression || "neutral", mouth = "X", aim = lookDir;
       for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; if (b.look != null) aim = b.look; }
@@ -376,7 +395,7 @@ function buildText(d, parent, sc) {
   if (d.style === "sfx") return buildSfx(d, parent, sc);
   if (d.style === "focus") return buildFocus(d, parent);
   if (d.style === "label") return buildLabel(d, parent, sc);
-  if (d.style === "graphic") return buildGraphic(d, parent);
+  if (d.style === "graphic") return DEVICES.has(d.graphic) ? buildDevice(d, parent, sc) : buildGraphic(d, parent);
   if (d.style === "cc" && TH.style === "flat") return buildBox({ ...d, style: "box" }, parent);  // comics letter narration in boxes
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   // chapter card: the title on a full frame of the theme's ink with a soft vignette, not over the action
@@ -587,6 +606,189 @@ function buildLabel(d, parent, sc) {  // explainer name tag: a lowercase name be
     },
   };
 }
+// ---------- explainer devices: what a line says when nobody on stage can act it out ----------
+// A full card (headline, carve, many, list, route) takes the whole frame for its moment; a stamp lands on the shot; a thought
+// hangs by a head. d.text is the script's payload after "kind:"; d.marks the frame each part is spoken on.
+async function artOf(name) {  // a prop, or "@character": head and chest only
+  const who = name.startsWith("@"), svg = await loadSvg(who ? `characters/${M.theme}/${name.slice(1)}.svg` : `props/${name}.svg`);
+  if (who) for (const part of ["eyes", "eyebrows", "mouth"]) svg.querySelectorAll(`[id^="${part}_"]`).forEach(n => n.setAttribute("display", ["eyes_neutral", "eyebrows_neutral", "mouth_X"].includes(n.id) ? "inline" : "none"));
+  const [vx, vy, vw, vh] = who ? [-72, -222, 144, 150] : (svg.getAttribute("viewBox") || "0 0 100 100").split(/[\s,]+/).map(Number);
+  return { svg, vx, vy, vw, vh, who };
+}
+function placeArt(a, parent, cx, cy, w, h, clip) {  // centred in a w x h box
+  const k = Math.min(w / a.vw, h / a.vh), g = el("g", { transform: `translate(${cx - (k * a.vw) / 2} ${cy - (k * a.vh) / 2}) scale(${k})` }, parent);
+  const n = a.svg.cloneNode(true);
+  n.vb = a.svg.vb;
+  if (a.who) {  // the rig's own viewBox is taller: show only the bust
+    n.setAttribute("viewBox", `${a.vx} ${a.vy} ${a.vw} ${a.vh}`); n.setAttribute("overflow", "hidden");
+  }
+  n.setAttribute("width", a.vw); n.setAttribute("height", a.vh);
+  g.append(n);
+  return g;
+}
+async function buildDevice(d, parent, sc) {
+  const g = el("g", {}, parent), r = rng(hash(d.text) + 11), dark = TH.style !== "brush", ink = TH.style === "brush" ? TH.ink : "#17141a";
+  const T = (x, y, size, fill, attrs, to) => el("text", { x, y, "font-family": TH.display, "font-weight": TH.weight, "font-size": size, fill, "text-anchor": "middle", "dominant-baseline": "central", ...attrs }, to || g);
+  const parts = d.text.split("/"), span = d.exit_frame - d.enter_frame, marks = d.marks || [];
+  const fits = [];  // shrink a line of type to a width once it is laid out
+  const shrink = (n, max) => fits.push(() => { const w = n.getComputedTextLength(), z = +n.getAttribute("font-size"); if (w > max) n.setAttribute("font-size", (z * max / w).toFixed(1)); });
+  let draw;
+  // the card behind: the theme's plate, a soft light, slow rays, so it is never a still frame
+  const ground = (tone) => {
+    const c = el("g", {}, g), id = `dev${++SWEEPS}`, rg = el("radialGradient", { id, cx: 0.5, cy: 0.45, r: 0.8 }, g);
+    el("stop", { offset: 0, "stop-color": mix(tone, "#ffffff", 0.22) }, rg); el("stop", { offset: 0.6, "stop-color": tone }, rg); el("stop", { offset: 1, "stop-color": mix(tone, ink, 0.45) }, rg);
+    el("rect", { width: W, height: H, fill: `url(#${id})` }, c);
+    const spin = el("g", { opacity: 0.1 }, c);
+    for (let i = 0; i < 12; i++) el("path", { d: `M0 0 L${1400 * Math.cos(i * Math.PI / 6 - 0.11)} ${1400 * Math.sin(i * Math.PI / 6 - 0.11)} L${1400 * Math.cos(i * Math.PI / 6 + 0.11)} ${1400 * Math.sin(i * Math.PI / 6 + 0.11)} Z`, fill: "#fff" }, spin);
+    return p => spin.setAttribute("transform", `translate(${W / 2} ${H * 0.45}) rotate(${(p * 0.2).toFixed(2)})`);
+  };
+  const tone = { headline: TH.moods.will, carve: TH.moods.calm, many: TH.moods.joy, list: TH.plate, route: TH.moods.sad }[d.graphic];
+  if (d.graphic === "headline") {  // a front page spins in: the headline, a deck, a photograph of who it is about
+    const turn = ground(tone), page = el("g", {}, g), PW = 1120, PH = 800, x0 = -PW / 2, y0 = -PH / 2;
+    const [head, deck = "", who = ""] = parts;
+    el("rect", { x: x0 + 14, y: y0 + 16, width: PW, height: PH, fill: "#000", opacity: 0.28 }, page);
+    el("rect", { x: x0, y: y0, width: PW, height: PH, fill: "#f4ecd8", stroke: ink, "stroke-width": 5 }, page);
+    T(0, y0 + 62, 62, "#2a2522", { "font-family": "'Cinzel', serif", "font-weight": 700, "letter-spacing": 6 }, page).textContent = "THE MORNING NEWS";
+    el("path", { d: `M${x0 + 40} ${y0 + 106} H${-x0 - 40} M${x0 + 40} ${y0 + 114} H${-x0 - 40}`, stroke: "#2a2522", "stroke-width": 3 }, page);
+    const photo = who ? await artOf(who) : null, left = photo ? x0 + 460 : x0 + 50, mid = photo ? (left - x0 - 50) / 2 : 0;
+    const ls = head.split(" "), half = ls.length > 2 ? Math.ceil(ls.length / 2) : ls.length, rows = [ls.slice(0, half).join(" "), ls.slice(half).join(" ")].filter(Boolean);
+    rows.forEach((row, i) => { const t = T(mid + (photo ? 180 : 0), y0 + 206 + i * 122 + (rows.length < 2 ? 50 : 0), 138, "#16120f", { "font-family": BODY, "font-weight": 800, "letter-spacing": 1 }, page); t.textContent = row.toUpperCase(); shrink(t, photo ? 620 : PW - 120); });
+    if (deck) { const t = T(mid + (photo ? 180 : 0), y0 + 420, 44, "#4a423a", { "font-family": "'Cormorant Garamond', serif", "font-weight": 700, "font-style": "italic" }, page); t.textContent = deck; shrink(t, photo ? 600 : PW - 160); }
+    if (photo) {
+      el("rect", { x: x0 + 50, y: y0 + 140, width: 380, height: 430, fill: "#b9b2a2", stroke: "#2a2522", "stroke-width": 4 }, page);
+      const pic = placeArt(photo, page, x0 + 240, y0 + 372, 360, 392); pic.setAttribute("filter", "url(#newsprint)");
+    }
+    for (let c = 0; c < 4; c++) for (let i = 0; i < 9; i++) {  // the columns
+      const x = x0 + 50 + c * 258, y = y0 + (c < 2 && photo ? 600 : 480) + i * 22;
+      if (y < y0 + PH - 30) el("rect", { x, y, width: i === 8 ? 150 : 236 - 26 * r(), height: 8, fill: "#8d8473", opacity: 0.8 }, page);
+    }
+    draw = p => {
+      const k = EASE.easeOutCubic(clamp01(p / 15)), hold = Math.max(0, p - 15);
+      turn(p);
+      page.setAttribute("transform", `translate(${W / 2} ${H / 2}) rotate(${(lerp(-400, -4, k) + 0.012 * hold).toFixed(2)}) scale(${(lerp(0.08, 1, k) * (1 + 0.0007 * hold)).toFixed(4)})`);
+    };
+  } else if (d.graphic === "carve") {  // words cut into stone, letter by letter, dust falling from the newest
+    const turn = ground(tone), slab = el("g", {}, g), stone = { gospel: "#cdbb96", zen: "#f1ead9", lore: "#9aa0ab" }[M.theme], SW_ = 1400, SH_ = 240 + 170 * parts.length;
+    el("rect", { x: -SW_ / 2 + 16, y: -SH_ / 2 + 20, width: SW_, height: SH_, rx: 18, fill: "#000", opacity: 0.25 }, slab);
+    el("rect", { x: -SW_ / 2, y: -SH_ / 2, width: SW_, height: SH_, rx: 18, fill: stone, stroke: ink, "stroke-width": 6 }, slab);
+    el("rect", { x: -SW_ / 2 + 34, y: -SH_ / 2 + 34, width: SW_ - 68, height: SH_ - 68, rx: 8, fill: "none", stroke: mix(stone, ink, 0.25), "stroke-width": 5 }, slab);
+    for (let i = 0; i < 60; i++) el("circle", { cx: (r() - 0.5) * (SW_ - 40), cy: (r() - 0.5) * (SH_ - 40), r: 1.5 + 2.5 * r(), fill: mix(stone, r() > 0.5 ? "#ffffff" : ink, 0.3), opacity: 0.6 }, slab);
+    el("path", { d: `M${-SW_ / 2} ${-SH_ * 0.2} l60 24 l34 -14 l70 40 M${SW_ / 2} ${SH_ * 0.24} l-80 -20 l-30 18 l-64 -30`, fill: "none", stroke: mix(stone, ink, 0.35), "stroke-width": 3 }, slab);
+    const cuts = [], marksX = [];
+    parts.forEach((row, i) => {
+      const y = (i - (parts.length - 1) / 2) * 170, size = 150, words = row.toUpperCase();
+      const lit = T(0, y + 4, size, mix(stone, "#ffffff", 0.7), { "letter-spacing": 10 }, slab), cut = T(0, y, size, mix(stone, ink, 0.78), { "letter-spacing": 10 }, slab);
+      for (const n of [lit, cut]) [...words].forEach(ch => { const t = el("tspan", {}, n); t.textContent = ch === " " ? "\u00a0" : ch; });
+      shrink(lit, SW_ - 180); shrink(cut, SW_ - 180);
+      [...words].forEach((_, j) => cuts.push([lit.children[j], cut.children[j], cut, j, y]));
+    });
+    const dust = [...Array(16)].map(() => [el("circle", { r: 3 + 5 * r(), fill: mix(stone, "#ffffff", 0.3) }, slab), r(), r()]);
+    const t0 = 8, t1 = Math.max(t0 + 14, Math.min(span * 0.62, 70));
+    draw = p => {
+      const k = EASE.easeOutCubic(clamp01(p / 10)), n = cuts.length * clamp01((p - t0) / (t1 - t0));
+      turn(p);
+      slab.setAttribute("transform", `translate(${W / 2} ${H / 2 + 40 * (1 - k)}) scale(${(0.94 + 0.06 * k + 0.0009 * p).toFixed(4)})`);
+      cuts.forEach(([a, b], i) => { const o = clamp01(n - i).toFixed(2); a.setAttribute("opacity", o); b.setAttribute("opacity", o); });
+      const at = cuts[Math.min(cuts.length - 1, Math.floor(n))], live = n > 0 && n < cuts.length;
+      const box = live ? at[2].getExtentOfChar(Math.min(at[3], at[2].getNumberOfChars() - 1)) : null;
+      dust.forEach(([c, a, b]) => { const q = (p * 0.06 + a) % 1; c.setAttribute("opacity", live ? (0.9 * (1 - q)).toFixed(2) : 0); if (box) { c.setAttribute("cx", (box.x + box.width * (0.5 + (b - 0.5) * (1 + 2 * q))).toFixed(1)); c.setAttribute("cy", (box.y + box.height * (0.7 + 0.9 * q * q)).toFixed(1)); } });
+    };
+  } else if (d.graphic === "many") {  // one becomes a crowd: copies pop in across the frame while the number runs up
+    const [art, count, label = ""] = parts, N = parseInt(count, 10) || 10, turn = ground(tone), a = await artOf(art);
+    const shown = Math.min(N, 60), cols = Math.ceil(Math.sqrt(shown * 1.9 * a.vh / a.vw * 1.4)) || 1, rows = Math.ceil(shown / cols), cw = 1720 / cols, ch = 700 / rows;
+    const items = [];
+    for (let i = 0; i < shown; i++) {
+      const c = i % cols, q = Math.floor(i / cols), n = el("g", {}, g), last = q === rows - 1 ? (shown - cols * q) : cols;
+      placeArt(a, n, 0, 0, cw * 0.86, ch * 0.86);
+      items.push([n, W / 2 + (c - (last - 1) / 2) * cw, 70 + ch * (q + 0.5)]);
+    }
+    const num = T(W / 2, 880, 190, TH.fill, { stroke: ink, "stroke-width": 18, "paint-order": "stroke", "stroke-linejoin": "round" }), lab = T(W / 2, 1010, 64, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: ink, "stroke-width": 12, "paint-order": "stroke", "stroke-linejoin": "round" });
+    lab.textContent = label;
+    draw = p => {
+      turn(p);
+      items.forEach(([n, x, y], i) => { const k = EASE.easeOutBack(clamp01((p - 4 - (i * 34) / shown) / 9)); n.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.12 + i * 0.7)).toFixed(1)}) scale(${Math.max(0, k).toFixed(3)})`); });
+      num.textContent = Math.round(N * EASE.easeOutCubic(clamp01((p - 4) / 40))).toLocaleString("en-US");
+      num.setAttribute("transform", `translate(${W / 2} 880) scale(${(0.7 + 0.3 * EASE.easeOutBack(clamp01(p / 12))).toFixed(3)}) translate(${-W / 2} -880)`);
+      lab.setAttribute("opacity", clamp01((p - 14) / 10).toFixed(2));
+    };
+  } else if (d.graphic === "list") {  // two to five things, each slapped down on the word that names it
+    const turn = ground(tone), items = parts.map(q => q.split("=")), n = items.length, cw = Math.min(520, 1760 / n), cards = [];
+    for (let i = 0; i < n; i++) {
+      const [art, label = ""] = items[i], c = el("g", {}, g), w = cw - 40, x = W / 2 + (i - (n - 1) / 2) * cw;
+      el("rect", { x: -w / 2 + 10, y: -290 + 14, width: w, height: 580, rx: 26, fill: "#000", opacity: 0.3 }, c);
+      el("rect", { x: -w / 2, y: -290, width: w, height: 580, rx: 26, fill: TH.style === "brush" ? "#fff6e4" : "#f6efdc", stroke: ink, "stroke-width": 7 }, c);
+      el("rect", { x: -w / 2 + 22, y: -268, width: w - 44, height: 400, rx: 16, fill: Object.values(TH.moods)[(i * 2 + 1) % 7] }, c);
+      const pic = el("g", {}, c); placeArt(await artOf(art), pic, 0, -68, w - 110, 330);
+      const t = T(0, 210, 62, ink, { "font-family": BODY, "font-weight": 800 }, c); t.textContent = label; shrink(t, w - 50);
+      cards.push([c, pic, x, marks[i] != null ? marks[i] - d.enter_frame : Math.round((i * Math.max(0, span - 40)) / n)]);
+    }
+    draw = p => {
+      turn(p);
+      cards.forEach(([c, pic, x, at], i) => {
+        const q = clamp01((p - at + 3) / 9), k = EASE.easeOutBack(q), tilt = (i % 2 ? 1 : -1) * 2.2;
+        c.setAttribute("display", q > 0 ? "inline" : "none");
+        c.setAttribute("transform", `translate(${x} ${(H / 2 + 260 * (1 - k)).toFixed(1)}) rotate(${(tilt + 8 * (1 - k) + 0.5 * Math.sin(p * 0.06 + i)).toFixed(2)}) scale(${(0.6 + 0.4 * k).toFixed(3)})`);
+        pic.setAttribute("transform", `translate(0 ${(6 * Math.sin(p * 0.11 + i * 1.3)).toFixed(1)}) rotate(${(2 * Math.sin(p * 0.07 + i)).toFixed(2)})`);
+      });
+    };
+  } else if (d.graphic === "route") {  // a journey: a dotted line runs from stop to stop over a drawn map, the vehicle on it
+    const [way, art = "jetliner"] = parts, stops = way.split(">"), n = stops.length;
+    const sea = { gospel: "#5f93a3", zen: "#9fd3d0", lore: "#2f6f9f" }[M.theme], land = { gospel: "#e2cb95", zen: "#fbe3b8", lore: "#8fbf72" }[M.theme];
+    el("rect", { width: W, height: H, fill: sea }, g);
+    const waves = [...Array(26)].map(() => { const x = r() * W, y = r() * H; return [el("path", { d: "M-34 0 q17 -14 34 0 t34 0", fill: "none", stroke: mix(sea, "#ffffff", 0.35), "stroke-width": 5, "stroke-linecap": "round" }, g), x, y, r() * 6]; });
+    const pts = stops.map((_, i) => [190 + (i * 1540) / Math.max(1, n - 1), H * (0.56 + 0.15 * Math.sin(i * 2.1 + 0.6))]);
+    pts.forEach(([x, y], i) => { const blob = []; for (let k = 0; k < 14; k++) { const a = k / 14 * 2 * Math.PI, q = (n > 3 ? 120 : 190) * (0.8 + 0.4 * r()); blob.push([x + q * 1.25 * Math.cos(a), y + 30 + q * 0.75 * Math.sin(a)]); }
+      const mid = blob.map((b, k) => { const c = blob[(k + 1) % blob.length]; return `${b[0].toFixed(0)} ${b[1].toFixed(0)} ${((b[0] + c[0]) / 2).toFixed(0)} ${((b[1] + c[1]) / 2).toFixed(0)}`; });
+      const s0 = blob[blob.length - 1], c0 = blob[0]; el("path", { d: `M${((s0[0] + c0[0]) / 2).toFixed(0)} ${((s0[1] + c0[1]) / 2).toFixed(0)} Q${mid.join(" Q")} Z`, fill: land, stroke: mix(land, ink, 0.5), "stroke-width": 6, "stroke-linejoin": "round" }, g); });
+    const seg = pts.slice(1).map(([x, y], i) => { const [a, b] = pts[i]; return `${i ? "" : `M${a} ${b - 20}`} Q${(a + x) / 2} ${Math.min(b, y) - 250} ${x} ${y - 20}`; }).join("");
+    const full = el("path", { d: seg, fill: "none", stroke: "none" }, g), trail = el("path", { fill: "none", stroke: "#ffffff", "stroke-width": 12, "stroke-dasharray": "4 26", "stroke-linecap": "round" }, g);
+    const tags = stops.map((name, i) => { const c = el("g", {}, g), [x, y] = pts[i]; el("circle", { cx: x, cy: y - 20, r: 17, fill: TH.accent, stroke: "#fff", "stroke-width": 6 }, c);
+      const t = T(x, y + 92, 60, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: ink, "stroke-width": 13, "paint-order": "stroke", "stroke-linejoin": "round" }, c); t.textContent = name; shrink(t, 1640 / n); return [c, x, y]; });
+    const ride = el("g", {}, g), a = await artOf(art), body = el("g", {}, ride); placeArt(a, body, 0, 0, 270, 190);
+    let len = 0; fits.push(() => { len = full.getTotalLength(); });
+    draw = p => {
+      waves.forEach(([w, x, y, ph]) => w.setAttribute("transform", `translate(${(x + 16 * Math.sin(p * 0.05 + ph)).toFixed(1)} ${y.toFixed(1)})`));
+      const k = EASE.easeInOutCubic(clamp01((p - 8) / Math.max(20, span - 26))), L = len * k, q = full.getPointAtLength(L), q2 = full.getPointAtLength(Math.min(len, L + 6)), q0 = full.getPointAtLength(Math.max(0, L - 6));
+      const steps = []; for (let z = 0; z <= L; z += 30) { const v = full.getPointAtLength(z); steps.push(`${z ? "L" : "M"}${v.x.toFixed(1)} ${v.y.toFixed(1)}`); }
+      trail.setAttribute("d", steps.join(" ") || "M0 0");
+      const ang = Math.max(-28, Math.min(28, Math.atan2(q2.y - q0.y, q2.x - q0.x) * 180 / Math.PI));
+      ride.setAttribute("transform", `translate(${q.x.toFixed(1)} ${(q.y - 60 + 4 * Math.sin(p * 0.3)).toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      tags.forEach(([c, x, y], i) => { const at = n > 1 ? i / (n - 1) : 0, o = EASE.easeOutBack(clamp01((k - at + 0.06) / 0.08)); c.setAttribute("transform", `translate(${x} ${y}) scale(${Math.max(0, i ? o : 1).toFixed(3)}) translate(${-x} ${-y})`); });
+    };
+  } else if (d.graphic === "stamp") {  // a rubber stamp slams on the shot, above the heads
+    const red = TH.style === "brush" ? "#c8371f" : "#d3261c", m = el("g", {}, g), t = T(0, 4, 150, red, { "font-family": BODY, "font-weight": 900, "letter-spacing": 8 }, m);
+    t.textContent = d.text.toUpperCase();
+    const box = el("rect", { fill: "#fff7ea", "fill-opacity": 0.9, stroke: red, "stroke-width": 15, rx: 20 }), inner = el("rect", { fill: "none", stroke: red, "stroke-width": 5, rx: 12 });
+    m.insertBefore(box, t); m.insertBefore(inner, t); shrink(t, 1300);
+    fits.push(() => { const w = t.getComputedTextLength() + 110; for (const [n, i] of [[box, 0], [inner, 18]]) { n.setAttribute("x", -w / 2 + i); n.setAttribute("y", -110 + i); n.setAttribute("width", w - 2 * i); n.setAttribute("height", 220 - 2 * i); } });
+    draw = p => { const k = clamp01(p / 5), z = lerp(2.6, 1, EASE.easeInCubic ? EASE.easeInCubic(k) : k * k * k), jig = p > 5 && p < 13 ? 5 * (1 - (p - 5) / 8) * Math.sin(p * 2.6) : 0;
+      m.setAttribute("transform", `translate(${(W / 2 + jig).toFixed(1)} ${H * 0.2}) rotate(-7) scale(${(z * (1 + 0.0004 * p)).toFixed(4)})`); m.setAttribute("opacity", clamp01(p / 3).toFixed(2)); };
+  } else {  // think: what is on someone's mind, in a cloud by their head
+    const [who, art] = parts, cloud = el("g", {}, g), dots = [0, 1].map(i => el("ellipse", { rx: 25 - 9 * i, ry: 20 - 7 * i, fill: "#fff", stroke: ink, "stroke-width": 6 }, g));
+    const lob = []; for (let i = 0; i < 11; i++) { const a = i / 11 * 2 * Math.PI; lob.push([215 * Math.cos(a), 150 * Math.sin(a), 74 + 16 * r()]); }
+    lob.forEach(([x, y, q]) => el("circle", { cx: x, cy: y, r: q + 4, fill: ink }, cloud)); el("ellipse", { rx: 225, ry: 160, fill: "#fff" }, cloud); lob.forEach(([x, y, q]) => el("circle", { cx: x, cy: y, r: q - 3, fill: "#fff" }, cloud));
+    const pic = el("g", {}, cloud); placeArt(await artOf(art), pic, 0, 0, 360, 270);
+    draw = p => {
+      const a = sc.byId[d.speaker]?.at;
+      if (!a) return g.setAttribute("opacity", 0);
+      const [hx, hy] = toScreen(a.x, a.y - 138 * a.s), hr = 48 * a.s * CAM.zoom, side = hx > W / 2 ? -1 : 1, size = Math.min(1.25, Math.max(0.8, hr / 150));
+      const x = Math.min(W - 330 * size, Math.max(330 * size, hx + side * (hr + 300 * size))), y = Math.min(H * 0.5, Math.max(250 * size, hy - hr * 0.7)), k = EASE.easeOutBack(clamp01((p - 6) / 12));
+      cloud.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.07)).toFixed(1)}) scale(${(size * Math.max(0.01, k)).toFixed(3)})`);
+      pic.setAttribute("transform", `rotate(${(2 * Math.sin(p * 0.08)).toFixed(2)})`);
+      dots.forEach((c, i) => { const q = 0.30 - 0.14 * i, ex = hx + side * hr * 0.9, ey = hy - hr * 0.5; c.setAttribute("cx", lerp(ex, x, q + 0.12).toFixed(1)); c.setAttribute("cy", lerp(ey, y, q).toFixed(1)); c.setAttribute("opacity", clamp01((p - 5 * (1 - i)) / 4).toFixed(2)); });
+    };
+  }
+  return {
+    g, fit() { fits.forEach(fn => fn()); },
+    render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline"); g.setAttribute("opacity", life.pOut.toFixed(3));
+      draw(f - d.enter_frame);
+    },
+  };
+}
+const DEVICES = new Set(["headline", "carve", "many", "list", "route", "stamp", "think"]);
 function buildGraphic(d, parent) {  // explainer graphics over the shot: a year card, a counter, a map pin, a TV frame
   const g = el("g", {}, parent), r = rng(hash(d.text) + 7), sh = { "paint-order": "stroke", "stroke-linejoin": "round" };
   const font = TH.display, ink = "#1e1a17", paper = TH.style === "brush" ? "#efe6d3" : "#f6efdc";
@@ -874,7 +1076,7 @@ const FX_BUILDERS = {
     return t => { const p = EASE.easeOutCubic(clamp01(t / 3)); d.setAttribute("transform", `translate(${W / 2 + 60 * Math.sin(t)} ${lerp(-60, H * 0.28, p) + 8 * Math.sin(t * 3)}) scale(2.4)`); wing.setAttribute("transform", `rotate(${25 * Math.sin(t * 9)} 4 -4)`); };
   },
   mist(g) {
-    const bands = [0, 1, 2].map(i => el("ellipse", { cx: W / 2, cy: H * 0.8 + i * 45, rx: W * 0.6, ry: 36 + i * 10, fill: "#ffffff", opacity: 0.16 }, g));
+    const bands = [0, 1, 2].map(i => el("ellipse", { cx: W / 2, cy: H * 0.97 + i * 26, rx: W * 0.7, ry: 40 + i * 14, fill: "#ffffff", opacity: 0.14 }, g));
     return t => bands.forEach((b, i) => b.setAttribute("transform", `translate(${120 * Math.sin(t * 0.15 + i * 2)} 0)`));
   },
   ripples(g) {
@@ -894,7 +1096,7 @@ const FX_BUILDERS = {
 };
 
 // ---------- stage ----------
-let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, LOOK = [], current = -1;
+let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, RAYS = null, LOOK = [], current = -1;
 let SHAFT = null, BLOOM = null;
 async function init() {
   const video = PARAMS.get("video");
@@ -931,13 +1133,24 @@ async function init() {
     el("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 90, xChannelSelector: "R", yChannelSelector: "G" }, rg);
   }
   const vig = el("radialGradient", { id: "vignette", cx: 0.5, cy: 0.5, r: 0.75 }, defs);
+  el("filter", { id: "newsprint" }, defs).append(el("feColorMatrix", { type: "matrix", values: "0.30 0.55 0.10 0 0.04  0.29 0.53 0.10 0 0.03  0.26 0.48 0.09 0 0.01  0 0 0 1 0" }));  // a photograph in a newspaper
   el("stop", { offset: 0.55, "stop-color": TH.vignette[0], "stop-opacity": 0 }, vig);
   el("stop", { offset: 1, "stop-color": TH.vignette[0], "stop-opacity": TH.vignette[1] }, vig);
   const world = el("g", {}, stage);
   const cutSets = M.scenes.flatMap(s => s.cutaways || []);  // B-roll: other sets and skies a scene cuts away to
   const sets = [...new Set([...M.scenes.map(s => s.background), ...cutSets.map(c => c.background)])];
   for (const [name, k] of PARALLAX) {
-    if (name === "bg_near") HAZE = el("rect", { width: W, height: H, opacity: 0 }, world);  // depth: air between backdrop and actors
+    if (name === "bg_near") {  // depth: air between backdrop and actors; behind a face, the colour of what they feel
+      HAZE = el("rect", { width: W, height: H, opacity: 0 }, world);
+      for (const [mood, c] of Object.entries(TH.moods)) {
+        const rg = el("radialGradient", { id: `mood-${mood}`, cx: 0.5, cy: 0.42, r: 0.75 }, defs);
+        for (const [o, tone] of [[0, mix(c, "#ffffff", 0.3)], [0.5, c], [1, mix(c, TH.ink, TH.twos ? 0.06 : 0.42)]]) el("stop", { offset: o, "stop-color": tone }, rg);
+      }
+      RAYS = el("g", { opacity: 0 }, world);  // strong feelings get slow rays behind the head
+      const spin = el("g", {}, RAYS);
+      for (let i = 0; i < 14; i++) el("path", { d: `M0 0 L${1500 * Math.cos((i * Math.PI) / 7 - 0.1)} ${1500 * Math.sin((i * Math.PI) / 7 - 0.1)} L${1500 * Math.cos((i * Math.PI) / 7 + 0.1)} ${1500 * Math.sin((i * Math.PI) / 7 + 0.1)} Z`, fill: "#ffffff" }, spin);
+      LOOK.push(f => { if (RAYS.getAttribute("opacity") !== "0") spin.setAttribute("transform", `translate(${W / 2} ${H * 0.42}) rotate(${(f * 0.16).toFixed(2)})`); });
+    }
     const g = el("g", {}, world);
     LAYERS.push({ g, k });
     if (name === "bg_far") for (const sky of new Set([...M.scenes, ...cutSets].map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
@@ -948,6 +1161,8 @@ async function init() {
       repaint(svg, TH.ramps?.[name]);
       holder.append(svg);
       (BG[set] ||= []).push(holder);
+      const runs = [...svg.querySelectorAll(".scroll")].map(n => [n, +n.dataset.w, +n.dataset.v]);  // what a train window passes: a strip drawn twice, w wide, v a frame
+      if (runs.length) LOOK.push(f => { if (holder.getAttribute("display") !== "none") for (const [n, w, v] of runs) n.setAttribute("transform", `translate(${(-(f * v) % w).toFixed(1)} 0)`); });
       const amb = [...svg.querySelectorAll(".sway,.bob,.ripple")].map((n, i) => [n, n.getAttribute("class"), n.dataset.p || "0 0", i * 1.7]);
       if (amb.length) LOOK.push(f => {  // the set breathes: palms and reeds sway, boats bob, water runs (only while shown)
         if (holder.getAttribute("display") === "none") return;
@@ -1022,7 +1237,7 @@ async function init() {
       for (const d of [...c.props].sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) cw.actors.push(await buildProp(d, cw.world));
       sc.cuts.push(cw);
     }
-    for (const t of s.text) sc.texts.push(buildText(t, sc.overlay, sc));
+    for (const t of s.text) sc.texts.push(await buildText(t, sc.overlay, sc));
     sc.texts.sort((a, b) => (b.box ? 1 : 0) - (a.box ? 1 : 0));  // caption boxes first: balloons keep clear of them
     SCENES.push(sc);
   }
@@ -1090,8 +1305,10 @@ function renderFrame(frameNumber, fps = 30) {
   // behind a medium or closer shot the set drops back: shaded (paint, flat), or gone under a card of flat colour (brush).
   // The step between shot sizes is also what makes a cut read as a cut (the gate's scene score)
   const [veil, medium, close] = TH.focus, tight = sh.focus && sh.shot !== "medium";
-  HAZE.setAttribute("fill", TH.cards && tight ? TH.cards[(hash(s.id) + k) % TH.cards.length] : veil);
-  HAZE.setAttribute("opacity", tight ? close : sh.focus ? medium : 0);
+  const mood = tight && TH.moods[sh.mood] ? sh.mood : null;
+  HAZE.setAttribute("fill", mood ? `url(#mood-${mood})` : veil);
+  HAZE.setAttribute("opacity", mood ? TH.card : tight ? close : sh.focus ? medium : 0);
+  RAYS.setAttribute("opacity", mood && ["joy", "anger", "fear", "will"].includes(mood) && !TH.twos ? 0.13 : 0);
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
   FRONT.setAttribute("display", wide ? "inline" : "none");

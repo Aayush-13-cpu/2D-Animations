@@ -93,7 +93,9 @@ class KineticText(BaseModel):
     enter_frame: int
     exit_frame: int | None = None
     style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus", "label", "graphic"] = "title"
-    graphic: Literal["year", "map", "count", "tv", "ask", "pause", "subscribe", "end"] | None = None  # style graphic: which explainer graphic (text = its words)
+    graphic: Literal["year", "map", "count", "tv", "ask", "pause", "subscribe", "end",
+                     "headline", "carve", "many", "list", "route", "stamp", "think"] | None = None  # style graphic: which explainer graphic (text = its words)
+    marks: list[int] | None = None  # graphic list: the frame each item is spoken on
     speaker: str | None = None  # balloon / sfx / label: the character id it belongs to (follows them on screen)
     kind: Literal["speech", "shout", "whisper", "thought"] | None = None  # balloon shape
     fill: str | None = None  # balloon colours
@@ -113,6 +115,7 @@ class Shot(BaseModel):
     camera_frames: tuple[int, int] | None = None
     subject: str | None = None
     focus: bool = False  # shallow depth of field: the backdrop softens behind the subject
+    mood: Literal["joy", "love", "calm", "sad", "fear", "anger", "will"] | None = None  # what the face in it feels: the colour behind it
     cutaway: int | None = None  # B-roll: this shot shows the scene's cutaways[k] (another set, sky, props), not its people
 
 

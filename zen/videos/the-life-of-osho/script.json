@@ -222,6 +222,22 @@
    "archetype": "everyman",
    "teaching": "Fear comes to small places too"
   },
+  "swami": {
+   "name": "Swami",
+   "art": "swami",
+   "role": "One of Sheela's people",
+   "description": "A man in red who does what he is told.",
+   "look": "Red clothes, a dark beard, beads.",
+   "personality": "Intense.",
+   "acting": "Moves fast, looks over his shoulder.",
+   "aliases": [
+    "the disciple",
+    "the fighter"
+   ],
+   "default_emotion": "angry",
+   "archetype": "other",
+   "teaching": "Obedience can do anything"
+  },
   "reporter": {
    "name": "Reporter",
    "art": "reporter",
@@ -290,13 +306,15 @@
      "cast": [
       {
        "who": "seeker",
-       "x": 620.0
+       "x": 420.0
       }
      ],
      "props": [
       {
-       "art": "garland",
-       "x": 1180.0
+       "art": "grave",
+       "x": 1080.0,
+       "y": 850.0,
+       "s": 1.5
       }
      ],
      "lines": [
@@ -310,6 +328,9 @@
         "seeker": "curious"
        },
        "intensity": 2,
+       "action": {
+        "seeker": "walk:660"
+       },
        "enter": [
         "seeker:walk"
        ],
@@ -328,22 +349,52 @@
        "action": {
         "seeker": "kneel"
        },
-       "pause": 1.2
-      },
+       "pause": 1.2,
+       "graphic": "carve:NEVER BORN/NEVER DIED~never"
+      }
+     ]
+    },
+    {
+     "place": "cosmos",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 960.0,
+       "y": 505.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "earth",
+       "x": 960.0,
+       "y": 1060.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
       {
        "say": "Only visited this planet Earth, between December 1931 and January 1990.",
        "by": "narrator",
        "actors": [
-        "seeker"
+        "osho"
        ],
        "emotion": {
-        "seeker": "serene"
+        "osho": "serene"
        },
        "intensity": 2,
        "action": {
-        "seeker": "hold:garland"
+        "osho": "bless"
        },
-       "pause": 1.0
+       "pause": 1.0,
+       "graphic": "year:1931 - 1990~december"
       }
      ]
     },
@@ -356,28 +407,24 @@
      "cast": [
       {
        "who": "osho",
-       "x": 300.0
+       "x": 420.0
       },
       {
        "who": "seekress",
-       "x": 1260.0,
+       "x": 1130.0,
        "flip": true
       },
       {
        "who": "crowd",
        "x": 1500.0,
        "art": "crowd_orange",
-       "n": 5
-      },
-      {
-       "who": "rancher",
-       "x": 600.0
+       "n": 12
       }
      ],
      "props": [
       {
        "art": "rolls",
-       "x": 300.0,
+       "x": 420.0,
        "y": 870.0
       }
      ],
@@ -397,12 +444,12 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "ride:rolls",
+        "osho": "ride:rolls+wave@thousands",
         "seekress": "wave",
         "crowd": "raise"
        },
        "move": {
-        "rolls": "run:960"
+        "rolls": "run:740"
        }
       },
       {
@@ -410,58 +457,104 @@
        "by": "narrator",
        "actors": [
         "osho",
-        "seekress"
+        "seekress",
+        "crowd"
        ],
        "emotion": {
         "osho": "love",
-        "seekress": "joy"
+        "seekress": "joy",
+        "crowd": "joy"
        },
        "intensity": 2,
        "action": {
         "osho": "pray",
-        "seekress": "bow"
+        "seekress": "bow:osho",
+        "crowd": "kneel"
        }
+      }
+     ]
+    },
+    {
+     "place": "smalltown",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "rancher",
+       "x": 740.0
       },
+      {
+       "who": "lady",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "newspaper",
+       "x": 1120.0
+      }
+     ],
+     "lines": [
       {
        "say": "To his neighbours he was a fraud with ninety-three Rolls-Royces, whose people had poisoned a town.",
        "by": "narrator",
        "actors": [
         "rancher",
-        "osho"
+        "lady"
        ],
        "emotion": {
         "rancher": "contempt",
-        "osho": "love"
+        "lady": "shocked"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "rancher": "point",
-        "osho": "look"
+        "lady": "hold:newspaper",
+        "rancher": "point:lady"
        },
-       "enter": [
-        "rancher:walk"
-       ]
+       "graphic": "many:rolls/93/Rolls-Royces~ninetythree+stamp:POISONED~poisoned"
+      }
+     ]
+    },
+    {
+     "place": "courtroom",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 960.0
       },
+      {
+       "who": "rancher",
+       "x": 600.0
+      },
+      {
+       "who": "seekress",
+       "x": 1320.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "So which one was he? Be careful. Whichever answer you pick, somebody who was there will tell you that you're wrong.",
        "by": "narrator",
        "actors": [
-        "osho",
         "rancher",
-        "seekress"
+        "seekress",
+        "osho"
        ],
        "emotion": {
-        "osho": "amused",
-        "rancher": "contempt",
-        "seekress": "joy"
+        "rancher": "angry",
+        "seekress": "determined",
+        "osho": "amused"
        },
        "intensity": 2,
        "action": {
-        "rancher": "shake",
-        "seekress": "reach"
-       },
-       "move": {
-        "rolls": "run:1960"
+        "rancher": "point:osho",
+        "seekress": "reach:osho",
+        "osho": "look:rancher"
        },
        "pause": 1.5
       }
@@ -480,24 +573,24 @@
      "cast": [
       {
        "who": "nana",
-       "x": 620.0
+       "x": 700.0
       },
       {
        "who": "nani",
-       "x": 1180.0
+       "x": 1080.0,
+       "flip": true
       },
       {
-       "who": "osho",
-       "x": 900.0,
-       "art": "osho_boy",
-       "y": 850.0,
-       "s": 0.85
+       "who": "crowd",
+       "x": 1520.0,
+       "art": "crowd_india",
+       "n": 6
       }
      ],
      "props": [
       {
-       "art": "book",
-       "x": 1400.0
+       "art": "baby",
+       "x": 1080.0
       }
      ],
      "lines": [
@@ -507,20 +600,52 @@
        "actors": [
         "nana",
         "nani",
-        "osho"
+        "crowd"
        ],
        "emotion": {
-        "nana": "love",
+        "nana": "joy",
         "nani": "love",
-        "osho": "amused"
+        "crowd": "joy"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "nana": "bless",
-        "nani": "bless"
+        "nani": "hold:baby@boy",
+        "nana": "raise",
+        "crowd": "raise"
        },
        "graphic": "year:1931"
+      }
+     ]
+    },
+    {
+     "place": "indvillage",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nana",
+       "x": 620.0
       },
+      {
+       "who": "nani",
+       "x": 1240.0,
+       "flip": true
+      },
+      {
+       "who": "osho",
+       "x": 960.0,
+       "art": "osho_boy",
+       "y": 850.0,
+       "s": 0.9
+      }
+     ],
+     "props": [
+      {
+       "art": "book",
+       "x": 1050.0
+      }
+     ],
+     "lines": [
       {
        "say": "His name is Chandra Mohan Jain. His family calls him Rajneesh, and his grandparents raise him until he is seven.",
        "by": "narrator",
@@ -529,13 +654,12 @@
         "nana"
        ],
        "emotion": {
-        "osho": "curious",
-        "nana": "amused"
+        "osho": "joy",
+        "nana": "love"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "osho": "run:700",
-        "nana": "laugh"
+        "osho": "run:nana+hug:nana@grandparents"
        }
       },
       {
@@ -543,19 +667,22 @@
        "by": "narrator",
        "actors": [
         "nani",
-        "osho"
+        "osho",
+        "nana"
        ],
        "emotion": {
-        "nani": "pride",
-        "osho": "curious"
+        "nani": "determined",
+        "osho": "amused",
+        "nana": "surprise"
        },
        "intensity": 2,
        "action": {
-        "nani": "hug"
+        "nani": "walk:osho+point:nana@nobody",
+        "nana": "cower@nobody"
        }
       },
       {
-       "say": "So nobody does. He reads whatever he likes, and he swims when the river is too high for grown men.",
+       "say": "So nobody does. He reads whatever he likes.",
        "by": "narrator",
        "actors": [
         "osho",
@@ -567,42 +694,137 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "hold:book",
-        "nani": "wave"
+        "osho": "hold:book@reads",
+        "nani": "laugh"
        }
+      }
+     ]
+    },
+    {
+     "place": "indriver",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 640.0,
+       "art": "osho_boy",
+       "y": 965.0,
+       "s": 0.95
       },
       {
-       "say": "He grows up without ever learning that a question could be rude.",
+       "who": "nana",
+       "x": 1420.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "water",
+       "x": 900.0,
+       "y": 1000.0,
+       "s": 2.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "And he swims when the river is too high for grown men.",
        "by": "narrator",
        "actors": [
         "osho",
         "nana"
        ],
        "emotion": {
-        "osho": "cunning",
-        "nana": "surprise"
+        "osho": "joy",
+        "nana": "fear"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "osho": "raise",
-        "nana": "shake"
-       },
-       "pause": 0.8
+        "osho": "swim:1120",
+        "nana": "wave@high"
+       }
       }
      ]
     },
     {
-     "place": "indriver",
+     "place": "indhome",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nana",
+       "x": 640.0
+      },
+      {
+       "who": "nani",
+       "x": 1260.0,
+       "flip": true
+      },
+      {
+       "who": "osho",
+       "x": 950.0,
+       "art": "osho_boy",
+       "y": 850.0,
+       "s": 0.9
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "He grows up without ever learning that a question could be rude.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "nana",
+        "nani"
+       ],
+       "emotion": {
+        "osho": "cunning",
+        "nana": "shocked",
+        "nani": "amused"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "point:nana@question",
+        "nana": "cower@rude",
+        "nani": "laugh@rude"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Then his grandfather falls ill, and there is no doctor.",
+       "by": "narrator",
+       "actors": [
+        "nana",
+        "osho",
+        "nani"
+       ],
+       "emotion": {
+        "nana": "weary",
+        "osho": "fear",
+        "nani": "worried"
+       },
+       "intensity": 3,
+       "action": {
+        "nana": "fall@falls",
+        "osho": "run:nana@ill",
+        "nani": "reach:nana"
+       }
+      }
+     ]
+    },
+    {
+     "place": "field",
      "sky": "dusk",
      "fx": [],
      "cast": [
       {
        "who": "nana",
-       "x": 780.0
+       "x": 640.0
       },
       {
        "who": "osho",
-       "x": 1020.0,
+       "x": 420.0,
        "art": "osho_boy",
        "y": 850.0,
        "s": 0.85
@@ -611,12 +833,14 @@
      "props": [
       {
        "art": "oxcart",
-       "x": 960.0
+       "x": 620.0,
+       "y": 850.0,
+       "s": 1.5
       }
      ],
      "lines": [
       {
-       "say": "Then his grandfather falls ill, and there is no doctor. They put him on an ox cart, and set out for the town.",
+       "say": "They put him on an ox cart, and set out for the town.",
        "by": "narrator",
        "actors": [
         "nana",
@@ -630,6 +854,9 @@
        "action": {
         "nana": "ride:oxcart",
         "osho": "ride:oxcart"
+       },
+       "move": {
+        "oxcart": "walk:900"
        }
       },
       {
@@ -645,10 +872,10 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "look"
+        "osho": "look:nana@watches"
        },
        "move": {
-        "oxcart": "walk:1380"
+        "oxcart": "walk:1240"
        }
       },
       {
@@ -664,7 +891,7 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "reach"
+        "osho": "reach:nana@waits"
        },
        "pause": 1.5
       },
@@ -672,10 +899,12 @@
        "say": "Later he would say that he died that day too. That whatever people call death, he had already met it at seven.",
        "by": "narrator",
        "actors": [
-        "osho"
+        "osho",
+        "nana"
        ],
        "emotion": {
-        "osho": "grief"
+        "osho": "grief",
+        "nana": "serene"
        },
        "intensity": 3,
        "action": {
@@ -692,27 +921,21 @@
      "cast": [
       {
        "who": "osho",
-       "x": 760.0,
+       "x": 620.0,
        "art": "osho_boy",
        "y": 850.0,
        "s": 0.95
       },
       {
        "who": "teacher",
-       "x": 1240.0,
+       "x": 1060.0,
        "flip": true
-      },
-      {
-       "who": "shashi",
-       "x": 500.0,
-       "y": 850.0,
-       "s": 0.95
       }
      ],
      "props": [
       {
        "art": "slate",
-       "x": 860.0
+       "x": 620.0
       }
      ],
      "lines": [
@@ -720,19 +943,20 @@
        "say": "He arrives at school late, with a slate, and an argument.",
        "by": "narrator",
        "actors": [
-        "teacher",
-        "osho"
+        "osho",
+        "teacher"
        ],
        "emotion": {
-        "teacher": "pride",
-        "osho": "cunning"
+        "osho": "cunning",
+        "teacher": "contempt"
        },
        "intensity": 2,
        "action": {
-        "osho": "hold:slate"
+        "osho": "hold:slate@slate",
+        "teacher": "shake"
        },
        "enter": [
-        "teacher:walk"
+        "osho:run"
        ]
       },
       {
@@ -745,11 +969,11 @@
        ],
        "emotion": {
         "osho": "curious",
-        "teacher": "pride"
+        "teacher": "contempt"
        },
        "intensity": 2,
        "action": {
-        "osho": "point"
+        "osho": "point:teacher"
        }
       },
       {
@@ -761,13 +985,14 @@
         "osho"
        ],
        "emotion": {
-        "teacher": "angry",
+        "teacher": "rage",
         "osho": "curious"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "teacher": "strike"
-       }
+        "teacher": "walk:osho+point:osho@down"
+       },
+       "delivery": "shout"
       },
       {
        "say": "He sits down. He had not heard an answer, and everybody in the room knew it.",
@@ -778,14 +1003,40 @@
        ],
        "emotion": {
         "osho": "amused",
-        "teacher": "angry"
+        "teacher": "shame"
        },
        "intensity": 2,
        "action": {
-        "osho": "sit",
-        "teacher": "shake"
+        "osho": "sit@sits",
+        "teacher": "cower@answer"
        }
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 520.0,
+       "art": "osho_boy",
+       "y": 850.0,
+       "s": 0.95
       },
+      {
+       "who": "shashi",
+       "x": 1120.0,
+       "y": 850.0,
+       "s": 0.95,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "There is one person he doesn't argue with, a girl called Shashi, who waits for him after class.",
        "by": "narrator",
@@ -799,13 +1050,49 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "stand",
-        "shashi": "wave"
+        "shashi": "wave",
+        "osho": "run:shashi@waits"
        },
        "enter": [
-        "shashi:run"
+        "osho:run"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "indhome",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "shashi",
+       "x": 1180.0,
+       "y": 795.0,
+       "s": 0.95,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
        ]
       },
+      {
+       "who": "osho",
+       "x": 760.0,
+       "art": "osho_boy",
+       "y": 850.0,
+       "s": 1.0
+      }
+     ],
+     "props": [
+      {
+       "art": "bed",
+       "x": 1020.0,
+       "y": 850.0,
+       "s": 1.6
+      }
+     ],
+     "lines": [
       {
        "say": "He is fifteen when the typhoid takes her.",
        "by": "narrator",
@@ -814,15 +1101,15 @@
         "osho"
        ],
        "emotion": {
-        "shashi": "sad",
-        "osho": "shocked"
+        "shashi": "weary",
+        "osho": "fear"
        },
        "intensity": 3,
        "action": {
-        "osho": "run:560"
+        "osho": "kneel:shashi"
        },
        "exit": [
-        "shashi:vanish"
+        "shashi:vanish@takes"
        ],
        "pause": 1.2
       },
@@ -837,7 +1124,7 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "kneel"
+        "osho": "weep"
        },
        "pause": 0.8
       }
@@ -856,25 +1143,26 @@
      "cast": [
       {
        "who": "osho",
-       "x": 700.0,
+       "x": 640.0,
        "art": "osho_young"
       },
       {
        "who": "teacher",
-       "x": 1220.0,
+       "x": 1060.0,
        "flip": true
       },
       {
        "who": "crowd",
-       "x": 1700.0,
+       "x": 1560.0,
        "art": "crowd_india",
-       "n": 4
+       "n": 6
       }
      ],
      "props": [
       {
        "art": "podium",
-       "x": 1220.0
+       "x": 1060.0,
+       "y": 872.0
       }
      ],
      "lines": [
@@ -891,6 +1179,7 @@
        },
        "intensity": 2,
        "action": {
+        "osho": "raise@asks+point:teacher@another",
         "teacher": "read"
        },
        "enter": [
@@ -902,35 +1191,94 @@
        "by": "narrator",
        "actors": [
         "teacher",
-        "osho"
-       ],
-       "emotion": {
-        "teacher": "rage",
-        "osho": "determined"
-       },
-       "intensity": 3,
-       "action": {
-        "teacher": "point",
-        "osho": "laugh"
-       }
-      },
-      {
-       "say": "The second college finds a better way. It tells him that he needn't come to lectures at all, only to the exams.",
-       "by": "narrator",
-       "actors": [
         "osho",
         "crowd"
        ],
        "emotion": {
+        "teacher": "rage",
         "osho": "amused",
-        "crowd": "amused"
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "teacher": "point:osho",
+        "osho": "bow:teacher@college",
+        "crowd": "point"
+       },
+       "exit": [
+        "osho:walk@boy"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "schoolroom",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 700.0,
+       "art": "osho_young"
+      },
+      {
+       "who": "teacher",
+       "x": 1080.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "exam",
+       "x": 1080.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The second college finds a better way. It tells him that he needn't come to lectures at all, only to the exams.",
+       "by": "narrator",
+       "actors": [
+        "teacher",
+        "osho"
+       ],
+       "emotion": {
+        "teacher": "cunning",
+        "osho": "amused"
        },
        "intensity": 2,
        "action": {
-        "osho": "bow",
-        "crowd": "laugh"
-       }
+        "teacher": "give:exam:osho",
+        "osho": "nod"
+       },
+       "graphic": "stamp:EXCUSED~lectures"
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 460.0,
+       "art": "osho_young"
       },
+      {
+       "who": "father",
+       "x": 1120.0,
+       "flip": true
+      },
+      {
+       "who": "nani",
+       "x": 1420.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "So he has his days to himself, and he spends them looking for whoever it is inside him that keeps asking.",
        "by": "narrator",
@@ -942,9 +1290,30 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "walk:420"
+        "osho": "walk:700"
        },
-       "pause": 0.8
+       "pause": 0.8,
+       "graphic": "think:osho/@osho_young~whoever"
+      },
+      {
+       "say": "He can't rest. He walks for miles. His family thinks he is losing his mind, and he isn't sure they are wrong.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "father",
+        "nani"
+       ],
+       "emotion": {
+        "osho": "weary",
+        "father": "worried",
+        "nani": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "walk:340@miles",
+        "father": "reach:nani@family",
+        "nani": "weep@mind"
+       }
       }
      ]
     },
@@ -957,19 +1326,31 @@
      "cast": [
       {
        "who": "osho",
-       "x": 700.0,
+       "x": 420.0,
        "art": "osho_young"
       }
      ],
      "props": [
       {
        "art": "sandalpair",
-       "x": 900.0
+       "x": 780.0
+      },
+      {
+       "art": "aura_gold",
+       "x": 950.0,
+       "id": "glow"
+      },
+      {
+       "art": "aura_gold",
+       "x": 950.0,
+       "id": "treelight",
+       "y": 560.0,
+       "s": 3.0
       }
      ],
      "lines": [
       {
-       "say": "He can't rest. He walks for miles. His family thinks he is losing his mind, and he isn't sure they are wrong.",
+       "say": "Then, on the night of the twenty-first of March, he walks to a garden, leaves his sandals, and sits down under a tree.",
        "by": "narrator",
        "actors": [
         "osho"
@@ -978,24 +1359,13 @@
         "osho": "weary"
        },
        "intensity": 2,
-       "enter": [
-        "osho:walk"
-       ],
-       "graphic": "year:1953"
-      },
-      {
-       "say": "Then, on the night of the twenty-first of March, he walks to a garden, leaves his sandals, and sits down under a tree.",
-       "by": "narrator",
-       "actors": [
-        "osho"
-       ],
-       "emotion": {
-        "osho": "worried"
-       },
-       "intensity": 2,
        "action": {
-        "osho": "kneel"
+        "osho": "walk:950@walks+meditate@sits"
        },
+       "enter": [
+        "osho:walk",
+        "sandalpair:fade@sandals"
+       ],
        "pause": 1.0
       },
       {
@@ -1009,8 +1379,11 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "meditate"
+        "osho": "look"
        },
+       "enter": [
+        "glow:fade@stopped"
+       ],
        "pause": 2.0
       },
       {
@@ -1024,8 +1397,11 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "raise"
+        "osho": "bless@lit"
        },
+       "enter": [
+        "treelight:fade@tree"
+       ],
        "pause": 1.5
       },
       {
@@ -1039,9 +1415,10 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "walk:1180"
+        "osho": "pray"
        },
-       "pause": 1.0
+       "pause": 1.0,
+       "graphic": "list:@osho_young=a man~man/lily=a garden~garden/bodhi=a tree~tree"
       }
      ]
     }
@@ -1058,19 +1435,19 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1180.0,
+       "x": 1060.0,
        "art": "osho_young",
        "flip": true
       },
       {
        "who": "teacher",
-       "x": 620.0
+       "x": 680.0
       }
      ],
      "props": [
       {
-       "art": "book",
-       "x": 1240.0
+       "art": "suitcase",
+       "x": 1060.0
       }
      ],
      "lines": [
@@ -1083,15 +1460,16 @@
        ],
        "emotion": {
         "osho": "calm",
-        "teacher": "rage"
+        "teacher": "neutral"
        },
        "intensity": 2,
        "action": {
-        "osho": "sit"
+        "osho": "drop:suitcase@job+sit@second"
        },
        "enter": [
         "osho:walk"
-       ]
+       ],
+       "graphic": "route:Jabalpur>Delhi>Calcutta>Bombay/train~trains"
       },
       {
        "say": "They said he spent so many nights in railway carriages that he could no longer sleep in a room that stood still.",
@@ -1100,11 +1478,11 @@
         "osho"
        ],
        "emotion": {
-        "osho": "curious"
+        "osho": "weary"
        },
        "intensity": 2,
        "action": {
-        "osho": "hold:book"
+        "osho": "meditate"
        }
       },
       {
@@ -1117,11 +1495,11 @@
        ],
        "emotion": {
         "teacher": "worried",
-        "osho": "curious"
+        "osho": "weary"
        },
        "intensity": 2,
        "action": {
-        "teacher": "reach"
+        "teacher": "reach:osho"
        }
       },
       {
@@ -1150,24 +1528,25 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1200.0,
+       "x": 620.0,
        "art": "osho_young"
       },
       {
-       "who": "teacher",
-       "x": 620.0
+       "who": "crowd",
+       "x": 1330.0,
+       "art": "crowd_india",
+       "n": 10
       },
       {
-       "who": "crowd",
-       "x": 1700.0,
-       "art": "crowd_india",
-       "n": 5
+       "who": "teacher",
+       "x": 920.0,
+       "flip": true
       }
      ],
      "props": [
       {
        "art": "microphone",
-       "x": 1080.0
+       "x": 740.0
       }
      ],
      "lines": [
@@ -1184,8 +1563,8 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "point",
-        "crowd": "listen"
+        "osho": "raise",
+        "crowd": "cower@habit"
        }
       },
       {
@@ -1197,15 +1576,15 @@
        ],
        "emotion": {
         "teacher": "rage",
-        "osho": "determined"
+        "osho": "calm"
        },
        "intensity": 3,
        "action": {
-        "teacher": "point",
-        "osho": "raise"
+        "teacher": "point:osho@sin",
+        "osho": "reach"
        },
        "enter": [
-        "teacher:run"
+        "teacher:run@respectable"
        ],
        "graphic": "year:1968"
       },
@@ -1225,9 +1604,31 @@
        "intensity": 2,
        "action": {
         "crowd": "point",
-        "teacher": "strike"
-       }
+        "teacher": "shake"
+       },
+       "graphic": "headline:THE SEX GURU/Bombay, 1968/@osho_young~newspapers"
+      }
+     ]
+    },
+    {
+     "place": "lecturehall",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 420.0,
+       "art": "osho_young"
       },
+      {
+       "who": "crowd",
+       "x": 1180.0,
+       "art": "crowd_india",
+       "n": 15
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "The other half comes back the next night, and brings a friend.",
        "by": "narrator",
@@ -1237,12 +1638,16 @@
        ],
        "emotion": {
         "osho": "amused",
-        "crowd": "angry"
+        "crowd": "joy"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "osho": "pray"
-       }
+        "osho": "pray",
+        "crowd": "wave@friend"
+       },
+       "enter": [
+        "crowd:walk"
+       ]
       }
      ]
     },
@@ -1253,30 +1658,37 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1180.0
+       "x": 1140.0
       },
       {
        "who": "laxmi",
-       "x": 700.0
+       "x": 760.0
       },
       {
        "who": "seekress",
-       "x": 380.0
+       "x": 420.0
       }
      ],
      "props": [
       {
        "art": "armchair",
-       "x": 1180.0
-      },
-      {
-       "art": "mala",
-       "x": 700.0
+       "x": 1140.0
       },
       {
        "art": "books",
-       "x": 1600.0,
+       "x": 1500.0,
        "id": "bookshelf"
+      },
+      {
+       "art": "mala",
+       "x": 1140.0
+      },
+      {
+       "art": "earth",
+       "x": 1140.0,
+       "id": "globe",
+       "y": 850.0,
+       "s": 0.14
       }
      ],
      "lines": [
@@ -1284,12 +1696,10 @@
        "say": "He stops travelling. He takes a flat in Bombay, with a chair by the window and a room full of books.",
        "by": "narrator",
        "actors": [
-        "osho",
-        "laxmi"
+        "osho"
        ],
        "emotion": {
-        "osho": "calm",
-        "laxmi": "joy"
+        "osho": "calm"
        },
        "intensity": 2,
        "action": {
@@ -1313,17 +1723,16 @@
        },
        "intensity": 3,
        "action": {
-        "laxmi": "kneel",
-        "osho": "bless"
+        "laxmi": "kneel:osho",
+        "osho": "bless:laxmi"
        },
        "enter": [
-        "laxmi:walk"
+        "laxmi:run"
        ]
       },
       {
        "say": "Each disciple gets a new name, orange clothes, and a string of beads with his picture on it.",
        "by": "narrator",
-       "to": "laxmi",
        "actors": [
         "osho",
         "laxmi"
@@ -1334,31 +1743,63 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "reach",
-        "laxmi": "hold:mala"
-       }
+        "osho": "give:mala:laxmi@beads"
+       },
+       "graphic": "list:scroll=a new name~name/@sannyasini=orange clothes~clothes/mala=his picture~picture"
       },
       {
        "say": "For a thousand years in India, that colour had meant giving up the world. He says, keep the world. Give up yourself.",
        "by": "narrator",
        "actors": [
+        "osho",
         "seekress",
-        "laxmi",
-        "osho"
+        "laxmi"
        ],
        "emotion": {
+        "osho": "love",
         "seekress": "curious",
-        "laxmi": "joy",
-        "osho": "calm"
+        "laxmi": "joy"
        },
        "intensity": 2,
        "action": {
-        "laxmi": "hug:seekress"
+        "osho": "give:globe:seekress@keep"
        },
        "enter": [
         "seekress:walk"
        ]
+      }
+     ]
+    },
+    {
+     "place": "bombayflat",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1120.0
       },
+      {
+       "who": "laxmi",
+       "x": 740.0
+      },
+      {
+       "who": "seekress",
+       "x": 420.0
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1120.0
+      },
+      {
+       "art": "bag",
+       "x": 560.0,
+       "id": "sack"
+      }
+     ],
+     "lines": [
       {
        "say": "Then he takes a new name of his own. Bhagwan. It can mean the blessed one. To most of India, it means God.",
        "by": "narrator",
@@ -1370,14 +1811,15 @@
        "emotion": {
         "osho": "cunning",
         "laxmi": "surprise",
-        "seekress": "curious"
+        "seekress": "awe"
        },
        "intensity": 2,
        "action": {
         "osho": "stand",
-        "laxmi": "raise"
+        "laxmi": "raise",
+        "seekress": "bow:osho"
        },
-       "graphic": "year:1971"
+       "graphic": "year:1971+carve:BHAGWAN~bhagwan"
       },
       {
        "say": "The complaints come in by the sackful. He had chosen the one word that would send the merely curious away.",
@@ -1388,14 +1830,15 @@
        ],
        "emotion": {
         "laxmi": "worried",
-        "osho": "cunning"
+        "osho": "amused"
        },
        "intensity": 2,
        "action": {
-        "laxmi": "walk:940",
-        "osho": "laugh"
+        "laxmi": "hold:sack@sackful",
+        "osho": "laugh@merely"
        },
-       "pause": 0.8
+       "pause": 0.8,
+       "graphic": "many:letter/500/complaints~complaints"
       },
       {
        "say": "Don't follow me. I am lost too. I simply enjoy it.",
@@ -1407,7 +1850,7 @@
        ],
        "emotion": {
         "osho": "amused",
-        "seekress": "curious"
+        "seekress": "awe"
        },
        "intensity": 2,
        "action": {
@@ -1433,50 +1876,46 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1200.0,
-       "art": "osho_robe"
+       "x": 1080.0,
+       "art": "osho_robe",
+       "flip": true
       },
       {
        "who": "seeker",
-       "x": 620.0
+       "x": 640.0
       },
       {
        "who": "seekress",
-       "x": 380.0
+       "x": 360.0
       },
       {
        "who": "crowd",
-       "x": 1700.0,
-       "art": "crowd_orange",
-       "n": 5
+       "x": 1560.0,
+       "art": "crowd_west",
+       "n": 6
       }
      ],
-     "props": [
-      {
-       "art": "garland",
-       "x": 520.0
-      }
-     ],
+     "props": [],
      "lines": [
       {
        "say": "In 1974 the flat becomes an ashram, in a city called Pune, and the West begins to arrive.",
        "by": "narrator",
        "actors": [
-        "seeker",
-        "osho"
+        "osho",
+        "crowd"
        ],
        "emotion": {
-        "seeker": "curious",
-        "osho": "serene"
+        "osho": "serene",
+        "crowd": "curious"
        },
        "intensity": 2,
        "action": {
         "osho": "pray"
        },
        "enter": [
-        "seeker:walk"
+        "crowd:walk@west"
        ],
-       "graphic": "map:Pune"
+       "graphic": "route:London>New York>Berlin>PUNE/jetliner~ashram"
       },
       {
        "say": "They are doctors, students, film stars, and people whose marriage had just ended.",
@@ -1491,8 +1930,12 @@
        },
        "intensity": 3,
        "action": {
-        "seekress": "hug"
-       }
+        "seekress": "hug:seeker@marriage"
+       },
+       "enter": [
+        "seeker:walk"
+       ],
+       "graphic": "list:syringe=doctors~doctors/books=students~students/camera=film stars~film/ring=newly single~marriage"
       },
       {
        "say": "He doesn't ask them to sit still. First you breathe like a storm, and you scream, and you jump.",
@@ -1505,12 +1948,13 @@
        "emotion": {
         "crowd": "joy",
         "seekress": "joy",
-        "seeker": "worried"
+        "seeker": "determined"
        },
        "intensity": 3,
        "action": {
         "crowd": "dance",
-        "seekress": "dance"
+        "seekress": "dance",
+        "seeker": "scream@scream+jump@jump"
        }
       },
       {
@@ -1522,12 +1966,12 @@
        ],
        "emotion": {
         "seeker": "rage",
-        "seekress": "joy"
+        "seekress": "rage"
        },
        "intensity": 3,
        "action": {
-        "seeker": "scream",
-        "seekress": "raise"
+        "seeker": "raise@throw+bow@swallow",
+        "seekress": "scream@everything"
        }
       },
       {
@@ -1545,8 +1989,9 @@
        },
        "intensity": 2,
        "action": {
-        "seeker": "meditate",
-        "seekress": "walk:360"
+        "seeker": "meditate@stop",
+        "seekress": "meditate@stop",
+        "crowd": "sit@nothing"
        },
        "pause": 2.5
       },
@@ -1564,26 +2009,74 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "bless"
+        "osho": "walk:seeker"
        },
        "delivery": "soft",
        "pause": 1.2
+      }
+     ]
+    },
+    {
+     "place": "nightgarden",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1060.0,
+       "art": "osho_robe",
+       "flip": true
       },
+      {
+       "who": "seekress",
+       "x": 660.0
+      },
+      {
+       "who": "seeker",
+       "x": 340.0
+      },
+      {
+       "who": "teacher",
+       "x": 1420.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1640.0,
+       "art": "crowd_orange",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "garland",
+       "x": 660.0
+      },
+      {
+       "art": "drum",
+       "x": 300.0
+      }
+     ],
+     "lines": [
       {
        "say": "And people who hadn't cried for twenty years cried, and laughed, and put flowers round his neck, and stayed.",
        "by": "narrator",
-       "to": "osho",
        "actors": [
         "seekress",
-        "osho"
+        "osho",
+        "seeker"
        ],
        "emotion": {
         "seekress": "love",
-        "osho": "love"
+        "osho": "love",
+        "seeker": "grief"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "seekress": "give:garland"
+        "seeker": "weep@cried",
+        "seekress": "give:garland:osho@flowers"
        },
        "pause": 0.8
       },
@@ -1602,27 +2095,34 @@
        "intensity": 2,
        "action": {
         "osho": "raise",
-        "seekress": "dance"
+        "seekress": "dance@music"
        },
        "pause": 1.0,
-       "teaching": true
+       "teaching": true,
+       "graphic": "list:drum=the music~music/@buddha=the silence~silence"
       },
       {
        "say": "He is not asking them to be less alive. That, more than anything, is what the other holy men could not forgive.",
        "by": "narrator",
        "actors": [
         "osho",
-        "seeker"
+        "teacher",
+        "crowd"
        ],
        "emotion": {
         "osho": "calm",
-        "seeker": "serene"
+        "teacher": "rage",
+        "crowd": "joy"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "osho": "walk:1000",
-        "seeker": "bow"
-       }
+        "teacher": "shake@holy",
+        "osho": "bow:teacher",
+        "crowd": "dance"
+       },
+       "enter": [
+        "teacher:walk"
+       ]
       }
      ]
     },
@@ -1633,22 +2133,27 @@
      "cast": [
       {
        "who": "seeker",
-       "x": 620.0
+       "x": 560.0
       },
       {
-       "who": "reporter",
-       "x": 1280.0,
+       "who": "swami",
+       "x": 860.0,
        "flip": true
       },
       {
        "who": "seekress",
-       "x": 960.0
+       "x": 1180.0
+      },
+      {
+       "who": "reporter",
+       "x": 1480.0,
+       "flip": true
       }
      ],
      "props": [
       {
        "art": "newspaper",
-       "x": 1280.0
+       "x": 1480.0
       }
      ],
      "lines": [
@@ -1656,36 +2161,35 @@
        "say": "But the press has noticed what goes on behind some of the other doors.",
        "by": "narrator",
        "actors": [
-        "reporter",
-        "seeker"
+        "reporter"
        ],
        "emotion": {
-        "reporter": "contempt",
-        "seeker": "fear"
+        "reporter": "cunning"
        },
-       "intensity": 3,
+       "intensity": 2,
        "action": {
-        "reporter": "hold:newspaper",
-        "seeker": "cower"
+        "reporter": "hold:newspaper"
        },
        "enter": [
         "reporter:walk"
-       ]
+       ],
+       "graphic": "headline:BEHIND THE DOORS/What happens in the groups?~press"
       },
       {
        "say": "In the early therapy groups there are fists, and there is sex. Some people leave with broken bones.",
        "by": "narrator",
        "actors": [
         "seeker",
-        "reporter"
+        "swami"
        ],
        "emotion": {
-        "seeker": "angry",
-        "reporter": "contempt"
+        "seeker": "rage",
+        "swami": "rage"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "seeker": "strike"
+        "seeker": "fall@broken",
+        "swami": "strike:seeker@leave"
        }
       },
       {
@@ -1702,7 +2206,7 @@
        },
        "intensity": 2,
        "action": {
-        "reporter": "point"
+        "reporter": "point:seekress"
        }
       },
       {
@@ -1719,7 +2223,7 @@
        },
        "intensity": 2,
        "action": {
-        "seekress": "walk:1100"
+        "seekress": "walk:reporter"
        }
       },
       {
@@ -1727,18 +2231,19 @@
        "by": "narrator",
        "actors": [
         "seeker",
-        "reporter",
-        "seekress"
+        "swami",
+        "reporter"
        ],
        "emotion": {
         "seeker": "sad",
-        "reporter": "curious",
-        "seekress": "pride"
+        "swami": "shame",
+        "reporter": "curious"
        },
        "intensity": 2,
        "action": {
-        "seeker": "walk:260",
-        "reporter": "nod"
+        "seeker": "stand@different",
+        "swami": "reach:seeker@truth",
+        "reporter": "read"
        },
        "pause": 1.0
       }
@@ -1751,28 +2256,29 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1200.0,
-       "art": "osho_robe"
-      },
-      {
-       "who": "teacher",
-       "x": 480.0
-      },
-      {
-       "who": "crowd",
-       "x": 1700.0,
-       "art": "crowd_orange",
-       "n": 5
+       "x": 1180.0,
+       "art": "osho_robe",
+       "flip": true
       },
       {
        "who": "laxmi",
        "x": 900.0
+      },
+      {
+       "who": "teacher",
+       "x": 420.0
+      },
+      {
+       "who": "crowd",
+       "x": 1640.0,
+       "art": "crowd_orange",
+       "n": 8
       }
      ],
      "props": [
       {
        "art": "knife",
-       "x": 700.0
+       "x": 420.0
       }
      ],
      "lines": [
@@ -1781,15 +2287,18 @@
        "by": "narrator",
        "actors": [
         "teacher",
-        "osho"
+        "osho",
+        "crowd"
        ],
        "emotion": {
         "teacher": "rage",
-        "osho": "calm"
+        "osho": "calm",
+        "crowd": "fear"
        },
        "intensity": 3,
        "action": {
-        "teacher": "hold:knife"
+        "teacher": "throw:knife:osho@throws",
+        "crowd": "cower@knife"
        },
        "enter": [
         "teacher:run"
@@ -1800,23 +2309,23 @@
        "say": "It misses. It lands on the floor, and the hall goes completely silent.",
        "by": "narrator",
        "actors": [
-        "teacher",
+        "laxmi",
         "osho",
-        "crowd",
-        "laxmi"
+        "teacher"
        ],
        "emotion": {
-        "teacher": "rage",
+        "laxmi": "shocked",
         "osho": "calm",
-        "crowd": "fear",
-        "laxmi": "shocked"
+        "teacher": "fear"
        },
        "intensity": 3,
        "action": {
-        "teacher": "drop:knife",
-        "laxmi": "dash",
-        "crowd": "cower"
-       }
+        "laxmi": "run:osho",
+        "teacher": "run:120"
+       },
+       "exit": [
+        "teacher:run@silent"
+       ]
       },
       {
        "say": "He looks at it for a moment. Then he goes on with his sentence.",
@@ -1831,7 +2340,7 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "bless"
+        "osho": "look:laxmi+bless@sentence"
        },
        "pause": 1.2
       },
@@ -1843,16 +2352,14 @@
         "crowd"
        ],
        "emotion": {
-        "osho": "serene",
+        "osho": "calm",
         "crowd": "sad"
        },
        "intensity": 2,
        "action": {
-        "osho": "walk:1420"
+        "osho": "meditate@stops",
+        "crowd": "bow"
        },
-       "exit": [
-        "osho:walk"
-       ],
        "pause": 1.5
       }
      ]
@@ -1870,22 +2377,17 @@
      "cast": [
       {
        "who": "sheela",
-       "x": 760.0
+       "x": 640.0
       },
       {
        "who": "osho",
-       "x": 1160.0
-      },
-      {
-       "who": "rancher",
-       "x": 1640.0,
-       "flip": true
+       "x": 1060.0
       }
      ],
      "props": [
       {
        "art": "rolls",
-       "x": 1160.0,
+       "x": 1060.0,
        "y": 870.0
       }
      ],
@@ -1903,10 +2405,10 @@
        },
        "intensity": 2,
        "action": {
-        "sheela": "raise",
-        "osho": "ride:rolls"
+        "osho": "ride:rolls",
+        "sheela": "raise"
        },
-       "graphic": "map:Oregon"
+       "graphic": "route:INDIA>AMERICA/jetliner~answer"
       },
       {
        "say": "She buys him a ranch in Oregon, the Big Muddy. Sixty-four thousand acres of dust, and not one neighbour who had been asked.",
@@ -1921,10 +2423,30 @@
        },
        "intensity": 2,
        "action": {
-        "sheela": "walk:600",
-        "osho": "look"
-       }
+        "sheela": "walk:420+raise@thousand",
+        "osho": "look:sheela"
+       },
+       "graphic": "map:Oregon+count:64000 acres~acres"
+      }
+     ]
+    },
+    {
+     "place": "ranch",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sheela",
+       "x": 720.0
       },
+      {
+       "who": "rancher",
+       "x": 1080.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "At first, the neighbours just come by to see what is going on.",
        "by": "narrator",
@@ -1938,7 +2460,7 @@
        },
        "intensity": 2,
        "action": {
-        "rancher": "wave"
+        "rancher": "wave:sheela"
        },
        "enter": [
         "rancher:walk"
@@ -1958,7 +2480,7 @@
        },
        "intensity": 2,
        "action": {
-        "rancher": "point"
+        "rancher": "point:sheela"
        }
       },
       {
@@ -1966,19 +2488,18 @@
        "by": "narrator",
        "actors": [
         "sheela",
-        "rancher",
-        "osho"
+        "rancher"
        ],
        "emotion": {
         "sheela": "cunning",
-        "rancher": "worried",
-        "osho": "weary"
+        "rancher": "shocked"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
         "sheela": "laugh",
-        "rancher": "raise"
-       }
+        "rancher": "cower@thousands"
+       },
+       "graphic": "many:@sannyasin/5000/and more~thousands"
       }
      ]
     },
@@ -1991,32 +2512,35 @@
      "cast": [
       {
        "who": "seekress",
-       "x": 700.0
+       "x": 620.0
       },
       {
        "who": "seeker",
-       "x": 1000.0
+       "x": 940.0
       },
       {
        "who": "sheela",
-       "x": 1400.0,
+       "x": 1280.0,
        "flip": true
       },
       {
        "who": "crowd",
-       "x": 300.0,
+       "x": 1640.0,
        "art": "crowd_orange",
-       "n": 5
+       "n": 8
       }
      ],
      "props": [
       {
-       "art": "townsign",
-       "x": 1180.0
+       "art": "broom",
+       "x": 720.0
       },
       {
-       "art": "broom",
-       "x": 640.0
+       "art": "townsign",
+       "x": 960.0,
+       "id": "newsign",
+       "text": "RAJNEESHPURAM",
+       "y": 900.0
       }
      ],
      "lines": [
@@ -2025,16 +2549,19 @@
        "by": "narrator",
        "actors": [
         "seekress",
-        "seeker"
+        "seeker",
+        "crowd"
        ],
        "emotion": {
         "seekress": "joy",
-        "seeker": "joy"
+        "seeker": "joy",
+        "crowd": "happy"
        },
        "intensity": 3,
        "action": {
-        "seekress": "hold:broom",
-        "seeker": "work"
+        "seekress": "hold:broom+sweep@nothing",
+        "seeker": "work",
+        "crowd": "reach"
        }
       },
       {
@@ -2042,19 +2569,18 @@
        "by": "narrator",
        "actors": [
         "seeker",
-        "seekress",
         "crowd"
        ],
        "emotion": {
-        "seeker": "joy",
-        "seekress": "joy",
+        "seeker": "pride",
         "crowd": "joy"
        },
        "intensity": 3,
        "action": {
-        "seeker": "hug",
+        "seeker": "raise",
         "crowd": "raise"
-       }
+       },
+       "graphic": "list:dam=a dam~dam/barn=a farm~farm/jetliner=an airport~airport/shopfront=a mall~mall/cityblock=a city~city"
       },
       {
        "say": "They name it Rajneeshpuram. And many of them will tell you, to this day, that they were never so happy again.",
@@ -2062,50 +2588,66 @@
        "actors": [
         "sheela",
         "seeker",
-        "seekress"
+        "crowd"
        ],
        "emotion": {
         "sheela": "pride",
-        "seeker": "joy",
-        "seekress": "joy"
+        "seeker": "pride",
+        "crowd": "joy"
        },
        "intensity": 2,
        "action": {
-        "sheela": "bless"
+        "sheela": "bless",
+        "crowd": "dance@happy",
+        "seeker": "hug:seekress@many"
        },
        "enter": [
-        "townsign:pop"
+        "newsign:pop@rajneeshpuram"
        ]
       }
      ]
     },
     {
      "place": "smalltown",
-     "sky": "storm",
+     "sky": "day",
      "fx": [],
      "cast": [
       {
        "who": "lady",
-       "x": 620.0
+       "x": 660.0
       },
       {
        "who": "rancher",
-       "x": 900.0
+       "x": 960.0
       },
       {
        "who": "sheela",
-       "x": 1340.0,
+       "x": 1380.0,
        "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1700.0,
+       "art": "crowd_orange",
+       "n": 9
       }
      ],
      "props": [
       {
        "art": "townsign",
-       "x": 1640.0
+       "x": 330.0,
+       "id": "oldsign",
+       "text": "ANTELOPE"
       },
       {
-       "art": "newspaper",
-       "x": 400.0
+       "art": "townsign",
+       "x": 330.0,
+       "id": "newsign",
+       "text": "RAJNEESH"
+      },
+      {
+       "art": "ballotbox",
+       "x": 1200.0
       }
      ],
      "lines": [
@@ -2117,30 +2659,37 @@
         "rancher"
        ],
        "emotion": {
-        "lady": "worried",
-        "rancher": "angry"
+        "lady": "calm",
+        "rancher": "calm"
        },
        "intensity": 2,
        "action": {
-        "lady": "hold:newspaper"
-       }
+        "lady": "wave:rancher",
+        "rancher": "wave:lady"
+       },
+       "graphic": "count:40 people~forty"
       },
       {
        "say": "The newcomers outnumber it a hundred to one.",
        "by": "narrator",
        "actors": [
+        "crowd",
         "lady",
         "rancher"
        ],
        "emotion": {
+        "crowd": "joy",
         "lady": "shocked",
-        "rancher": "angry"
+        "rancher": "fear"
        },
        "intensity": 3,
        "action": {
-        "rancher": "reach",
-        "lady": "raise"
-       }
+        "lady": "reach:rancher",
+        "rancher": "cower"
+       },
+       "enter": [
+        "crowd:walk"
+       ]
       },
       {
        "say": "So the newcomers move in, vote, and win the town council. Soon there is a new name on the sign.",
@@ -2153,15 +2702,20 @@
        "emotion": {
         "sheela": "cunning",
         "lady": "shocked",
-        "rancher": "angry"
+        "rancher": "fear"
        },
        "intensity": 2,
        "action": {
-        "sheela": "raise",
-        "lady": "shake"
+        "sheela": "raise@win",
+        "rancher": "shake"
        },
        "enter": [
-        "sheela:walk"
+        "sheela:walk",
+        "ballotbox:pop@vote",
+        "newsign:pop@new"
+       ],
+       "exit": [
+        "oldsign:fall@soon"
        ]
       },
       {
@@ -2173,14 +2727,33 @@
         "rancher"
        ],
        "emotion": {
-        "lady": "fear",
-        "rancher": "angry"
+        "lady": "grief",
+        "rancher": "fear"
        },
        "intensity": 3,
        "action": {
-        "lady": "reach"
+        "lady": "walk:480"
        }
+      }
+     ]
+    },
+    {
+     "place": "smalltown",
+     "sky": "storm",
+     "fx": [],
+     "cast": [
+      {
+       "who": "rancher",
+       "x": 700.0
       },
+      {
+       "who": "sheela",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "Somebody bombs their hotel in Portland. Somebody here starts carrying a gun. Each side is sure that it is only defending itself.",
        "by": "narrator",
@@ -2190,64 +2763,146 @@
        ],
        "emotion": {
         "rancher": "rage",
-        "sheela": "angry"
+        "sheela": "rage"
        },
        "intensity": 3,
        "action": {
-        "rancher": "point",
-        "sheela": "point"
-       }
+        "rancher": "point:sheela@gun",
+        "sheela": "point:rancher@side"
+       },
+       "graphic": "headline:HOTEL BOMBED/Portland, July 1983~bombs"
+      }
+     ]
+    },
+    {
+     "place": "downtown",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sheela",
+       "x": 640.0
       },
+      {
+       "who": "crowd",
+       "x": 1180.0,
+       "art": "crowd_west",
+       "n": 9
+      }
+     ],
+     "props": [
+      {
+       "art": "bus",
+       "x": 1560.0,
+       "y": 880.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
       {
        "say": "To win the next election, the commune buses in thousands of homeless people, and tells them they are home.",
        "by": "narrator",
        "actors": [
         "sheela",
-        "lady"
+        "crowd"
        ],
        "emotion": {
-        "sheela": "determined",
-        "lady": "shocked"
+        "sheela": "cunning",
+        "crowd": "hope"
        },
-       "intensity": 3,
+       "intensity": 2,
        "action": {
-        "sheela": "walk:1180",
-        "lady": "cower"
-       }
-      },
+        "sheela": "reach"
+       },
+       "enter": [
+        "bus:run",
+        "crowd:walk@homeless"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "storm",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "who": "crowd",
+       "x": 760.0,
+       "art": "crowd_west",
+       "n": 7
+      }
+     ],
+     "props": [
+      {
+       "art": "bus",
+       "x": 1440.0,
+       "y": 880.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
       {
        "say": "When the plan fails, many of them are left at the side of the road, in towns they have never seen.",
        "by": "narrator",
        "actors": [
-        "lady",
-        "rancher"
+        "crowd"
        ],
        "emotion": {
-        "lady": "sad",
-        "rancher": "rage"
+        "crowd": "sad"
        },
        "intensity": 2,
        "action": {
-        "lady": "walk:460",
-        "rancher": "walk:760"
-       }
+        "crowd": "cower@left"
+       },
+       "exit": [
+        "bus:run@plan"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "room_lore",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1060.0
       },
+      {
+       "who": "sheela",
+       "x": 640.0
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1060.0
+      }
+     ],
+     "lines": [
       {
        "say": "And at the top of it all sits a man in silence, who speaks, it is said, only to Sheela.",
        "by": "narrator",
        "actors": [
         "sheela",
-        "rancher"
+        "osho"
        ],
        "emotion": {
         "sheela": "menace",
-        "rancher": "rage"
+        "osho": "calm"
        },
        "intensity": 2,
        "action": {
-        "sheela": "raise",
-        "rancher": "shake"
+        "osho": "sit",
+        "sheela": "bow:osho@only"
        },
+       "enter": [
+        "sheela:walk"
+       ],
        "pause": 1.0
       }
      ]
@@ -2264,24 +2919,26 @@
      "fx": [],
      "cast": [
       {
-       "who": "sheela",
-       "x": 620.0,
-       "art": "swami"
+       "who": "swami",
+       "x": 420.0
       },
       {
        "who": "lady",
-       "x": 1240.0
+       "x": 1180.0,
+       "flip": true
       },
       {
        "who": "rancher",
-       "x": 1560.0,
+       "x": 1480.0,
        "flip": true
       }
      ],
      "props": [
       {
        "art": "saladbar",
-       "x": 900.0
+       "x": 860.0,
+       "y": 850.0,
+       "s": 1.4
       },
       {
        "art": "flask",
@@ -2293,20 +2950,20 @@
        "say": "In September 1984, some of Sheela's people walk into the restaurants of a town called The Dalles.",
        "by": "narrator",
        "actors": [
-        "sheela",
+        "swami",
         "lady"
        ],
        "emotion": {
-        "sheela": "cunning",
+        "swami": "cunning",
         "lady": "calm"
        },
        "intensity": 2,
        "action": {
-        "sheela": "hold:flask",
+        "swami": "hold:flask",
         "lady": "eat"
        },
        "enter": [
-        "sheela:walk"
+        "swami:walk"
        ],
        "graphic": "year:1984",
        "offscreen": [
@@ -2317,19 +2974,19 @@
        "say": "They pour something over the salad bars, and they leave.",
        "by": "narrator",
        "actors": [
-        "sheela",
+        "swami",
         "lady"
        ],
        "emotion": {
-        "sheela": "cunning",
+        "swami": "cunning",
         "lady": "calm"
        },
        "intensity": 2,
        "action": {
-        "sheela": "reach"
+        "swami": "walk:640+reach@pour"
        },
-       "offscreen": [
-        "sheela"
+       "exit": [
+        "swami:run@leave"
        ]
       },
       {
@@ -2341,37 +2998,110 @@
        ],
        "emotion": {
         "lady": "despair",
-        "rancher": "weary"
+        "rancher": "shocked"
        },
        "intensity": 3,
        "action": {
-        "lady": "fall",
-        "rancher": "cower"
+        "lady": "fall@poisoned",
+        "rancher": "run:lady@luck"
        },
-       "exit": [
-        "sheela:walk"
-       ],
-       "graphic": "count:751 poisoned",
-       "offscreen": [
-        "sheela"
-       ]
+       "graphic": "many:@townslady/751/poisoned~fiftyone"
+      }
+     ]
+    },
+    {
+     "place": "room_lore",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sheela",
+       "x": 700.0
       },
+      {
+       "who": "swami",
+       "x": 1080.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "flask",
+       "x": 700.0
+      }
+     ],
+     "lines": [
       {
        "say": "It was a rehearsal. If enough voters were sick in November, the commune could win the county.",
        "by": "narrator",
        "actors": [
-        "rancher",
-        "lady"
+        "sheela",
+        "swami"
        ],
        "emotion": {
-        "rancher": "shocked",
-        "lady": "despair"
+        "sheela": "menace",
+        "swami": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "sheela": "hold:flask",
+        "swami": "bow:sheela@november"
+       },
+       "pause": 1.0,
+       "graphic": "list:flask=sick voters~sick/ballotbox=a win~win"
+      }
+     ]
+    },
+    {
+     "place": "runway",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sheela",
+       "x": 420.0
+      },
+      {
+       "who": "swami",
+       "x": 200.0
+      }
+     ],
+     "props": [
+      {
+       "art": "jetliner",
+       "x": 1180.0,
+       "id": "plane",
+       "y": 850.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "A year later, in one weekend, Sheela and her inner circle get on a plane, and go.",
+       "by": "narrator",
+       "actors": [
+        "sheela",
+        "swami"
+       ],
+       "emotion": {
+        "sheela": "fear",
+        "swami": "fear"
        },
        "intensity": 3,
        "action": {
-        "rancher": "kneel"
+        "sheela": "run:980@get",
+        "swami": "run:780@get"
        },
-       "pause": 1.0
+       "enter": [
+        "sheela:run",
+        "swami:run"
+       ],
+       "exit": [
+        "sheela:vanish@plane",
+        "swami:vanish@plane",
+        "plane:takeoff@go"
+       ],
+       "pause": 1.6
       }
      ]
     },
@@ -2382,53 +3112,31 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1180.0
+       "x": 420.0
       },
       {
-       "who": "sheela",
-       "x": 640.0
+       "who": "marshal",
+       "x": 1080.0,
+       "flip": true
       },
       {
        "who": "crowd",
-       "x": 1700.0,
+       "x": 1560.0,
        "art": "crowd_orange",
-       "n": 5
+       "n": 9
       }
      ],
      "props": [
       {
-       "art": "tape",
-       "x": 980.0
+       "art": "microphone",
+       "x": 640.0
       },
       {
-       "art": "microphone",
-       "x": 1320.0
+       "art": "tape",
+       "x": 1080.0
       }
      ],
      "lines": [
-      {
-       "say": "A year later, in one weekend, Sheela and her inner circle get on a plane, and go.",
-       "by": "narrator",
-       "actors": [
-        "sheela"
-       ],
-       "emotion": {
-        "sheela": "fear"
-       },
-       "intensity": 3,
-       "action": {
-        "sheela": "run:300"
-       },
-       "enter": [
-        "sheela:walk"
-       ],
-       "exit": [
-        "sheela:run"
-       ],
-       "offscreen": [
-        "osho"
-       ]
-      },
       {
        "say": "And the silent man walks up to a microphone. He says that his own house had been run by a gang of criminals.",
        "by": "narrator",
@@ -2442,7 +3150,8 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "raise"
+        "osho": "raise@criminals",
+        "crowd": "cower@gang"
        },
        "enter": [
         "osho:walk"
@@ -2453,29 +3162,32 @@
        "by": "narrator",
        "actors": [
         "osho",
-        "crowd"
+        "marshal"
        ],
        "emotion": {
         "osho": "contempt",
-        "crowd": "fear"
+        "marshal": "determined"
        },
-       "intensity": 3,
+       "intensity": 2,
        "action": {
-        "osho": "hold:tape",
-        "crowd": "cower"
-       }
+        "osho": "point:marshal@police"
+       },
+       "enter": [
+        "marshal:walk@police"
+       ],
+       "graphic": "list:flask=poisoning~poisoning/tape=wiretaps~wiretaps/syringe=attempted murder~murder"
       },
       {
        "say": "I did not know. I was in silence.",
        "by": "osho",
-       "to": "crowd",
+       "to": "marshal",
        "actors": [
         "osho",
-        "crowd"
+        "marshal"
        ],
        "emotion": {
         "osho": "calm",
-        "crowd": "fear"
+        "marshal": "determined"
        },
        "intensity": 2,
        "action": {
@@ -2486,15 +3198,19 @@
        "say": "The police find that the crimes were real. Whether he knew is something people still argue about today.",
        "by": "narrator",
        "actors": [
+        "marshal",
         "osho",
         "crowd"
        ],
        "emotion": {
+        "marshal": "worried",
         "osho": "calm",
         "crowd": "sad"
        },
        "intensity": 2,
        "action": {
+        "marshal": "hold:tape@crimes",
+        "osho": "look:marshal",
         "crowd": "bow"
        },
        "pause": 1.5
@@ -2508,28 +3224,34 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1300.0,
+       "x": 1420.0,
        "flip": true
       },
       {
-       "who": "crowd",
-       "x": 420.0,
-       "art": "crowd_orange",
-       "n": 5
+       "who": "seekress",
+       "x": 560.0
       },
       {
-       "who": "seekress",
-       "x": 820.0
+       "who": "crowd",
+       "x": 260.0,
+       "art": "crowd_orange",
+       "n": 6
       }
      ],
      "props": [
       {
        "art": "bonfire",
-       "x": 1020.0
+       "x": 960.0,
+       "y": 850.0,
+       "s": 1.4
       },
       {
        "art": "book",
-       "x": 760.0
+       "x": 560.0
+      },
+      {
+       "art": "robe",
+       "x": 480.0
       }
      ],
      "lines": [
@@ -2537,34 +3259,35 @@
        "say": "Then his disciples build a bonfire, and they burn five thousand copies of a book. Its title is Rajneeshism.",
        "by": "narrator",
        "actors": [
-        "crowd",
-        "seekress"
+        "seekress",
+        "crowd"
        ],
        "emotion": {
-        "crowd": "determined",
-        "seekress": "determined"
+        "seekress": "determined",
+        "crowd": "angry"
        },
        "intensity": 2,
        "action": {
-        "seekress": "hold:book"
+        "seekress": "throw:book:bonfire@burn",
+        "crowd": "raise"
        },
-       "graphic": "count:5000 books"
+       "graphic": "many:book/5000/copies~copies"
       },
       {
        "say": "He says that he never wanted a religion. He tells them to throw Sheela's clothes in too.",
        "by": "narrator",
        "actors": [
-        "seekress",
-        "osho"
+        "osho",
+        "seekress"
        ],
        "emotion": {
-        "seekress": "hope",
-        "osho": "amused"
+        "osho": "amused",
+        "seekress": "joy"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "seekress": "drop:book",
-        "osho": "nod"
+        "osho": "point",
+        "seekress": "throw:robe:bonfire@throw"
        },
        "offscreen": [
         "sheela"
@@ -2580,7 +3303,7 @@
        ],
        "emotion": {
         "osho": "serene",
-        "seekress": "hope"
+        "seekress": "joy"
        },
        "intensity": 2,
        "action": {
@@ -2604,24 +3327,27 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1060.0
+       "x": 860.0
       },
       {
        "who": "marshal",
-       "x": 1640.0,
+       "x": 1340.0,
        "flip": true
       },
       {
-       "who": "seeker",
-       "x": 760.0
+       "who": "crowd",
+       "x": 1660.0,
+       "art": "crowd_agents",
+       "n": 4
       }
      ],
      "props": [
       {
        "art": "jetliner",
-       "x": 300.0,
+       "x": 560.0,
+       "id": "plane",
        "y": 850.0,
-       "s": 0.9
+       "s": 1.2
       }
      ],
      "lines": [
@@ -2629,17 +3355,18 @@
        "say": "On the twenty-eighth of October 1985, a hired jet lands in North Carolina to refuel, with him on board.",
        "by": "narrator",
        "actors": [
-        "osho",
-        "seeker"
+        "osho"
        ],
        "emotion": {
-        "osho": "calm",
-        "seeker": "worried"
+        "osho": "calm"
        },
        "intensity": 2,
+       "action": {
+        "osho": "look"
+       },
        "enter": [
-        "osho:walk",
-        "seeker:walk"
+        "plane:land",
+        "osho:appear@him"
        ],
        "graphic": "year:1985"
       },
@@ -2648,19 +3375,22 @@
        "by": "narrator",
        "actors": [
         "marshal",
+        "crowd",
         "osho"
        ],
        "emotion": {
         "marshal": "determined",
+        "crowd": "angry",
         "osho": "calm"
        },
        "intensity": 2,
        "action": {
-        "marshal": "point",
-        "osho": "raise"
+        "crowd": "point@guns",
+        "osho": "bow:marshal"
        },
        "enter": [
-        "marshal:run"
+        "marshal:run",
+        "crowd:run"
        ]
       },
       {
@@ -2672,33 +3402,60 @@
         "osho"
        ],
        "emotion": {
-        "marshal": "determined",
+        "marshal": "angry",
         "osho": "calm"
        },
        "intensity": 2,
        "action": {
-        "marshal": "run:1340"
+        "marshal": "point:osho"
        },
        "delivery": "shout"
+      }
+     ]
+    },
+    {
+     "place": "jailcell",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "bars",
+       "x": 900.0,
+       "y": 880.0,
+       "s": 1.6
       },
+      {
+       "art": "chains",
+       "x": 1060.0
+      }
+     ],
+     "lines": [
       {
        "say": "He is fifty-three, with a bad back and bad lungs. He spends twelve days in jails, in chains, on the way to Oregon.",
        "by": "narrator",
        "actors": [
-        "osho",
-        "marshal",
-        "seeker"
+        "osho"
        ],
        "emotion": {
-        "osho": "serene",
-        "marshal": "determined",
-        "seeker": "despair"
+        "osho": "weary"
        },
-       "intensity": 3,
+       "intensity": 2,
        "action": {
-        "osho": "pray",
-        "seeker": "kneel"
-       }
+        "osho": "pray"
+       },
+       "graphic": "count:12 days~twelve"
       }
      ]
     },
@@ -2709,52 +3466,32 @@
      "cast": [
       {
        "who": "osho",
-       "x": 760.0
+       "x": 740.0
       },
       {
        "who": "judge",
-       "x": 1300.0,
+       "x": 1160.0,
        "flip": true
       },
       {
        "who": "marshal",
-       "x": 400.0
+       "x": 420.0
       }
      ],
      "props": [
       {
        "art": "gavel",
-       "x": 1300.0
+       "x": 1160.0
       },
       {
        "art": "chains",
-       "x": 460.0
+       "x": 740.0
       }
      ],
      "lines": [
       {
        "say": "The charge is not poison. It is immigration: arranged marriages, and a lie on a visa form.",
        "by": "narrator",
-       "actors": [
-        "judge",
-        "osho",
-        "marshal"
-       ],
-       "emotion": {
-        "judge": "calm",
-        "osho": "weary",
-        "marshal": "determined"
-       },
-       "intensity": 2,
-       "action": {
-        "judge": "hold:gavel",
-        "marshal": "hold:chains"
-       }
-      },
-      {
-       "say": "How do you plead?",
-       "by": "judge",
-       "to": "osho",
        "actors": [
         "judge",
         "osho"
@@ -2765,7 +3502,25 @@
        },
        "intensity": 2,
        "action": {
-        "judge": "point"
+        "judge": "hold:gavel"
+       },
+       "graphic": "list:ring=fake marriages~marriages/passport=a visa lie~visa"
+      },
+      {
+       "say": "How do you plead?",
+       "by": "judge",
+       "to": "osho",
+       "actors": [
+        "judge",
+        "osho"
+       ],
+       "emotion": {
+        "judge": "contempt",
+        "osho": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "judge": "point:osho"
        }
       },
       {
@@ -2777,7 +3532,7 @@
        ],
        "emotion": {
         "osho": "calm",
-        "judge": "calm"
+        "judge": "contempt"
        },
        "intensity": 2,
        "action": {
@@ -2790,18 +3545,16 @@
        "by": "narrator",
        "actors": [
         "osho",
-        "judge",
         "marshal"
        ],
        "emotion": {
         "osho": "weary",
-        "judge": "calm",
-        "marshal": "determined"
+        "marshal": "calm"
        },
        "intensity": 2,
        "action": {
-        "osho": "walk:920",
-        "marshal": "drop:chains"
+        "osho": "hold:chains@deal",
+        "marshal": "hold:chains@off"
        }
       },
       {
@@ -2809,40 +3562,69 @@
        "by": "narrator",
        "actors": [
         "judge",
-        "osho",
-        "marshal"
+        "osho"
        ],
        "emotion": {
         "judge": "determined",
-        "osho": "weary",
-        "marshal": "determined"
+        "osho": "amused"
        },
        "intensity": 2,
        "action": {
-        "judge": "strike:osho",
-        "osho": "bow"
+        "judge": "raise",
+        "osho": "walk:200@leaves"
        },
+       "exit": [
+        "osho:walk@same"
+       ],
        "graphic": "count:400000 dollars"
+      }
+     ]
+    },
+    {
+     "place": "jailcell",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sheela",
+       "x": 940.0
       },
+      {
+       "who": "marshal",
+       "x": 1380.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bars",
+       "x": 940.0,
+       "y": 880.0,
+       "s": 1.6
+      }
+     ],
+     "lines": [
       {
        "say": "Sheela, arrested in Germany, pleads guilty to attempted murder, and to the poisoning. She serves twenty-nine months.",
        "by": "narrator",
        "actors": [
-        "marshal",
-        "osho"
+        "sheela",
+        "marshal"
        ],
        "emotion": {
-        "marshal": "calm",
-        "osho": "weary"
+        "sheela": "weary",
+        "marshal": "calm"
        },
        "intensity": 2,
        "action": {
-        "marshal": "walk:620"
+        "sheela": "sit@serves",
+        "marshal": "point:sheela"
        },
+       "enter": [
+        "marshal:walk"
+       ],
        "pause": 0.8,
-       "offscreen": [
-        "sheela"
-       ]
+       "graphic": "stamp:GUILTY~guilty+count:29 months~twentynine"
       }
      ]
     },
@@ -2856,21 +3638,22 @@
        "x": 1060.0
       },
       {
-       "who": "teacher",
-       "x": 1560.0,
-       "flip": true
+       "who": "seeker",
+       "x": 700.0
       },
       {
-       "who": "seeker",
-       "x": 720.0
+       "who": "teacher",
+       "x": 1480.0,
+       "flip": true
       }
      ],
      "props": [
       {
        "art": "jetliner",
-       "x": 340.0,
+       "x": 420.0,
+       "id": "plane",
        "y": 850.0,
-       "s": 0.9
+       "s": 1.1
       },
       {
        "art": "passport",
@@ -2891,8 +3674,8 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "hold:passport",
-        "seeker": "bow"
+        "osho": "hold:passport@passport",
+        "seeker": "shake@nowhere"
        },
        "enter": [
         "osho:walk"
@@ -2911,63 +3694,99 @@
        },
        "intensity": 2,
        "action": {
-        "teacher": "point"
+        "teacher": "point:osho"
        },
        "enter": [
         "teacher:walk"
-       ]
+       ],
+       "graphic": "route:Greece>Switzerland>Sweden>England>Ireland>Canada/jetliner~greece+stamp:NO ENTRY~no"
       },
       {
        "say": "If one man's talk can break your morality, what kind of morality is it?",
        "by": "osho",
-       "to": "seeker",
+       "to": "teacher",
        "actors": [
         "osho",
-        "seeker"
+        "teacher"
        ],
        "emotion": {
         "osho": "amused",
-        "seeker": "worried"
+        "teacher": "angry"
        },
        "intensity": 2,
        "action": {
         "osho": "laugh"
        },
        "teaching": true
+      }
+     ]
+    },
+    {
+     "place": "cosmos",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1500.0,
+       "y": 420.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "earth",
+       "x": 960.0,
+       "y": 1120.0,
+       "s": 1.0
       },
+      {
+       "art": "jetliner",
+       "x": 420.0,
+       "id": "plane",
+       "y": 470.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
       {
        "say": "He goes round the world like that for months, a man with no country, living in the air.",
        "by": "narrator",
        "actors": [
-        "seeker",
         "osho"
        ],
        "emotion": {
-        "seeker": "sad",
         "osho": "weary"
        },
        "intensity": 2,
        "action": {
-        "seeker": "carry"
-       }
+        "osho": "look"
+       },
+       "move": {
+        "plane": "fly:1180"
+       },
+       "pause": 0.8
       },
       {
        "say": "There is only one place left that has to let him in. The place where he started.",
        "by": "narrator",
        "actors": [
-        "osho",
-        "seeker"
+        "osho"
        ],
        "emotion": {
-        "osho": "calm",
-        "seeker": "sad"
+        "osho": "calm"
        },
        "intensity": 2,
        "action": {
-        "osho": "walk:1960",
-        "seeker": "walk:1500"
+        "osho": "pray"
        },
-       "pause": 1.0
+       "pause": 1.0,
+       "graphic": "route:THE WORLD>INDIA/jetliner~place"
       }
      ]
     }
@@ -2986,28 +3805,33 @@
      "cast": [
       {
        "who": "osho",
-       "x": 1200.0,
-       "art": "osho_robe"
+       "x": 1060.0,
+       "art": "osho_robe",
+       "flip": true
       },
       {
        "who": "seekress",
-       "x": 640.0
+       "x": 660.0
       },
       {
        "who": "seeker",
-       "x": 400.0
+       "x": 340.0
       },
       {
        "who": "crowd",
-       "x": 1700.0,
+       "x": 1560.0,
        "art": "crowd_orange",
-       "n": 5
+       "n": 8
       }
      ],
      "props": [
       {
        "art": "woolcap",
-       "x": 1080.0
+       "x": 1060.0
+      },
+      {
+       "art": "armchair",
+       "x": 1120.0
       }
      ],
      "lines": [
@@ -3020,12 +3844,12 @@
        ],
        "emotion": {
         "osho": "weary",
-        "seekress": "joy"
+        "seekress": "love"
        },
-       "intensity": 3,
+       "intensity": 2,
        "action": {
-        "osho": "hold:woolcap",
-        "seekress": "kneel"
+        "osho": "hold:woolcap@cold",
+        "seekress": "run:osho"
        },
        "enter": [
         "osho:walk"
@@ -3041,13 +3865,14 @@
        ],
        "emotion": {
         "osho": "determined",
-        "seeker": "sad"
+        "seeker": "shocked"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "osho": "point",
-        "seeker": "shake"
-       }
+        "osho": "point:seeker",
+        "seeker": "cower@poisoned"
+       },
+       "graphic": "stamp:NEVER PROVED~proved"
       },
       {
        "say": "Every night he talks about Zen, and he tells terrible jokes.",
@@ -3055,37 +3880,86 @@
        "actors": [
         "osho",
         "seekress",
-        "seeker"
+        "crowd"
        ],
        "emotion": {
         "osho": "amused",
-        "seekress": "joy",
-        "seeker": "sad"
+        "seekress": "love",
+        "crowd": "joy"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "osho": "raise",
-        "seekress": "laugh"
+        "osho": "raise@jokes",
+        "seekress": "laugh@jokes",
+        "crowd": "laugh@terrible"
        }
+      }
+     ]
+    },
+    {
+     "place": "zen",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 960.0,
+       "art": "osho_robe"
       },
+      {
+       "who": "seekress",
+       "x": 600.0
+      }
+     ],
+     "props": [
+      {
+       "art": "townsign",
+       "x": 1340.0,
+       "id": "nameplate",
+       "text": "BHAGWAN"
+      }
+     ],
+     "lines": [
       {
        "say": "Then he begins to take off his names. First Bhagwan goes. He says that the joke is over.",
        "by": "narrator",
        "actors": [
         "osho",
-        "seeker",
         "seekress"
        ],
        "emotion": {
         "osho": "serene",
-        "seeker": "sad",
         "seekress": "curious"
        },
        "intensity": 2,
        "action": {
-        "osho": "bless"
-       }
+        "osho": "bless",
+        "seekress": "bow:osho"
+       },
+       "exit": [
+        "nameplate:fall@goes"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 760.0,
+       "art": "osho_robe"
       },
+      {
+       "who": "seekress",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
       {
        "say": "What is left is Osho. He said it came from a word about the ocean, the one a drop dissolves into.",
        "by": "narrator",
@@ -3099,8 +3973,8 @@
        },
        "intensity": 2,
        "action": {
-        "seekress": "pray",
-        "osho": "pray"
+        "osho": "reach@ocean",
+        "seekress": "pray"
        },
        "pause": 1.2,
        "graphic": "year:1989"
@@ -3108,24 +3982,30 @@
      ]
     },
     {
-     "place": "bombayflat",
+     "place": "zen",
      "sky": "night",
      "fx": [],
      "cast": [
       {
        "who": "osho",
-       "x": 1180.0,
+       "x": 860.0,
        "art": "osho_robe"
       },
       {
+       "who": "crowd",
+       "x": 1330.0,
+       "art": "crowd_white",
+       "n": 12
+      },
+      {
        "who": "seeker",
-       "x": 640.0
+       "x": 480.0
       }
      ],
      "props": [
       {
        "art": "armchair",
-       "x": 1180.0
+       "x": 860.0
       }
      ],
      "lines": [
@@ -3142,7 +4022,8 @@
        },
        "intensity": 2,
        "action": {
-        "seeker": "kneel"
+        "osho": "sit@sit",
+        "seeker": "kneel:osho"
        },
        "enter": [
         "osho:walk"
@@ -3153,14 +4034,15 @@
        "by": "narrator",
        "actors": [
         "osho",
-        "seeker"
+        "crowd"
        ],
        "emotion": {
         "osho": "serene",
-        "seeker": "sad"
+        "crowd": "calm"
        },
        "intensity": 2,
        "action": {
+        "crowd": "sit",
         "osho": "meditate"
        },
        "pause": 3.0
@@ -3178,29 +4060,65 @@
        },
        "intensity": 3,
        "action": {
-        "osho": "bless",
-        "seeker": "bow"
+        "seeker": "weep"
        },
+       "exit": [
+        "osho:vanish@stops"
+       ],
        "pause": 1.5
+      }
+     ]
+    },
+    {
+     "place": "indriver",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "seekress",
+       "x": 640.0
       },
+      {
+       "who": "seeker",
+       "x": 960.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "art": "crowd_white",
+       "n": 12
+      }
+     ],
+     "props": [
+      {
+       "art": "bonfire",
+       "x": 480.0,
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
       {
        "say": "His people had been told what to do. They danced.",
        "by": "narrator",
        "actors": [
+        "seekress",
         "seeker",
-        "osho"
+        "crowd"
        ],
        "emotion": {
-        "seeker": "despair",
-        "osho": "serene"
+        "seekress": "grief",
+        "seeker": "joy",
+        "crowd": "joy"
        },
        "intensity": 3,
        "action": {
-        "seeker": "weep"
+        "seekress": "weep",
+        "seeker": "dance@danced",
+        "crowd": "dance@danced"
        },
-       "exit": [
-        "osho:vanish"
-       ],
        "pause": 1.5
       }
      ]
@@ -3220,14 +4138,28 @@
      "cast": [
       {
        "who": "osho",
-       "x": 960.0,
+       "x": 950.0,
        "art": "osho_young"
+      },
+      {
+       "who": "sheela",
+       "x": 360.0
+      },
+      {
+       "who": "swami",
+       "x": 1560.0,
+       "flip": true
       }
      ],
      "props": [
       {
        "art": "sandalpair",
-       "x": 700.0
+       "x": 740.0
+      },
+      {
+       "art": "aura_gold",
+       "x": 950.0,
+       "id": "glow"
       }
      ],
      "lines": [
@@ -3253,46 +4185,70 @@
        "say": "One reading says he was awake, and that power grew up around him in the dark, the way it always does.",
        "by": "narrator",
        "actors": [
-        "osho"
+        "osho",
+        "sheela",
+        "swami"
        ],
        "emotion": {
-        "osho": "calm"
+        "osho": "serene",
+        "sheela": "cunning",
+        "swami": "menace"
        },
        "intensity": 2,
        "action": {
-        "osho": "raise"
+        "osho": "pray",
+        "sheela": "reach:osho@grew"
        },
+       "enter": [
+        "glow:fade@awake",
+        "sheela:walk@power",
+        "swami:walk@dark"
+       ],
        "pause": 0.8
       },
       {
        "say": "Another says that a brilliant talker found out what lonely people will pay for, and then let others carry the blame.",
        "by": "narrator",
        "actors": [
-        "osho"
+        "osho",
+        "sheela"
        ],
        "emotion": {
-        "osho": "cunning"
+        "osho": "cunning",
+        "sheela": "shame"
        },
        "intensity": 2,
        "action": {
-        "osho": "walk:1200"
+        "osho": "point:sheela@blame",
+        "sheela": "cower@blame"
        },
-       "pause": 0.8
+       "exit": [
+        "glow:vanish",
+        "swami:walk"
+       ],
+       "pause": 0.8,
+       "graphic": "many:coins/1000/in gold~pay"
       },
       {
        "say": "And a third says something more uncomfortable. That both of those can be true of the same man.",
        "by": "narrator",
        "actors": [
-        "osho"
+        "osho",
+        "sheela"
        ],
        "emotion": {
-        "osho": "curious"
+        "osho": "calm",
+        "sheela": "shame"
        },
        "intensity": 2,
        "action": {
-        "osho": "kneel"
+        "osho": "stand"
        },
-       "pause": 1.2
+       "exit": [
+        "sheela:walk"
+       ],
+       "pause": 1.2,
+       "graphic": "list:bodhi=awake~uncomfortable/coins=a salesman~both"
       }
      ]
     },
@@ -3305,14 +4261,14 @@
      "cast": [
       {
        "who": "osho",
-       "x": 760.0,
+       "x": 620.0,
        "art": "osho_boy",
        "y": 850.0,
-       "s": 0.85
+       "s": 0.9
       },
       {
        "who": "nani",
-       "x": 1100.0,
+       "x": 1060.0,
        "flip": true
       }
      ],
@@ -3331,9 +4287,12 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "run:900",
-        "nani": "bless"
-       }
+        "nani": "bless:osho",
+        "osho": "look:nani"
+       },
+       "enter": [
+        "osho:run"
+       ]
       },
       {
        "say": "Have you seen it yourself? Or did someone tell you?",
@@ -3349,7 +4308,7 @@
        },
        "intensity": 2,
        "action": {
-        "osho": "point"
+        "osho": "point:nani"
        }
       },
       {
@@ -3379,13 +4338,25 @@
      "cast": [
       {
        "who": "seeker",
-       "x": 700.0
+       "x": 520.0
+      },
+      {
+       "who": "crowd",
+       "x": 300.0,
+       "art": "crowd_modern",
+       "n": 3
       }
      ],
      "props": [
       {
+       "art": "grave",
+       "x": 960.0,
+       "y": 850.0,
+       "s": 1.4
+      },
+      {
        "art": "mirror_tall",
-       "x": 1180.0
+       "x": 1420.0
       }
      ],
      "lines": [
@@ -3393,12 +4364,18 @@
        "say": "In the white marble room, people still come to sit beside the riddle. They bring everything they have been told about him.",
        "by": "narrator",
        "actors": [
-        "seeker"
+        "seeker",
+        "crowd"
        ],
        "emotion": {
-        "seeker": "calm"
+        "seeker": "calm",
+        "crowd": "sad"
        },
        "intensity": 2,
+       "action": {
+        "seeker": "kneel",
+        "crowd": "bow"
+       },
        "enter": [
         "seeker:walk"
        ],
@@ -3415,9 +4392,10 @@
        },
        "intensity": 2,
        "action": {
-        "seeker": "walk:980"
+        "seeker": "walk:1230@sooner"
        },
-       "pause": 1.5
+       "pause": 1.5,
+       "graphic": "think:seeker/@sannyasin~mirror"
       },
       {
        "say": "The visitor is gone. The question is still yours.",

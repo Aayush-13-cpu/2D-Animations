@@ -243,14 +243,15 @@ def props(m: dict) -> list[tuple[str, str, str]]:
                         found.setdefault("float", f"{p['id']} is off its support {u['id']} by {ut['y'] - top * ut['scale'] - tr['y']:.0f} (frame {f})")
                 if p["asset"] in adapt.HANDHELD and "-dress" not in p["id"] and (b - t) * sc > adapt.HAND_MAX:
                     found.setdefault("giant", f"{p['id']} is {(b - t) * sc:.0f} tall: a hand-held thing bigger than a person's torso")
-                box = (tr["x"] + l * sc, tr["y"] + t * sc, tr["x"] + r * sc, tr["y"] + b * sc)
+                cos, sin = math.cos(math.radians(tr["rotation"])), math.sin(math.radians(tr["rotation"]))
                 for c in people:
                     if (c.get("z") or 0) >= zat(p, f) or not (c.get("enter_frame") or s["start_frame"]) <= f < (c.get("exit_frame") or s["end_frame"]):
                         covered[c["id"]] = 0
                         continue
                     ct = at(c, f)
                     hx, hy, rr = ct["x"], ct["y"] - adapt.HEAD_Y * ct["scale"], 0.7 * adapt.HEAD_R * ct["scale"]
-                    if abs(ct["rotation"]) <= 20 and box[0] < hx + rr and box[2] > hx - rr and box[1] < hy + rr and box[3] > hy - rr:
+                    ux, uy = (hx - tr["x"]) * cos + (hy - tr["y"]) * sin, (hy - tr["y"]) * cos - (hx - tr["x"]) * sin  # the face as the tilted thing sees it
+                    if abs(ct["rotation"]) <= 20 and l * sc < ux + rr and r * sc > ux - rr and t * sc < uy + rr and b * sc > uy - rr:
                         covered[c["id"]] = covered.get(c["id"], 0) + 1
                         if covered[c["id"]] >= 2:  # held over a face for a second (passing in front of a mover is fine)
                             found.setdefault("face", f"{p['id']} covers {c['id']}'s face (frame {f})")

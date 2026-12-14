@@ -19,6 +19,7 @@ ASSETS = Path(__file__).resolve().parent
 sys.path.insert(0, str(ASSETS))
 import cast  # noqa: E402
 import kit
+import props_story  # noqa: E402
 import sets_gospel  # noqa: E402
 import sets_lore  # noqa: E402
 import sets_zen  # noqa: E402
@@ -224,6 +225,44 @@ def limb(x0, y0, x1, y1, r0, r1, fill, openend=False) -> str:
     if not openend:
         return f'<path d="{shape}" fill="{fill}"/>'
     return f'<path d="{shape}" fill="{fill}" stroke="none"/><path d="M{f(a)} L{f(b)} A{r1} {r1} 0 0 0 {f(c)} L{f(e)}" fill="none"/>'
+
+
+SINK_SIT, SINK_KNEEL = 28, 34  # adapt.SINK: how far the hips drop, so where the floor is in a seated figure's own units
+
+
+def lap(length: str, robe: str, leg: str, shoe: str, kb: float, sh: float) -> str:
+    """The folded legs a front view needs, one group per posture (stage.html shows the one in use and hides the standing
+    legs): lap_sit cross-legged on the ground, lap_kneel down on both knees, lap_chair thighs toward us on a seat."""
+    dark, deep, light = darken(robe, 0.14), darken(robe, 0.26), lighten(robe, 0.16)
+    cloth = leg if length == "suit" else robe  # what covers the thighs
+    out = []
+    f = -SINK_SIT / kb
+    foot = lambda x, y, rx=9.5, ry=5: f'<ellipse cx="{x}" cy="{y:.1f}" rx="{rx}" ry="{ry}" fill="{shoe}"/>'
+    crease = lambda d, w=1.8: f'<path d="{d}" fill="none" stroke="{deep if cloth == robe else darken(cloth, 0.3)}" stroke-width="{w}"/>'
+    if length == "long":  # the robe draped over crossed legs, toes out in front
+        out.append(("lap_sit", foot(-11, f + 1) + foot(11, f + 1) +
+                    f'<path d="M-29 {f - 30:.1f} Q-52 {f - 21:.1f} -56 {f - 7:.1f} Q-57 {f + 2:.1f} -42 {f + 1:.1f} Q-18 {f + 1:.1f} 0 {f - 4:.1f} Q18 {f + 1:.1f} 42 {f + 1:.1f} Q57 {f + 2:.1f} 56 {f - 7:.1f} Q52 {f - 21:.1f} 29 {f - 30:.1f} Q0 {f - 22:.1f} -29 {f - 30:.1f} Z" fill="{robe}"/>'
+                    f'<path d="M8 {f - 24:.1f} Q40 {f - 24:.1f} 54 {f - 8:.1f} Q55 {f:.1f} 42 {f - 0.5:.1f} Q26 {f - 0.5:.1f} 12 {f - 5:.1f} Q30 {f - 12:.1f} 8 {f - 24:.1f} Z" fill="{dark}" stroke="none"/>'
+                    + f'<path d="M-46 {f - 16:.1f} Q-34 {f - 23:.1f} -20 {f - 21:.1f}" fill="none" stroke="{light}" stroke-width="4"/>'
+                    + crease(f"M-4 {f - 18:.1f} Q-22 {f - 14:.1f} -44 {f - 6:.1f}") + crease(f"M4 {f - 18:.1f} Q22 {f - 14:.1f} 44 {f - 6:.1f}")))
+        k = -SINK_KNEEL / kb
+        out.append(("lap_kneel", f'<path d="M-28 {k - 32:.1f} Q-40 {k - 18:.1f} -45 {k - 2:.1f} Q-30 {k + 3:.1f} -15 {k + 1:.1f} Q0 {k + 4:.1f} 15 {k + 1:.1f} Q30 {k + 3:.1f} 45 {k - 2:.1f} Q40 {k - 18:.1f} 28 {k - 32:.1f} Q0 {k - 26:.1f} -28 {k - 32:.1f} Z" fill="{robe}"/>'
+                    f'<path d="M10 {k - 28:.1f} L28 {k - 31:.1f} Q40 {k - 18:.1f} 44 {k - 3:.1f} Q32 {k + 1:.1f} 20 {k:.1f} Q30 {k - 14:.1f} 10 {k - 28:.1f} Z" fill="{dark}" stroke="none"/>'
+                    f'<ellipse cx="-14" cy="{k - 10:.1f}" rx="11" ry="7" fill="{light}" stroke="none"/><ellipse cx="14" cy="{k - 10:.1f}" rx="10" ry="6.500" fill="{robe}" stroke="none"/>'
+                    + crease(f"M-27 {k - 8:.1f} Q-14 {k + 2:.1f} -2 {k - 8:.1f}") + crease(f"M2 {k - 8:.1f} Q14 {k + 2:.1f} 27 {k - 8:.1f}") + crease(f"M0 {k - 26:.1f} L0 {k - 10:.1f}")))
+        out.append(("lap_chair", f'<path d="M-29 -60 Q-42 -50 -40 -34 Q-38 -24 -20 -25 Q0 -20 20 -25 Q38 -24 40 -34 Q42 -50 29 -60 Q0 -54 -29 -60 Z" fill="{robe}"/>'
+                    f'<path d="M-34 -42 Q-30 -54 -14 -52 Q-4 -48 -6 -36 Z" fill="{light}" stroke="none" opacity="0.8"/><path d="M10 -56 L29 -59 Q41 -50 39 -34 Q36 -26 22 -26 Q32 -40 10 -56 Z" fill="{dark}" stroke="none"/>'
+                    + crease("M-37 -30 Q-20 -18 -2 -29") + crease("M2 -29 Q20 -18 37 -30") + crease("M0 -52 L0 -30")))
+    else:
+        thigh, shin = cloth, leg
+        one = lambda s: (limb(38 * s, f - 8, -8 * s, f - 4.5, 8.5, 6.5, shin) + foot(-15 * s, f - 3.5) + limb(8 * s, f - 15, 37 * s, f - 10, 11.5, 10, thigh))
+        out.append(("lap_sit", one(1) + one(-1) + crease(f"M-30 {f - 17:.1f} Q-22 {f - 12:.1f} -14 {f - 12:.1f}") + crease(f"M30 {f - 17:.1f} Q22 {f - 12:.1f} 14 {f - 12:.1f}")))
+        k = -SINK_KNEEL / kb
+        one = lambda s: foot(27 * s, k - 3, 8, 4.5) + limb(11 * s, k - 18, 16 * s, k - 8, 11.5, 11, thigh) + crease(f"M{8 * s} {k - 4:.1f} Q{16 * s} {k + 1:.1f} {24 * s} {k - 5:.1f}")
+        out.append(("lap_kneel", one(1) + one(-1)))
+        one = lambda s: f'<ellipse cx="{13 * s}" cy="-35" rx="14" ry="11" fill="{thigh}"/>' + crease(f"M{4 * s} -29 Q{13 * s} -24 {23 * s} -30") + f'<path d="M{6 * s} -41 Q{12 * s} -45 {19 * s} -41" fill="none" stroke="{lighten(thigh, 0.2)}" stroke-width="3"/>'
+        out.append(("lap_chair", one(1) + one(-1)))
+    return "".join(f'<g id="{i}" display="none"><g transform="scale({sh / 30:.3f} 1)">{body}</g></g>' for i, body in out)
 
 
 # hands in their own coordinates: palm centre at 0,0, fingers down, thumb toward the body (mirrored for the other side);
@@ -585,16 +624,18 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     held = f'<g transform="translate({sh - 30} 0)">' + held.replace("M5 ", "M39 ").replace("L5 ", "L39 ").replace("Q5 ", "Q39 ").replace(" 24 -226", " 58 -226") + "</g>" if held else ""
     shoe = darken(pants, 0.45) if length == "suit" else "#4a3322" if genre != "lore" else "#2b2430"
 
+    bare_leg = skin if genre == "gospel" and length == "short" and pants == shade else pants
+
     def leg(s: int) -> str:
         side = "left" if s < 0 else "right"
-        bare = skin if genre == "gospel" and length == "short" and pants == shade else pants
-        return (f'<g id="leg_{side}" data-pivot="{11 * s} -34"><g transform="scale({sh / 30:.3f} 1)"><path d="M{2 * s} -40 L{20 * s} -40 Q{20 * s} -22 {17 * s} -6 L{6 * s} -6 Q{5 * s} -22 {2 * s} -36 Z" fill="{bare}"/>'
+        return (f'<g id="leg_{side}" data-pivot="{11 * s} -34"><g transform="scale({sh / 30:.3f} 1)"><path d="M{2 * s} -40 L{20 * s} -40 Q{20 * s} -22 {17 * s} -6 L{6 * s} -6 Q{5 * s} -22 {2 * s} -36 Z" fill="{bare_leg}"/>'
                 f'<path d="M{3 * s} 0 L{3.5 * s} -6 Q{10 * s} -9 {17 * s} -7 Q{25 * s} -5 {25 * s} 0 Z" fill="{shoe}"/></g></g>')
     hips = f'<path d="M-26 -46 L26 -46 L21 -30 Q0 -25 -21 -30 Z" fill="{pants}" transform="scale({sh / 30:.3f} 1)"/>' if length == "suit" else ""
     legs = f'<g id="legs">{leg(-1)}{leg(1)}{hips}</g>'
+    laps = lap(length, robe, bare_leg, shoe, kb, sh)
     deco = f'<g clip-path="url(#{clip})">{waist}</g>' if waist and not blush_off and "circle" not in waist and kind not in ("emperor",) else waist
     neck = f'<path d="M-9 -106 L9 -106 L11 -95 Q0 -88 -11 -95 Z" fill="{darken(skin, 0.18)}" stroke="none"/>'
-    torso = f'<g id="torso" data-pivot="0 -30"><g transform="scale({sh / 30:.3f} 1)">{behind}</g>{body}<g transform="scale({sh / 30:.3f} 1)">{deco}</g>{neck}{arm(-1)}{arm(1)}</g>'
+    torso = f'<g id="torso" data-pivot="0 -30"><g transform="scale({sh / 30:.3f} 1)">{behind}</g>{body}<g transform="scale({sh / 30:.3f} 1)">{deco}</g>{neck}{laps}{arm(-1)}{arm(1)}</g>'
     face, nose = face_groups(genre, skin, *eyes, female=female, brow=BROWS.get(kind, INK), iris=cast.IRIS.get(kind, "#6b4426"), young=kind in cast.YOUNG)
     if rest:  # a character's own resting mouth (the sneer)
         face = re.sub(r'(<g id="mouth_X"[^>]*>).*?</g></g>', lambda m: m.group(1) + rest + "</g>", face)
@@ -1512,9 +1553,9 @@ assert '<path d="M798 760 L1602 760' in _z[1]
 _z[1] = _z[1].replace('<path d="M798 760 L1602 760', _ZEN_GARDEN + '<path d="M798 760 L1602 760', 1)
 LANDS["zen"] = tuple(_z)
 
-for _sets in (sets_gospel, sets_zen, sets_lore):  # each title's own places and things, one file per genre
-    assert not set(_sets.SETS) & set(LANDS) and not set(_sets.PROPS) & set(PROPS), "a set or prop is drawn twice"
-    LANDS.update(_sets.SETS)
+for _sets in (sets_gospel, sets_zen, sets_lore, props_story):  # each title's own places, one file per genre; the things in them
+    assert not set(getattr(_sets, "SETS", {})) & set(LANDS) and not set(_sets.PROPS) & set(PROPS), "a set or prop is drawn twice"
+    LANDS.update(getattr(_sets, "SETS", {}))
     for _name, (_vb, _body, _anchor) in _sets.PROPS.items():  # drawn at any size, filed at the size it has beside a person (BOXES)
         _x, _y, _w, _h = map(float, _vb.split())
         _k = _sets.BOXES[_name] / _h

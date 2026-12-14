@@ -206,6 +206,8 @@ CROWDS = {
     "agents": [("agent", "#2c2f3a", "#23262f"), ("marshal", "#4a5568", "#3c4656")] * 3,
     "india": [("merchant", "#c9a86a", "#b09052"), ("grandma", "#e9d8d0", "#d6c2b8"), ("grandpa", "#e8dcc4", "#d2c4a6"), ("shashi", "#4f9a8a", "#3f8072"),
               ("minister", "#f6f3ea", "#e0dccf"), ("shashi", "#c9603a", "#ad4e2c")],
+    "white": [(k, r, d) for k, r, d in (("sannyasin", "#f6f3ea", "#dcd7c8"), ("sannyasini", "#fbf8f0", "#e2ddcf"), ("swami", "#f1ede0", "#d8d2c2"), ("laxmi", "#f8f5ec", "#dfdacb"), ("sannyasini", "#f3efe4", "#dad5c6"), ("sannyasin", "#fbf9f2", "#e0dbcd"))],
+    "kids": [("osho_boy", "#e6c98a", "#cfb070"), ("shashi", "#c9808a", "#b0687a"), ("osho_boy", "#a9c4d0", "#8fabb8"), ("shashi", "#f0b84a", "#d69d30"), ("osho_boy", "#e9e2d2", "#d0c8b6"), ("shashi", "#8fb89a", "#769f82")],
     "orange": [("sannyasin", "#f07a2a", "#d8641a"), ("sannyasini", "#e8582e", "#cc4720"), ("swami", "#d8482e", "#bd3a22"), ("laxmi", "#f59a3a", "#dc8326"),
                ("sannyasini", "#f28a4a", "#d87436"), ("sannyasin", "#c93a2a", "#ad2e20")],
     "west": [("rancher", "#7a94b0", "#677f9a"), ("townslady", "#b08a9a", "#97727f"), ("rancher", "#a8745a", "#8e5f48"), ("townslady", "#8fae8a", "#7a9a76"),
