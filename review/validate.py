@@ -82,6 +82,7 @@ Do not modify any file."""
     cmd = ["codex", "exec", "-s", "read-only", "-C", str(ROOT), "-o", str(out / "verdict.md")]
     for p in images:
         cmd += ["-i", str(p)]
+    (out / "verdict.md").unlink(missing_ok=True)  # an earlier run's verdict must never pass for this one
     with open(out / "verdict.log", "w") as log:
         subprocess.run(cmd + ["--", prompt], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, check=False)
     v = out / "verdict.md"
