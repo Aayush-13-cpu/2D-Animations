@@ -196,6 +196,22 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   first actor turns to the one addressed (else the nearest) and reaches/points/opens a hand by feeling, the other looks
   back and nods (`TENDER`/`HOSTILE`, once a line, never over a scripted action). Validator (script_schema): words that handle a named prop need a
   hold/give/drop; acted verbs (kneel, embrace, ran, wept...) need the matching action or move; `o=` waives metaphors.
+  Body acts beyond gestures: pray, bow, weep (hands over eyes, tears), eat, hug, `ears` (hands over the ears), `tear`
+  (fists at the collar, wrenched apart: a rent robe); a kneel bows the head and leans in; `work` in a boat rows.
+  Hands that meet (pray, bow, weep, ears, tear) are solved per rig (`HANDS_MEET`, from the rig's own FK). A prop let
+  down (`in=x:lower`) hangs on two ropes. A thing in someone's hand from the first (placed off stage, or given/dropped
+  before anyone picks it up) sits where the holder really is, follows a walk to its end, and its mark moves to the
+  hand. An armed striker steps back out of reach after the blow.
+- **Shots follow the acting (adapt.py `compose`, standard 2 films):** a spoken line cuts between a two-shot (speaker
+  and listener) and the speaker's close-up; the shot an act lands in is a medium on the doer and its target (a crowd
+  act frames the crowd); cuts never fall on an action; walkers come on from the edge of the current frame
+  (`come_into_frame`). Write acts on exact words (`@word`, first occurrence in the line) and put acts BEFORE a
+  full card's words in a line: full cards (list, carve, many, headline, route) wait for acts and leave before them.
+  Never cue an act or a card's last item on a line's last word if it must be seen: cue it earlier.
+- **Per-line check (Codex judges every line):** `gh workflow run 2_render_video.yml --ref v2-skills -f video=<id>
+  -f test_mode=false -f preview=true` renders each line's four proof stills (`lines-<id>`); `python review/lines.py
+  check <run> <id>` has Codex pass or fail each line against its script labels (`review/out/<id>/lines.json|md`;
+  unchanged stills keep their verdict). Fix the script or the engine, re-preview, until every line passes; then render.
 - **Voices:** each character's Kokoro voice + speed is in its bible entry; the narrator is `am_michael` x0.95.
 - **Sound (workflow 2):** `engine/sound.py` synthesises music (mood per chapter, colour per genre) and effects (steps,
   whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice; two-pass gain to -14 LUFS + limiter (fails outside -14 +-1, peak > -0.5 dBTP).
