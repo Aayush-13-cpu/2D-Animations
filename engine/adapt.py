@@ -159,7 +159,7 @@ def stresses(ws: list[dict], lo: int, hi: int, gap: int, lead: int = 8) -> list[
                 out.append(g)
     pts, fill = [lo - gap] + out + [hi + gap], []
     for a, b in zip(pts, pts[1:]):
-        k = int((b - a) // (1.8 * gap))
+        k = int((b - a) // (1.35 * gap))  # beats 0.4-0.8 s apart, 0.6 s on average: the reference speaker's cadence
         fill += [round(a + (b - a) * j / (k + 1)) for j in range(1, k + 1)]
     return sorted(out + [g for g in fill if lo <= g <= hi])
 
