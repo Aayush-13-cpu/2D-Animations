@@ -481,8 +481,55 @@ def chip():
     return C(0, -36, 46, "#ff5a4a", f'{N} opacity="0.22"') + "".join(S(f"M{x}-72V-62M{x}-10V0M-36 {y}H-26M26 {y}H36", "#c9a24a", 5) for x, y in ((-14, -50), (0, -36), (14, -22))) + R(-27, -63, 54, 54, "#2b3440", 'rx="5"') + R(-15, -51, 30, 30, "#3f4c5c", 'rx="3"') + C(0, -36, 7, "#ff5a4a")
 
 
+def teacup(full=False):  # a raku tea bowl, steaming; full: the tea runs over the brim and across the table
+    glaze, tea = "#4f6f64", "#9a6a2c"
+    steam = "".join(S(f"M{x}-118q-12-16 0-32t0-32", "#cfc8b8", 5, 'opacity="0.7"') for x in (-24, 4, 32))
+    body = P("M-70-100Q-72-34-38-12H38Q72-34 70-100Z", glaze) + P("M18-100H70Q72-34 38-12H16Q44-40 18-100Z", dk(glaze, .2), N) + P("M-60-88Q-60-50-44-30", "none", f'stroke="{lt(glaze, .4)}" stroke-width="6"') \
+        + R(-30, -14, 60, 14, dk(glaze, .3)) + E(0, -100, 70, 16, dk(glaze, .35)) + E(0, -98, 60, 11, tea) + P("M-70-100Q-58-70-40-74T-8-66T26-76T70-100Q40-86 0-84T-70-100Z", "#e6dcc2", N)
+    if not full:
+        return steam + body
+    run = "".join(P(f"M{x - 9}-98Q{x - 12}-50 {x - 8}-4H{x + 8}Q{x + 12}-50 {x + 9}-98Z", tea, N) + S(f"M{x - 3}-84v60", lt(tea, .4), 3) for x in (-56, -14, 34, 62))
+    return E(6, -3, 190, 17, tea, N) + E(-30, -6, 70, 5, lt(tea, .35), N) + steam + body + E(0, -104, 64, 13, tea) + E(-14, -107, 26, 4, lt(tea, .45), N) + run
+
+
+def elephant(c="#8f8c92"):  # side on, walking right, a rope round the near hind foot
+    d, l = dk(c, .2), lt(c, .3)
+    legs = "".join(P(f"M{x}-110V0H{x + 50}V-110Z", k) + "".join(E(x + 9 + 16 * i, -5, 7, 5, "#e8e2d4", 'stroke-width="1.5"') for i in range(3)) for x, k in ((-130, d), (-74, c), (44, d), (92, c)))
+    body = P("M-160-150Q-160-270-30-276Q90-282 140-214Q156-150 130-104Q0-70-140-96Q-158-110-160-150Z", c) + P("M-156-140Q0-96 138-140Q146-116 130-104Q0-70-140-96Q-152-106-156-140Z", d, N)
+    trunk = P("M196-206Q238-150 222-84Q216-46 236-34L222-18Q190-30 192-84Q196-136 168-160Z", c) + S("M204-140q14-4 22-2M204-112q12-2 20 0M200-86q12 0 20 2", d, 3)
+    head = P("M96-214Q100-292 168-290Q226-284 222-206Q214-154 170-152Q104-150 96-214Z", c)
+    ear = P("M96-266Q36-264 40-196Q48-142 92-150Q128-170 126-226Q122-258 96-266Z", d) + P("M92-250Q56-246 58-198Q64-162 90-166Q112-182 110-224Z", lt(d, .14), N)
+    tusk = P("M180-166Q206-140 236-152Q212-122 178-142Z", "#f4ecd8")
+    tail = S("M-158-200Q-182-160-172-112", d, 7) + P("M-178-116q-6 20 6 28q10-12 4-28Z", "#4a4448")
+    return tail + legs + body + head + trunk + tusk + ear + C(176, -232, 6, INKY, N) + S("M-76-14h54", "#b98a4a", 9) + S("M-76-24h54", "#8a6230", 4)
+
+
+def lute(c="#a8632c"):  # a three-stringed lute of old India: a gourd, a long neck
+    return R(-11, -330, 22, 214, dk(c, .25), 'rx="6"') + P("M-16-330Q0-362 16-330Z", dk(c, .35)) + "".join(S(f"M{s * 11}-{y}h{s * 22}", "#e8c878", 7) for s, y in ((-1, 312), (1, 296), (-1, 280))) \
+        + P("M0-130Q64-124 62-60Q58 0 0 0Q-58 0-62-60Q-64-124 0-130Z", c) + P("M20-126Q64-116 62-60Q58 0 0 0Q44-20 40-66Q38-104 20-126Z", dk(c, .2), N) + C(0, -70, 20, "#3a2414") \
+        + R(-22, -26, 44, 9, "#f0e2bc") + "".join(S(f"M{x}-322V-22", "#f4ecd2", 2) for x in (-6, 0, 6))
+
+
+def raft():  # seven bamboo poles lashed with cord, seen from a little above
+    poles = "".join(R(-200 + 5 * (i % 2), -66 + 9 * i, 396, 11, k, 'rx="5.5"') + "".join(S(f"M{x + 14 * (i % 3)}-{66 - 9 * i}v11", dk(k, .3), 2.4) for x in (-150, -60, 50, 140)) for i, k in enumerate(("#9fb864", "#b6c878", "#8fa854", "#adc06c", "#98b05c", "#b6c878", "#8fa854")))
+    return poles + "".join(P(f"M{x}-70h16V0h-16Z", "#b98a4a") + S(f"M{x}-54l16-8M{x}-36l16-8M{x}-18l16-8", "#7a5426", 2.4) for x in (-128, 112))
+
+
+def salt():  # a lump of rock salt
+    return P("M-60 0L-52-40L-16-66L30-58L60-26L54 0Z", "#f6f2ea") + P("M30-58L60-26L54 0H14L4-30Z", "#d8d4d0", N) + S("M-52-40L4-30L30-58M4-30L14 0", "#b9b4ae", 2.6) + C(-30, -44, 4, "#ffffff", N)
+
+
+def dharmawheel():  # the wheel of the teaching: gold, eight spokes
+    gold = "#e2b23a"  # (class wheel: stage.html turns it as it rolls)
+    rim = f'<circle cx="0" cy="-140" r="112" fill="none" stroke="{INKY}" stroke-width="30"/><circle cx="0" cy="-140" r="112" fill="none" stroke="{gold}" stroke-width="23"/>'
+    spokes = "".join(f'<g transform="rotate({a} 0 -140)">' + R(-6, -246, 12, 98, gold) + C(0, -252, 9, "#c2452e") + "</g>" for a in range(0, 360, 45))
+    return f'<g class="wheel" data-c="0 -140 126">{rim}{spokes}{C(0, -140, 26, gold)}{C(0, -140, 10, "#c2452e")}</g>'
+
+
 PROPS = {
     # zen
+    "teacup": prop(teacup(), 160, 190), "teacup_full": prop(teacup(True), 400, 190, 18), "elephant": prop(elephant(), 490, 300), "lute": prop(lute(), 140, 352), "raft": prop(raft(), 410, 76),
+    "salt": prop(salt(), 130, 72), "dharmawheel": prop(dharmawheel(), 290, 278),
     "oxcart": prop(oxcart(), 610, 226), "oxcart_front": ("-240 -110 276 116", G(oxcart(True)), "0 0"), "newspaper": prop(newspaper(), 132, 98), "sandalpair": prop(sandalpair(), 156, 42), "passport": prop(passport(), 92, 108), "gavel": prop(gavel(), 208, 104),
     "syringe": prop(syringe(), 226, 112, 40), "bus": prop(bus(), 480, 196), "ballotbox": prop(ballotbox(), 170, 156), "mala": prop(mala(), 150, 180, 50), "flask": prop(flask(), 92, 112), "tape": prop(tape(), 140, 88),
     "podium": prop(podium(), 150, 178), "saladbar": prop(saladbar(), 364, 176), "townsign": prop(townsign(), 260, 162), "bonfire": prop(bonfire(), 250, 224, 16), "garland": prop(flower_string(), 160, 76, 10), "woolcap": prop(woolcap(), 116, 114),
@@ -499,6 +546,7 @@ PROPS = {
     "policecar": prop(policecar(), 356, 178), "cabrio": prop(cabrio(), 400, 126), "sandwich": prop(sandwich(), 136, 66), "chip": prop(chip(), 96, 84),
 }
 BOXES = {  # height beside a 190-tall person
+    "teacup": 56, "teacup_full": 56, "elephant": 270, "lute": 128, "raft": 62, "salt": 30, "dharmawheel": 170,
     "oxcart": 176, "oxcart_front": 88, "newspaper": 66, "sandalpair": 26, "passport": 56, "gavel": 52, "syringe": 58, "bus": 196, "ballotbox": 88, "mala": 78, "flask": 60, "tape": 50, "podium": 150, "saladbar": 132, "townsign": 150, "bonfire": 170,
     "garland": 56, "woolcap": 54, "microphone": 150, "slate": 60, "mirror_tall": 214, "grave": 104, "dam": 190, "barn": 230, "shopfront": 210, "cityblock": 250, "train": 220, "water": 350, "glow": 420, "cellbars": 480, "hull": 65.6, "dog": 78, "reddust": 560, "earth": 620, "exam": 62, "letter": 44,
     "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "crossking": 330, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,

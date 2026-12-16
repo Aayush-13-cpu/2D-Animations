@@ -4,287 +4,265 @@
  "title": "The Empty Boat",
  "channel": "osho",
  "order": 1,
- "logline": "A boatman rages at a boat that rams him in the fog, until he sees it is empty; from that small story of Chuang Tzu, a journey into why we take offence, who is really sitting in our boat, and what it would mean to cross the river empty.",
+ "logline": "A boat rams a man in the fog, and he is furious until he sees that nobody is in it. Chuang Tzu's smallest story, the odd life of the man who told it, and the question it asks of everyone you are angry with.",
  "style": "philosophical ink and paper animation",
+ "standard": 2,
  "characters": {
   "chuang": {
    "name": "Chuang Tzu",
    "art": "master",
-   "role": "The Taoist sage who tells the story",
-   "description": "Zhuang Zhou, a Taoist philosopher of China's Warring States period, around the fourth century BC; a minor official who refused high office and wrote in jokes, paradoxes and parables.",
-   "look": "Saffron robe, grey beard and brows, bare feet, a slight permanent smile.",
-   "personality": "Playful, unimpressed by power, gentle, incapable of taking himself seriously.",
-   "acting": "Moves slowly, sits easily anywhere, laughs with his whole body, answers questions with stories.",
+   "role": "The man who told the story",
+   "description": "A minor official in a lacquer garden, about 300 BC, who laughed at kings, logicians and himself. Osho gave a whole series of talks on him.",
+   "look": "Grey beard, orange robe, a faint gold halo.",
+   "personality": "Playful, untouchable, kind.",
+   "acting": "Lazy and loose, sits when others stand, laughs with his whole body.",
    "aliases": [
-    "Zhuangzi",
-    "the old master",
-    "the sage"
+    "the old man",
+    "the storyteller"
    ],
-   "default_emotion": "serene",
+   "default_emotion": "amused",
+   "voice": "bm_fable",
+   "speed": 0.86,
    "archetype": "master",
-   "teaching": "That a person who empties himself can pass through the world without collision."
+   "teaching": "Cross the river with nobody in your boat"
   },
   "boatman": {
    "name": "Boatman",
    "art": "farmer",
-   "role": "The man whose boat is struck in the fog",
-   "description": "An ordinary man crossing a wide river at dawn; the story's everyman, quick to anger and quick to forget.",
-   "look": "Green tunic, wide straw hat, sunburnt hands on the oar.",
-   "personality": "Hard-working, proud, touchy, honest.",
-   "acting": "Rows with long strokes; jumps to his feet, shakes his fist, then lowers it slowly and laughs at himself.",
+   "role": "The man whose boat is hit",
+   "description": "An ordinary man with a market to get to.",
+   "look": "A straw hat, a green tunic.",
+   "personality": "Careful, quick to burn.",
+   "acting": "Rows, jumps up, shouts with both arms.",
    "aliases": [
-    "the boatman",
-    "the man in the boat",
-    "the ferryman"
+    "the man",
+    "the rower"
    ],
    "default_emotion": "calm",
    "voice": "am_eric",
-   "speed": 0.95,
+   "speed": 0.97,
    "archetype": "everyman",
-   "teaching": "How anger depends on finding someone to blame."
+   "teaching": "Anger needs somebody to land on"
   },
-  "huizi": {
-   "name": "Hui Shi",
-   "art": "seeker",
-   "role": "Chuang Tzu's friend and sparring partner",
-   "description": "A famous logician and statesman of the state of Wei, Chuang Tzu's best friend and favourite opponent in argument.",
-   "look": "Teal scholar's tunic, short dark hair, a scroll tucked in his belt.",
-   "personality": "Brilliant, serious, logical, loyal; always arguing.",
-   "acting": "Counts on his fingers, wags a finger, shakes his head, laughs despite himself.",
+  "driver": {
+   "name": "Driver",
+   "art": "teen",
+   "role": "You, on an ordinary day",
+   "description": "A young person in our own time, late and annoyed.",
+   "look": "Spiky hair, a red top, jeans.",
+   "personality": "Restless.",
+   "acting": "Throws their hands up, checks the time.",
    "aliases": [
-    "Huizi",
-    "the logician",
-    "his friend"
+    "the driver"
    ],
    "default_emotion": "curious",
-   "voice": "am_liam",
-   "speed": 0.97,
-   "archetype": "skeptic",
-   "teaching": "That the clever mind keeps asking for proof while life simply happens."
-  },
-  "envoy": {
-   "name": "Envoy",
-   "art": "samurai",
-   "role": "The king's messenger who offers power",
-   "description": "One of two high officials sent by the king of Chu to offer Chuang Tzu the post of chief minister.",
-   "look": "Dark blue court robes, topknot, a sword at the sash.",
-   "personality": "Formal, ambitious, baffled by refusal.",
-   "acting": "Bows stiffly, unrolls a scroll, stands very straight; looks lost when laughed at.",
-   "aliases": [
-    "the envoys",
-    "the messengers",
-    "the officials"
-   ],
-   "default_emotion": "pride",
-   "voice": "am_onyx",
-   "speed": 0.92,
-   "archetype": "other",
-   "teaching": "That the world measures worth by position, and cannot understand someone who does not want it."
-  },
-  "carpenter": {
-   "name": "Carpenter Shi",
-   "art": "man",
-   "role": "The carpenter who scorns a useless tree",
-   "description": "A master carpenter travelling with his apprentice, who walks past the giant sacred oak without a glance.",
-   "look": "Blue work tunic, short dark hair, a mallet at his belt.",
-   "personality": "Practical, expert, a little arrogant about usefulness.",
-   "acting": "Taps wood with his knuckle, measures with his eye, waves a dismissive hand; later sits awed beneath the tree.",
-   "aliases": [
-    "the carpenter",
-    "the master carpenter"
-   ],
-   "default_emotion": "curious",
-   "voice": "am_adam",
-   "speed": 0.97,
+   "voice": "am_puck",
+   "speed": 1.0,
    "archetype": "everyman",
-   "teaching": "That what the world calls useless is often what survives."
-  },
-  "cook": {
-   "name": "Cook Ding",
-   "art": "servant",
-   "role": "Lord Wenhui's cook who never dulls his knife",
-   "description": "The royal cook who carves oxen with the grace of a dancer, following the natural gaps instead of hacking through bone.",
-   "look": "Plain linen tunic, rope belt, head cloth, a long cleaver.",
-   "personality": "Humble, absorbed, quietly proud of his craft.",
-   "acting": "Moves in a smooth rhythm, almost dancing; pauses at a hard place, slows, then finishes with a flourish.",
-   "aliases": [
-    "the cook",
-    "the butcher"
-   ],
-   "default_emotion": "serene",
-   "voice": "am_eric",
-   "speed": 0.95,
-   "archetype": "other",
-   "teaching": "That skill at its highest moves through the world without collision."
-  },
-  "hurrier": {
-   "name": "Hurrying man",
-   "art": "man",
-   "role": "A man in a hurry on a crowded street",
-   "description": "A townsman late for an appointment, the kind of person anyone might be on a bad day.",
-   "look": "Blue tunic, short dark hair.",
-   "personality": "Impatient, proud, decent underneath.",
-   "acting": "Strides, gets bumped, whirls round with a raised fist, then lowers it and helps.",
-   "aliases": [
-    "the man in the street",
-    "the hurrying man"
-   ],
-   "default_emotion": "angry",
-   "voice": "am_adam",
-   "speed": 0.97,
-   "archetype": "everyman",
-   "teaching": "How quickly we find someone to blame."
+   "teaching": "Most collisions were never aimed at you"
   },
   "stranger": {
-   "name": "Blind stranger",
+   "name": "Stranger",
    "art": "blind",
-   "role": "The man who bumps into him",
-   "description": "An old blind man feeling his way along a busy street with a staff.",
-   "look": "Worn robe, a cloth over the eyes, a staff.",
-   "personality": "Apologetic, frail, gentle.",
-   "acting": "Taps his staff, stumbles into people, bows in apology.",
+   "role": "The man who bumps into people",
+   "description": "A blind man in a crowded street.",
+   "look": "A bandage over the eyes, a staff.",
+   "personality": "Gentle.",
+   "acting": "Feels his way with the staff.",
    "aliases": [
-    "the old man",
-    "the stranger"
+    "the old stranger"
    ],
    "default_emotion": "worried",
    "voice": "bm_daniel",
    "speed": 0.9,
    "archetype": "other",
-   "teaching": "That most collisions are not attacks."
+   "teaching": "Look again before you shout"
   },
-  "sleeper": {
-   "name": "Sleeping man",
-   "art": "man",
-   "role": "The man asleep in the drifting boat",
-   "description": "A fisherman who dozed off at his oar and drifted downstream in the fog.",
-   "look": "Blue tunic, short dark hair, mouth open in sleep.",
-   "personality": "Easygoing, embarrassed, quick to laugh.",
-   "acting": "Slumps asleep, jerks awake, blinks, then laughs and waves.",
+  "envoy": {
+   "name": "Envoy",
+   "art": "samurai",
+   "role": "The king's messenger",
+   "description": "He carries the offer that every clever man in China is waiting for.",
+   "look": "Dark blue silk, a topknot.",
+   "personality": "Polished, impatient.",
+   "acting": "Bows exactly as deep as he has to.",
    "aliases": [
-    "the man asleep",
-    "the other man"
+    "the messenger",
+    "the official"
    ],
-   "default_emotion": "weary",
+   "default_emotion": "pride",
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "archetype": "other",
+   "teaching": "Power cannot imagine being refused"
+  },
+  "shi": {
+   "name": "Carpenter Shi",
+   "art": "workman",
+   "role": "A carpenter who can price any tree",
+   "description": "He has never looked at a tree without seeing planks.",
+   "look": "A cap, a waistcoat.",
+   "personality": "Brisk, proud of his eye.",
+   "acting": "Points, measures, walks on.",
+   "aliases": [
+    "the carpenter",
+    "the master carpenter"
+   ],
+   "default_emotion": "contempt",
    "voice": "am_adam",
    "speed": 0.97,
    "archetype": "everyman",
-   "teaching": "That the one who hits us is usually only asleep."
+   "teaching": "Useful to whom?"
   },
-  "wenhui": {
+  "apprentice": {
+   "name": "Apprentice",
+   "art": "child",
+   "role": "The carpenter's boy",
+   "description": "He still looks at trees as trees.",
+   "look": "A yellow tunic.",
+   "personality": "Full of questions.",
+   "acting": "Runs ahead, tugs, stares.",
+   "aliases": [
+    "the apprentice",
+    "the boy"
+   ],
+   "default_emotion": "curious",
+   "voice": "af_sky",
+   "speed": 1.02,
+   "archetype": "child",
+   "teaching": "Wonder comes before use"
+  },
+  "oak": {
+   "name": "Oak",
+   "art": "elder",
+   "role": "The tree, in a dream",
+   "description": "A sacred oak that has spent centuries being good for nothing.",
+   "look": "A long white beard, a violet robe.",
+   "personality": "Slow and dry.",
+   "acting": "Barely moves.",
+   "aliases": [
+    "the tree",
+    "the oak"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_lewis",
+   "speed": 0.82,
+   "archetype": "master",
+   "teaching": "Uselessness can be a hiding place"
+  },
+  "ding": {
+   "name": "Cook Ding",
+   "art": "servant",
+   "role": "The cook whose knife never dulls",
+   "description": "A kitchen worker who has turned carving into a dance.",
+   "look": "A plain cloth cap and tunic.",
+   "personality": "Unhurried, exact.",
+   "acting": "Sways, turns, finds the gap.",
+   "aliases": [
+    "the cook"
+   ],
+   "default_emotion": "calm",
+   "voice": "am_michael",
+   "speed": 0.9,
+   "archetype": "other",
+   "teaching": "Follow the empty places"
+  },
+  "lord": {
    "name": "Lord Wenhui",
    "art": "king",
-   "role": "The lord who learns how to live from his cook",
-   "description": "A ruler of Wei who watches his cook at work and is astonished.",
-   "look": "Scarlet robe, gold crown, full brown beard.",
-   "personality": "Curious, open, delighted.",
-   "acting": "Leans forward, claps, nods slowly.",
+   "role": "The lord who comes down to the kitchen",
+   "description": "A ruler who learns how to live from his cook.",
+   "look": "A red robe, a gold crown.",
+   "personality": "Curious, generous.",
+   "acting": "Leans in, forgets his rank.",
    "aliases": [
     "the lord",
     "the prince"
    ],
    "default_emotion": "curious",
    "voice": "bm_george",
-   "speed": 0.9,
+   "speed": 0.92,
    "archetype": "king",
-   "teaching": "That a ruler can learn the art of life from a kitchen."
+   "teaching": "A kitchen can teach a palace"
+  },
+  "hui": {
+   "name": "Hui Shi",
+   "art": "seeker",
+   "role": "Chuang Tzu's best friend and worst opponent",
+   "description": "A famous logician who wanted proof of everything.",
+   "look": "A teal tunic, black hair.",
+   "personality": "Sharp, loyal, exasperated.",
+   "acting": "Jabs the air, folds his arms.",
+   "aliases": [
+    "the logician",
+    "his friend"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "archetype": "skeptic",
+   "teaching": "You can win every argument and miss the fish"
+  },
+  "wife": {
+   "name": "Wife",
+   "art": "dancer",
+   "role": "Chuang Tzu's wife",
+   "description": "She shared his poverty and raised his children.",
+   "look": "A bun, a rose and gold robe.",
+   "personality": "Warm.",
+   "acting": "Smiles, touches his arm.",
+   "aliases": [
+    "his wife",
+    "the wife"
+   ],
+   "default_emotion": "love",
+   "voice": "af_nicole",
+   "speed": 0.9,
+   "archetype": "lover",
+   "teaching": "What comes also goes"
+  },
+  "marquis": {
+   "name": "Marquis",
+   "art": "emperor",
+   "role": "The rich man with no rice to spare today",
+   "description": "He has money, land and excellent intentions.",
+   "look": "A maroon robe, a tall crown.",
+   "personality": "Generous about next year.",
+   "acting": "Waves things away with a big sleeve.",
+   "aliases": [
+    "the rich man"
+   ],
+   "default_emotion": "pride",
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "archetype": "other",
+   "teaching": "Kindness that comes later is not kindness"
+  },
+  "sleeper": {
+   "name": "Sleeper",
+   "art": "man_ragged",
+   "role": "The man in the second boat",
+   "description": "Somebody who rowed all night and dozed off.",
+   "look": "A patched brown tunic.",
+   "personality": "Exhausted.",
+   "acting": "Slumped, then startled.",
+   "aliases": [
+    "the sleeping man"
+   ],
+   "default_emotion": "weary",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "archetype": "other",
+   "teaching": "Even a full boat can be adrift"
   }
  },
  "chapters": [
   {
-   "title": "Who Is in the Other Boat",
-   "ref": "Chuang Tzu, chapter 20",
+   "title": "The Collision",
+   "ref": "A river in China",
    "scenes": [
     {
-     "place": "zen",
-     "sky": "dusk",
-     "fx": [
-      "fireflies"
-     ],
-     "cast": [
-      {
-       "who": "chuang",
-       "x": 960.0,
-       "acts": [
-        {
-         "do": "sit",
-         "at": 0
-        }
-       ]
-      }
-     ],
-     "props": [
-      {
-       "art": "hull",
-       "x": 1500.0,
-       "y": 880.0,
-       "s": 1.6
-      }
-     ],
-     "lines": [
-      {
-       "say": "Two thousand three hundred years ago in China, an old man told a story so short you can tell it in a single breath.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "There is no hero in it, no battle and no miracle. Just a man, a river, and a boat.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "laugh"
-       }
-      },
-      {
-       "say": "And yet that little story explains almost every argument you have ever had, and almost every grudge you are still carrying.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
-       },
-       "enter": [
-        "hull"
-       ]
-      },
-      {
-       "say": "Who are we really angry at, when we are angry? To find out, we have to go out onto the river with him, at dawn, in the fog.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "The Boat in the Fog",
-   "ref": "Chuang Tzu, chapter 20",
-   "scenes": [
-    {
-     "place": "river",
+     "place": "sea",
      "sky": "dawn",
      "fx": [
       "mist"
@@ -292,53 +270,35 @@
      "cast": [
       {
        "who": "boatman",
-       "x": -170.0,
+       "x": 700.0,
        "y": 800.0
       }
      ],
      "props": [
       {
        "art": "hull",
-       "x": -110.0,
-       "id": "b1",
+       "x": 700.0,
        "y": 870.0,
-       "s": 2.6
+       "s": 2.7
+      },
+      {
+       "art": "water",
+       "x": 960.0,
+       "id": "waves",
+       "y": 1160.0,
+       "s": 1.0
       },
       {
        "art": "hull",
-       "x": 2090.0,
-       "id": "b2",
+       "x": 2500.0,
+       "id": "other",
        "y": 870.0,
-       "s": 2.2
-      },
-      {
-       "art": "bamboo",
-       "x": 1700.0
-      },
-      {
-       "art": "bamboo",
-       "x": 250.0,
-       "s": 0.8
+       "s": 2.4
       }
      ],
      "lines": [
       {
-       "say": "Early one morning, a man is crossing a wide river in a small boat.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "calm"
-       },
-       "intensity": 2,
-       "move": {
-        "boatman": "walk:700",
-        "b1": "walk:760"
-       }
-      },
-      {
-       "say": "The fog lies thick on the water, and he can barely see the end of his oar.",
+       "say": "A man is rowing across a wide river, in a fog so thick that he can't see the end of his oar.",
        "by": "narrator",
        "actors": [
         "boatman"
@@ -348,157 +308,43 @@
        },
        "intensity": 2,
        "action": {
-        "boatman": "work"
+        "boatman": "work@rowing"
        }
       },
       {
-       "say": "He rows slowly, carefully, listening to the water, thinking of the market on the other side.",
+       "say": "Out of the white comes another boat. It is heading straight at him.",
        "by": "narrator",
        "actors": [
         "boatman"
        ],
        "emotion": {
-        "boatman": "calm"
+        "boatman": "worried"
        },
        "intensity": 2,
        "action": {
-        "boatman": "listen"
-       }
-      },
-      {
-       "say": "It is quiet, and he is at peace.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "serene"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "Then, out of the fog, another boat comes drifting straight at him, and strikes his boat hard.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "surprise"
-       },
-       "intensity": 3,
-       "action": {
-        "boatman": "fall"
+        "boatman": "point:other@straight"
        },
        "move": {
-        "b2": "walk:1200"
+        "other": "walk:1640@comes"
        }
       },
       {
-       "say": "He jumps to his feet, furious.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "angry"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "stand"
-       }
-      },
-      {
-       "say": "Hey! Watch where you are going! Turn aside, you fool!",
+       "say": "Hey! Steer away!",
        "by": "boatman",
        "actors": [
         "boatman"
        ],
        "emotion": {
-        "boatman": "rage"
-       },
-       "intensity": 3,
-       "action": {
-        "boatman": "point"
-       },
-       "delivery": "shout"
-      },
-      {
-       "say": "He shouts again, louder, and then a third time, ready to curse the man's whole family.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "rage"
-       },
-       "intensity": 3,
-       "action": {
-        "boatman": "raise"
-       }
-      },
-      {
-       "say": "His morning is ruined, his boat is scraped, his peace is gone.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
         "boatman": "angry"
        },
        "intensity": 2,
        "action": {
-        "boatman": "shake"
-       }
+        "boatman": "wave"
+       },
+       "delivery": "shout"
       },
       {
-       "say": "But there is no answer.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "look"
-       },
-       "pause": 1.0
-      }
-     ]
-    },
-    {
-     "place": "river",
-     "sky": "dawn",
-     "fx": [
-      "mist"
-     ],
-     "cast": [
-      {
-       "who": "boatman",
-       "x": 600.0,
-       "y": 800.0
-      }
-     ],
-     "props": [
-      {
-       "art": "hull",
-       "x": 650.0,
-       "y": 870.0,
-       "s": 2.6
-      },
-      {
-       "art": "hull",
-       "x": 1150.0,
-       "id": "b2",
-       "y": 870.0,
-       "s": 2.2
-      }
-     ],
-     "lines": [
-      {
-       "say": "As the fog thins, he peers into the other boat, and it is empty.",
+       "say": "It doesn't steer. It hits him, hard, and the cold water comes over the side.",
        "by": "narrator",
        "actors": [
         "boatman"
@@ -508,11 +354,45 @@
        },
        "intensity": 3,
        "action": {
-        "boatman": "look"
+        "boatman": "jump@hits"
+       },
+       "move": {
+        "other": "run:1500@hits",
+        "hull": "hop@hits"
        }
       },
       {
-       "say": "No one is in it at all.",
+       "say": "Are you blind? Are you asleep? Look where you're going!",
+       "by": "boatman",
+       "actors": [
+        "boatman"
+       ],
+       "emotion": {
+        "boatman": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "boatman": "strike:other@blind"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "He has a good curse ready, for the whole family. He leans over to see his enemy's face.",
+       "by": "narrator",
+       "actors": [
+        "boatman"
+       ],
+       "emotion": {
+        "boatman": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "boatman": "raise@curse+look:other@face"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "And there is nobody there.",
        "by": "narrator",
        "actors": [
         "boatman"
@@ -522,53 +402,12 @@
        },
        "intensity": 2,
        "action": {
-        "boatman": "reach"
-       }
-      },
-      {
-       "say": "It had simply come loose from its moorings upstream and drifted down with the current.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "curious"
+        "boatman": "reach:other@nobody"
        },
-       "intensity": 2,
-       "action": {
-        "boatman": "point"
-       }
+       "pause": 1.5
       },
       {
-       "say": "And all at once, his anger has nowhere to go.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "laugh"
-       }
-      },
-      {
-       "say": "There is no one to shout at, no one to blame, no one to punish.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "shake"
-       }
-      },
-      {
-       "say": "He pushes the empty boat aside with his oar, sits down, and goes on rowing.",
+       "say": "The boat is empty. It had come loose somewhere upstream, and the river had brought it to him.",
        "by": "narrator",
        "actors": [
         "boatman"
@@ -578,50 +417,324 @@
        },
        "intensity": 2,
        "action": {
-        "boatman": "sit"
+        "boatman": "sit@empty"
        },
        "move": {
-        "b2": "walk:2090"
+        "other": "walk:1620@river"
        }
       },
       {
-       "say": "The collision was exactly the same, the damage was exactly the same, and yet the anger has vanished.",
+       "say": "And here is the strange part. The anger is gone. Where did it go?",
        "by": "narrator",
        "actors": [
         "boatman"
        ],
        "emotion": {
-        "boatman": "serene"
-       },
-       "intensity": 2,
-       "pause": 2.0
-      },
-      {
-       "say": "If there had been someone in the boat, he would have shouted; because it was empty, he was not angry.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "serene"
+        "boatman": "curious"
        },
        "intensity": 2,
        "action": {
-        "boatman": "work"
+        "boatman": "stand@strange"
        },
-       "pause": 2.0,
-       "teaching": true
+       "pause": 1.2,
+       "graphic": "think:boatman/cloud~gone"
+      }
+     ]
+    },
+    {
+     "place": "downtown",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "driver",
+       "x": 620.0
+      }
+     ],
+     "props": [
+      {
+       "art": "car",
+       "x": 620.0,
+       "id": "mine",
+       "y": 850.0,
+       "s": 1.5
+      },
+      {
+       "art": "car",
+       "x": -420.0,
+       "id": "theirs",
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Twenty-three centuries later, a car cuts in front of you, and you know exactly how that man felt.",
+       "by": "narrator",
+       "actors": [
+        "driver"
+       ],
+       "emotion": {
+        "driver": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "driver": "raise@know"
+       },
+       "move": {
+        "theirs": "run:1240@cuts"
+       }
+      },
+      {
+       "say": "The car. The text with no reply. The rude one in the queue. Was there really somebody in the boat?",
+       "by": "narrator",
+       "actors": [
+        "driver"
+       ],
+       "emotion": {
+        "driver": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "point:theirs@somebody"
+       },
+       "pause": 1.0,
+       "graphic": "list:car=the car that cut in~car/phone=the text with no reply~text/@townslady=the rude one~rude",
+       "offscreen": [
+        "hull"
+       ]
       }
      ]
     }
    ]
   },
   {
-   "title": "The Butterfly Dreamer",
-   "ref": "Chuang Tzu, chapter 2",
+   "title": "The Man Who Asked",
+   "ref": "China, around 300 BC",
    "scenes": [
     {
+     "place": "palace",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "lord",
+       "x": 1060.0,
+       "flip": true
+      },
+      {
+       "who": "envoy",
+       "x": 640.0
+      },
+      {
+       "who": "crowd",
+       "x": 1560.0,
+       "art": "crowd_soldiers",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "scroll",
+       "x": -300.0,
+       "id": "map",
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "sword",
+       "x": 1060.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The story comes from China, in an age when seven kingdoms had been at war for longer than anyone could remember.",
+       "by": "narrator",
+       "actors": [
+        "lord",
+        "envoy",
+        "crowd"
+       ],
+       "emotion": {
+        "lord": "menace",
+        "envoy": "pride",
+        "crowd": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "lord": "hold:sword@war",
+        "envoy": "bow:lord",
+        "crowd": "raise@war"
+       },
+       "enter": [
+        "map:pop@kingdoms"
+       ],
+       "graphic": "count:7 kingdoms~seven",
+       "offscreen": [
+        "chuang"
+       ]
+      },
+      {
+       "say": "Every ruler wanted clever men around him, and every clever man had a plan to sell.",
+       "by": "narrator",
+       "actors": [
+        "envoy",
+        "lord"
+       ],
+       "emotion": {
+        "envoy": "cunning",
+        "lord": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "envoy": "hold:map@plan",
+        "lord": "reach:envoy@clever"
+       }
+      }
+     ]
+    },
+    {
      "place": "garden",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 700.0
+      },
+      {
+       "who": "hui",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "lotus",
+       "x": 960.0,
+       "y": 865.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "And in a garden of lacquer trees worked a minor official who was selling nothing at all.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "hui"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "hui": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "lie@nothing",
+        "hui": "shake@nothing"
+       }
+      },
+      {
+       "say": "He was called Chuang Tzu. He was poor, he was funny, and he would not take anything seriously, least of all himself.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "hui"
+       ],
+       "emotion": {
+        "chuang": "serene",
+        "hui": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "sit@called",
+        "hui": "walk:960@called"
+       },
+       "graphic": "carve:CHUANG TZU/Master Chuang~chuang"
+      }
+     ]
+    },
+    {
+     "place": "ashram",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "driver",
+       "x": 640.0,
+       "art": "sannyasin"
+      },
+      {
+       "who": "crowd",
+       "x": 1340.0,
+       "art": "crowd_orange",
+       "n": 16
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 640.0
+      },
+      {
+       "art": "book",
+       "x": -300.0,
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "In the summer of 1974, in an ashram in India, Osho gave day after day of talks about this one old man.",
+       "by": "narrator",
+       "actors": [
+        "driver",
+        "crowd"
+       ],
+       "emotion": {
+        "driver": "curious",
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "sit@summer",
+        "driver": "sit@day"
+       },
+       "enter": [
+        "crowd:walk"
+       ],
+       "graphic": "year:1974"
+      },
+      {
+       "say": "When they became a book, it was named after the shortest of his stories. The one about the boat.",
+       "by": "narrator",
+       "actors": [
+        "driver",
+        "crowd"
+       ],
+       "emotion": {
+        "driver": "awe",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "hold:book@book",
+        "crowd": "bow@boat"
+       },
+       "enter": [
+        "book:pop@book"
+       ],
+       "graphic": "carve:THE EMPTY BOAT~named",
+       "offscreen": [
+        "hull"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "openair",
      "sky": "day",
      "fx": [
       "petals"
@@ -630,128 +743,20 @@
       {
        "who": "chuang",
        "x": 960.0,
-       "acts": [
-        {
-         "do": "sit",
-         "at": 0
-        }
-       ]
+       "y": 700.0
       }
      ],
      "props": [
       {
        "art": "butterfly",
-       "x": 1300.0,
-       "y": 600.0
-      },
-      {
-       "art": "lotus",
-       "x": 700.0
-      },
-      {
-       "art": "lotus",
-       "x": 1500.0,
-       "s": 0.8
+       "x": -200.0,
+       "y": 560.0,
+       "s": 2.0
       }
      ],
      "lines": [
       {
-       "say": "The man who told this little story lived in China about two thousand three hundred years ago.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "meditate"
-       }
-      },
-      {
-       "say": "His name was Zhuang Zhou, and he is known as Chuang Tzu, Master Zhuang.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "nod"
-       }
-      },
-      {
-       "say": "He lived in the Warring States period, when seven kingdoms fought each other for two centuries.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "raise"
-       }
-      },
-      {
-       "say": "Every ruler wanted clever advisers, and philosophers travelled from court to court offering their plans for order.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "look"
-       }
-      },
-      {
-       "say": "Chuang Tzu offered no plans at all.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He held a small post as an official in a lacquer garden, and spent his time writing stories that laughed at the whole business.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
-       }
-      },
-      {
-       "say": "His most famous story is about a dream.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "sleep"
-       }
-      },
-      {
-       "say": "Once, he says, he dreamed he was a butterfly, fluttering happily here and there, not knowing he was Chuang Tzu.",
+       "say": "Once, he said, he dreamed that he was a butterfly, dancing about in the sunlight, with no idea that he was Chuang Tzu.",
        "by": "narrator",
        "actors": [
         "chuang"
@@ -760,80 +765,90 @@
         "chuang": "joy"
        },
        "intensity": 3,
+       "action": {
+        "chuang": "fly"
+       },
        "enter": [
-        "butterfly:fly"
+        "butterfly:fly@butterfly"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 900.0,
+       "y": 850.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
        ]
       },
       {
-       "say": "Suddenly he woke, and there he was, solidly Chuang Tzu again.",
+       "who": "hui",
+       "x": 1280.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "mat",
+       "x": 860.0,
+       "y": 862.0,
+       "s": 1.6
+      },
+      {
+       "art": "butterfly",
+       "x": 560.0,
+       "y": 600.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then he woke up, and there he was again, an old man on a mat.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "chuang",
+        "hui"
        ],
        "emotion": {
-        "chuang": "surprise"
+        "chuang": "surprise",
+        "hui": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "stand@woke",
+        "hui": "look:chuang"
+       },
+       "enter": [
+        "hui:walk"
+       ]
+      },
+      {
+       "say": "So which is it? A man who dreamed he was a butterfly? Or a butterfly, dreaming now that he's a man?",
+       "by": "chuang",
+       "to": "hui",
+       "actors": [
+        "chuang",
+        "hui"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "hui": "shocked"
        },
        "intensity": 3,
        "action": {
-        "chuang": "stand"
-       },
-       "exit": [
-        "butterfly:fly"
-       ]
-      },
-      {
-       "say": "But I do not know whether I was a man dreaming I was a butterfly, or a butterfly now dreaming I am a man.",
-       "by": "chuang",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "curious"
-       },
-       "intensity": 2,
-       "delivery": "slow"
-      },
-      {
-       "say": "This was the voice of the man: light, teasing, never quite letting you settle.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "laugh"
-       },
-       "pause": 1.0
-      },
-      {
-       "say": "Osho, who spoke about Chuang Tzu in a whole series of talks, loved him for exactly this.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "listen"
-       }
-      },
-      {
-       "say": "Here was a master who did not preach, but played.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "reach"
+        "chuang": "point:butterfly@butterfly",
+        "hui": "cower@which"
        }
       }
      ]
@@ -841,8 +856,8 @@
    ]
   },
   {
-   "title": "Who Is in the Boat",
-   "ref": "Chuang Tzu, chapter 20",
+   "title": "The Other Boat",
+   "ref": "Who hit you?",
    "scenes": [
     {
      "place": "zen",
@@ -851,16 +866,15 @@
      "cast": [
       {
        "who": "chuang",
-       "x": 960.0
+       "x": 700.0
+      },
+      {
+       "who": "driver",
+       "x": 1120.0,
+       "flip": true
       }
      ],
      "props": [
-      {
-       "art": "hull",
-       "x": 1500.0,
-       "y": 870.0,
-       "s": 2.0
-      },
       {
        "art": "cushion",
        "x": 700.0
@@ -868,175 +882,40 @@
      ],
      "lines": [
       {
-       "say": "Let us go back to the river, and ask the obvious question.",
+       "say": "The old man had noticed that anger needs two things. It needs a hurt, and it needs somebody to blame.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "chuang",
+        "driver"
        ],
        "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "move": {
-        "chuang": "walk:900"
-       }
-      },
-      {
-       "say": "What actually happened when the boatman got angry?",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
+        "chuang": "calm",
+        "driver": "worried"
        },
        "intensity": 2,
        "action": {
-        "chuang": "nod"
+        "chuang": "sit@noticed",
+        "driver": "look:chuang"
        },
-       "offscreen": [
-        "boatman"
-       ]
+       "graphic": "list:rock=a hurt~hurt/@farmer=somebody to blame~blame"
       },
       {
-       "say": "He did not get angry because his boat was hit.",
+       "say": "Take away the somebody, and the anger has nothing to stand on.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "chuang",
+        "driver"
        ],
        "emotion": {
-        "chuang": "calm"
+        "chuang": "amused",
+        "driver": "surprise"
        },
        "intensity": 2,
        "action": {
-        "chuang": "raise"
-       }
-      },
-      {
-       "say": "He got angry because he thought someone had hit it.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
+        "chuang": "raise@take",
+        "driver": "raise@nothing"
        },
-       "intensity": 2,
-       "action": {
-        "chuang": "look"
-       },
-       "offscreen": [
-        "chuang"
-       ]
-      },
-      {
-       "say": "Anger needs two things: an injury, and somebody to blame.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "curious"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Take away the somebody, and the anger has no ground to stand on.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
-       }
-      },
-      {
-       "say": "This is the first half of the parable, and it is about the other boat.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "Most of the people who bump into us are not aiming at us at all.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "listen"
-       }
-      },
-      {
-       "say": "They are drifting on their own currents of worry, hurry and habit, half lost in their own fog.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "reach"
-       }
-      },
-      {
-       "say": "The driver who cuts in front, the colleague who forgets your name, the stranger who is rude in a queue.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "nod"
-       },
-       "offscreen": [
-        "stranger"
-       ]
-      },
-      {
-       "say": "If you look closely, many of those boats are nearly empty too.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Most collisions are not attacks; they are currents meeting in the fog.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "raise"
-       },
-       "pause": 2.0,
-       "teaching": true
+       "pause": 0.8
       }
      ]
     },
@@ -1046,161 +925,205 @@
      "fx": [],
      "cast": [
       {
-       "who": "hurrier",
-       "x": -170.0
+       "who": "driver",
+       "x": 520.0,
+       "art": "man"
       },
       {
        "who": "stranger",
-       "x": 1400.0
+       "x": 1500.0,
+       "flip": true
       },
       {
        "who": "crowd",
        "x": 1700.0,
+       "art": "crowd_east",
        "n": 5
       }
      ],
      "props": [
       {
-       "art": "house",
-       "x": 300.0,
-       "s": 1.1
-      },
-      {
        "art": "jar",
-       "x": 1000.0,
-       "s": 0.8
+       "x": -300.0,
+       "y": 850.0,
+       "s": 1.3
       }
      ],
      "lines": [
       {
-       "say": "Picture a man hurrying through a crowded market, late, already annoyed with the day.",
+       "say": "A man is hurrying through a market with a jar in his arms. He is late, and he is already angry with the day.",
        "by": "narrator",
        "actors": [
-        "hurrier"
+        "driver"
        ],
        "emotion": {
-        "hurrier": "angry"
-       },
-       "intensity": 2,
-       "move": {
-        "hurrier": "walk:1150"
-       }
-      },
-      {
-       "say": "Someone stumbles into him from behind and knocks the jar from his hands. out=jar",
-       "by": "narrator",
-       "actors": [
-        "stranger"
-       ],
-       "emotion": {
-        "stranger": "worried"
+        "driver": "angry"
        },
        "intensity": 2,
        "action": {
-        "stranger": "walk:1250"
-       }
+        "driver": "hold:jar@jar+walk:820@hurrying"
+       },
+       "enter": [
+        "jar:pop@jar"
+       ]
       },
       {
-       "say": "He whirls round with a curse already in his mouth.",
+       "say": "Somebody walks straight into him, and the jar goes.",
        "by": "narrator",
        "actors": [
-        "hurrier"
+        "stranger",
+        "driver"
        ],
        "emotion": {
-        "hurrier": "rage"
+        "stranger": "worried",
+        "driver": "shocked"
        },
        "intensity": 3,
        "action": {
-        "hurrier": "raise"
+        "stranger": "walk:1060@into",
+        "driver": "drop:jar@goes"
        }
       },
       {
        "say": "Are you blind?",
-       "by": "hurrier",
+       "by": "driver",
        "to": "stranger",
        "actors": [
-        "hurrier",
+        "driver",
         "stranger"
        ],
        "emotion": {
-        "hurrier": "rage",
-        "stranger": "worried"
+        "driver": "rage",
+        "stranger": "fear"
        },
        "intensity": 3,
+       "action": {
+        "driver": "strike:stranger",
+        "stranger": "cower"
+       },
        "delivery": "shout"
       },
       {
-       "say": "And then he sees the cloth over the old man's eyes, and the staff in his hand.",
+       "say": "And then he sees the bandage, and the stick. Yes. The old stranger is blind.",
        "by": "narrator",
        "actors": [
-        "hurrier"
-       ],
-       "emotion": {
-        "hurrier": "shocked"
-       },
-       "intensity": 3,
-       "action": {
-        "hurrier": "look"
-       }
-      },
-      {
-       "say": "Forgive me, friend; the street is very crowded today.",
-       "by": "stranger",
-       "to": "hurrier",
-       "actors": [
-        "stranger",
-        "hurrier"
-       ],
-       "emotion": {
-        "stranger": "shame",
-        "hurrier": "shocked"
-       },
-       "intensity": 2,
-       "action": {
-        "stranger": "bow"
-       },
-       "delivery": "soft"
-      },
-      {
-       "say": "The fist opens; the curse dies; he takes the old man's arm and walks him to the corner.",
-       "by": "narrator",
-       "actors": [
-        "hurrier"
-       ],
-       "emotion": {
-        "hurrier": "shame"
-       },
-       "intensity": 2,
-       "action": {
-        "hurrier": "reach"
-       }
-      },
-      {
-       "say": "The bump was the same; only the story about it changed.",
-       "by": "narrator",
-       "actors": [
-        "hurrier",
+        "driver",
         "stranger"
        ],
        "emotion": {
-        "hurrier": "calm",
-        "stranger": "happy"
+        "driver": "shame",
+        "stranger": "sad"
        },
        "intensity": 2,
        "action": {
-        "hurrier": "walk:1450"
-       }
+        "driver": "look:stranger@sees",
+        "stranger": "reach:driver"
+       },
+       "pause": 1.2
+      },
+      {
+       "say": "The fist opens. He takes the old man's arm, and walks him home. The jar is still broken. Only the story has changed.",
+       "by": "narrator",
+       "actors": [
+        "driver",
+        "stranger",
+        "crowd"
+       ],
+       "emotion": {
+        "driver": "love",
+        "stranger": "calm",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "reach:stranger@arm",
+        "stranger": "nod",
+        "crowd": "bow@home"
+       },
+       "pause": 0.6,
+       "offscreen": [
+        "chuang"
+       ]
       }
      ]
     },
     {
-     "place": "zen",
+     "place": "metro",
      "sky": "dusk",
      "fx": [],
      "cast": [
       {
+       "who": "driver",
+       "x": 620.0
+      },
+      {
+       "who": "crowd",
+       "x": 1340.0,
+       "art": "crowd_modern",
+       "n": 12
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": -300.0,
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Most people who hit you are not aiming. They are drifting on their own worry, in their own fog, with nobody steering.",
+       "by": "narrator",
+       "actors": [
+        "driver",
+        "crowd"
+       ],
+       "emotion": {
+        "driver": "weary",
+        "crowd": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "hold:phone@worry",
+        "crowd": "walk@steering"
+       },
+       "enter": [
+        "phone:pop@worry"
+       ]
+      },
+      {
+       "say": "Look closely, and a lot of those boats are nearly empty too.",
+       "by": "narrator",
+       "actors": [
+        "driver",
+        "crowd"
+       ],
+       "emotion": {
+        "driver": "curious",
+        "crowd": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "raise@look",
+        "crowd": "sit@empty"
+       },
+       "pause": 0.8,
+       "graphic": "think:driver/hull~boats"
+      }
+     ]
+    },
+    {
+     "place": "deep",
+     "sky": "night",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
        "who": "chuang",
        "x": 960.0,
+       "y": 800.0,
        "acts": [
         {
          "do": "sit",
@@ -1212,143 +1135,37 @@
      "props": [
       {
        "art": "hull",
-       "x": 1450.0,
+       "x": 960.0,
        "y": 870.0,
-       "s": 2.0
+       "s": 2.7
       },
       {
-       "art": "candle",
-       "x": 700.0
+       "art": "water",
+       "x": 960.0,
+       "id": "waves",
+       "y": 1160.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "But Chuang Tzu turns the story around, and that is where it becomes dangerous.",
+       "say": "That's the comfortable half of the story. But Chuang Tzu doesn't stop there. He turns the boat around.",
        "by": "narrator",
        "actors": [
         "chuang"
        ],
        "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "enter": [
-        "candle"
-       ]
-      },
-      {
-       "say": "The real question is not who is in the other boat.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
+        "chuang": "cunning"
        },
        "intensity": 2,
        "action": {
-        "chuang": "look"
-       }
-      },
-      {
-       "say": "The real question is, who is sitting in yours?",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
-       }
-      },
-      {
-       "say": "When something strikes us, there is someone inside who stands up and shouts: how dare you do this to me.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
-       }
-      },
-      {
-       "say": "That someone is what Osho called the ego, the little self that takes everything personally.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "listen"
-       }
-      },
-      {
-       "say": "It is made of our name, our reputation, our opinions, our wounds and our importance.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "reach"
-       }
-      },
-      {
-       "say": "It is always on guard, always measuring whether it has been respected enough.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "And because it is always there, every bump becomes an insult, and every insult becomes a war.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "nod"
-       }
-      },
-      {
-       "say": "Chuang Tzu suggests something outrageous: that you could cross the river of the world with your own boat empty.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "raise"
+        "chuang": "stand@turns"
        },
        "pause": 1.0
       },
       {
-       "say": "If a man could empty his own boat crossing the river of the world, no one would oppose him, and no one would seek to harm him.",
-       "by": "narrator",
+       "say": "Never mind who is in the other boat. Who is sitting in yours?",
+       "by": "chuang",
        "actors": [
         "chuang"
        ],
@@ -1357,18 +1174,19 @@
        },
        "intensity": 2,
        "action": {
-        "chuang": "look"
+        "chuang": "point@yours"
        },
-       "pause": 2.0,
-       "teaching": true
+       "pause": 1.5,
+       "teaching": true,
+       "graphic": "carve:WHO IS IN YOURS?~yours"
       }
      ]
     }
    ]
   },
   {
-   "title": "The Turtle in the Mud",
-   "ref": "Chuang Tzu, chapter 17",
+   "title": "Dragging Your Tail in the Mud",
+   "ref": "The king's offer",
    "scenes": [
     {
      "place": "river",
@@ -1377,96 +1195,61 @@
      "cast": [
       {
        "who": "chuang",
-       "x": 500.0,
-       "acts": [
-        {
-         "do": "sit",
-         "at": 0
-        }
-       ]
+       "x": 620.0
       },
       {
        "who": "envoy",
-       "x": 1250.0,
-       "flip": true
+       "x": 2000.0
       }
      ],
      "props": [
       {
-       "art": "bamboo",
-       "x": 200.0
+       "art": "net",
+       "x": 620.0
       },
       {
-       "art": "frog",
-       "x": 900.0,
-       "s": 0.6
-      },
-      {
-       "art": "scroll",
-       "x": 1200.0,
-       "s": 0.8
-      },
-      {
-       "art": "chest",
-       "x": 1450.0,
-       "s": 0.8
-      },
-      {
-       "art": "hull",
-       "x": 1750.0,
-       "y": 880.0,
-       "s": 1.6
+       "art": "turtle",
+       "x": 300.0,
+       "y": 870.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "Chuang Tzu lived as he taught, and the stories about his life show an empty boat in action.",
+       "say": "To see what he meant, look at how he lived. One day he is fishing.",
        "by": "narrator",
        "actors": [
         "chuang"
        ],
        "emotion": {
-        "chuang": "serene"
+        "chuang": "calm"
        },
        "intensity": 2,
        "action": {
-        "chuang": "work"
+        "chuang": "hold:net@fishing"
        }
       },
       {
-       "say": "One day he was fishing by the Pu river when two high officials arrived from the king of Chu.",
+       "say": "A messenger arrives from the king of Chu, in very good shoes, and bows.",
        "by": "narrator",
        "actors": [
+        "envoy",
         "chuang"
        ],
        "emotion": {
-        "chuang": "serene"
+        "envoy": "pride",
+        "chuang": "neutral"
        },
        "intensity": 2,
        "action": {
-        "chuang": "point"
-       },
-       "graphic": "map:Pu River, China"
-      },
-      {
-       "say": "They bowed deeply and unrolled a message.",
-       "by": "narrator",
-       "actors": [
-        "envoy"
-       ],
-       "emotion": {
-        "envoy": "pride"
-       },
-       "intensity": 2,
-       "action": {
-        "envoy": "bow"
+        "envoy": "walk:1080@arrives+bow:chuang@bows"
        },
        "enter": [
-        "scroll"
+        "envoy:walk"
        ]
       },
       {
-       "say": "His Majesty wishes to trouble you with the care of his whole kingdom.",
+       "say": "His Majesty would like to trouble you with the care of his whole kingdom.",
        "by": "envoy",
        "to": "chuang",
        "actors": [
@@ -1475,61 +1258,123 @@
        ],
        "emotion": {
         "envoy": "pride",
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "envoy": "hold:scroll"
-       },
-       "delivery": "slow"
-      },
-      {
-       "say": "It was an offer to become chief minister of one of the greatest states in China.",
-       "by": "narrator",
-       "actors": [
-        "envoy"
-       ],
-       "emotion": {
-        "envoy": "pride"
-       },
-       "intensity": 2,
-       "action": {
-        "envoy": "bow"
-       },
-       "enter": [
-        "chest"
-       ]
-      },
-      {
-       "say": "For a minor official fishing in a river, it was an offer of wealth, power and fame beyond imagining.",
-       "by": "narrator",
-       "actors": [
-        "envoy"
-       ],
-       "emotion": {
-        "envoy": "happy"
-       },
-       "intensity": 2,
-       "action": {
-        "envoy": "point"
-       }
-      },
-      {
-       "say": "Chuang Tzu did not even put down his fishing rod.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
         "chuang": "calm"
        },
        "intensity": 2,
        "action": {
-        "chuang": "look"
+        "envoy": "raise@kingdom"
        }
       },
       {
-       "say": "I hear that in Chu there is a sacred turtle that died three thousand years ago.",
+       "say": "It is the offer every clever man in China dreams of. Power, money, horses. Chuang Tzu doesn't even turn round.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "envoy"
+       ],
+       "emotion": {
+        "chuang": "calm",
+        "envoy": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "shake@turn",
+        "envoy": "cower@even"
+       },
+       "graphic": "list:crown=power~power/coins=money~money/horse=horses~horses"
+      },
+      {
+       "say": "I hear the king has a sacred turtle. It has been dead for three thousand years.",
+       "by": "chuang",
+       "to": "envoy",
+       "actors": [
+        "chuang",
+        "envoy"
+       ],
+       "emotion": {
+        "chuang": "cunning",
+        "envoy": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "point:turtle@turtle"
+       }
+      }
+     ]
+    },
+    {
+     "place": "palace",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "lord",
+       "x": 1200.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 420.0,
+       "art": "crowd_council",
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "chest",
+       "x": 820.0,
+       "id": "box",
+       "y": 850.0,
+       "s": 1.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "He keeps it wrapped in silk, in a box, in the temple of his ancestors, and everybody bows to it.",
+       "by": "narrator",
+       "actors": [
+        "lord",
+        "crowd"
+       ],
+       "emotion": {
+        "lord": "pride",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "lord": "reach:box@silk",
+        "crowd": "bow@temple"
+       },
+       "graphic": "think:lord/turtle~box"
+      }
+     ]
+    },
+    {
+     "place": "river",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 660.0
+      },
+      {
+       "who": "envoy",
+       "x": 1080.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "turtle",
+       "x": 860.0,
+       "y": 900.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "Tell me. Would that turtle rather be dead and worshipped, or alive, and dragging its tail in the mud?",
        "by": "chuang",
        "to": "envoy",
        "actors": [
@@ -1538,40 +1383,18 @@
        ],
        "emotion": {
         "chuang": "curious",
-        "envoy": "happy"
+        "envoy": "worried"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "chuang": "reach:envoy@rather"
+       },
+       "move": {
+        "turtle": "walk:960"
+       }
       },
       {
-       "say": "The king keeps it wrapped in silk, in a box, in the temple of his ancestors.",
-       "by": "chuang",
-       "to": "envoy",
-       "actors": [
-        "chuang",
-        "envoy"
-       ],
-       "emotion": {
-        "chuang": "amused",
-        "envoy": "happy"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Tell me, would that turtle rather be dead and honoured, or alive and dragging its tail in the mud?",
-       "by": "chuang",
-       "to": "envoy",
-       "actors": [
-        "chuang",
-        "envoy"
-       ],
-       "emotion": {
-        "chuang": "curious",
-        "envoy": "happy"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Alive, of course, and dragging its tail in the mud.",
+       "say": "Alive, of course. In the mud.",
        "by": "envoy",
        "to": "chuang",
        "actors": [
@@ -1579,13 +1402,16 @@
         "chuang"
        ],
        "emotion": {
-        "envoy": "curious",
+        "envoy": "shame",
         "chuang": "curious"
        },
-       "intensity": 2
+       "intensity": 2,
+       "action": {
+        "envoy": "bow:chuang@alive"
+       }
       },
       {
-       "say": "Then go away. I will drag my tail in the mud.",
+       "say": "Then go away! I'm dragging my tail in the mud.",
        "by": "chuang",
        "to": "envoy",
        "actors": [
@@ -1594,80 +1420,274 @@
        ],
        "emotion": {
         "chuang": "joy",
-        "envoy": "curious"
+        "envoy": "shocked"
        },
        "intensity": 3,
        "action": {
-        "chuang": "laugh"
+        "chuang": "laugh@tail",
+        "envoy": "cower@away"
+       },
+       "move": {
+        "turtle": "walk:1300"
        }
       },
       {
-       "say": "And he turned back to the river and his fishing line, humming to himself.",
+       "say": "The messenger climbs back up the bank in his very good shoes. Nobody important had been in the boat for him to hit.",
        "by": "narrator",
        "actors": [
+        "envoy",
         "chuang"
        ],
        "emotion": {
+        "envoy": "contempt",
         "chuang": "serene"
        },
        "intensity": 2,
        "action": {
-        "chuang": "work"
-       }
+        "chuang": "lie@nobody"
+       },
+       "exit": [
+        "envoy:walk@climbs"
+       ],
+       "pause": 1.0,
+       "offscreen": [
+        "hull"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A Fish in the Road",
+   "ref": "No rice in the house",
+   "scenes": [
+    {
+     "place": "town",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 560.0
       },
       {
-       "say": "The officials looked at each other, rolled up the king's letter, and climbed back up the bank in their fine shoes.",
+       "who": "marquis",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bowl",
+       "x": 560.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He paid for that mud. One winter there's no rice, and he has to go to a rich man with an empty bowl.",
        "by": "narrator",
        "actors": [
-        "envoy"
+        "chuang",
+        "marquis"
        ],
        "emotion": {
-        "envoy": "curious"
+        "chuang": "weary",
+        "marquis": "pride"
        },
        "intensity": 2,
        "action": {
-        "envoy": "look"
+        "chuang": "hold:bowl@rice",
+        "marquis": "look:chuang"
        },
-       "offscreen": [
-        "scroll"
+       "enter": [
+        "chuang:walk"
        ]
       },
       {
-       "say": "The officials went home with their silk box empty.",
-       "by": "narrator",
+       "say": "Of course! In the spring, when my taxes come in, I'll lend you three hundred pieces of gold.",
+       "by": "marquis",
+       "to": "chuang",
        "actors": [
-        "envoy"
-       ],
-       "emotion": {
-        "envoy": "shocked"
-       },
-       "intensity": 3
-      },
-      {
-       "say": "To Chuang Tzu, high office was a boat stuffed full: full of duties, rivals, flatterers and fear.",
-       "by": "narrator",
-       "actors": [
+        "marquis",
         "chuang"
        ],
        "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "A boat that full could not help colliding with everything on the river.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
+        "marquis": "happy",
+        "chuang": "hope"
        },
        "intensity": 2,
        "action": {
-        "chuang": "listen"
+        "marquis": "bless:chuang@course"
+       },
+       "graphic": "count:300 gold pieces~hundred"
+      },
+      {
+       "say": "How kind. You know, on my way here, I heard a voice calling me from the road.",
+       "by": "chuang",
+       "to": "marquis",
+       "actors": [
+        "chuang",
+        "marquis"
+       ],
+       "emotion": {
+        "chuang": "cunning",
+        "marquis": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "bow:marquis@kind+point@road"
        }
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 560.0
+      }
+     ],
+     "props": [
+      {
+       "art": "puddle",
+       "x": 1000.0,
+       "id": "rut",
+       "y": 870.0,
+       "s": 1.7
+      },
+      {
+       "art": "fish",
+       "x": 1000.0,
+       "y": 866.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "It was a fish, lying in a wheel rut, in an inch of water.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "walk:760@fish"
+       },
+       "move": {
+        "fish": "hop@fish"
+       }
+      },
+      {
+       "say": "Friend, said the fish, could you spare me a bucket of water?",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "kneel:fish@spare"
+       },
+       "move": {
+        "fish": "hop@bucket"
+       },
+       "graphic": "think:chuang/bucket~bucket"
+      },
+      {
+       "say": "Of course, I said! In the spring I'll go to the king of the south, and have him send you the whole river.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "stand@course+bless:fish@river"
+       },
+       "move": {
+        "fish": "hop@whole"
+       }
+      }
+     ]
+    },
+    {
+     "place": "city",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 660.0
+      },
+      {
+       "who": "marquis",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bowl",
+       "x": 660.0
+      },
+      {
+       "art": "fish",
+       "x": 880.0,
+       "y": 850.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "And the fish said, in the spring, you'd better look for me on the dried fish stall.",
+       "by": "chuang",
+       "to": "marquis",
+       "actors": [
+        "chuang",
+        "marquis"
+       ],
+       "emotion": {
+        "chuang": "cunning",
+        "marquis": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "hold:bowl@spring",
+        "marquis": "cower@dried"
+       },
+       "enter": [
+        "fish:pop@fish"
+       ],
+       "pause": 0.8
+      },
+      {
+       "say": "We aren't told if he got his rice. But even hungry, with a fool in front of him, he didn't shout. He joked.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "marquis"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "marquis": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "laugh@joked",
+        "marquis": "laugh@joked"
+       },
+       "pause": 1.0
       }
      ]
     }
@@ -1675,7 +1695,7 @@
   },
   {
    "title": "The Useless Tree",
-   "ref": "Chuang Tzu, chapter 4",
+   "ref": "Good for nothing",
    "scenes": [
     {
      "place": "forest",
@@ -1683,218 +1703,237 @@
      "fx": [],
      "cast": [
       {
-       "who": "carpenter",
-       "x": 500.0
+       "who": "shi",
+       "x": 420.0
       },
       {
-       "who": "chuang",
-       "x": 1500.0,
-       "flip": true
+       "who": "apprentice",
+       "x": 200.0
       }
      ],
      "props": [
       {
        "art": "tree",
-       "x": 1000.0,
-       "s": 2.0
-      },
-      {
-       "art": "oxen",
-       "x": 1350.0,
-       "s": 0.7
+       "x": 1240.0,
+       "id": "shrine",
+       "y": 850.0,
+       "s": 1.7
       }
      ],
      "lines": [
       {
-       "say": "Chuang Tzu tells of a master carpenter named Shi who was travelling with his apprentice.",
+       "say": "A master carpenter and his boy pass an oak so wide that a thousand oxen could stand in its shade.",
        "by": "narrator",
        "actors": [
-        "carpenter"
+        "shi",
+        "apprentice"
        ],
        "emotion": {
-        "carpenter": "pride"
+        "shi": "pride",
+        "apprentice": "awe"
        },
        "intensity": 2,
        "action": {
-        "carpenter": "walk:700"
-       }
-      },
-      {
-       "say": "At a village shrine, they passed an enormous sacred oak, so wide that thousands of oxen could rest in its shade.",
-       "by": "narrator",
-       "actors": [
-        "carpenter"
-       ],
-       "emotion": {
-        "carpenter": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "carpenter": "look"
+        "apprentice": "run:1000@oak",
+        "shi": "walk:760"
        },
        "enter": [
+        "shi:walk",
+        "apprentice:run"
+       ],
+       "graphic": "count:1000 oxen~thousand",
+       "offscreen": [
         "oxen"
        ]
       },
       {
-       "say": "Crowds came to admire it, but the carpenter walked straight past without a glance.",
-       "by": "narrator",
+       "say": "Master, look! I have never seen so much wood!",
+       "by": "apprentice",
+       "to": "shi",
        "actors": [
-        "carpenter"
+        "apprentice",
+        "shi"
        ],
        "emotion": {
-        "carpenter": "contempt"
+        "apprentice": "joy",
+        "shi": "contempt"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "carpenter": "walk:1350"
+        "apprentice": "point:shrine@wood"
        }
       },
       {
-       "say": "Useless wood, he told his apprentice.",
-       "by": "narrator",
+       "say": "Make a boat of it, and it sinks. Make a box, and it rots. That tree is good for nothing.",
+       "by": "shi",
+       "to": "apprentice",
        "actors": [
-        "carpenter"
+        "shi",
+        "apprentice"
        ],
        "emotion": {
-        "carpenter": "contempt"
+        "shi": "contempt",
+        "apprentice": "sad"
        },
        "intensity": 2,
        "action": {
-        "carpenter": "shake"
-       }
-      },
+        "shi": "shake@boat+walk:560@nothing"
+       },
+       "graphic": "list:hull=it sinks~sinks/chest=it rots~rots/@elder=good for nothing~nothing"
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
       {
-       "say": "Make a boat from it and it will sink, make a coffin and it will rot, make a door and it will ooze sap.",
-       "by": "carpenter",
-       "actors": [
-        "carpenter"
-       ],
-       "emotion": {
-        "carpenter": "contempt"
-       },
-       "intensity": 2,
-       "action": {
-        "carpenter": "point"
-       },
-       "offscreen": [
-        "boat"
+       "who": "shi",
+       "x": 900.0,
+       "y": 850.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
        ]
       },
       {
-       "say": "That is why it has lived so long; it is good for nothing.",
-       "by": "carpenter",
-       "actors": [
-        "carpenter"
-       ],
-       "emotion": {
-        "carpenter": "amused"
-       },
-       "intensity": 2
-      },
+       "who": "oak",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
       {
-       "say": "That night, the oak appeared to him in a dream.",
+       "art": "mat",
+       "x": 860.0,
+       "y": 862.0,
+       "s": 1.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "That night, in a dream, the tree comes to see him.",
        "by": "narrator",
        "actors": [
-        "carpenter"
+        "shi",
+        "oak"
        ],
        "emotion": {
-        "carpenter": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "carpenter": "sleep"
-       }
-      },
-      {
-       "say": "Fruit trees, it said, are stripped of their fruit and their branches are broken; their usefulness makes their lives bitter.",
-       "by": "narrator",
-       "actors": [
-        "carpenter"
-       ],
-       "emotion": {
-        "carpenter": "worried"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Useful timber is cut down before it is grown.",
-       "by": "narrator",
-       "actors": [
-        "carpenter"
-       ],
-       "emotion": {
-        "carpenter": "fear"
-       },
-       "intensity": 3
-      },
-      {
-       "say": "I have spent a long time trying to be useless, the oak said, and now at last it has saved my life.",
-       "by": "narrator",
-       "actors": [
-        "carpenter"
-       ],
-       "emotion": {
-        "carpenter": "awe"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Chuang Tzu loved this kind of reversal.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "Everyone knows the use of being useful, he says, but no one knows the use of being useless.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
+        "shi": "weary",
+        "oak": "serene"
        },
        "intensity": 2,
        "action": {
-        "chuang": "point"
-       }
+        "shi": "sit@tree",
+        "oak": "look:shi"
+       },
+       "enter": [
+        "oak:appear@tree"
+       ]
       },
       {
-       "say": "The empty boat and the useless tree are the same teaching seen from two sides.",
+       "say": "The trees with good fruit get their branches broken. The trees with good timber get cut down.",
+       "by": "oak",
+       "to": "shi",
+       "actors": [
+        "oak",
+        "shi"
+       ],
+       "emotion": {
+        "oak": "amused",
+        "shi": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "oak": "point:shi@fruit",
+        "shi": "cower@broken"
+       },
+       "graphic": "list:tree=broken for fruit~fruit/pyre=cut for timber~timber"
+      },
+      {
+       "say": "I have worked for centuries at being useless. It has been very useful to me.",
+       "by": "oak",
+       "to": "shi",
+       "actors": [
+        "oak",
+        "shi"
+       ],
+       "emotion": {
+        "oak": "pride",
+        "shi": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "oak": "raise@useless"
+       },
+       "pause": 1.2,
+       "teaching": true
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "shi",
+       "x": 640.0
+      },
+      {
+       "who": "apprentice",
+       "x": 1000.0,
+       "flip": true
+      },
+      {
+       "who": "chuang",
+       "x": 1440.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In the morning, the carpenter is very quiet. He has spent his whole life asking only one question about trees.",
        "by": "narrator",
+       "actors": [
+        "shi",
+        "apprentice"
+       ],
+       "emotion": {
+        "shi": "awe",
+        "apprentice": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "shi": "hug:apprentice@quiet",
+        "apprentice": "look:shi"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "Everybody knows the use of being useful. Nobody knows the use of being useless.",
+       "by": "chuang",
+       "to": "shi",
        "actors": [
         "chuang",
-        "carpenter"
+        "shi"
        ],
        "emotion": {
         "chuang": "amused",
-        "carpenter": "shame"
-       },
-       "intensity": 2,
-       "offscreen": [
-        "boat"
-       ]
-      },
-      {
-       "say": "Everyone knows the use of the useful; few know the use of the useless.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
+        "shi": "curious"
        },
        "intensity": 2,
        "action": {
-        "chuang": "reach"
+        "chuang": "bless:shi@useless"
        },
-       "pause": 2.0,
+       "enter": [
+        "chuang:walk"
+       ],
+       "pause": 1.2,
        "teaching": true
       }
      ]
@@ -1902,8 +1941,8 @@
    ]
   },
   {
-   "title": "Cook Ding's Knife",
-   "ref": "Chuang Tzu, chapter 3",
+   "title": "The Knife That Never Dulled",
+   "ref": "Cook Ding",
    "scenes": [
     {
      "place": "hall",
@@ -1911,678 +1950,666 @@
      "fx": [],
      "cast": [
       {
-       "who": "cook",
-       "x": 800.0
+       "who": "ding",
+       "x": 760.0
       },
       {
-       "who": "wenhui",
+       "who": "lord",
        "x": 1300.0,
        "flip": true
       }
      ],
      "props": [
       {
-       "art": "table",
-       "x": 800.0
-      },
-      {
-       "art": "fire",
-       "x": 400.0,
-       "s": 0.8
-      },
-      {
        "art": "oxen",
-       "x": 1050.0,
-       "s": 0.8
+       "x": 1020.0,
+       "id": "ox",
+       "y": 850.0,
+       "s": 1.1
       },
       {
        "art": "knife",
-       "x": 830.0,
-       "id": "kn",
-       "y": 850.0,
-       "s": 0.7
+       "x": 760.0
       }
      ],
      "lines": [
       {
-       "say": "Chuang Tzu has another picture of the empty boat, set in a kitchen.",
+       "say": "A cook is carving an ox for his lord, and it doesn't look like work. It looks like a dance.",
        "by": "narrator",
        "actors": [
-        "cook"
+        "ding",
+        "lord"
        ],
        "emotion": {
-        "cook": "serene"
+        "ding": "calm",
+        "lord": "curious"
        },
        "intensity": 2,
        "action": {
-        "cook": "work"
-       },
-       "offscreen": [
-        "boat",
-        "chuang"
-       ]
-      },
-      {
-       "say": "Cook Ding was carving an ox for Lord Wenhui.",
-       "by": "narrator",
-       "actors": [
-        "cook",
-        "wenhui"
-       ],
-       "emotion": {
-        "cook": "serene",
-        "wenhui": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "cook": "work"
+        "ding": "hold:knife@cook+dance@dance",
+        "lord": "look:ding"
        },
        "enter": [
-        "oxen"
+        "lord:walk"
        ]
       },
       {
-       "say": "Every touch of his hand, every step of his foot, every movement of his blade was in rhythm, like a dance to ancient music.",
+       "say": "How can anyone have so much skill?",
+       "by": "lord",
+       "to": "ding",
+       "actors": [
+        "lord",
+        "ding"
+       ],
+       "emotion": {
+        "lord": "awe",
+        "ding": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "lord": "raise@skill"
+       }
+      },
+      {
+       "say": "When I began, all I could see was an ox. After three years, I stopped seeing the ox. I saw the spaces.",
+       "by": "ding",
+       "to": "lord",
+       "actors": [
+        "ding",
+        "lord"
+       ],
+       "emotion": {
+        "ding": "calm",
+        "lord": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "ding": "walk:820@three+point:ox@spaces"
+       },
+       "pause": 0.5
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "ding",
+       "x": 640.0
+      },
+      {
+       "who": "lord",
+       "x": 1080.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "knife",
+       "x": 240.0,
+       "id": "b1",
+       "y": 850.0,
+       "s": 1.6
+      },
+      {
+       "art": "knife",
+       "x": 1500.0,
+       "id": "b2",
+       "y": 850.0,
+       "s": 1.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "A bad cook hacks, and he needs a new knife every month. A good one cuts, and he needs a new one every year.",
+       "by": "ding",
+       "to": "lord",
+       "actors": [
+        "ding",
+        "lord"
+       ],
+       "emotion": {
+        "ding": "amused",
+        "lord": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "ding": "strike:b1@hacks",
+        "lord": "reach:ding@month"
+       },
+       "graphic": "list:knife=a month~month/sword=a year~year"
+      },
+      {
+       "say": "I've had mine for nineteen years. The edge is as fresh as the day I bought it.",
+       "by": "ding",
+       "to": "lord",
+       "actors": [
+        "ding",
+        "lord"
+       ],
+       "emotion": {
+        "ding": "serene",
+        "lord": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "ding": "raise@nineteen",
+        "lord": "cower@nineteen"
+       },
+       "graphic": "count:19 years~nineteen"
+      },
+      {
+       "say": "There is room between the bones. A blade with no thickness goes where there is room.",
+       "by": "ding",
+       "to": "lord",
+       "actors": [
+        "ding",
+        "lord"
+       ],
+       "emotion": {
+        "ding": "calm",
+        "lord": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "ding": "reach:lord@room"
+       },
+       "pause": 1.0,
+       "teaching": true
+      },
+      {
+       "say": "And the lord bows to the cook. He had come down for his dinner, and he had been told how to live.",
        "by": "narrator",
        "actors": [
-        "cook"
+        "lord",
+        "ding"
        ],
        "emotion": {
-        "cook": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "cook": "dance"
-       }
-      },
-      {
-       "say": "Ah, marvellous! How can skill reach such heights?",
-       "by": "wenhui",
-       "to": "cook",
-       "actors": [
-        "wenhui",
-        "cook"
-       ],
-       "emotion": {
-        "wenhui": "awe",
-        "cook": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "wenhui": "raise"
-       }
-      },
-      {
-       "say": "What I care about is the Way, which goes beyond skill.",
-       "by": "cook",
-       "to": "wenhui",
-       "actors": [
-        "cook",
-        "wenhui"
-       ],
-       "emotion": {
-        "cook": "calm",
-        "wenhui": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "cook": "bow"
-       }
-      },
-      {
-       "say": "When I began, all I could see was the whole ox; after three years, I no longer saw the ox at all.",
-       "by": "cook",
-       "to": "wenhui",
-       "actors": [
-        "cook",
-        "wenhui"
-       ],
-       "emotion": {
-        "cook": "serene",
-        "wenhui": "awe"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "A good cook changes his knife once a year, because he cuts; an ordinary cook changes it once a month, because he hacks.",
-       "by": "cook",
-       "to": "wenhui",
-       "actors": [
-        "cook",
-        "wenhui"
-       ],
-       "emotion": {
-        "cook": "serene",
-        "wenhui": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "cook": "hold:kn"
-       }
-      },
-      {
-       "say": "I have had this knife for nineteen years, and its edge is as if it had just come from the whetstone.",
-       "by": "cook",
-       "to": "wenhui",
-       "actors": [
-        "cook",
-        "wenhui"
-       ],
-       "emotion": {
-        "cook": "pride",
-        "wenhui": "awe"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "There are spaces between the joints, and the blade has no thickness; I follow the spaces, and there is room enough.",
-       "by": "cook",
-       "to": "wenhui",
-       "actors": [
-        "cook",
-        "wenhui"
-       ],
-       "emotion": {
-        "cook": "calm",
-        "wenhui": "awe"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Excellent! I have heard the words of Cook Ding, and learned how to care for life.",
-       "by": "wenhui",
-       "actors": [
-        "wenhui"
-       ],
-       "emotion": {
-        "wenhui": "joy"
+        "lord": "joy",
+        "ding": "shame"
        },
        "intensity": 3,
        "action": {
-        "wenhui": "nod"
-       }
+        "lord": "bow:ding@bows",
+        "ding": "bow:lord@cook"
+       },
+       "pause": 0.8
       },
       {
-       "say": "The knife that never dulls is a blade that never fights the ox.",
+       "say": "It's the empty boat again. There is nothing in it to get hit, so it slips through.",
        "by": "narrator",
        "actors": [
-        "cook"
+        "lord",
+        "ding"
        ],
        "emotion": {
-        "cook": "calm"
+        "lord": "curious",
+        "ding": "serene"
        },
        "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "It is the empty boat again, moving through the gaps of the world instead of crashing into it.",
-       "by": "narrator",
-       "actors": [
-        "cook"
-       ],
-       "emotion": {
-        "cook": "calm"
+       "action": {
+        "ding": "walk:840@through",
+        "lord": "look:ding"
        },
-       "intensity": 2,
        "pause": 1.0,
-       "offscreen": [
-        "boat"
-       ]
+       "graphic": "think:ding/hull~boat"
       }
      ]
     }
    ]
   },
   {
-   "title": "The Drum at the Funeral",
-   "ref": "Chuang Tzu, chapter 18",
+   "title": "The Pot and the Song",
+   "ref": "His wife",
    "scenes": [
+    {
+     "place": "field",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 660.0
+      },
+      {
+       "who": "wife",
+       "x": 1040.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "basket",
+       "x": 1040.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "But what about the things that really do hit you? Chuang Tzu had a wife, who had shared his mud and his jokes.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "wife"
+       ],
+       "emotion": {
+        "chuang": "love",
+        "wife": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "wife": "hold:basket@shared",
+        "chuang": "hug:wife@wife"
+       },
+       "pause": 0.5
+      },
+      {
+       "say": "And then she died.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "wife"
+       ],
+       "emotion": {
+        "chuang": "grief",
+        "wife": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "chuang": "kneel:wife@died",
+        "wife": "bless:chuang"
+       },
+       "exit": [
+        "wife:vanish@died"
+       ],
+       "pause": 1.5
+      }
+     ]
+    },
     {
      "place": "room",
      "sky": "dusk",
      "fx": [],
      "cast": [
       {
+       "who": "hui",
+       "x": 1500.0
+      },
+      {
        "who": "chuang",
-       "x": 700.0,
+       "x": 760.0,
        "acts": [
         {
          "do": "sit",
          "at": 0
         }
        ]
+      }
+     ],
+     "props": [
+      {
+       "art": "pot",
+       "x": 900.0,
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "His best friend, Hui Shi, comes to weep with him. He finds him on the floor, drumming on a pot, and singing.",
+       "by": "narrator",
+       "actors": [
+        "hui",
+        "chuang"
+       ],
+       "emotion": {
+        "hui": "sad",
+        "chuang": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "hui": "walk:1200@comes",
+        "chuang": "strike:pot@drumming"
+       },
+       "enter": [
+        "hui:walk"
+       ]
       },
       {
-       "who": "huizi",
-       "x": 2090.0,
+       "say": "She grew old with you! Not to cry is bad enough. But singing?",
+       "by": "hui",
+       "to": "chuang",
+       "actors": [
+        "hui",
+        "chuang"
+       ],
+       "emotion": {
+        "hui": "shocked",
+        "chuang": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "hui": "point:chuang@old"
+       }
+      },
+      {
+       "say": "When she died, do you think I didn't grieve, like anyone else?",
+       "by": "chuang",
+       "to": "hui",
+       "actors": [
+        "chuang",
+        "hui"
+       ],
+       "emotion": {
+        "chuang": "grief",
+        "hui": "worried"
+       },
+       "intensity": 3,
+       "action": {
+        "chuang": "weep@grieve"
+       },
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "place": "cosmos",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 560.0
+      },
+      {
+       "who": "wife",
+       "x": 1180.0,
        "flip": true
       }
      ],
      "props": [
       {
-       "art": "drum",
-       "x": 850.0,
-       "s": 0.8
-      },
-      {
-       "art": "candle",
-       "x": 1500.0
+       "art": "glow",
+       "x": 1180.0,
+       "id": "halo",
+       "y": 850.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "Chuang Tzu's best friend was the logician Hui Shi, a famous debater who disagreed with him about almost everything.",
-       "by": "narrator",
-       "actors": [
-        "chuang",
-        "huizi"
-       ],
-       "emotion": {
-        "chuang": "serene",
-        "huizi": "sad"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "When Chuang Tzu's wife died, Hui Shi came to offer his condolences.",
-       "by": "narrator",
-       "actors": [
-        "huizi"
-       ],
-       "emotion": {
-        "huizi": "sad"
-       },
-       "intensity": 2,
-       "move": {
-        "huizi": "walk:1100"
-       }
-      },
-      {
-       "say": "He found Chuang Tzu sitting on the floor with his legs sprawled out, drumming on a pot and singing.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "work"
-       }
-      },
-      {
-       "say": "Hui Shi was appalled.",
-       "by": "narrator",
-       "actors": [
-        "huizi"
-       ],
-       "emotion": {
-        "huizi": "shocked"
-       },
-       "intensity": 3
-      },
-      {
-       "say": "She lived with you, raised your children and grew old with you.",
-       "by": "huizi",
-       "to": "chuang",
-       "actors": [
-        "huizi",
-        "chuang"
-       ],
-       "emotion": {
-        "huizi": "angry",
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "huizi": "point"
-       }
-      },
-      {
-       "say": "Not weeping would be bad enough, but drumming and singing, is that not going too far?",
-       "by": "huizi",
-       "to": "chuang",
-       "actors": [
-        "huizi",
-        "chuang"
-       ],
-       "emotion": {
-        "huizi": "angry",
-        "chuang": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "You are wrong. When she died, do you think I did not grieve like anyone else?",
+       "say": "But then I looked back, to before she was born. No breath. No body. Then a change, and there she was.",
        "by": "chuang",
-       "to": "huizi",
+       "to": "wife",
        "actors": [
         "chuang",
-        "huizi"
-       ],
-       "emotion": {
-        "chuang": "sad",
-        "huizi": "angry"
-       },
-       "intensity": 2,
-       "delivery": "soft"
-      },
-      {
-       "say": "But I looked back to her beginning, before she was born, when she had no body and no breath.",
-       "by": "chuang",
-       "to": "huizi",
-       "actors": [
-        "chuang",
-        "huizi"
+        "wife"
        ],
        "emotion": {
         "chuang": "calm",
-        "huizi": "angry"
+        "wife": "serene"
        },
        "intensity": 2,
-       "delivery": "slow"
-      },
-      {
-       "say": "Somewhere in the great mystery there was a change, and she had breath; another change, and she had a body; another, and she was born.",
-       "by": "chuang",
-       "to": "huizi",
-       "actors": [
-        "chuang",
-        "huizi"
-       ],
-       "emotion": {
-        "chuang": "serene",
-        "huizi": "angry"
+       "action": {
+        "chuang": "look:wife"
        },
-       "intensity": 2
-      },
-      {
-       "say": "Now there has been another change, and she is dead, like the passing of spring, summer, autumn and winter.",
-       "by": "chuang",
-       "to": "huizi",
-       "actors": [
-        "chuang",
-        "huizi"
+       "enter": [
+        "halo:fade@breath",
+        "wife:appear@body"
        ],
-       "emotion": {
-        "chuang": "serene",
-        "huizi": "angry"
-       },
-       "intensity": 2
+       "graphic": "list:cloud=no breath~breath/@dancer=a body~body/baby=a birth~born"
       },
       {
-       "say": "She is lying peacefully in the great house of the universe, and if I followed her, sobbing and wailing, it would show I understood nothing.",
+       "say": "Now there is one more change. It goes round, like spring, and summer, and autumn, and winter.",
        "by": "chuang",
-       "to": "huizi",
+       "to": "wife",
        "actors": [
         "chuang",
-        "huizi"
+        "wife"
        ],
        "emotion": {
         "chuang": "love",
-        "huizi": "angry"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "Notice that he does not say he felt nothing.",
-       "by": "narrator",
-       "actors": [
-        "huizi"
-       ],
-       "emotion": {
-        "huizi": "awe"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "He grieved, and then he saw the grief in a larger setting, and the larger setting changed it.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
+        "wife": "love"
        },
        "intensity": 2,
        "action": {
-        "chuang": "work"
-       }
+        "chuang": "reach:wife@change",
+        "wife": "wave:chuang@winter"
+       },
+       "exit": [
+        "wife:vanish@winter",
+        "halo:vanish@winter"
+       ],
+       "pause": 1.0,
+       "graphic": "list:lily=spring~spring/sun=summer~summer/tree=autumn~autumn/cloud=winter~winter"
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 640.0
       },
       {
-       "say": "Even in grief, he was not clinging to her as my wife, my loss, my tragedy.",
+       "who": "hui",
+       "x": 1040.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "rock",
+       "x": 640.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He never said that he felt nothing. He felt all of it. He just wouldn't shout at the river for being a river.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "chuang",
+        "hui"
        ],
        "emotion": {
-        "chuang": "serene"
+        "chuang": "serene",
+        "hui": "grief"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "chuang": "nod"
-       }
+        "chuang": "sit@felt",
+        "hui": "kneel:chuang@river"
+       },
+       "pause": 1.2
       }
      ]
     }
    ]
   },
   {
-   "title": "The Fish Are Happy",
-   "ref": "Chuang Tzu, chapter 17",
+   "title": "The Happiness of Fish",
+   "ref": "An argument on a bridge",
    "scenes": [
     {
      "place": "river",
-     "sky": "day",
-     "fx": [
-      "ripples"
-     ],
+     "sky": "dawn",
+     "fx": [],
      "cast": [
       {
        "who": "chuang",
        "x": 700.0
       },
       {
-       "who": "huizi",
-       "x": 1100.0,
+       "who": "hui",
+       "x": 1120.0,
        "flip": true
       }
      ],
      "props": [
       {
-       "art": "bridge",
-       "x": 900.0,
-       "s": 1.4
+       "art": "fish",
+       "x": 520.0,
+       "id": "f1",
+       "y": 900.0,
+       "s": 1.1
       },
       {
        "art": "fish",
-       "x": 1300.0,
-       "y": 880.0,
-       "s": 0.6
+       "x": 1320.0,
+       "id": "f2",
+       "y": 920.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "Another day the two friends were strolling on a bridge over the river Hao.",
+       "say": "Those two friends could argue about anything. One morning, they stop beside a bridge.",
        "by": "narrator",
        "actors": [
         "chuang",
-        "huizi"
+        "hui"
        ],
        "emotion": {
         "chuang": "happy",
-        "huizi": "curious"
+        "hui": "neutral"
        },
        "intensity": 2,
        "action": {
-        "chuang": "look"
+        "chuang": "look:f1",
+        "hui": "walk:1060"
+       },
+       "enter": [
+        "chuang:walk",
+        "hui:walk"
+       ],
+       "move": {
+        "f1": "hop@friends",
+        "f2": "hop@bridge"
        }
       },
       {
-       "say": "Look how the minnows dart about so freely. That is what fish enjoy.",
+       "say": "Look at them, darting about. That's what makes a fish happy.",
        "by": "chuang",
-       "to": "huizi",
+       "to": "hui",
        "actors": [
         "chuang",
-        "huizi"
+        "hui"
        ],
        "emotion": {
         "chuang": "joy",
-        "huizi": "curious"
+        "hui": "curious"
        },
        "intensity": 3,
        "action": {
-        "chuang": "point"
+        "chuang": "point:f1@fish"
+       },
+       "move": {
+        "f1": "hop",
+        "f2": "walk:1200"
        }
       },
       {
-       "say": "You are not a fish, so how do you know what fish enjoy?",
-       "by": "huizi",
+       "say": "You're not a fish. How do you know what makes a fish happy?",
+       "by": "hui",
        "to": "chuang",
        "actors": [
-        "huizi",
+        "hui",
         "chuang"
        ],
        "emotion": {
-        "huizi": "cunning",
-        "chuang": "joy"
-       },
-       "intensity": 2,
-       "action": {
-        "huizi": "raise"
-       }
-      },
-      {
-       "say": "You are not me, so how do you know that I do not know what fish enjoy?",
-       "by": "chuang",
-       "to": "huizi",
-       "actors": [
-        "chuang",
-        "huizi"
-       ],
-       "emotion": {
-        "chuang": "amused",
-        "huizi": "cunning"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "I am not you, so I certainly do not know what you know; and you are certainly not a fish, so that settles it.",
-       "by": "huizi",
-       "to": "chuang",
-       "actors": [
-        "huizi",
-        "chuang"
-       ],
-       "emotion": {
-        "huizi": "determined",
-        "chuang": "amused"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Let us go back to the start. You asked me how I know; so you already knew that I knew. I know it here, standing above the river.",
-       "by": "chuang",
-       "to": "huizi",
-       "actors": [
-        "chuang",
-        "huizi"
-       ],
-       "emotion": {
-        "chuang": "joy",
-        "huizi": "determined"
-       },
-       "intensity": 3,
-       "action": {
-        "chuang": "laugh"
-       }
-      },
-      {
-       "say": "The argument goes round in circles, and that is the point.",
-       "by": "narrator",
-       "actors": [
-        "huizi"
-       ],
-       "emotion": {
-        "huizi": "amused"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "Hui Shi wants proof, from the outside, before he will allow any knowing at all.",
-       "by": "narrator",
-       "actors": [
-        "huizi"
-       ],
-       "emotion": {
-        "huizi": "determined"
-       },
-       "intensity": 2,
-       "action": {
-        "huizi": "point"
-       }
-      },
-      {
-       "say": "Chuang Tzu simply stands on the bridge and feels the joy of the fish.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "The arguing mind is another kind of fullness in the boat.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
+        "hui": "contempt",
         "chuang": "amused"
        },
        "intensity": 2,
        "action": {
-        "chuang": "laugh"
-       },
-       "offscreen": [
-        "boat"
-       ]
+        "hui": "point:chuang@fish"
+       }
       },
       {
-       "say": "It must win, it must be right, it must defend its position against every bump.",
+       "say": "You're not me. How do you know that I don't know?",
+       "by": "chuang",
+       "to": "hui",
+       "actors": [
+        "chuang",
+        "hui"
+       ],
+       "emotion": {
+        "chuang": "cunning",
+        "hui": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "bow:hui@me"
+       }
+      },
+      {
+       "say": "Hui Shi wants proof. If you can't prove a thing from the outside, then for him, nobody knows it.",
        "by": "narrator",
        "actors": [
+        "hui",
         "chuang"
        ],
        "emotion": {
+        "hui": "pride",
         "chuang": "calm"
        },
        "intensity": 2,
        "action": {
-        "chuang": "raise"
-       }
+        "hui": "raise@proof"
+       },
+       "graphic": "carve:PROVE IT~proof"
       },
       {
-       "say": "When Hui Shi finally died, Chuang Tzu walked past his grave and said that since his friend was gone, he had no one left to talk to.",
-       "by": "narrator",
+       "say": "I know it by standing here, above the river.",
+       "by": "chuang",
+       "to": "hui",
        "actors": [
         "chuang",
-        "huizi"
+        "hui"
        ],
        "emotion": {
-        "chuang": "calm",
-        "huizi": "love"
+        "chuang": "serene",
+        "hui": "weary"
        },
-       "intensity": 2
-      },
+       "intensity": 2,
+       "action": {
+        "chuang": "sit@here",
+        "hui": "shake@river"
+       },
+       "move": {
+        "f1": "hop@here"
+       },
+       "pause": 1.2,
+       "teaching": true
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
       {
-       "say": "Even the empty boat missed its favourite collision.",
+       "who": "chuang",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "stonepile",
+       "x": 1060.0,
+       "id": "grave",
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Years later, Chuang Tzu stands at his friend's grave, and says that he has nobody left to talk to.",
        "by": "narrator",
        "actors": [
         "chuang"
@@ -2591,21 +2618,43 @@
         "chuang": "sad"
        },
        "intensity": 2,
-       "pause": 2.0,
+       "action": {
+        "chuang": "kneel:grave@grave"
+       },
+       "enter": [
+        "chuang:walk"
+       ],
+       "pause": 1.0,
        "offscreen": [
-        "boat"
+        "hui"
        ]
+      },
+      {
+       "say": "Even an empty boat can miss another boat.",
+       "by": "narrator",
+       "actors": [
+        "chuang"
+       ],
+       "emotion": {
+        "chuang": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "chuang": "weep@miss"
+       },
+       "pause": 1.0,
+       "graphic": "think:chuang/hull~boat"
       }
      ]
     }
    ]
   },
   {
-   "title": "Emptying the Boat",
-   "ref": "",
+   "title": "The Funeral He Refused",
+   "ref": "Crows and worms",
    "scenes": [
     {
-     "place": "zen",
+     "place": "forest",
      "sky": "night",
      "fx": [
       "fireflies"
@@ -2613,6 +2662,222 @@
      "cast": [
       {
        "who": "chuang",
+       "x": 760.0,
+       "y": 850.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "apprentice",
+       "x": 1180.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1600.0,
+       "art": "crowd_east",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "mat",
+       "x": 720.0,
+       "y": 862.0,
+       "s": 1.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Chuang Tzu himself is dying, his students begin to plan a splendid funeral.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "crowd",
+        "apprentice"
+       ],
+       "emotion": {
+        "chuang": "weary",
+        "crowd": "sad",
+        "apprentice": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "apprentice": "kneel:chuang@students",
+        "crowd": "weep@dying"
+       },
+       "enter": [
+        "apprentice:walk"
+       ]
+      },
+      {
+       "say": "I have the sky for a coffin. The moon is my jade, and the stars are my pearls. What else do I need?",
+       "by": "chuang",
+       "to": "apprentice",
+       "actors": [
+        "chuang",
+        "apprentice"
+       ],
+       "emotion": {
+        "chuang": "amused",
+        "apprentice": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "chuang": "sit@coffin"
+       },
+       "pause": 0.6,
+       "graphic": "list:moon=jade~moon/star=pearls~stars"
+      },
+      {
+       "say": "But master, we're afraid that the crows will eat you.",
+       "by": "apprentice",
+       "to": "chuang",
+       "actors": [
+        "apprentice",
+        "chuang"
+       ],
+       "emotion": {
+        "apprentice": "worried",
+        "chuang": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "apprentice": "reach:chuang@crows"
+       },
+       "graphic": "think:apprentice/birds~crows",
+       "offscreen": [
+        "apprentice"
+       ]
+      },
+      {
+       "say": "Above the ground, it's the crows. Below the ground, it's the worms. Why rob one to feed the other?",
+       "by": "chuang",
+       "to": "apprentice",
+       "actors": [
+        "chuang",
+        "apprentice"
+       ],
+       "emotion": {
+        "chuang": "joy",
+        "apprentice": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "chuang": "laugh@rob",
+        "apprentice": "cower@worms"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "There was nobody in that boat who could be insulted. Not even by death.",
+       "by": "narrator",
+       "actors": [
+        "apprentice",
+        "crowd",
+        "chuang"
+       ],
+       "emotion": {
+        "apprentice": "amused",
+        "crowd": "amused",
+        "chuang": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "apprentice": "laugh",
+        "crowd": "laugh",
+        "chuang": "bless:apprentice@death"
+       },
+       "pause": 1.2,
+       "offscreen": [
+        "hull"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who Is in Your Boat",
+   "ref": "Emptying it",
+   "scenes": [
+    {
+     "place": "suburb",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "driver",
+       "x": 700.0
+      },
+      {
+       "who": "wife",
+       "x": 1120.0,
+       "art": "townslady",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": -300.0,
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Now watch your own boat. A message comes in, and somebody inside you jumps up. How dare they? Do they know who I am?",
+       "by": "narrator",
+       "actors": [
+        "driver",
+        "wife"
+       ],
+       "emotion": {
+        "driver": "rage",
+        "wife": "worried"
+       },
+       "intensity": 3,
+       "action": {
+        "driver": "hold:phone@message",
+        "wife": "reach:driver@dare"
+       },
+       "enter": [
+        "phone:pop@message"
+       ],
+       "graphic": "think:driver/crown~who",
+       "offscreen": [
+        "hull"
+       ]
+      },
+      {
+       "say": "He is made of your name, your opinions, and your old wounds. And he is always on duty.",
+       "by": "narrator",
+       "actors": [
+        "driver"
+       ],
+       "emotion": {
+        "driver": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "raise@name"
+       },
+       "graphic": "list:crown=my name~name/shield=my opinions~opinions/chest=my old wounds~wounds"
+      }
+     ]
+    },
+    {
+     "place": "railcar",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "driver",
        "x": 960.0,
        "acts": [
         {
@@ -2624,283 +2889,229 @@
      ],
      "props": [
       {
-       "art": "candle",
-       "x": 700.0
-      },
-      {
-       "art": "cushion",
-       "x": 960.0,
-       "y": 880.0,
+       "art": "bag",
+       "x": 1180.0,
+       "y": 850.0,
        "s": 1.2
-      },
-      {
-       "art": "hull",
-       "x": 1550.0,
-       "y": 880.0,
-       "s": 1.6
       }
      ],
      "lines": [
       {
-       "say": "So how does anyone empty their boat?",
+       "say": "He keeps things. An insult from ten years ago is still in the bag, and he takes it everywhere.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "driver"
        ],
        "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "Not by pretending to feel nothing, and not by swallowing anger until it poisons you.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
+        "driver": "weary"
        },
        "intensity": 2,
        "action": {
-        "chuang": "nod"
+        "driver": "shoulder:bag@insult"
+       },
+       "graphic": "stamp:TEN YEARS AGO~ago"
+      },
+      {
+       "say": "The person who said it forgot about it the same evening.",
+       "by": "narrator",
+       "actors": [
+        "driver"
+       ],
+       "emotion": {
+        "driver": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "drop:bag@forgot"
+       },
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "zen",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "chuang",
+       "x": 1040.0,
+       "flip": true
+      },
+      {
+       "who": "driver",
+       "x": 620.0
+      }
+     ],
+     "props": [
+      {
+       "art": "cushion",
+       "x": 620.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "You don't have to fight him. Osho warned that anger you swallow doesn't go away. It goes underground, and waits.",
+       "by": "narrator",
+       "actors": [
+        "chuang",
+        "driver"
+       ],
+       "emotion": {
+        "chuang": "calm",
+        "driver": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "driver": "scream@fight+sit@swallow",
+        "chuang": "shake@fight"
        }
       },
       {
-       "say": "Osho was clear that repression only pushes the fire underground, where it burns hotter.",
-       "by": "narrator",
+       "say": "Just watch. Watch who it is that stands up to shout.",
+       "by": "chuang",
+       "to": "driver",
        "actors": [
-        "chuang"
+        "chuang",
+        "driver"
        ],
        "emotion": {
-        "chuang": "calm"
+        "chuang": "serene",
+        "driver": "curious"
        },
        "intensity": 2,
        "action": {
-        "chuang": "raise"
+        "chuang": "sit@watch",
+        "driver": "meditate@watch"
        },
-       "offscreen": [
-        "fire"
-       ]
+       "pause": 1.5
+      }
+     ]
+    },
+    {
+     "place": "openair",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "driver",
+       "x": 960.0,
+       "y": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "cloud",
+       "x": 420.0,
+       "id": "c1",
+       "y": 420.0,
+       "s": 1.6
       },
       {
-       "say": "The way he pointed to was awareness: watching.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
-       }
-      },
+       "art": "cloud",
+       "x": 1500.0,
+       "id": "c2",
+       "y": 360.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
       {
-       "say": "The next time something strikes your boat, he suggested, do not jump up at once.",
+       "say": "The heat in the chest. The words in the mouth. The story, how dare they, after everything I've done.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "driver"
        ],
        "emotion": {
-        "chuang": "serene"
+        "driver": "calm"
        },
        "intensity": 2,
        "action": {
-        "chuang": "look"
-       }
-      },
-      {
-       "say": "Pause, and look at who is standing up to shout.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
+        "driver": "meditate"
        },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
+       "move": {
+        "c1": "walk:760@heat",
+        "c2": "walk:1240@words"
        },
        "pause": 1.0
       },
       {
-       "say": "Feel the heat rising in the chest, the words forming in the mouth, the story starting: how dare they, after everything I have done.",
+       "say": "Nobody has to push it away. It comes, and you see it, and it goes.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "driver"
        ],
        "emotion": {
-        "chuang": "serene"
+        "driver": "serene"
        },
        "intensity": 2,
        "action": {
-        "chuang": "listen"
-       }
+        "driver": "meditate"
+       },
+       "move": {
+        "c1": "walk:2300@goes",
+        "c2": "walk:-400@goes"
+       },
+       "pause": 1.5
+      }
+     ]
+    },
+    {
+     "place": "downtown",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "driver",
+       "x": 520.0
       },
       {
-       "say": "Simply watch it, the way you would watch clouds crossing the sky.",
+       "who": "stranger",
+       "x": 1120.0,
+       "art": "townsman",
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "It doesn't make you a doormat. An empty boat can still be steered. It can still go round a rock.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "stranger",
+        "driver"
        ],
        "emotion": {
-        "chuang": "serene"
+        "stranger": "rage",
+        "driver": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "stranger": "scream@doormat",
+        "driver": "walk:840@round"
+       },
+       "enter": [
+        "stranger:walk"
+       ],
+       "graphic": "think:driver/hull~boat"
+      },
+      {
+       "say": "There's only one thing missing. The passenger who takes it all personally.",
+       "by": "narrator",
+       "actors": [
+        "driver",
+        "stranger"
+       ],
+       "emotion": {
+        "driver": "amused",
+        "stranger": "surprise"
        },
        "intensity": 2,
        "action": {
-        "chuang": "reach"
-       }
-      },
-      {
-       "say": "Something curious happens when anger is watched closely.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
+        "driver": "wave:stranger@missing",
+        "stranger": "shake@missing"
        },
-       "intensity": 2
-      },
-      {
-       "say": "It loses its grip, because the one who watches is not the one who is angry.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "nod"
-       }
-      },
-      {
-       "say": "And in that small gap between the bump and the shout, the boat is already a little emptier.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "raise"
-       },
-       "pause": 1.0
-      },
-      {
-       "say": "Watch the one who wants to shout, and the boat begins to empty.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "look"
-       },
-       "pause": 2.0,
-       "teaching": true
-      },
-      {
-       "say": "Try it the next time someone takes your parking space, or interrupts you, or forgets your birthday.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "laugh"
-       }
-      },
-      {
-       "say": "Notice how fast the story arrives, complete with a villain, and notice that you wrote it.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "look"
-       }
-      },
-      {
-       "say": "You do not have to stop the story; it is enough to see that it is a story.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "nod"
-       }
-      },
-      {
-       "say": "Chuang Tzu himself warned that this is not about becoming a doormat.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "An empty boat can still be rowed; it can still move, choose its direction, and steer away from rocks.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "point"
-       }
-      },
-      {
-       "say": "What it lacks is the passenger who takes every collision personally.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "chuang": "listen"
-       }
-      },
-      {
-       "say": "Without him, there is room for something else: humour, clarity, even compassion for the other drifting boats.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "love"
-       },
-       "intensity": 2
+       "pause": 0.8
       }
      ]
     }
@@ -2908,29 +3119,28 @@
   },
   {
    "title": "The Same River",
-   "ref": "",
+   "ref": "One more time",
    "scenes": [
     {
-     "place": "river",
+     "place": "deep",
      "sky": "dawn",
      "fx": [
-      "mist",
-      "ripples"
+      "mist"
      ],
      "cast": [
       {
        "who": "boatman",
-       "x": 700.0,
+       "x": 620.0,
        "y": 800.0
       },
       {
        "who": "sleeper",
-       "x": 2090.0,
+       "x": 1500.0,
        "y": 800.0,
        "flip": true,
        "acts": [
         {
-         "do": "sit",
+         "do": "lie",
          "at": 0
         }
        ]
@@ -2939,304 +3149,281 @@
      "props": [
       {
        "art": "hull",
-       "x": 760.0,
+       "x": 620.0,
        "y": 870.0,
-       "s": 2.6
+       "s": 2.5
+      },
+      {
+       "art": "water",
+       "x": 960.0,
+       "id": "waves",
+       "y": 1160.0,
+       "s": 1.0
       },
       {
        "art": "hull",
-       "x": 2150.0,
-       "id": "h2",
+       "x": 1500.0,
+       "id": "other",
        "y": 870.0,
-       "s": 2.2
+       "s": 2.3
       }
      ],
      "lines": [
       {
-       "say": "Imagine the boatman crossing the river again the next morning.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "work"
-       }
-      },
-      {
-       "say": "The fog is just as thick, the current just as strong.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "work"
-       }
-      },
-      {
-       "say": "Once more a boat comes drifting out of the mist and strikes his own.",
+       "say": "So here is the river again, the next morning. The same fog. The same man, rowing.",
        "by": "narrator",
        "actors": [
         "boatman",
         "sleeper"
        ],
        "emotion": {
-        "boatman": "surprise",
+        "boatman": "calm",
         "sleeper": "weary"
        },
        "intensity": 2,
-       "move": {
-        "h2": "walk:1500",
-        "sleeper": "walk:1640"
-       }
-      },
-      {
-       "say": "This time there is a man in it, asleep at his oar.",
-       "by": "narrator",
-       "actors": [
-        "sleeper",
-        "boatman"
-       ],
-       "emotion": {
-        "sleeper": "calm",
-        "boatman": "curious"
-       },
-       "intensity": 2,
        "action": {
-        "sleeper": "sleep",
-        "boatman": "look"
+        "boatman": "work@rowing"
        }
       },
       {
-       "say": "For a moment the old heat rises in the boatman's chest.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "angry"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "stand"
-       }
-      },
-      {
-       "say": "And then he remembers the empty boat.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "curious"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "Asleep or awake, the other man was only drifting in his own fog.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
-        "boatman": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "laugh"
-       }
-      },
-      {
-       "say": "So the boatman pushes the other boat gently away, and calls good morning across the water.",
+       "say": "And out of the white comes another boat, and it hits him just as hard.",
        "by": "narrator",
        "actors": [
         "boatman",
         "sleeper"
        ],
        "emotion": {
-        "boatman": "serene",
-        "sleeper": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "boatman": "wave"
-       },
-       "move": {
-        "h2": "walk:1700",
-        "sleeper": "walk:1840"
-       }
-      },
-      {
-       "say": "The sleeping man wakes with a start, sees what has happened, and waits to be shouted at.",
-       "by": "narrator",
-       "actors": [
-        "sleeper",
-        "boatman"
-       ],
-       "emotion": {
-        "sleeper": "shocked",
-        "boatman": "amused"
+        "boatman": "shocked",
+        "sleeper": "weary"
        },
        "intensity": 3,
        "action": {
-        "sleeper": "stand",
-        "boatman": "wave"
-       }
+        "boatman": "cower@out"
+       },
+       "move": {
+        "other": "hop@hits",
+        "hull": "hop@hits"
+       },
+       "pause": 0.5
       },
       {
-       "say": "Instead he hears laughter, and laughs too, and the two boats drift apart into the mist.",
+       "say": "But this time, there is somebody in it.",
        "by": "narrator",
+       "actors": [
+        "boatman",
+        "sleeper"
+       ],
+       "emotion": {
+        "boatman": "angry",
+        "sleeper": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "boatman": "point:sleeper@somebody"
+       },
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "place": "sea",
+     "sky": "day",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "boatman",
+       "x": 620.0,
+       "y": 800.0
+      },
+      {
+       "who": "sleeper",
+       "x": 1440.0,
+       "y": 800.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "hull",
+       "x": 620.0,
+       "y": 870.0,
+       "s": 2.5
+      },
+      {
+       "art": "water",
+       "x": 960.0,
+       "id": "river",
+       "y": 1160.0,
+       "s": 1.0
+      },
+      {
+       "art": "hull",
+       "x": 1440.0,
+       "id": "other",
+       "y": 870.0,
+       "s": 2.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "A man, fast asleep. And up comes the heat, and the good old curse is already in his mouth.",
+       "by": "narrator",
+       "actors": [
+        "boatman",
+        "sleeper"
+       ],
+       "emotion": {
+        "boatman": "rage",
+        "sleeper": "weary"
+       },
+       "intensity": 3,
+       "action": {
+        "boatman": "raise@curse"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "And then he remembers the empty one, on this same river.",
+       "by": "narrator",
+       "actors": [
+        "boatman"
+       ],
+       "emotion": {
+        "boatman": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "boatman": "look:sleeper"
+       },
+       "pause": 1.2,
+       "graphic": "think:boatman/hull~remembers"
+      },
+      {
+       "say": "Good morning!",
+       "by": "boatman",
+       "to": "sleeper",
        "actors": [
         "boatman",
         "sleeper"
        ],
        "emotion": {
         "boatman": "happy",
-        "sleeper": "joy"
+        "sleeper": "shocked"
        },
        "intensity": 3,
        "action": {
-        "sleeper": "laugh",
-        "boatman": "laugh"
-       },
-       "move": {
-        "h2": "walk:2150",
-        "sleeper": "walk:2090"
+        "boatman": "wave:sleeper@morning",
+        "sleeper": "stand@morning"
        }
       },
       {
-       "say": "The collision was the same, the damage was the same.",
+       "say": "The man wakes up, and waits to be shouted at. And he hears somebody laughing.",
        "by": "narrator",
        "actors": [
+        "sleeper",
         "boatman"
        ],
        "emotion": {
-        "boatman": "happy"
-       },
-       "intensity": 2,
-       "pause": 1.0
-      },
-      {
-       "say": "What changed was who was sitting in his boat.",
-       "by": "narrator",
-       "actors": [
-        "boatman"
-       ],
-       "emotion": {
+        "sleeper": "fear",
         "boatman": "joy"
        },
        "intensity": 3,
        "action": {
-        "boatman": "work"
+        "sleeper": "cower@shouted",
+        "boatman": "laugh@laughing"
+       }
+      },
+      {
+       "say": "So he laughs too. And the two of them drift apart, into the fog.",
+       "by": "narrator",
+       "actors": [
+        "sleeper",
+        "boatman"
+       ],
+       "emotion": {
+        "sleeper": "joy",
+        "boatman": "joy"
        },
-       "prompt": "pause:Think of the last time you got angry. Was the other boat empty?"
+       "intensity": 3,
+       "action": {
+        "sleeper": "laugh@laughs",
+        "boatman": "wave:sleeper@fog"
+       },
+       "move": {
+        "other": "walk:1700@fog"
+       },
+       "pause": 1.2
       }
      ]
     },
     {
      "place": "zen",
      "sky": "dawn",
-     "fx": [
-      "mist"
-     ],
+     "fx": [],
      "cast": [
       {
        "who": "chuang",
-       "x": -170.0
+       "x": 960.0
+      },
+      {
+       "who": "driver",
+       "x": 560.0
       }
      ],
      "props": [
       {
        "art": "hull",
-       "x": 1450.0,
-       "y": 880.0,
-       "s": 1.8
-      },
-      {
-       "art": "lotus",
-       "x": 500.0,
-       "s": 0.8
+       "x": 1480.0,
+       "id": "b",
+       "y": 850.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "Chuang Tzu never claimed this was easy, and he never claimed it was a rule.",
+       "say": "The same river. The same boat. The same bang. The only thing that had changed was who was sitting in his.",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "chuang",
+        "driver"
        ],
        "emotion": {
-        "chuang": "serene"
-       },
-       "intensity": 2,
-       "move": {
-        "chuang": "walk:900"
-       }
-      },
-      {
-       "say": "It is more like an invitation, offered with a smile, by a man who preferred mud to palaces.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
+        "chuang": "amused",
+        "driver": "curious"
        },
        "intensity": 2,
        "action": {
-        "chuang": "reach"
-       }
+        "chuang": "point:b@same",
+        "driver": "sit@bang"
+       },
+       "pause": 0.8
       },
       {
-       "say": "Every day the river brings collisions.",
+       "say": "So the next time something hits you in the fog, look over the side first. Is there really somebody in the boat?",
        "by": "narrator",
        "actors": [
-        "chuang"
+        "chuang",
+        "driver"
        ],
        "emotion": {
-        "chuang": "serene"
+        "chuang": "serene",
+        "driver": "serene"
        },
        "intensity": 2,
        "action": {
-        "chuang": "nod"
-       }
-      },
-      {
-       "say": "Every day we can ask, is anyone really in that boat, and is anyone really in mine?",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "serene"
+        "chuang": "bow:driver@next",
+        "driver": "bow:chuang@next"
        },
-       "intensity": 2,
-       "action": {
-        "chuang": "raise"
-       }
-      },
-      {
-       "say": "Empty your boat, he says, and cross the river of the world in peace.",
-       "by": "narrator",
-       "actors": [
-        "chuang"
-       ],
-       "emotion": {
-        "chuang": "joy"
-       },
-       "intensity": 3,
-       "action": {
-        "chuang": "bless"
-       },
-       "pause": 2.0
+       "pause": 2.0,
+       "prompt": "ask:Is there really somebody in the boat?"
       }
      ]
     }

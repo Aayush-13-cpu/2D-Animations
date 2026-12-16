@@ -39,19 +39,19 @@ EXITS = {"person": ("walk", "run", "vanish", "fly", "fall"), "prop": ("vanish", 
 # Things the words name that must be on screen (a prop of one of these arts), or listed in the line's `offscreen`
 DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock", "lamb"}, r"coins?|silver|purse|denarii|drachmas?": {"coin", "coins", "purse"},
            r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "bonfire", "firecoals", "burningbush", "torch"},
-           r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar"}, r"boats?|ships?": {"boat", "hull"},
+           r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar", "teacup", "teacup_full"}, r"boats?|ships?": {"boat", "hull"}, r"rafts?": {"raft"}, r"elephants?": {"elephant"}, r"lutes?": {"lute"},
            r"nets?": {"net"}, r"crowns?": {"crown", "crown_gold"}, r"scrolls?|letters?|deeds?": {"scroll", "creed", "codex", "letter"}, r"pigs?|swine|pods": {"pig", "pods"},
            r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf", "oxcart"}, r"tables?|feast": {"table", "desk"}, r"bells?": {"bell"},
            r"drums?": {"drum"}, r"mirrors?": {"mirror", "mirror_tall"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"buses": {"bus"}, r"fish": {"fish"},
-           r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup"},
-           r"lotus": {"lotus"}, r"swords?": {"sword"}, r"bowls?": {"bowl"}, r"knife|knives": {"knife", "sword"},
+           r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup", "teacup", "teacup_full"},
+           r"lotus": {"lotus"}, r"swords?": {"sword"}, r"bowls?": {"bowl", "teacup"}, r"knife|knives": {"knife", "sword"},
            r"beds?": {"bed", "mat", "bunkbed", "pallet"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car", "rolls", "cabrio", "policecar"}, r"trucks?": {"truck"},
            r"jets?|fighter planes?": {"jet", "quinjet", "jetliner"}, r"helicopters?": {"helicopter"}, r"tanks?": {"tank"}, r"television|tv": {"tv"},
            r"computers?": {"computer"}, r"cameras?": {"camera"}, r"phones?": {"phone"}, r"torch(es)?": {"torch", "lamp"},
            r"(glass|display) case": {"case"}}
 # How the words name a thing whose art has another name (engine/adapt.py frames what the words name; `unacted` asks that
 # every prop is used or named)
-SAID = {"townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"fire|bonfire|burns?|burned|burnt", "jetliner": r"jets?|planes?", "propplane": r"planes?",
+SAID = {"teacup": r"cups?|tea|bowl", "teacup_full": r"cups?|tea|overfull|pour\w*", "dharmawheel": r"wheel", "hull": r"boats?", "townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"fire|bonfire|burns?|burned|burnt", "jetliner": r"jets?|planes?", "propplane": r"planes?",
         "quinjet": r"jets?|planes?", "armchair": r"chairs?", "rolls": r"rolls-royces?|rolls|cars?", "oxcart": r"cart|ox", "woolcap": r"caps?|hats?", "mirror_tall": r"mirrors?",
         "sandalpair": r"sandals|shoes", "bunkbed": r"beds?", "burningbush": r"bush", "gravestone": r"graves?|gravestones?|headstones?", "soulstone": r"stone", "vialcase": r"vials?|case",
         "photostrip": r"photos?|photographs?|pictures?", "crown_gold": r"crowns?", "signboard": r"signs?|board", "stonepile": r"stones", "lightfigure": r"angels?|light", "dovelight": r"dove|spirit",

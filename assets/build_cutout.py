@@ -1586,7 +1586,7 @@ for _sets in (sets_gospel, sets_zen, sets_lore, props_story):  # each title's ow
         PROPS[_name] = (" ".join(f"{v * _k:.1f}" for v in (_x, _y, _w, _h)), f'<g transform="scale({_k:.3f})">{_body}</g>',
                         " ".join(f"{float(v) * _k:.1f}" for v in _anchor.split()))
 
-RAGGED = ("man", "seeker", "beggar")
+RAGGED = ("man", "seeker", "beggar", "nasruddin")
 # Marks a story needs on one person: the bishops of Nicaea (an eye lost, hands burnt useless), the risen Jesus's hands
 SCARRED = {"crowd_bishops_2": "eye", "crowd_bishops_5": "eye", "crowd_bishops_3": "hands", "crowd_bishops_6": "hands", "jesus_risen": "wounds"}
 
@@ -1607,6 +1607,8 @@ def main() -> None:
     people = {kind: (kind, *colours) for kind, colours in PEOPLE.items()}
     people |= {f"{k}_ragged": (k, "#8a7d66", "#6e624e", *PEOPLE[k][2:]) for k in RAGGED}  # the same person after hard times
     people["jesus_risen"] = people["jesus"]
+    people["elder_ochre"] = ("elder", "#a8772e", "#8a5f22", *PEOPLE["elder"][2:])  # a second old master in the same film
+    people["nasruddin_coat"] = ("nasruddin", "#a8242c", "#861c24", *PEOPLE["nasruddin"][2:])  # the coat they invited to the feast
     people |= {f"crowd_{i}": (base, robe, shade, *PEOPLE[base][2:]) for i, (base, robe, shade) in enumerate(CROWD, 1)}
     people |= {f"crowd_{kind}_{i}": (base, robe, shade, *PEOPLE[base][2:]) for kind, six in cast.CROWDS.items() for i, (base, robe, shade) in enumerate(six, 1)}
     for genre in GENRES:
@@ -1619,6 +1621,10 @@ def main() -> None:
                         f'fill="#6e624e"/><path d="M-24 -84 L-8 -84 L-8 -68 L-24 -68 Z M10 -58 L24 -58 L24 -44 L10 -44 Z" fill="#a08a5e" stroke-width="1.6" stroke-dasharray="3 2"/>'
                         f'<path d="M-18 -60 L-10 -50 M16 -86 L22 -76" stroke="#4a4234" stroke-width="2"/>')
                 art = art.replace('<g id="arm_left"', rags + '<g id="arm_left"', 1)
+            if name == "nasruddin_coat":  # fur at the collar, down the front and round the hem, gold braid
+                fur = "#e9dcc0"
+                art = art.replace('<g id="arm_left"', f'<path d="M-34 -98 Q0 -84 34 -98 L36 -86 Q10 -74 8 -74 L9 -8 L-9 -8 L-8 -74 Q-10 -74 -36 -86 Z M-46 -18 Q0 -6 46 -18 L48 -5 Q0 7 -48 -5 Z" fill="{fur}"/>'
+                                  '<path d="M-26 -64 L-12 -64 M-27 -50 L-12 -50 M-29 -36 L-12 -36 M26 -64 L12 -64 M27 -50 L12 -50 M29 -36 L12 -36" stroke="#e8b83a" stroke-width="3.4"/><g id="arm_left"', 1)
             if name in SCARRED:
                 art = scar(art, SCARRED[name])
             (ASSETS / "characters" / genre / f"{name}.svg").write_text(art)

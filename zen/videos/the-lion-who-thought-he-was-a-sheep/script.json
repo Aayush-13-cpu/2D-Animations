@@ -4,123 +4,279 @@
  "title": "The Lion Who Thought He Was a Sheep",
  "channel": "osho",
  "order": 4,
- "logline": "A lion cub raised among sheep grows up bleating, eating grass and fleeing from wolves, until an old lion drags him to the water and shows him his own face; an Indian parable about conditioning, and about the roar we have forgotten.",
+ "logline": "A lion raised by sheep eats grass, bleats, and hides from wolves, until an old lion drags him to the water. An Indian story about who told you what you are, and whether anybody ever checked.",
  "style": "philosophical ink and paper animation",
+ "standard": 2,
  "characters": {
-  "lion": {
+  "young": {
    "name": "Young lion",
    "art": "lion",
    "role": "The lion who believes he is a sheep",
-   "description": "A lion born in a flock of sheep and raised as one of them; by the time he is grown he bleats, grazes and runs from wolves.",
-   "look": "Golden coat, brown mane, a long tail he keeps tucked between his legs.",
-   "personality": "Gentle, timid, eager to belong, terrified of his own strength.",
-   "acting": "Moves with the flock, head down, nibbling grass; flinches at every noise; trembles; finally rises to his full height and roars.",
+   "description": "Born in a flock and raised as one of them.",
+   "look": "A golden coat, a huge brown mane he is ashamed of.",
+   "personality": "Gentle, timid, eager to belong.",
+   "acting": "Cowers, nibbles, hides behind smaller animals.",
    "aliases": [
     "the young lion",
     "the cub",
-    "the lion",
-    "the sheep-lion"
+    "the lion"
    ],
    "default_emotion": "fear",
    "voice": "am_liam",
-   "speed": 0.95,
+   "speed": 1.0,
    "archetype": "seeker",
-   "teaching": "That we become what we are told we are, until someone shows us otherwise."
+   "teaching": "You became what you were told"
   },
-  "oldlion": {
+  "old": {
    "name": "Old lion",
    "art": "old_lion",
-   "role": "The old lion who sees through the disguise",
-   "description": "An old lion of the forest who cannot believe his eyes when he sees a full-grown lion fleeing among sheep.",
-   "look": "Greying coat, white mane, scars.",
-   "personality": "Patient, amused, relentless; not interested in argument, only in seeing.",
-   "acting": "Stalks slowly, pounces, drags by the scruff, sits by the water and waits; roars from the belly.",
+   "role": "The lion who comes down from the mountain",
+   "description": "He has fought everything in the forest except an opinion.",
+   "look": "A pale mane, scars.",
+   "personality": "Dry, patient, not gentle.",
+   "acting": "Stalks, drags, waits.",
    "aliases": [
-    "the old lion",
-    "the master"
+    "the old lion"
    ],
    "default_emotion": "calm",
    "voice": "am_onyx",
-   "speed": 0.85,
+   "speed": 0.86,
    "archetype": "master",
-   "teaching": "That a master does not give you anything; he shows you what you already are."
-  },
-  "shepherd": {
-   "name": "Shepherd",
-   "art": "shepherd",
-   "role": "The shepherd of the flock",
-   "description": "The village shepherd who finds the orphaned cub and lets it grow up with his sheep.",
-   "look": "Brown tunic, cream head cloth, a crook, short beard.",
-   "personality": "Kind, simple, practical.",
-   "acting": "Leans on his crook, counts the flock, carries the cub in his arms.",
-   "aliases": [
-    "the shepherd"
-   ],
-   "default_emotion": "calm",
-   "voice": "am_eric",
-   "speed": 0.97,
-   "archetype": "everyman",
-   "teaching": "That society raises us with kindness, and with its own limits."
-  },
-  "uddalaka": {
-   "name": "Uddalaka",
-   "art": "elder",
-   "role": "The sage who teaches his son with salt",
-   "description": "Uddalaka Aruni, a sage of the Chandogya Upanishad, perhaps the eighth century BC, teaching his son what all his learning had missed.",
-   "look": "Lavender robe, white head cloth, long white beard.",
-   "personality": "Patient, loving, practical; teaches by experiments, not lectures.",
-   "acting": "Hands over simple objects, asks questions, waits, smiles.",
-   "aliases": [
-    "the father",
-    "the sage"
-   ],
-   "default_emotion": "serene",
-   "voice": "bm_daniel",
-   "speed": 0.9,
-   "archetype": "master",
-   "teaching": "That you are That: the reality you seek is your own nature."
-  },
-  "shvetaketu": {
-   "name": "Shvetaketu",
-   "art": "seeker",
-   "role": "The proud son back from his studies",
-   "description": "Uddalaka's son, who returns home at twenty-four after twelve years of study, full of the Vedas and full of himself.",
-   "look": "Teal tunic, short dark hair.",
-   "personality": "Clever, conceited, then humbled and wondering.",
-   "acting": "Stands tall reciting, then tastes the water and stares.",
-   "aliases": [
-    "the son",
-    "the student"
-   ],
-   "default_emotion": "pride",
-   "voice": "am_liam",
-   "speed": 1.0,
-   "archetype": "seeker",
-   "teaching": "That knowing all the scriptures is not the same as knowing yourself."
+   "teaching": "Don't argue. Look"
   },
   "lioness": {
    "name": "Lioness",
    "art": "lioness",
-   "role": "The cub's mother",
-   "description": "A starving lioness, heavy with young, who leaps at a flock of sheep and dies in the fall.",
-   "look": "Golden coat, lean flanks.",
-   "personality": "Desperate, fierce.",
-   "acting": "Crouches at the forest's edge, leaps, falls among the rocks and lies still.",
+   "role": "The mother",
+   "description": "Starving, and about to give birth.",
+   "look": "Lean and golden.",
+   "personality": "Desperate.",
+   "acting": "One leap too many.",
    "aliases": [
-    "the lioness",
+    "a lioness",
+    "the lioness"
+   ],
+   "default_emotion": "weary",
+   "voice": "af_bella",
+   "speed": 0.9,
+   "archetype": "other",
+   "teaching": "She gave him everything but the news"
+  },
+  "shepherd": {
+   "name": "Shepherd",
+   "art": "shepherd",
+   "role": "The man who finds the cub",
+   "description": "He means well, and that is the whole trouble.",
+   "look": "A striped headcloth, a crook.",
+   "personality": "Kind, practical.",
+   "acting": "Kneels, sighs, counts his sheep.",
+   "aliases": [
+    "the shepherd"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_george",
+   "speed": 0.92,
+   "archetype": "everyman",
+   "teaching": "Love can hand you the wrong name"
+  },
+  "ramakrishna": {
+   "name": "Ramakrishna",
+   "art": "ramakrishna",
+   "role": "The priest who told the story",
+   "description": "A temple priest near Calcutta, 1836 to 1886, who taught in village stories.",
+   "look": "A short dark beard, a white cloth with a red border.",
+   "personality": "Childlike, burning.",
+   "acting": "Laughs, leans in, opens both hands.",
+   "aliases": [
+    "the priest"
+   ],
+   "default_emotion": "joy",
+   "voice": "bm_fable",
+   "speed": 0.9,
+   "archetype": "master",
+   "teaching": "The Ganges is full of tigers who bleat"
+  },
+  "vivekananda": {
+   "name": "Vivekananda",
+   "art": "vivekananda",
+   "role": "The student who took it to America",
+   "description": "He arrived in Chicago in 1893 with almost no money and a borrowed coat.",
+   "look": "An orange turban, an ochre robe.",
+   "personality": "Proud, electric.",
+   "acting": "Stands very straight.",
+   "aliases": [
+    "his student"
+   ],
+   "default_emotion": "determined",
+   "voice": "bm_daniel",
+   "speed": 0.95,
+   "archetype": "seeker",
+   "teaching": "Shake it off"
+  },
+  "keeper": {
+   "name": "Keeper",
+   "art": "grandpa",
+   "role": "The elephant's keeper",
+   "description": "He has looked after elephants all his life.",
+   "look": "A yellow turban, a grey moustache.",
+   "personality": "Unhurried.",
+   "acting": "Pats the animal, shrugs.",
+   "aliases": [
+    "the keeper"
+   ],
+   "default_emotion": "amused",
+   "voice": "bm_lewis",
+   "speed": 0.92,
+   "archetype": "other",
+   "teaching": "It isn't the rope"
+  },
+  "viewer": {
+   "name": "Viewer",
+   "art": "teen",
+   "role": "You, on an ordinary day",
+   "description": "A young person in our own time.",
+   "look": "Spiky hair, a red top.",
+   "personality": "Quick, polite, a little lost.",
+   "acting": "Looks round to see what the others are doing.",
+   "aliases": [
+    "the viewer",
+    "the visitor"
+   ],
+   "default_emotion": "curious",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "archetype": "seeker",
+   "teaching": "Whose voice is that?"
+  },
+  "teacher": {
+   "name": "Teacher",
+   "art": "minister",
+   "role": "Everybody who ever told you",
+   "description": "A stand-in for the grown-ups who were sure.",
+   "look": "A white cap, a long white coat.",
+   "personality": "Certain.",
+   "acting": "Points.",
+   "aliases": [
+    "the teacher"
+   ],
+   "default_emotion": "contempt",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "skeptic",
+   "teaching": "Certainty is easy when it's about you"
+  },
+  "mother": {
+   "name": "Mother",
+   "art": "woman",
+   "role": "A mother with a new baby",
+   "description": "She passes on what was passed to her.",
+   "look": "A golden headscarf, a pink dress.",
+   "personality": "Tender.",
+   "acting": "Rocks, whispers.",
+   "aliases": [
+    "his mother",
     "the mother"
    ],
-   "default_emotion": "fear",
-   "voice": "af_sarah",
+   "default_emotion": "love",
+   "voice": "af_heart",
    "speed": 0.95,
-   "archetype": "other",
-   "teaching": "That we are born of something wild that we never get to see."
+   "archetype": "everyman",
+   "teaching": "It was all done with love"
+  },
+  "uddalaka": {
+   "name": "Uddalaka",
+   "art": "elder_ochre",
+   "role": "A father who teaches with a lump of salt",
+   "description": "A sage of the Upanishads, about twenty-seven hundred years ago.",
+   "look": "A long white beard, an ochre robe.",
+   "personality": "Sly, gentle, exact.",
+   "acting": "Waits for the answer.",
+   "aliases": [
+    "the father",
+    "his father"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_lewis",
+   "speed": 0.82,
+   "archetype": "master",
+   "teaching": "You are that"
+  },
+  "son": {
+   "name": "Shvetaketu",
+   "art": "seeker",
+   "role": "The boy who knew everything",
+   "description": "He has just finished twelve years of study.",
+   "look": "A teal tunic, black hair.",
+   "personality": "Puffed up, honest underneath.",
+   "acting": "Chest out, then hands open.",
+   "aliases": [
+    "the boy",
+    "the son"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_eric",
+   "speed": 1.02,
+   "archetype": "seeker",
+   "teaching": "Ask for the thing they never taught"
+  },
+  "leader": {
+   "name": "Leader",
+   "art": "householder",
+   "role": "The man who counts",
+   "description": "He has brought ten friends across a river, and can only find nine.",
+   "look": "A white turban banded in gold, a wine red robe.",
+   "personality": "Loud, responsible.",
+   "acting": "Counts on his fingers, beats his chest.",
+   "aliases": [
+    "the first of them",
+    "the leader"
+   ],
+   "default_emotion": "shocked",
+   "voice": "am_michael",
+   "speed": 1.05,
+   "archetype": "everyman",
+   "teaching": "Count the one who's counting"
+  },
+  "traveller": {
+   "name": "Traveller",
+   "art": "beggar",
+   "role": "The man who counts again",
+   "description": "He happened to be walking past.",
+   "look": "A brown beard, a staff.",
+   "personality": "Plain, kind.",
+   "acting": "Looks once.",
+   "aliases": [
+    "the traveller",
+    "a traveller"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_george",
+   "speed": 0.92,
+   "archetype": "master",
+   "teaching": "Somebody has to point at you"
+  },
+  "neighbour": {
+   "name": "Neighbour",
+   "art": "townsman",
+   "role": "The man next door",
+   "description": "He was only cutting the grass.",
+   "look": "A black hat, a brown beard.",
+   "personality": "Easily alarmed.",
+   "acting": "Jumps.",
+   "aliases": [
+    "the neighbour"
+   ],
+   "default_emotion": "shocked",
+   "voice": "am_fenrir",
+   "speed": 0.96,
+   "archetype": "everyman",
+   "teaching": "A loud sheep is still a sheep"
   }
  },
  "chapters": [
   {
-   "title": "Born in the Wrong Flock",
-   "ref": "",
+   "title": "The Bleat",
+   "ref": "At the edge of a forest",
    "scenes": [
     {
      "place": "hills",
@@ -128,826 +284,886 @@
      "fx": [],
      "cast": [
       {
-       "who": "shepherd",
-       "x": 380.0
+       "who": "young",
+       "x": 640.0
+      }
+     ],
+     "props": [
+      {
+       "art": "sheep",
+       "x": 420.0,
+       "id": "s1",
+       "y": 850.0,
+       "s": 1.1
       },
+      {
+       "art": "lamb",
+       "x": 1160.0,
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "wolf",
+       "x": 1900.0,
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "A full-grown lion stands in a field, and a wolf walks out of the trees.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "look:wolf@wolf"
+       },
+       "enter": [
+        "wolf:walk@wolf"
+       ],
+       "move": {
+        "wolf": "walk:1560@walks"
+       }
+      },
+      {
+       "say": "He has claws. He has teeth. He has four hundred pounds of muscle.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "raise@claws"
+       },
+       "graphic": "list:@lion=claws~claws/@old_lion=teeth~teeth/impact=400 pounds~pounds"
+      },
+      {
+       "say": "And he runs, and he hides behind a lamb.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "run:960@hides+cower@lamb"
+       },
+       "move": {
+        "wolf": "walk:1420@hides"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "Baa! Baa!",
+       "by": "young",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "scream@baa"
+       },
+       "delivery": "shout",
+       "move": {
+        "lamb": "hop@baa"
+       }
+      }
+     ]
+    },
+    {
+     "place": "downtown",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 640.0
+      },
+      {
+       "who": "crowd",
+       "x": 1340.0,
+       "art": "crowd_modern",
+       "n": 10
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "You're laughing. But a long time ago, somebody told you what you are, too.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "crowd"
+       ],
+       "emotion": {
+        "viewer": "amused",
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "laugh@laughing",
+        "crowd": "walk"
+       }
+      },
+      {
+       "say": "Have you ever checked?",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "crowd"
+       ],
+       "emotion": {
+        "viewer": "curious",
+        "crowd": "neutral"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "walk:780@checked",
+        "crowd": "listen"
+       },
+       "pause": 1.2,
+       "graphic": "think:viewer/@lion~checked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Born in the Wrong Flock",
+   "ref": "A long time ago",
+   "scenes": [
+    {
+     "place": "mountain",
+     "sky": "night",
+     "fx": [],
+     "cast": [
       {
        "who": "lioness",
-       "x": 2090.0,
-       "flip": true
-      },
-      {
-       "who": "lion",
-       "x": 1250.0,
-       "s": 0.45
+       "x": 420.0
       }
      ],
      "props": [
       {
        "art": "flock",
-       "x": 1150.0,
-       "s": 1.2
-      },
-      {
-       "art": "sheep",
-       "x": 900.0
-      },
-      {
-       "art": "sheep",
-       "x": 1450.0,
-       "s": 0.9
+       "x": 1340.0,
+       "id": "prey",
+       "y": 850.0,
+       "s": 1.5
       },
       {
        "art": "rock",
-       "x": 1300.0,
-       "s": 0.8
-      },
-      {
-       "art": "tree",
-       "x": 150.0
+       "x": 960.0,
+       "y": 850.0,
+       "s": 1.5
       }
      ],
      "lines": [
       {
-       "say": "There is a story that has been told in India for a very long time.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "look"
-       }
-      },
-      {
-       "say": "The great Bengali mystic Ramakrishna told it in the nineteenth century, with a tiger and a herd of goats.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "raise"
-       }
-      },
-      {
-       "say": "Osho told it again and again, with a lion and a flock of sheep, and that is the version we will follow.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "nod"
-       }
-      },
-      {
-       "say": "Once, at the edge of a forest, a shepherd was grazing his flock in the evening light.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "walk:700"
-       }
-      },
-      {
-       "say": "Suddenly a lioness leapt out of the trees onto the flock.",
+       "say": "One night, a lioness comes down to a flock of sheep. She's starving, and she's about to give birth.",
        "by": "narrator",
        "actors": [
         "lioness"
        ],
        "emotion": {
-        "lioness": "fear"
-       },
-       "intensity": 3,
-       "move": {
-        "lioness": "run:1600"
-       }
-      },
-      {
-       "say": "She was heavy with young, and starving, and her leap was too long.",
-       "by": "narrator",
-       "actors": [
-        "lioness",
-        "shepherd"
-       ],
-       "emotion": {
-        "lioness": "despair",
-        "shepherd": "fear"
-       },
-       "intensity": 3,
-       "action": {
-        "lioness": "jump",
-        "shepherd": "cower"
-       },
-       "move": {
-        "sheep": "run:2090"
-       }
-      },
-      {
-       "say": "She fell among the rocks, and in falling she gave birth, and then she died.",
-       "by": "narrator",
-       "actors": [
-        "lioness"
-       ],
-       "emotion": {
-        "lioness": "despair"
-       },
-       "intensity": 3,
-       "action": {
-        "lioness": "fall"
-       }
-      },
-      {
-       "say": "The shepherd stood a long while in the dusk, his heart pounding.",
-       "by": "narrator",
-       "actors": [
-        "lioness",
-        "shepherd"
-       ],
-       "emotion": {
-        "lioness": "despair",
-        "shepherd": "sad"
+        "lioness": "weary"
        },
        "intensity": 2,
-       "exit": [
-        "lioness:vanish"
-       ]
-      },
-      {
-       "say": "When the sheep had scattered and calmed, the shepherd found a tiny lion cub lying among them.",
-       "by": "narrator",
-       "actors": [
-        "lion",
-        "shepherd"
-       ],
-       "emotion": {
-        "lion": "fear",
-        "shepherd": "love"
-       },
-       "intensity": 3,
        "action": {
-        "shepherd": "walk:1150"
+        "lioness": "walk:620@down"
        },
        "enter": [
-        "lion:appear"
-       ]
-      },
-      {
-       "say": "He lifted it in his arms, and it mewed and pawed at his beard.",
-       "by": "narrator",
-       "actors": [
-        "shepherd",
-        "lion"
+        "lioness:walk"
        ],
-       "emotion": {
-        "shepherd": "love",
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "carry"
-       },
        "move": {
-        "lion": "lift:1220"
+        "prey": "hop@sheep"
        }
       },
       {
-       "say": "He could not bring himself to kill it, so he left it with the flock.",
+       "say": "She leaps. It's one leap too far.",
        "by": "narrator",
        "actors": [
-        "shepherd",
-        "lion"
+        "lioness"
        ],
        "emotion": {
-        "shepherd": "calm",
-        "lion": "calm"
+        "lioness": "determined"
        },
        "intensity": 2,
        "action": {
-        "shepherd": "nod"
+        "lioness": "jump@leaps+walk:800@far"
        },
        "move": {
-        "lion": "walk:1300"
+        "prey": "walk:1500@leaps"
        }
       },
       {
-       "say": "And the cub opened its eyes, and the first faces it ever saw were the faces of sheep.",
+       "say": "She falls among the rocks. The cub is born there, and she dies.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "lioness"
        ],
        "emotion": {
-        "lion": "curious"
+        "lioness": "grief"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "lion": "look"
+        "lioness": "fall@falls"
        },
-       "pause": 2.0
+       "pause": 1.0
       }
      ]
     },
     {
      "place": "field",
-     "sky": "day",
-     "fx": [
-      "petals"
-     ],
+     "sky": "dawn",
+     "fx": [],
      "cast": [
       {
-       "who": "lion",
-       "x": 900.0,
-       "s": 0.6
+       "who": "young",
+       "x": 1060.0,
+       "art": "lioness",
+       "y": 850.0,
+       "s": 0.62,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
       },
       {
        "who": "shepherd",
-       "x": -170.0
+       "x": -200.0
       }
      ],
      "props": [
       {
-       "art": "flock",
-       "x": 1250.0,
-       "s": 1.2
+       "art": "sheep",
+       "x": 1380.0,
+       "id": "s1",
+       "y": 850.0,
+       "s": 1.1
       },
       {
        "art": "sheep",
-       "x": 600.0
-      },
-      {
-       "art": "sheep",
-       "x": 1500.0,
-       "s": 0.9
-      },
-      {
-       "art": "tree",
-       "x": 1800.0,
-       "s": 0.7
+       "x": 760.0,
+       "id": "s2",
+       "y": 850.0,
+       "s": 1.0
       }
      ],
      "lines": [
       {
-       "say": "The cub drank milk from the ewes and grew up among the lambs.",
+       "say": "In the morning, the shepherd finds something small and golden, asleep among his sheep.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "shepherd",
+        "young"
        ],
        "emotion": {
-        "lion": "happy"
+        "shepherd": "surprise",
+        "young": "calm"
        },
        "intensity": 2,
        "action": {
-        "lion": "eat"
-       }
+        "shepherd": "walk:620@shepherd+point:young@golden",
+        "young": "sleep"
+       },
+       "enter": [
+        "shepherd:walk"
+       ]
       },
       {
-       "say": "He learned what they learned: to keep together, to stay close, to follow the one in front.",
+       "say": "He knows what it is. He knows exactly what it's going to grow into.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "shepherd",
+        "young"
        ],
        "emotion": {
-        "lion": "happy"
+        "shepherd": "worried",
+        "young": "curious"
        },
        "intensity": 2,
        "action": {
-        "lion": "look"
-       }
+        "shepherd": "cower@knows",
+        "young": "stand@grow+look:shepherd"
+       },
+       "pause": 0.5,
+       "graphic": "think:shepherd/@lion~grow"
       },
       {
-       "say": "He learned to nibble grass, though it never quite filled him.",
+       "say": "And it walks straight up to him, and it licks his hand.",
        "by": "narrator",
        "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "happy"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "eat"
-       }
-      },
-      {
-       "say": "He learned to bleat, though his bleat always came out a little strange and deep.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "scream"
-       }
-      },
-      {
-       "say": "And he learned what every sheep knows in its bones: the world is dangerous, and you are weak.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "worried"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "When the wind rustled in the forest, he ran with the others.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "fear"
-       },
-       "intensity": 3,
-       "action": {
-        "lion": "run"
-       },
-       "move": {
-        "lion": "run:1150",
-        "sheep": "run:1000"
-       }
-      },
-      {
-       "say": "When a wolf howled, he trembled and pressed himself into the middle of the flock.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "fear"
-       },
-       "intensity": 3,
-       "action": {
-        "lion": "cower"
-       }
-      },
-      {
-       "say": "The shepherd sometimes laughed at the big golden sheep, but he did not think much about it.",
-       "by": "narrator",
-       "actors": [
+        "young",
         "shepherd"
        ],
        "emotion": {
-        "shepherd": "amused"
+        "young": "love",
+        "shepherd": "love"
        },
        "intensity": 2,
        "action": {
-        "shepherd": "laugh"
-       },
-       "move": {
-        "shepherd": "walk:500"
+        "young": "walk:800@licks+reach:shepherd@hand",
+        "shepherd": "kneel:young@licks"
        }
       },
       {
-       "say": "It never occurred to the cub that he was anything other than a sheep.",
+       "say": "So he does what anybody would do. He leaves it with the flock.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "shepherd",
+        "young"
        ],
        "emotion": {
-        "lion": "calm"
+        "shepherd": "love",
+        "young": "happy"
        },
        "intensity": 2,
        "action": {
-        "lion": "eat"
+        "shepherd": "bless:young@anybody"
        },
-       "pause": 1.0
+       "exit": [
+        "shepherd:walk@leaves"
+       ],
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "young",
+       "x": 640.0,
+       "art": "lioness",
+       "y": 850.0,
+       "s": 0.8
+      }
+     ],
+     "props": [
+      {
+       "art": "sheep",
+       "x": 980.0,
+       "id": "s1",
+       "y": 850.0,
+       "s": 1.2
       },
       {
-       "say": "He became what he was told he was.",
+       "art": "sheep",
+       "x": 1320.0,
+       "id": "s2",
+       "y": 850.0,
+       "s": 1.1
+      },
+      {
+       "art": "lamb",
+       "x": 380.0,
+       "y": 850.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "The cub learns what the lambs learn. Stay close. Follow the one in front. Eat what's under your nose.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "calm"
+        "young": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "run:820@learns+eat@eat"
+       },
+       "move": {
+        "s1": "hop",
+        "lamb": "walk:480"
+       }
+      },
+      {
+       "say": "He learns to bleat. It comes out a little deep, but nobody says anything.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "happy"
        },
        "intensity": 2,
-       "pause": 2.0,
-       "teaching": true
+       "action": {
+        "young": "scream@bleat"
+       },
+       "move": {
+        "s1": "hop@deep",
+        "s2": "hop@deep"
+       },
+       "graphic": "sing:young~bleat"
+      },
+      {
+       "say": "And he learns the thing that every sheep knows. The world is dangerous, and you are small.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "cower@dangerous"
+       },
+       "move": {
+        "s1": "walk:1100@sheep"
+       },
+       "pause": 1.0,
+       "graphic": "stamp:YOU ARE SMALL~small"
       }
      ]
     }
    ]
   },
   {
-   "title": "The Tiger and the Goats",
-   "ref": "",
+   "title": "Where the Story Comes From",
+   "ref": "A river bank near Calcutta",
    "scenes": [
     {
-     "place": "river",
+     "place": "indriver",
      "sky": "dusk",
      "fx": [],
      "cast": [
       {
-       "who": "shepherd",
+       "who": "ramakrishna",
+       "x": 640.0
+      },
+      {
+       "who": "crowd",
+       "x": 1340.0,
+       "art": "crowd_india",
+       "n": 10
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "The story was told beside the Ganges, in the 1880s, by a temple priest who could hardly write his own name.",
+       "by": "narrator",
+       "actors": [
+        "ramakrishna",
+        "crowd"
+       ],
+       "emotion": {
+        "ramakrishna": "joy",
+        "crowd": "curious"
+       },
+       "intensity": 3,
+       "action": {
+        "ramakrishna": "raise@priest",
+        "crowd": "sit@ganges"
+       },
+       "graphic": "year:1880s"
+      },
+      {
+       "say": "Ramakrishna told it with a tigress, and a herd of goats, and he did all of the voices.",
+       "by": "narrator",
+       "actors": [
+        "ramakrishna",
+        "crowd"
+       ],
+       "emotion": {
+        "ramakrishna": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "ramakrishna": "point@tigress",
+        "crowd": "laugh@goats"
+       },
+       "graphic": "carve:RAMAKRISHNA/1836 - 1886~ramakrishna"
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "old",
+       "x": 640.0
+      },
+      {
+       "who": "young",
+       "x": 1040.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In his version, the old one pushes a piece of raw meat into the young one's mouth. He spits it out.",
+       "by": "narrator",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "determined",
+        "young": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "old": "reach:young@meat",
+        "young": "shake@spits"
+       }
+      },
+      {
+       "say": "Then he licks his lips. And after that, nobody could ever sell him grass again.",
+       "by": "narrator",
+       "actors": [
+        "young",
+        "old"
+       ],
+       "emotion": {
+        "young": "surprise",
+        "old": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "eat@lips",
+        "old": "laugh@grass"
+       },
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "place": "lecturehall",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "vivekananda",
+       "x": 700.0
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "art": "crowd_west",
+       "n": 14
+      }
+     ],
+     "props": [
+      {
+       "art": "podium",
+       "x": 960.0,
+       "y": 872.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "His student carried it to Chicago in 1893, to the parliament of the world's religions.",
+       "by": "narrator",
+       "actors": [
+        "vivekananda",
+        "crowd"
+       ],
+       "emotion": {
+        "vivekananda": "determined",
+        "crowd": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "vivekananda": "bow@chicago",
+        "crowd": "sit@chicago"
+       },
+       "enter": [
+        "vivekananda:walk"
+       ],
+       "graphic": "route:CALCUTTA>CHICAGO~chicago"
+      },
+      {
+       "say": "The hall was full of people who had been told all their lives that they were sinners. He stepped up to the podium.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "vivekananda"
+       ],
+       "emotion": {
+        "crowd": "pride",
+        "vivekananda": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "shake@sinners",
+        "vivekananda": "walk:780@podium"
+       }
+      },
+      {
+       "say": "Come up, O lions, and shake off the delusion that you are sheep!",
+       "by": "vivekananda",
+       "to": "crowd",
+       "actors": [
+        "vivekananda",
+        "crowd"
+       ],
+       "emotion": {
+        "vivekananda": "rage",
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "vivekananda": "raise@lions",
+        "crowd": "stand@shake"
+       },
+       "pause": 1.2,
+       "offscreen": [
+        "sheep"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "ashram",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 700.0,
+       "art": "sannyasin"
+      },
+      {
+       "who": "crowd",
+       "x": 1360.0,
+       "art": "crowd_orange",
+       "n": 14
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Eighty years later, Osho told it again and again, with a lion and some sheep. He let them laugh, and then he waited.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "crowd"
+       ],
+       "emotion": {
+        "viewer": "joy",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "viewer": "sit@osho",
+        "crowd": "laugh@laugh"
+       },
+       "graphic": "think:viewer/sheep~sheep"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Biggest Sheep in the Field",
+   "ref": "Years later",
+   "scenes": [
+    {
+     "place": "farm",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "young",
        "x": 960.0
       }
      ],
      "props": [
       {
-       "art": "tree",
-       "x": 400.0
+       "art": "sheep",
+       "x": 600.0,
+       "id": "s1",
+       "y": 850.0,
+       "s": 1.0
       },
       {
-       "art": "lotus",
-       "x": 1400.0,
-       "s": 0.8
+       "art": "sheep",
+       "x": 1300.0,
+       "id": "s2",
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "lamb",
+       "x": 420.0,
+       "y": 850.0,
+       "s": 0.9
       }
      ],
      "lines": [
       {
-       "say": "The parable has a history of its own.",
+       "say": "The years go by, and he becomes the biggest sheep that anybody has ever seen.",
        "by": "narrator",
        "actors": [
-        "shepherd"
+        "young"
        ],
        "emotion": {
-        "shepherd": "serene"
+        "young": "calm"
        },
        "intensity": 2,
        "action": {
-        "shepherd": "nod"
-       }
+        "young": "eat@biggest"
+       },
+       "move": {
+        "lamb": "walk:520"
+       },
+       "graphic": "stamp:BIGGEST SHEEP~biggest"
       },
       {
-       "say": "Ramakrishna Paramahamsa lived from 1836 to 1886, a priest of the goddess Kali at a temple on the Ganges near Calcutta.",
+       "say": "He eats grass all day, and he's hungry all day. He doesn't mention it. Nobody else is complaining.",
        "by": "narrator",
        "actors": [
-        "shepherd"
+        "young"
        ],
        "emotion": {
-        "shepherd": "serene"
+        "young": "weary"
        },
        "intensity": 2,
        "action": {
-        "shepherd": "point"
-       }
-      },
-      {
-       "say": "He had almost no schooling, yet scholars, reformers and sceptics came to hear him talk in simple village stories.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "serene"
+        "young": "eat@grass+cower@mention"
        },
-       "intensity": 2,
-       "action": {
-        "shepherd": "raise"
-       }
-      },
-      {
-       "say": "In his version, a tigress dies while attacking a herd of goats, and her cub grows up eating grass and bleating with the goats.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "serene"
+       "move": {
+        "s1": "hop@nobody"
        },
-       "intensity": 2,
-       "action": {
-        "shepherd": "look"
-       }
-      },
-      {
-       "say": "A wild tiger finds him, drags him to a pond to see his face, and then forces a piece of meat into his mouth.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "reach"
-       }
-      },
-      {
-       "say": "The young tiger hates the taste at first, then wants more, and at last roars.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "laugh"
-       }
-      },
-      {
-       "say": "Ramakrishna's most famous disciple, Swami Vivekananda, carried this spirit to the West.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "point"
-       }
-      },
-      {
-       "say": "At the Parliament of the World's Religions in Chicago in 1893, he told his audience that it was a mistake to call human beings sinners.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "shepherd": "raise"
-       }
-      },
-      {
-       "say": "He called them heirs of immortal bliss, and he loved to tell his listeners that they were lions, not sheep.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "joy"
-       },
-       "intensity": 3,
-       "action": {
-        "shepherd": "raise"
-       },
-       "offscreen": [
-        "sheep"
-       ]
-      },
-      {
-       "say": "You are not sheep. You are lions.",
-       "by": "narrator",
-       "actors": [
-        "shepherd"
-       ],
-       "emotion": {
-        "shepherd": "joy"
-       },
-       "intensity": 2,
-       "pause": 2.0,
-       "teaching": true,
-       "offscreen": [
-        "sheep"
-       ]
+       "pause": 0.6
       }
      ]
-    }
-   ]
-  },
-  {
-   "title": "A Lion Among Sheep",
-   "ref": "",
-   "scenes": [
+    },
     {
-     "place": "field",
+     "place": "garden",
      "sky": "day",
      "fx": [],
      "cast": [
       {
-       "who": "lion",
-       "x": 900.0
+       "who": "young",
+       "x": 600.0
       }
      ],
      "props": [
       {
-       "art": "flock",
-       "x": 1350.0,
-       "s": 1.3
+       "art": "puddle",
+       "x": 960.0,
+       "y": 862.0,
+       "s": 2.4
       },
       {
-       "art": "sheep",
-       "x": 500.0
-      },
-      {
-       "art": "sheep",
-       "x": 650.0,
+       "art": "lamb",
+       "x": 1340.0,
+       "y": 850.0,
        "s": 0.9
-      },
-      {
-       "art": "sheep",
-       "x": 1650.0,
-       "s": 0.8
       }
      ],
      "lines": [
       {
-       "say": "Years passed, and the cub grew into a full-grown lion.",
+       "say": "Sometimes there's a strange shape in a puddle, with far too much hair.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "calm"
+        "young": "curious"
        },
        "intensity": 2,
        "action": {
-        "lion": "eat"
-       }
+        "young": "walk:780@puddle+look:puddle@shape"
+       },
+       "graphic": "think:young/@lion~shape"
       },
       {
-       "say": "He was enormous now, his shoulders heavy with muscle, his mane thick and golden.",
+       "say": "He looks away quickly. He's ashamed of it.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "calm"
+        "young": "shame"
        },
        "intensity": 2,
        "action": {
-        "lion": "stand"
-       }
-      },
-      {
-       "say": "When he walked, the ground shook a little, and the lambs had to scramble out of his way.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "Yet every morning he lowered his great head with the others, and tore at the grass with teeth that were made for something else.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "happy"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "eat"
-       }
-      },
-      {
-       "say": "His paws could have broken a wolf's back with one blow.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "happy"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "But inside, he was still a sheep.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "eat"
-       }
-      },
-      {
-       "say": "He grazed, he bleated, he stayed in the middle of the flock.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "scream"
+        "young": "walk:520@looks+cower@ashamed"
        },
        "move": {
-        "lion": "walk:1100"
+        "lamb": "walk:1200"
+       },
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "young",
+       "x": 420.0
+      }
+     ],
+     "props": [
+      {
+       "art": "moon",
+       "x": 1400.0,
+       "y": 240.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "And at night he has dreams that he can't explain to the others. He's running, and nothing is chasing him.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "run:1100@running"
        }
       },
       {
-       "say": "He felt uneasy sometimes, though he could not have said why.",
+       "say": "There's wind, and there's a moon, and he isn't afraid of anything. Then he wakes up, and it's time for the grass.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "worried"
+        "young": "awe"
        },
        "intensity": 2,
        "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "The grass never satisfied him, and his dreams were full of things he could not name: chasing, leaping, the taste of the wind.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "hope"
+        "young": "raise@moon+sleep@grass"
        },
-       "intensity": 2,
-       "action": {
-        "lion": "raise"
-       }
-      },
-      {
-       "say": "When he caught sight of himself in a puddle, he looked away quickly, embarrassed by his strange shape.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "shame"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "cower"
-       }
-      },
-      {
-       "say": "The other sheep were used to him; he was just the big clumsy one.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "sad"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "eat"
-       },
-       "pause": 1.0
-      },
-      {
-       "say": "When the rams butted him, he backed away; when the ewes scolded him, he hung his head.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "shame"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "cower"
-       }
-      },
-      {
-       "say": "And this is where the story stops being only about a lion.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "shame"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
+       "pause": 0.8
       }
      ]
     },
@@ -957,416 +1173,532 @@
      "fx": [],
      "cast": [
       {
-       "who": "lion",
-       "x": 900.0
+       "who": "young",
+       "x": 860.0
       }
      ],
      "props": [
       {
-       "art": "flock",
-       "x": 1000.0,
-       "s": 1.1
+       "art": "lamb",
+       "x": 1160.0,
+       "y": 850.0,
+       "s": 0.9
       },
       {
        "art": "sheep",
-       "x": 1250.0,
-       "id": "lamb",
-       "s": 0.6
+       "x": 560.0,
+       "id": "s1",
+       "y": 850.0,
+       "s": 1.1
       },
       {
        "art": "wolf",
-       "x": 2090.0,
-       "flip": true
+       "x": 1900.0,
+       "y": 850.0,
+       "s": 1.5
       }
      ],
      "lines": [
       {
-       "say": "One night, a wolf came prowling at the edge of the pasture.",
+       "say": "One night, the wolf comes back.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "worried"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       },
-       "move": {
-        "wolf": "walk:1600"
-       }
-      },
-      {
-       "say": "The flock huddled together, and the lion, twice the size of the wolf, hid behind the smallest lamb.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "fear"
+        "young": "fear"
        },
        "intensity": 3,
        "action": {
-        "lion": "cower"
+        "young": "cower@wolf"
        },
+       "enter": [
+        "wolf:run@wolf"
+       ],
        "move": {
-        "lion": "walk:820"
+        "wolf": "run:1420@wolf"
        }
       },
       {
-       "say": "The wolf could have been driven off with a single swipe of his paw.",
+       "say": "One blow of that paw would have ended it. But he only knows what he's been told. Sheep are for wolves.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "fear"
+        "young": "fear"
        },
        "intensity": 3,
        "action": {
-        "lion": "look"
-       }
+        "young": "raise@paw+run:640@told"
+       },
+       "pause": 0.4,
+       "graphic": "stamp:ONE BLOW~blow"
       },
       {
-       "say": "But he did not know he had such a paw; he only knew that wolves eat sheep.",
+       "say": "The wolf goes home with a lamb, and the lion shakes until the morning.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "worried"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "shake"
-       },
-       "offscreen": [
-        "lion"
-       ]
-      },
-      {
-       "say": "The wolf darted in and carried off a lamb.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "shame"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "cower"
-       },
-       "move": {
-        "wolf": "run:1300",
-        "lamb": "run:2090"
-       },
-       "pause": 1.0
-      },
-      {
-       "say": "And the lion trembled until morning.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "fear"
+        "young": "grief"
        },
        "intensity": 3,
+       "action": {
+        "young": "weep@shakes"
+       },
        "exit": [
-        "wolf:run"
-       ]
+        "lamb:run@lamb",
+        "wolf:run@lamb"
+       ],
+       "pause": 0.6
       },
       {
-       "say": "His fear was not about the wolf; it was about who he believed himself to be.",
+       "say": "It wasn't the wolf that made him afraid. It was who he thought he was.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young"
        ],
        "emotion": {
-        "lion": "sad"
+        "young": "shame"
        },
        "intensity": 2,
        "action": {
-        "lion": "look"
-       }
+        "young": "sit@afraid"
+       },
+       "pause": 1.5,
+       "graphic": "think:young/sheep~was"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "The Thin Rope",
+   "ref": "Outside a house in India",
+   "scenes": [
     {
-     "place": "zen",
-     "sky": "dusk",
+     "place": "indvillage",
+     "sky": "day",
      "fx": [],
      "cast": [
       {
-       "who": "lion",
-       "x": 960.0,
-       "acts": [
-        {
-         "do": "sit",
-         "at": 0
-        }
-       ]
+       "who": "viewer",
+       "x": 420.0
+      },
+      {
+       "who": "keeper",
+       "x": 760.0
       }
      ],
      "props": [
       {
+       "art": "elephant",
+       "x": 1220.0,
+       "y": 850.0,
+       "s": 1.5
+      },
+      {
        "art": "rope",
-       "x": 1350.0,
+       "x": 1010.0,
        "y": 850.0,
        "s": 0.9
       }
      ],
      "lines": [
       {
-       "say": "Osho said that this is the story of almost every human being.",
+       "say": "Outside a house in India stands an elephant, tied to a little peg, with a thin old rope.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "viewer",
+        "keeper"
        ],
        "emotion": {
-        "lion": "calm"
+        "viewer": "surprise",
+        "keeper": "calm"
        },
        "intensity": 2,
        "action": {
-        "lion": "nod"
-       }
-      },
-      {
-       "say": "A child is born, and the first faces it sees belong to a particular family, a particular religion, a particular country.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "It hears a language, and soon it thinks in that language; it hears a name, and soon it answers to it.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "listen"
-       }
-      },
-      {
-       "say": "From those faces, it learns who it is supposed to be.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "nod"
-       }
-      },
-      {
-       "say": "You are a boy or a girl, a Hindu or a Christian, clever or slow, important or ordinary, rich or poor.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "raise"
-       }
-      },
-      {
-       "say": "You must be careful, you must fit in, you must not stand out too much.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "worried"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "shake"
-       }
-      },
-      {
-       "say": "Much of this teaching is given with love, just as the shepherd let the cub live.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "reach"
-       },
-       "offscreen": [
-        "shepherd"
-       ]
-      },
-      {
-       "say": "But love and limitation arrive together.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "nod"
-       }
-      },
-      {
-       "say": "By the time we are grown, we have become very good sheep.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "sad"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       },
-       "pause": 1.0,
-       "offscreen": [
-        "sheep"
-       ]
-      },
-      {
-       "say": "We bleat the right opinions, we graze in the right fields, we run when the flock runs.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "sad"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "scream"
-       },
-       "offscreen": [
-        "sheep"
-       ]
-      },
-      {
-       "say": "We learn our bleating so young that we take it for our own voice.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "sad"
-       },
-       "intensity": 2,
-       "pause": 2.0,
-       "teaching": true
-      },
-      {
-       "say": "There is a similar picture from the old elephant camps of India.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       },
-       "offscreen": [
-        "elephant"
-       ]
-      },
-      {
-       "say": "A baby elephant is tied to a stake with a rope, and it pulls and pulls but cannot break free.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "reach"
+        "viewer": "walk:520@elephant+point:elephant@elephant",
+        "keeper": "bow:viewer"
        },
        "enter": [
-        "rope"
-       ],
-       "offscreen": [
-        "elephant"
+        "viewer:walk"
        ]
       },
       {
-       "say": "After a while, it stops trying.",
-       "by": "narrator",
+       "say": "But it could snap that any time it wanted!",
+       "by": "viewer",
+       "to": "keeper",
        "actors": [
-        "lion"
+        "viewer",
+        "keeper"
        ],
        "emotion": {
-        "lion": "sad"
+        "viewer": "worried",
+        "keeper": "amused"
        },
        "intensity": 2,
        "action": {
-        "lion": "shake"
+        "viewer": "reach:keeper@snap"
+       },
+       "offscreen": [
+        "thread"
+       ]
+      },
+      {
+       "say": "Of course it could.",
+       "by": "keeper",
+       "to": "viewer",
+       "actors": [
+        "keeper",
+        "viewer"
+       ],
+       "emotion": {
+        "keeper": "amused",
+        "viewer": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "keeper": "laugh@course"
+       },
+       "move": {
+        "elephant": "hop@course"
        }
       },
       {
-       "say": "Years later, the full-grown elephant, which could tear a tree out of the ground, is still held by the same thin rope.",
-       "by": "narrator",
+       "say": "Then why doesn't it?",
+       "by": "viewer",
+       "to": "keeper",
        "actors": [
-        "lion"
+        "viewer",
+        "keeper"
        ],
        "emotion": {
-        "lion": "sad"
+        "viewer": "curious",
+        "keeper": "amused"
        },
        "intensity": 2,
        "action": {
-        "lion": "look"
+        "viewer": "walk:560@why"
+       }
+      },
+      {
+       "say": "I tied it there when it was a baby. It pulled for a month. Then it stopped pulling.",
+       "by": "keeper",
+       "to": "viewer",
+       "actors": [
+        "keeper",
+        "viewer"
+       ],
+       "emotion": {
+        "keeper": "calm",
+        "viewer": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "keeper": "hold:rope@tied+point:elephant@baby",
+        "viewer": "listen"
+       }
+      },
+      {
+       "say": "It isn't held by the rope any more. It's held by what it believes about the rope.",
+       "by": "narrator",
+       "actors": [
+        "keeper",
+        "viewer"
+       ],
+       "emotion": {
+        "keeper": "serene",
+        "viewer": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "keeper": "drop:rope@rope",
+        "viewer": "cower@believes"
+       },
+       "move": {
+        "elephant": "hop@believes"
+       },
+       "pause": 1.5
+      }
+     ]
+    },
+    {
+     "place": "schoolroom",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 620.0,
+       "art": "child",
+       "y": 850.0,
+       "s": 0.95
+      },
+      {
+       "who": "teacher",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "slate",
+       "x": 620.0,
+       "y": 850.0,
+       "s": 0.75
+      },
+      {
+       "art": "exam",
+       "x": 1100.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "So what was tied round your leg, before you were big enough to break it?",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "teacher"
+       ],
+       "emotion": {
+        "viewer": "hope",
+        "teacher": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:slate@leg+raise",
+        "teacher": "shake@leg"
        },
        "offscreen": [
-        "elephant",
         "rope"
        ]
       },
       {
-       "say": "What holds it is not the rope; it is the memory of the rope.",
-       "by": "narrator",
+       "say": "You can't draw.",
+       "by": "teacher",
+       "to": "viewer",
        "actors": [
-        "lion"
+        "teacher",
+        "viewer"
        ],
        "emotion": {
-        "lion": "sad"
+        "teacher": "contempt",
+        "viewer": "shame"
        },
        "intensity": 2,
        "action": {
-        "lion": "point"
+        "teacher": "hold:exam@draw+point:viewer@draw",
+        "viewer": "drop:slate@draw"
+       }
+      },
+      {
+       "say": "You're the shy one. Your brother's the clever one.",
+       "by": "teacher",
+       "to": "viewer",
+       "actors": [
+        "teacher",
+        "viewer"
+       ],
+       "emotion": {
+        "teacher": "calm",
+        "viewer": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "teacher": "walk:960@shy",
+        "viewer": "sit@shy"
+       }
+      },
+      {
+       "say": "And people like us don't do things like that.",
+       "by": "teacher",
+       "to": "viewer",
+       "actors": [
+        "teacher",
+        "viewer"
+       ],
+       "emotion": {
+        "teacher": "pride",
+        "viewer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "teacher": "raise@people",
+        "viewer": "cower@things"
+       },
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How a Sheep Is Made",
+   "ref": "It's all done with love",
+   "scenes": [
+    {
+     "place": "indhome",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "mother",
+       "x": 900.0
+      },
+      {
+       "who": "viewer",
+       "x": 1300.0,
+       "art": "child",
+       "y": 850.0,
+       "s": 0.9,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "baby",
+       "x": 900.0,
+       "y": 850.0,
+       "s": 1.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "A child arrives with no name, no country and no religion.",
+       "by": "narrator",
+       "actors": [
+        "mother"
+       ],
+       "emotion": {
+        "mother": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "mother": "hold:baby@child"
+       }
+      },
+      {
+       "say": "Within a week, it has a name, and a country, and a religion.",
+       "by": "narrator",
+       "actors": [
+        "mother",
+        "viewer"
+       ],
+       "emotion": {
+        "mother": "love",
+        "viewer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "mother": "bless:viewer@week",
+        "viewer": "run:1120@country"
+       },
+       "graphic": "list:scroll=a name~name/townsign=a country~country/bell=a religion~religion"
+      },
+      {
+       "say": "Nobody asks it. And it's all done with love. That's why it's so hard to see.",
+       "by": "narrator",
+       "actors": [
+        "mother",
+        "viewer"
+       ],
+       "emotion": {
+        "mother": "love",
+        "viewer": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "mother": "hug:viewer@love",
+        "viewer": "hug:mother@love"
+       },
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 860.0
+      },
+      {
+       "who": "crowd",
+       "x": 420.0,
+       "art": "crowd_modern",
+       "n": 10
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": 860.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "By the time we're thirty, we're excellent sheep.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "crowd"
+       ],
+       "emotion": {
+        "viewer": "calm",
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "walk:1060@excellent",
+        "crowd": "walk"
+       },
+       "graphic": "stamp:EXCELLENT SHEEP~excellent",
+       "offscreen": [
+        "sheep"
+       ]
+      },
+      {
+       "say": "When the flock runs, we run. When the flock is frightened, we're frightened.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "viewer"
+       ],
+       "emotion": {
+        "crowd": "fear",
+        "viewer": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "run:1300@runs",
+        "viewer": "run:1500@runs"
        },
        "offscreen": [
-        "rope"
+        "flock"
        ]
+      },
+      {
+       "say": "And afterwards, we call it our opinion.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "crowd"
+       ],
+       "emotion": {
+        "viewer": "pride",
+        "crowd": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@opinion",
+        "crowd": "nod@opinion"
+       },
+       "pause": 1.2
       }
      ]
     }
@@ -1374,7 +1706,7 @@
   },
   {
    "title": "The Old Lion",
-   "ref": "",
+   "ref": "A bad day for hunting",
    "scenes": [
     {
      "place": "forest",
@@ -1382,410 +1714,287 @@
      "fx": [],
      "cast": [
       {
-       "who": "oldlion",
-       "x": 2090.0,
-       "flip": true
+       "who": "old",
+       "x": -200.0
       }
      ],
      "props": [
       {
-       "art": "tree",
-       "x": 1700.0
-      },
-      {
-       "art": "bamboo",
-       "x": 1300.0
-      },
-      {
-       "art": "tree",
-       "x": 300.0,
-       "s": 0.8
-      },
-      {
        "art": "flock",
-       "x": 600.0,
-       "y": 880.0,
-       "s": 0.7
+       "x": 1500.0,
+       "id": "prey",
+       "y": 850.0,
+       "s": 1.3
       }
      ],
      "lines": [
       {
-       "say": "One day, an old lion came out of the forest to hunt.",
+       "say": "Then, one day, an old lion comes down from the mountain, looking for his dinner.",
        "by": "narrator",
        "actors": [
-        "oldlion"
+        "old"
        ],
        "emotion": {
-        "oldlion": "calm"
-       },
-       "intensity": 2,
-       "move": {
-        "oldlion": "walk:1200"
-       }
-      },
-      {
-       "say": "He was grey around the muzzle and scarred from a hundred fights, but his eyes were sharp.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "calm"
+        "old": "calm"
        },
        "intensity": 2,
        "action": {
-        "oldlion": "look"
-       }
-      },
-      {
-       "say": "From the edge of the trees, he saw a flock of sheep grazing in the meadow.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "curious"
+        "old": "walk:620@mountain+look:prey@dinner"
        },
-       "intensity": 2,
-       "action": {
-        "oldlion": "look"
-       }
+       "enter": [
+        "old:walk"
+       ]
       },
       {
-       "say": "And in the middle of the flock, he saw something he could not believe.",
+       "say": "He sees the sheep. And in the middle, between two lambs, he sees a lion. With grass in his mouth.",
        "by": "narrator",
        "actors": [
-        "oldlion"
+        "old"
        ],
        "emotion": {
-        "oldlion": "shocked"
+        "old": "shocked"
        },
        "intensity": 3,
        "action": {
-        "oldlion": "stand"
-       }
+        "old": "cower@lion"
+       },
+       "pause": 1.0,
+       "graphic": "think:old/@lion~grass",
+       "offscreen": [
+        "lamb",
+        "sheep",
+        "lambs"
+       ]
       }
      ]
     },
     {
      "place": "field",
-     "sky": "day",
-     "fx": [
-      "mist"
-     ],
-     "cast": [
-      {
-       "who": "oldlion",
-       "x": -170.0
-      },
-      {
-       "who": "lion",
-       "x": 1100.0,
-       "flip": true
-      }
-     ],
-     "props": [
-      {
-       "art": "sheep",
-       "x": 1300.0,
-       "id": "s1"
-      },
-      {
-       "art": "sheep",
-       "x": 1450.0,
-       "id": "s2",
-       "s": 0.9
-      },
-      {
-       "art": "sheep",
-       "x": 1600.0,
-       "id": "s3"
-      },
-      {
-       "art": "sheep",
-       "x": 900.0,
-       "id": "s4",
-       "s": 0.8
-      },
-      {
-       "art": "flock",
-       "x": 1250.0,
-       "s": 1.1
-      }
-     ],
-     "lines": [
-      {
-       "say": "The old lion charged out of the forest.",
-       "by": "narrator",
-       "actors": [
-        "oldlion",
-        "lion"
-       ],
-       "emotion": {
-        "oldlion": "determined",
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "scream",
-        "lion": "eat"
-       },
-       "move": {
-        "oldlion": "run:600"
-       }
-      },
-      {
-       "say": "The sheep scattered, bleating in terror, and among them, the young lion ran faster than any of them.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "fear"
-       },
-       "intensity": 3,
-       "action": {
-        "lion": "run"
-       },
-       "move": {
-        "lion": "run:1800",
-        "s1": "run:2090",
-        "s2": "run:2090",
-        "s3": "run:2090",
-        "s4": "run:2090",
-        "flock": "run:2090"
-       }
-      },
-      {
-       "say": "His tail was tucked between his legs, and he was bleating at the top of his voice.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "fear"
-       },
-       "intensity": 3,
-       "action": {
-        "lion": "scream"
-       }
-      },
-      {
-       "say": "The old lion forgot all about his hunger.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "laugh"
-       }
-      },
-      {
-       "say": "A grown lion, running from a lion, bleating like a lamb?",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "look"
-       }
-      },
-      {
-       "say": "In all his years in the forest, he had never seen anything so absurd, or so sad.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "laugh"
-       }
-      },
-      {
-       "say": "He chased the young lion across the meadow, and with a great leap, pinned him to the ground.",
-       "by": "narrator",
-       "actors": [
-        "oldlion",
-        "lion"
-       ],
-       "emotion": {
-        "oldlion": "determined",
-        "lion": "fear"
-       },
-       "intensity": 3,
-       "action": {
-        "oldlion": "jump",
-        "lion": "fall"
-       },
-       "move": {
-        "oldlion": "run:1620"
-       }
-      }
-     ]
-    },
-    {
-     "place": "field",
-     "sky": "day",
+     "sky": "dusk",
      "fx": [],
      "cast": [
       {
-       "who": "oldlion",
+       "who": "young",
        "x": 760.0
       },
       {
-       "who": "lion",
-       "x": 1150.0,
-       "flip": true,
-       "acts": [
-        {
-         "do": "lie",
-         "at": 0
-        }
-       ]
+       "who": "old",
+       "x": 200.0
       }
      ],
      "props": [
       {
        "art": "sheep",
-       "x": 1750.0,
-       "s": 0.8
+       "x": 1000.0,
+       "id": "s1",
+       "y": 850.0,
+       "s": 1.1
+      },
+      {
+       "art": "sheep",
+       "x": 1200.0,
+       "id": "s2",
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "lamb",
+       "x": 1400.0,
+       "y": 850.0,
+       "s": 0.9
       }
      ],
      "lines": [
       {
-       "say": "Please, do not eat me! I am only a poor sheep!",
-       "by": "lion",
-       "to": "oldlion",
+       "say": "He charges. The sheep run. And the lion runs with them, faster than any of them, bleating at the top of his voice.",
+       "by": "narrator",
        "actors": [
-        "lion",
-        "oldlion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "lion": "fear",
-        "oldlion": "determined"
+        "old": "determined",
+        "young": "fear"
        },
        "intensity": 3,
        "action": {
-        "lion": "cower"
+        "old": "run:620@charges",
+        "young": "run:1640@faster"
        },
-       "delivery": "shout"
+       "exit": [
+        "s1:run@sheep",
+        "s2:run@sheep",
+        "lamb:run@sheep"
+       ]
       },
       {
-       "say": "The old lion laughed so hard he almost let him go.",
+       "say": "In four jumps, the old lion has him flat on the ground.",
        "by": "narrator",
        "actors": [
-        "oldlion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "oldlion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "laugh"
-       }
-      },
-      {
-       "say": "You are not a sheep. You are a lion, like me.",
-       "by": "oldlion",
-       "to": "lion",
-       "actors": [
-        "oldlion",
-        "lion"
-       ],
-       "emotion": {
-        "oldlion": "calm",
-        "lion": "fear"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "point"
-       }
-      },
-      {
-       "say": "No, no, I am a sheep. I have always been a sheep. My mother was a sheep, my brothers are sheep.",
-       "by": "lion",
-       "to": "oldlion",
-       "actors": [
-        "lion",
-        "oldlion"
-       ],
-       "emotion": {
-        "lion": "fear",
-        "oldlion": "calm"
+        "old": "determined",
+        "young": "shocked"
        },
        "intensity": 3,
        "action": {
-        "lion": "shake"
+        "old": "jump@jumps+run:1420@jumps",
+        "young": "fall@him"
        },
-       "delivery": "soft"
+       "pause": 0.5
+      }
+     ]
+    },
+    {
+     "place": "forest",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "young",
+       "x": 1040.0,
+       "flip": true
       },
       {
-       "say": "He trembled all over.",
-       "by": "narrator",
+       "who": "old",
+       "x": 640.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Please don't eat me! I'm only a poor sheep!",
+       "by": "young",
+       "to": "old",
        "actors": [
-        "lion"
+        "young",
+        "old"
        ],
        "emotion": {
-        "lion": "despair"
+        "young": "fear",
+        "old": "calm"
        },
        "intensity": 3,
        "action": {
-        "lion": "cower"
+        "young": "kneel@please",
+        "old": "walk:760"
+       },
+       "offscreen": [
+        "sheep"
+       ]
+      },
+      {
+       "say": "You're a what?",
+       "by": "old",
+       "to": "young",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "shocked",
+        "young": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "old": "reach:young@what"
        }
       },
       {
-       "say": "The old lion argued with him, but argument was useless.",
-       "by": "narrator",
+       "say": "A sheep! Ask anybody! My mother was a sheep!",
+       "by": "young",
+       "to": "old",
        "actors": [
-        "oldlion"
+        "young",
+        "old"
        ],
        "emotion": {
-        "oldlion": "weary"
+        "young": "fear",
+        "old": "amused"
        },
-       "intensity": 2,
+       "intensity": 3,
        "action": {
-        "oldlion": "raise"
-       }
+        "young": "pray@sheep",
+        "old": "laugh@anybody"
+       },
+       "offscreen": [
+        "sheep"
+       ]
       },
       {
-       "say": "The young lion had a whole lifetime of evidence that he was a sheep.",
-       "by": "narrator",
+       "say": "You've got a mane. You've got claws. You're a lion, you fool.",
+       "by": "old",
+       "to": "young",
        "actors": [
-        "lion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "lion": "worried"
+        "old": "angry",
+        "young": "shame"
        },
        "intensity": 2,
        "action": {
-        "lion": "shake"
-       }
+        "old": "point:young@claws",
+        "young": "look:old"
+       },
+       "graphic": "think:old/@lion~lion"
       },
       {
-       "say": "So the old lion stopped talking.",
-       "by": "narrator",
+       "say": "I know what I am. Everybody has always told me.",
+       "by": "young",
+       "to": "old",
        "actors": [
-        "oldlion"
+        "young",
+        "old"
        ],
        "emotion": {
-        "oldlion": "determined"
+        "young": "determined",
+        "old": "weary"
        },
        "intensity": 2,
        "action": {
-        "oldlion": "nod"
+        "young": "stand@know+shake@told",
+        "old": "cower@told"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "The old lion has fought buffalo, and men with spears. He has never met anything as strong as that argument.",
+       "by": "narrator",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "weary",
+        "young": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "old": "sit@argument",
+        "young": "cower"
        },
        "pause": 1.0
+      },
+      {
+       "say": "So he stops arguing.",
+       "by": "narrator",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "determined",
+        "young": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "old": "stand@stops"
+       },
+       "pause": 0.8
       }
      ]
     }
@@ -1793,408 +2002,400 @@
   },
   {
    "title": "The Pool",
-   "ref": "",
+   "ref": "Still water",
    "scenes": [
     {
      "place": "river",
      "sky": "day",
-     "fx": [
-      "ripples"
-     ],
+     "fx": [],
      "cast": [
       {
-       "who": "oldlion",
-       "x": 200.0
+       "who": "old",
+       "x": 560.0
       },
       {
-       "who": "lion",
-       "x": 380.0
+       "who": "young",
+       "x": 820.0
       }
      ],
-     "props": [
-      {
-       "art": "rock",
-       "x": 1500.0
-      },
-      {
-       "art": "bamboo",
-       "x": 250.0
-      },
-      {
-       "art": "lotus",
-       "x": 1250.0,
-       "s": 0.7
-      }
-     ],
+     "props": [],
      "lines": [
       {
-       "say": "He took the young lion by the scruff of the neck, and dragged him to a still pool at the edge of the forest.",
+       "say": "He grabs him by the neck, and drags him through the trees, all the way to a pool of still water.",
        "by": "narrator",
        "actors": [
-        "oldlion",
-        "lion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "oldlion": "determined",
-        "lion": "fear"
+        "old": "determined",
+        "young": "fear"
        },
        "intensity": 3,
-       "move": {
-        "oldlion": "walk:700",
-        "lion": "walk:900"
+       "action": {
+        "old": "walk:780@drags",
+        "young": "walk:1040@drags"
        }
       },
       {
        "say": "Look.",
-       "by": "oldlion",
-       "to": "lion",
+       "by": "old",
+       "to": "young",
        "actors": [
-        "oldlion",
-        "lion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "oldlion": "calm",
-        "lion": "fear"
+        "old": "calm",
+        "young": "fear"
        },
        "intensity": 2,
        "action": {
-        "oldlion": "point"
+        "old": "point@look"
        }
       },
       {
-       "say": "The young lion did not want to look.",
-       "by": "narrator",
+       "say": "I'm frightened of the water.",
+       "by": "young",
+       "to": "old",
        "actors": [
-        "lion"
+        "young",
+        "old"
        ],
        "emotion": {
-        "lion": "fear"
+        "young": "fear",
+        "old": "calm"
        },
        "intensity": 3,
        "action": {
-        "lion": "shake"
+        "young": "cower@frightened"
        }
       },
       {
-       "say": "Look into the water!",
-       "by": "oldlion",
-       "to": "lion",
+       "say": "Good. Look anyway.",
+       "by": "old",
+       "to": "young",
        "actors": [
-        "oldlion",
-        "lion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "oldlion": "determined",
-        "lion": "fear"
+        "old": "calm",
+        "young": "worried"
        },
        "intensity": 2,
        "action": {
-        "oldlion": "scream"
-       },
-       "delivery": "shout"
-      },
-      {
-       "say": "Trembling, he leaned over the water and looked.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "kneel"
-       }
-      },
-      {
-       "say": "There, side by side on the surface of the pool, were two faces.",
-       "by": "narrator",
-       "actors": [
-        "lion",
-        "oldlion"
-       ],
-       "emotion": {
-        "lion": "shocked",
-        "oldlion": "determined"
-       },
-       "intensity": 3,
-       "action": {
-        "oldlion": "kneel"
-       }
-      },
-      {
-       "say": "The great golden face of the old lion, and next to it, another face, golden, maned, with the same eyes.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "His own.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "awe"
-       },
-       "intensity": 2,
-       "pause": 2.0
-      },
-      {
-       "say": "Now look at me, and look at yourself. Are we different?",
-       "by": "oldlion",
-       "to": "lion",
-       "actors": [
-        "oldlion",
-        "lion"
-       ],
-       "emotion": {
-        "oldlion": "love",
-        "lion": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "stand"
-       },
-       "delivery": "soft"
-      },
-      {
-       "say": "For the first time in his life, the young lion saw himself as he was.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "stand"
-       }
-      },
-      {
-       "say": "Not through the eyes of the flock, not through the stories of the shepherd, but directly.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "hope"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       },
-       "offscreen": [
-        "flock",
-        "shepherd"
-       ]
-      },
-      {
-       "say": "Then the old lion lifted his head, and roared.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "raise"
-       }
-      },
-      {
-       "say": "The roar rolled across the water, through the forest, and over the hills.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "determined"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "scream"
-       }
-      },
-      {
-       "say": "And something deep inside the young lion, something that had been asleep all his life, woke up.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "determined"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
+        "old": "bless:young@good",
+        "young": "kneel@look"
        },
        "pause": 1.0
       }
      ]
     },
     {
-     "place": "mountain",
-     "sky": "dusk",
-     "fx": [
-      "rays"
-     ],
+     "place": "deep",
+     "sky": "day",
+     "fx": [],
      "cast": [
       {
-       "who": "lion",
-       "x": 960.0
+       "who": "old",
+       "x": 1240.0,
+       "y": 760.0,
+       "flip": true
+      },
+      {
+       "who": "young",
+       "x": 680.0,
+       "y": 760.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "There are two faces in the water, side by side.",
+       "by": "narrator",
+       "actors": [
+        "young",
+        "old"
+       ],
+       "emotion": {
+        "young": "shocked",
+        "old": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "appear",
+        "old": "look:young@faces"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "One of them is old, and scarred, and golden. The other one is young, and golden.",
+       "by": "narrator",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "serene",
+        "young": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "old": "bow:young@old",
+        "young": "raise@young"
+       }
+      },
+      {
+       "say": "And it's the same face.",
+       "by": "narrator",
+       "actors": [
+        "young",
+        "old"
+       ],
+       "emotion": {
+        "young": "awe",
+        "old": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "swim:860@same",
+        "old": "reach:young@same"
+       },
+       "pause": 1.5
+      }
+     ]
+    },
+    {
+     "place": "river",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "old",
+       "x": 640.0
+      },
+      {
+       "who": "young",
+       "x": 1040.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "He looks at the old lion. He looks at the water. Nobody says anything for a very long time.",
+       "by": "narrator",
+       "actors": [
+        "young",
+        "old"
+       ],
+       "emotion": {
+        "young": "worried",
+        "old": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "look:old+kneel@water",
+        "old": "sit"
+       }
+      },
+      {
+       "say": "Who is that?",
+       "by": "young",
+       "to": "old",
+       "actors": [
+        "young",
+        "old"
+       ],
+       "emotion": {
+        "young": "awe",
+        "old": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "point@who"
+       },
+       "pause": 0.5
+      },
+      {
+       "say": "That's what I've been asking you.",
+       "by": "old",
+       "to": "young",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "love",
+        "young": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "old": "walk:780@asking"
+       },
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "place": "mountain",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "old",
+       "x": 640.0
+      },
+      {
+       "who": "young",
+       "x": 1040.0,
+       "flip": true
       }
      ],
      "props": [
       {
        "art": "rock",
-       "x": 500.0
-      },
-      {
-       "art": "rock",
-       "x": 1400.0
-      },
-      {
-       "art": "flock",
-       "x": 1750.0,
-       "y": 880.0,
-       "s": 0.6
+       "x": 300.0,
+       "y": 850.0,
+       "s": 1.6
       }
      ],
      "lines": [
       {
-       "say": "He stood up, taller than he had ever stood.",
+       "say": "And then the old lion throws back his head, and he roars.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "lion": "determined"
+        "old": "pride",
+        "young": "awe"
        },
        "intensity": 2,
        "action": {
-        "lion": "stand"
-       }
-      },
-      {
-       "say": "He opened his mouth, and instead of a bleat, a roar came out.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "joy"
-       },
-       "intensity": 3,
-       "action": {
-        "lion": "scream"
-       }
-      },
-      {
-       "say": "It was a little rough at first, unpractised, but it was a roar.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "laugh"
-       }
-      },
-      {
-       "say": "He roared again, louder, and the whole valley trembled.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "joy"
-       },
-       "intensity": 3,
-       "action": {
-        "lion": "scream"
-       }
-      },
-      {
-       "say": "Far away across the meadow, the sheep lifted their heads and fled, as they always did from a roar.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "laugh"
+        "old": "scream@roars",
+        "young": "cower@roars"
        },
        "move": {
-        "flock": "run:2090"
-       }
+        "rock": "hop@roars"
+       },
+       "pause": 0.5
       },
       {
-       "say": "And for the first time, he did not run with them; he watched them go.",
+       "say": "Something moves, very low down in the young one's chest. It has been asleep since the day that he was born.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young",
+        "old"
        ],
        "emotion": {
-        "lion": "calm"
+        "young": "surprise",
+        "old": "calm"
        },
        "intensity": 2,
        "action": {
-        "lion": "look"
-       }
+        "young": "stand@moves",
+        "old": "look:young"
+       },
+       "pause": 0.6
       },
       {
-       "say": "He was not becoming a lion; he had always been one.",
+       "say": "He opens his mouth to bleat. And it isn't a bleat.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "young",
+        "old"
        ],
        "emotion": {
-        "lion": "serene"
+        "young": "rage",
+        "old": "pride"
+       },
+       "intensity": 3,
+       "action": {
+        "young": "scream@bleat",
+        "old": "raise@bleat"
+       },
+       "move": {
+        "rock": "hop@bleat"
+       },
+       "pause": 1.2,
+       "graphic": "sing:young~bleat"
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "young",
+       "x": 640.0
+      },
+      {
+       "who": "old",
+       "x": 300.0
+      }
+     ],
+     "props": [
+      {
+       "art": "flock",
+       "x": 1300.0,
+       "id": "prey",
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Down in the valley, the sheep hear it, and they run. And for the first time in his life, he doesn't.",
+       "by": "narrator",
+       "actors": [
+        "young",
+        "old"
+       ],
+       "emotion": {
+        "young": "calm",
+        "old": "calm"
        },
        "intensity": 2,
        "action": {
-        "lion": "raise"
+        "young": "walk:760@first",
+        "old": "bow:young"
        },
-       "pause": 2.0
+       "exit": [
+        "prey:run@run"
+       ],
+       "pause": 0.8
       },
       {
-       "say": "He did not become a lion. He remembered that he was one.",
+       "say": "How long did it take him to become a lion? No time at all. There was nothing to become.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "old",
+        "young"
        ],
        "emotion": {
-        "lion": "serene"
+        "old": "love",
+        "young": "joy"
        },
-       "intensity": 2,
-       "pause": 2.0,
-       "teaching": true
+       "intensity": 3,
+       "action": {
+        "old": "hug:young@lion",
+        "young": "hug:old@lion"
+       },
+       "pause": 1.2,
+       "graphic": "carve:NOTHING TO BECOME~nothing"
       }
      ]
     }
    ]
   },
   {
-   "title": "What the Master Does",
-   "ref": "",
+   "title": "What the Old Lion Didn't Do",
+   "ref": "A master and a mirror",
    "scenes": [
     {
      "place": "zen",
@@ -2202,8 +2403,670 @@
      "fx": [],
      "cast": [
       {
-       "who": "oldlion",
+       "who": "old",
+       "x": 700.0
+      },
+      {
+       "who": "young",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "scroll",
+       "x": 700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Look at what the old lion didn't do. He didn't give lessons in how to be a lion.",
+       "by": "narrator",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "amused",
+        "young": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "old": "hold:scroll@lessons",
+        "young": "sit@lessons"
+       }
+      },
+      {
+       "say": "There were no ten steps. There was no certificate. He didn't even win the argument.",
+       "by": "narrator",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "weary",
+        "young": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "old": "drop:scroll@certificate",
+        "young": "shake@certificate"
+       },
+       "graphic": "stamp:CERTIFIED LION~certificate"
+      },
+      {
+       "say": "He only had the same face, and he stood still beside it.",
+       "by": "narrator",
+       "actors": [
+        "old",
+        "young"
+       ],
+       "emotion": {
+        "old": "serene",
+        "young": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "old": "walk:840@face",
+        "young": "stand@face"
+       },
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "garden",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 620.0
+      }
+     ],
+     "props": [
+      {
+       "art": "mirror_tall",
+       "x": 1000.0,
+       "id": "mirror",
+       "y": 850.0,
+       "s": 1.7
+      }
+     ],
+     "lines": [
+      {
+       "say": "Osho said that this is all a master is. He's a mirror. You come, and you look, and you see.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "walk:780@mirror+look:mirror"
+       },
+       "graphic": "think:viewer/@teen~mirror"
+      },
+      {
+       "say": "And a mirror doesn't keep you. Once you've seen, it's done.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "viewer": "wave@done"
+       },
+       "exit": [
+        "mirror:vanish@keep"
+       ],
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "place": "town",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "shepherd",
+       "x": 1040.0,
+       "flip": true
+      },
+      {
+       "who": "viewer",
+       "x": 560.0
+      }
+     ],
+     "props": [
+      {
+       "art": "coins",
+       "x": 560.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "But if somebody shows you the water, and then asks you to stay, and pay for the view?",
+       "by": "narrator",
+       "actors": [
+        "shepherd",
+        "viewer"
+       ],
+       "emotion": {
+        "shepherd": "cunning",
+        "viewer": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "shepherd": "wave:viewer@water",
+        "viewer": "walk:700"
+       },
+       "enter": [
+        "viewer:walk"
+       ]
+      },
+      {
+       "say": "That isn't the old lion. That's a new shepherd.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "shepherd"
+       ],
+       "emotion": {
+        "viewer": "worried",
+        "shepherd": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "give:coins:shepherd@shepherd",
+        "shepherd": "bow:viewer"
+       },
+       "pause": 1.5,
+       "offscreen": [
+        "coin",
+        "old"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Tenth Man",
+   "ref": "A river in flood",
+   "scenes": [
+    {
+     "place": "indriver",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "leader",
+       "x": 860.0
+      },
+      {
+       "who": "crowd",
+       "x": 1400.0,
+       "art": "crowd_india",
+       "n": 9
+      },
+      {
+       "who": "traveller",
+       "x": -200.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Ten friends wade across a river in flood. On the far bank, the first of them counts heads, to be safe.",
+       "by": "narrator",
+       "actors": [
+        "leader",
+        "crowd"
+       ],
+       "emotion": {
+        "leader": "worried",
+        "crowd": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "leader": "walk:960@counts",
+        "crowd": "stand@bank"
+       },
+       "enter": [
+        "crowd:walk"
+       ]
+      },
+      {
+       "say": "Seven, eight, nine. Nine! One of us has drowned!",
+       "by": "leader",
+       "actors": [
+        "leader",
+        "crowd"
+       ],
+       "emotion": {
+        "leader": "shocked",
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "leader": "point@seven+scream@drowned",
+        "crowd": "cower@drowned"
+       },
+       "graphic": "count:9 men~nine"
+      },
+      {
+       "say": "Every one of them counts, and every one of them gets nine. So they all sit down and weep for the tenth man.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "leader"
+       ],
+       "emotion": {
+        "crowd": "grief",
+        "leader": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "weep@weep",
+        "leader": "kneel@sit+weep@weep"
+       }
+      },
+      {
+       "say": "What's happened here?",
+       "by": "traveller",
+       "to": "leader",
+       "actors": [
+        "traveller",
+        "leader"
+       ],
+       "emotion": {
+        "traveller": "curious",
+        "leader": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "traveller": "walk:700@happened"
+       },
+       "enter": [
+        "traveller:walk"
+       ]
+      },
+      {
+       "say": "We were ten! And now we're only nine!",
+       "by": "leader",
+       "to": "traveller",
+       "actors": [
+        "leader",
+        "traveller"
+       ],
+       "emotion": {
+        "leader": "despair",
+        "traveller": "amused"
+       },
+       "intensity": 3,
+       "action": {
+        "leader": "stand@ten+raise@nine"
+       }
+      },
+      {
+       "say": "I see. And you, my friend, are the tenth.",
+       "by": "traveller",
+       "to": "leader",
+       "actors": [
+        "traveller",
+        "leader"
+       ],
+       "emotion": {
+        "traveller": "love",
+        "leader": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "traveller": "reach:leader@you"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "Everybody had counted everybody, except the one who was counting.",
+       "by": "narrator",
+       "actors": [
+        "leader",
+        "crowd",
+        "traveller"
+       ],
+       "emotion": {
+        "leader": "joy",
+        "crowd": "joy",
+        "traveller": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "leader": "hug:traveller@everybody",
+        "crowd": "laugh@counting"
+       },
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Salt",
+   "ref": "A boy who knew everything",
+   "scenes": [
+    {
+     "place": "indvillage",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "son",
+       "x": 420.0
+      },
+      {
+       "who": "uddalaka",
+       "x": 1060.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "books",
+       "x": 300.0,
+       "y": 850.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "The oldest books in India tell it without any lions. A boy called Shvetaketu comes home after twelve years of study. He knows everything.",
+       "by": "narrator",
+       "actors": [
+        "son",
+        "uddalaka"
+       ],
+       "emotion": {
+        "son": "pride",
+        "uddalaka": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "son": "walk:640@home+raise@everything",
+        "uddalaka": "bow:son"
+       },
+       "enter": [
+        "son:walk"
+       ],
+       "graphic": "carve:CHANDOGYA UPANISHAD~india"
+      },
+      {
+       "say": "And did they teach you the one thing by which all the other things are known?",
+       "by": "uddalaka",
+       "to": "son",
+       "actors": [
+        "uddalaka",
+        "son"
+       ],
+       "emotion": {
+        "uddalaka": "cunning",
+        "son": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "uddalaka": "walk:900@teach"
+       }
+      },
+      {
+       "say": "They never mentioned it, father. What is it?",
+       "by": "son",
+       "to": "uddalaka",
+       "actors": [
+        "son",
+        "uddalaka"
+       ],
+       "emotion": {
+        "son": "worried",
+        "uddalaka": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "son": "reach:uddalaka@mentioned"
+       }
+      }
+     ]
+    },
+    {
+     "place": "indhome",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "uddalaka",
+       "x": 700.0
+      },
+      {
+       "who": "son",
+       "x": 1120.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "salt",
+       "x": 700.0
+      },
+      {
+       "art": "pot",
+       "x": 1120.0,
+       "y": 850.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Put this salt in the water. Come back in the morning.",
+       "by": "uddalaka",
+       "to": "son",
+       "actors": [
+        "uddalaka",
+        "son"
+       ],
+       "emotion": {
+        "uddalaka": "calm",
+        "son": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "uddalaka": "give:salt:son@salt"
+       }
+      },
+      {
+       "say": "The boy drops it into the pot, and shrugs. Twelve years, and this isn't anything that he studied.",
+       "by": "narrator",
+       "actors": [
+        "son",
+        "uddalaka"
+       ],
+       "emotion": {
+        "son": "contempt",
+        "uddalaka": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "son": "kneel:pot@drops+walk:1400@studied"
+       },
+       "exit": [
+        "salt:vanish@drops"
+       ],
+       "pause": 0.5
+      }
+     ]
+    },
+    {
+     "place": "indriver",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "uddalaka",
+       "x": 640.0
+      },
+      {
+       "who": "son",
+       "x": 1060.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "pot",
+       "x": 860.0,
+       "y": 850.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Bring me the salt.",
+       "by": "uddalaka",
+       "to": "son",
+       "actors": [
+        "uddalaka",
+        "son"
+       ],
+       "emotion": {
+        "uddalaka": "calm",
+        "son": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "uddalaka": "reach:son@bring"
+       }
+      },
+      {
+       "say": "I can't find it. It's gone.",
+       "by": "son",
+       "to": "uddalaka",
+       "actors": [
+        "son",
+        "uddalaka"
+       ],
+       "emotion": {
+        "son": "worried",
+        "uddalaka": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "son": "kneel:pot@find"
+       }
+      },
+      {
+       "say": "Then taste the water. From the top?",
+       "by": "uddalaka",
+       "to": "son",
+       "actors": [
+        "uddalaka",
+        "son"
+       ],
+       "emotion": {
+        "uddalaka": "amused",
+        "son": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "uddalaka": "point:pot@taste",
+        "son": "eat@top"
+       }
+      },
+      {
+       "say": "Salty.",
+       "by": "son",
+       "to": "uddalaka",
+       "actors": [
+        "son",
+        "uddalaka"
+       ],
+       "emotion": {
+        "son": "surprise",
+        "uddalaka": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "son": "stand@salty"
+       }
+      },
+      {
+       "say": "And from the bottom?",
+       "by": "uddalaka",
+       "to": "son",
+       "actors": [
+        "uddalaka",
+        "son"
+       ],
+       "emotion": {
+        "uddalaka": "amused",
+        "son": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "uddalaka": "walk:700@bottom",
+        "son": "eat@bottom"
+       }
+      },
+      {
+       "say": "Salty. It's everywhere.",
+       "by": "son",
+       "to": "uddalaka",
+       "actors": [
+        "son",
+        "uddalaka"
+       ],
+       "emotion": {
+        "son": "awe",
+        "uddalaka": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "son": "raise@salty"
+       }
+      },
+      {
+       "say": "You can't see it, and it's in all of it. That is what is real. And you are that.",
+       "by": "uddalaka",
+       "to": "son",
+       "actors": [
+        "uddalaka",
+        "son"
+       ],
+       "emotion": {
+        "uddalaka": "love",
+        "son": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "uddalaka": "bless:son@you",
+        "son": "kneel:uddalaka@that"
+       },
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "place": "cosmos",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "son",
        "x": 960.0,
+       "y": 560.0,
        "acts": [
         {
          "do": "sit",
@@ -2215,672 +3078,20 @@
      "props": [],
      "lines": [
       {
-       "say": "Osho said that the old lion is the picture of what a master really does.",
+       "say": "Three words in Sanskrit. Not, you could be that, if you worked hard. Not, one day. You are.",
        "by": "narrator",
        "actors": [
-        "oldlion"
+        "son"
        ],
        "emotion": {
-        "oldlion": "serene"
+        "son": "serene"
        },
        "intensity": 2,
        "action": {
-        "oldlion": "nod"
-       }
-      },
-      {
-       "say": "He did not teach the young lion how to be a lion.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "serene"
+        "son": "meditate@words"
        },
-       "intensity": 2,
-       "action": {
-        "oldlion": "shake"
-       },
-       "offscreen": [
-        "lion"
-       ]
-      },
-      {
-       "say": "He did not give him any new beliefs, rules or techniques.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "shake"
-       }
-      },
-      {
-       "say": "He did not even win the argument.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "laugh"
-       }
-      },
-      {
-       "say": "He simply took him to the water and made him look.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "point"
-       }
-      },
-      {
-       "say": "A master in this sense is a mirror, someone in whose presence you begin to see your own face.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "nod"
-       },
-       "pause": 1.0,
-       "offscreen": [
-        "mirror"
-       ]
-      },
-      {
-       "say": "Notice too that the old lion was not gentle.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "raise"
-       }
-      },
-      {
-       "say": "He chased, pinned and dragged the young lion, against his loud protests.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "laugh"
-       },
-       "offscreen": [
-        "lion"
-       ]
-      },
-      {
-       "say": "Being shown your true face is not always comfortable, because the old identity fights to survive.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "amused"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "look"
-       }
-      },
-      {
-       "say": "The young lion begged to be left a sheep, because being a sheep was all he knew.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "sad"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "shake"
-       },
-       "offscreen": [
-        "sheep"
-       ]
-      },
-      {
-       "say": "Every real awakening has a moment like that, when the familiar prison feels safer than the open hills.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "reach"
-       },
-       "pause": 1.0
-      },
-      {
-       "say": "And notice what the old lion did not do afterwards.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "raise"
-       }
-      },
-      {
-       "say": "He did not make the young lion his follower, or demand that he roar in exactly his way.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "shake"
-       },
-       "offscreen": [
-        "lion"
-       ]
-      },
-      {
-       "say": "Once the young lion had seen his own face, the old lion's work was finished.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "nod"
-       },
-       "offscreen": [
-        "lion"
-       ]
-      },
-      {
-       "say": "A mirror that insists on being worshipped, Osho warned, becomes just another flock.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "point"
-       },
-       "offscreen": [
-        "mirror",
-        "flock"
-       ]
-      },
-      {
-       "say": "The master is a mirror, not a new shepherd.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "serene"
-       },
-       "intensity": 2,
-       "pause": 2.0,
-       "teaching": true,
-       "offscreen": [
-        "mirror"
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "You Are That",
-   "ref": "Chandogya Upanishad, chapter 6",
-   "scenes": [
-    {
-     "place": "garden",
-     "sky": "day",
-     "fx": [],
-     "cast": [
-      {
-       "who": "uddalaka",
-       "x": 700.0
-      },
-      {
-       "who": "shvetaketu",
-       "x": 1250.0,
-       "flip": true
-      }
-     ],
-     "props": [
-      {
-       "art": "tree",
-       "x": 300.0
-      },
-      {
-       "art": "scroll",
-       "x": 1400.0,
-       "s": 0.8
-      },
-      {
-       "art": "stone",
-       "x": 930.0,
-       "id": "salt",
-       "y": 860.0,
-       "s": 0.4
-      },
-      {
-       "art": "cup",
-       "x": 1000.0,
-       "y": 860.0,
-       "s": 0.7
-      }
-     ],
-     "lines": [
-      {
-       "say": "Long before the lion story, the oldest scriptures of India told the same truth in another way.",
-       "by": "narrator",
-       "actors": [
-        "uddalaka"
-       ],
-       "emotion": {
-        "uddalaka": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "meditate"
-       },
-       "offscreen": [
-        "lion"
-       ]
-      },
-      {
-       "say": "In the Chandogya Upanishad, a young man named Shvetaketu comes home after twelve years of study.",
-       "by": "narrator",
-       "actors": [
-        "shvetaketu"
-       ],
-       "emotion": {
-        "shvetaketu": "pride"
-       },
-       "intensity": 2
-      },
-      {
-       "say": "He has learned all the Vedas, and he is very proud of himself.",
-       "by": "narrator",
-       "actors": [
-        "shvetaketu"
-       ],
-       "emotion": {
-        "shvetaketu": "pride"
-       },
-       "intensity": 2,
-       "action": {
-        "shvetaketu": "raise"
-       }
-      },
-      {
-       "say": "His father watched him strut about the house, reciting, and smiled.",
-       "by": "narrator",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "amused",
-        "shvetaketu": "pride"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "stand"
-       }
-      },
-      {
-       "say": "My son, since you are so learned, did you ask for the teaching by which the unheard becomes heard, and the unknown becomes known?",
-       "by": "uddalaka",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "calm",
-        "shvetaketu": "pride"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "point"
-       }
-      },
-      {
-       "say": "What teaching is that, father? My teachers never told me.",
-       "by": "shvetaketu",
-       "to": "uddalaka",
-       "actors": [
-        "shvetaketu",
-        "uddalaka"
-       ],
-       "emotion": {
-        "shvetaketu": "shame",
-        "uddalaka": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shvetaketu": "shake"
-       }
-      },
-      {
-       "say": "So his father began to teach him, not with books but with things.",
-       "by": "narrator",
-       "actors": [
-        "uddalaka"
-       ],
-       "emotion": {
-        "uddalaka": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "reach"
-       },
-       "enter": [
-        "salt"
-       ]
-      },
-      {
-       "say": "He handed his son a lump of salt.",
-       "by": "narrator",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "calm",
-        "shvetaketu": "shame"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "give:salt"
-       }
-      },
-      {
-       "say": "Put this lump of salt in a cup of water, and come back to me in the morning.",
-       "by": "uddalaka",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "calm",
-        "shvetaketu": "shame"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "point"
-       },
-       "enter": [
-        "cup"
-       ]
-      },
-      {
-       "say": "Shvetaketu dropped the salt into the water, shrugged, and went to bed.",
-       "by": "narrator",
-       "actors": [
-        "shvetaketu"
-       ],
-       "emotion": {
-        "shvetaketu": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "shvetaketu": "drop:salt"
-       },
-       "offscreen": [
-        "bed"
-       ]
-      }
-     ]
-    },
-    {
-     "place": "garden",
-     "sky": "dawn",
-     "fx": [],
-     "cast": [
-      {
-       "who": "uddalaka",
-       "x": 700.0
-      },
-      {
-       "who": "shvetaketu",
-       "x": 1150.0,
-       "flip": true
-      }
-     ],
-     "props": [
-      {
-       "art": "cup",
-       "x": 930.0,
-       "y": 860.0,
-       "s": 0.7
-      },
-      {
-       "art": "tree",
-       "x": 300.0
-      }
-     ],
-     "lines": [
-      {
-       "say": "Bring me the salt you put in the water last night.",
-       "by": "uddalaka",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "curious",
-        "shvetaketu": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "point"
-       }
-      },
-      {
-       "say": "Shvetaketu looked, and could not find it; it had dissolved.",
-       "by": "narrator",
-       "actors": [
-        "shvetaketu"
-       ],
-       "emotion": {
-        "shvetaketu": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "shvetaketu": "hold:cup"
-       }
-      },
-      {
-       "say": "Taste the water from the top. How is it?",
-       "by": "uddalaka",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "calm",
-        "shvetaketu": "curious"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "raise"
-       }
-      },
-      {
-       "say": "Salty.",
-       "by": "shvetaketu",
-       "to": "uddalaka",
-       "actors": [
-        "shvetaketu",
-        "uddalaka"
-       ],
-       "emotion": {
-        "shvetaketu": "surprise",
-        "uddalaka": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shvetaketu": "eat"
-       }
-      },
-      {
-       "say": "Taste it from the middle. And from the bottom.",
-       "by": "uddalaka",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "calm",
-        "shvetaketu": "surprise"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "nod"
-       }
-      },
-      {
-       "say": "Salty. It is salty everywhere.",
-       "by": "shvetaketu",
-       "to": "uddalaka",
-       "actors": [
-        "shvetaketu",
-        "uddalaka"
-       ],
-       "emotion": {
-        "shvetaketu": "awe",
-        "uddalaka": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "shvetaketu": "eat"
-       }
-      },
-      {
-       "say": "In the same way, my son, you do not see the Real in your body, yet it is there everywhere.",
-       "by": "uddalaka",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "love",
-        "shvetaketu": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "reach"
-       },
-       "delivery": "slow"
-      },
-      {
-       "say": "That which is the finest essence, the whole world has as its self. That is the Real. That is the Self. You are That, Shvetaketu.",
-       "by": "uddalaka",
-       "to": "shvetaketu",
-       "actors": [
-        "uddalaka",
-        "shvetaketu"
-       ],
-       "emotion": {
-        "uddalaka": "serene",
-        "shvetaketu": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "bless"
-       },
-       "delivery": "slow"
-      },
-      {
-       "say": "Tat tvam asi: you are that.",
-       "by": "narrator",
-       "actors": [
-        "shvetaketu"
-       ],
-       "emotion": {
-        "shvetaketu": "awe"
-       },
-       "intensity": 2,
-       "action": {
-        "shvetaketu": "drop:cup"
-       },
-       "pause": 2.0
-      },
-      {
-       "say": "Tat tvam asi. You are That.",
-       "by": "narrator",
-       "actors": [
-        "uddalaka"
-       ],
-       "emotion": {
-        "uddalaka": "serene"
-       },
-       "intensity": 2,
-       "pause": 2.0,
-       "teaching": true
-      },
-      {
-       "say": "It is the same message as the pool: what you are seeking is not somewhere else; it is your own nature, dissolved in you like salt in water.",
-       "by": "narrator",
-       "actors": [
-        "uddalaka"
-       ],
-       "emotion": {
-        "uddalaka": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "uddalaka": "nod"
-       }
+       "pause": 1.2,
+       "graphic": "carve:TAT TVAM ASI/You are that~words"
       }
      ]
     }
@@ -2888,400 +3099,384 @@
   },
   {
    "title": "Unlearning the Bleat",
-   "ref": "",
+   "ref": "An ordinary street",
    "scenes": [
     {
-     "place": "zen",
+     "place": "suburb",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 480.0
+      },
+      {
+       "who": "neighbour",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "So how do you stop bleating? Not by roaring at the neighbours.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "neighbour"
+       ],
+       "emotion": {
+        "viewer": "rage",
+        "neighbour": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "viewer": "scream@roaring",
+        "neighbour": "jump@neighbours+run:1500"
+       }
+      },
+      {
+       "say": "That's only a very loud sheep.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "neighbour"
+       ],
+       "emotion": {
+        "viewer": "shame",
+        "neighbour": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "wave:neighbour@loud",
+        "neighbour": "shake"
+       },
+       "pause": 0.8,
+       "offscreen": [
+        "sheep"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "kitchen",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 1040.0,
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Sit down at the table, with one thing that you're sure of. One opinion. Or one fear.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "walk:820@table+sit@sure"
+       },
+       "graphic": "list:scroll=one opinion~opinion/wolf=one fear~fear"
+      },
+      {
+       "say": "And ask it something very simple. Who put you here?",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "reach@simple"
+       },
+       "pause": 1.0,
+       "graphic": "think:viewer/house~here"
+      }
+     ]
+    },
+    {
+     "place": "railcar",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 620.0
+      },
+      {
+       "who": "mother",
+       "x": 1060.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Was it you? Or was it somebody who was frightened, and who loved you?",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "mother"
+       ],
+       "emotion": {
+        "viewer": "surprise",
+        "mother": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "look:mother@somebody",
+        "mother": "reach:viewer@loved"
+       },
+       "enter": [
+        "mother:appear@somebody"
+       ],
+       "pause": 1.2
+      },
+      {
+       "say": "You don't have to be angry with them. They were handed it too.",
+       "by": "narrator",
+       "actors": [
+        "viewer",
+        "mother"
+       ],
+       "emotion": {
+        "viewer": "love",
+        "mother": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hug:mother@angry",
+        "mother": "hug:viewer@angry"
+       },
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "place": "farm",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "young",
+       "x": 640.0
+      }
+     ],
+     "props": [
+      {
+       "art": "sheep",
+       "x": 960.0,
+       "id": "s1",
+       "y": 850.0,
+       "s": 1.1
+      },
+      {
+       "art": "lamb",
+       "x": 420.0,
+       "y": 850.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "The lion goes back sometimes, in the evening, and he sits with the flock. They gave him milk. They kept him warm.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "walk:800@back+bless@milk"
+       },
+       "enter": [
+        "young:walk"
+       ],
+       "move": {
+        "s1": "walk:1000",
+        "lamb": "walk:560"
+       }
+      },
+      {
+       "say": "He can love them now. He doesn't need them to tell him his name.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "sit@name"
+       },
+       "move": {
+        "lamb": "hop@name"
+       },
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Water",
+   "ref": "Tonight",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "young",
+       "x": 760.0
+      }
+     ],
+     "props": [
+      {
+       "art": "wolf",
+       "x": 1900.0,
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "One night, the wolf walks out of the trees again. The lion looks at him. That's all. He just looks.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "stand+look:wolf@looks"
+       },
+       "enter": [
+        "wolf:walk@wolf"
+       ],
+       "move": {
+        "wolf": "walk:1440@walks"
+       }
+      },
+      {
+       "say": "And the wolf remembers that he's supposed to be somewhere else.",
+       "by": "narrator",
+       "actors": [
+        "young"
+       ],
+       "emotion": {
+        "young": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "young": "laugh@somewhere"
+       },
+       "exit": [
+        "wolf:run@remembers"
+       ],
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "river",
      "sky": "night",
      "fx": [
       "fireflies"
      ],
      "cast": [
       {
-       "who": "lion",
-       "x": 960.0,
-       "acts": [
-        {
-         "do": "sit",
-         "at": 0
-        }
-       ]
+       "who": "viewer",
+       "x": 420.0
+      },
+      {
+       "who": "young",
+       "x": 1060.0,
+       "flip": true
       }
      ],
      "props": [],
      "lines": [
       {
-       "say": "So what would it mean for a human being to stop bleating?",
+       "say": "You don't have to believe any of this. Believing it is what a sheep would do.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "viewer",
+        "young"
        ],
        "emotion": {
-        "lion": "calm"
+        "viewer": "curious",
+        "young": "calm"
        },
        "intensity": 2,
        "action": {
-        "lion": "meditate"
-       }
-      },
-      {
-       "say": "Osho did not mean becoming aggressive, or roaring at the neighbours.",
-       "by": "narrator",
-       "actors": [
-        "lion"
+        "viewer": "walk:660@believe",
+        "young": "bow:viewer"
+       },
+       "enter": [
+        "viewer:walk"
        ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "shake"
-       }
-      },
-      {
-       "say": "The roar in the story is not violence; it is authenticity, a voice that comes from your own depth instead of from the flock.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "raise"
-       },
        "offscreen": [
-        "flock"
+        "sheep"
        ]
       },
       {
-       "say": "He suggested starting very simply: by watching where your opinions came from.",
+       "say": "But the next time that you hear yourself bleat, stop for a moment, and look down at the water.",
        "by": "narrator",
        "actors": [
-        "lion"
+        "viewer",
+        "young"
        ],
        "emotion": {
-        "lion": "serene"
+        "viewer": "worried",
+        "young": "serene"
        },
        "intensity": 2,
        "action": {
-        "lion": "look"
+        "viewer": "cower@bleat",
+        "young": "walk:940@stop"
        }
       },
       {
-       "say": "Ask of each belief, did I discover this, or was I given it?",
+       "say": "And ask yourself, whose voice was that?",
        "by": "narrator",
        "actors": [
-        "lion"
+        "viewer",
+        "young"
        ],
        "emotion": {
-        "lion": "serene"
+        "viewer": "awe",
+        "young": "love"
        },
        "intensity": 2,
        "action": {
-        "lion": "point"
-       }
-      },
-      {
-       "say": "Ask of each fear, is this mine, or did I learn it from someone frightened?",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "serene"
+        "viewer": "kneel@voice",
+        "young": "sit"
        },
-       "intensity": 2,
-       "action": {
-        "lion": "listen"
-       }
-      },
-      {
-       "say": "You may find that much of what you call yourself is the voice of the flock.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "nod"
-       },
-       "pause": 1.0,
-       "offscreen": [
-        "flock"
-       ]
-      },
-      {
-       "say": "This is not a reason to hate the flock.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "shake"
-       },
-       "offscreen": [
-        "flock"
-       ]
-      },
-      {
-       "say": "The sheep raised the cub, fed him, and kept him alive; the shepherd spared his life.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "reach"
-       },
-       "offscreen": [
-        "sheep",
-        "shepherd"
-       ]
-      },
-      {
-       "say": "But gratitude does not require you to keep bleating.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "nod"
-       }
-      },
-      {
-       "say": "It is also not a single dramatic moment, though the story makes it sound like one.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "Most of us catch only glimpses of our own face at first, between one ripple and the next.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "nod"
-       }
-      },
-      {
-       "say": "But each glimpse makes the bleating sound a little stranger, and the roar a little more familiar.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "hope"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "raise"
-       }
-      },
-      {
-       "say": "Meditation, in Osho's sense, is going to the pool: sitting quietly until the surface becomes still enough to see your face.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "determined"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "meditate"
-       }
-      },
-      {
-       "say": "Sit by the pool until the water is still, and look.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "determined"
-       },
-       "intensity": 2,
        "pause": 2.0,
-       "teaching": true
-      }
-     ]
-    },
-    {
-     "place": "mountain",
-     "sky": "dawn",
-     "fx": [
-      "rays"
-     ],
-     "cast": [
-      {
-       "who": "lion",
-       "x": 760.0
-      },
-      {
-       "who": "oldlion",
-       "x": 2090.0,
-       "flip": true
-      }
-     ],
-     "props": [
-      {
-       "art": "rock",
-       "x": 400.0
-      },
-      {
-       "art": "flock",
-       "x": 1500.0,
-       "y": 880.0,
-       "s": 0.8
-      }
-     ],
-     "lines": [
-      {
-       "say": "The story does not tell us what happened to the young lion afterwards.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "serene"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "Perhaps he went into the forest with the old lion, and learned to hunt.",
-       "by": "narrator",
-       "actors": [
-        "oldlion",
-        "lion"
-       ],
-       "emotion": {
-        "oldlion": "serene",
-        "lion": "serene"
-       },
-       "intensity": 2,
-       "move": {
-        "oldlion": "walk:1150"
-       }
-      },
-      {
-       "say": "Perhaps the old lion had to teach him to stop apologising every time he stepped on a twig.",
-       "by": "narrator",
-       "actors": [
-        "oldlion",
-        "lion"
-       ],
-       "emotion": {
-        "oldlion": "amused",
-        "lion": "happy"
-       },
-       "intensity": 2,
-       "action": {
-        "oldlion": "laugh"
-       }
-      },
-      {
-       "say": "Perhaps he sometimes came to the edge of the meadow and watched the flock grazing, with love and without longing.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "love"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "look"
-       }
-      },
-      {
-       "say": "What we know is that he could never again believe he was a sheep.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "shake"
-       }
-      },
-      {
-       "say": "Once you have seen your face in the water, the old story cannot hold you in the same way.",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "calm"
-       },
-       "intensity": 2,
-       "action": {
-        "lion": "nod"
-       },
-       "pause": 1.0
-      },
-      {
-       "say": "Somewhere in the forest, the old lion roars, and waits for someone to hear it.",
-       "by": "narrator",
-       "actors": [
-        "oldlion"
-       ],
-       "emotion": {
-        "oldlion": "joy"
-       },
-       "intensity": 3,
-       "action": {
-        "oldlion": "scream"
-       }
-      },
-      {
-       "say": "And the parable ends with a question for each of us: what is your own voice, under the bleating?",
-       "by": "narrator",
-       "actors": [
-        "lion"
-       ],
-       "emotion": {
-        "lion": "joy"
-       },
-       "intensity": 3,
-       "action": {
-        "lion": "scream"
-       },
-       "pause": 2.0
+       "prompt": "ask:Whose voice is that?"
       }
      ]
     }

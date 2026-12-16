@@ -214,7 +214,7 @@ DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.015  # per second: zoom factor, pan in frame wi
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
 JOIN = {"and", "but", "then", "when", "while", "so", "until", "because", "as", "who", "which"}
 PROP_WORDS = {"lamp": r"lamps?|lanterns?", "candle": r"candles?", "scroll": r"scrolls?|parchment|letters?|books?",
-              "fire": r"fires?|flames?|bonfire", "bread": r"bread|loaf|loaves", "cup": r"cup|chalice|wine",
+              "fire": r"fires?|flames?|bonfire", "bread": r"bread|loaf|loaves", "cup": r"cup|chalice|wine", "teacup": r"cup|tea", "teacup_full": r"cup|tea", "elephant": r"elephants?", "lute": r"lute", "raft": r"raft", "salt": r"salt", "dharmawheel": r"wheel",
               "cross": r"cross", "net": r"nets?", "boat": r"boats?", "bell": r"bells?", "drum": r"drums?",
               "mirror": r"mirror", "bucket": r"bucket", "stone": r"stone|boulder", "lotus": r"lotus|flower",
               "sheep": r"sheep|lambs?|flock", "donkey": r"donkey", "manger": r"manger", "tomb": r"tomb|grave",
@@ -278,10 +278,10 @@ def rig(theme: str) -> None:  # build() and qa set it first: one video has one g
 
 rig("lore")
 GRIP = {"sword": 0.15, "knife": 0.2, "torch": 0.25, "teapot": 0.7, "bucket": 0.9, "lamp": 0.6, "candle": 0.3}  # where the hand closes, up from the base
-TWO_HANDS = {"baby", "jar", "basket", "crate", "chest", "pot", "case", "bag", "bucket", "bowl", "stone", "stones", "pods", "robe", "net", "rope"}  # (cloth and rope: folded in the arms)
+TWO_HANDS = {"lute", "baby", "jar", "basket", "crate", "chest", "pot", "case", "bag", "bucket", "bowl", "stone", "stones", "pods", "robe", "net", "rope"}  # (cloth and rope: folded in the arms)
 LONG_TOOLS = {"rifle", "broom", "spear", "staff", "crook"}
 WORN = {"garland": "neck", "mala": "neck", "woolcap": "head", "vest": "chest", "crown": "head", "crown_gold": "head"}  # wear:it, or given: on the body, not in the hand
-HANDHELD = {"revolver", "exam", "letter", "cup", "bread", "coin", "coins", "ring", "key", "phone", "scroll", "book", "pearl", "bowl", "knife", "seed", "fish",
+HANDHELD = {"teacup", "salt", "revolver", "exam", "letter", "cup", "bread", "coin", "coins", "ring", "key", "phone", "scroll", "book", "pearl", "bowl", "knife", "seed", "fish",
             "teapot", "candle", "lamp", "purse", "bag", "sandal", "sandals", "reactor", "torch", "vial", "drive", "photostrip", "soulstone", "bomb", "dossier",
             "icepick", "mala", "flask", "tape", "passport", "gavel", "newspaper", "garland", "woolcap", "slate", "codex", "quill", "nails", "seal", "linen", "crown_gold", "tablets", "chains", "bow", "batons", "vest", "vialcase"}
 HAND_MAX = 0.4 * 285  # a thing for one hand is never taller than a forearm and a half (a figure is ~285 tall at S0)
@@ -714,7 +714,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             riding.append([p, thing, facing_left(p, f) != bool(thing["item"].get("flip")), dx])
             return
         held, how = next(((a[0], a[2]) for a in attached if a[1] is p and a[4] is None), (None, None))
-        if act == "reach" and held and held["art"] in ("teapot", "jar", "pot", "bucket", "cup", "flask", "vial"):  # reaching with a vessel = pouring: tip it
+        if act == "reach" and held and held["art"] in ("teapot", "jar", "pot", "bucket", "cup", "teacup", "flask", "vial"):  # reaching with a vessel = pouring: tip it
             tip, x0 = -40 if facing_left(p, f) else 40, x_at(p, f) + carry_spot(held, p, how)[0] * side(p, f)
             held["item"]["beats"] += [{"frame": f + 4, "ease": 10, "transform": {"rotation": tip, "x": x0 + 1.75 * tip * s}},
                                       {"frame": f + 70, "ease": 12, "transform": {"rotation": 0, "x": x0}}]
@@ -914,7 +914,8 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             add(p, f, ease=8, pose=POSES["reach"])
             add(o, f + 6, ease=8, pose=POSES["reach"])
             release(thing, f + 8)
-            thing["item"]["beats"].append({"frame": f + 2, "ease": 8, "transform": {"x": (p["x"] + o["x"]) / 2, "y": p["y"] - 80 * s}})
+            thing["item"]["beats"].append({"frame": f + 2, "ease": 8, "transform": {
+                "x": (p["x"] + o["x"]) / 2, "y": p["y"] + max(-80 * s, carry_spot(thing, p, "hold")[1])}})  # a tall load crosses as low as it is carried, under their faces
             attach(thing, o, "wear" if thing["art"] in WORN else "hold", f + 12)
             add(p, f + 30, ease=10, pose=rest_arms(posture(p["item"]["beats"], f)))
         elif act == "drop" and thing:  # it falls and bounces once where it lands

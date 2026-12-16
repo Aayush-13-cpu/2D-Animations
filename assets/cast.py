@@ -82,6 +82,10 @@ PEOPLE = {
     "teen": ("#c0492f", "#a03c26", "#f2d6a8", "#e8b890", "suit"),
     # --- zen: one life, 1931-1990
     "osho_boy": ("#e9dcc0", "#d6c7a6", "#8a5a32", "#b9805a", "short"),
+    "ramakrishna": ("#f6f0e2", "#ddd3bd", "#b3262e", "#b07a52", "long"),  # the priest of Dakshineswar: a white dhoti with a red border
+    "vivekananda": ("#e8842a", "#c96c1c", "#b3262e", "#b98258", "long"),  # his student in Chicago: ochre coat, turban, crimson sash
+    "prince": ("#2f7f86", "#24656b", "#e8b83a", "#d9a070", "long"),  # Siddhartha before he left: peacock silk, a gold circlet
+    "ascetic": ("#b9a988", "#9c8d6e", "#7a6a4c", "#c08f62", "short"),  # ...and after six years of hunger: rags, ribs, matted hair
     "osho_young": ("#f3eee0", "#ddd5c0", "#8a5a32", "#bd855e", "long"),
     "osho": ("#f4f1e8", "#dcd6c6", "#b9b2a0", "#c08a64", "long"),
     "osho_robe": ("#4a3f7a", "#3b3263", "#d8b04a", "#c08a64", "long"),
@@ -160,6 +164,12 @@ def looks(kind: str, robe: str, shade: str, acc: str, skin: str) -> dict:
         "teen": lambda: dict(top=messy(DARK), waist=line("M-12 -101 Q0 -88 12 -101", WHITE, 3) + p("M-20 -66 L20 -66 L24 -50 L-24 -50 Z", shade), pants="#3f5f8f"),
         "ballet": lambda: dict(back=bun(BROWN), top=parted(BROWN), waist=p("M-30 -60 L30 -60 L44 -40 L-44 -40 Z", "#d8ccd0"), pants="#f0e6e0"),
         "osho_boy": lambda: dict(top=messy(DARK), waist=line("M0 -100 L0 -76", "#b9a988", 2) + dot(0, -92, 1.8, "#8a5a32") + dot(0, -82, 1.8, "#8a5a32")),
+        "ramakrishna": lambda: dict(top=crop(DARK), beard=beard("#3a2f28", -88), waist=p("M-33 -99 L-14 -103 L36 -20 L14 -8 Z", "#fffaf0") + line("M-31 -97 L15 -9 M-15 -102 L35 -21", acc, 3.4)),
+        "vivekananda": lambda: dict(top=turban("#f0a040", "#c96c1c") + p("M36 -186 Q62 -176 56 -128 Q50 -118 42 -130 Q46 -160 30 -176 Z", "#f0a040"), waist=p("M-45 -56 Q0 -44 45 -56 L46 -42 Q0 -30 -46 -42 Z", acc) + line("M0 -100 L0 -54", shade, 3)),
+        "prince": lambda: dict(back=long_back(DARK, -96), top=crop(DARK) + '<ellipse cx="0" cy="-192" rx="17" ry="13" fill="#2a2320"/>' + p("M-47 -156 Q0 -176 47 -156 L47 -164 Q22 -178 12 -178 L0 -196 L-12 -178 Q-22 -178 -47 -164 Z", acc) + dot(0, -177, 4.5, "#c2342e"),
+                               waist=p("M-33 -99 L-16 -103 L34 -16 L12 -6 Z", "#d8487a") + line("M-25 -101 L23 -11", acc, 3) + p("M-26 -101 Q0 -72 26 -101 L20 -103 Q0 -82 -20 -103 Z", acc) + dot(0, -80, 4.5, "#c2342e")),
+        "ascetic": lambda: dict(back=long_back("#3a2c22", -74), top=messy("#3a2c22"), beard=long_beard("#3a2c22", -62).replace("#c9c4b6", "#5a4a3a"), wide=0.78,
+                                waist=p("M-27 -97 L27 -97 L23 -60 L-23 -60 Z", skin, 'stroke="none"') + line("M-20 -90 Q0 -82 20 -90 M-21 -81 Q0 -73 21 -81 M-20 -72 Q0 -64 20 -72 M0 -96 L0 -64", shade, 2.6)),
         "osho_young": lambda: dict(back=long_back(DARK, -98), top=p("M-47 -138 Q-52 -192 0 -192 Q52 -192 47 -138 Q44 -166 24 -176 Q0 -184 -24 -176 Q-44 -166 -47 -138 Z", DARK), beard=long_beard("#33291f", -58).replace("#c9c4b6", "#54473a"), waist=p("M-33 -99 L-18 -102 L26 -20 L6 -12 Z", "#d9c79a") + line("M-22 -96 L18 -18", "#b9a678", 2)),
         "osho": lambda: dict(back=long_back("#d9d4c8", -92), top=sides("#e4dfd3") + p("M-30 -172 Q0 -186 30 -172 Q0 -180 -30 -172 Z", "#e4dfd3"), beard=long_beard("#f1ede2", -32), waist=line("M-26 -96 L-30 -14 M26 -96 L30 -14", "#c9c2b0", 2.4)),
         "osho_robe": lambda: dict(back=long_back("#d9d4c8", -92), top=p("M-48 -150 Q-52 -210 0 -212 Q52 -210 48 -150 Q24 -162 0 -162 Q-24 -162 -48 -150 Z", "#3b3263") + line("M-48 -154 Q0 -170 48 -154", acc, 6) + dot(-20, -188, 3, acc) + dot(16, -194, 3, acc) + dot(0, -178, 2.4, acc), beard=long_beard("#f1ede2", -32), waist=p("M-33 -99 L-14 -102 L-8 -10 L-28 -8 Z M33 -99 L14 -102 L8 -10 L28 -8 Z", "#5c5092") + line("M-11 -60 L-8 -10 M11 -60 L8 -10", acc, 3)),
@@ -199,6 +209,8 @@ def looks(kind: str, robe: str, shade: str, acc: str, skin: str) -> dict:
 # A scene's `crowd` wears the place and time: cast art "crowd_<kind>" picks one of these (default: robed townsfolk).
 # Six to a crowd: (who they are drawn as, robe, sleeves)
 CROWDS = {
+    "east": [("farmer", "#8a9a4a", "#6f7d3a"), ("seeker", "#b5623a", "#954c2c"), ("dancer", "#4f7f9a", "#3f6780"), ("samurai", "#6a6a72", "#54545c"), ("farmer", "#a8734a", "#8a5c3a"), ("seeker", "#5a7a5a", "#476247")],
+    "monks": [("monk", "#c26a2a", "#a1541f"), ("monk", "#a33b3b", "#7f2a2a"), ("monk", "#b8802e", "#966522")] * 2,
     "modern": [("teen", "#3f7f8f", "#346a78"), ("reporter", "#c98a9a", "#b3707f"), ("agent", "#6b7486", "#586072"), ("sannyasini", "#5f8a5a", "#4e744a"),
                ("bob", "#8a6f9a", "#735b82"), ("townslady", "#c9a24a", "#ab873a")],
     "widow": [("red_agent", "#30242a", "#261c21")] * 6,
