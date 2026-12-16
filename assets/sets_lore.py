@@ -99,9 +99,15 @@ def skyfort():
     near=floor("#5e2b33","boards",8)+sofa(420,330,"#6b534c")+table(420,190,75,"#704931",y=FRONT)+lamp(700,220)+plant(2190,145,"#527b62")
     return far,mid,near
 
+def signs(c="#d8bcf5"):  # glowing signs cut in the arch's stones (its ring: centre 1200 577, mid radius 270) and down its legs
+    # invented: an eclipse, a crescent, a star, waves, a seed. Never letters or runes, which carry meanings of their own
+    glyphs=("M-12 0a12 12 0 1 0 24 0a12 12 0 1 0-24 0M-3 0h6","M6-14a14 14 0 1 0 0 28a11 14 0 0 1 0-28","M0-16q3 13 14 16-11 3-14 16-3-13-14-16 11-3 14-16","M-14-7q7-8 14 0t14 0M-14 7q7-8 14 0t14 0","M0-15q16 15 0 30q-16-15 0-30M0-4v8")
+    spots=[(1200+270*math.cos(math.radians(t)),577+270*math.sin(math.radians(t)),t+90)for t in range(195,346,15)]+[(1200+s*270,y,0)for s in(-1,1)for y in(625,680,735)]
+    return "".join(f'<g transform="translate({x:.0f} {y:.0f}) rotate({r})">'+S(glyphs[k%5],c,12,'opacity=".22"')+S(glyphs[k%5],c,5)+"</g>"for k,(x,y,r)in enumerate(spots))
+
 def vormir():  # the summit: an arch onto the stars and the needle peaks, columns, the stair, a dead eclipse
-    far=R(0,0,2400,785,"#382750",N)+sparks(60,7,560)+C(1550,220,130,"#191727",N)+C(1550,220,157,"none",'stroke="#e6b7a4" stroke-width="18"')+"".join(spire(x,780,w,h,"#7d639a")for x,w,h in((260,140,380),(700,110,300),(1060,150,420),(1330,120,330),(1900,170,460),(2200,120,320)))+hills(700,110,"#9b84a0",5,kind="peaks")+rocks(300,330,"#655568",FOOT,2)+rocks(2050,330,"#655568",FOOT,3)
-    mid=column(440,650,125,"#655568",FOOT)+column(1900,570,110,"#655568",FOOT)+arch(1200,470,440,"#655568",FOOT,thick=70)+steps(1200,680,5,"#7c6b7d",FOOT)+rocks(850,220,"#655568",FOOT,6)+rocks(1500,250,"#655568",FOOT,8)
+    far=R(0,0,2400,785,"#382750",N)+sparks(60,7,560)+stormbands(((-60,170,620,90),(640,120,560,70),(1760,190,700,100)),"#7d689f")+stormbands(((260,330,480,60),(880,420,420,55),(1180,340,380,50),(1980,390,460,60)),"#62508a")+C(1550,220,130,"#191727",N)+C(1550,220,157,"none",'stroke="#e6b7a4" stroke-width="18"')+"".join(spire(x,780,w,h,"#7d639a")for x,w,h in((260,140,380),(700,110,300),(1060,150,420),(1330,120,330),(1900,170,460),(2200,120,320)))+hills(700,110,"#9b84a0",5,kind="peaks")+rocks(300,330,"#655568",FOOT,2)+rocks(2050,330,"#655568",FOOT,3)
+    mid=column(440,650,125,"#655568",FOOT)+column(1900,570,110,"#655568",FOOT)+arch(1200,470,440,"#655568",FOOT,thick=70)+signs()+steps(1200,680,5,"#7c6b7d",FOOT)+rocks(850,220,"#655568",FOOT,6)+rocks(1500,250,"#655568",FOOT,8)
     near=floor("#5b4960","snow",6)+rug(1210,910,330,"#5a435d","#b69ab3",True)+rocks(200,230,"#70647a",FRONT,3)+rocks(2200,210,"#70647a",FRONT,4)
     return far,mid,near
 
@@ -159,11 +165,11 @@ def sparks(n,seed,y1=700,c="#f6e7ff"):  # stars: four-point glints and dots
     return "".join(P(f"M{x} {y-r}L{x+r*.25:.0f} {y}L{x} {y+r}L{x-r*.25:.0f} {y}ZM{x-r} {y}L{x} {y+r*.25:.0f}L{x+r} {y}L{x} {y-r*.25:.0f}Z",c,N) if r>9 else C(x,y,r*.35,c,N)for x,y,r in((rng.randint(0,2400),rng.randint(0,y1),rng.choice((5,6,7,12,16)))for _ in range(n)))
 
 def vormiredge():  # a shelf of rock that ends at stage x 1180 (1420 here): past it there is only sky, and the far peaks a long way down
-    far=R(0,0,2400,1080,"#35234e",N)+sparks(70,11,620)+hills(560,90,"#4a3263",13,kind="peaks")+hills(650,110,"#553d72",14,kind="peaks")+C(1850,260,170,"#161424",N)+C(1850,260,200,"none",'stroke="#e9bea8" stroke-width="20"')+C(1850,260,300,"#e9bea8",N+' opacity=".10"')
+    far=R(0,0,2400,1080,"#35234e",N)+sparks(70,11,620)+stormbands(((-40,180,640,95),(700,130,600,75),(1240,220,420,60),(2060,170,420,70)),"#86698f")+stormbands(((240,360,460,60),(900,400,480,60),(1330,340,360,45),(2080,420,380,55)),"#694f7c")+hills(560,90,"#4a3263",13,kind="peaks")+hills(650,110,"#553d72",14,kind="peaks")+C(1850,260,170,"#161424",N)+C(1850,260,200,"none",'stroke="#e9bea8" stroke-width="20"')+C(1850,260,300,"#e9bea8",N+' opacity=".10"')
     far+="".join(spire(x,900,w,h,"#7d639a")for x,w,h in((760,150,420),(1010,110,330),(1290,170,500),(1560,120,360),(2050,190,560),(2290,130,380)))+R(0,800,2400,70,"#c9a9d6",f'{N} opacity=".35"')+hills(880,150,"#6b4f80",6,kind="peaks")+"".join(spire(x,1000,w,h,"#5f4a7c")for x,w,h in((880,120,330),(1180,90,250),(1700,150,420),(1950,100,280)))+hills(1000,110,"#503a66",9,kind="peaks")+inkclouds(960,"#8a6f9c",5,6,1.0,40)
     mid=column(250,620,120,"#57495e",FOOT)+column(560,460,120,"#57495e",FOOT)+R(170,150,470,44,"#65566d")+column(1050,300,100,"#57495e",FOOT)+P("M995 485l40-28 30 18 22-20 18 26z","#57495e")+rocks(860,300,"#57495e",FOOT,3)+rocks(1180,200,"#57495e",FOOT,5)
     c="#5d4f6b"
-    near=P("M0 776H1360L1420 800L1390 880L1408 960L1360 1080H0Z",c)+P("M0 776H1360L1420 800L1360 826H0Z",lt(c,.22))+P("M1360 826L1420 800L1390 880L1408 960L1360 1080H1250L1300 950Z",dk(c,.34),N)+"".join(S(f"M{x} 840q-18 70 12 150",dk(c,.3),5)for x in(140,360,600,820,980,1180))+"".join(E(x,y,w,7,lt(c,.34),N)for x,y,w in((200,806,90),(520,812,120),(850,804,80),(1230,812,70)))+rocks(210,230,"#73657b",FRONT,2)+P("M1500 1010l60-34 70 20 40 60-90 24h-80z",dk(c,.2))+P("M1760 1060l40-30 60 12 20 38h-110z",dk(c,.2))
+    near=P("M0 776H1360L1420 800L1390 880L1408 960L1360 1080H0Z",c)+P("M0 776H1360L1420 800L1360 826H0Z",lt(c,.22))+P("M1360 826L1420 800L1390 880L1408 960L1360 1080H1250L1300 950Z",dk(c,.34),N)+"".join(S(f"M{x} 840q-18 70 12 150",dk(c,.3),5)for x in(140,360,600,820,980,1180))+"".join(S(f"M{x} {y}l{w*.3:.0f} 9 {w*.25:.0f}-7 {w*.45:.0f} 6",dk(c,.28),5)for x,y,w in((20,880,300),(380,905,260),(700,870,240),(960,900,280),(90,965,260),(430,990,300),(800,970,320),(1120,1010,180)))+"".join(E(x,y,w,7,lt(c,.34),N)for x,y,w in((200,806,90),(520,812,120),(850,804,80),(1230,812,70)))+rocks(210,230,"#73657b",FRONT,2)+P("M1500 1010l60-34 70 20 40 60-90 24h-80z",dk(c,.2))+P("M1760 1060l40-30 60 12 20 38h-110z",dk(c,.2))
     return far,mid,near
 
 def windpump(x,y=FOOT,h=330,c="#7d848a"):  # a farm's wind pump: a lattice tower, the tail vane, a wheel of blades
@@ -214,9 +220,20 @@ def inkclouds(y,c="#f4f3df",seed=1,n=5,s=1.0,spread=60):  # comic cumulus: a key
         o+=sway(x,yy,"".join(E(a,b,r,r*.62,"none",'stroke="var(--line, #2b2118)" stroke-width="7"')for a,b,r,_ in lobes)+"".join(E(a,b,r,r*.62,f,N)for a,b,r,f in lobes)+E(x-30*k,yy-34*k,40*k,25*k,lt(c,.5),N),"bob")
     return o
 
+def stormbands(spots,c):  # long torn banks of storm cloud: (x, y, length, depth), a bumpy inked crown over a flat, ragged foot
+    o=""
+    for x,y,w,h in spots:
+        rng,n=random.Random(x*7+y),max(5,round(w/90));d=f"M{x} {y}"
+        for i in range(n):
+            top=lambda t:y-h*math.sin(math.pi*t)**.7
+            x1=x+w*(i+1)/n;d+=f"Q{x+w*(i+.5)/n:.0f} {top((i+.5)/n)-rng.randint(18,38):.0f} {x1:.0f} {top((i+1)/n) if i<n-1 else y:.0f}"
+        d+=f"Q{x+w*.8:.0f} {y+h*.3:.0f} {x+w*.55:.0f} {y+h*.1:.0f}T{x} {y}Z"
+        o+=sway(x+w/2,y,P(d,c)+S(f"M{x+w*.16:.0f} {y-h*.28:.0f}q{w*.16:.0f}-{h*.3:.0f} {w*.34:.0f}-{h*.12:.0f}M{x+w*.56:.0f} {y-h*.3:.0f}q{w*.12:.0f}-{h*.2:.0f} {w*.24:.0f} 0",lt(c,.35),6),"bob")
+    return o
+
 def openair():  # the open sky (the stage's own: day, dusk or night): inked cloud banks at three depths, the land far below
     far=below(820)+S("M80 200q260-30 520-6M700 120q300-26 560 4M1500 230q240-24 480 0M1900 150q200-20 380 6","#ffffff",6,'opacity=".55"')+inkclouds(770,"#eef0e2",3,4,.6,30)+inkclouds(330,"#f4f3df",5,3,.8,90)
-    mid=inkclouds(540,"#f4f3df",4,4,1.2,120)+inkclouds(140,"#f4f3df",6,3,1.0,50)
+    mid=inkclouds(250,"#eef0e2",14,7,.5,70)+inkclouds(460,"#eef0e2",16,7,.45,60)+inkclouds(600,"#f4f3df",4,6,.8,60)+inkclouds(140,"#f4f3df",6,4,.8,50)+crows(((620,330,1.2),(690,300,1),(760,322,1.1),(1540,250,1),(1610,225,.9),(1690,246,1.1)),"#3a3f52")
     near=inkclouds(1010,"#f4f3df",8,5,1.4,30)+inkclouds(10,"#f4f3df",9,3,1.6,20)
     return far,mid,near
 

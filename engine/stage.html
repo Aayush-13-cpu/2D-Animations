@@ -84,7 +84,7 @@ const THEMES = {
   // dust in the beam, chiaroscuro close-ups
   gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.4], shadow: 0.42,
             moods: { joy: "#b07a1f", love: "#a04a3c", calm: "#2f7466", sad: "#2d5278", fear: "#4b3d70", anger: "#8e2f25", will: "#9a5f22" }, card: 0.86,
-            deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, dipLen: 24, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.16, 0.42], fg: "#120c0a" },
+            deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, dipLen: 24, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.10, 0.28], fg: "#120c0a" },
   // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette
   lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.42], shadow: 0.34,
             moods: { joy: "#f0a92e", love: "#d4567a", calm: "#2f7fae", sad: "#2f5590", fear: "#57408f", anger: "#c23a2e", will: "#d9702a" }, card: 0.9,
@@ -1016,9 +1016,9 @@ function buildSfx(d, parent, sc) {  // a sound effect: big tilted letters on a j
     },
   };
 }
-function buildFocus(d, parent) {  // comic focus lines: dark wedges from the panel edges toward the subject, flickering
-  const g = el("g", {}, parent), R = Math.hypot(W, H);
-  const sets = [0, 1].map(k => {
+function focusLines(g) {  // comic focus lines: two drawings of dark wedges from the panel edges toward the subject
+  const R = Math.hypot(W, H);
+  return [0, 1].map(k => {
     const r = rng(31 + k), p = [];
     for (let i = 0; i < 70; i++) {
       const a = r() * 2 * Math.PI, w = 0.004 + r() * 0.012, r0 = Math.min(W, H) * (0.38 + r() * 0.16);
@@ -1027,6 +1027,9 @@ function buildFocus(d, parent) {  // comic focus lines: dark wedges from the pan
     }
     return el("path", { d: p.join(" "), fill: "#111111" }, g);
   });
+}
+function buildFocus(d, parent) {  // ...flickering over the picture
+  const g = el("g", {}, parent), sets = focusLines(g);
   return {
     g, fit() {}, render(s, f) {
       const life = lifetime(d, s, f);
@@ -1145,7 +1148,7 @@ const FX_BUILDERS = {
 };
 
 // ---------- stage ----------
-let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, RAYS = null, LOOK = [], current = -1;
+let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, RAYS = null, INKLINES = null, LOOK = [], current = -1;
 let SHAFT = null, BLOOM = null;
 async function init() {
   const video = PARAMS.get("video");
@@ -1198,6 +1201,11 @@ async function init() {
       RAYS = el("g", { opacity: 0 }, world);  // strong feelings get slow rays behind the head
       const spin = el("g", {}, RAYS);
       for (let i = 0; i < 14; i++) el("path", { d: `M0 0 L${1500 * Math.cos((i * Math.PI) / 7 - 0.1)} ${1500 * Math.sin((i * Math.PI) / 7 - 0.1)} L${1500 * Math.cos((i * Math.PI) / 7 + 0.1)} ${1500 * Math.sin((i * Math.PI) / 7 + 0.1)} Z`, fill: "#ffffff" }, spin);
+      if (TH.style === "flat") {  // a comic panel of feeling: ink lines close in on the face, redrawn every 6 frames
+        INKLINES = el("g", { opacity: 0 }, world);
+        const sets = focusLines(INKLINES);
+        LOOK.push(f => sets.forEach((p, i) => p.setAttribute("display", (Math.floor(f / 6) % 2) === i ? "inline" : "none")));
+      }
       LOOK.push(f => { if (RAYS.getAttribute("opacity") !== "0") spin.setAttribute("transform", `translate(${W / 2} ${H * 0.42}) rotate(${(f * 0.16).toFixed(2)})`); });
     }
     const g = el("g", {}, world);
@@ -1358,6 +1366,7 @@ function renderFrame(frameNumber, fps = 30) {
   HAZE.setAttribute("fill", mood ? `url(#mood-${mood})` : veil);
   HAZE.setAttribute("opacity", mood ? TH.card : tight ? close : sh.focus ? medium : 0);
   RAYS.setAttribute("opacity", mood && ["joy", "anger", "fear", "will"].includes(mood) && !TH.twos ? 0.13 : 0);
+  INKLINES?.setAttribute("opacity", mood ? 0.4 : 0);
   for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
   const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
   FRONT.setAttribute("display", wide ? "inline" : "none");

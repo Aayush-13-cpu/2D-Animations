@@ -167,7 +167,7 @@ def stresses(ws: list[dict], lo: int, hi: int, gap: int, lead: int = 8) -> list[
 def talk_pose(body: dict, k: int) -> dict:
     """The k-th talking gesture: the feeling's pose, open hands, a smaller feeling with the head tilted, open hands
     mirrored, the smaller feeling tilted the other way."""
-    small = lambda tilt: {**{j: round(v * 0.75, 1) for j, v in body.items()}, "head": tilt}
+    small = lambda tilt: {**{j: round(v * 0.55, 1) for j, v in body.items()}, "head": tilt}
     o = POSES["open"]
     mirrored = {"arm_left": -o["arm_right"], "forearm_left": -o["forearm_right"], "arm_right": -o["arm_left"], "forearm_right": -o["forearm_left"]}
     # the reference's speaker moves the head with every pose change, not only the hands
@@ -206,6 +206,9 @@ SOFT = {"gospel", "zen"}
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
 DRIFT = {"lore": 1.15, "gospel": 1.3, "zen": 1.05}  # raised 2026-12-09 (twice): gate inside motion gospel 37, zen 21.6 (bars 40, 24)
+# ...but TED-Ed's camera stands still in 80% of its time and lets the figures move: a zen conversation drifts in one shot of
+# HOLD, the others are locked off (walks, pushes, inserts and places keep their moves)
+HOLD = {"zen": 5}
 DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.015  # per second: zoom factor, pan in frame widths (study.py at 640 px: the
 # reference camera slides in 74% of moments, median ~1.4 % of the width a second; its pushes slide too)
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
@@ -1331,12 +1334,12 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 after = F(ws[k + 1]["start"]) if k + 1 < len(ws) else b + 99
                 if after - b > 4:
                     add(speaker, b, mouth="X")
-            body = EMOTION_BODY.get(feeling.get(speaker["who"])) or POSES["explain"]
+            body = {j: round(v * min(vigor, 1.25), 1) for j, v in (EMOTION_BODY.get(feeling.get(speaker["who"])) or POSES["explain"]).items()}
             # hands beat on the stressed words, about every 0.6 s as a reference explainer's speaker does, through
             # five shapes of the line's feeling so the rhythm never reads as a loop
             for k, g in enumerate(stresses(ws, f0 - 6, f1 - 10, 18)):
                 if not near(speaker, g, 8):
-                    add(speaker, g, ease=max(3, round(8 / vigor)), pose=talk_pose(body, k))
+                    add(speaker, g, ease=8, pose=talk_pose(body, k))  # seen to travel: at 4-5 frames it read as a snap and a freeze (Codex, 2026-12-16)
             add(speaker, f1 + 6, ease=10, pose=rest_arms(posture(speaker["item"]["beats"], f1)))
             there = [q for q in people if q is not speaker and q["item"].get("enter_frame", 0) <= f0 < (q["item"].get("exit_frame") or 10 ** 9)]
             to = ln.get("to") if ln.get("to") in byid else there[0]["who"] if len(there) == 1 else None  # two on stage: said to the other
@@ -1832,7 +1835,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
                 kind, why, subj = "reaction", f"{listener['asset']} listens to {spk['asset']}", listener
             else:
                 kind, why, subj = "close", f"{spk['asset']} speaks: on the speaker", spk
-        elif thing is not None and (s1 - s0) >= 1.4 * FPS and last[0] != "insert" and s0 - shown.get(thing["asset"], -10**9) > 20 * FPS:  # the same teapot once per 20 s
+        elif thing is not None and (s1 - s0) >= 1.0 * FPS and last[0] != "insert" and s0 - shown.get(thing["asset"], -10**9) > 20 * FPS:  # the same teapot once per 20 s
             kind, why, subj = "insert", f"the words name the {thing['asset']}: cut in on it", thing
         elif mob and cue[2] is not None and not (walking and walking[2] is cue[2]):
             kind, why, subj = "full", "the crowd acts: the shot is theirs", None
@@ -1911,7 +1914,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
                 cx, cy = sx, sy - 143 * ss
             c0, c1 = drift(z, cx, cy, (s1 - s0) / FPS, i + n, theme)
         elif leads or mob:  # explainer framing: people fill the frame (waist-up when they stand close)
-            z, cx, cy = fit(leads + mob, 0.74)
+            z, cx, cy = fit(leads + mob, SIZE["full"])
             c0, c1 = drift(z, cx, cy, (s1 - s0) / FPS, i + n, theme)
         else:  # scenery or objects only: a slow pan across them (alternating direction), else ease in
             z, cx, cy = fit([], 0.3, focus or [960])
@@ -1926,6 +1929,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {}),
                 **({"_subject": subj["id"]} if subj is not None else {}), **({"_mob": True} if mob else {}), **({"_with": set(two[n])} if n in two else {}),
+                **({"_hold": True} if kind in ("medium", "full", "close", "reaction") and (i + n) % HOLD.get(theme, 1) else {}),
                 **({"_pull": (PULL[theme] ** min(1.0, (s1 - s0) / FPS / 3), math.copysign(1, span))} if kind == "establishing" and theme in PULL else {})}  # (for compose())
         if frames:
             shot["camera_frames"] = frames
@@ -2307,7 +2311,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
 
 # How big a figure stands in the frame: its height (hair to feet) in frame heights, by kind of shot
 FACE_ACTS = {"nod", "shake", "look", "listen", "laugh", "weep", "scream", "stand", "appear", "vanish"}  # read on the face: a close-up may hold them
-SIZE = {"close": 1.32, "reaction": 1.2, "push": 1.32, "medium": 0.98, "full": 0.74, "tracking": 0.64, "establishing": 0.42}
+SIZE = {"close": 1.32, "reaction": 1.2, "push": 1.32, "medium": 0.98, "full": 0.86, "tracking": 0.64, "establishing": 0.42}
 MIN_SIZE = 0.46  # nobody a line is about stands smaller than this, outside an establishing shot
 TALL, HALF = 212, 54  # a figure's height with its hair and half its width at the shoulders, at scale 1
 
@@ -2501,6 +2505,8 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
         c0, c1 = best[1]
         if all(abs(c0[q] - c1[q]) < (0.004 if q == "zoom" else 4) for q in ("x", "y", "zoom")):  # clamped still: never a locked frame
             c0 = cam(c0["zoom"] * 1.05, c0["x"] + 960, c0["y"] + 540)
+        if sh.get("_hold") and kind in ("medium", "full", "close", "reaction"):
+            c0 = c1
         sh.update(shot=kind, camera=c0, camera_end={**c1, "easing": "linear"})
         if kind == "full":
             sh["focus"] = False
@@ -2537,7 +2543,7 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
         if not more:
             break
     for sh in shots:
-        for q in ("_subject", "_mob", "_with", "_pull"):
+        for q in ("_subject", "_mob", "_with", "_pull", "_hold"):
             sh.pop(q, None)
 
 
