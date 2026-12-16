@@ -58,7 +58,7 @@ def main() -> int:
     if "--no-codex" in a:
         return 0
     images = [d / "study_motion.jpg", tile(d, out)]
-    ref_motion = ROOT / "review" / "out" / "study" / "reference_motion.jpg"
+    ref_motion = ROOT / "review" / "out" / "study" / f"ref_{genre}_motion.jpg"  # study.py on <genre>/reference/*.mp4 --name ref_<genre>
     if ref_motion.exists():
         images.append(ref_motion)
     prompt = f"""You are the CHECKER and VALIDATOR of a 2D explainer pipeline; Claude implements what you decide.
