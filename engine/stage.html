@@ -72,7 +72,7 @@ const FLAT_SKIES = {
   dawn:  { top: "#7d8fd6", bottom: "#ffc79a", orb: [1660, 600, 78, "#fff1c4"], tint: ["#ffe2cc", 0.5], cloud: "#ffe3d2" },
   day:   { top: "#4fa9e6", bottom: "#c8ecfb", orb: [1650, 200, 64, "#fff9dc"], tint: ["#ffffff", 0], cloud: "#f4fbff" },
   dusk:  { top: "#4b3a8c", bottom: "#ff9a55", orb: [480, 640, 92, "#ffdf8c"], tint: ["#ffbf9e", 0.6], cloud: "#d9779a" },
-  night: { top: "#0b1330", bottom: "#2c3d7c", orb: [1660, 180, 54, "#f2f1da"], tint: ["#9aa6e0", 0.65], cloud: "#243262", stars: 110 },  // moonlit, not murky: the reference's nights keep their sets legible
+  night: { top: "#0b1330", bottom: "#2c3d7c", orb: [1660, 180, 54, "#f2f1da"], tint: ["#9aa6e0", 0.65], cloud: "#4c5f9e", stars: 110 },  // moonlit, not murky: the reference's nights keep their sets legible
   storm: { top: "#2e3746", bottom: "#75839a", orb: null, tint: ["#a8b4c8", 0.68], cloud: "#465264" },
 };
 // Look of each channel, taken from its genre's target video (<genre>/reference): title font and weight, text colours
@@ -428,6 +428,7 @@ function buildText(d, parent, sc) {
     for (const [o, a] of [[0, 0], [0.5, 0.16], [1, 0]]) el("stop", { offset: o, "stop-color": TH.accent, "stop-opacity": a }, lg);
     sweep = [el("rect", { width: W, height: H, fill: `url(#${gid})`, display: "none" }, parent), lg];
   }
+  const cover = card && TH.deco === "burst" ? el("g", { display: "none" }, parent) : null, rush = cover && focusLines(cover, mix(TH.plate, TH.accent, 0.75));  // a comic cover: lines rush at the title
   const g = el("g", {}, parent);
   const n = el("text", {
     "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.display ? TH.display : BODY, "font-weight": st.display ? TH.weight : 700,
@@ -480,6 +481,10 @@ function buildText(d, parent, sc) {
         sweep[0].setAttribute("display", life ? "inline" : "none");
         const x = -900 + 22 * (f - d.enter_frame);
         sweep[1].setAttribute("gradientTransform", `translate(${x} 0)`);
+        if (cover) {
+          cover.setAttribute("display", life ? "inline" : "none"); if (life) cover.setAttribute("opacity", (0.8 * life.pOut).toFixed(3));
+          rush.forEach((q, i) => q.setAttribute("display", (Math.floor(f / 6) % 2) === i ? "inline" : "none"));
+        }
       }
       if (!life) return hide(g);
       g.setAttribute("display", "inline");
@@ -666,7 +671,11 @@ async function buildDevice(d, parent, sc) {
     el("rect", { width: W, height: H, fill: `url(#${id})` }, c);
     const spin = el("g", { opacity: 0.1 }, c);
     for (let i = 0; i < 12; i++) el("path", { d: `M0 0 L${1400 * Math.cos(i * Math.PI / 6 - 0.11)} ${1400 * Math.sin(i * Math.PI / 6 - 0.11)} L${1400 * Math.cos(i * Math.PI / 6 + 0.11)} ${1400 * Math.sin(i * Math.PI / 6 + 0.11)} Z`, fill: "#fff" }, spin);
-    return p => spin.setAttribute("transform", `translate(${W / 2} ${H * 0.45}) rotate(${(p * 0.2).toFixed(2)})`);
+    const rush = TH.style === "flat" ? focusLines(el("g", { opacity: 0.4 }, c)) : [];
+    return p => {
+      spin.setAttribute("transform", `translate(${W / 2} ${H * 0.45}) rotate(${(p * 0.2).toFixed(2)})`);
+      rush.forEach((q, i) => q.setAttribute("display", (Math.floor(p / 6) & 1) === i ? "inline" : "none"));
+    };
   };
   const tone = { headline: TH.moods.will, carve: TH.moods.calm, many: TH.moods.joy, list: TH.plate, route: TH.moods.sad }[d.graphic];
   if (d.graphic === "headline") {  // a front page spins in: the headline, a deck, a photograph of who it is about
@@ -1016,7 +1025,7 @@ function buildSfx(d, parent, sc) {  // a sound effect: big tilted letters on a j
     },
   };
 }
-function focusLines(g) {  // comic focus lines: two drawings of dark wedges from the panel edges toward the subject
+function focusLines(g, fill = "#111111") {  // comic focus lines: two drawings of dark wedges from the panel edges toward the subject
   const R = Math.hypot(W, H);
   return [0, 1].map(k => {
     const r = rng(31 + k), p = [];
@@ -1025,7 +1034,7 @@ function focusLines(g) {  // comic focus lines: two drawings of dark wedges from
       const pt = (rad, ang) => `${(W / 2 + rad * Math.cos(ang)).toFixed(0)} ${(H / 2 + rad * Math.sin(ang)).toFixed(0)}`;
       p.push(`M${pt(r0, a)} L${pt(R, a - w)} L${pt(R, a + w)} Z`);
     }
-    return el("path", { d: p.join(" "), fill: "#111111" }, g);
+    return el("path", { d: p.join(" "), fill }, g);
   });
 }
 function buildFocus(d, parent) {  // ...flickering over the picture
@@ -1065,6 +1074,11 @@ function buildSky(name, parent) {
     const st = el("circle", { cx: x, cy: y, r: rad, fill: "#fbfbe8", opacity: 0.45 + r() * 0.5 }, g), ph = r() * 6;
     if (big) LOOK.push(f => st.setAttribute("opacity", (0.6 + 0.4 * Math.sin(f / 17 + ph)).toFixed(2)));
   }
+  if (stars && TH.style === "flat") for (let i = 0; i < 34; i++) {  // comic stars: four points, each twinkling in its turn
+    const q = 9 + r() * 13, t = q * 0.2, x = (-240 + r() * 2400).toFixed(0), y = (20 + r() * 560).toFixed(0), ph = r() * 6;
+    const st = el("path", { d: `M0 ${-q} L${t} ${-t} L${q} 0 L${t} ${t} L0 ${q} L${-t} ${t} L${-q} 0 L${-t} ${-t} Z`, fill: "#f4f0d2" }, g);
+    LOOK.push(f => st.setAttribute("transform", `translate(${x} ${y}) scale(${(0.85 + 0.3 * Math.sin(f / 15 + ph)).toFixed(3)})`));
+  }
   if (sk.orb) {  // the sun or moon in its own glow
     const [x, y, rad, c] = sk.orb, gl = el("radialGradient", { id: `orb_${name}` }, defs), soft = TH.style === "brush" ? 0 : name === "night" ? 5 : 8;
     if (soft) {
@@ -1074,7 +1088,7 @@ function buildSky(name, parent) {
     el("circle", { cx: x, cy: y, r: rad, fill: c }, g);
   }
   if (sk.cloud) {  // clouds drift on their own wind: torn facets (paint), brushed puffs (brush), soft flat banks (flat)
-    const clouds = [...Array(name === "storm" ? 9 : 5)].map((_, i) => {
+    const clouds = [...Array(TH.style === "flat" ? 12 : name === "storm" ? 9 : 5)].map((_, i) => {
       const c = el("g", { opacity: TH.style === "paint" ? 0.5 : 0.92 }, g), w = 130 + r() * 130, h = w * (0.26 + r() * 0.12);
       if (TH.style === "paint") {
         const top = [...Array(6)].map((_, k) => [(-1 + (k + 0.5) / 3) * w, -h * (0.5 + 0.6 * r()) * Math.sin(((k + 0.8) / 6.6) * Math.PI)]);
@@ -1082,8 +1096,18 @@ function buildSky(name, parent) {
         el("path", { d: `M${pts.map(q => q.map(v => v.toFixed(0)).join(" ")).join(" L")} Z`, fill: sk.cloud }, c);
       } else {
         const puffs = [[-0.75, 0, 0.5], [-0.3, -0.35, 0.72], [0.2, -0.5, 0.8], [0.65, -0.12, 0.6], [1.0, 0.05, 0.36]].map(([a, b, q]) => [a * w, b * h * (0.8 + r() * 0.4), q * h]);
-for (const [x, y, q] of puffs) el("ellipse", { cx: x.toFixed(0), cy: y.toFixed(0), rx: (q * 1.25).toFixed(0), ry: q.toFixed(0), fill: sk.cloud }, c);
+        const bank = { x: -w * 1.1, y: h * 0.05, width: w * 2.4, height: h * 0.5, rx: h * 0.25 }, oval = ([x, y, q]) => ({ cx: x.toFixed(0), cy: y.toFixed(0), rx: (q * 1.25).toFixed(0), ry: q.toFixed(0) });
+        if (TH.style === "flat") {  // a key line round the whole bank (drawn first, under the fills)
+          const key = { fill: "none", stroke: TH.ink, "stroke-width": 9, opacity: 0.8 };
+          for (const p of puffs) el("ellipse", { ...oval(p), ...key }, c);
+          el("rect", { ...bank, ...key }, c);
+        }
+        for (const [x, y, q] of puffs) el("ellipse", { cx: x.toFixed(0), cy: y.toFixed(0), rx: (q * 1.25).toFixed(0), ry: q.toFixed(0), fill: sk.cloud }, c);
         el("rect", { x: -w * 1.1, y: h * 0.05, width: w * 2.4, height: h * 0.5, rx: h * 0.25, fill: sk.cloud }, c);
+        if (TH.style === "flat") {  // a lit crown and a shaded belly
+          for (const [x, y, q] of puffs.slice(1, 4)) el("ellipse", { cx: (x - q * 0.2).toFixed(0), cy: (y - q * 0.3).toFixed(0), rx: (q * 0.8).toFixed(0), ry: (q * 0.5).toFixed(0), fill: mix(sk.cloud, "#ffffff", 0.35) }, c);
+          el("rect", { x: -w * 0.95, y: h * 0.32, width: w * 2.1, height: h * 0.2, rx: h * 0.1, fill: mix(sk.cloud, TH.ink, 0.25) }, c);
+        }
       }
       return [c, r() * wrap, 60 + r() * (name === "storm" ? 260 : 330), 0.2 + r() * 0.35];
     });

@@ -1216,13 +1216,13 @@ LANDS["isle"] = (  # an empty island far out at sea: open water to the horizon, 
 LANDS["isle_lore"] = (  # the island in the lore look: a lighthouse on the far point, a ship's lights, the moon's path, palms framing it
     LANDS["isle"][0] + sets_lore.inkclouds(575, "#c9d3ea", 21, 6, 0.55, 25) + '<path d="M1300 642 Q1600 590 1960 642 Z" fill="#4f6a66"/>' + "".join(kit.C(x, 628 + (x * 7) % 10, 3.5, "#ffe9a0", kit.N) for x in range(1440, 1840, 34))
     + '<path d="M-20 660 Q180 560 560 652 Z" fill="#5f7a70"/>' + kit.block(330, 470, 44, 186, "#e8e2d4") + "".join(kit.R(330, y, 44, 22, "#b5483a", kit.N) for y in (500, 560, 620))
-    + kit.R(322, 446, 60, 26, "#3a3f48") + kit.C(352, 458, 13, "#fff1b2", kit.N) + kit.P("M352 458 L960 390 L960 530 Z", "#fff1b2", f'{kit.N} opacity=".16"')
+    + kit.R(322, 446, 60, 26, "#3a3f48") + kit.C(352, 458, 13, "#fff1b2", kit.N) + "".join(kit.P(f"M352 458 L{x} {458 - (x - 352) * .11:.0f} L{x} {458 + (x - 352) * .11:.0f} Z", "#fff1b2", f'{kit.N} opacity=".035"') for x in range(700, 2600, 240))
     + kit.G(kit.P("M1820 640 h240 l-30 22 h-190 Z", "#3a3f48") + kit.R(1880, 612, 90, 28, "#e8e2d4") + kit.S("M1925 612 V570", "#3a3f48", 5)) + "".join(kit.C(x, 626, 4, "#ffe9a0", kit.N) for x in (1892, 1912, 1932, 1952))
     + kit.G(kit.R(1180, 672, 330, 14, "#8a6a4a") + "".join(kit.R(x, 680, 10, 40, "#6a4a32") for x in range(1190, 1510, 64))) + kit.boat(1450, 200, "#a8563a", 684),  # a jetty, a boat tied up
     LANDS["isle"][1] + "".join(kit.tree(x, "palm", h, "#4f7a4a", y=kit.FOOT, seed=x) for x, h in ((300, 560), (720, 440), (1720, 480), (2120, 560)))
     + kit.house(1060, "cabin", 260, 170, "#c9a06a", "#6a4a32", 712, seed=31) + "".join(kit.S(f"M{x} 712 V760", "#6a4a32", 8) for x in (950, 1170))  # a bungalow up on the dune
     + "".join(kit.G(kit.S(f"M{x} 780 V600", "#6a4a32", 8)) + kit.sway(x, 600, kit.P(f"M{x - 14} 600 q0 -30 14 -52 q14 22 14 52 Z", "#f5b54a") + kit.P(f"M{x - 6} 600 q0 -16 6 -26 q6 10 6 26 Z", "#fff1b2", kit.N)) for x in (860, 1300)),  # torches
-    LANDS["isle"][2],
+    LANDS["isle"][2] + sets_lore.beach(17),
 
 )
 
@@ -1385,6 +1385,8 @@ LANDS["hall_lore"] = (  # a modern press hall: a blue backdrop of logo panels, f
 
 LANDS["room_lore"] = (  # a modern family home: a big window on the suburb, a sofa, lamp, shelves, framed photos, a TV
     '<path d="M-20 -20 L2420 -20 L2420 870 L-20 870 Z M1500 180 L1500 580 L2060 580 L2060 180 Z" fill="#d9cdb8" fill-rule="evenodd"/><rect y="640" width="2400" height="220" fill="#c9bca4"/><path d="M0 640 L2400 640" stroke="#a89a80" stroke-width="6"/>'
+    + "".join(f'<path transform="translate({x} {y})" d="M0-24q15 13 0 28q-15-13 0-28M0 4v22M0 14q13-2 18-15M0 14q-13-2-18-15" fill="none" stroke="#a8946f" stroke-width="5" stroke-linecap="round"/>'
+              for j, y in enumerate(range(96, 620, 88)) for x in range(40 + 52 * (j % 2), 2400, 104) if not 1460 < x < 2100 or not 140 < y < 620) +  # wallpaper: a sprig, half-drop
     '<path d="M1500 580 L1500 470 L1600 470 L1600 420 L1700 420 L1700 500 L1800 500 L1800 450 L1900 450 L1900 520 L2060 520 L2060 580 Z" fill="#5a6a80"/>'  # the suburb, under whatever sky the scene has
     + f'<g stroke="{INK}" stroke-width="5" fill="none"><rect x="1500" y="180" width="560" height="400"/><path d="M1780 180 L1780 580 M1500 380 L2060 380" stroke-width="8" stroke="#f4f0e6"/></g>',
     f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round">'

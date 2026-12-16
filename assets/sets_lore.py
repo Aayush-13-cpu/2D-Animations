@@ -196,11 +196,30 @@ def cloudsea(x0,x1,y,h,c,seed=1):  # cloud tops seen from above: an inked, bumpy
         w=min(rng.randint(60,150),x1-x);d+=f"A{w/2:.0f} {w*.4:.0f} 0 0 1 {x+w} {y+rng.randint(-14,14) if x+w<x1 else y}";x+=w
     return P(d+f"V{y+h}Z",c,'stroke="var(--line, #2b2118)" stroke-width="5"')+R(x0,y+h*.55,x1-x0,h*.45,dk(c,.1),N)
 
+def undergrowth(seed=1,n=46,leaf="#3f6f2e"):  # the forest floor between the paths: grass tufts, small ferns, fallen leaves, mushrooms
+    rng,o=random.Random(seed),""
+    for i in range(n):
+        x,y=(i*53+rng.randint(0,40))*2400//(n*53),rng.randint(850,1060);k=rng.uniform(.8,1.5)
+        if i%6==5: o+=E(x,y,9*k,16*k,"#e8dcc0")+P(f"M{x-24*k:.0f} {y-10*k:.0f}q{24*k:.0f}-{34*k:.0f} {48*k:.0f} 0Z","#b8452f")
+        elif i%3==0: o+="".join(E(x+rng.randint(-60,60),y+rng.randint(-14,14),11,6,c)for c in("#c98a3a","#a8562e","#d8b04a"))
+        else: o+=S("".join(f"M{x} {y}q{dx*.3*k:.0f}-{h*.7*k:.0f} {dx*k:.0f}-{h*k:.0f}"for dx,h in((-34,30),(-18,52),(0,62),(20,50),(36,28))),leaf,6)
+    return o
+
+def beach(seed=1,n=40):  # sand close up: wind ripples, shells, a starfish here and there, tufts of marram
+    rng,o=random.Random(seed),""
+    for i in range(n):
+        x,y=(i*53+rng.randint(0,40))*2400//(n*53),rng.randint(870,1060);k=rng.uniform(.8,1.4)
+        if i%10==4: o+=P("M"+"L".join(f"{x+(24 if q%2==0 else 9)*k*math.sin(q*math.pi/5):.0f} {y-(24 if q%2==0 else 9)*k*.7*math.cos(q*math.pi/5):.0f}"for q in range(10))+"Z","#d9704a")
+        elif i%5==2: o+=P(f"M{x-15*k:.0f} {y}q{15*k:.0f}-{30*k:.0f} {30*k:.0f} 0q{-15*k:.0f} {9*k:.0f} {-30*k:.0f} 0Z","#f3e3d3")+S(f"M{x} {y+2}v{-14*k:.0f}M{x-6} {y+2}l-3{-10*k:.0f}M{x+6} {y+2}l3{-10*k:.0f}","#a88a78",3)
+        elif i%5==0: o+=S("".join(f"M{x} {y}q{dx*.3*k:.0f}-{h*.7*k:.0f} {dx*k:.0f}-{h*k:.0f}"for dx,h in((-30,34),(-12,56),(10,60),(30,38))),"#7d8f4e",6)
+        else: o+=S(f"M{x-50*k:.0f} {y}q{25*k:.0f}-{12*k:.0f} {50*k:.0f} 0t{50*k:.0f} 0","#b08f5e",5)
+    return o
+
 def forest_lore():  # mixed woods at the lore density: far fir lines in haze, tiered firs and birches through the figures' band, shafts of light
     far=hills(700,80,"#7f9f86",31,trees=30)+"".join(tree(x,"pine",160+(x*7)%90,"#6f9a86",y=FOOT-30,seed=x)for x in range(40,2400,100))
     mid="".join(tree(x,"pine",h,"#3f7a3a",y=FOOT,seed=x)for x,h in((100,620),(430,520),(1000,470),(1460,560),(1980,600),(2300,520)))+"".join(tree(x,"birch",h,"#7fae4a",y=FOOT,seed=x)for x,h in((260,470),(760,430),(1230,450),(1700,480),(2140,440)))
     mid+="".join(light(x,60,x+170,240,-10,FOOT,"#fff1c0",.12)for x in(560,1340,1860))
-    near=floor("#5e7a3e","grass",31)+G(P("M1100 930L1460 900L1468 930L1108 958Z","#8a6a44")+E(1104,944,10,15,"#c9a87a"))+"".join(S(f"M{x} 1000q-30-40-60-40M{x} 1000q0-50 10-70M{x} 1000q30-40 64-36","#4f8a3a",6)for x in(200,860,1900,2250))+rocks(620,160,"#8a8f84",FRONT,31)+rocks(1780,140,"#8a8f84",FRONT,32)+flowers(900,1500,14,seed=31)
+    near=floor("#5e7a3e","grass",31)+G(P("M1100 930L1460 900L1468 930L1108 958Z","#8a6a44")+E(1104,944,10,15,"#c9a87a"))+"".join(S(f"M{x} 1000q-30-40-60-40M{x} 1000q0-50 10-70M{x} 1000q30-40 64-36","#4f8a3a",6)for x in(200,860,1900,2250))+rocks(620,160,"#8a8f84",FRONT,31)+rocks(1780,140,"#8a8f84",FRONT,32)+flowers(900,1500,14,seed=31)+undergrowth(31)
     return far,mid,near
 
 def below(y0=850,seed=1):  # the land far below, seen from the air: field patches, a river, roads, a town's lights

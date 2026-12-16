@@ -199,7 +199,7 @@ REVEAL = {"lore": 0.0, "gospel": 0.16, "zen": 0.0}
 # ...and pulls back as it travels: it opens PULL times closer at one edge of the set and ends on the whole place, the
 # people coming in past the near layers (a 3 s shot; a shorter one pulls back less, at the same speed; compose() lays it
 # out). Simulated on the film's own lands (2026-12-16): 32% of establishing samples reach the gate's p90 bar, 8% without
-PULL = {"gospel": 1.6}
+PULL = {"gospel": 1.6, "zen": 1.6}  # zen: TED-Ed's still conversations are broken by sweeps past a whole place
 # scenes fade into each other (a chapter dips; inside it a scene fades): the gospel and zen references' other peaks of
 # inside motion are fades, light swells and blooms between scenes. Lore cuts hard (its bar is 26 cuts a minute)
 SOFT = {"gospel", "zen"}
@@ -2311,7 +2311,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
 
 # How big a figure stands in the frame: its height (hair to feet) in frame heights, by kind of shot
 FACE_ACTS = {"nod", "shake", "look", "listen", "laugh", "weep", "scream", "stand", "appear", "vanish"}  # read on the face: a close-up may hold them
-SIZE = {"close": 1.32, "reaction": 1.2, "push": 1.32, "medium": 0.98, "full": 0.86, "tracking": 0.64, "establishing": 0.42}
+SIZE = {"close": 1.32, "reaction": 1.2, "push": 1.32, "medium": 0.98, "full": 0.8, "tracking": 0.64, "establishing": 0.42}
 MIN_SIZE = 0.46  # nobody a line is about stands smaller than this, outside an establishing shot
 TALL, HALF = 212, 54  # a figure's height with its hair and half its width at the shoulders, at scale 1
 
