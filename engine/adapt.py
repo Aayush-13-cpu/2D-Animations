@@ -192,9 +192,13 @@ PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.4, 3.2)}
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
 ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
-# an establishing shot travels sideways across the set by this share of the frame each way: BibleProject's biggest
-# moments are such moves past its painted layers (93% of its top-10% inside motion comes with the camera moving)
-REVEAL = {"lore": 0.0, "gospel": 0.16, "zen": 0.0}
+# an establishing shot travels sideways across the set by this share of the frame each way (cam() keeps it on the
+# backdrop): BibleProject's biggest moments are dollies past its painted layers. At 0.16 the gospel establishing shots
+# moved a median 47.7 inside, under the 97.6 its p90 bar needs (2026-12-16 window, 20% of the screen time)
+REVEAL = {"lore": 0.0, "gospel": 0.30, "zen": 0.0}
+# scenes fade into each other (a chapter dips; inside it a scene fades): the gospel and zen references' other peaks of
+# inside motion are fades, light swells and blooms between scenes. Lore cuts hard (its bar is 26 cuts a minute)
+SOFT = {"gospel", "zen"}
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
 DRIFT = {"lore": 1.15, "gospel": 1.3, "zen": 1.05}  # raised 2026-12-09 (twice): gate inside motion gospel 37, zen 21.6 (bars 40, 24)
@@ -2275,10 +2279,11 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
                 b_["enter_frame"] = min(max(b_["enter_frame"], a_["exit_frame"] + 2), ef - 1)
                 b_["exit_frame"] = min(b_["enter_frame"] + 2 * FPS, ef)
         cuts = cutaways(beat, said, shots, shot_notes, chars, props, sid, sf, ef, theme, i, texts, last_cut)
+        trans = "dip" if bi == 0 and ci > 0 else "fade" if bi and theme in SOFT else "cut"
         for k, note in enumerate(shot_notes):
             note.update(id=sid if k == 0 else f"{sid}.{k + 1}", place=f"{beat['place']}/{beat['sky']}",
                         cast=[c["asset"] for c in chars if not c["asset"].startswith("crowd")], props=[p["asset"] for p in props],
-                        transition=("dip" if bi == 0 and ci > 0 else "cut") if k == 0 else "cut")
+                        transition=trans if k == 0 else "cut")
         notes += shot_notes
         lines = must_show(beat["lines"], said, sid, chars, props, beat["props"])
         compose(shots, lines, chars, props, sf, ef)
@@ -2287,7 +2292,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
             note["shot"] = sh["shot"]
         inset_sides(texts, shots, chars, sf, ef)
         scenes.append({"id": sid, "start_frame": sf, "end_frame": ef, "background": setting(beat["place"], theme, beat.get("era")), "sky": beat["sky"],
-                       "fx": [x for x in beat["fx"] if not (beat["place"] in INDOOR and x in ("mist", "rain", "snow"))], "transition": "dip" if bi == 0 and ci > 0 else "cut", "shot": shots[0]["shot"],
+                       "fx": [x for x in beat["fx"] if not (beat["place"] in INDOOR and x in ("mist", "rain", "snow"))], "transition": trans, "shot": shots[0]["shot"],
                        "camera": shots[0]["camera"], "camera_end": shots[0]["camera_end"],
                        **({"camera_frames": shots[0]["camera_frames"]} if "camera_frames" in shots[0] else {}),
                        **({"shots": shots} if len(shots) > 1 or shots[0].get("focus") or "cutaway" in shots[0] else {}), "characters": chars,

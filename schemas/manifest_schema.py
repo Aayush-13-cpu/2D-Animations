@@ -142,7 +142,7 @@ class Scene(BaseModel):
     background: str
     sky: Sky | None = None
     fx: list[Fx] = Field(default_factory=list)
-    transition: Literal["cut", "dip"] = "cut"  # dip: fade through the theme colour into this scene
+    transition: Literal["cut", "dip", "fade"] = "cut"  # through the theme colour into this scene: dip opens a chapter, fade a scene
     camera: Camera = Field(default_factory=Camera)
     camera_end: Camera | None = None
     camera_frames: tuple[int, int] | None = None  # camera eases between these frames (holds before/after); default: whole scene
