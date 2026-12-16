@@ -224,7 +224,7 @@ cast: blind@560 elder~farmer@1060<
 props: lamp@1060
 [a=elder,blind e=elder:worried,blind:amused d=elder:hold:lamp@lamp+give:lamp:blind@gives,blind:laugh@blind] A blind man stays late at a friend's house, and the friend gives him a lamp to go home with.
 [blind>elder e=blind:amused,elder:calm d=blind:shake@me] What use is this to me?
-[elder>blind e=elder:love,blind:surprise d=elder:bow:blind@others o=lamp] It's so that the others can see you coming.
+[elder>blind e=elder:love,blind:surprise d=elder:walk:900@others+point:blind@others o=lamp] It's so that the others can see you coming.
 -- town night
 cast: blind@300 viewer~samurai@1500<
 props: lamp@300

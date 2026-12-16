@@ -75,7 +75,7 @@ props: jar@-300,850,1.3
 [a=driver e=driver:angry in=jar:pop@jar d=driver:hold:jar@jar+walk:820@hurrying] A man is hurrying through a market with a jar in his arms. He is late, and he is already angry with the day.
 [a=stranger,driver e=stranger:worried,driver:shocked d=stranger:walk:1060@into,driver:drop:jar@goes] Somebody walks straight into him, and the jar goes.
 [driver>stranger e=driver:rage,stranger:fear d=driver:strike:stranger,stranger:cower dl=shout] Are you blind?
-[a=driver,stranger e=driver:shame,stranger:sad d=driver:look:stranger@sees,stranger:reach:driver p=1.2] And then he sees the bandage, and the stick. Yes. The old stranger is blind.
+[a=driver,stranger e=driver:shame,stranger:sad d=driver:look:stranger@sees,stranger:reach:driver@old p=1.2] And then he sees the bandage, and the stick. Yes. The old stranger is blind.
 [a=driver,stranger,crowd e=driver:love,stranger:calm d=driver:reach:stranger@arm,stranger:nod,crowd:bow@home p=0.6] The fist opens. He takes the old man's arm, and walks him home. The jar is still broken. Only the story has changed.
 -- metro dusk
 cast: driver@620 crowd~crowd_modern@1340*12
@@ -93,8 +93,8 @@ props: hull@960,870,2.7 waves=water@960,1160,1
 cast: chuang@620 envoy@2000
 props: net@620 turtle@300,870,1
 [a=chuang e=chuang:calm d=chuang:hold:net@fishing] To see what he meant, look at how he lived. One day he is fishing.
-[a=envoy,chuang e=envoy:pride,chuang:neutral in=envoy:walk d=envoy:walk:1080@arrives+bow:chuang@bows] A messenger arrives from the king of Chu, in very good shoes, and bows.
-[envoy>chuang e=envoy:pride,chuang:calm d=envoy:raise@kingdom] His Majesty would like to trouble you with the care of his whole kingdom.
+[a=envoy,chuang e=envoy:pride,chuang:neutral in=envoy:walk d=envoy:walk:1080@arrives+bow:chuang@bows,chuang:look@shoes] A messenger arrives from the king of Chu, in very good shoes, and bows.
+[envoy>chuang e=envoy:pride,chuang:calm d=envoy:raise@kingdom,chuang:drop:net@whole] His Majesty would like to trouble you with the care of his whole kingdom.
 [a=chuang,envoy e=chuang:calm,envoy:surprise d=chuang:shake@turn,envoy:cower@even g=list:crown=power~power/coins=money~money/horse=horses~horses] It is the offer every clever man in China dreams of. Power, money, horses. Chuang Tzu doesn't even turn round.
 [chuang>envoy e=chuang:cunning,envoy:curious d=chuang:point:turtle@turtle] I hear the king has a sacred turtle. It has been dead for three thousand years.
 -- palace dusk

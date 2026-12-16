@@ -1017,7 +1017,7 @@
        "intensity": 2,
        "action": {
         "driver": "look:stranger@sees",
-        "stranger": "reach:driver"
+        "stranger": "reach:driver@old"
        },
        "pause": 1.2
       },
@@ -1242,7 +1242,8 @@
        },
        "intensity": 2,
        "action": {
-        "envoy": "walk:1080@arrives+bow:chuang@bows"
+        "envoy": "walk:1080@arrives+bow:chuang@bows",
+        "chuang": "look@shoes"
        },
        "enter": [
         "envoy:walk"
@@ -1262,7 +1263,8 @@
        },
        "intensity": 2,
        "action": {
-        "envoy": "raise@kingdom"
+        "envoy": "raise@kingdom",
+        "chuang": "drop:net@whole"
        }
       },
       {
