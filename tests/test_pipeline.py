@@ -6,7 +6,10 @@ built into a manifest the way workflow 2 builds the real one.
 import json
 import math
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -54,6 +57,20 @@ class Tables(unittest.TestCase):
             self.assertRegex(themes, rf"\b{genre}:\s*\{{")
             self.assertIn(genre, adapt.PACE)
             self.assertIn(genre, manifest_schema.Manifest.model_fields["theme"].annotation.__args__)
+
+
+    def test_stage_script_parses(self):  # a syntax error leaves window.renderFrame undefined and every chunk fails
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        js = "\n".join(re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", STAGE, re.S))
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
+            fh.write(js)
+        try:
+            run = subprocess.run([node, "--check", fh.name], capture_output=True, text=True)
+        finally:
+            Path(fh.name).unlink()
+        self.assertEqual(run.returncode, 0, run.stderr)
 
 
 class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, by forward kinematics

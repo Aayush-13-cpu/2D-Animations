@@ -300,10 +300,10 @@ async function buildCharacter(d, parent, scene) {
       for (const n of shoes) n.setAttribute("transform", gap ? `translate(0 ${gap.toFixed(2)})` : "");
       for (const n of shins) n.setAttribute("transform", gap ? `translate(0 -34) scale(1 ${(1 + gap / 34).toFixed(3)}) translate(0 34)` : "");
       const turn = {}, bow = track(d.beats, b => b.pose?.bow, 0, fp);  // bent forward, seen from the front: the body shortens toward us, the head comes down
-      const lean = `rotate(${torso.toFixed(3)} 0 -30) translate(0 -30) scale(1 ${(1 - 0.2 * bow).toFixed(3)}) translate(0 30)`;
-      arms?.setAttribute("transform", lean);
+      const trunk = `rotate(${torso.toFixed(3)} 0 -30) translate(0 -30) scale(1 ${(1 - 0.2 * bow).toFixed(3)}) translate(0 30)`;
+      arms?.setAttribute("transform", trunk);
       for (const [j, { n, pivot }] of Object.entries(joints)) {
-        if (j === "torso") { n.setAttribute("transform", lean); continue; }
+        if (j === "torso") { n.setAttribute("transform", trunk); continue; }
         const legs = j.startsWith("leg");
         const at = b => legs && Math.abs(b.pose?.[j]) >= 30 ? 0 : b.pose?.[j];  // (a folded leg is not swung)
         let deg = track(d.beats, at, 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
