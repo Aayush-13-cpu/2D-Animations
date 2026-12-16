@@ -96,7 +96,7 @@ cast: osho~osho_young@700 teacher@1080<
 props: exam@-300,850,1.5
 [a=teacher,osho e=teacher:cunning,osho:amused d=teacher:give:exam:osho@better,osho:nod@exams g=stamp:EXCUSED~lectures] The second college finds a better way. It tells him that he needn't come to lectures at all, only to the exams.
 -- field night fx=fireflies
-cast: osho~osho_young@460 father@1000< nani@1260<
+cast: osho~osho_young@460 father@940< nani@1160<
 [a=osho e=osho:curious d=osho:walk:700 g=think:osho/@osho_young~whoever p=0.8] So he has his days to himself, and he spends them looking for whoever it is inside him that keeps asking.
 [a=osho,father,nani e=osho:weary,father:worried,nani:fear in=father:walk@family,nani:walk@family d=osho:walk:640@walks,father:reach:osho@losing,nani:weep@mind] He can't rest. He walks for miles. His family thinks he is losing his mind, and he isn't sure they are wrong.
 -- nightgarden night fx=fireflies
