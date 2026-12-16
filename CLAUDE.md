@@ -218,6 +218,10 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   down (`in=x:lower`) hangs on two ropes. A thing in someone's hand from the first (placed off stage, or given/dropped
   before anyone picks it up) sits where the holder really is, follows a walk to its end, and its mark moves to the
   hand. An armed striker steps back out of reach after the blow.
+- **Room to act (adapt.py):** whoever falls, sleeps or lies goes down on the side where they overlap others least
+  (`clear_side`); a scripted `walk:`/`run:` that would end on someone lying down stops beside them (`off_bodies`); a
+  built-in staff is held upright when a pose would lay it over the face (`STAFFS`); a thought bubble takes the side and
+  size that cover no face. `qa.trampled` measures standing on a body (tested < 6 s a video).
 - **Shots follow the acting (adapt.py `compose`, standard 2 films):** a spoken line cuts between a two-shot (speaker
   and listener) and the speaker's close-up; the shot an act lands in is a medium on the doer and its target (a crowd
   act frames the crowd); cuts never fall on an action; walkers come on from the edge of the current frame

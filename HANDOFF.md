@@ -82,21 +82,16 @@ Workflow 3 calls 2 after 1; the final mp4 is the `final-<id>` artifact of that r
   (identical frames, freezedetect, frame count, `frames=` benchmark windows). Release `videos-2026-12-07` holds the
   pre-V2 renders. Benchmark windows: prodigal 2394-2994, empty-boat 7861-8461, iron-man 3176-3776.
 
+- 2026-12-08 to 12-16: reference gate (`review/gate.py`), Codex validator (`review/validate.py`), per-line check, acting
+  and composition rules, three flagship titles (`black-widow-sisters`, `why-jesus-is-the-true-god`, `the-life-of-osho`).
+  The rules all live in `CLAUDE.md` section 6. Release `videos-2026-12-16c` is the first where all three pass every gate bar.
+
 ## Next (in order)
-1. **Watch the new release with the user and collect notes.** Check each look in motion: the gold light band, the zen
-   twos and blooms, the comic misregistration. Check give/pick-up/drop timing.
-2. **2.5D camera depth (asked for, not started).**
-   - Per-layer parallax scale on zoom: far layers zoom less.
-   - A foreground occluder layer at about 1.4x.
-   - Depth of field on `focus` shots: the planner already sets `focus` on close/reaction/insert/push.
-   - A subtle roll or dolly on dramatic beats. This needs a Camera `roll` in `schemas/manifest_schema.py` plus stage.html support.
-   - Zoomed SVG filters are slow on runners: keep blurs cheap.
-3. **Style extras skipped so far:**
-   - Line boil (comic) and brush-texture edges (zen); both are filter-heavy.
-   - White-lead dot triads on gospel art; these need build_cutout.py asset changes.
-   - Rubber-stamp year cards for lore.
-   - Handscroll right-to-left pans for zen journeys.
-4. **Render the other 19 scripts.** `./generate.py --per-channel N` queues them. Ask the user first.
+1. Render, gate, look at stills, release, show the user (the loop in `CLAUDE.md`, "Review loop").
+2. Codex always returns 4-8 knob changes and reverses its own advice between rounds: act on points that recur or that a
+   still proves, not on every number.
+3. Per-line check (`preview=true`, `review/lines.py`) on the three flagships: last run before the 12-16 engine changes.
+4. Render the other scripts: `./generate.py --per-channel N`. Ask the user first.
 
 ## Gotchas
 - `adapt.build()` returns `(manifest, notes)`, not just the manifest.
