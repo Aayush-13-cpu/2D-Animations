@@ -190,7 +190,7 @@ MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "
 PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.4, 3.2)}
 # how hard figures act (vigor): feelings snap in (ease / ACT) and from intensity 2 the body takes them (hop, recoil, lean x ACT).
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
-ACT = {"lore": 1.0, "gospel": 2.0, "zen": 2.0}  # gospel 1.6 -> 2.0 (2026-12-16): framing doer and target together left p90 at 80
+ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
