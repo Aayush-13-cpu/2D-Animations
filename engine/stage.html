@@ -85,10 +85,11 @@ const THEMES = {
   gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.4], shadow: 0.42,
             moods: { joy: "#b07a1f", love: "#a04a3c", calm: "#2f7466", sad: "#2d5278", fear: "#4b3d70", anger: "#8e2f25", will: "#9a5f22" }, card: 0.86,
             deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.16, 0.42], fg: "#120c0a" },
-  // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette
-  lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.42], shadow: 0.34,
+  // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette; the
+  // set stays at full strength behind mediums and close-ups, as the reference lights it (a dark veil cost contrast and cuts)
+  lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.22], shadow: 0.34,
             moods: { joy: "#f0a92e", love: "#d4567a", calm: "#2f7fae", sad: "#2f5590", fear: "#57408f", anger: "#c23a2e", will: "#d9702a" }, card: 0.9,
-            deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0.12, 0.3], fg: "#161a2a" },
+            deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0, 0.12], fg: "#161a2a" },
   // zen as TED-Ed's koans: a loose boiling brush line, two-tone grounds in mint, coral and violet, white squiggles in
   // the air, close-ups on a flat card of colour; figures drawn on twos
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 700, fill: "#FFF8E6", accent: "#E4502E", cc: "#3A1A14", ink: "#5a1f14", plate: "#1F6F6A", dip: "#F8D63A", vignette: ["#5a1f14", 0.12], shadow: 0.16,

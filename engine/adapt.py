@@ -2469,9 +2469,11 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
                     size = tall * z / H
                     cost += 6 * math.log(size / size_) ** 2 + (30 * math.log(MIN_SIZE / size) ** 2 if size < MIN_SIZE and kind != "establishing" else 0)
                     cost += 9 * ((0.5 * (sx(span[j][0]) + sx(span[j][2])) - W / 2) / W) ** 2 * 4
-                if pe is not None:  # the cut must change the picture: in size, or in place
+                if pe is not None:  # the cut must change the picture, in size or in place, or it is a jump cut. It outweighs a
+                    # bystander sliced by the edge (22) and the size wishes, never someone the shot must hold (60): at 7, 9% of
+                    # in-scene cuts kept the framing (2026-12-16 renders); at 30, 1-2%
                     change = abs(math.log(cs[0]["zoom"] / pe["zoom"])) / math.log(1.55) + abs(cs[0]["x"] - pe["x"]) * cs[0]["zoom"] / (0.35 * W)
-                    cost += 7 * max(0.0, 1 - change)
+                    cost += 30 * max(0.0, 1 - change)
                 if best is None or cost < best[0] - 1e-9:
                     best = (cost, cs)
         c0, c1 = best[1]
