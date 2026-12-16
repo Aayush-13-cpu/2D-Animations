@@ -89,7 +89,7 @@ const THEMES = {
   // set stays at full strength behind mediums and close-ups, as the reference lights it (a dark veil cost contrast and cuts)
   lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.22], shadow: 0.34,
             moods: { joy: "#f0a92e", love: "#d4567a", calm: "#2f7fae", sad: "#2f5590", fear: "#57408f", anger: "#c23a2e", will: "#d9702a" }, card: 0.9,
-            deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0, 0.12], fg: "#161a2a" },
+            deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0, 0.12], fg: "#161a2a", fullSky: true },
   // zen as TED-Ed's koans: a loose boiling brush line, two-tone grounds in mint, coral and violet, white squiggles in
   // the air, close-ups on a flat card of colour; figures drawn on twos
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 700, fill: "#FFF8E6", accent: "#E4502E", cc: "#3A1A14", ink: "#5a1f14", plate: "#1F6F6A", dip: "#F8D63A", vignette: ["#5a1f14", 0.12], shadow: 0.16,
@@ -1056,9 +1056,11 @@ function buildSky(name, parent) {
   el("stop", { offset: 0, "stop-color": sk.top }, grad); el("stop", { offset: 1, "stop-color": sk.bottom }, grad);
   el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: `url(#sky_${name})` }, g);
   const defs = g.firstChild, r = rng(hash(name) + 7), wrap = 3400;  // 3400 = the 2400 backdrop plus a cloud's width each side
-  const stars = sk.stars === true ? 90 : sk.stars || 0;
+  // fullSky (lore): the reference fills the top of the frame: twice the stars, more and bigger clouds over the top half,
+  // each with a shaded underside (its top half held 21-45% detail against the reference's 65-81%, 2026-12-16)
+  const full = !!TH.fullSky, stars = (sk.stars === true ? 90 : sk.stars || 0) * (full ? 2 : 1);
   for (let i = 0; i < stars; i++) {  // mostly dust, a few bright ones that twinkle
-    const big = r() < 0.12, x = -240 + r() * 2400, y = 10 + r() * r() * 720, rad = big ? 2.6 + r() * 2 : 0.8 + r() * 1.4;
+    const big = r() < (full ? 0.2 : 0.12), x = -240 + r() * 2400, y = 10 + r() * r() * 720, rad = big ? 2.6 + r() * 2 : 0.8 + r() * 1.4;
     if (big) el("circle", { cx: x, cy: y, r: rad * 4, fill: "#dff4ff", opacity: 0.12 }, g);
     const st = el("circle", { cx: x, cy: y, r: rad, fill: "#fbfbe8", opacity: 0.45 + r() * 0.5 }, g), ph = r() * 6;
     if (big) LOOK.push(f => st.setAttribute("opacity", (0.6 + 0.4 * Math.sin(f / 17 + ph)).toFixed(2)));
@@ -1072,18 +1074,22 @@ function buildSky(name, parent) {
     el("circle", { cx: x, cy: y, r: rad, fill: c }, g);
   }
   if (sk.cloud) {  // clouds drift on their own wind: torn facets (paint), brushed puffs (brush), soft flat banks (flat)
-    const clouds = [...Array(name === "storm" ? 9 : 5)].map((_, i) => {
-      const c = el("g", { opacity: TH.style === "paint" ? 0.5 : 0.92 }, g), w = 130 + r() * 130, h = w * (0.26 + r() * 0.12);
+    const clouds = [...Array((name === "storm" ? 9 : 5) + (full ? 5 : 0))].map((_, i) => {
+      const c = el("g", { opacity: TH.style === "paint" ? 0.5 : 0.92 }, g), w = (130 + r() * 130) * (full ? 1.35 : 1), h = w * (0.26 + r() * 0.12);
       if (TH.style === "paint") {
         const top = [...Array(6)].map((_, k) => [(-1 + (k + 0.5) / 3) * w, -h * (0.5 + 0.6 * r()) * Math.sin(((k + 0.8) / 6.6) * Math.PI)]);
         const pts = [[-w * 1.15, 0], ...top, [w * 1.15, 0], [w * 0.4, h * 0.28], [-w * 0.5, h * 0.2]];
         el("path", { d: `M${pts.map(q => q.map(v => v.toFixed(0)).join(" ")).join(" L")} Z`, fill: sk.cloud }, c);
       } else {
         const puffs = [[-0.75, 0, 0.5], [-0.3, -0.35, 0.72], [0.2, -0.5, 0.8], [0.65, -0.12, 0.6], [1.0, 0.05, 0.36]].map(([a, b, q]) => [a * w, b * h * (0.8 + r() * 0.4), q * h]);
-for (const [x, y, q] of puffs) el("ellipse", { cx: x.toFixed(0), cy: y.toFixed(0), rx: (q * 1.25).toFixed(0), ry: q.toFixed(0), fill: sk.cloud }, c);
-        el("rect", { x: -w * 1.1, y: h * 0.05, width: w * 2.4, height: h * 0.5, rx: h * 0.25, fill: sk.cloud }, c);
+        const bank = (fill, dy) => {
+          for (const [x, y, q] of puffs) el("ellipse", { cx: x.toFixed(0), cy: (y + dy).toFixed(0), rx: (q * 1.25).toFixed(0), ry: q.toFixed(0), fill }, c);
+          el("rect", { x: -w * 1.1, y: h * 0.05 + dy, width: w * 2.4, height: h * 0.5, rx: h * 0.25, fill }, c);
+        };
+        if (full) bank(mix(sk.cloud, sk.top, 0.45), h * 0.16);  // the shade shows as a rim under the lit bank
+        bank(sk.cloud, 0);
       }
-      return [c, r() * wrap, 60 + r() * (name === "storm" ? 260 : 330), 0.2 + r() * 0.35];
+      return [c, r() * wrap, full ? 40 + r() * 440 : 60 + r() * (name === "storm" ? 260 : 330), 0.2 + r() * 0.35];
     });
     LOOK.push(f => clouds.forEach(([c, x, y, v]) => c.setAttribute("transform", `translate(${((x + f * v) % wrap - 740).toFixed(1)} ${y.toFixed(1)})`)));
   }

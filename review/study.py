@@ -1,6 +1,6 @@
 """Measure a finished video the way the reference is measured: the numbers behind "professional" (decode only).
 
-python review/study.py <video.mp4> <out-dir> [--name label]   -> <out>/<label>.json + <label>_motion.jpg
+python review/study.py <video.mp4> <out-dir> [--name label]   -> <out>/<label>.json, <label>_trace.json, <label>_motion.jpg
 
 cuts        scene changes a minute, shot length median / p90 (ffmpeg scene score > 0.3)
 camera      per pair of frames 1/6 s apart: global shift (phase correlation) = camera pan; the residual after undoing
@@ -8,6 +8,7 @@ camera      per pair of frames 1/6 s apart: global shift (phase correlation) = c
 frame use   share of a 16x9 grid whose cells hold detail (edges): an empty set scores low, a furnished one high
 detail      mean edge strength; colour: mean saturation, luma contrast
 motion      <label>_motion.jpg: 8 moments x 8 frames 1/8 s apart, to see how things move (easing, overshoot, holds)
+trace       <label>_trace.json: the detected cut times and the camera / inside motion of every sample, by time
 """
 from __future__ import annotations
 
@@ -55,10 +56,11 @@ def study(mp4: str, out: Path, name: str) -> dict:
     g = frames(mp4, "gray")
     c = cuts(mp4)
     shots = np.diff([0, *c, dur])
-    cam, inside = [], []
-    for a, b in zip(g, g[1:]):
+    cam, inside, ts = [], [], []
+    for k, (a, b) in enumerate(zip(g, g[1:])):
         if abs(a - b).mean() > 40:  # a cut, not motion
             continue
+        ts.append(round((k + 1) / FPS, 2))
         dx, dy = shift(a, b)
         cam.append(np.hypot(dx, dy) * FPS * 1920 / W)  # in 1080p pixels a second
         bb, m = np.roll(b, (-dy, -dx), (0, 1)), 8
@@ -82,6 +84,9 @@ def study(mp4: str, out: Path, name: str) -> dict:
          "saturation_mean": round(float(sat.mean()), 3), "luma_contrast_std": round(float(luma.std((1, 2)).mean()), 1)}
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{name}.json").write_text(json.dumps(r, indent=1))
+    # when a bar fails: which moments (detected cuts, motion per sample) to hold against the planned shots
+    (out / f"{name}_trace.json").write_text(json.dumps({"cuts_s": [round(x, 2) for x in c], "t": ts, "camera_px_s": [round(float(x), 1) for x in cam],
+                                                         "inside": [round(float(x), 1) for x in inside]}))
     rows = []  # motion strips: 8 moments, each 8 frames 1/8 s apart, side by side
     for k in range(8):
         f = frames(mp4, "rgb24", fps=8, ss=20 + k * (dur - 40) / 7, t=1.0)[:8]
