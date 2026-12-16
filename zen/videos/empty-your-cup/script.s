@@ -177,7 +177,7 @@ props: baby@1100,850,1.5
 == The Gates of Hell | A soldier's question
 -- forest day
 cast: soldier@-200 hakuin@1100<!sit
-props: sword@-300
+props: katana@-300
 [a=soldier,hakuin e=soldier:pride,hakuin:calm in=soldier:walk d=soldier:walk:620@soldier+bow:hakuin@hakuin] Another day, a soldier comes up the hill to see Hakuin. He has killed men, and he can't sleep.
 [soldier>hakuin e=soldier:worried d=soldier:kneel:hakuin@hell] Tell me the truth. Is there really a heaven, and a hell?
 [hakuin>soldier e=hakuin:contempt,soldier:surprise d=hakuin:point:soldier@you] Who are you?
@@ -185,10 +185,10 @@ props: sword@-300
 [hakuin>soldier e=hakuin:amused,soldier:shocked d=hakuin:laugh@beggar] You? What kind of lord would have you? You look like a beggar.
 -- forest storm
 cast: soldier@640 hakuin@1060<!sit
-props: sword@640
-[a=soldier,hakuin e=soldier:rage,hakuin:calm d=soldier:hold:sword@sword+strike:hakuin@head,hakuin:look:soldier p=0.5] The soldier goes white. His hand goes to his sword, and the sword comes out, and up, over the old monk's head.
-[hakuin>soldier e=hakuin:serene,soldier:shocked d=hakuin:point:sword@gates t p=1.5] Here open the gates of hell.
-[a=soldier,hakuin e=soldier:shame,hakuin:love d=soldier:drop:sword@sword+bow:hakuin@bows p=1] He had risked his life to teach him that. The soldier puts away the sword, and he bows.
+props: katana@640
+[a=soldier,hakuin e=soldier:rage,hakuin:calm d=soldier:hold:katana@sword+strike:hakuin@head,hakuin:look:soldier p=0.5] The soldier goes white. His hand goes to his sword, and the sword comes out, and up, over the old monk's head.
+[hakuin>soldier e=hakuin:serene,soldier:shocked d=hakuin:point:katana@gates t p=1.5] Here open the gates of hell.
+[a=soldier,hakuin e=soldier:shame,hakuin:love d=soldier:drop:katana@sword+bow:hakuin@bows p=1] He had risked his life to teach him that. The soldier puts away the sword, and he bows.
 [hakuin>soldier e=hakuin:love,soldier:awe d=hakuin:bless:soldier@gates t p=2] And here open the gates of heaven.
 
 == Ten Years, Thirty Years | The boy in a hurry
@@ -208,14 +208,14 @@ props: broom@640 bucket@960
 [a=matajuro e=matajuro:sad d=matajuro:drop:broom@three+hold:bucket@bucket g=stamp:YEAR_THREE~three p=0.6] Three years go by. He picks up his bucket, and he thinks about his wasted life.
 -- forest dusk
 cast: matajuro@820 banzo@300
-props: stick=batons@300
+props: stick=bokken@300,850,0.8
 [a=banzo,matajuro e=banzo:cunning,matajuro:shocked in=banzo:walk d=banzo:hold:stick@behind+strike:matajuro@hits,matajuro:fall@hits o=sword] And then, one afternoon, somebody creeps up behind him, and hits him with a wooden sword.
 [a=banzo,matajuro e=banzo:joy,matajuro:fear d=banzo:strike:matajuro@night,matajuro:stand+jump@sleep] After that, it can come at any moment. At the stove, in the garden, in the middle of the night, in his sleep.
 [a=matajuro,banzo e=matajuro:determined,banzo:pride d=matajuro:walk:1180@room,banzo:strike:matajuro@hurry p=0.8] There's no room left in him for hurry, or for glory. There's only room for now.
 -- mountain dawn
 cast: matajuro@640 banzo@1100<
-props: sword@640
-[a=matajuro,banzo e=matajuro:serene,banzo:pride d=matajuro:hold:sword@sword,banzo:bow:matajuro@finest p=1] He became the finest sword in the land. He was never in a hurry again.
+props: katana@640
+[a=matajuro,banzo e=matajuro:serene,banzo:pride d=matajuro:hold:katana@sword,banzo:bow:matajuro@finest p=1] He became the finest sword in the land. He was never in a hurry again.
 
 == The Moon in the Window | The poet and the thief
 -- hills night fx=fireflies

@@ -1001,7 +1001,9 @@
       },
       {
        "art": "sword",
-       "x": 620.0
+       "x": 620.0,
+       "y": 850.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -1038,7 +1040,7 @@
        },
        "intensity": 3,
        "action": {
-        "buddha": "drop:horse@hair+hold:sword@hair",
+        "buddha": "drop:horse@hair+hold:sword@hair+drop:sword@gives",
         "channa": "weep@silk"
        }
       },

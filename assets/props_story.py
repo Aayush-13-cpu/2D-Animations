@@ -526,8 +526,18 @@ def dharmawheel():  # the wheel of the teaching: gold, eight spokes
     return f'<g class="wheel" data-c="0 -140 126">{rim}{spokes}{C(0, -140, 26, gold)}{C(0, -140, 10, "#c2452e")}</g>'
 
 
+def katana():  # a samurai's sword: one long curve, a round guard, a bound grip
+    grip = S("M-7-18L7-30M7-18L-7-30M-7-38L7-50M7-38L-7-50M-7-58L7-70M7-58L-7-70", "#e9dfc8", 3)
+    return P("M-7-88Q-16-200 10-296Q18-280 14-262Q0-190 8-88Z", "#e4e9ee") + S("M-1-92Q-8-190 9-272", "#a9b2bc", 2.6) + R(-9, -84, 18, 84, "#26313f", 'rx="6"') + grip + R(-22, -94, 44, 11, "#c9a13c", 'rx="5"')
+
+
+def bokken():  # the same sword cut from one piece of oak
+    return P("M-8 0Q-18-170 8-286Q18-272 15-254Q2-160 9 0Z", "#b07a42") + S("M-2-14Q-8-160 9-262", "#8a5a2c", 2.8) + R(-13, -92, 25, 10, "#7a4c24", 'rx="4"')
+
+
 PROPS = {
     # zen
+    "katana": prop(katana(), 90, 310), "bokken": prop(bokken(), 80, 300),
     "teacup": prop(teacup(), 160, 190), "teacup_full": prop(teacup(True), 400, 190, 18), "elephant": prop(elephant(), 490, 300), "lute": prop(lute(), 140, 352), "raft": prop(raft(), 410, 76),
     "salt": prop(salt(), 130, 72), "dharmawheel": prop(dharmawheel(), 290, 278),
     "oxcart": prop(oxcart(), 610, 226), "oxcart_front": ("-240 -110 276 116", G(oxcart(True)), "0 0"), "newspaper": prop(newspaper(), 132, 98), "sandalpair": prop(sandalpair(), 156, 42), "passport": prop(passport(), 92, 108), "gavel": prop(gavel(), 208, 104),
@@ -546,7 +556,7 @@ PROPS = {
     "policecar": prop(policecar(), 356, 178), "cabrio": prop(cabrio(), 400, 126), "sandwich": prop(sandwich(), 136, 66), "chip": prop(chip(), 96, 84),
 }
 BOXES = {  # height beside a 190-tall person
-    "teacup": 56, "teacup_full": 56, "elephant": 270, "lute": 128, "raft": 62, "salt": 30, "dharmawheel": 170,
+    "teacup": 56, "teacup_full": 56, "elephant": 270, "lute": 128, "raft": 62, "salt": 30, "dharmawheel": 170, "katana": 150, "bokken": 140,
     "oxcart": 176, "oxcart_front": 88, "newspaper": 66, "sandalpair": 26, "passport": 56, "gavel": 52, "syringe": 58, "bus": 196, "ballotbox": 88, "mala": 78, "flask": 60, "tape": 50, "podium": 150, "saladbar": 132, "townsign": 150, "bonfire": 170,
     "garland": 56, "woolcap": 54, "microphone": 150, "slate": 60, "mirror_tall": 214, "grave": 104, "dam": 190, "barn": 230, "shopfront": 210, "cityblock": 250, "train": 220, "water": 350, "glow": 420, "cellbars": 480, "hull": 65.6, "dog": 78, "reddust": 560, "earth": 620, "exam": 62, "letter": 44,
     "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "crossking": 330, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,

@@ -70,9 +70,9 @@ props: bed@1180,850,1.7 baby@900,850,1.4
 [a=buddha e=buddha:grief d=buddha:reach:baby@touches+weep@never p=0.8 o=baby] He doesn't wake them. He knows that if he touches the boy, he'll never go.
 -- mountain night
 cast: buddha~prince@620 channa@1300<
-props: horse@620,850,1.3 sword@620
+props: horse@620,850,1.3 sword@620,850,0.8
 [a=buddha,channa e=buddha:determined,channa:grief d=buddha:ride:horse@rides,channa:run:1180 m=horse:walk:840@rides] So he rides out through the gates, and Channa runs along beside him, in tears.
-[a=buddha,channa e=buddha:calm,channa:shocked d=buddha:drop:horse@hair+hold:sword@hair,channa:weep@silk] At the edge of the forest he cuts off his long hair, and gives away his silk.
+[a=buddha,channa e=buddha:calm,channa:shocked d=buddha:drop:horse@hair+hold:sword@hair+drop:sword@gives,channa:weep@silk] At the edge of the forest he cuts off his long hair, and gives away his silk.
 [a=channa,buddha e=channa:grief,buddha:determined d=channa:reach:buddha@departure out=buddha:walk@departure g=stamp:THE_GREAT_DEPARTURE~departure p=1] His followers call it the Great Departure. His wife probably had another name for it.
 -- garden day
 cast: rahula@420,850,0.9 wife@200 buddha@1080<

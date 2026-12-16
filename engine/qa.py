@@ -103,6 +103,19 @@ def pose_at(it: dict, f: int) -> tuple[float, float, float, float]:
     return v["x"], v["y"], v["scale"], v["rotation"]
 
 
+def arms_at(c: dict, f: int) -> dict:
+    """The arm joints of a figure at frame f, part way through any pose."""
+    v = dict.fromkeys(("arm_left", "forearm_left", "arm_right", "forearm_right"), 0.0)
+    for b in sorted((b for b in c.get("beats", []) if b.get("pose")), key=lambda b: b["frame"]):
+        if b["frame"] > f:
+            break
+        t = min(1.0, (f - b["frame"]) / (b.get("ease") or 8))
+        for j, x in b["pose"].items():
+            if j in v:
+                v[j] += (x - v[j]) * t
+    return v
+
+
 def trampled(m: dict) -> list[tuple[str, str, str, int]]:
     """(scene, who stands, on whom, frames): someone on their feet in the same place as someone lying down."""
     n: Counter = Counter()
@@ -236,11 +249,18 @@ def props(m: dict) -> list[tuple[str, str, str]]:
                 continue
             l, t, r, b = adapt.art_box(p["asset"])
             f0, f1 = p.get("enter_frame") or s["start_frame"], min(p.get("exit_frame") or s["end_frame"], s["end_frame"])
-            found, covered = {}, {}
+            found, covered, astray = {}, {}, 0
             for f in range(f0 + 12, f1, 15):
                 tr, held = at(p, f), next((h for h in p.get("held") or [] if h[1] + 4 <= f < h[2]), None)  # (the lift into the hand starts 4 frames after the grip)
                 sc = tr["scale"]
                 busy = any(bt["frame"] - 1 <= f < bt["frame"] + (bt.get("ease") or 8) + 2 for bt in p.get("beats") or [] if bt.get("transform"))
+                if held and held[4] and p["asset"] not in adapt.LONG_TOOLS and held[1] + 16 <= f < held[2] - 16:  # the arm that holds it is where the thing is (it once stood on a hip, the scroll left in the air)
+                    arms = arms_at(items[held[0]], f)
+                    hands = [adapt.hand(arms, side) for side in ("right", "left")[:held[4]]]
+                    off = max(math.dist(h, adapt.HOLD_HAND if held[4] == 1 else (0, adapt.CARRY_Y)) for h in hands)
+                    astray = astray + 1 if off > 0.45 * adapt.HEAD_Y else 0
+                    if astray >= 4:  # for two seconds (a sweep, a throw or a raised blade passes through)
+                        found.setdefault("arm", f"{held[0]}'s hand is {off:.0f} from where they hold {p['id']} (frame {f})")
                 if held and not busy and abs(tr["rotation"]) < 5:  # (tipped on purpose: pouring)
                     ht = at(items[held[0]], f)
                     dx, dy, _ = adapt.carry_spot({"art": p["asset"], "s": sc}, {"s": ht["scale"]}, held[3])
@@ -259,7 +279,8 @@ def props(m: dict) -> list[tuple[str, str, str]]:
                     found.setdefault("giant", f"{p['id']} is {(b - t) * sc:.0f} tall: a hand-held thing bigger than a person's torso")
                 cos, sin = math.cos(math.radians(tr["rotation"])), math.sin(math.radians(tr["rotation"]))
                 for c in people:
-                    if (c.get("z") or 0) >= zat(p, f) or not (c.get("enter_frame") or s["start_frame"]) <= f < (c.get("exit_frame") or s["end_frame"]):
+                    walks = any(b.get("gait") and b["frame"] <= f < b["frame"] + (b.get("ease") or 8) for b in c.get("beats") or [])  # on their way past it
+                    if walks or (c.get("z") or 0) >= zat(p, f) or not (c.get("enter_frame") or s["start_frame"]) <= f < (c.get("exit_frame") or s["end_frame"]):
                         covered[c["id"]] = 0
                         continue
                     ct = at(c, f)

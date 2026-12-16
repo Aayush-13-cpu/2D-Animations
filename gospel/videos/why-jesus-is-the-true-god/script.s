@@ -247,7 +247,7 @@ cast: lydia@560 felix@860 pliny@1240< crowd@1640*6
 props: bread@860 scroll@1240
 [a=crowd,lydia,felix e=crowd:hope,lydia:hope,felix:hope d=crowd:raise@singing,felix:kneel@rooms,lydia:pray@dawn] And they kept singing it, before dawn, in rooms like this one, for nearly three hundred years.
 [a=pliny,lydia,felix e=pliny:angry,lydia:fear,felix:fear in=pliny:walk d=lydia:hug:felix@arrests,pliny:point:lydia@know g=year:112] In the year 112 a Roman governor called Pliny arrests some of them. He wants to know what they actually do.
-[pliny>lydia e=pliny:curious d=pliny:walk:1120] What was your crime, then?
+[pliny>lydia e=pliny:curious d=pliny:walk:1200] What was your crime, then?
 [lydia>pliny e=lydia:serene d=lydia:raise@hymn] We met before it was light, and we sang a hymn to Christ, as to a god.
 [a=pliny,crowd e=pliny:weary d=pliny:hold:scroll@letter,crowd:bow@exists] He writes that down in a letter to the emperor. It still exists, and you can read it.
 [a=pliny,felix e=pliny:contempt,felix:worried d=pliny:shake:felix@madness,felix:kneel@christian] He wasn't a Christian. He thought it was a kind of madness.

@@ -2490,7 +2490,7 @@
      ],
      "props": [
       {
-       "art": "sword",
+       "art": "katana",
        "x": -300.0
       }
      ],
@@ -2607,7 +2607,7 @@
      ],
      "props": [
       {
-       "art": "sword",
+       "art": "katana",
        "x": 640.0
       }
      ],
@@ -2625,7 +2625,7 @@
        },
        "intensity": 3,
        "action": {
-        "soldier": "hold:sword@sword+strike:hakuin@head",
+        "soldier": "hold:katana@sword+strike:hakuin@head",
         "hakuin": "look:soldier"
        },
        "pause": 0.5
@@ -2644,7 +2644,7 @@
        },
        "intensity": 3,
        "action": {
-        "hakuin": "point:sword@gates"
+        "hakuin": "point:katana@gates"
        },
        "pause": 1.5,
        "teaching": true
@@ -2662,7 +2662,7 @@
        },
        "intensity": 2,
        "action": {
-        "soldier": "drop:sword@sword+bow:hakuin@bows"
+        "soldier": "drop:katana@sword+bow:hakuin@bows"
        },
        "pause": 1.0
       },
@@ -2912,9 +2912,11 @@
      ],
      "props": [
       {
-       "art": "batons",
+       "art": "bokken",
        "x": 300.0,
-       "id": "stick"
+       "id": "stick",
+       "y": 850.0,
+       "s": 0.8
       }
      ],
      "lines": [
@@ -2995,7 +2997,7 @@
      ],
      "props": [
       {
-       "art": "sword",
+       "art": "katana",
        "x": 640.0
       }
      ],
@@ -3013,7 +3015,7 @@
        },
        "intensity": 2,
        "action": {
-        "matajuro": "hold:sword@sword",
+        "matajuro": "hold:katana@sword",
         "banzo": "bow:matajuro@finest"
        },
        "pause": 1.0

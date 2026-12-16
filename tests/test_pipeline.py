@@ -106,6 +106,8 @@ class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, 
         for k, v in zip(at(adapt.POSES["hold"], "right"), adapt.HOLD_HAND):
             self.assertAlmostEqual(k, v, delta=1.5)
         for side in ("left", "right"):
+            for pose in ("hold", "show", "carry", "reach"):  # adapt.hand (qa, where a held thing must be) follows the drawing
+                self.assertLess(math.dist(adapt.hand(adapt.POSES[pose], side), at(adapt.POSES[pose], side)), 2, (pose, side))
             x, y = at(adapt.POSES["carry"], side)
             self.assertLess(abs(x), 6)
             self.assertAlmostEqual(y, adapt.CARRY_Y, delta=3)
@@ -126,6 +128,16 @@ class ReferenceGate(unittest.TestCase):  # review/gate.py: the reference passes 
             self.assertTrue(gate.gate(gate.target(genre)["reference"], genre)["pass"], genre)
         slow = {**gate.target("lore")["reference"], "cuts_per_min": 6, "inside_motion_median": 10}
         self.assertEqual({r["metric"] for r in gate.gate(slow, "lore")["rows"] if not r["pass"]}, {"cuts_per_min", "inside_motion_median"})
+
+
+class Beds(unittest.TestCase):
+    def test_head_on_the_pillow(self):
+        adapt.rig("lore")
+        things = {"b": {"art": "bed", "x": 900.0, "y": 850.0, "s": 1.5, "item": {}}}
+        spot = adapt.in_bed({"s": 1.5}, 960.0, things)
+        head = spot["x"] + (1 if spot["rotation"] > 0 else -1) * adapt.HEAD_Y * 1.5
+        self.assertAlmostEqual(head, 900 - 84 * 1.5, delta=1)
+        self.assertIsNone(adapt.in_bed({"s": 1.5}, 1700.0, things))
 
 
 class Cutaways(unittest.TestCase):  # B-roll is cut from what the words name, never from an idiom
@@ -201,6 +213,10 @@ class Videos(unittest.TestCase):
                     for ln in b["lines"]:
                         for who in {ln["by"], *ln["actors"], *ln["emotion"]} - {"narrator", "crowd"}:
                             self.assertIn(f'{sc["id"]}-{who}', drawn, f"{video} {sc['id']}: {who} not drawn")
+                for sc in m["scenes"]:  # one thing in hand at a time
+                    grips = sorted((h[0], h[1], h[2], p["id"]) for p in sc["props"] for h in p.get("held") or [] if h[4] and p["asset"] not in adapt.TINY)
+                    for a, b in zip(grips, grips[1:]):
+                        self.assertFalse(a[0] == b[0] and a[3] != b[3] and b[1] < a[2] - 2, (a, b))
                 self.assertTrue(all(n.get("shot") for n in notes))
                 lines = sum(len(sc["lines"]) for sc in m["scenes"])  # whoever speaks or acts is on screen, head in frame
                 self.assertEqual(qa.props(m), [])  # every prop rests, is held or floats where it should; none hides a face
