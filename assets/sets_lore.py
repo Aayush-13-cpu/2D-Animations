@@ -190,6 +190,13 @@ def cloudsea(x0,x1,y,h,c,seed=1):  # cloud tops seen from above: an inked, bumpy
         w=min(rng.randint(60,150),x1-x);d+=f"A{w/2:.0f} {w*.4:.0f} 0 0 1 {x+w} {y+rng.randint(-14,14) if x+w<x1 else y}";x+=w
     return P(d+f"V{y+h}Z",c,'stroke="var(--line, #2b2118)" stroke-width="5"')+R(x0,y+h*.55,x1-x0,h*.45,dk(c,.1),N)
 
+def forest_lore():  # mixed woods at the lore density: far fir lines in haze, tiered firs and birches through the figures' band, shafts of light
+    far=hills(700,80,"#7f9f86",31,trees=30)+"".join(tree(x,"pine",160+(x*7)%90,"#6f9a86",y=FOOT-30,seed=x)for x in range(40,2400,100))
+    mid="".join(tree(x,"pine",h,"#3f7a3a",y=FOOT,seed=x)for x,h in((100,620),(430,520),(1000,470),(1460,560),(1980,600),(2300,520)))+"".join(tree(x,"birch",h,"#7fae4a",y=FOOT,seed=x)for x,h in((260,470),(760,430),(1230,450),(1700,480),(2140,440)))
+    mid+="".join(light(x,60,x+170,240,-10,FOOT,"#fff1c0",.12)for x in(560,1340,1860))
+    near=floor("#5e7a3e","grass",31)+G(P("M1100 930L1460 900L1468 930L1108 958Z","#8a6a44")+E(1104,944,10,15,"#c9a87a"))+"".join(S(f"M{x} 1000q-30-40-60-40M{x} 1000q0-50 10-70M{x} 1000q30-40 64-36","#4f8a3a",6)for x in(200,860,1900,2250))+rocks(620,160,"#8a8f84",FRONT,31)+rocks(1780,140,"#8a8f84",FRONT,32)+flowers(900,1500,14,seed=31)
+    return far,mid,near
+
 def below(y0=850,seed=1):  # the land far below, seen from the air: field patches, a river, roads, a town's lights
     rng=random.Random(seed);o=R(0,y0,2400,1080-y0,"#86a873",N)
     for _ in range(70):
@@ -219,7 +226,7 @@ def skywreck():  # the open sky where the fortress breaks up: its burning hull o
     mid=G(wreck)+"".join(sway(x,y,G(P("M-45-30L50-10L20 45L-40 20Z","#566977")+P("M-12-25L25-12L10 25Z",lt("#566977",.15))),"bob")for x,y in((760,350),(1050,210),(1450,390),(1780,280),(2150,450)))+mid
     return far,mid,near+G(P("M0 950l180-70 110 90-170 110Z","#566977")+P("M2300 940l100-80 120 70-95 130Z","#566977"))
 
-SETS={n:f()for n,f in {'kitchen':kitchen,'bathroom':bathroom,'suburb':suburb,'redroom':redroom,'airstrip':airstrip,'budapest':budapest,'command':command,'skyfort':skyfort,'vormir':vormir,'graveyard':graveyard,'rink':rink,'shadowcity':shadowcity,'snowprison':snowprison,'farm':farm,'tower':tower,'vormiredge':vormiredge,'openair':openair,'skywreck':skywreck,'field_lore':field_lore}.items()}
+SETS={n:f()for n,f in {'kitchen':kitchen,'bathroom':bathroom,'suburb':suburb,'redroom':redroom,'airstrip':airstrip,'budapest':budapest,'command':command,'skyfort':skyfort,'vormir':vormir,'graveyard':graveyard,'rink':rink,'shadowcity':shadowcity,'snowprison':snowprison,'farm':farm,'tower':tower,'vormiredge':vormiredge,'openair':openair,'skywreck':skywreck,'field_lore':field_lore,'forest_lore':forest_lore}.items()}
 
 def prop(body,view,height):return view,G(body),'0 0'
 PLANE=(P('M-330-108Q-344-196-300-206L-258-204L-214-128Z','#c84b43')+P('M-330-104Q-200-150-40-156L60-158Q150-156 200-138Q262-128 268-100Q262-72 190-60L-60-58Q-220-70-330-92Z','#efe8d4')+P('M-330-98Q-200-96 268-92Q258-70 190-60L-60-58Q-220-70-330-92Z',dk('#efe8d4',.14),N)

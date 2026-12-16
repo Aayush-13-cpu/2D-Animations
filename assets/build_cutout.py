@@ -1214,11 +1214,14 @@ LANDS["isle"] = (  # an empty island far out at sea: open water to the horizon, 
 )
 
 LANDS["isle_lore"] = (  # the island in the lore look: a lighthouse on the far point, a ship's lights, the moon's path, palms framing it
-    LANDS["isle"][0] + '<path d="M-20 660 Q180 560 560 652 Z" fill="#5f7a70"/>' + kit.block(330, 470, 44, 186, "#e8e2d4") + "".join(kit.R(330, y, 44, 22, "#b5483a", kit.N) for y in (500, 560, 620))
+    LANDS["isle"][0] + sets_lore.inkclouds(575, "#c9d3ea", 21, 6, 0.55, 25) + '<path d="M1300 642 Q1600 590 1960 642 Z" fill="#4f6a66"/>' + "".join(kit.C(x, 628 + (x * 7) % 10, 3.5, "#ffe9a0", kit.N) for x in range(1440, 1840, 34))
+    + '<path d="M-20 660 Q180 560 560 652 Z" fill="#5f7a70"/>' + kit.block(330, 470, 44, 186, "#e8e2d4") + "".join(kit.R(330, y, 44, 22, "#b5483a", kit.N) for y in (500, 560, 620))
     + kit.R(322, 446, 60, 26, "#3a3f48") + kit.C(352, 458, 13, "#fff1b2", kit.N) + kit.P("M352 458 L960 390 L960 530 Z", "#fff1b2", f'{kit.N} opacity=".16"')
     + kit.G(kit.P("M1820 640 h240 l-30 22 h-190 Z", "#3a3f48") + kit.R(1880, 612, 90, 28, "#e8e2d4") + kit.S("M1925 612 V570", "#3a3f48", 5)) + "".join(kit.C(x, 626, 4, "#ffe9a0", kit.N) for x in (1892, 1912, 1932, 1952))
     + kit.G(kit.R(1180, 672, 330, 14, "#8a6a4a") + "".join(kit.R(x, 680, 10, 40, "#6a4a32") for x in range(1190, 1510, 64))) + kit.boat(1450, 200, "#a8563a", 684),  # a jetty, a boat tied up
-    LANDS["isle"][1] + "".join(kit.tree(x, "palm", h, "#4f7a4a", y=kit.FOOT, seed=x) for x, h in ((300, 560), (720, 440), (1720, 480), (2120, 560))),
+    LANDS["isle"][1] + "".join(kit.tree(x, "palm", h, "#4f7a4a", y=kit.FOOT, seed=x) for x, h in ((300, 560), (720, 440), (1720, 480), (2120, 560)))
+    + kit.house(1060, "cabin", 260, 170, "#c9a06a", "#6a4a32", 712, seed=31) + "".join(kit.S(f"M{x} 712 V760", "#6a4a32", 8) for x in (950, 1170))  # a bungalow up on the dune
+    + "".join(kit.G(kit.S(f"M{x} 780 V600", "#6a4a32", 8)) + kit.sway(x, 600, kit.P(f"M{x - 14} 600 q0 -30 14 -52 q14 22 14 52 Z", "#f5b54a") + kit.P(f"M{x - 6} 600 q0 -16 6 -26 q6 10 6 26 Z", "#fff1b2", kit.N)) for x in (860, 1300)),  # torches
     LANDS["isle"][2],
 
 )
