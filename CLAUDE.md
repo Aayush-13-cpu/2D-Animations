@@ -168,15 +168,15 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   Near-Eastern set (Nasruddin, the Sufi king).
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
-- **Directing rules (adapt.py `plan_coverage`), measured on the reference (lore/reference/, 2026-12-08):** it cuts
-  every 2.1 s (28/min, 90% of shots under 3.2 s), moves the camera in 96% of shots (median zoom 1.2 %/s or pan 0.7 %
+- **Directing rules (adapt.py `plan_coverage`), measured on the reference (lore/reference/, 2026-12-08; cuts re-measured
+  2026-12-16):** it cuts every 1.9 s (31/min, 90% of shots under 2.9 s), moves the camera in 96% of shots (median zoom 1.2 %/s or pan 0.7 %
   of width/s, in and out alike), never holds a still frame 0.5 s, and its speaker changes pose about every 0.6 s.
   So: PACE per genre (lore ~2.1 s, gospel ~1.9, zen ~2.7 a shot; gospel close-ups sit on a tooled ultramarine ground
   and its shots alternate tight/loose, so its pale-town cuts register on the gate); speech = close-up on the speaker, object = insert,
   action = medium, emotion = push; motivated moves (reveal, follow a walk, push, insert, scenery pan; `MOVE` per
-  genre) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
+  genre; a gospel reveal travels sideways past the set's layers, `REVEAL`) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
   talking hands beat on stressed words ~0.6 s apart through five shapes (`talk_pose`); medium and closer shots soften
-  the set behind (haze); no jump cuts. Eyes go to the speaker (`look` beats); a scripted action pre-empts gestures.
+  the set behind (haze); no jump cuts (the composition solver makes every cut change the size or the place). Eyes go to the speaker (`look` beats); a scripted action pre-empts gestures.
 - **Motion QA (workflow 2):** per chunk, frames identical to the one before; on the joined video, a frame-count check
   (fails on drift) and ffmpeg freezedetect (0.5 s+). `frames=start-end` renders a benchmark window. Keep both at 0.
   `reframe()` widens any shot that loses a line's speaker/actor/named prop (qa `unseen` must stay 0).
@@ -220,7 +220,9 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   every set is furnished (`dress`, by place and period), a foreground at 1.35x parallax frames wide shots; a change of
   sky re-establishes; speaker and addressee turn to each other; lying figures are framed where they lie.
 - **Review loop (target: the reference):** workflow 2 grades every full render with `review/gate.py` (bars in
-  `<genre>/reference/target.json`, a band around each genre's own target video). Codex is the checker and validator: `python review/validate.py
+  `<genre>/reference/target.json`, a band around each genre's own target video). study.py finds cuts as an abrupt
+  change between two frames (calibrated on our films' planned cut frames; ffmpeg's scene score missed most cuts on flat
+  art) and leaves them out of the motion figures; a failing bar is traced per shot from `study_trace.json`. Codex is the checker and validator: `python review/validate.py
   <render run id> <video>` -> `review/out/<id>/verdict.md` (VERDICT PASS/FAIL + ranked engine changes). Claude
   implements them (engine first, every video gains), tests, renders, and validates again until Codex says PASS.
   `review/council.py` (Codex fidelity + agy visual) and `review/fidelity.md` -> `review/apply_edits.py` check the script.

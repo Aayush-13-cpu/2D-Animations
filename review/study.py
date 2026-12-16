@@ -2,7 +2,7 @@
 
 python review/study.py <video.mp4> <out-dir> [--name label]   -> <out>/<label>.json, <label>_trace.json, <label>_motion.jpg
 
-cuts        scene changes a minute, shot length median / p90 (ffmpeg scene score > 0.3)
+cuts        cuts a minute, shot length median / p90: an abrupt change between two frames (see cuts())
 camera      per pair of frames 1/6 s apart: global shift (phase correlation) = camera pan; the residual after undoing
             it = what moves inside the picture (characters, effects): camera px/s, inside motion, share of still moments
 frame use   share of a 16x9 grid whose cells hold detail (edges): an empty set scores low, a furnished one high
@@ -45,9 +45,22 @@ def edges(g: np.ndarray) -> np.ndarray:
 
 
 def cuts(mp4: str) -> list[float]:
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", mp4, "-vf", f"scale={W}:{H},select='gt(scene,0.3)',showinfo",
-                          "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
-    return [float(x) for x in re.findall(r"pts_time:([0-9.]+)", log)]
+    """Cut times (s): a change between two frames (mean |RGB difference| at 160x90) of 8 or more that is 3x the
+    largest change of the 3 frames either side, so camera moves, acting and fades are not cuts. Calibrated on our
+    renders, whose planned cut frames are known (2026-12-16: 55/60, 18/19 and 21/21 found, where ffmpeg's scene
+    score > 0.3 found 12/60 on flat, dark lore frames); the references are measured with this same code."""
+    fps = float(re.search(r"([\d.]+) fps", subprocess.run(["ffmpeg", "-hide_banner", "-i", mp4], capture_output=True, text=True).stderr).group(1))
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", mp4, "-map", "0:v:0", "-vf", "scale=160:90", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         stdout=subprocess.PIPE)
+    n, prev, d = 160 * 90 * 3, None, []
+    while len(b := p.stdout.read(n)) == n:  # streamed: a long film never sits in memory
+        f = np.frombuffer(b, np.uint8).astype(np.int16)
+        if prev is not None:
+            d.append(float(np.abs(f - prev).mean()))
+        prev = f
+    if p.wait():
+        raise RuntimeError(f"ffmpeg could not decode {mp4}")
+    return [(k + 1) / fps for k, v in enumerate(d) if v >= 8 and v >= 3 * max([1.0, *d[max(0, k - 3):k], *d[k + 1:k + 4]])]
 
 
 def study(mp4: str, out: Path, name: str) -> dict:
@@ -56,9 +69,10 @@ def study(mp4: str, out: Path, name: str) -> dict:
     g = frames(mp4, "gray")
     c = cuts(mp4)
     shots = np.diff([0, *c, dur])
-    cam, inside, ts = [], [], []
+    cam, inside, ts, at = [], [], [], np.array(c)
     for k, (a, b) in enumerate(zip(g, g[1:])):
-        if abs(a - b).mean() > 40:  # a cut, not motion
+        # a cut, not motion (the sampled frames sit within half a source frame of k / FPS: 0.021 s at 24 fps)
+        if ((at > k / FPS - 0.025) & (at <= (k + 1) / FPS + 0.025)).any() or abs(a - b).mean() > 40:
             continue
         ts.append(round((k + 1) / FPS, 2))
         dx, dy = shift(a, b)
