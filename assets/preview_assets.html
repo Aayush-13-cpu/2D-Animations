@@ -29,7 +29,7 @@ const card = (box, name, inner) => {
   document.getElementById(box).append(f);
 };
 fetch("../style_guide.json").then(r => r.json()).then(({ cutout }) => {
-  Object.keys(cutout.characters).sort().forEach(n => card("characters", n, `<img src="characters/${n}.svg" alt="${n}">`));
+  Object.keys(cutout.characters).sort().forEach(n => card("characters", n, `<img src="characters/lore/${n}.svg" alt="${n}">`));
   cutout.props.forEach(n => card("props", n, `<img src="props/${n}.svg" alt="${n}">`));
   cutout.lands.forEach(n => card("lands", n, `<div class="land">${["bg_far", "bg_mid", "bg_near"]
     .map(l => `<img src="backgrounds/${n}/${l}.svg" alt="">`).join("")}</div>`));

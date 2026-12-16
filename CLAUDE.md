@@ -17,12 +17,13 @@ You are a Senior Technical Director, 2D Motion Graphics Engineer, and DevOps Aut
 ---
 
 ## 2. REPOSITORY STRUCTURE
-One self-contained repo: every video is a hand-written, fully labelled `videos/<id>/script.json` (no content repos).
+One self-contained repo, one folder per genre (`gospel/`, `zen/`, `lore/`): every video is a hand-written, fully labelled
+`<genre>/videos/<id>/script.json`, and `<genre>/reference/` holds the video that genre is made to match. One `generate.py` runs all.
 
 ```text
 .
 ├── CLAUDE.md
-├── generate.py                       # ./generate.py [--per-channel N]: next scripts per channel, all on runners, published as the GitHub release videos-<date>
+├── generate.py                       # ./generate.py [--per-channel N] [--genre G]: next scripts per channel, all on runners, published as the GitHub release videos-<date>
 ├── generated.txt                     # what generate.py has made: <channel> long <id> <date>
 ├── style_guide.json                  # palettes, stroke widths, fonts, character registry (written by build_cutout.py)
 ├── requirements.txt
@@ -34,10 +35,23 @@ One self-contained repo: every video is a hand-written, fully labelled `videos/<
 │   ├── characters/ props/ backgrounds/<land>/bg_{far,mid,near}.svg  fonts/ (OFL)
 │   └── preview_assets.html
 ├── tests/test_pipeline.py            # every script: validate, build on synthetic timing, QA, every labelled person drawn
-├── videos/<id>/
-│   ├── script.json                   # the only authored file: character bible + chapters -> scenes -> labelled lines
-│   ├── beats.json timestamps.json    # narration timing (committed by workflow 1); voice.wav is never committed
-│   └── manifest.json storyboard.json # built on the runner by engine/adapt.py (not committed)
+├── review/                           # the three-AI council (local, decode-only; out/ is not committed)
+│   ├── council.py                    # stills + reference stills -> Codex (fidelity, code) and agy (visual) reviews
+│   ├── study.py                      # the reference's numbers on any video: cuts, motion inside the frame, frame use
+│   ├── gate.py                       # the reference gate: a render vs <genre>/reference/target.json (workflow 2 summary)
+│   ├── validate.py                   # Codex as checker/validator: gate + motion sheets + stills -> verdict.md (PASS or ranked changes)
+│   ├── fidelity.md                   # Codex prompt: line-by-line script edits as JSON (review/out/<id>/edits.json)
+│   ├── apply_edits.py                # applies those edits, keeping only the ones the script validator accepts
+│   └── audit.py                      # automatic gaps: places/props/interaction the words name and the picture lacks
+├── gospel/ zen/ lore/                # one folder per genre (channel jesus / osho / lore)
+│   ├── reference/                    # the target video this genre aims at (README.md says how to change it)
+│   │   ├── *.mp4 script.txt          # the target and its narration (local only: never committed)
+│   │   ├── brief.md                  # how to write our scripts like the target (length, structure, sentence shape)
+│   │   └── target.json               # the target's study.py numbers + the bars a render must reach (review/gate.py)
+│   └── videos/<id>/
+│       ├── script.json               # the only authored file: character bible + chapters -> scenes -> labelled lines
+│       ├── beats.json timestamps.json # narration timing (committed by workflow 1); voice.wav is never committed
+│       └── manifest.json storyboard.json # built on the runner by engine/adapt.py (not committed)
 ├── engine/
 │   ├── narrate.py                    # Kokoro narration per line in the speaker's voice + Whisper word times
 │   ├── adapt.py                      # script + timing -> storyboard.json + manifest (emotions, actions, shot plan, captions)
@@ -95,7 +109,7 @@ Design both workflows for `workflow_dispatch` (manual trigger button in GitHub U
 
 ### Workflow 1: `.github/workflows/1_audio_and_sync.yml`
 - Runs on `ubuntu-latest` with `permissions: { contents: write, actions: write }`.
-- Installs `ffmpeg`, `kokoro-onnx`, `faster-whisper`, `pydantic`; validates `videos/<id>/script.json`.
+- Installs `ffmpeg`, `kokoro-onnx`, `faster-whisper`, `pydantic`; validates `<genre>/videos/<id>/script.json`.
 - Voices every line with Kokoro in its speaker's voice (`engine/narrate.py`) -> `voice.wav` (never committed).
 - Runs `faster-whisper` (`int8` on CPU) -> `timestamps.json`; per-line timing -> `beats.json`.
 - Lip sync comes from the labelled speaker + word times (no Rhubarb).
@@ -134,7 +148,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   printed halftone motion comic (cream stock, heavy key line, misregistered plate, two dot screens). Style grammar after
   lemo-opuscar's gilded-illumination / ink-wash / halftone-dossier prompts (CC BY-NC docs: ideas only, our own code).
   15-20 min long videos, 1920x1080.
-- **Scripts:** `videos/<id>/script.json` in the genre's format (`schemas/script_schema.py`): a detailed character
+- **Scripts:** `<genre>/videos/<id>/script.json` in the genre's format (write to `<genre>/reference/brief.md`) (`schemas/script_schema.py`): a detailed character
   bible, then chapters -> scenes -> lines; every line (one sentence or utterance) names its speaker, actors, each
   actor's emotion (26, intensity 1-3) and action. Nothing is guessed from the wording, so fix staging in the script.
   `order` sets each channel's queue. Do not depict Osho as a character: tell traditional parables in our own words.
@@ -146,23 +160,84 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   an arrow points at each person when they first appear; people fill the frame; each script opens cold on its climax.
 - **Visual Style:** original designs (big round heads, stubby bodies, mitten hands); skies dawn/day/dusk/night/storm
   set the light; THEMES in stage.html give each genre its look. Characters are not copies of any show's characters.
+- **Sets (build_cutout.py LANDS):** every land is dressed in three depths like the reference (far silhouettes in haze, the
+  place's things in the y 450-850 band behind the figures, a textured ground); groups marked `sway`/`bob`/`ripple`
+  (`data-p` = pivot) move in stage.html, so a set is never still. Inserts slide ~1 px/frame (slower encodes as frozen).
+  A land `<place>_<theme>` is a genre's own version (zen: East Asian palace/town/city/tatami room; gospel: Judean house; lore: press hall, modern home, and its own
+  `field`/`forest`/`isle`/`desert`, in `assets/sets_lore.py`; `openair` is clear sky, `skywreck` the same with a burning wreck); `downtown` (bank,
+  news, bus stop, cafe, glass towers) is a second modern street beside `metro`; scene `era: levant` keeps the
+  Near-Eastern set (Nasruddin, the Sufi king).
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
 - **Emotions:** `script_schema.EMOTIONS`, stage.html `FACE` and `adapt.EMOTION_BODY` must list the same feelings (tested).
-- **Directing rules (adapt.py `plan_coverage`):** each beat is cut into shots (PACE per genre); speech = close-up on
-  the speaker, object = insert, action = medium, emotion = push; camera moves only when motivated (new-place reveal,
-  follow a walk, push on a feeling, object insert, scenery pan; `MOVE` scales them per genre); medium/full/close hold
-  still, so life comes from acting and ambient motion (gospel light band + motes, zen mist on ones, lore drifting
-  clouds); no jump cuts. Eyes go to the speaker (`look` beats); a scripted action pre-empts automatic gestures.
+- **Directing rules (adapt.py `plan_coverage`), measured on the reference (lore/reference/, 2026-12-08; cuts re-measured
+  2026-12-16):** it cuts every 1.9 s (31/min, 90% of shots under 2.9 s), moves the camera in 96% of shots (median zoom 1.2 %/s or pan 0.7 %
+  of width/s, in and out alike), never holds a still frame 0.5 s, and its speaker changes pose about every 0.6 s.
+  So: PACE per genre (lore ~2.1 s, gospel ~1.9, zen ~2.7 a shot; gospel close-ups sit on a tooled ultramarine ground
+  and its shots alternate tight/loose, so its pale-town cuts register on the gate); speech = close-up on the speaker, object = insert,
+  action = medium, emotion = push; motivated moves (reveal, follow a walk, push, insert, scenery pan; `MOVE` per
+  genre; a gospel place opens on a detail at the set's edge and pulls back past its layers, `PULL`, unless that would
+  hide a speaker or an act) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
+  talking hands beat on stressed words ~0.6 s apart through five shapes (`talk_pose`); medium and closer shots soften
+  the set behind (haze); no jump cuts (the composition solver makes every cut change the size or the place). Eyes go to the speaker (`look` beats); a scripted action pre-empts gestures.
+- **Holding the camera:** a zen conversation drifts in one ordinary shot of `LOCKED` (5), the rest are locked off: TED-Ed's
+  camera stands still 80% of the time and the figures move. Talking gestures travel over 8 frames. A lore close-up with a
+  feeling gets inked focus lines round the face (`focusLines`). Invented signs on sets, never runes or real symbols.
+- **Depth (lore, `depth` in THEMES):** as the camera steps in, far layers grow less than the people, so the place stays
+  readable behind them (+0.05 frame use). A far layer must run down to y 870 or a gap opens above the floor. Not on gospel:
+  it takes a quarter off the pull-backs' motion, and its p90 bar has no room for that.
+- **Scene changes:** a chapter dips through the theme colour; gospel and zen scenes inside a chapter fade most of the way
+  (`SOFT` in adapt.py, `dipLen` per theme in stage.html), lore cuts. Lore nights are moonlit (`FLAT_SKIES` tint 0.65): the
+  reference keeps its sets legible at night. A set is judged by its medium shots: fill the y 300-850 band behind the people.
+- **Comparing two versions of the engine:** render the same `frames=` window at both commits on the runners (tag the old
+  one). A release video cut and re-encoded locally differs by 0.04 in frame use and 3 in p90, enough to fake a result.
 - **Motion QA (workflow 2):** per chunk, frames identical to the one before; on the joined video, a frame-count check
   (fails on drift) and ffmpeg freezedetect (0.5 s+). `frames=start-end` renders a benchmark window. Keep both at 0.
   `reframe()` widens any shot that loses a line's speaker/actor/named prop (qa `unseen` must stay 0).
+- **Prop placement (adapt.py `settle`/`carry_spot`, checked by qa `props`, tested at 0 findings):** props ride the 1.0x
+  layer, so a prop rests on the floor (y >= 850) or on a prop in `SURFACE` (a table's top), never on painted furniture;
+  a raised lamp/camera with nothing under it gets a `stand`/`tripod`; a cued symbol well above ground floats (`icon`).
+  A held thing sits at the hand the rig puts there (`HOLD_HAND`, `CARRY_Y`, `HEAD_Y`/`HEAD_R`: test recomputes them by
+  FK); loads, cloth and anything whose hand spot is in someone's face are held close in both arms; long tools stand in
+  the forward hand. A thing someone will pick up rests clear of other faces; people come in front of tall things they
+  stand at (a boat's mast); a prop's draw order switches at the grip (`layer`: [frame, z]); drops record `rests`. Held
+  things never take their own moves; a grabbed thing that `fly`s is thrown (arm swing, out of frame). Inserts frame
+  their subject whole, on stage, where it is during the shot.
 - **Acting rules (adapt.py `perform`):** every scripted action happens: automatic gestures in its way yield, a busy
   figure acts at the next free moment (`adapt.SKIPPED` must stay empty, tested). Figures walk forwards. Props: pick-up =
   walk to it (setting off early), bend, lift on the verb; taking from someone = they hand it over; give = hand to hand
-  through the middle; drop = falls and bounces. Validator (script_schema): words that handle a named prop need a
+  through the middle; drop = falls and bounces. People on stage together deal with each other: on a narrated line the
+  first actor turns to the one addressed (else the nearest) and reaches/points/opens a hand by feeling, the other looks
+  back and nods (`TENDER`/`HOSTILE`, once a line, never over a scripted action). Validator (script_schema): words that handle a named prop need a
   hold/give/drop; acted verbs (kneel, embrace, ran, wept...) need the matching action or move; `o=` waives metaphors.
+  Body acts beyond gestures: pray, bow, weep (hands over eyes, tears), eat, hug, `ears` (hands over the ears), `tear`
+  (fists at the collar, wrenched apart: a rent robe); a kneel bows the head and leans in; `work` in a boat rows.
+  Hands that meet (pray, bow, weep, ears, tear) are solved per rig (`HANDS_MEET`, from the rig's own FK). A prop let
+  down (`in=x:lower`) hangs on two ropes. A thing in someone's hand from the first (placed off stage, or given/dropped
+  before anyone picks it up) sits where the holder really is, follows a walk to its end, and its mark moves to the
+  hand. An armed striker steps back out of reach after the blow.
+- **Shots follow the acting (adapt.py `compose`, standard 2 films):** a spoken line cuts between a two-shot (speaker
+  and listener) and the speaker's close-up; the shot an act lands in is a medium on the doer and its target (a crowd
+  act frames the crowd); cuts never fall on an action; walkers come on from the edge of the current frame
+  (`come_into_frame`). Write acts on exact words (`@word`, first occurrence in the line) and put acts BEFORE a
+  full card's words in a line: full cards (list, carve, many, headline, route) wait for acts and leave before them.
+  Never cue an act or a card's last item on a line's last word if it must be seen: cue it earlier.
+- **Per-line check (Codex judges every line):** `gh workflow run 2_render_video.yml --ref v2-skills -f video=<id>
+  -f test_mode=false -f preview=true` renders each line's four proof stills (`lines-<id>`); `python review/lines.py
+  check <run> <id>` has Codex pass or fail each line against its script labels (`review/out/<id>/lines.json|md`;
+  unchanged stills keep their verdict). Fix the script or the engine, re-preview, until every line passes; then render.
 - **Voices:** each character's Kokoro voice + speed is in its bible entry; the narrator is `am_michael` x0.95.
 - **Sound (workflow 2):** `engine/sound.py` synthesises music (mood per chapter, colour per genre) and effects (steps,
-  whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice and normalises to -14 LUFS.
+  whooshes, pops, impacts, rain/thunder); the mix ducks music under the voice; two-pass gain to -14 LUFS + limiter (fails outside -14 +-1, peak > -0.5 dBTP).
+- **Story on screen (adapt.py):** a narrated line naming another place or a thing the scene lacks cuts away to it
+  (`cutaways`: 1.1-1.8 s, the place's centrepiece + dressing or the thing popping in; line `cut` sets or waives one);
+  every set is furnished (`dress`, by place and period), a foreground at 1.35x parallax frames wide shots; a change of
+  sky re-establishes; speaker and addressee turn to each other; lying figures are framed where they lie.
+- **Review loop (target: the reference):** workflow 2 grades every full render with `review/gate.py` (bars in
+  `<genre>/reference/target.json`, a band around each genre's own target video). study.py finds cuts as an abrupt
+  change between two frames (calibrated on our films' planned cut frames; ffmpeg's scene score missed most cuts on flat
+  art) and leaves them out of the motion figures; a failing bar is traced per shot from `study_trace.json`. Codex is the checker and validator: `python review/validate.py
+  <render run id> <video>` -> `review/out/<id>/verdict.md` (VERDICT PASS/FAIL + ranked engine changes). Claude
+  implements them (engine first, every video gains), tests, renders, and validates again until Codex says PASS.
+  `review/council.py` (Codex fidelity + agy visual) and `review/fidelity.md` -> `review/apply_edits.py` check the script.
 - **Explainer graphics:** years, big numbers and "on the news" in the narration become a year card / counter / TV
   frame automatically; `g=map:Place` on a line drops a map pin. Script DEMANDS: a named object must be in the scene.

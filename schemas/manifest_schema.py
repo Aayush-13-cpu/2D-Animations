@@ -16,7 +16,7 @@ from script_schema import EMOTIONS  # noqa: E402  (the feelings a script can giv
 Expression = Literal[EMOTIONS]  # type: ignore[valid-type]
 Sky = Literal["dawn", "day", "dusk", "night", "storm"]
 Fx = Literal["rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals"]
-Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"]
+Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right", "bow"]
 Animation = Literal["pop", "fade", "slide_up", "wipe", "slam", "none"]
 
 
@@ -54,6 +54,7 @@ class CharacterBeat(BaseModel):
     transform: Transform | None = None
     gait: Literal["walk", "run", "fly", "ride", "lift"] | None = None  # with a transform x: legs cycle (a prop trots) while it moves
     flip: bool | None = None  # face left (true) / right (false) from this frame on
+    tears: bool | None = None  # weeping from this frame on / no longer
     look: Literal[-1, 0, 1] | None = None  # eyes toward world left / camera / right from this frame on (who they attend to)
 
 
@@ -74,6 +75,7 @@ class Prop(BaseModel):
     id: str
     asset: str
     transform: Transform = Field(default_factory=Transform)
+    ropes: list[int] | None = None  # let down on two cords from above, frames [from, to] (stage.html draws them)
     enter_frame: int | None = None
     exit_frame: int | None = None
     visible: bool = True
@@ -81,6 +83,7 @@ class Prop(BaseModel):
     text: dict[str, str] = Field(default_factory=dict)  # <text id> -> replacement string
     flip: bool = False
     z: float | None = None
+    layer: list[tuple[int, float]] = Field(default_factory=list)  # [frame, z]: draw order from that frame (picked up)
     beats: list[CharacterBeat] = Field(default_factory=list)  # transform beats (pose/expression ignored)
     idle: Literal["flicker", "sway", "bob", "graze"] | None = None
 
@@ -92,7 +95,9 @@ class KineticText(BaseModel):
     enter_frame: int
     exit_frame: int | None = None
     style: Literal["title", "subtitle", "date", "caption", "quote", "cc", "ref", "box", "balloon", "sfx", "focus", "label", "graphic"] = "title"
-    graphic: Literal["year", "map", "count", "tv", "ask", "pause", "subscribe", "end"] | None = None  # style graphic: which explainer graphic (text = its words)
+    graphic: Literal["year", "map", "count", "tv", "ask", "pause", "subscribe", "end",
+                     "headline", "carve", "many", "list", "route", "stamp", "think", "whistle", "sing"] | None = None  # style graphic: which explainer graphic (text = its words)
+    marks: list[int] | None = None  # graphic list: the frame each item is spoken on
     speaker: str | None = None  # balloon / sfx / label: the character id it belongs to (follows them on screen)
     kind: Literal["speech", "shout", "whisper", "thought"] | None = None  # balloon shape
     fill: str | None = None  # balloon colours
@@ -112,6 +117,8 @@ class Shot(BaseModel):
     camera_frames: tuple[int, int] | None = None
     subject: str | None = None
     focus: bool = False  # shallow depth of field: the backdrop softens behind the subject
+    mood: Literal["joy", "love", "calm", "sad", "fear", "anger", "will"] | None = None  # what the face in it feels: the colour behind it
+    cutaway: int | None = None  # B-roll: this shot shows the scene's cutaways[k] (another set, sky, props), not its people
 
 
 class Line(BaseModel):  # one spoken line: when it is heard and who/what must be on screen meanwhile (for QA)
@@ -119,6 +126,12 @@ class Line(BaseModel):  # one spoken line: when it is heard and who/what must be
     end_frame: int
     show: list[str] = Field(default_factory=list)  # character / prop ids
     say: str = ""
+
+
+class Cutaway(BaseModel):  # what a cutaway shot shows: a set, its light, the things popping in
+    background: str
+    sky: Sky | None = None
+    props: list[Prop] = Field(default_factory=list)
 
 
 class Scene(BaseModel):
@@ -129,7 +142,7 @@ class Scene(BaseModel):
     background: str
     sky: Sky | None = None
     fx: list[Fx] = Field(default_factory=list)
-    transition: Literal["cut", "dip"] = "cut"  # dip: fade through the theme colour into this scene
+    transition: Literal["cut", "dip", "fade"] = "cut"  # through the theme colour into this scene: dip opens a chapter, fade a scene
     camera: Camera = Field(default_factory=Camera)
     camera_end: Camera | None = None
     camera_frames: tuple[int, int] | None = None  # camera eases between these frames (holds before/after); default: whole scene
@@ -139,6 +152,7 @@ class Scene(BaseModel):
     props: list[Prop] = Field(default_factory=list)
     text: list[KineticText] = Field(default_factory=list)
     lines: list[Line] = Field(default_factory=list)
+    cutaways: list[Cutaway] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_frame_range(self) -> "Scene":
@@ -159,6 +173,9 @@ class Scene(BaseModel):
             for frame in (enter, exit_):
                 if frame is not None and not self.start_frame <= frame <= self.end_frame:
                     raise ValueError(f"Scene {self.id}: {label} frame {frame} outside [{self.start_frame}, {self.end_frame}]")
+        for sh in self.shots or []:
+            if sh.cutaway is not None and not 0 <= sh.cutaway < len(self.cutaways):
+                raise ValueError(f"Scene {self.id}: shot at {sh.start_frame} shows cutaway {sh.cutaway} of {len(self.cutaways)}")
         ids = [c.id for c in self.characters] + [p.id for p in self.props]
         if len(ids) != len(set(ids)):
             raise ValueError(f"Scene {self.id}: duplicate character/prop ids")
@@ -187,7 +204,7 @@ class Manifest(BaseModel):
         missing = []
         for scene in self.scenes:
             missing += [f"backgrounds/{scene.background}/{layer}.svg" for layer in ("bg_far", "bg_mid", "bg_near")]
-            missing += [f"characters/{c.asset}.svg" for c in scene.characters]
+            missing += [f"characters/lore/{c.asset}.svg" for c in scene.characters]
             missing += [f"props/{p.asset}.svg" for p in scene.props]
         missing = sorted({path for path in missing if not (ASSETS / path).is_file()})
         if missing:

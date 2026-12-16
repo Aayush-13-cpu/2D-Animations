@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: Video id (folder under videos/, narrated by workflow 1)
+        description: Video id (<genre>/videos/<id>, narrated by workflow 1)
         required: true
         type: string
       test_mode:
@@ -13,7 +13,7 @@ on:
         default: true
         type: boolean
       preview:
-        description: Storyboard preview only - one frame per shot as a contact sheet (no audio needed)
+        description: Line strips only - four moments of every scripted line, for review/lines.py (no audio needed)
         required: false
         default: false
         type: boolean
@@ -48,7 +48,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
-      shots: ${{ steps.plan.outputs.shots }}
       sha: ${{ steps.pin.outputs.sha }}
       total_frames: ${{ steps.validate.outputs.total_frames }}
       frame_start: ${{ steps.plan.outputs.frame_start }}
@@ -78,7 +77,7 @@ jobs:
       - name: Validate manifest
         id: validate
         run: |
-          python schemas/manifest_schema.py "videos/$VIDEO/manifest.json" > validation.json
+          python schemas/manifest_schema.py */videos/"$VIDEO"/manifest.json > validation.json
           python - <<'PY'
           import json
           import os
@@ -119,18 +118,16 @@ jobs:
               end = lo + round(count * (index + 1) / chunk_count)
               ranges.append({"index": index, "start": start, "end": end})
           print(json.dumps({"include": ranges}))
-          scenes = json.load(open(f'videos/{os.environ["VIDEO"]}/manifest.json', encoding="utf-8"))["scenes"]
-          shots = ",".join(str((s["start_frame"] + s["end_frame"]) // 2) for s in scenes)  # one frame mid-shot
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("matrix=" + json.dumps({"include": ranges}) + "\n")
               output.write(f"frame_start={lo}\nframe_end={hi}\n")
-              output.write(f"shots={shots}\n")
           PY
 
-  storyboard_preview:
+  line_strips:  # every scripted line in four moments, for Codex to judge: python review/lines.py check <this run id> <video>
     needs: validate_and_plan
     if: inputs.preview
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -142,21 +139,25 @@ jobs:
 
       - name: Install render dependencies
         run: |
-          BROWSER=1 bash engine/setup_runner.sh "pydantic>=2,<3" "playwright>=1.48,<2"  # no apt: hung mirrors stalled chunks
+          BROWSER=1 bash engine/setup_runner.sh "pydantic>=2,<3" "playwright>=1.48,<2" pillow  # no apt: hung mirrors stalled chunks
 
-      - name: Render one frame per shot and tile a contact sheet
+      - name: Draw four moments of every line, one strip a line
         run: |
           python engine/adapt.py "$VIDEO"
-          python engine/render_chunk.py --video "$VIDEO" --frames "${{ needs.validate_and_plan.outputs.shots }}" --output frames
-          mkdir -p storyboard
-          ffmpeg -y -loglevel error -pattern_type glob -i 'frames/*.png' -vf "scale=480:-1,tile=4x3:padding=6:color=0x222222" storyboard/sheet_%02d.png
-          cp "videos/$VIDEO/storyboard.json" storyboard/ 2>/dev/null || true
-          ls storyboard
+          python engine/render_chunk.py --video "$VIDEO" --frames "$(python review/lines.py plan "$VIDEO")" --output frames
+          python review/lines.py strip "$VIDEO" frames lines
+
+      - name: Prune previous line strips
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?name=lines-$VIDEO&per_page=100" --jq '.artifacts[] | select(.expired==false) | .id' |
+          while read -r id; do gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: storyboard-${{ inputs.video }}
-          path: storyboard/
+          name: lines-${{ inputs.video }}
+          path: lines/
           retention-days: 1
 
   render_chunks:
@@ -264,6 +265,18 @@ jobs:
             /freeze_start/ {n++; open=$2} /freeze_end/ {s+=$2-open; printf "  %.2f-%.2f s\n", open, $2 > "/dev/stderr"; open=""}
             END {if (open != "") {s+=len-open; printf "  %.2f s-end of clip\n", open > "/dev/stderr"}
                  printf "frozen intervals (0.5 s+, n=-60dB): %d, %.1f s in all (seconds from the window start)\n", n, s}' freeze.txt 2> intervals.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          python engine/adapt.py "$VIDEO" >/dev/null  # name each frozen interval by its scene and shot
+          python - >> intervals.txt <<'PY'
+          import glob, json, os, re, sys
+          sys.path.insert(0, "engine")
+          import ast
+          tree = ast.parse(open("engine/render_chunk.py").read())  # shot_at without importing Playwright
+          exec(compile(ast.Module([n for n in tree.body if getattr(n, "name", "") == "shot_at"], []), "shot_at", "exec"))
+          m = json.load(open(glob.glob(f"*/videos/{os.environ['VIDEO']}/manifest.json")[0]))
+          for t in re.findall(r"freeze_start: ([0-9.]+)", open("freeze.txt").read()):
+              f = int(os.environ["FIRST"]) + round(float(t) * 30)
+              print(f"  frozen from {float(t):.2f} s (frame {f}): {shot_at(m, f)}")
+          PY
           cat intervals.txt; { echo '```'; head -40 intervals.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Score, sound effects and final mix
@@ -275,10 +288,63 @@ jobs:
           dur=$(ffmpeg -hide_banner -i concatenated.mp4 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1 | awk -F: '{print $1*3600+$2*60+$3}')
           ss=$(awk -v f="${FIRST:-0}" 'BEGIN{print f/30}')  # a benchmark window starts mid-video: so must its sound
           python engine/sound.py "$VIDEO" "$(awk -v d="$dur" -v s="$ss" 'BEGIN{print d+s}')"
-          # music ducks under the voice (sidechain), effects sit on top, the whole mix is loudness-normalised for YouTube
-          ffmpeg -y -loglevel error -i concatenated.mp4 -ss "$ss" -i voiceover.m4a -ss "$ss" -i music.wav -ss "$ss" -i sfx.wav -filter_complex \
-            "[1:a]aresample=44100,asplit=2[v][key];[2:a][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][3:a]amix=inputs=3:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
-            -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart -tag:v avc1 final_video.mp4
+          # music ducks under the voice (sidechain), effects sit on top
+          ffmpeg -y -loglevel error -ss "$ss" -i voiceover.m4a -ss "$ss" -i music.wav -ss "$ss" -i sfx.wav -filter_complex \
+            "[0:a]aresample=48000,asplit=2[v][key];[1:a]aresample=48000[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[duck];[v][duck][2:a]amix=inputs=3:normalize=0:duration=longest[a]" \
+            -map "[a]" -ac 2 -c:a pcm_s24le mix.wav
+          # measured gain, not one-pass loudnorm (which lands 1.5-2 LU low on long speech with pauses): gain the mix to
+          # -14 LUFS through a limiter. Loudness and true peak are measured on the encoded file: AAC adds 1-1.5 dB of
+          # inter-sample peak over the limiter's ceiling, so each pass corrects the gain and pulls the ceiling down by
+          # the overshoot until the delivered file is at -14 +-0.25 LUFS and -1 dBTP or under (4 passes at most).
+          meter() { ffmpeg -hide_banner -nostats -i "$1" -map 0:a -af ebur128=peak=true -f null - 2>&1 |
+            awk '/Integrated loudness/ {l=1} l && /I:/ {i=$2; l=0} /True peak/ {p=1} p && /Peak:/ {t=$2; p=0} END {print i, t}'; }
+          read -r lufs _ <<<"$(meter mix.wav)"
+          gain=$(awk -v l="$lufs" 'BEGIN{print -14 - l}') ceiling=0.84
+          for pass in 1 2 3 4; do
+            ffmpeg -y -loglevel error -i mix.wav -af "volume=${gain}dB,alimiter=limit=${ceiling}:attack=1:release=60:level=false" -c:a pcm_s24le norm.wav
+            ffmpeg -y -loglevel error -i concatenated.mp4 -i norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -t "$dur" \
+              -movflags +faststart -tag:v avc1 final_video.mp4
+            read -r got tp <<<"$(meter final_video.mp4)"
+            echo "pass ${pass}: gain ${gain} dB, ceiling ${ceiling} -> ${got} LUFS, true peak ${tp} dBTP"
+            awk -v l="$got" -v p="$tp" 'BEGIN{exit !(l > -14.25 && l < -13.75 && p <= -1)}' && break
+            gain=$(awk -v g="$gain" -v l="$got" 'BEGIN{print g + (-14 - l)}')
+            ceiling=$(awk -v c="$ceiling" -v p="$tp" 'BEGIN{print (p > -1) ? c * 10 ^ (-(p + 1.2) / 20) : c}')
+          done
+
+      - name: Export check (streams, loudness, layout)
+        run: |
+          # measure the delivered file itself: the mix was normalised, this proves what came out
+          secs() { awk -F: '{print $1*3600+$2*60+$3}'; }
+          v=$(ffmpeg -hide_banner -i final_video.mp4 -map 0:v -c copy -f null - 2>&1 | grep -o 'time=[0-9:.]*' | tail -1 | cut -d= -f2 | secs)
+          ffmpeg -hide_banner -i final_video.mp4 2>&1 | grep -q 'Video: h264.*yuv420p' || { echo "::error::final video is not h264 yuv420p"; exit 1; }
+          frames() { ffmpeg -hide_banner -i "$1" -map 0:v -c copy -f null - 2>&1 | grep -o 'frame= *[0-9]*' | tail -1 | tr -dc 0-9; }
+          [ "$(frames final_video.mp4)" = "$(frames concatenated.mp4)" ] || { echo "::error::the mux (-t) dropped frames: $(frames final_video.mp4) of $(frames concatenated.mp4)"; exit 1; }
+          python - <<'PY'  # faststart: walk the top-level MP4 atoms, the index (moov) must come before the media (mdat)
+          import struct, sys
+          with open("final_video.mp4", "rb") as f:
+              while (h := f.read(8)) and len(h) == 8:
+                  size, kind = struct.unpack(">I4s", h)
+                  hdr = 8
+                  if size == 1:
+                      size, hdr = struct.unpack(">Q", f.read(8))[0], 16
+                  if kind in (b"moov", b"mdat"):
+                      sys.exit(0 if kind == b"moov" else "::error::moov after mdat (no faststart)")
+                  if size < hdr:
+                      break
+                  f.seek(size - hdr, 1)
+          sys.exit("::error::no moov or mdat atom found")
+          PY
+          if ffmpeg -hide_banner -i final_video.mp4 2>&1 | grep -q 'Audio:'; then
+            a=$(ffmpeg -hide_banner -i final_video.mp4 -map 0:a -c copy -f null - 2>&1 | grep -o 'time=[0-9:.]*' | tail -1 | cut -d= -f2 | secs)
+            ffmpeg -hide_banner -nostats -i final_video.mp4 -map 0:a -af ebur128=peak=true -f null - 2> loud.log
+            lufs=$(grep -A1 'Integrated loudness' loud.log | grep -o 'I: *-\?[0-9.]*' | tr -dc '0-9.-')
+            peak=$(grep -A1 'True peak' loud.log | grep -o 'Peak: *-\?[0-9.]*' | tr -dc '0-9.-')
+            echo "export: video ${v} s, audio ${a} s, loudness ${lufs} LUFS, true peak ${peak} dBFS, h264 yuv420p, faststart" | tee -a "$GITHUB_STEP_SUMMARY"
+            awk -v v="$v" -v a="$a" 'BEGIN{d=v-a; if (d<0) d=-d; exit !(d < 0.12)}' || { echo "::error::audio and video lengths differ by 0.12 s or more"; exit 1; }
+            awk -v l="$lufs" -v p="$peak" 'BEGIN{exit !(l > -15 && l < -13 && p <= -0.5)}' || { echo "::error::loudness ${lufs} LUFS / true peak ${peak} outside -14 +-1 LUFS, <= -0.5 dBTP"; exit 1; }
+          else
+            echo "export: video ${v} s, silent (no voiceover), h264 yuv420p, faststart" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Extract preview stills
         env:
@@ -289,6 +355,15 @@ jobs:
           interval=$([ "$TEST_MODE" = "true" ] && echo 1 || echo 10)
           ffmpeg -y -loglevel error -i final_video.mp4 -vf "fps=1/${interval},scale=960:-1" stills/still_%03d.png
           ls stills | wc -l
+
+      - name: Measure against the reference (review/study.py)
+        if: ${{ !inputs.test_mode }}
+        continue-on-error: true  # a report, never a gate
+        run: |
+          python review/study.py final_video.mp4 stills --name study
+          genre=$(ls -d */videos/"$VIDEO" | cut -d/ -f1)
+          # the reference gate (<genre>/reference/target.json); then locally: python review/validate.py <this run id> <video> (Codex verdict)
+          { echo '### Reference gate (review/gate.py)'; echo '```'; python review/gate.py stills/study.json "$genre"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Prune previous final artifacts
         env:

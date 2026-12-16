@@ -1,0 +1,6093 @@
+{
+ "format": "lore/1",
+ "id": "black-widow-sisters",
+ "title": "The Entire History of the Black Widow Sisters",
+ "channel": "lore",
+ "order": 3,
+ "logline": "Natasha Romanoff and Yelena Belova were raised as sisters in a family that was a lie. This is everything that happened to them after the lie ended, and why it turned out to be the truest thing either of them ever had.",
+ "style": "motion comic animation",
+ "standard": 2,
+ "characters": {
+  "nat": {
+   "name": "Natasha Romanoff",
+   "art": "nat",
+   "role": "The older sister, spy, defector, Avenger",
+   "description": "Trained from childhood as an assassin, she walked out, spent her life paying back what she had done, and died for the whole world.",
+   "look": "Long red hair, a black suit, a red hourglass on the belt.",
+   "personality": "Guarded, dry, loyal past reason.",
+   "acting": "Watches exits, moves first, hides every feeling behind a half smile.",
+   "aliases": [
+    "Natasha",
+    "Nat",
+    "the older sister",
+    "the older girl"
+   ],
+   "default_emotion": "determined",
+   "voice": "af_sarah",
+   "speed": 0.97,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Iron Man 2 (2010)",
+   "powers": [
+    "master spy",
+    "martial arts",
+    "reading people"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "yelena": {
+   "name": "Yelena Belova",
+   "art": "yelena",
+   "role": "The little sister, the best of the Widows",
+   "description": "Six years old when the lie ended, she never knew it was one. Controlled for years, freed by accident, she has been looking for her family ever since.",
+   "look": "Blonde hair, a braid, a green vest with a lot of pockets.",
+   "personality": "Blunt, funny, furious, tender.",
+   "acting": "Big gestures, deadpan looks, hugs like a tackle.",
+   "aliases": [
+    "Yelena",
+    "the little sister",
+    "the younger girl"
+   ],
+   "default_emotion": "curious",
+   "voice": "af_bella",
+   "speed": 1.02,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Black Widow (2021)",
+   "powers": [
+    "Red Room training",
+    "explosives",
+    "stubbornness"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "alexei": {
+   "name": "Alexei Shostakov",
+   "art": "alexei",
+   "role": "The fake father, Russia's only super soldier",
+   "description": "A super soldier sent to play an American dad, who never stopped wanting to be a legend.",
+   "look": "Huge, bearded, a red suit with a white star.",
+   "personality": "Loud, vain, soft in the middle.",
+   "acting": "Flexes, booms, hugs too hard.",
+   "aliases": [
+    "Alexei",
+    "the Red Guardian",
+    "Dad",
+    "the father"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Black Widow (2021)",
+   "powers": [
+    "super strength"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "melina": {
+   "name": "Melina Vostokoff",
+   "art": "melina",
+   "role": "The fake mother, a scientist",
+   "description": "The scientist who played the mother, and who built the science the Red Room used on its girls.",
+   "look": "Dark hair in a bun, a plain blue jacket.",
+   "personality": "Precise, quiet, ashamed.",
+   "acting": "Keeps her hands busy, speaks softly, decides fast.",
+   "aliases": [
+    "Melina",
+    "Mom",
+    "the mother"
+   ],
+   "default_emotion": "calm",
+   "voice": "af_nicole",
+   "speed": 1.0,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Black Widow (2021)",
+   "powers": [
+    "science",
+    "piloting"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "dreykov": {
+   "name": "General Dreykov",
+   "art": "dreykov",
+   "role": "The man who owned the Red Room",
+   "description": "He took girls no one would miss and turned them into weapons.",
+   "look": "Grey hair, glasses, a dark suit.",
+   "personality": "Smooth, bored, monstrous.",
+   "acting": "Sits still, smiles, presses buttons.",
+   "aliases": [
+    "Dreykov",
+    "the general"
+   ],
+   "default_emotion": "menace",
+   "voice": "bm_lewis",
+   "speed": 0.9,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Black Widow (2021)",
+   "powers": [
+    "control"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "clint": {
+   "name": "Clint Barton",
+   "art": "clint",
+   "role": "The archer who was sent to kill her and did not",
+   "description": "An agent with a bow who made a different call, and became her best friend.",
+   "look": "A dark suit with purple, a quiver on his back.",
+   "personality": "Tired, kind, stubborn.",
+   "acting": "Draws, aims, lowers the bow.",
+   "aliases": [
+    "Clint",
+    "Barton",
+    "Hawkeye",
+    "the archer"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_adam",
+   "speed": 0.98,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Thor (2011)",
+   "powers": [
+    "archery"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "fury": {
+   "name": "Nick Fury",
+   "art": "fury",
+   "role": "The director who gave her a job",
+   "description": "The one-eyed head of a spy agency.",
+   "look": "Eye patch, long black coat.",
+   "personality": "Dry, watchful.",
+   "acting": "Stands, stares, hands over folders.",
+   "aliases": [
+    "Fury",
+    "the director"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Iron Man (2008)",
+   "powers": [
+    "secrets"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "steve": {
+   "name": "Steve Rogers",
+   "art": "steve",
+   "role": "The captain who trusted her",
+   "description": "A soldier from another century.",
+   "look": "Blue suit, a white star.",
+   "personality": "Straight, decent.",
+   "acting": "Stands in front.",
+   "aliases": [
+    "Steve",
+    "the captain",
+    "the soldier"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_liam",
+   "speed": 0.95,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Captain America: The First Avenger (2011)",
+   "powers": [
+    "super strength"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "oksana": {
+   "name": "Oksana",
+   "art": "red_agent",
+   "role": "A runaway Widow",
+   "description": "The Widow who broke the spell for Yelena with her last strength.",
+   "look": "A dark red suit.",
+   "personality": "Brave.",
+   "acting": "Crawls, reaches.",
+   "aliases": [
+    "the runaway",
+    "the woman"
+   ],
+   "default_emotion": "fear",
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Black Widow (2021)",
+   "powers": [
+    "Red Room training"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "antonia": {
+   "name": "Antonia Dreykov",
+   "art": "taskmaster",
+   "role": "The general's daughter",
+   "description": "The girl who was in the building when the bomb went off.",
+   "look": "A skull-white hood, a black visor.",
+   "personality": "Silent, trapped.",
+   "acting": "Copies every move exactly.",
+   "aliases": [
+    "Antonia",
+    "Taskmaster",
+    "the masked soldier"
+   ],
+   "default_emotion": "menace",
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Black Widow (2021)",
+   "powers": [
+    "copies any fighter"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "keeper": {
+   "name": "Stonekeeper",
+   "art": "keeper",
+   "role": "The ghost who guards the Soul Stone",
+   "description": "A hooded ghost with a red skull for a face.",
+   "look": "A black cloak, a red skull.",
+   "personality": "Hollow.",
+   "acting": "Drifts, points.",
+   "aliases": [
+    "the keeper",
+    "the guardian of the stone"
+   ],
+   "default_emotion": "menace",
+   "voice": "bm_george",
+   "speed": 0.85,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Avengers: Infinity War (2018)",
+   "powers": [
+    "knows your name"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "val": {
+   "name": "Valentina de Fontaine",
+   "art": "valentina",
+   "role": "The official who buys broken heroes",
+   "description": "A government official who hires killers and calls it service.",
+   "look": "Dark hair with a purple streak, a purple suit.",
+   "personality": "Bright, false.",
+   "acting": "Smiles, leans in, hands out photographs.",
+   "aliases": [
+    "Valentina",
+    "the woman in purple"
+   ],
+   "default_emotion": "cunning",
+   "voice": "bf_isabella",
+   "speed": 1.0,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "The Falcon and the Winter Soldier (2021)",
+   "powers": [
+    "power"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "bob": {
+   "name": "Bob Reynolds",
+   "art": "bob",
+   "role": "The gentle, broken man with the power of a sun",
+   "description": "A lost man who signed up for an experiment and came out with more power than anyone alive.",
+   "look": "Messy brown hair, hospital clothes.",
+   "personality": "Shy, kind, hurting.",
+   "acting": "Shrinks, apologises.",
+   "aliases": [
+    "Bob",
+    "the man in the lab clothes"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_puck",
+   "speed": 0.95,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Thunderbolts* (2025)",
+   "powers": [
+    "a million suns"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "void": {
+   "name": "Void",
+   "art": "void",
+   "role": "Everything Bob hates about himself",
+   "description": "Bob's despair, walking around without him.",
+   "look": "A black shape with white eyes.",
+   "personality": "Empty, calm.",
+   "acting": "Raises a hand, and people become shadows.",
+   "aliases": [
+    "the hole in the shape"
+   ],
+   "default_emotion": "menace",
+   "voice": "am_onyx",
+   "speed": 0.8,
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Thunderbolts* (2025)",
+   "powers": [
+    "turns people into shadows"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  },
+  "anya": {
+   "name": "Anya",
+   "art": "anya",
+   "role": "A girl from the Red Room",
+   "description": "Yelena's only friend in the Red Room.",
+   "look": "A small girl.",
+   "personality": "Trusting.",
+   "acting": "Follows her friend.",
+   "aliases": [
+    "Anya",
+    "the friend"
+   ],
+   "default_emotion": "happy",
+   "universe": "Marvel Cinematic Universe",
+   "first_appearance": "Thunderbolts* (2025)",
+   "powers": [
+    "none"
+   ],
+   "balloon": {
+    "shape": "speech",
+    "fill": "#fffdf6",
+    "border": "#111111",
+    "color": "#111111"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Fall",
+   "ref": "Vormir, 2023",
+   "scenes": [
+    {
+     "place": "vormiredge",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 560.0
+      },
+      {
+       "who": "clint",
+       "x": 860.0
+      }
+     ],
+     "props": [
+      {
+       "art": "soulstone",
+       "x": 1010.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Two friends are racing for the edge of a cliff, and each one is trying to get there first.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "clint": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "reach:nat@first",
+        "nat": "walk:660@first"
+       },
+       "enter": [
+        "nat:run",
+        "clint:run"
+       ]
+      },
+      {
+       "say": "Neither of them wants to win. Each of them wants to die, so that the other one can go home.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "fear",
+        "nat": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "strike:clint@neither",
+        "clint": "fall@die"
+       },
+       "sfx": "THWACK"
+      },
+      {
+       "say": "She is faster. She always was.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "cunning",
+        "clint": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "run:1130",
+        "clint": "stand+run:960@always"
+       }
+      },
+      {
+       "say": "She goes over. And he catches her by the wrist.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "despair",
+        "nat": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "hang:1230",
+        "clint": "reach:nat"
+       },
+       "focus": true
+      },
+      {
+       "say": "Now the only thing between her and the bottom is his hand.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "despair",
+        "nat": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "scream"
+       }
+      },
+      {
+       "say": "It's all right. You can let go now.",
+       "by": "nat",
+       "to": "clint",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "love",
+        "clint": "despair"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "shake"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "He won't. So Natasha Romanoff pushes off the wall, and lets go herself.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "love",
+        "clint": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "weep"
+       },
+       "exit": [
+        "nat:fall"
+       ],
+       "focus": true
+      },
+      {
+       "say": "What she leaves behind is one small stone, the key to bringing back half of everything alive.",
+       "by": "narrator",
+       "actors": [
+        "clint"
+       ],
+       "emotion": {
+        "clint": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "kneel"
+       },
+       "enter": [
+        "soulstone:pop@stone"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "graveyard",
+     "sky": "day",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 820.0,
+       "art": "yelena_black"
+      }
+     ],
+     "props": [
+      {
+       "art": "gravestone",
+       "x": 1180.0,
+       "id": "grave",
+       "text": "NATASHA"
+      }
+     ],
+     "lines": [
+      {
+       "say": "And somewhere in Ohio, she leaves a gravestone with strangers' flowers on it, and a sister who was never told.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "walk:960@sister"
+       },
+       "enter": [
+        "yelena:walk"
+       ]
+      },
+      {
+       "say": "Every time she visits, Yelena Belova whistles two notes. It was their signal, when they were small.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "raise@signal"
+       },
+       "graphic": "whistle:yelena~whistles"
+      },
+      {
+       "say": "Two notes, and you wait for the two notes back.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "weep@wait"
+       },
+       "focus": true
+      },
+      {
+       "say": "So how do two little girls from a fake family become the only real thing in each other's lives?",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "kneel:grave@real"
+       },
+       "graphic": "think:yelena/@nat_kid~girls"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Perfect Family",
+   "ref": "Ohio, 1995",
+   "scenes": [
+    {
+     "place": "suburb",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 300.0,
+       "art": "nat_kid"
+      },
+      {
+       "who": "yelena",
+       "x": 1160.0,
+       "art": "yelena_kid"
+      },
+      {
+       "who": "melina",
+       "x": 1560.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bike",
+       "x": 300.0,
+       "y": 860.0,
+       "s": 1.5
+      },
+      {
+       "art": "swing",
+       "x": 1160.0,
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "It is 1995, and a girl with blue in her hair is racing the sunset home on her bike.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "ride:bike"
+       },
+       "move": {
+        "bike": "run:760"
+       },
+       "graphic": "year:1995"
+      },
+      {
+       "say": "Her little sister Yelena is six. She has scabs on both knees, and opinions about everything.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "joy",
+        "nat": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "sit@six",
+        "nat": "wave@sister"
+       },
+       "graphic": "count:6 years old~six"
+      },
+      {
+       "say": "She jumps off the swing, lands on her knee, and the whole street hears about it.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "jump@jumps+scream@hears"
+       },
+       "sfx": "THUMP"
+      },
+      {
+       "say": "Their mother Melina comes out and looks at the knee, the way mothers do.",
+       "by": "narrator",
+       "actors": [
+        "melina",
+        "yelena"
+       ],
+       "emotion": {
+        "melina": "love",
+        "yelena": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "melina": "walk:yelena@looks",
+        "yelena": "weep"
+       },
+       "enter": [
+        "melina:walk"
+       ]
+      },
+      {
+       "say": "Your pain only makes you stronger, remember?",
+       "by": "melina",
+       "to": "yelena",
+       "actors": [
+        "melina",
+        "yelena"
+       ],
+       "emotion": {
+        "melina": "calm",
+        "yelena": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "melina": "kneel:yelena"
+       },
+       "delivery": "soft"
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "dusk",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 760.0,
+       "art": "nat_kid",
+       "y": 850.0,
+       "s": 1.2
+      },
+      {
+       "who": "yelena",
+       "x": 1080.0,
+       "art": "yelena_kid",
+       "y": 850.0,
+       "s": 1.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Natasha holds her until it stops hurting. Then they lie in the grass and whistle at the fireflies.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "love",
+        "yelena": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "hug:yelena@holds+sit@grass",
+        "yelena": "sit@grass"
+       },
+       "graphic": "whistle:nat~whistle"
+      },
+      {
+       "say": "It is a perfect American evening. And the older girl knows that none of it is real.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "worried",
+        "yelena": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "look:yelena@older",
+        "yelena": "raise@perfect"
+       },
+       "graphic": "think:nat/dossier~none"
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "alexei",
+       "x": 420.0,
+       "art": "alexei_dad"
+      },
+      {
+       "who": "nat",
+       "x": 820.0,
+       "art": "nat_kid",
+       "y": 850.0,
+       "s": 1.15
+      },
+      {
+       "who": "yelena",
+       "x": 1120.0,
+       "art": "yelena_kid",
+       "y": 850.0,
+       "s": 0.95
+      },
+      {
+       "who": "melina",
+       "x": 1420.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 960.0
+      },
+      {
+       "art": "dossier",
+       "x": 420.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then their father Alexei comes home from work with a grin, and a secret he stole that afternoon.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "yelena"
+       ],
+       "emotion": {
+        "alexei": "happy",
+        "yelena": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "hold:dossier@secret",
+        "yelena": "jump@home"
+       },
+       "enter": [
+        "alexei:walk"
+       ]
+      },
+      {
+       "say": "One look at Melina across the dinner table, and the family dinner is over.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "melina"
+       ],
+       "emotion": {
+        "alexei": "determined",
+        "melina": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "look:melina",
+        "melina": "cower@over"
+       }
+      },
+      {
+       "say": "Yelena thinks they are going on an adventure. Natasha already knows the word for it. Extraction.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "fear",
+        "yelena": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "dance@adventure",
+        "nat": "cower@word"
+       },
+       "graphic": "think:yelena/suitcase~adventure+stamp:EXTRACTION~extraction"
+      },
+      {
+       "say": "He isn't a father. He is a Russian super soldier. She isn't a mother. She is a scientist, and a spy.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "melina"
+       ],
+       "emotion": {
+        "alexei": "determined",
+        "melina": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "raise@soldier",
+        "melina": "walk:1280@scientist"
+       },
+       "graphic": "list:@alexei=super soldier~soldier/@melina=scientist and spy~scientist"
+      },
+      {
+       "say": "Are we coming back?",
+       "by": "yelena",
+       "to": "nat",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "worried",
+        "nat": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "reach:nat"
+       }
+      },
+      {
+       "say": "Sure we are.",
+       "by": "nat",
+       "to": "yelena",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "sad",
+        "yelena": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "embrace:yelena"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Three years undercover, and it takes them four minutes to leave.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat",
+        "melina",
+        "alexei"
+       ],
+       "emotion": {
+        "yelena": "worried",
+        "nat": "fear",
+        "melina": "calm",
+        "alexei": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "shoulder:dossier"
+       },
+       "exit": [
+        "yelena:run@leave",
+        "nat:run@leave",
+        "melina:run@four",
+        "alexei:run@four"
+       ],
+       "graphic": "count:4 minutes~four"
+      }
+     ]
+    },
+    {
+     "place": "airstrip",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "alexei",
+       "x": 860.0,
+       "art": "alexei_dad"
+      },
+      {
+       "who": "melina",
+       "x": 1120.0
+      },
+      {
+       "who": "nat",
+       "x": 1360.0,
+       "art": "nat_kid",
+       "y": 850.0,
+       "s": 1.15
+      },
+      {
+       "who": "yelena",
+       "x": 1600.0,
+       "art": "yelena_kid",
+       "y": 850.0,
+       "s": 0.95
+      }
+     ],
+     "props": [
+      {
+       "art": "propplane",
+       "x": 1300.0,
+       "id": "plane",
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "truck",
+       "x": 560.0,
+       "y": 850.0,
+       "s": 1.2
+      },
+      {
+       "art": "policecar",
+       "x": 240.0,
+       "id": "police",
+       "y": 862.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "The car hits the airfield with police lights right behind it.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "nat",
+        "yelena",
+        "melina"
+       ],
+       "emotion": {
+        "alexei": "determined",
+        "nat": "fear",
+        "yelena": "worried",
+        "melina": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "point:police@police"
+       },
+       "enter": [
+        "alexei:run",
+        "melina:run",
+        "nat:run",
+        "yelena:run",
+        "police:run@police"
+       ]
+      },
+      {
+       "say": "Alexei turns a truck over with his bare hands, and honestly, he has never looked happier.",
+       "by": "narrator",
+       "actors": [
+        "alexei"
+       ],
+       "emotion": {
+        "alexei": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "walk:truck@alexei+raise@hands+laugh@happier"
+       },
+       "move": {
+        "truck": "flip@over"
+       },
+       "sfx": "KRUNCH"
+      },
+      {
+       "say": "A bullet finds Melina before she reaches the propeller plane.",
+       "by": "narrator",
+       "actors": [
+        "melina"
+       ],
+       "emotion": {
+        "melina": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "melina": "run:1240+fall@bullet"
+       },
+       "sfx": "BANG!",
+       "focus": true
+      },
+      {
+       "say": "Natasha! You have to fly it!",
+       "by": "melina",
+       "to": "nat",
+       "actors": [
+        "melina",
+        "nat"
+       ],
+       "emotion": {
+        "melina": "fear",
+        "nat": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "melina": "reach:nat",
+        "nat": "cower"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "She is eleven years old. She pulls the stick back, and the plane leaves the ground.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena",
+        "melina",
+        "alexei"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "yelena": "fear",
+        "melina": "fear",
+        "alexei": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "run:plane@eleven"
+       },
+       "exit": [
+        "nat:vanish@pulls",
+        "yelena:vanish@she",
+        "melina:vanish@pulls",
+        "alexei:vanish@pulls",
+        "plane:takeoff@leaves"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "openair",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 960.0,
+       "art": "nat_kid"
+      }
+     ],
+     "props": [
+      {
+       "art": "propplane",
+       "x": 360.0,
+       "id": "plane",
+       "y": 560.0,
+       "s": 1.1
+      },
+      {
+       "art": "house",
+       "x": 1500.0,
+       "y": 860.0,
+       "s": 0.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "Behind them, the only home they ever had gets smaller, until it is just another light.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "grief"
+       },
+       "intensity": 3,
+       "enter": [
+        "nat:appear@behind"
+       ],
+       "move": {
+        "plane": "fly:1320"
+       },
+       "graphic": "think:nat/@yelena_kid~home",
+       "offscreen": [
+        "nat"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Red Room",
+   "ref": "1995 to 2008",
+   "scenes": [
+    {
+     "place": "isle",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dreykov",
+       "x": 1280.0,
+       "flip": true
+      },
+      {
+       "who": "alexei",
+       "x": 980.0,
+       "art": "alexei_dad"
+      },
+      {
+       "who": "nat",
+       "x": 640.0,
+       "art": "nat_kid",
+       "y": 850.0,
+       "s": 1.15
+      },
+      {
+       "who": "yelena",
+       "x": 400.0,
+       "art": "yelena_kid",
+       "y": 850.0,
+       "s": 0.95
+      },
+      {
+       "who": "crowd",
+       "x": 1640.0,
+       "art": "crowd_soldiers",
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "pistols",
+       "x": 640.0,
+       "id": "gun"
+      },
+      {
+       "art": "syringe",
+       "x": 860.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "They land in Cuba, and General Dreykov is waiting. The mission is over. So is the family.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "alexei"
+       ],
+       "emotion": {
+        "dreykov": "pride",
+        "alexei": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "bow:dreykov@waiting"
+       },
+       "enter": [
+        "dreykov:walk"
+       ],
+       "graphic": "map:Cuba"
+      },
+      {
+       "say": "Three years! Put me back in the red suit, General.",
+       "by": "alexei",
+       "to": "dreykov",
+       "actors": [
+        "alexei",
+        "dreykov"
+       ],
+       "emotion": {
+        "alexei": "happy",
+        "dreykov": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "wave"
+       }
+      },
+      {
+       "say": "When the soldiers reach for Yelena, Natasha takes one of their guns, and points it at all of them.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "rage",
+        "yelena": "fear",
+        "crowd": "menace"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "reach@reach",
+        "yelena": "cower@yelena",
+        "nat": "hold:gun@takes"
+       }
+      },
+      {
+       "say": "Don't touch her! She's only six!",
+       "by": "nat",
+       "to": "dreykov",
+       "actors": [
+        "nat",
+        "dreykov"
+       ],
+       "emotion": {
+        "nat": "rage",
+        "dreykov": "pride"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "scream"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "So much anger. You will be wonderful.",
+       "by": "dreykov",
+       "to": "nat",
+       "actors": [
+        "dreykov",
+        "nat"
+       ],
+       "emotion": {
+        "dreykov": "cunning",
+        "nat": "rage"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "kneel:nat"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "A needle in the neck. The last thing each girl sees is the other one falling.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "despair",
+        "yelena": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "drop:gun@needle+fall@neck",
+        "yelena": "reach:nat@sees+fall@falling"
+       },
+       "enter": [
+        "syringe:pop@needle"
+       ],
+       "focus": true
+      }
+     ]
+    },
+    {
+     "place": "desert",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dreykov",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "truck",
+       "x": 420.0,
+       "id": "truck1",
+       "y": 850.0,
+       "s": 1.2
+      },
+      {
+       "art": "truck",
+       "x": 1560.0,
+       "id": "truck2",
+       "y": 850.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "He sends them to the same place, in separate trucks.",
+       "by": "narrator",
+       "actors": [
+        "dreykov"
+       ],
+       "emotion": {
+        "dreykov": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "raise@sends"
+       },
+       "enter": [
+        "truck1:run@sends",
+        "truck2:run@place"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "redroom",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dreykov",
+       "x": 360.0
+      },
+      {
+       "who": "nat",
+       "x": 820.0,
+       "art": "nat_kid",
+       "y": 850.0,
+       "s": 1.2
+      },
+      {
+       "who": "crowd",
+       "x": 1360.0,
+       "art": "crowd_ballet",
+       "n": 8
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "The Red Room takes girls nobody will look for, and it keeps one in twenty.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "crowd"
+       ],
+       "emotion": {
+        "dreykov": "menace",
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower@girls"
+       },
+       "enter": [
+        "dreykov:walk"
+       ],
+       "graphic": "many:@ballet/20/taken~girls+stamp:1 KEPT~keeps"
+      },
+      {
+       "say": "In the mornings they learn ballet, because a dancer can control every muscle she owns.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "dance",
+        "crowd": "dance@ballet"
+       }
+      },
+      {
+       "say": "In the afternoons they learn what the muscles are for.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "crowd",
+        "dreykov"
+       ],
+       "emotion": {
+        "nat": "angry",
+        "crowd": "determined",
+        "dreykov": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "punch:dreykov@muscles",
+        "dreykov": "bless",
+        "crowd": "strike@learn"
+       },
+       "sfx": "WHAP"
+      },
+      {
+       "say": "If you cry, you train longer. If you fail, somebody else takes your place.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "dreykov",
+        "nat"
+       ],
+       "emotion": {
+        "crowd": "fear",
+        "dreykov": "contempt",
+        "nat": "weary"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower@cry",
+        "nat": "fall@fail",
+        "dreykov": "point:nat@somebody"
+       }
+      },
+      {
+       "say": "And on graduation day, they take away the chance of ever having a family of your own.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "sit@graduation"
+       },
+       "graphic": "think:nat/baby~family"
+      },
+      {
+       "say": "One less thing to worry about.",
+       "by": "dreykov",
+       "to": "nat",
+       "actors": [
+        "dreykov",
+        "nat"
+       ],
+       "emotion": {
+        "dreykov": "pride",
+        "nat": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "walk:nat+bless:nat"
+       }
+      }
+     ]
+    },
+    {
+     "place": "forest",
+     "sky": "dusk",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 700.0,
+       "art": "yelena_kid",
+       "y": 850.0,
+       "s": 1.05
+      },
+      {
+       "who": "anya",
+       "x": 440.0,
+       "y": 850.0,
+       "s": 0.95
+      },
+      {
+       "who": "dreykov",
+       "x": 1600.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Yelena's first test is a walk in the woods with her best friend, Anya.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "anya"
+       ],
+       "emotion": {
+        "yelena": "fear",
+        "anya": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "anya": "hug:yelena@friend"
+       },
+       "enter": [
+        "yelena:walk",
+        "anya:walk"
+       ]
+      },
+      {
+       "say": "Anya thinks they are playing. All Yelena has to do is bring her to the clearing.",
+       "by": "narrator",
+       "actors": [
+        "anya",
+        "yelena"
+       ],
+       "emotion": {
+        "anya": "joy",
+        "yelena": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "anya": "dance@playing+run:1080@bring",
+        "yelena": "reach:anya@clearing"
+       }
+      },
+      {
+       "say": "The shot comes from the trees.",
+       "by": "narrator",
+       "actors": [
+        "anya",
+        "yelena"
+       ],
+       "emotion": {
+        "anya": "shocked",
+        "yelena": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "anya": "fall",
+        "yelena": "cower"
+       },
+       "sfx": "BANG!",
+       "focus": true
+      },
+      {
+       "say": "It was the test. She is six years old, and she has passed.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "dreykov"
+       ],
+       "emotion": {
+        "yelena": "shocked",
+        "dreykov": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "run:anya@six+kneel:anya@passed",
+        "dreykov": "nod@passed"
+       },
+       "graphic": "stamp:PASSED~passed"
+      },
+      {
+       "say": "She becomes the greatest child assassin in the world, and for the rest of her life, she hates being told so.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "anya"
+       ],
+       "emotion": {
+        "yelena": "despair",
+        "anya": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "weep"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Archer",
+   "ref": "Budapest",
+   "scenes": [
+    {
+     "place": "budapest",
+     "sky": "night",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 1240.0,
+       "flip": true
+      },
+      {
+       "who": "clint",
+       "x": 620.0
+      }
+     ],
+     "props": [
+      {
+       "art": "bow",
+       "x": 620.0
+      },
+      {
+       "art": "arrow",
+       "x": 620.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Ten years later, Natasha Romanoff is a name that makes other spies check the windows.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "look"
+       },
+       "enter": [
+        "nat:run"
+       ],
+       "graphic": "headline:WHO IS SHE?/Another agent vanishes/@nat~name"
+      },
+      {
+       "say": "So an American agency sends its best archer, Clint Barton, to put an arrow in her.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "determined",
+        "nat": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "hold:bow@archer",
+        "nat": "walk:1120"
+       },
+       "enter": [
+        "clint:walk"
+       ]
+      },
+      {
+       "say": "He finds her on a rooftop. She sees him. And she doesn't run.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "worried",
+        "nat": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "look:clint@sees+kneel:clint@run"
+       }
+      },
+      {
+       "say": "Clint had a clean shot, and he lowered the bow. Nobody ever ordered him to do that.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "sad",
+        "nat": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "drop:bow@lowered",
+        "nat": "raise@nobody"
+       }
+      },
+      {
+       "say": "You want out? Then come on. Get out.",
+       "by": "clint",
+       "to": "nat",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "hope",
+        "nat": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "walk:nat+reach:nat"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "It was the first choice anyone had ever given her.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "hope",
+        "clint": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "stand+hug:clint@choice"
+       }
+      }
+     ]
+    },
+    {
+     "place": "downtown",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 620.0
+      },
+      {
+       "who": "clint",
+       "x": 880.0
+      },
+      {
+       "who": "antonia",
+       "x": 1300.0,
+       "art": "antonia_kid",
+       "y": 850.0,
+       "s": 0.95,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bomb",
+       "x": 620.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "But there is a price. To join the good side, she has to finish Dreykov.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "determined",
+        "nat": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "point:nat@price",
+        "nat": "nod@finish"
+       },
+       "graphic": "think:nat/@dreykov~dreykov",
+       "offscreen": [
+        "dreykov"
+       ]
+      },
+      {
+       "say": "She sets a bomb under his building. And then his little daughter, Antonia, walks in through the front door.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "antonia"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "antonia": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "walk:1080+drop:bomb@bomb",
+        "antonia": "wave@walks"
+       },
+       "enter": [
+        "antonia:walk@daughter"
+       ]
+      },
+      {
+       "say": "Is he in there? Nat? Are we clear?",
+       "by": "clint",
+       "to": "nat",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "worried",
+        "nat": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "raise"
+       }
+      },
+      {
+       "say": "We're clear.",
+       "by": "nat",
+       "to": "clint",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "despair",
+        "clint": "worried"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "bow@clear"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "The whole street goes white. She used a child to find a monster.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint",
+        "antonia"
+       ],
+       "emotion": {
+        "nat": "grief",
+        "clint": "shocked",
+        "antonia": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "cower",
+        "nat": "fall@white"
+       },
+       "exit": [
+        "antonia:vanish@white",
+        "bomb:vanish@white"
+       ],
+       "sfx": "KABOOM",
+       "focus": true
+      },
+      {
+       "say": "She will call that the red in her ledger. And she will never stop trying to wipe it out.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "weep"
+       },
+       "graphic": "think:nat/@antonia_kid~red"
+      }
+     ]
+    },
+    {
+     "place": "redroom",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dreykov",
+       "x": 1120.0,
+       "flip": true
+      },
+      {
+       "who": "yelena",
+       "x": 760.0,
+       "art": "yelena_black"
+      },
+      {
+       "who": "crowd",
+       "x": 340.0,
+       "art": "crowd_widow",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "vial",
+       "x": 1120.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Only the monster lived. And Dreykov made sure that nobody would ever walk out on him again.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "crowd",
+        "yelena"
+       ],
+       "emotion": {
+        "dreykov": "rage",
+        "crowd": "fear",
+        "yelena": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "dreykov": "point:yelena@nobody",
+        "crowd": "bow@walk"
+       },
+       "enter": [
+        "dreykov:walk"
+       ]
+      },
+      {
+       "say": "Melina's science gave him a chemical that switches off the will, and leaves the person awake behind it.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "yelena"
+       ],
+       "emotion": {
+        "dreykov": "cunning",
+        "yelena": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "dreykov": "hold:vial@chemical",
+        "yelena": "cower@will"
+       },
+       "graphic": "list:vial=one breath~chemical/chains=no will~will",
+       "offscreen": [
+        "melina"
+       ]
+      },
+      {
+       "say": "Stop breathing.",
+       "by": "dreykov",
+       "to": "yelena",
+       "actors": [
+        "dreykov",
+        "yelena"
+       ],
+       "emotion": {
+        "dreykov": "calm",
+        "yelena": "fear"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "walk:yelena"
+       }
+      },
+      {
+       "say": "And Yelena stops. She can see it happening. She can't even want it to end.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "kneel@stops"
+       },
+       "focus": true
+      },
+      {
+       "say": "Twenty years of her life go by like that, spent by somebody else.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "crowd"
+       ],
+       "emotion": {
+        "yelena": "neutral",
+        "crowd": "neutral"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "stand+strike:dreykov@spent",
+        "crowd": "strike@twenty"
+       },
+       "graphic": "count:20 years~twenty"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Avenger",
+   "ref": "2010 to 2016",
+   "scenes": [
+    {
+     "place": "command",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "fury",
+       "x": 1140.0,
+       "flip": true
+      },
+      {
+       "who": "nat",
+       "x": 740.0
+      }
+     ],
+     "props": [
+      {
+       "art": "dossier",
+       "x": 1140.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Natasha, meanwhile, gets a desk, a badge, and a director with one eye, Nick Fury.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "fury"
+       ],
+       "emotion": {
+        "nat": "calm",
+        "fury": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "fury": "wave:nat"
+       },
+       "enter": [
+        "nat:walk"
+       ],
+       "graphic": "list:desk=a desk~desk/passport=a badge~badge/@fury=one eye~eye"
+      },
+      {
+       "say": "Your first job is babysitting a genius. Try not to hurt him.",
+       "by": "fury",
+       "to": "nat",
+       "actors": [
+        "fury",
+        "nat"
+       ],
+       "emotion": {
+        "fury": "calm",
+        "nat": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "fury": "give:dossier:nat"
+       }
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 360.0
+      },
+      {
+       "who": "crowd",
+       "x": 1240.0,
+       "art": "crowd_agents",
+       "n": 8
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "She spends a month pretending to be Tony Stark's assistant, and takes down a hallway of guards in eleven seconds.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "amused",
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "bow@assistant+dash:1180@takes",
+        "crowd": "fall@eleven"
+       },
+       "enter": [
+        "nat:walk"
+       ],
+       "graphic": "count:11 seconds~eleven",
+       "sfx": "POW"
+      }
+     ]
+    },
+    {
+     "place": "command",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 680.0
+      },
+      {
+       "who": "clint",
+       "x": 1040.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Then a god called Loki steals the mind of her best friend, and she has to fight Clint to get him back.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "worried",
+        "clint": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "strike:nat@fight",
+        "nat": "strike:clint@back"
+       },
+       "enter": [
+        "clint:walk"
+       ]
+      },
+      {
+       "say": "She hits him in the head, very hard. She calls it cognitive recalibration.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "angry",
+        "clint": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "punch:clint@hits",
+        "clint": "fall@hard"
+       },
+       "sfx": "BONK"
+      },
+      {
+       "say": "You really are the worst nurse in the world.",
+       "by": "clint",
+       "to": "nat",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "love",
+        "nat": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "stand+hug:nat"
+       }
+      }
+     ]
+    },
+    {
+     "place": "metro",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 900.0
+      },
+      {
+       "who": "steve",
+       "x": 600.0
+      },
+      {
+       "who": "clint",
+       "x": 1200.0
+      },
+      {
+       "who": "crowd",
+       "x": 1620.0,
+       "art": "crowd_modern",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "portal",
+       "x": 1500.0,
+       "y": 560.0,
+       "s": 0.9
+      },
+      {
+       "art": "shield",
+       "x": 600.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "New York, 2012. The sky opens, an army falls out of it, and six people stand in a circle.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve",
+        "clint",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "steve": "determined",
+        "clint": "love",
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "steve": "hold:shield@circle",
+        "clint": "point:portal@army",
+        "crowd": "cower@army"
+       },
+       "enter": [
+        "nat:run",
+        "steve:run",
+        "clint:run",
+        "portal:pop@sky"
+       ],
+       "graphic": "year:2012"
+      },
+      {
+       "say": "Everyone else has a hammer, or a suit, or a monster inside. Natasha has two pistols and a good idea.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "walk:980+raise@pistols"
+       },
+       "graphic": "list:hammer=a hammer~hammer/helmet=a suit~suit/greenfist=a monster~monster/pistols=two pistols~pistols/bulb=an idea~idea"
+      },
+      {
+       "say": "She uses the captain's shield as a springboard, rides a flying machine to the top of a tower, and shuts the hole.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "steve": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "steve": "kneel@shield",
+        "nat": "run:steve+fly:1400@flying"
+       },
+       "exit": [
+        "portal:vanish@shuts"
+       ],
+       "sfx": "WHOOSH"
+      },
+      {
+       "say": "The most famous team in the world. And for the first time, the world knows her face.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "crowd": "joy",
+        "nat": "happy",
+        "steve": "happy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "wave",
+        "nat": "land",
+        "steve": "stand+wave@face"
+       },
+       "graphic": "headline:NEW YORK SAVED/Six strangers stood up/@nat~famous"
+      }
+     ]
+    },
+    {
+     "place": "command",
+     "sky": "storm",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 900.0
+      },
+      {
+       "who": "steve",
+       "x": 600.0
+      },
+      {
+       "who": "crowd",
+       "x": 1560.0,
+       "art": "crowd_agents",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "computer",
+       "x": 1130.0
+      },
+      {
+       "art": "skullflag",
+       "x": 330.0,
+       "id": "flag",
+       "y": 850.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "Two years later she learns that the good side had monsters in it too. Hydra had been hiding inside the agency all along.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "shocked",
+        "steve": "angry",
+        "crowd": "menace"
+       },
+       "intensity": 3,
+       "action": {
+        "steve": "point:flag@hydra",
+        "nat": "cower@monsters",
+        "crowd": "raise@hiding"
+       },
+       "enter": [
+        "flag:pop@hydra"
+       ]
+      },
+      {
+       "say": "If you put it all out there, everyone will see who you really were.",
+       "by": "steve",
+       "to": "nat",
+       "actors": [
+        "steve",
+        "nat"
+       ],
+       "emotion": {
+        "steve": "worried",
+        "nat": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "steve": "reach:nat"
+       }
+      },
+      {
+       "say": "She does it anyway. Every secret she ever had goes out to the whole world from one computer.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "walk:computer+work@secret"
+       },
+       "graphic": "many:dossier/1000/secrets out~secret"
+      },
+      {
+       "say": "Then she walks past the people who want to arrest her, and not one of them dares to.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "pride",
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "walk:1260",
+        "crowd": "cower@dares"
+       }
+      },
+      {
+       "say": "She thought that she had a family now. It even had a fridge with her name on it.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "nat": "calm",
+        "steve": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "walk:880",
+        "steve": "wave:nat"
+       },
+       "graphic": "think:nat/fridge~fridge"
+      }
+     ]
+    },
+    {
+     "place": "airstrip",
+     "sky": "storm",
+     "fx": [
+      "rain"
+     ],
+     "cast": [
+      {
+       "who": "steve",
+       "x": 560.0
+      },
+      {
+       "who": "nat",
+       "x": 900.0
+      },
+      {
+       "who": "crowd",
+       "x": 1480.0,
+       "art": "crowd_agents",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "quinjet",
+       "x": 420.0,
+       "id": "jet",
+       "y": 850.0,
+       "s": 1.2
+      },
+      {
+       "art": "phone",
+       "x": 900.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "In 2016 that family splits down the middle, over who gets to give the orders.",
+       "by": "narrator",
+       "actors": [
+        "steve",
+        "crowd",
+        "nat"
+       ],
+       "emotion": {
+        "steve": "determined",
+        "crowd": "angry",
+        "nat": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "run@splits",
+        "steve": "raise@family"
+       },
+       "enter": [
+        "steve:run"
+       ],
+       "graphic": "list:@steve=one side~splits/helmet=the other~middle"
+      },
+      {
+       "say": "Natasha signs with one side. Then, at the last second, she lets the other side escape.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "steve": "determined",
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "walk:1060@one+dash:1280@last",
+        "crowd": "fall@lets"
+       },
+       "enter": [
+        "nat:walk"
+       ],
+       "sfx": "ZZZAP"
+      },
+      {
+       "say": "Go. Before I change my mind.",
+       "by": "nat",
+       "to": "steve",
+       "actors": [
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "steve": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "point:jet"
+       }
+      },
+      {
+       "say": "And just like that she is a fugitive, with no team, no home, and a phone that nobody calls.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "nat": "sad",
+        "steve": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "hold:phone@phone"
+       },
+       "exit": [
+        "steve:run@fugitive",
+        "jet:takeoff@team"
+       ],
+       "graphic": "stamp:FUGITIVE~fugitive"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Notes",
+   "ref": "Budapest, 2016",
+   "scenes": [
+    {
+     "place": "desert",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 620.0
+      },
+      {
+       "who": "oksana",
+       "x": 1100.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "vial",
+       "x": 1100.0
+      },
+      {
+       "art": "knife",
+       "x": 620.0
+      },
+      {
+       "art": "chip",
+       "x": 760.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "On the other side of the world, Yelena is sent to kill a runaway Widow. And she does it, because she has no choice.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "oksana"
+       ],
+       "emotion": {
+        "yelena": "neutral",
+        "oksana": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "strike:oksana@kill",
+        "oksana": "cower@runaway"
+       },
+       "enter": [
+        "yelena:run"
+       ]
+      },
+      {
+       "say": "With her last strength, the woman breaks a vial of red dust in her face.",
+       "by": "narrator",
+       "actors": [
+        "oksana",
+        "yelena"
+       ],
+       "emotion": {
+        "oksana": "hope",
+        "yelena": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "oksana": "throw:vial:yelena@breaks",
+        "yelena": "cower@face"
+       }
+      },
+      {
+       "say": "And the world comes back, all of it, twenty years in one breath.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "fall@back"
+       },
+       "focus": true
+      },
+      {
+       "say": "She cuts the tracker out of her own leg with a knife, and runs.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "stand+hold:knife@knife+run:900@runs"
+       },
+       "enter": [
+        "chip:pop@tracker"
+       ]
+      },
+      {
+       "say": "She can trust exactly one person on this planet. So she mails the last of the dust to an Avenger.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "drop:knife@trust"
+       },
+       "graphic": "think:yelena/@nat~person+route:MOROCCO>BUDAPEST/vialcase~mails"
+      }
+     ]
+    },
+    {
+     "place": "budapest",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 620.0,
+       "art": "nat_white"
+      }
+     ],
+     "props": [
+      {
+       "art": "vialcase",
+       "x": 620.0,
+       "id": "case"
+      }
+     ],
+     "lines": [
+      {
+       "say": "Natasha follows the parcel to a safe house in Budapest, and opens the door without knocking.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "hold:case@parcel+walk:1180@opens"
+       },
+       "enter": [
+        "nat:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "kitchen",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 1180.0,
+       "flip": true
+      },
+      {
+       "who": "nat",
+       "x": 660.0,
+       "art": "nat_white"
+      }
+     ],
+     "props": [
+      {
+       "art": "knife",
+       "x": 1180.0
+      },
+      {
+       "art": "vialcase",
+       "x": 1500.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Twenty-one years. They haven't seen each other in twenty-one years.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "angry",
+        "nat": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "hold:knife",
+        "nat": "raise@seen"
+       },
+       "enter": [
+        "nat:walk"
+       ],
+       "graphic": "count:21 years~twentyone"
+      },
+      {
+       "say": "So naturally, they try to kill each other.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "rage",
+        "nat": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "throw:knife:nat@naturally",
+        "nat": "dash:yelena@kill"
+       },
+       "sfx": "SMASH"
+      },
+      {
+       "say": "They break the sink, the cupboards, and each other's noses. It is the closest thing to a hug that either of them knows.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "angry",
+        "yelena": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "punch:yelena@sink",
+        "yelena": "strike:nat@noses"
+       },
+       "sfx": "CRACK"
+      },
+      {
+       "say": "They end up on the floor, tangled in one curtain, each choking the other. Truce?",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "weary",
+        "nat": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "sit@floor",
+        "nat": "sit@floor"
+       }
+      },
+      {
+       "say": "You didn't even look for me, did you?",
+       "by": "yelena",
+       "to": "nat",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "contempt",
+        "nat": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "point:nat"
+       }
+      },
+      {
+       "say": "I thought you were out. I thought you were living a normal life.",
+       "by": "nat",
+       "to": "yelena",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "shame",
+        "yelena": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "reach:yelena"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "Then Yelena opens the case, and tells her the thing that she can't forgive. The Red Room is still open. And Dreykov is alive.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "sad",
+        "nat": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "stand+hold:vialcase@case",
+        "nat": "stand@alive"
+       },
+       "graphic": "think:nat/@dreykov~dreykov",
+       "offscreen": [
+        "dreykov"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "downtown",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 760.0,
+       "art": "nat_white"
+      },
+      {
+       "who": "yelena",
+       "x": 500.0
+      },
+      {
+       "who": "antonia",
+       "x": 1200.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "He has sent something after them. It wears a skull-white hood, and it fights like everyone Natasha has ever known.",
+       "by": "narrator",
+       "actors": [
+        "antonia",
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "antonia": "menace",
+        "nat": "shocked",
+        "yelena": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "raise@fights",
+        "yelena": "cower@hood"
+       },
+       "enter": [
+        "antonia:run"
+       ]
+      },
+      {
+       "say": "She throws a kick, and Taskmaster throws it back, perfectly.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "antonia"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "antonia": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "strike:antonia@kick",
+        "antonia": "strike:nat@back"
+       }
+      }
+     ]
+    },
+    {
+     "place": "metro",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 500.0,
+       "art": "nat_white"
+      },
+      {
+       "who": "yelena",
+       "x": 240.0
+      }
+     ],
+     "props": [
+      {
+       "art": "cabrio",
+       "x": 420.0,
+       "id": "car",
+       "y": 866.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "The sisters borrow a car, lose a door, and go down the stairs. In the car.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "joy",
+        "nat": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "ride:car",
+        "yelena": "ride:car+raise@stairs"
+       },
+       "move": {
+        "car": "run:1300"
+       }
+      }
+     ]
+    },
+    {
+     "place": "suburb",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 1020.0,
+       "flip": true
+      },
+      {
+       "who": "nat",
+       "x": 720.0,
+       "art": "nat_white"
+      }
+     ],
+     "props": [
+      {
+       "art": "vest",
+       "x": 1020.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Later, Yelena shows off her vest. It is the first thing she ever bought with her own money.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "happy",
+        "nat": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "hold:vest@vest"
+       }
+      },
+      {
+       "say": "It has so many pockets!",
+       "by": "yelena",
+       "to": "nat",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "pride",
+        "nat": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "dance"
+       }
+      },
+      {
+       "say": "It's not that great.",
+       "by": "nat",
+       "to": "yelena",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "amused",
+        "yelena": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "laugh"
+       }
+      },
+      {
+       "say": "It is great, though. And for one evening, at a petrol station in the middle of nowhere, they are just sisters.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "love",
+        "yelena": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "hug:yelena@sisters",
+        "yelena": "laugh@great"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Family Reunion",
+   "ref": "2016",
+   "scenes": [
+    {
+     "place": "jailcell",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "alexei",
+       "x": 760.0
+      },
+      {
+       "who": "crowd",
+       "x": 1180.0,
+       "art": "crowd_west",
+       "n": 1
+      }
+     ],
+     "props": [
+      {
+       "art": "table",
+       "x": 970.0
+      },
+      {
+       "art": "cellbars",
+       "x": 960.0,
+       "y": 905.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "To find the Red Room, they need the man who worked for it.",
+       "by": "narrator",
+       "actors": [
+        "alexei"
+       ],
+       "emotion": {
+        "alexei": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "raise@worked"
+       },
+       "graphic": "map:Siberia"
+      },
+      {
+       "say": "And Alexei is in a prison at the end of the world, arm wrestling.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "crowd"
+       ],
+       "emotion": {
+        "alexei": "joy",
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "strike:table@wrestling",
+        "crowd": "cower@wrestling"
+       },
+       "sfx": "WHAM"
+      }
+     ]
+    },
+    {
+     "place": "snowprison",
+     "sky": "day",
+     "fx": [
+      "mist"
+     ],
+     "cast": [
+      {
+       "who": "alexei",
+       "x": 900.0
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "art": "crowd_agents",
+       "n": 7
+      },
+      {
+       "who": "nat",
+       "x": 560.0,
+       "art": "nat_white"
+      },
+      {
+       "who": "yelena",
+       "x": 280.0
+      }
+     ],
+     "props": [
+      {
+       "art": "helicopter",
+       "x": 1080.0,
+       "y": 380.0,
+       "s": 1.2
+      },
+      {
+       "art": "rock",
+       "x": 1440.0,
+       "id": "rockfall",
+       "y": 850.0,
+       "s": 2.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "So his daughters break him out, with a stolen helicopter, in the middle of a riot.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "alexei",
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "crowd": "angry",
+        "alexei": "rage",
+        "nat": "determined",
+        "yelena": "love"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "run@riot",
+        "alexei": "raise@break+dash:1160@middle"
+       },
+       "enter": [
+        "nat:run",
+        "yelena:run",
+        "helicopter:fly@helicopter"
+       ],
+       "sfx": "POW"
+      },
+      {
+       "say": "Yelena waves. He doesn't recognise her. Then half of the mountain comes down.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "alexei",
+        "crowd"
+       ],
+       "emotion": {
+        "yelena": "happy",
+        "alexei": "shocked",
+        "crowd": "angry"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "wave:alexei",
+        "alexei": "shake@recognise",
+        "crowd": "fall@mountain"
+       },
+       "enter": [
+        "rockfall:fly@mountain"
+       ],
+       "sfx": "KRAKOOM"
+      },
+      {
+       "say": "My girls! Did you see that? Did you see me?",
+       "by": "alexei",
+       "to": "nat",
+       "actors": [
+        "alexei",
+        "nat"
+       ],
+       "emotion": {
+        "alexei": "joy",
+        "nat": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "hug:nat"
+       },
+       "delivery": "shout"
+      },
+      {
+       "say": "Natasha hits him in the face. It is fair.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "alexei"
+       ],
+       "emotion": {
+        "nat": "angry",
+        "alexei": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "punch:alexei",
+        "alexei": "fall@face"
+       },
+       "sfx": "BOP"
+      },
+      {
+       "say": "Nobody says sorry. All Alexei wants to know is whether anyone ever talked about him.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "alexei": "curious",
+        "nat": "contempt",
+        "yelena": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "stand+point:nat@talked",
+        "yelena": "shake@sorry"
+       },
+       "exit": [
+        "helicopter:fly@ever"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "farm",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "melina",
+       "x": 1400.0,
+       "flip": true
+      },
+      {
+       "who": "alexei",
+       "x": 1160.0
+      },
+      {
+       "who": "nat",
+       "x": 640.0,
+       "art": "nat_white"
+      },
+      {
+       "who": "yelena",
+       "x": 400.0
+      }
+     ],
+     "props": [
+      {
+       "art": "pig",
+       "x": 1620.0
+      },
+      {
+       "art": "table",
+       "x": 900.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He leads them to Melina, on a farm, where she is still training pigs with the same awful science.",
+       "by": "narrator",
+       "actors": [
+        "melina",
+        "alexei",
+        "nat"
+       ],
+       "emotion": {
+        "melina": "surprise",
+        "alexei": "love",
+        "nat": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "bow:melina@leads",
+        "melina": "point:pig@pigs"
+       },
+       "enter": [
+        "melina:walk",
+        "alexei:walk",
+        "nat:walk",
+        "yelena:walk"
+       ]
+      },
+      {
+       "say": "And there they are, all four, round one table, for the first time since Ohio.",
+       "by": "narrator",
+       "actors": [
+        "melina",
+        "alexei",
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "melina": "surprise",
+        "alexei": "happy",
+        "nat": "weary",
+        "yelena": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "melina": "walk:1300",
+        "alexei": "eat@table",
+        "nat": "sit@round",
+        "yelena": "sit@four"
+       }
+      },
+      {
+       "say": "Don't slouch.",
+       "by": "melina",
+       "to": "nat",
+       "actors": [
+        "melina",
+        "nat"
+       ],
+       "emotion": {
+        "melina": "calm",
+        "nat": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "melina": "point:nat"
+       }
+      },
+      {
+       "say": "This isn't a family. It was never real!",
+       "by": "nat",
+       "to": "melina",
+       "actors": [
+        "nat",
+        "melina"
+       ],
+       "emotion": {
+        "nat": "angry",
+        "melina": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "stand+strike:table"
+       }
+      },
+      {
+       "say": "Don't say that. It was real. It was real to me.",
+       "by": "yelena",
+       "to": "nat",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "grief",
+        "nat": "angry"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "reach:nat"
+       }
+      },
+      {
+       "say": "You were my real mother. The best part of my life was fake, and none of you told me.",
+       "by": "yelena",
+       "to": "melina",
+       "actors": [
+        "yelena",
+        "melina"
+       ],
+       "emotion": {
+        "yelena": "despair",
+        "melina": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "weep"
+       }
+      },
+      {
+       "say": "Nobody at the table can look at anybody else.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat",
+        "alexei",
+        "melina"
+       ],
+       "emotion": {
+        "yelena": "despair",
+        "nat": "shame",
+        "alexei": "shame",
+        "melina": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "cower",
+        "melina": "weep",
+        "nat": "bow"
+       },
+       "exit": [
+        "yelena:run"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "farm",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 1060.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "alexei",
+       "x": 700.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "So the big idiot goes after her, sits down next to her, and sings the song she loved when she was six, badly.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "yelena"
+       ],
+       "emotion": {
+        "alexei": "love",
+        "yelena": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "walk:820+sit@sits",
+        "yelena": "hug:alexei@badly"
+       },
+       "enter": [
+        "alexei:walk"
+       ],
+       "graphic": "sing:alexei~sings"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Fortress in the Sky",
+   "ref": "2016",
+   "scenes": [
+    {
+     "place": "openair",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "melina",
+       "x": 760.0
+      },
+      {
+       "who": "dreykov",
+       "x": 1160.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "quinjet",
+       "x": 420.0,
+       "id": "jet",
+       "y": 480.0,
+       "s": 0.9
+      }
+     ],
+     "lines": [
+      {
+       "say": "The Red Room was never hidden on the ground. It was flying above the clouds, and Melina had just delivered them to its door.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "melina"
+       ],
+       "emotion": {
+        "dreykov": "pride",
+        "melina": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "bless",
+        "melina": "bow:dreykov@delivered"
+       },
+       "enter": [
+        "dreykov:walk"
+       ],
+       "move": {
+        "jet": "fly:960"
+       },
+       "graphic": "think:dreykov/@crowd_widow_1~room"
+      }
+     ]
+    },
+    {
+     "place": "skyfort",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dreykov",
+       "x": 1140.0,
+       "flip": true
+      },
+      {
+       "who": "melina",
+       "x": 720.0
+      },
+      {
+       "who": "nat",
+       "x": 720.0,
+       "art": "nat_white"
+      }
+     ],
+     "props": [
+      {
+       "art": "desk",
+       "x": 1400.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Or that is what Dreykov thinks, until Melina takes off her face, and Natasha is underneath it.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "melina",
+        "nat"
+       ],
+       "emotion": {
+        "dreykov": "pride",
+        "melina": "cunning",
+        "nat": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "raise@thinks"
+       },
+       "enter": [
+        "nat:appear@underneath"
+       ],
+       "exit": [
+        "melina:vanish@face"
+       ]
+      },
+      {
+       "say": "You can't hurt me. You're not able to. I smell of safety.",
+       "by": "dreykov",
+       "to": "nat",
+       "actors": [
+        "dreykov",
+        "nat"
+       ],
+       "emotion": {
+        "dreykov": "amused",
+        "nat": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "laugh"
+       }
+      },
+      {
+       "say": "He has put a lock in the nose of every Widow alive. One breath of him, and her hands won't close.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "dreykov"
+       ],
+       "emotion": {
+        "nat": "rage",
+        "dreykov": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "strike:dreykov@hands",
+        "dreykov": "shake@close"
+       },
+       "graphic": "stamp:LOCKED~lock"
+      },
+      {
+       "say": "So she makes him angry. She lets him hit her, again and again, and she laughs at him.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "nat"
+       ],
+       "emotion": {
+        "dreykov": "contempt",
+        "nat": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "dreykov": "punch:nat@hit",
+        "nat": "fall@again"
+       },
+       "sfx": "SLAP"
+      },
+      {
+       "say": "Thank you for your cooperation.",
+       "by": "nat",
+       "to": "dreykov",
+       "actors": [
+        "nat",
+        "dreykov"
+       ],
+       "emotion": {
+        "nat": "cunning",
+        "dreykov": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "kneel"
+       }
+      },
+      {
+       "say": "Then she breaks her own nose on the corner of his desk. No smell. No lock.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "dreykov"
+       ],
+       "emotion": {
+        "nat": "rage",
+        "dreykov": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "stand+strike:desk@corner",
+        "dreykov": "cower@lock"
+       },
+       "sfx": "CRUNCH",
+       "focus": true
+      },
+      {
+       "say": "On the wall behind him is a map with hundreds of lights. Every light is a girl.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "nat"
+       ],
+       "emotion": {
+        "dreykov": "despair",
+        "nat": "determined"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "punch:dreykov@wall"
+       },
+       "exit": [
+        "dreykov:run@girl"
+       ],
+       "graphic": "many:@yelena_black/300/girls~hundreds"
+      }
+     ]
+    },
+    {
+     "place": "skyfort",
+     "sky": "storm",
+     "fx": [
+      "lightning"
+     ],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 760.0,
+       "art": "nat_white"
+      },
+      {
+       "who": "yelena",
+       "x": 420.0
+      },
+      {
+       "who": "crowd",
+       "x": 1240.0,
+       "art": "crowd_widow",
+       "n": 9
+      },
+      {
+       "who": "melina",
+       "x": 180.0
+      }
+     ],
+     "props": [
+      {
+       "art": "drive",
+       "x": 760.0
+      },
+      {
+       "art": "reddust",
+       "x": 1000.0,
+       "id": "dust",
+       "y": 1010.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "He leaves her alone with twenty of his Widows, and one order. Make it hurt.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "nat"
+       ],
+       "emotion": {
+        "crowd": "menace",
+        "nat": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "strike@widows",
+        "nat": "cower@hurt"
+       },
+       "enter": [
+        "nat:run"
+       ]
+      },
+      {
+       "say": "And Yelena comes in from the roof, and fills the room with red dust.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "crowd"
+       ],
+       "emotion": {
+        "yelena": "determined",
+        "crowd": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "raise@fills",
+        "crowd": "cower@red"
+       },
+       "enter": [
+        "yelena:run",
+        "dust:fade@dust"
+       ],
+       "sfx": "FWOOSH"
+      },
+      {
+       "say": "Twenty women fall down as weapons, and get up as people.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "nat"
+       ],
+       "emotion": {
+        "crowd": "shocked",
+        "nat": "hope"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "stand@people",
+        "nat": "stand"
+       },
+       "exit": [
+        "dust:vanish@people"
+       ]
+      },
+      {
+       "say": "One of them asks what they are supposed to do now. Anything, says Yelena. Anything you want.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "yelena"
+       ],
+       "emotion": {
+        "crowd": "grief",
+        "yelena": "love"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "reach",
+        "yelena": "bless@anything"
+       }
+      },
+      {
+       "say": "Natasha copies every light on that map, and Melina turns the engines off.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "melina"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "melina": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "hold:drive@copies",
+        "melina": "work@engines"
+       },
+       "enter": [
+        "melina:run@melina"
+       ],
+       "graphic": "stamp:ENGINES OFF~off"
+      },
+      {
+       "say": "The whole fortress starts to fall.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "yelena": "fear",
+        "crowd": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "run:1060",
+        "yelena": "run:700"
+       },
+       "exit": [
+        "crowd:run"
+       ],
+       "sfx": "KABOOM"
+      }
+     ]
+    },
+    {
+     "place": "skywreck",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dreykov",
+       "x": 1420.0,
+       "y": 760.0,
+       "flip": true
+      },
+      {
+       "who": "yelena",
+       "x": 940.0,
+       "y": 680.0
+      },
+      {
+       "who": "nat",
+       "x": 480.0,
+       "art": "nat_white",
+       "y": 560.0
+      }
+     ],
+     "props": [
+      {
+       "art": "parachute",
+       "x": 480.0,
+       "y": 900.0
+      },
+      {
+       "art": "jet",
+       "x": 1420.0,
+       "y": 790.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "Dreykov almost gets away. He is in his jet when he sees the little one, standing on the wing.",
+       "by": "narrator",
+       "actors": [
+        "dreykov",
+        "yelena"
+       ],
+       "emotion": {
+        "dreykov": "cunning",
+        "yelena": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "dreykov": "cower@sees",
+        "yelena": "walk:1100@wing"
+       }
+      },
+      {
+       "say": "This was fun.",
+       "by": "yelena",
+       "to": "dreykov",
+       "actors": [
+        "yelena",
+        "dreykov"
+       ],
+       "emotion": {
+        "yelena": "menace",
+        "dreykov": "cunning"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "blast:dreykov"
+       }
+      },
+      {
+       "say": "She puts the bomb in the engine herself, and the blast throws her into the open sky with no parachute.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "dreykov"
+       ],
+       "emotion": {
+        "yelena": "fear",
+        "dreykov": "cunning"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "fall@blast"
+       },
+       "exit": [
+        "dreykov:vanish@bomb",
+        "jet:vanish@bomb"
+       ],
+       "sfx": "KABOOM!",
+       "focus": true
+      },
+      {
+       "say": "And Natasha, who once sent a bomb into a building with a child in it, jumps out after her.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "fear",
+        "yelena": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "reach:yelena@jumps"
+       },
+       "enter": [
+        "nat:fly"
+       ],
+       "graphic": "think:nat/@antonia_kid~child"
+      },
+      {
+       "say": "She catches her. She puts the parachute on her sister. And then she lets go, to face what is falling behind them.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "love",
+        "yelena": "love"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "hug:yelena@catches",
+        "yelena": "reach:nat@lets"
+       }
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "antonia",
+       "x": 1240.0,
+       "flip": true
+      },
+      {
+       "who": "nat",
+       "x": 860.0,
+       "art": "nat_white"
+      }
+     ],
+     "props": [
+      {
+       "art": "vial",
+       "x": 860.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "On the ground, Taskmaster is still coming. And Natasha knows who is under the hood. She has known since the desk.",
+       "by": "narrator",
+       "actors": [
+        "antonia",
+        "nat"
+       ],
+       "emotion": {
+        "antonia": "menace",
+        "nat": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "antonia": "strike:nat@coming",
+        "nat": "raise@hood"
+       },
+       "enter": [
+        "antonia:run"
+       ],
+       "graphic": "think:nat/@antonia_kid~known"
+      },
+      {
+       "say": "Antonia. The daughter. She lived, and her father put a chip in her neck, and made her into this.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "antonia"
+       ],
+       "emotion": {
+        "nat": "grief",
+        "antonia": "menace"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "hold:vial@antonia",
+        "antonia": "scream@chip"
+       },
+       "graphic": "list:@antonia_kid=the daughter~daughter/chip=the chip~chip/@taskmaster=this~this"
+      },
+      {
+       "say": "I'm sorry. I'm so sorry. You can stop now.",
+       "by": "nat",
+       "to": "antonia",
+       "actors": [
+        "nat",
+        "antonia"
+       ],
+       "emotion": {
+        "nat": "shame",
+        "antonia": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "kneel:antonia"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "The dust goes in, and the fists open. The red in the ledger finally has a name, and it forgives her.",
+       "by": "narrator",
+       "to": "antonia",
+       "actors": [
+        "nat",
+        "antonia"
+       ],
+       "emotion": {
+        "nat": "weary",
+        "antonia": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "give:vial:antonia@dust",
+        "antonia": "kneel@forgives"
+       }
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 960.0,
+       "art": "nat_white"
+      },
+      {
+       "who": "yelena",
+       "x": 640.0
+      },
+      {
+       "who": "crowd",
+       "x": 1460.0,
+       "art": "crowd_widow",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "vest",
+       "x": 640.0
+      },
+      {
+       "art": "drive",
+       "x": 960.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Yelena finds her in the wheat. They are both bleeding, and neither of them mentions it.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "happy",
+        "nat": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "hug:nat@finds"
+       },
+       "enter": [
+        "yelena:run"
+       ]
+      },
+      {
+       "say": "She gives her the vest, with all the pockets. She says it was always meant for her.",
+       "by": "narrator",
+       "to": "nat",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "love",
+        "nat": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "give:vest:nat@vest"
+       }
+      },
+      {
+       "say": "Natasha gives her the list of every Widow in the world. Go and wake them up.",
+       "by": "narrator",
+       "to": "yelena",
+       "actors": [
+        "nat",
+        "yelena",
+        "crowd"
+       ],
+       "emotion": {
+        "nat": "love",
+        "yelena": "love",
+        "crowd": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "give:drive:yelena@list",
+        "crowd": "wave@wake"
+       }
+      },
+      {
+       "say": "They whistle goodbye. Two notes out, two notes back. It is the last time they ever see each other.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat",
+        "crowd"
+       ],
+       "emotion": {
+        "yelena": "hope",
+        "nat": "hope",
+        "crowd": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "wave:nat",
+        "nat": "wave:yelena"
+       },
+       "exit": [
+        "crowd:walk@last",
+        "yelena:walk@last"
+       ],
+       "graphic": "whistle:yelena~whistle+whistle:nat~back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Stone",
+   "ref": "2018 to 2023",
+   "scenes": [
+    {
+     "place": "downtown",
+     "sky": "storm",
+     "fx": [],
+     "cast": [
+      {
+       "who": "steve",
+       "x": 660.0
+      },
+      {
+       "who": "crowd",
+       "x": 1160.0,
+       "art": "crowd_modern",
+       "n": 10
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "In 2018, a tyrant snaps his fingers, and half of everyone alive turns into dust.",
+       "by": "narrator",
+       "actors": [
+        "steve",
+        "crowd"
+       ],
+       "emotion": {
+        "steve": "shocked",
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower@snaps",
+        "steve": "reach@turns"
+       },
+       "exit": [
+        "crowd:vanish@dust"
+       ],
+       "graphic": "year:2018",
+       "sfx": "SNAP!"
+      }
+     ]
+    },
+    {
+     "place": "tower",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 840.0
+      },
+      {
+       "who": "steve",
+       "x": 1260.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": 840.0
+      },
+      {
+       "art": "sandwich",
+       "x": 1060.0
+      },
+      {
+       "art": "table",
+       "x": 1060.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "She calls Yelena's number. Nobody answers. Yelena is one of the half.",
+       "by": "narrator",
+       "actors": [
+        "nat"
+       ],
+       "emotion": {
+        "nat": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "hold:phone@calls"
+       },
+       "graphic": "think:nat/@yelena~yelena",
+       "offscreen": [
+        "yelena"
+       ]
+      },
+      {
+       "say": "For five years, she runs what is left of the team, from one table, with one sandwich.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "nat": "weary",
+        "steve": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "drop:phone@five+sit@table"
+       },
+       "enter": [
+        "steve:walk@runs"
+       ],
+       "graphic": "count:5 years~five"
+      },
+      {
+       "say": "You could get a life, you know.",
+       "by": "steve",
+       "to": "nat",
+       "actors": [
+        "steve",
+        "nat"
+       ],
+       "emotion": {
+        "steve": "worried",
+        "nat": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "steve": "reach:nat"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "I used to have nothing. Then I got this. This family. And I was better because of it.",
+       "by": "nat",
+       "to": "steve",
+       "actors": [
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "nat": "sad",
+        "steve": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "weep"
+       }
+      },
+      {
+       "say": "And then a man walks up to the gate, with a way to go back, and steal the future out of the past.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "steve"
+       ],
+       "emotion": {
+        "nat": "hope",
+        "steve": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "stand+jump@back",
+        "steve": "raise@back"
+       },
+       "graphic": "think:steve/bulb~way"
+      }
+     ]
+    },
+    {
+     "place": "vormir",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "keeper",
+       "x": 1400.0,
+       "y": 800.0,
+       "flip": true
+      },
+      {
+       "who": "nat",
+       "x": 700.0
+      },
+      {
+       "who": "clint",
+       "x": 960.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Which is how two old friends from Budapest end up at the edge of the universe, looking for the Soul Stone.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "hope",
+        "clint": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "look:nat@friends"
+       },
+       "enter": [
+        "nat:walk",
+        "clint:walk"
+       ],
+       "graphic": "think:nat/soulstone~stone"
+      },
+      {
+       "say": "The keeper of the stone knows their names, and the names of their fathers.",
+       "by": "narrator",
+       "actors": [
+        "keeper",
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "keeper": "menace",
+        "nat": "worried",
+        "clint": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "cower@names",
+        "nat": "raise@fathers"
+       },
+       "enter": [
+        "keeper:walk"
+       ]
+      },
+      {
+       "say": "To take the stone, you must lose what you love. A soul, for a soul.",
+       "by": "keeper",
+       "to": "nat",
+       "actors": [
+        "keeper",
+        "nat"
+       ],
+       "emotion": {
+        "keeper": "menace",
+        "nat": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "keeper": "point:nat"
+       },
+       "delivery": "slow"
+      },
+      {
+       "say": "Neither of them says anything for a long time. They both did the sum at once, and got the same answer.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "grief",
+        "nat": "sad"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "sit@long",
+        "nat": "sit@time"
+       }
+      },
+      {
+       "say": "I know what I've been trying to do for five years, Clint. It was this.",
+       "by": "nat",
+       "to": "clint",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "love",
+        "clint": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "reach:clint"
+       }
+      },
+      {
+       "say": "Don't you get decent on me now.",
+       "by": "clint",
+       "to": "nat",
+       "actors": [
+        "clint",
+        "nat"
+       ],
+       "emotion": {
+        "clint": "despair",
+        "nat": "love"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "stand+hug:nat"
+       }
+      }
+     ]
+    },
+    {
+     "place": "vormiredge",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 560.0
+      },
+      {
+       "who": "clint",
+       "x": 840.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "And now you know why she is running.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "determined",
+        "clint": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "strike:clint",
+        "clint": "fall@running"
+       },
+       "sfx": "THWACK"
+      },
+      {
+       "say": "All her life, people chose where Natasha would be sent to die.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "serene",
+        "clint": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "run:1150",
+        "clint": "stand+run:930@sent"
+       }
+      },
+      {
+       "say": "This time, she picks it herself.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "clint"
+       ],
+       "emotion": {
+        "nat": "love",
+        "clint": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "scream@herself"
+       },
+       "exit": [
+        "nat:fall@picks"
+       ],
+       "focus": true
+      }
+     ]
+    },
+    {
+     "place": "bathroom",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 860.0
+      },
+      {
+       "who": "oksana",
+       "x": 1280.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "And because of her, in a bathroom on the other side of the world, her sister comes back out of the dust.",
+       "by": "narrator",
+       "actors": [
+        "oksana",
+        "yelena"
+       ],
+       "emotion": {
+        "oksana": "shocked",
+        "yelena": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "oksana": "cower@dust"
+       },
+       "enter": [
+        "yelena:appear@sister"
+       ],
+       "graphic": "think:oksana/mirror_tall~bathroom"
+      },
+      {
+       "say": "For Yelena, it was no time at all. One moment she was washing her hands, and the mirror was clean.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "work@washing+look@mirror"
+       },
+       "offscreen": [
+        "mirror"
+       ]
+      },
+      {
+       "say": "How long was I gone?",
+       "by": "yelena",
+       "to": "oksana",
+       "actors": [
+        "yelena",
+        "oksana"
+       ],
+       "emotion": {
+        "yelena": "worried",
+        "oksana": "shocked"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "walk:oksana"
+       }
+      },
+      {
+       "say": "Five years.",
+       "by": "oksana",
+       "to": "yelena",
+       "actors": [
+        "oksana",
+        "yelena"
+       ],
+       "emotion": {
+        "oksana": "sad",
+        "yelena": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "oksana": "reach:yelena"
+       },
+       "delivery": "soft",
+       "graphic": "count:5 years~five"
+      },
+      {
+       "say": "Her first thought is the same as it was when she was six. I have to find Natasha.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "oksana"
+       ],
+       "emotion": {
+        "yelena": "hope",
+        "oksana": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "hug:oksana@thought"
+       },
+       "graphic": "think:yelena/@nat~natasha",
+       "offscreen": [
+        "nat"
+       ]
+      },
+      {
+       "say": "She is too late. But only by a few days.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "oksana"
+       ],
+       "emotion": {
+        "yelena": "grief",
+        "oksana": "sad"
+       },
+       "intensity": 3,
+       "action": {
+        "oksana": "weep"
+       },
+       "exit": [
+        "yelena:run"
+       ],
+       "focus": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Little Sister",
+   "ref": "2024 to 2027",
+   "scenes": [
+    {
+     "place": "graveyard",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 940.0,
+       "art": "yelena_black"
+      },
+      {
+       "who": "val",
+       "x": 560.0
+      }
+     ],
+     "props": [
+      {
+       "art": "gravestone",
+       "x": 1200.0,
+       "id": "grave",
+       "text": "NATASHA"
+      },
+      {
+       "art": "photostrip",
+       "x": 560.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "She tidies the flowers on the gravestone. She whistles. You know the rest.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "kneel:grave"
+       },
+       "graphic": "whistle:yelena~whistles"
+      },
+      {
+       "say": "Then a woman in purple blows her nose very loudly, and offers her a job.",
+       "by": "narrator",
+       "actors": [
+        "val",
+        "yelena"
+       ],
+       "emotion": {
+        "val": "cunning",
+        "yelena": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "val": "bow@nose",
+        "yelena": "stand+look:val@job"
+       },
+       "enter": [
+        "val:walk"
+       ]
+      },
+      {
+       "say": "This is the man who was with her when she died. Maybe you'd like to ask him about it.",
+       "by": "val",
+       "to": "yelena",
+       "actors": [
+        "val",
+        "yelena"
+       ],
+       "emotion": {
+        "val": "cunning",
+        "yelena": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "val": "give:photostrip:yelena"
+       }
+      },
+      {
+       "say": "It is a picture of Clint Barton.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "val"
+       ],
+       "emotion": {
+        "yelena": "rage",
+        "val": "pride"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "scream@clint"
+       },
+       "graphic": "list:@clint=TARGET~clint",
+       "offscreen": [
+        "clint"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "rink",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "clint",
+       "x": 1060.0,
+       "flip": true
+      },
+      {
+       "who": "yelena",
+       "x": 640.0,
+       "art": "yelena_black"
+      }
+     ],
+     "props": [
+      {
+       "art": "batons",
+       "x": 640.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "New York, Christmas, and the last person who saw Natasha alive is on his knees on the ice.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "clint"
+       ],
+       "emotion": {
+        "yelena": "rage",
+        "clint": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "hold:batons@last",
+        "clint": "kneel:yelena@knees"
+       },
+       "enter": [
+        "yelena:run"
+       ],
+       "offscreen": [
+        "nat"
+       ]
+      },
+      {
+       "say": "Why did you let her die?",
+       "by": "yelena",
+       "to": "clint",
+       "actors": [
+        "yelena",
+        "clint"
+       ],
+       "emotion": {
+        "yelena": "rage",
+        "clint": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "strike:clint"
+       },
+       "delivery": "shout",
+       "sfx": "CRACK"
+      },
+      {
+       "say": "I didn't. I tried to go first. She was faster.",
+       "by": "clint",
+       "to": "yelena",
+       "actors": [
+        "clint",
+        "yelena"
+       ],
+       "emotion": {
+        "clint": "grief",
+        "yelena": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "raise"
+       }
+      },
+      {
+       "say": "You're lying! You didn't try hard enough!",
+       "by": "yelena",
+       "to": "clint",
+       "actors": [
+        "yelena",
+        "clint"
+       ],
+       "emotion": {
+        "yelena": "despair",
+        "clint": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "punch:clint"
+       }
+      },
+      {
+       "say": "He has no strength left, and no way to prove it. So he does the only thing he can think of. He whistles.",
+       "by": "narrator",
+       "actors": [
+        "clint",
+        "yelena"
+       ],
+       "emotion": {
+        "clint": "love",
+        "yelena": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "bow@strength",
+        "yelena": "raise@prove"
+       },
+       "graphic": "whistle:clint~whistles"
+      },
+      {
+       "say": "Two notes.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "clint"
+       ],
+       "emotion": {
+        "yelena": "shocked",
+        "clint": "love"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "drop:batons"
+       },
+       "focus": true,
+       "offscreen": [
+        "batons"
+       ]
+      },
+      {
+       "say": "How do you know that?",
+       "by": "yelena",
+       "to": "clint",
+       "actors": [
+        "yelena",
+        "clint"
+       ],
+       "emotion": {
+        "yelena": "grief",
+        "clint": "love"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "kneel:clint"
+       },
+       "delivery": "whisper"
+      },
+      {
+       "say": "She talked about you all the time.",
+       "by": "clint",
+       "to": "yelena",
+       "actors": [
+        "clint",
+        "yelena"
+       ],
+       "emotion": {
+        "clint": "love",
+        "yelena": "grief"
+       },
+       "intensity": 2,
+       "action": {
+        "clint": "reach:yelena"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "There was one other person in the world who knew that song. And she had come here to kill him.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "clint"
+       ],
+       "emotion": {
+        "yelena": "grief",
+        "clint": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "clint": "hug:yelena@knew",
+        "yelena": "weep@kill"
+       }
+      }
+     ]
+    },
+    {
+     "place": "room",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 960.0
+      }
+     ],
+     "props": [
+      {
+       "art": "dossier",
+       "x": 960.0
+      },
+      {
+       "art": "armchair",
+       "x": 1080.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Years go by. She does the job, she goes home, and there is nothing at home. She calls it a void.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "drop:dossier@home+sit@nothing"
+       },
+       "enter": [
+        "yelena:walk"
+       ],
+       "graphic": "think:yelena/@void~void"
+      }
+     ]
+    },
+    {
+     "place": "lab",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 700.0
+      },
+      {
+       "who": "bob",
+       "x": 1180.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1620.0,
+       "art": "crowd_agents",
+       "n": 4
+      }
+     ],
+     "props": [
+      {
+       "art": "fire",
+       "x": 420.0,
+       "id": "flames",
+       "y": 850.0,
+       "s": 1.8
+      },
+      {
+       "art": "fire",
+       "x": 240.0,
+       "id": "flames2",
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Then one last mission turns out to be a furnace with a locked door, built to burn her.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "crowd"
+       ],
+       "emotion": {
+        "yelena": "determined",
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "strike@locked",
+        "crowd": "run@door"
+       },
+       "enter": [
+        "yelena:run",
+        "flames:pop@furnace",
+        "flames2:pop@burn"
+       ],
+       "sfx": "POW"
+      },
+      {
+       "say": "And in the middle of it, in hospital clothes, is a man called Bob, who has no idea how he got there.",
+       "by": "narrator",
+       "actors": [
+        "bob",
+        "yelena"
+       ],
+       "emotion": {
+        "bob": "fear",
+        "yelena": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "raise@bob",
+        "bob": "wave@called"
+       },
+       "enter": [
+        "bob:walk@middle"
+       ]
+      },
+      {
+       "say": "It would be better if you just left me here. Honestly.",
+       "by": "bob",
+       "to": "yelena",
+       "actors": [
+        "bob",
+        "yelena"
+       ],
+       "emotion": {
+        "bob": "shame",
+        "yelena": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "bob": "cower"
+       }
+      },
+      {
+       "say": "I know that feeling. You push it down. You push it right down.",
+       "by": "yelena",
+       "to": "bob",
+       "actors": [
+        "yelena",
+        "bob"
+       ],
+       "emotion": {
+        "yelena": "sad",
+        "bob": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "walk:bob+reach:bob@down"
+       }
+      },
+      {
+       "say": "She doesn't know it yet, but the experiment on Bob worked. He has the power of a sun.",
+       "by": "narrator",
+       "actors": [
+        "bob",
+        "yelena"
+       ],
+       "emotion": {
+        "bob": "shocked",
+        "yelena": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "bob": "power@power",
+        "yelena": "run:560@worked"
+       },
+       "sfx": "ZWOOM"
+      },
+      {
+       "say": "And the darkness to match.",
+       "by": "narrator",
+       "actors": [
+        "bob",
+        "crowd"
+       ],
+       "emotion": {
+        "bob": "despair",
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "fall"
+       },
+       "exit": [
+        "bob:fly@match"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "shadowcity",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "void",
+       "x": 1120.0,
+       "y": 850.0,
+       "s": 1.9
+      },
+      {
+       "who": "yelena",
+       "x": 560.0
+      },
+      {
+       "who": "crowd",
+       "x": 1560.0,
+       "art": "crowd_modern",
+       "n": 8
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "It stands over New York, and it looks like a hole in the shape of a man.",
+       "by": "narrator",
+       "actors": [
+        "void",
+        "crowd"
+       ],
+       "emotion": {
+        "void": "menace",
+        "crowd": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower@hole"
+       },
+       "enter": [
+        "void:appear"
+       ]
+      },
+      {
+       "say": "It lifts a hand, and people turn into shadows on the pavement. No blood, and no sound.",
+       "by": "narrator",
+       "actors": [
+        "void",
+        "crowd"
+       ],
+       "emotion": {
+        "void": "menace",
+        "crowd": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "void": "raise@lifts",
+        "crowd": "scream@people"
+       },
+       "exit": [
+        "crowd:vanish@shadows"
+       ],
+       "focus": true
+      },
+      {
+       "say": "Everyone runs the other way. Yelena Belova has spent her life in that dark, and she walks into it.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "void"
+       ],
+       "emotion": {
+        "yelena": "determined",
+        "void": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "void": "point:yelena@everyone",
+        "yelena": "walk:720@walks"
+       },
+       "enter": [
+        "yelena:walk@yelena"
+       ]
+      },
+      {
+       "say": "She goes in on purpose, because somebody is still in there.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "void"
+       ],
+       "emotion": {
+        "yelena": "calm",
+        "void": "menace"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "walk:void"
+       },
+       "exit": [
+        "yelena:vanish@there"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "redroom",
+     "sky": "storm",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 560.0
+      },
+      {
+       "who": "anya",
+       "x": 900.0,
+       "y": 850.0,
+       "s": 0.95,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "mirror_tall",
+       "x": 1180.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Inside, it makes you live your worst room, for ever. Hers has a mirror, and a little girl who thought they were playing.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "anya"
+       ],
+       "emotion": {
+        "yelena": "grief",
+        "anya": "neutral"
+       },
+       "intensity": 3,
+       "action": {
+        "anya": "wave:yelena@girl",
+        "yelena": "kneel:anya@playing"
+       },
+       "enter": [
+        "yelena:walk"
+       ]
+      },
+      {
+       "say": "She goes through it, and out of the other side, and finds Bob hiding in his own.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "anya"
+       ],
+       "emotion": {
+        "yelena": "determined",
+        "anya": "neutral"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "hug:anya@goes"
+       },
+       "exit": [
+        "yelena:run@bob"
+       ],
+       "offscreen": [
+        "bob"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hall",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 640.0
+      },
+      {
+       "who": "bob",
+       "x": 960.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "void",
+       "x": 1340.0,
+       "y": 850.0,
+       "s": 1.8,
+       "flip": true
+      },
+      {
+       "who": "alexei",
+       "x": 300.0
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "You are not alone. I know it feels like it. But look. I'm right here.",
+       "by": "yelena",
+       "to": "bob",
+       "actors": [
+        "yelena",
+        "bob"
+       ],
+       "emotion": {
+        "yelena": "love",
+        "bob": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "kneel:bob"
+       },
+       "delivery": "soft",
+       "enter": [
+        "yelena:run"
+       ]
+      },
+      {
+       "say": "He tries to beat the darkness with his fists, and every blow makes it bigger.",
+       "by": "narrator",
+       "actors": [
+        "bob",
+        "void"
+       ],
+       "emotion": {
+        "bob": "rage",
+        "void": "menace"
+       },
+       "intensity": 3,
+       "action": {
+        "bob": "stand+punch:void@fists",
+        "void": "raise@bigger"
+       },
+       "enter": [
+        "void:appear"
+       ],
+       "sfx": "WHUMP"
+      },
+      {
+       "say": "So she does what somebody once did for her, when she was six, and her knee was bleeding.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "bob"
+       ],
+       "emotion": {
+        "yelena": "determined",
+        "bob": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "stand+hug:bob@did"
+       },
+       "graphic": "think:yelena/@nat_kid~somebody"
+      },
+      {
+       "say": "She holds on until it stops hurting. And one by one, all the others do too.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "yelena",
+        "bob"
+       ],
+       "emotion": {
+        "alexei": "love",
+        "yelena": "determined",
+        "bob": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "hug:yelena@too"
+       },
+       "enter": [
+        "alexei:run@others"
+       ]
+      },
+      {
+       "say": "And the lights come back on.",
+       "by": "narrator",
+       "actors": [
+        "void",
+        "bob",
+        "yelena"
+       ],
+       "emotion": {
+        "void": "menace",
+        "bob": "joy",
+        "yelena": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "bob": "raise",
+        "yelena": "laugh"
+       },
+       "exit": [
+        "void:vanish"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Notes Back",
+   "ref": "Ohio",
+   "scenes": [
+    {
+     "place": "tower",
+     "sky": "day",
+     "fx": [
+      "rays"
+     ],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 900.0
+      },
+      {
+       "who": "val",
+       "x": 560.0
+      },
+      {
+       "who": "alexei",
+       "x": 1200.0
+      },
+      {
+       "who": "bob",
+       "x": 1500.0
+      },
+      {
+       "who": "crowd",
+       "x": 240.0,
+       "art": "crowd_modern",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "camera",
+       "x": 400.0
+      },
+      {
+       "art": "armchair",
+       "x": 1340.0,
+       "id": "seat",
+       "y": 850.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "And then a curtain opens, the cameras flash, and Valentina tells the world to meet the new Avengers.",
+       "by": "narrator",
+       "actors": [
+        "val",
+        "crowd",
+        "yelena"
+       ],
+       "emotion": {
+        "val": "joy",
+        "crowd": "joy",
+        "yelena": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "val": "raise@tells",
+        "crowd": "wave@flash"
+       },
+       "graphic": "headline:MEET THE NEW/AVENGERS/@yelena~avengers"
+      },
+      {
+       "say": "Alexei has waited for this his entire life.",
+       "by": "narrator",
+       "actors": [
+        "alexei",
+        "bob"
+       ],
+       "emotion": {
+        "alexei": "joy",
+        "bob": "worried"
+       },
+       "intensity": 3,
+       "action": {
+        "alexei": "dance",
+        "bob": "cower"
+       }
+      },
+      {
+       "say": "We own you now.",
+       "by": "yelena",
+       "to": "val",
+       "actors": [
+        "yelena",
+        "val"
+       ],
+       "emotion": {
+        "yelena": "menace",
+        "val": "fear"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "walk:val"
+       },
+       "delivery": "soft"
+      },
+      {
+       "say": "It is the same tower, and the same name. The seat she is standing in front of used to be her sister's.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "alexei",
+        "bob"
+       ],
+       "emotion": {
+        "yelena": "sad",
+        "alexei": "joy",
+        "bob": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "walk:seat@seat",
+        "alexei": "hug:bob@same"
+       },
+       "graphic": "think:yelena/@nat~sisters"
+      }
+     ]
+    },
+    {
+     "place": "suburb",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "nat",
+       "x": 760.0,
+       "art": "nat_kid",
+       "y": 850.0,
+       "s": 1.15
+      },
+      {
+       "who": "yelena",
+       "x": 1060.0,
+       "art": "yelena_kid",
+       "y": 850.0,
+       "s": 0.95
+      }
+     ],
+     "props": [
+      {
+       "art": "swing",
+       "x": 1060.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "So. One was raised to be nobody, and became everybody's hero. One was raised to obey, and became nobody's weapon.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "calm",
+        "yelena": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "raise@hero",
+        "yelena": "jump@weapon"
+       },
+       "graphic": "list:@nat=a hero~hero/@yelena=nobody's weapon~weapon"
+      },
+      {
+       "say": "One of them was taught that love is for children. The other never stopped being one.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "love",
+        "yelena": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "bless:yelena@love",
+        "yelena": "dance@other"
+       }
+      },
+      {
+       "say": "One gave up her life for a family. One went into the dark to bring somebody else's back.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "nat"
+       ],
+       "emotion": {
+        "yelena": "love",
+        "nat": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "nat": "walk:yelena@family",
+        "yelena": "wave:nat@back"
+       },
+       "graphic": "list:soulstone=gave up her life~life/@bob=brought one back~back"
+      },
+      {
+       "say": "The house was fake, down to the swing. So were the names, the mother, the father, and the holidays. The sisters were not.",
+       "by": "narrator",
+       "actors": [
+        "nat",
+        "yelena"
+       ],
+       "emotion": {
+        "nat": "joy",
+        "yelena": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "nat": "hug:yelena@sisters"
+       },
+       "exit": [
+        "swing:fall@swing"
+       ],
+       "offscreen": [
+        "alexei",
+        "melina"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "graveyard",
+     "sky": "dawn",
+     "fx": [
+      "petals"
+     ],
+     "cast": [
+      {
+       "who": "yelena",
+       "x": 860.0
+      },
+      {
+       "who": "alexei",
+       "x": 420.0
+      },
+      {
+       "who": "bob",
+       "x": 180.0
+      },
+      {
+       "who": "crowd",
+       "x": 1640.0,
+       "art": "crowd_modern",
+       "n": 3
+      }
+     ],
+     "props": [
+      {
+       "art": "gravestone",
+       "x": 1160.0,
+       "id": "grave",
+       "text": "NATASHA"
+      },
+      {
+       "art": "garland",
+       "x": 860.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Yelena still goes to Ohio. She still brings flowers, and the news, and bad jokes.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "drop:garland@flowers+wave@jokes"
+       },
+       "enter": [
+        "yelena:walk"
+       ]
+      },
+      {
+       "say": "She still kneels at the gravestone, whistles two notes, and waits.",
+       "by": "narrator",
+       "actors": [
+        "yelena"
+       ],
+       "emotion": {
+        "yelena": "hope"
+       },
+       "intensity": 2,
+       "action": {
+        "yelena": "kneel:grave"
+       },
+       "graphic": "whistle:yelena~whistles"
+      },
+      {
+       "say": "And these days, behind her, a very large man, a very shy man, and a whole team of idiots whistle back.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "alexei",
+        "bob",
+        "crowd"
+       ],
+       "emotion": {
+        "yelena": "joy",
+        "alexei": "joy",
+        "bob": "happy",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "yelena": "stand+laugh@idiots",
+        "alexei": "wave:yelena@whistle"
+       },
+       "enter": [
+        "alexei:walk@large",
+        "bob:walk@shy",
+        "crowd:walk@team"
+       ],
+       "graphic": "whistle:alexei~whistle+whistle:bob~back"
+      },
+      {
+       "say": "That's what a real family is. It is whoever answers.",
+       "by": "narrator",
+       "actors": [
+        "yelena",
+        "alexei",
+        "bob"
+       ],
+       "emotion": {
+        "yelena": "love",
+        "alexei": "love",
+        "bob": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "alexei": "hug:yelena@family",
+        "bob": "bow"
+       },
+       "prompt": "ask:Who would whistle back for you?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

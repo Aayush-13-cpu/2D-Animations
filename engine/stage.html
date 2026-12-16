@@ -14,7 +14,10 @@
   @font-face { font-family: "Comic Neue"; src: url("../assets/fonts/ComicNeue.ttf"); font-weight: 700; }
   .blend-multiply { mix-blend-mode: multiply; } .blend-soft-light { mix-blend-mode: soft-light; } .blend-saturation { mix-blend-mode: saturation; }
   .blend-overlay { mix-blend-mode: overlay; }
-  .cel .bgset * { stroke-opacity: 0.3; }  /* cel: painted backgrounds carry no ink lines, only the figures do */
+  /* the contour colour of everything drawn by build_cutout.py, per look; a set's line sits back behind the figures' */
+  .paint { --line: rgba(30, 16, 12, 0.34); } .paint .bgset { --line: rgba(30, 16, 12, 0.12); }
+  .brush { --line: #8a2f1e; } .brush .bgset { --line: rgba(120, 50, 40, 0.35); }
+  .flat { --line: rgba(22, 12, 30, 0.42); } .flat .bgset { --line: rgba(22, 12, 30, 0.16); }
   #error { position: absolute; top: 20px; left: 20px; color: #E2572B; font: 28px sans-serif; white-space: pre-wrap; }
 </style>
 </head>
@@ -25,62 +28,73 @@
 <script>
 "use strict";
 // Deterministic renderer: window.renderFrame(frame, fps) sets the DOM for exactly that frame. No timers, no rAF, no randomness.
-// Serve the repo root over HTTP (render_chunk.py does) and open /engine/stage.html?video=<id>&frame=N to inspect a frame.
+// Serve the repo root over HTTP (render_chunk.py does) and open /engine/stage.html?video=<genre>/<id>&frame=N to inspect a frame.
 const NS = "http://www.w3.org/2000/svg";
 const PARAMS = new URLSearchParams(location.search);
 const PARALLAX = [["bg_far", 0.2], ["bg_mid", 0.6], ["bg_near", 1.0]];
 // emotion -> [eyes, eyebrows, resting mouth]; the same names as adapt.EMOTION_BODY and manifest_schema.Expression
 const FACE = {
-  neutral: ["neutral", "neutral", "X"], calm: ["closed", "neutral", "X"], serene: ["neutral", "neutral", "X"], happy: ["happy", "neutral", "S"],
-  joy: ["happy", "raised", "S"], love: ["happy", "worried", "X"], hope: ["neutral", "raised", "X"], awe: ["shocked", "raised", "E"],
-  curious: ["neutral", "raised", "X"], amused: ["happy", "neutral", "smirk"], surprise: ["shocked", "raised", "E"], shocked: ["shocked", "worried", "E"],
+  neutral: ["neutral", "neutral", "X"], calm: ["neutral", "neutral", "X"], serene: ["neutral", "neutral", "X"], happy: ["happy", "neutral", "S"],
+  joy: ["happy", "raised", "S"], love: ["neutral", "worried", "X"], hope: ["neutral", "raised", "X"], awe: ["shocked", "raised", "E"],
+  curious: ["neutral", "raised", "X"], amused: ["neutral", "neutral", "smirk"], surprise: ["shocked", "raised", "E"], shocked: ["shocked", "worried", "E"],
   fear: ["shocked", "worried", "frown"], worried: ["neutral", "worried", "frown"], sad: ["sad", "worried", "frown"], grief: ["closed", "worried", "frown"],
   shame: ["sad", "worried", "frown"], weary: ["sad", "neutral", "X"], despair: ["sad", "worried", "E"], angry: ["angry", "angry", "frown"],
   rage: ["angry", "angry", "grit"], contempt: ["narrow", "neutral", "smirk"], pride: ["neutral", "raised", "smirk"], cunning: ["narrow", "angry", "smirk"],
   determined: ["neutral", "angry", "X"], menace: ["narrow", "angry", "X"],
 };
+const CLENCH = new Set(["angry", "rage", "determined", "menace", "contempt"]);
+const RESTING = new Set(["neutral", "calm", "serene", "weary", "grief", "despair", "sad"]);
 const JOINTS = ["torso", "head", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"];
-const POSE_EASE = 8, ENTER = 12, EXIT = 8, DIP = 10;
+const POSE_EASE = 5, ENTER = 12, EXIT = 8, DIP = 10;
 const LAG = { forearm_left: 2, forearm_right: 2, head: 2 };  // follow-through: these trail their parent joint (frames)
 const SERIF = "'Liberation Serif', 'DejaVu Serif', serif";
 const BODY = "'Inter', 'DejaVu Sans', 'Liberation Sans', sans-serif";  // bundled: captions never depend on system fonts
 const BANG = "'Bangers', 'DejaVu Sans Condensed', sans-serif", LETTER = "'Comic Neue', 'DejaVu Sans', sans-serif";  // comic titles / lettering
-// ink style: the sky is a wash on the paper, the sun a vermilion disc (drawn over the grade, so it keeps its colour)
-const INK_SKIES = {
-  dawn:  { top: "#e2d8c6", bottom: "#f2eadc", orb: [1700, 600, 64, "#b5352a"], tint: ["#000000", 0] },
-  day:   { top: "#e8e0cf", bottom: "#f4eee2", orb: [1650, 220, 56, "#b5352a"], tint: ["#000000", 0] },
-  dusk:  { top: "#d6cab4", bottom: "#eee4d1", orb: [520, 620, 74, "#b5352a"], tint: ["#000000", 0] },
-  night: { top: "#8e877b", bottom: "#c8bfae", orb: [1680, 180, 46, "#f4eee2"], tint: ["#2a2620", 0.12] },
-  storm: { top: "#9a9488", bottom: "#cec6b6", orb: null, tint: ["#2a2620", 0.1] },
+// Skies: gradient, sun or moon, stars, the cloud colour, and the light laid over the world (multiply: night is dark, not grey).
+// brush (TED-Ed's mint, coral and violet): flat bright grounds, a coral sun
+const BRUSH_SKIES = {
+  dawn:  { top: "#f4a98c", bottom: "#fde3b4", orb: [1660, 560, 74, "#f2603c"], tint: ["#ffe0c0", 0.5], cloud: "#fff3df" },
+  day:   { top: "#6fc7bb", bottom: "#c9efe2", orb: [1650, 220, 60, "#f2603c"], tint: ["#ffffff", 0], cloud: "#f6fffb" },
+  dusk:  { top: "#d9577c", bottom: "#f9b56a", orb: [430, 620, 84, "#ffe07a"], tint: ["#ffb894", 0.6], cloud: "#ffd9b0" },
+  night: { top: "#3d3a94", bottom: "#8a86dc", orb: [1660, 190, 58, "#ffe98a"], tint: ["#c9c6f6", 0.62], stars: true, cloud: "#6f6cc8" },
+  storm: { top: "#4f7590", bottom: "#9cc4c8", orb: null, tint: ["#9db8cc", 0.8], cloud: "#5d7486" },
 };
-// illumination: an ultramarine ground (gold stars and a gold-leaf sun are drawn in buildSky); night sinks to lapis, never black
-const GILT_SKIES = {
-  dawn:  { top: "#22379a", bottom: "#d97a8a", orb: [1700, 600, 70], tint: ["#c8321f", 0.05] },
-  day:   { top: "#22379a", bottom: "#5f7fd0", orb: [1650, 220, 64], tint: ["#000000", 0] },
-  dusk:  { top: "#1b2a7a", bottom: "#c8642f", orb: [520, 640, 78], tint: ["#c8321f", 0.08] },
-  night: { top: "#0c1446", bottom: "#1b2a6e", orb: [1680, 180, 50], tint: ["#0c1446", 0.22] },
-  storm: { top: "#2a2f6a", bottom: "#5c5a78", orb: null, tint: ["#1b2a6e", 0.18] },
+// paint (BibleProject's light): bleached gold days, ember dusks, deep teal nights full of stars
+const PAINT_SKIES = {
+  dawn:  { top: "#4a6478", bottom: "#f7cf94", orb: [1560, 640, 90, "#fff0c0"], tint: ["#ffd9ae", 0.55], cloud: "#f3d3b4", stars: 20 },
+  day:   { top: "#86b4c4", bottom: "#fdeec0", orb: [1600, 190, 84, "#fffbe4"], tint: ["#fff4dc", 0.45], cloud: "#fdf3d8" },
+  dusk:  { top: "#2c3350", bottom: "#e0763f", orb: [500, 650, 96, "#ffd48a"], tint: ["#f3bd9c", 0.75], cloud: "#a8584a", stars: 30 },
+  night: { top: "#04141b", bottom: "#17484d", orb: [1640, 190, 50, "#eaf6ee"], tint: ["#b9cfdf", 0.62], cloud: "#0f3038", stars: 190 },
+  storm: { top: "#1a262e", bottom: "#5f7274", orb: null, tint: ["#c2ced6", 0.62], cloud: "#27343c" },
 };
-// Look of each channel, made for its genre: title font and weight, text colours (fill/accent/cc), text outline, title
-// plate, chapter-dip colour, vignette, contact-shadow strength; then the animation style:
-//   style    class on the stage (CSS above), filter  how the figures are inked (defs in init), grade  blend layers over
-//   the world, letterbox/bars, deco  title decoration, and each style's texture: paper (ink), grain + gouache (cel),
-//   halftone + panel (comic), motes (gospel's dust in the light), film (old-film flicker), handheld (camera drift, px).
+// flat (the lore target): clean saturated gradients
+const FLAT_SKIES = {
+  dawn:  { top: "#7d8fd6", bottom: "#ffc79a", orb: [1660, 600, 78, "#fff1c4"], tint: ["#ffe2cc", 0.5], cloud: "#ffe3d2" },
+  day:   { top: "#4fa9e6", bottom: "#c8ecfb", orb: [1650, 200, 64, "#fff9dc"], tint: ["#ffffff", 0], cloud: "#f4fbff" },
+  dusk:  { top: "#4b3a8c", bottom: "#ff9a55", orb: [480, 640, 92, "#ffdf8c"], tint: ["#ffbf9e", 0.6], cloud: "#d9779a" },
+  night: { top: "#0b1330", bottom: "#2c3d7c", orb: [1660, 180, 54, "#f2f1da"], tint: ["#9aa6e0", 0.65], cloud: "#243262", stars: 110 },  // moonlit, not murky: the reference's nights keep their sets legible
+  storm: { top: "#2e3746", bottom: "#75839a", orb: null, tint: ["#a8b4c8", 0.68], cloud: "#465264" },
+};
+// Look of each channel, taken from its genre's target video (<genre>/reference): title font and weight, text colours
+// (fill/accent/cc), text outline, title plate, chapter-dip colour, vignette, contact-shadow strength; then the drawing:
+//   style   class on the stage (contour colour, CSS above), filter  how figures are lit (defs in init), focus  [colour,
+//   medium, close]: what falls over the set behind a medium or closer shot, so the face is what you see, fg  foreground.
 const THEMES = {
-  // the gospels as a gilded illumination (after late-medieval miniatures): flat pigment inside firm ink lines (the
-  // backgrounds too), a darker rim inside every shape and white-lead light on its lit edge, an ultramarine sky with
-  // gold stars, a sun of laid gold leaf, the picture held in its own gilded border where a band of light travels
-  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#C99A3E", cc: "#FFFDF6", ink: "#2A1A10", plate: "#1B2A6E", dip: "#0F1A4F", vignette: ["#0F1A4F", 0.3], shadow: 0.3,
-            grade: [], deco: "rules", style: "gilt", filter: "gilt", skies: GILT_SKIES, gilt: true, pigment: true },
-  // the legends as a printed motion comic (halftone dossier grammar): cream print stock, heavy key lines with a
-  // misregistered colour plate, two Ben-Day dot screens at different angles, panel borders, boxes, balloons, sound effects
-  lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#000000", 0.28], shadow: 0.4,
-            grade: [], deco: "burst", style: "comic", filter: "inks", halftone: true, panel: true, paper: "print" },
-  // zen parables as Chinese ink wash on rice paper: distance fading into the paper, mountains dissolving into mist
-  // bands, one vermilion sun and seal, figures drawn on twos (12 a second), scenes blooming in from the paper
-  zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 600, fill: "#1E1A17", accent: "#B5352A", cc: "#1E1A17", ink: "#F4EEE2", plate: "#EFE6D3", dip: "#EFE6D3", vignette: ["#5a4630", 0.3], shadow: 0.16,
-            grade: [["#808080", 1, "saturation"]], letterbox: true, bars: "#2e251d", deco: "enso", style: "ink", filter: null, paper: "rice",
-            base: "#EFE6D3", layerAlpha: [0.42, 0.75, 1], skies: INK_SKIES, sun: true, twos: true, bloom: true, mist: true },
+  // the gospels as BibleProject paints them: no outlines, one strong light with a warm rim, deep shade on the far side,
+  // dust in the beam, chiaroscuro close-ups
+  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.4], shadow: 0.42,
+            moods: { joy: "#b07a1f", love: "#a04a3c", calm: "#2f7466", sad: "#2d5278", fear: "#4b3d70", anger: "#8e2f25", will: "#9a5f22" }, card: 0.86,
+            deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, dipLen: 24, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.10, 0.28], fg: "#120c0a" },
+  // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette
+  lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.3], shadow: 0.34,
+            moods: { joy: "#f0a92e", love: "#d4567a", calm: "#2f7fae", sad: "#2f5590", fear: "#57408f", anger: "#c23a2e", will: "#d9702a" }, card: 0.9,
+            deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0.12, 0.3], fg: "#161a2a", depth: 0.5 },
+  // zen as TED-Ed's koans: a loose boiling brush line, two-tone grounds in mint, coral and violet, white squiggles in
+  // the air, close-ups on a flat card of colour; figures drawn on twos
+  zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 700, fill: "#FFF8E6", accent: "#E4502E", cc: "#3A1A14", ink: "#5a1f14", plate: "#1F6F6A", dip: "#F8D63A", vignette: ["#5a1f14", 0.12], shadow: 0.16,
+            deco: "enso", style: "brush", filter: "brush", skies: BRUSH_SKIES, dipLen: 18, twos: true, bloom: true, squiggles: true,
+            moods: { joy: "#f8d977", love: "#f2b7c0", calm: "#8fd8c8", sad: "#9fd3e8", fear: "#a9a4ee", anger: "#f08f70", will: "#f6bf86" }, card: 0.92, focus: ["#ffffff", 0.16, 0.3], fg: "#2f8d84",
+            ramps: { bg_far: ["#4ea79d", "#d3f3e8"], bg_mid: ["#8a4a3c", "#fbe6bd"], bg_near: ["#a8553a", "#fbcf9c"] } },
 };
 let TH = THEMES.gospel;
 const TEXT_STYLES = {  // fill names a theme colour
@@ -94,14 +108,6 @@ const TEXT_STYLES = {  // fill names a theme colour
   ref:      { size: 36,  fill: "accent", spacing: 2, max: 520,  display: true },   // a verse reference under the frame
   quote:    { size: 60,  fill: "fill",   spacing: 1, max: 1150, display: true },
   cc:       { size: 46,  fill: "cc",     spacing: 0, max: 1700, display: false },
-};
-// Sky gradient top/bottom, sun or moon, and the colour wash laid over the whole world for that light.
-const SKIES = {
-  dawn:  { top: "#7fa6d8", bottom: "#f9c49a", orb: [1700, 640, 70, "#fff1c4"], tint: ["#ffb88c", 0.12] },
-  day:   { top: "#6fbbec", bottom: "#cfeefc", orb: [1650, 200, 60, "#fff6cf"], tint: ["#ffffff", 0] },
-  dusk:  { top: "#5b4a8a", bottom: "#f39a5b", orb: [500, 660, 80, "#ffd08a"], tint: ["#ff8a4c", 0.16] },
-  night: { top: "#0f1b3d", bottom: "#2b3f73", orb: [1680, 180, 46, "#f6efd2"], tint: ["#1e2f6b", 0.36], stars: true },
-  storm: { top: "#3c4654", bottom: "#7b8794", orb: null, tint: ["#3c4654", 0.3] },
 };
 const LEGGED = new Set(["walk", "run", "fly"]);
 const EASE = {
@@ -129,6 +135,20 @@ async function getText(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.text();
+}
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const lum = c => { const [r, g, b] = hex(c); return (0.3 * r + 0.59 * g + 0.11 * b) / 255; };
+const mix = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(lerp(v, hex(b)[i], t)).toString(16).padStart(2, "0")).join("");
+function repaint(svg, ramp) {  // a set in this genre's colours: contours take the look's line; a ramp maps tone to a two-colour scale
+  for (const n of svg.querySelectorAll("*")) for (const k of ["fill", "stroke"]) {
+    const c = n.getAttribute(k);
+    if (!/^#[0-9a-f]{6}$/i.test(c || "")) continue;
+    if (k === "stroke" && lum(c) < 0.2) n.setAttribute(k, "var(--line)");
+    else if (ramp) {  // (leaves and grass keep a green of their own)
+      const [R, G, B] = hex(c), [a, b] = G > R + 8 && G > B + 8 ? ["#1f7a70", "#b9e6b4"] : ramp;
+      n.setAttribute(k, mix(mix(a, b, clamp01(1.15 * lum(c) - 0.08)), c, 0.22));
+    }
+  }
 }
 const svgCache = new Map();
 async function loadSvg(path) {
@@ -201,14 +221,24 @@ function blinkAt(f, seed) {  // irregular blinks, every 2-3.5 s, sometimes a dou
 async function buildCharacter(d, parent, scene) {
   const shadow = d.shadow === false ? null : el("ellipse", { rx: 44, ry: 8, fill: "#000" }, parent);
   const g = el("g", {}, parent);
-  const svg = await loadSvg(`characters/${d.asset}.svg`);
+  const svg = await loadSvg(`characters/${M.theme}/${d.asset}.svg`);
   g.append(svg);
   const joints = {};
   for (const j of JOINTS) {
     const n = svg.querySelector(`#${j}`);
     if (n) joints[j] = { n, pivot: n.getAttribute("data-pivot") };
   }
+  // what folds when someone kneels or sits: the clothes' body (not the arms), and whether it is a robe to the ground
+  const body = [...svg.querySelector("#torso").children].filter(n => !/^(arm|forearm|lap)_/.test(n.id)).map(n => ({ n, tf: n.getAttribute("transform") || "" }));
+  const shoes = ["leg_left", "leg_right"].map(j => svg.querySelector(`#${j} > g > path:last-child`)).filter(Boolean);
+  const shins = ["leg_left", "leg_right"].map(j => svg.querySelector(`#${j} > g > path:first-child`)).filter(Boolean);
+  const laps = ["kneel", "sit", "chair"].map(k => svg.querySelector(`#lap_${k}`));
+  const rigBuild = +(svg.querySelector("#char_root > g")?.getAttribute("transform")?.match(/scale\(([\d.]+)/)?.[1] ?? 1);
+  const arms = svg.querySelector("#arms"), headG = svg.querySelector("#head > g") || svg.querySelector("#head");
+  const tears = [-1, 1].flatMap(e => [0, 1].map(k => [el("path", { d: "M0-9Q7 1 0 6Q-7 1 0-9Z", fill: "#9fdcf2", stroke: "#4f9fc4", "stroke-width": 1.6, display: "none" }, headG), e, k]));
+  let hem = null;
   const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
+  const hands = ["left", "right"].map(s => [...svg.querySelectorAll(`[id^="hand_${s}_"]`)]);
   const pupils = [...svg.querySelectorAll(".pupil")];
   // who to look at: the nearest other figure in the shot (screen direction), else straight ahead
   const myX = d.mark?.[0] ?? d.rig.transform?.x ?? 0;  // marks: where each stands once on stage
@@ -249,17 +279,53 @@ async function buildCharacter(d, parent, scene) {
         shadow.setAttribute("opacity", (TH.shadow * an.o * life.pOut * k).toFixed(3));
       }
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
-      const torso = track(d.beats, b => b.pose?.torso, 0, fp) + 0.6 * Math.sin((fp / 90) * 2 * Math.PI + phase);
+      const torso = track(d.beats, b => b.pose?.torso, 0, fp) + 1.0 * Math.sin((fp / 90) * 2 * Math.PI + phase);
       const cycle = { leg_left: swing, leg_right: -swing, arm_left: -0.6 * swing, arm_right: -0.6 * swing, head: -0.12 * swing };
+      // Front-view kneeling: the thighs foreshorten to the knees and the feet go out of sight; a robe folds wide onto
+      // the floor (sitting too). adapt.SINK lowers the hips by the same amounts.
+      const fold = (lo, hi) => track(d.beats, b => b.pose?.leg_left == null ? null : +(Math.abs(b.pose.leg_left) >= lo && Math.abs(b.pose.leg_left) < hi), 0, fp);
+      const folds = [fold(30, 60), fold(70, 85), fold(85, 999)], [knees, cross, chair] = folds, down = Math.max(knees, cross);
+      hem ??= Math.max(...body.map(({ n }) => { const b = n.getBBox(); return b.height ? b.y + b.height : -99; }));
+      // on a seat the feet still reach the floor: the shins and a robe grow by the gap under the soles
+      const gap = chair ? Math.min(40, Math.max(0, ((base.y ?? 0) - tr.y) / tr.scale / rigBuild)) * chair : 0;
+      const robe = hem > -16, floor = down ? (34 * knees + 28 * cross) / down / rigBuild : 0;  // how far up the figure the floor now is (adapt.SINK)
+      const sy = lerp(1, Math.min(1, (96 - floor) / (98 + hem)), down) * (robe ? 1 + gap / 98 : 1), sx = robe ? 1 + 0.12 * down : 1;
+      for (const { n, tf } of body) n.setAttribute("transform", `translate(0 -98) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 98) ${tf}`);
+      laps.forEach((n, i) => {
+        if (!n) return;
+        n.setAttribute("display", folds[i] > 0.5 ? "inline" : "none");
+        n.setAttribute("transform", `rotate(${(-torso).toFixed(3)} 0 -30) translate(0 -34) scale(${lerp(0.8, 1, folds[i]).toFixed(3)} 1) translate(0 34)`);  // the legs stay on the floor while the body leans
+      });
+      const bent = down > 0.5 && laps[0];
+      for (const n of shoes) n.setAttribute("transform", gap ? `translate(0 ${gap.toFixed(2)})` : "");
+      for (const n of shins) n.setAttribute("transform", gap ? `translate(0 -34) scale(1 ${(1 + gap / 34).toFixed(3)}) translate(0 34)` : "");
+      const turn = {}, bow = track(d.beats, b => b.pose?.bow, 0, fp);  // bent forward, seen from the front: the body shortens toward us, the head comes down
+      const trunk = `rotate(${torso.toFixed(3)} 0 -30) translate(0 -30) scale(1 ${(1 - 0.2 * bow).toFixed(3)}) translate(0 30)`;
+      arms?.setAttribute("transform", trunk);
       for (const [j, { n, pivot }] of Object.entries(joints)) {
-        if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
+        if (j === "torso") { n.setAttribute("transform", trunk); continue; }
         const legs = j.startsWith("leg");
-        let deg = track(d.beats, b => b.pose?.[j], 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
+        const at = b => legs && Math.abs(b.pose?.[j]) >= 30 ? 0 : b.pose?.[j];  // (a folded leg is not swung)
+        let deg = track(d.beats, at, 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
+        turn[j] = deg;
         if (j === "head") {
-          deg += 1.2 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
-          n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
-        } else n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
+          deg += 2.0 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
+          n.setAttribute("transform", `translate(0 ${((rigBuild > 1.2 ? 22 : 34) * bow).toFixed(2)}) rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
+        } else if (legs && down > 0) {  // going down: the legs shorten toward us until the lap takes over
+          const [px, py] = pivot.split(" ").map(Number);
+          n.setAttribute("display", bent ? "none" : "inline");
+          n.setAttribute("transform", `translate(${px} ${py}) rotate(${deg.toFixed(3)}) scale(1 ${(1 - 0.7 * down).toFixed(3)}) translate(${-px} ${-py})`);
+        } else {
+          if (legs) n.setAttribute("display", "inline");
+          n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
+        }
       }
+      const crying = d.beats.reduce((on, b) => (b.frame <= f && b.tears != null ? b.tears : on), false);
+      tears.forEach(([n, e, k], i) => {
+        const q = ((f + i * 11) % 34) / 34;
+        n.setAttribute("display", crying ? "inline" : "none");
+        if (crying) { n.setAttribute("transform", `translate(${(e * (19 + 8 * q + 5 * k)).toFixed(1)} ${(-124 + 44 * q * q + 5 * k).toFixed(1)}) rotate(${e * -14})`); n.setAttribute("opacity", (q < 0.12 ? q / 0.12 : clamp01((1 - q) / 0.25)).toFixed(2)); }
+      });
       let expr = d.rig.expression || "neutral", mouth = "X", aim = lookDir;
       for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; if (b.look != null) aim = b.look; }
       // Eyes: look where they walk, else mostly at whom they attend to (the speaker, the one spoken to; at first the
@@ -268,7 +334,13 @@ async function buildCharacter(d, parent, scene) {
       const look = moveDir || (glance < 0.3 ? 0 : glance > 0.9 ? -aim : aim);
       for (const pp of pupils) pp.setAttribute("transform", `translate(${(3.5 * look * flip).toFixed(2)} ${glance > 0.95 ? -2 : 0})`);
       const [eyes, brows, rest] = FACE[expr] || FACE.neutral;
-      const blinking = blinkAt(f, phase);
+      // hands: spread when the arm is flung out or up, closed in anger or at a run, else hanging
+      ["left", "right"].forEach((s, i) => {
+        const lift = Math.abs(turn[`arm_${s}`]) + 0.5 * Math.abs(turn[`forearm_${s}`]);
+        const want = CLENCH.has(expr) || gait?.gait === "run" ? "fist" : lift > 62 ? "open" : "rest";
+        show(hands[i], `hand_${s}_${want}`, `hand_${s}_rest`);
+      });
+      const blinking = blinkAt(f, phase) || (self.at.lying && mouth === "X" && RESTING.has(expr));  // laid down and still: asleep or worse
       show(groups.eyes, `eyes_${blinking ? "closed" : eyes}`, "eyes_neutral");
       show(groups.eyebrows, `eyebrows_${brows}`, "eyebrows_neutral");
       show(groups.mouth, `mouth_${mouth === "X" ? rest : mouth}`, "mouth_X");
@@ -277,6 +349,7 @@ async function buildCharacter(d, parent, scene) {
   return self;
 }
 async function buildProp(d, parent) {
+  const ropes = d.ropes ? [0, 1].map(() => el("line", { stroke: "#5b3f26", "stroke-width": 3.5, "stroke-linecap": "round" }, parent)) : [];  // behind it
   const g = el("g", {}, parent);
   const svg = await loadSvg(`props/${d.asset}.svg`);
   for (const [id, value] of Object.entries(d.text || {})) {
@@ -289,23 +362,41 @@ async function buildProp(d, parent) {
   const anchor = svg.getAttribute("data-anchor");  // base point in content coords; default = centre of the art
   const [ax, ay] = anchor ? anchor.split(" ").map(Number).map((v, i) => v - (i ? svg.vb.y : svg.vb.x)) : [w / 2, h / 2];
   const flame = svg.querySelector("#flame");
+  const wheels = [...svg.querySelectorAll(".wheel")], rotors = [...svg.querySelectorAll(".rotor")];  // a vehicle: they turn, it does not trot
+  const ripples = [...svg.querySelectorAll(".ripple")];  // water runs, each band on its own
   const grazers = [...svg.querySelectorAll(".graze")];  // a flock: every animal grazes on its own rhythm
   (d.beats ||= []).sort((a, b) => a.frame - b.frame);
   const phase = hash(d.id);
   return {
     g, render(s, f) {
       const life = lifetime(d, s, f);
+      ropes.forEach(n => n.setAttribute("display", "none"));
       if (!life || d.visible === false) return hide(g);
       g.setAttribute("display", "inline");
       const an = animate(d.animation, life.pIn), tr = transformAt(d, d.transform || {}, f), flip = facing(d, f) ? -1 : 1;
+      if (ropes.length && f >= d.ropes[0] && f <= d.ropes[1] + 18) {  // the cords it hangs from, up out of the picture (drawn up just after it lands)
+        const top = tr.y - 0.8 * ay * tr.scale;
+        ropes.forEach((n, i) => {
+          const x = tr.x + (i ? 0.4 : -0.4) * w * tr.scale;
+          n.setAttribute("x1", x); n.setAttribute("x2", x); n.setAttribute("y1", top); n.setAttribute("y2", top - 1800);
+          n.setAttribute("display", "inline");
+        });
+      }
       let rot = tr.rotation, dy = an.dy, idleS = 1;
       let moving = null;
       for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) moving = b.gait ? b : null; }
-      if (moving) {  // an animal trots: a quick hop and rock while it is actually moving
+      if (wheels.length || rotors.length) {
+        for (const n of wheels) { const [x, y, r] = n.dataset.c.split(" "); n.setAttribute("transform", `rotate(${(flip * tr.x / tr.scale / r * 180 / Math.PI).toFixed(2)} ${x} ${y})`); }
+        for (const n of rotors) { const [x, y] = n.dataset.c.split(" "), long = n.getBBox().width > n.getBBox().height, k = (0.25 + 0.75 * Math.abs(Math.cos(f * 1.9))).toFixed(3);
+          n.setAttribute("transform", `translate(${x} ${y}) scale(${long ? k : 1} ${long ? 1 : k}) translate(${-x} ${-y})`); }
+        if (moving) dy += 1.4 * Math.sin(f * 1.1 + phase);  // the road under it
+      } else if (moving && moving.gait === "fly") { dy += 5 * Math.sin(f / 14 + phase); rot += 1.5 * Math.sin(f / 19 + phase);
+      } else if (moving) {  // an animal trots: a quick hop and rock while it is actually moving
         const dx = Math.abs(tr.x - transformAt(d, d.transform || {}, f - 1).x), k = clamp01(dx / 2);
         dy -= 7 * tr.scale * k * Math.abs(Math.sin(f * 0.55 + phase));
         rot += 4 * k * Math.sin(f * 0.55 + phase);
       }
+      ripples.forEach((n, i) => n.setAttribute("transform", `translate(${(34 * Math.sin(f / (34 + 7 * i) + i * 2)).toFixed(1)} ${(7 * Math.sin(f / (15 + 3 * i) + i)).toFixed(1)})`));
       if (d.idle === "graze") { dy += 1.5 * Math.sin(f / 23 + phase); rot += 1.5 * Math.sin(f / 37 + phase); }
       grazers.forEach((n, i) => n.setAttribute("transform", `translate(0 ${(1.8 * Math.sin(f / (18 + i % 7) + i * 1.7)).toFixed(2)}) rotate(${(2 * Math.sin(f / (29 + i % 5) + i)).toFixed(2)} ${n.dataset.c || "0 0"})`));
       if (d.idle === "sway") rot += 3 * Math.sin(f / 45 + phase);
@@ -326,11 +417,17 @@ function buildText(d, parent, sc) {
   if (d.style === "sfx") return buildSfx(d, parent, sc);
   if (d.style === "focus") return buildFocus(d, parent);
   if (d.style === "label") return buildLabel(d, parent, sc);
-  if (d.style === "graphic") return buildGraphic(d, parent);
-  if (d.style === "cc" && TH.style === "comic") return buildBox({ ...d, style: "box" }, parent);  // comics letter narration in boxes
+  if (d.style === "graphic") return DEVICES.has(d.graphic) ? buildDevice(d, parent, sc) : buildGraphic(d, parent);
+  if (d.style === "cc" && TH.style === "flat") return buildBox({ ...d, style: "box" }, parent);  // comics letter narration in boxes
   const st = TEXT_STYLES[d.style], fill = TH[st.fill];
   // chapter card: the title on a full frame of the theme's ink with a soft vignette, not over the action
   const card = d.card ? el("rect", { width: W, height: H, fill: TH.plate, display: "none" }, parent) : null;
+  let sweep = null;  // a soft band of light travels across the card, so its frame is never still
+  if (card) {
+    const gid = `sweep${++SWEEPS}`, lg = el("linearGradient", { id: gid, gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 700, y2: 260 }, parent);
+    for (const [o, a] of [[0, 0], [0.5, 0.16], [1, 0]]) el("stop", { offset: o, "stop-color": TH.accent, "stop-opacity": a }, lg);
+    sweep = [el("rect", { width: W, height: H, fill: `url(#${gid})`, display: "none" }, parent), lg];
+  }
   const g = el("g", {}, parent);
   const n = el("text", {
     "text-anchor": "middle", "dominant-baseline": "central", "font-family": st.display ? TH.display : BODY, "font-weight": st.display ? TH.weight : 700,
@@ -346,15 +443,22 @@ function buildText(d, parent, sc) {
     g, fit() {  // shrink long lines to the style's max width (needs layout, so runs while visible)
       const len = n.getComputedTextLength();
       const max = Math.min(st.max, W * 0.9);
-      if (len > max) n.setAttribute("font-size", (st.size * max / len).toFixed(1));
+      if (len > max) {  // shrink the outline with the letters, or it eats them
+        n.setAttribute("font-size", (st.size * max / len).toFixed(1));
+        n.setAttribute("stroke-width", Math.max(2, Math.round(st.size * max / len / 8)));
+      }
+      if (d.style === "quote") {
+        const q = n.getBBox();
+        g.insertBefore(el("rect", { x: q.x - 46, y: q.y - 18, width: q.width + 92, height: q.height + 36, rx: 18, fill: TH.plate, opacity: 0.88, stroke: TH.accent, "stroke-width": 4 }), n);
+      }
       const bb = (d.style === "title" || d.style === "subtitle") ? n.getBBox() : null;
       if (bb && d.style === "title" && TH.deco === "rules") {  // thin accent rules above and below, like an engraved card
         for (const y of [bb.y - 14, bb.y + bb.height + 10]) g.insertBefore(el("rect", { x: bb.x + bb.width * 0.15, y, width: bb.width * 0.7, height: 3, fill: TH.accent, stroke: TH.ink, "stroke-width": 1 }), n);
       }
       if (bb && d.style === "title" && TH.deco === "enso") {  // an open ink circle behind the title, a vermilion seal beside it
         const r = bb.height * 1.25, a0 = -1.2, a1 = a0 + 2 * Math.PI * 0.92;
-        g.insertBefore(el("path", { d: `M${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 1 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)}`, fill: "none", stroke: TH.style === "ink" ? "#2a241e" : TH.accent, "stroke-width": 14, "stroke-linecap": "round", opacity: 0.35 }), n);
-        if (TH.style === "ink") {
+        g.insertBefore(el("path", { d: `M${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 1 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)}`, fill: "none", stroke: TH.style === "brush" ? "#2a241e" : TH.accent, "stroke-width": 14, "stroke-linecap": "round", opacity: 0.35 }), n);
+        if (TH.style === "brush") {
           const sx = bb.x + bb.width + 34, sy = bb.y + bb.height * 0.15, k = 46;
           const seal = el("g", { transform: `translate(${sx} ${sy}) rotate(3)` }, g);
           el("rect", { width: k, height: k * 1.25, rx: 4, fill: TH.accent, opacity: 0.9 }, seal);
@@ -371,11 +475,16 @@ function buildText(d, parent, sc) {
     },
     render(s, f) {
       const life = lifetime(d, s, f);
-      if (card) { card.setAttribute("display", life ? "inline" : "none"); if (life) card.setAttribute("opacity", (0.96 * life.pOut).toFixed(3)); }
+      if (card) {  // the opening reveal reads faintly through the plate
+        card.setAttribute("display", life ? "inline" : "none"); if (life) card.setAttribute("opacity", (0.84 * life.pOut).toFixed(3));
+        sweep[0].setAttribute("display", life ? "inline" : "none");
+        const x = -900 + 22 * (f - d.enter_frame);
+        sweep[1].setAttribute("gradientTransform", `translate(${x} 0)`);
+      }
       if (!life) return hide(g);
       g.setAttribute("display", "inline");
-      const an = animate(d.animation, life.pIn);
-      g.setAttribute("transform", `translate(${d.x} ${d.y + an.dy}) rotate(${g.getAttribute("data-tilt") || 0}) scale(${an.s * an.sx} ${an.s})`);
+      const an = animate(d.animation, life.pIn), push = card ? 1 + 0.025 * Math.max(0, f - d.enter_frame) / 30 : 1;  // a chapter card pushes in (2.5 %/s): never a still frame
+      g.setAttribute("transform", `translate(${d.x} ${d.y + an.dy}) rotate(${g.getAttribute("data-tilt") || 0}) scale(${an.s * an.sx * push} ${an.s * push})`);
       g.setAttribute("opacity", an.o * life.pOut);
       if (words) {
         let k = -1;
@@ -387,7 +496,7 @@ function buildText(d, parent, sc) {
 }
 
 // ---------- comic lettering: caption boxes, speech balloons, sound effects, focus lines ----------
-let BOXBOTTOM = 0, PANEL_G = 0;  // per frame: lowest edge of the caption box on screen, panel gutter width
+let BOXBOTTOM = 0;  // per frame: lowest edge of the caption box on screen
 function wrapText(n, text, maxW) {  // greedy line breaks by measured width (needs the text laid out: runs in fit())
   const lines = [];
   let cur = "";
@@ -421,7 +530,7 @@ function buildBox(d, parent) {  // narration: a yellow caption box in the panel'
       const life = lifetime(d, s, f);
       if (!life) return hide(g);
       g.setAttribute("display", "inline");
-      const x = PANEL_G + 30, y = PANEL_G + 28 + bh / 2;
+      const x = 30, y = 28 + bh / 2;
       g.setAttribute("transform", `translate(${x} ${y})`);
       g.setAttribute("opacity", (clamp01((f - d.enter_frame + 1) / 5) * life.pOut).toFixed(3));
       BOXBOTTOM = Math.max(BOXBOTTOM, y + bh / 2);
@@ -464,7 +573,7 @@ function buildBalloon(d, parent, sc) {  // a character's line: balloon over (or 
       const life = lifetime(d, s, f);
       if (!life) return hide(g);
       g.setAttribute("display", "inline");
-      const a = sc.byId[d.speaker]?.at, G = PANEL_G + 24, top = Math.max(G, BOXBOTTOM + 16);
+      const a = sc.byId[d.speaker]?.at, G = 24, top = Math.max(G, BOXBOTTOM + 16);
       let hx = W / 2, hy = -H, hr = 0;  // the speaker's head on screen (unknown: above the frame)
       if (a) { [hx, hy] = toScreen(a.x, a.y - (a.lying ? 30 : 138) * a.s); hr = 46 * a.s * CAM.zoom; }
       const clampX = x => Math.min(W - G - ex, Math.max(G + ex, x));
@@ -523,36 +632,242 @@ function buildLabel(d, parent, sc) {  // explainer name tag: a lowercase name be
     },
   };
 }
+// ---------- explainer devices: what a line says when nobody on stage can act it out ----------
+// A full card (headline, carve, many, list, route) takes the whole frame for its moment; a stamp lands on the shot; a thought
+// hangs by a head. d.text is the script's payload after "kind:"; d.marks the frame each part is spoken on.
+async function artOf(name) {  // a prop, or "@character": head and chest only
+  const who = name.startsWith("@"), svg = await loadSvg(who ? `characters/${M.theme}/${name.slice(1)}.svg` : `props/${name}.svg`);
+  if (who) for (const part of ["eyes", "eyebrows", "mouth"]) svg.querySelectorAll(`[id^="${part}_"]`).forEach(n => n.setAttribute("display", ["eyes_neutral", "eyebrows_neutral", "mouth_X"].includes(n.id) ? "inline" : "none"));
+  const [vx, vy, vw, vh] = who ? [-72, -222, 144, 150] : (svg.getAttribute("viewBox") || "0 0 100 100").split(/[\s,]+/).map(Number);
+  return { svg, vx, vy, vw, vh, who };
+}
+function placeArt(a, parent, cx, cy, w, h, clip) {  // centred in a w x h box
+  const k = Math.min(w / a.vw, h / a.vh), g = el("g", { transform: `translate(${cx - (k * a.vw) / 2} ${cy - (k * a.vh) / 2}) scale(${k})` }, parent);
+  const n = a.svg.cloneNode(true);
+  n.vb = a.svg.vb;
+  if (a.who) {  // the rig's own viewBox is taller: show only the bust
+    n.setAttribute("viewBox", `${a.vx} ${a.vy} ${a.vw} ${a.vh}`); n.setAttribute("overflow", "hidden");
+  }
+  n.setAttribute("width", a.vw); n.setAttribute("height", a.vh);
+  g.append(n);
+  return g;
+}
+async function buildDevice(d, parent, sc) {
+  const g = el("g", {}, parent), r = rng(hash(d.text) + 11), dark = TH.style !== "brush", ink = TH.style === "brush" ? TH.ink : "#17141a";
+  const T = (x, y, size, fill, attrs, to) => el("text", { x, y, "font-family": TH.display, "font-weight": TH.weight, "font-size": size, fill, "text-anchor": "middle", "dominant-baseline": "central", ...attrs }, to || g);
+  const parts = d.text.split("/"), span = d.exit_frame - d.enter_frame, marks = d.marks || [];
+  const fits = [];  // shrink a line of type to a width once it is laid out
+  const shrink = (n, max) => fits.push(() => { const w = n.getComputedTextLength(), z = +n.getAttribute("font-size"); if (w > max) n.setAttribute("font-size", (z * max / w).toFixed(1)); });
+  let draw;
+  // the card behind: the theme's plate, a soft light, slow rays, so it is never a still frame
+  const ground = (tone) => {
+    const c = el("g", {}, g), id = `dev${++SWEEPS}`, rg = el("radialGradient", { id, cx: 0.5, cy: 0.45, r: 0.8 }, g);
+    el("stop", { offset: 0, "stop-color": mix(tone, "#ffffff", 0.22) }, rg); el("stop", { offset: 0.6, "stop-color": tone }, rg); el("stop", { offset: 1, "stop-color": mix(tone, ink, 0.45) }, rg);
+    el("rect", { width: W, height: H, fill: `url(#${id})` }, c);
+    const spin = el("g", { opacity: 0.1 }, c);
+    for (let i = 0; i < 12; i++) el("path", { d: `M0 0 L${1400 * Math.cos(i * Math.PI / 6 - 0.11)} ${1400 * Math.sin(i * Math.PI / 6 - 0.11)} L${1400 * Math.cos(i * Math.PI / 6 + 0.11)} ${1400 * Math.sin(i * Math.PI / 6 + 0.11)} Z`, fill: "#fff" }, spin);
+    return p => spin.setAttribute("transform", `translate(${W / 2} ${H * 0.45}) rotate(${(p * 0.2).toFixed(2)})`);
+  };
+  const tone = { headline: TH.moods.will, carve: TH.moods.calm, many: TH.moods.joy, list: TH.plate, route: TH.moods.sad }[d.graphic];
+  if (d.graphic === "headline") {  // a front page spins in: the headline, a deck, a photograph of who it is about
+    const turn = ground(tone), page = el("g", {}, g), PW = 1120, PH = 800, x0 = -PW / 2, y0 = -PH / 2;
+    const [head, deck = "", who = ""] = parts;
+    el("rect", { x: x0 + 14, y: y0 + 16, width: PW, height: PH, fill: "#000", opacity: 0.28 }, page);
+    el("rect", { x: x0, y: y0, width: PW, height: PH, fill: "#f4ecd8", stroke: ink, "stroke-width": 5 }, page);
+    T(0, y0 + 62, 62, "#2a2522", { "font-family": "'Cinzel', serif", "font-weight": 700, "letter-spacing": 6 }, page).textContent = "THE MORNING NEWS";
+    el("path", { d: `M${x0 + 40} ${y0 + 106} H${-x0 - 40} M${x0 + 40} ${y0 + 114} H${-x0 - 40}`, stroke: "#2a2522", "stroke-width": 3 }, page);
+    const photo = who ? await artOf(who) : null, mid = photo ? (x0 + 460 - x0 - 50) / 2 : 0;
+    const ls = head.split(" "), half = ls.length > 2 ? Math.ceil(ls.length / 2) : ls.length, rows = [ls.slice(0, half).join(" "), ls.slice(half).join(" ")].filter(Boolean);
+    rows.forEach((row, i) => { const t = T(mid, y0 + 206 + i * 122 + (rows.length < 2 ? 50 : 0), 138, "#16120f", { "font-family": BODY, "font-weight": 800, "letter-spacing": 1 }, page); t.textContent = row.toUpperCase(); shrink(t, photo ? 590 : PW - 120); });
+    if (deck) { const t = T(mid, y0 + 420, 44, "#4a423a", { "font-family": "'Cormorant Garamond', serif", "font-weight": 700, "font-style": "italic" }, page); t.textContent = deck; shrink(t, photo ? 600 : PW - 160); }
+    if (photo) {
+      el("rect", { x: x0 + 50, y: y0 + 140, width: 380, height: 430, fill: "#b9b2a2", stroke: "#2a2522", "stroke-width": 4 }, page);
+      const pic = placeArt(photo, page, x0 + 240, y0 + 372, 360, 392); pic.setAttribute("filter", "url(#newsprint)");
+    }
+    for (let c = 0; c < 4; c++) for (let i = 0; i < 9; i++) {  // the columns
+      const x = x0 + 50 + c * 258, y = y0 + (c < 2 && photo ? 600 : 480) + i * 22;
+      if (y < y0 + PH - 30) el("rect", { x, y, width: i === 8 ? 150 : 236 - 26 * r(), height: 8, fill: "#8d8473", opacity: 0.8 }, page);
+    }
+    draw = p => {
+      const k = EASE.easeOutCubic(clamp01(p / 15)), hold = Math.max(0, p - 15);
+      turn(p);
+      page.setAttribute("transform", `translate(${W / 2} ${H / 2}) rotate(${(lerp(-400, -4, k) + 0.012 * hold).toFixed(2)}) scale(${(lerp(0.08, 1, k) * (1 + 0.0007 * hold)).toFixed(4)})`);
+    };
+  } else if (d.graphic === "carve") {  // words cut into stone, letter by letter, dust falling from the newest
+    const turn = ground(tone), slab = el("g", {}, g), stone = { gospel: "#cdbb96", zen: "#f1ead9", lore: "#9aa0ab" }[M.theme], SW_ = 1400, SH_ = 240 + 170 * parts.length;
+    el("rect", { x: -SW_ / 2 + 16, y: -SH_ / 2 + 20, width: SW_, height: SH_, rx: 18, fill: "#000", opacity: 0.25 }, slab);
+    el("rect", { x: -SW_ / 2, y: -SH_ / 2, width: SW_, height: SH_, rx: 18, fill: stone, stroke: ink, "stroke-width": 6 }, slab);
+    el("rect", { x: -SW_ / 2 + 34, y: -SH_ / 2 + 34, width: SW_ - 68, height: SH_ - 68, rx: 8, fill: "none", stroke: mix(stone, ink, 0.25), "stroke-width": 5 }, slab);
+    for (let i = 0; i < 60; i++) el("circle", { cx: (r() - 0.5) * (SW_ - 40), cy: (r() - 0.5) * (SH_ - 40), r: 1.5 + 2.5 * r(), fill: mix(stone, r() > 0.5 ? "#ffffff" : ink, 0.3), opacity: 0.6 }, slab);
+    el("path", { d: `M${-SW_ / 2} ${-SH_ * 0.2} l60 24 l34 -14 l70 40 M${SW_ / 2} ${SH_ * 0.24} l-80 -20 l-30 18 l-64 -30`, fill: "none", stroke: mix(stone, ink, 0.35), "stroke-width": 3 }, slab);
+    const cuts = [], marksX = [];
+    parts.forEach((row, i) => {
+      const y = (i - (parts.length - 1) / 2) * 170, size = 150, words = row.toUpperCase();
+      const lit = T(0, y + 4, size, mix(stone, "#ffffff", 0.7), { "letter-spacing": 10 }, slab), cut = T(0, y, size, mix(stone, ink, 0.78), { "letter-spacing": 10 }, slab);
+      for (const n of [lit, cut]) [...words].forEach(ch => { const t = el("tspan", {}, n); t.textContent = ch === " " ? "\u00a0" : ch; });
+      shrink(lit, SW_ - 270); shrink(cut, SW_ - 270);
+      [...words].forEach((_, j) => cuts.push([lit.children[j], cut.children[j], cut, j, y]));
+    });
+    const dust = [...Array(16)].map(() => [el("circle", { r: 3 + 5 * r(), fill: mix(stone, "#ffffff", 0.3) }, slab), r(), r()]);
+    const t0 = 4, t1 = t0 + Math.max(12, Math.min(span * 0.4, 2.2 * cuts.length));
+    draw = p => {
+      const k = EASE.easeOutCubic(clamp01(p / 10)), n = cuts.length * clamp01((p - t0) / (t1 - t0));
+      turn(p);
+      slab.setAttribute("transform", `translate(${W / 2} ${H / 2 + 40 * (1 - k)}) scale(${(0.94 + 0.06 * k + 0.0009 * p).toFixed(4)})`);
+      cuts.forEach(([a, b], i) => { const o = clamp01(n - i).toFixed(2); a.setAttribute("opacity", o); b.setAttribute("opacity", o); });
+      const at = cuts[Math.min(cuts.length - 1, Math.floor(n))], live = n > 0 && n < cuts.length;
+      const box = live ? at[2].getExtentOfChar(Math.min(at[3], at[2].getNumberOfChars() - 1)) : null;
+      dust.forEach(([c, a, b]) => { const q = (p * 0.06 + a) % 1; c.setAttribute("opacity", live ? (0.9 * (1 - q)).toFixed(2) : 0); if (box) { c.setAttribute("cx", (box.x + box.width * (0.5 + (b - 0.5) * (1 + 2 * q))).toFixed(1)); c.setAttribute("cy", (box.y + box.height * (0.7 + 0.9 * q * q)).toFixed(1)); } });
+    };
+  } else if (d.graphic === "many") {  // one becomes a crowd: copies pop in across the frame while the number runs up
+    const [art, count, label = ""] = parts, N = parseInt(count, 10) || 10, turn = ground(tone), a = await artOf(art);
+    const shown = Math.min(N, a.vw > 1.6 * a.vh ? 28 : 40), cols = Math.ceil(Math.sqrt(shown * 1.9 * a.vh / a.vw * 1.4)) || 1, rows = Math.ceil(shown / cols), cw = 1720 / cols, ch = 690 / rows;
+    const items = [];
+    for (let i = 0; i < shown; i++) {
+      const c = i % cols, q = Math.floor(i / cols), n = el("g", {}, g), last = q === rows - 1 ? (shown - cols * q) : cols;
+      placeArt(a, n, 0, 0, cw * 0.86, ch * 0.86);
+      items.push([n, W / 2 + (c - (last - 1) / 2) * cw, 70 + ch * (q + 0.5)]);
+    }
+    const num = T(W / 2, 838, 170, TH.fill, { stroke: ink, "stroke-width": 18, "paint-order": "stroke", "stroke-linejoin": "round" }), lab = T(W / 2, 990, 62, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: ink, "stroke-width": 12, "paint-order": "stroke", "stroke-linejoin": "round" });
+    lab.textContent = label;
+    draw = p => {
+      turn(p);
+      items.forEach(([n, x, y], i) => { const k = EASE.easeOutBack(clamp01((p + 5 - (i * 34) / shown) / 9)); n.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.12 + i * 0.7)).toFixed(1)}) scale(${Math.max(0, k).toFixed(3)})`); });
+      num.textContent = (p < 10 ? Math.round(N * EASE.easeOutCubic(clamp01((p + 2) / 12))) : N).toLocaleString("en-US");
+      num.setAttribute("transform", `translate(${W / 2} 838) scale(${(0.7 + 0.3 * EASE.easeOutBack(clamp01(p / 12))).toFixed(3)}) translate(${-W / 2} -838)`);
+      lab.setAttribute("opacity", clamp01((p - 14) / 10).toFixed(2));
+    };
+  } else if (d.graphic === "list") {  // two to five things, each slapped down on the word that names it
+    const turn = ground(tone), items = parts.map(q => q.split("=")), n = items.length, cw = Math.min(520, 1760 / n), cards = [];
+    for (let i = 0; i < n; i++) {
+      const [art, label = ""] = items[i], c = el("g", {}, g), w = cw - 40, x = W / 2 + (i - (n - 1) / 2) * cw;
+      el("rect", { x: -w / 2 + 10, y: -290 + 14, width: w, height: 580, rx: 26, fill: "#000", opacity: 0.3 }, c);
+      el("rect", { x: -w / 2, y: -290, width: w, height: 580, rx: 26, fill: TH.style === "brush" ? "#fff6e4" : "#f6efdc", stroke: ink, "stroke-width": 7 }, c);
+      el("rect", { x: -w / 2 + 22, y: -268, width: w - 44, height: 400, rx: 16, fill: Object.values(TH.moods)[(i * 2 + 1) % 7] }, c);
+      const pic = el("g", {}, c); placeArt(await artOf(art), pic, 0, -68, w - 110, 330);
+      const t = T(0, 210, 62, ink, { "font-family": BODY, "font-weight": 800 }, c); t.textContent = label; shrink(t, w - 50);
+      cards.push([c, pic, x, marks[i] != null ? marks[i] - d.enter_frame : Math.round((i * Math.max(0, span - 40)) / n)]);
+    }
+    draw = p => {
+      turn(p);
+      cards.forEach(([c, pic, x, at], i) => {
+        const q = clamp01((p - at + 3) / 9), k = EASE.easeOutBack(q), tilt = (i % 2 ? 1 : -1) * 2.2;
+        c.setAttribute("display", q > 0 ? "inline" : "none");
+        c.setAttribute("transform", `translate(${x} ${(H / 2 + 260 * (1 - k)).toFixed(1)}) rotate(${(tilt + 8 * (1 - k) + 0.5 * Math.sin(p * 0.06 + i)).toFixed(2)}) scale(${(0.6 + 0.4 * k).toFixed(3)})`);
+        pic.setAttribute("transform", `translate(0 ${(6 * Math.sin(p * 0.11 + i * 1.3)).toFixed(1)}) rotate(${(2 * Math.sin(p * 0.07 + i)).toFixed(2)})`);
+      });
+    };
+  } else if (d.graphic === "route") {  // a journey: a dotted line runs from stop to stop over a drawn map, the vehicle on it
+    const [way, art = "jetliner"] = parts, stops = way.split(">"), n = stops.length;
+    const sea = { gospel: "#5f93a3", zen: "#9fd3d0", lore: "#2f6f9f" }[M.theme], land = { gospel: "#e2cb95", zen: "#fbe3b8", lore: "#8fbf72" }[M.theme];
+    el("rect", { width: W, height: H, fill: sea }, g);
+    const waves = [...Array(26)].map(() => { const x = r() * W, y = r() * H; return [el("path", { d: "M-34 0 q17 -14 34 0 t34 0", fill: "none", stroke: mix(sea, "#ffffff", 0.35), "stroke-width": 5, "stroke-linecap": "round" }, g), x, y, r() * 6]; });
+    const pts = stops.map((_, i) => [190 + (i * 1540) / Math.max(1, n - 1), H * (0.56 + 0.15 * Math.sin(i * 2.1 + 0.6))]);
+    pts.forEach(([x, y], i) => { const blob = []; for (let k = 0; k < 14; k++) { const a = k / 14 * 2 * Math.PI, q = (n > 3 ? 120 : 190) * (0.8 + 0.4 * r()); blob.push([x + q * 1.25 * Math.cos(a), y + 30 + q * 0.75 * Math.sin(a)]); }
+      const mid = blob.map((b, k) => { const c = blob[(k + 1) % blob.length]; return `${b[0].toFixed(0)} ${b[1].toFixed(0)} ${((b[0] + c[0]) / 2).toFixed(0)} ${((b[1] + c[1]) / 2).toFixed(0)}`; });
+      const s0 = blob[blob.length - 1], c0 = blob[0]; el("path", { d: `M${((s0[0] + c0[0]) / 2).toFixed(0)} ${((s0[1] + c0[1]) / 2).toFixed(0)} Q${mid.join(" Q")} Z`, fill: land, stroke: mix(land, ink, 0.5), "stroke-width": 6, "stroke-linejoin": "round" }, g); });
+    const seg = pts.slice(1).map(([x, y], i) => { const [a, b] = pts[i]; return `${i ? "" : `M${a} ${b - 20}`} Q${(a + x) / 2} ${Math.min(b, y) - 250} ${x} ${y - 20}`; }).join("");
+    const full = el("path", { d: seg, fill: "none", stroke: "none" }, g), trail = el("path", { fill: "none", stroke: "#ffffff", "stroke-width": 12, "stroke-dasharray": "4 26", "stroke-linecap": "round" }, g);
+    const tags = stops.map((name, i) => { const c = el("g", {}, g), [x, y] = pts[i]; el("circle", { cx: x, cy: y - 20, r: 17, fill: TH.accent, stroke: "#fff", "stroke-width": 6 }, c);
+      const t = T(x, y + 92, 60, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: ink, "stroke-width": 13, "paint-order": "stroke", "stroke-linejoin": "round" }, c); t.textContent = name; shrink(t, 1640 / n); return [c, x, y]; });
+    const ride = el("g", {}, g), a = await artOf(art), body = el("g", {}, ride); placeArt(a, body, 0, 0, 270, 190);
+    let len = 0; fits.push(() => { len = full.getTotalLength(); });
+    draw = p => {
+      waves.forEach(([w, x, y, ph]) => w.setAttribute("transform", `translate(${(x + 16 * Math.sin(p * 0.05 + ph)).toFixed(1)} ${y.toFixed(1)})`));
+      const k = EASE.easeInOutCubic(clamp01((p - 8) / Math.max(20, span - 26))), L = len * k, q = full.getPointAtLength(L), q2 = full.getPointAtLength(Math.min(len, L + 6)), q0 = full.getPointAtLength(Math.max(0, L - 6));
+      const steps = []; for (let z = 0; z <= L; z += 30) { const v = full.getPointAtLength(z); steps.push(`${z ? "L" : "M"}${v.x.toFixed(1)} ${v.y.toFixed(1)}`); }
+      trail.setAttribute("d", steps.join(" ") || "M0 0");
+      const ang = Math.max(-28, Math.min(28, Math.atan2(q2.y - q0.y, q2.x - q0.x) * 180 / Math.PI));
+      ride.setAttribute("transform", `translate(${q.x.toFixed(1)} ${(q.y - 60 + 4 * Math.sin(p * 0.3)).toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      tags.forEach(([c, x, y], i) => { const at = n > 1 ? i / (n - 1) : 0, o = EASE.easeOutBack(clamp01((k - at + 0.06) / 0.08)); c.setAttribute("transform", `translate(${x} ${y}) scale(${Math.max(0, i ? o : 1).toFixed(3)}) translate(${-x} ${-y})`); });
+    };
+  } else if (d.graphic === "stamp") {  // a rubber stamp slams on the shot, above the heads
+    const red = TH.style === "brush" ? "#c8371f" : "#d3261c", m = el("g", {}, g), t = T(0, 4, 150, red, { "font-family": BODY, "font-weight": 900, "letter-spacing": 8 }, m);
+    t.textContent = d.text.toUpperCase();
+    const box = el("rect", { fill: "#fff7ea", "fill-opacity": 0.9, stroke: red, "stroke-width": 15, rx: 20 }), inner = el("rect", { fill: "none", stroke: red, "stroke-width": 5, rx: 12 });
+    m.insertBefore(box, t); m.insertBefore(inner, t); shrink(t, 1300);
+    fits.push(() => { const w = t.getComputedTextLength() + 110; for (const [n, i] of [[box, 0], [inner, 18]]) { n.setAttribute("x", -w / 2 + i); n.setAttribute("y", -110 + i); n.setAttribute("width", w - 2 * i); n.setAttribute("height", 220 - 2 * i); } });
+    draw = p => { const k = clamp01(p / 5), z = lerp(2.6, 1, EASE.easeInCubic ? EASE.easeInCubic(k) : k * k * k), jig = p > 5 && p < 13 ? 5 * (1 - (p - 5) / 8) * Math.sin(p * 2.6) : 0;
+      m.setAttribute("transform", `translate(${(W / 2 + jig).toFixed(1)} ${H * 0.8}) rotate(-6) scale(${(z * (1 + 0.0004 * p)).toFixed(4)})`); m.setAttribute("opacity", clamp01(p / 3).toFixed(2)); };
+  } else if (d.graphic === "whistle" || d.graphic === "sing") {  // notes drift up from someone's lips: two for the whistle (sound.py plays them), a trail for a song
+    const n = d.graphic === "whistle" ? 2 : 5, gap = d.graphic === "whistle" ? 13 : 15;
+    const notes = [...Array(n)].map((_, i) => {
+      const c = el("g", {}, g), fill = Object.values(TH.moods)[(i * 3) % 7], two = n > 2 && i % 2;
+      for (const [w, col] of [[16, "#ffffff"], [0, fill]]) {
+        el("path", { d: two ? "M-30 34V-40L34-52V22" : "M14 34V-50Q22-30 44-26", fill: "none", stroke: col, "stroke-width": 11 + w, "stroke-linecap": "round", "stroke-linejoin": "round" }, c);
+        for (const [x, y] of two ? [[-44, 36], [20, 24]] : [[0, 36]]) el("ellipse", { cx: x, cy: y, rx: 21, ry: 15, transform: `rotate(-18 ${x} ${y})`, fill: col, stroke: col, "stroke-width": w }, c);
+      }
+      return c;
+    });
+    draw = p => {
+      const a = sc.byId[d.speaker]?.at;
+      if (!a) return g.setAttribute("opacity", 0);
+      const [hx, hy] = toScreen(a.x, a.y - 120 * a.s), hr = 48 * a.s * CAM.zoom, side = hx > W * 0.62 ? -1 : 1, size = Math.min(1.5, Math.max(0.85, hr / 130));
+      notes.forEach((c, i) => {
+        const q = p - 2 - i * gap, k = clamp01(q / 8), up = Math.max(0, q);
+        const x = hx + side * (hr * 1.05 + 60 * size + i * 74 * size + up * 0.9), y = Math.max(90, hy - 18 * size * i - up * 1.9 + 12 * Math.sin(p * 0.14 + i));
+        c.setAttribute("opacity", (k * clamp01((58 + i * gap - q) / 16)).toFixed(2));
+        c.setAttribute("transform", `translate(${Math.min(W - 70, Math.max(70, x)).toFixed(1)} ${y.toFixed(1)}) rotate(${(8 * Math.sin(p * 0.12 + i * 2)).toFixed(1)}) scale(${(size * Math.max(0.01, EASE.easeOutBack(k))).toFixed(3)})`);
+      });
+    };
+  } else {  // think: what is on someone's mind, in a cloud by their head
+    const [who, art] = parts, cloud = el("g", {}, g), dots = [0, 1].map(i => el("ellipse", { rx: 25 - 9 * i, ry: 20 - 7 * i, fill: "#fff", stroke: ink, "stroke-width": 6 }, g));
+    const lob = []; for (let i = 0; i < 11; i++) { const a = i / 11 * 2 * Math.PI; lob.push([215 * Math.cos(a), 150 * Math.sin(a), 74 + 16 * r()]); }
+    lob.forEach(([x, y, q]) => el("circle", { cx: x, cy: y, r: q + 4, fill: ink }, cloud)); el("ellipse", { rx: 225, ry: 160, fill: "#fff" }, cloud); lob.forEach(([x, y, q]) => el("circle", { cx: x, cy: y, r: q - 3, fill: "#fff" }, cloud));
+    const pic = el("g", {}, cloud); placeArt(await artOf(art), pic, 0, 0, 360, 270);
+    draw = p => {
+      const a = sc.byId[d.speaker]?.at;
+      if (!a) return g.setAttribute("opacity", 0);
+      const [hx, hy] = toScreen(a.x, a.y - 138 * a.s), hr = 48 * a.s * CAM.zoom, side = hx > W / 2 ? -1 : 1, size = Math.min(1.25, Math.max(0.8, hr / 150));
+      const x = Math.min(W - 330 * size, Math.max(330 * size, hx + side * (hr + 300 * size))), y = Math.min(H * 0.5, Math.max(250 * size, hy - hr * 0.7)), k = EASE.easeOutBack(clamp01((p - 6) / 12));
+      cloud.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.07)).toFixed(1)}) scale(${(size * Math.max(0.01, k)).toFixed(3)})`);
+      pic.setAttribute("transform", `rotate(${(2 * Math.sin(p * 0.08)).toFixed(2)})`);
+      const ex = hx + side * hr * 0.95, ey = hy - hr * 0.35, rim = x - side * 295 * size, room = side * (rim - ex);  // two puffs between the head and the cloud, if there is room
+      dots.forEach((c, i) => { const q = i ? 0.28 : 0.72; c.setAttribute("cx", lerp(ex, rim, q).toFixed(1)); c.setAttribute("cy", lerp(ey, y + 60 * size, q).toFixed(1)); c.setAttribute("opacity", room > 50 ? clamp01((p - 5 * (1 - i)) / 4).toFixed(2) : 0); });
+    };
+  }
+  return {
+    g, fit() { fits.forEach(fn => fn()); },
+    render(s, f) {
+      const life = lifetime(d, s, f);
+      if (!life) return hide(g);
+      g.setAttribute("display", "inline"); g.setAttribute("opacity", life.pOut.toFixed(3));
+      draw(f - d.enter_frame);
+    },
+  };
+}
+const DEVICES = new Set(["headline", "carve", "many", "list", "route", "stamp", "think", "whistle", "sing"]);
 function buildGraphic(d, parent) {  // explainer graphics over the shot: a year card, a counter, a map pin, a TV frame
   const g = el("g", {}, parent), r = rng(hash(d.text) + 7), sh = { "paint-order": "stroke", "stroke-linejoin": "round" };
-  const font = TH.display, ink = "#1e1a17", paper = TH.style === "ink" ? "#efe6d3" : "#f6efdc";
+  const font = TH.display, ink = "#1e1a17", paper = TH.style === "brush" ? "#efe6d3" : "#f6efdc";
   const txt = (x, y, size, fill, attrs, parentG) => el("text", { x, y, "font-family": font, "font-size": size, fill, "text-anchor": "middle", "dominant-baseline": "central", ...attrs }, parentG || g);
   let draw;
   if (d.graphic === "year") {  // a card slides in at top left, the year in big display type, an accent rule draws under it
     const card = el("g", {}, g);
     const box = el("rect", { x: 0, y: 0, width: 360, height: 150, rx: 14, fill: TH.plate, stroke: TH.accent, "stroke-width": 5 }, card);
-    const t = txt(180, 72, 96, TH.style === "ink" ? ink : TH.fill, { "font-weight": TH.weight, "letter-spacing": 3 }, card);
+    const t = txt(180, 72, 96, TH.fill, { "font-weight": TH.weight, "letter-spacing": 3 }, card);
     t.textContent = d.text.toUpperCase();
     const rule = el("path", { d: "M40 124 L320 124", stroke: TH.accent, "stroke-width": 6, "stroke-linecap": "round", fill: "none", "stroke-dasharray": 280 }, card);
     let w = 360;
     draw = (p, life) => {
       const k = EASE.easeOutBack(clamp01(p / 12));
-      card.setAttribute("transform", `translate(${lerp(-w - 40, 70, k).toFixed(1)} 70)`);
+      card.setAttribute("transform", `translate(${(d.x ? lerp(W + 40, W - w - 70, k) : lerp(-w - 40, 70, k)).toFixed(1)} 70)`);
       rule.setAttribute("stroke-dashoffset", (280 * (1 - clamp01((p - 8) / 14))).toFixed(1));
       g.setAttribute("opacity", life.pOut.toFixed(3));
     };
     g.fit = () => { w = Math.max(360, t.getComputedTextLength() + 90); box.setAttribute("width", w); t.setAttribute("x", w / 2); rule.setAttribute("d", `M40 124 L${w - 40} 124`); };
   } else if (d.graphic === "count") {  // a number counts up at the top of the frame, what it counts beneath
     const [num, ...rest] = d.text.split(" "), N = parseInt(num, 10) || 0;
-    const big = txt(W / 2, 150, 150, TH.fill === "#1E1A17" ? ink : TH.fill, { "font-weight": TH.weight, stroke: TH.style === "ink" ? paper : "#111", "stroke-width": 14, ...sh });
+    const big = txt(W / 2, 150, 150, TH.fill, { "font-weight": TH.weight, stroke: TH.style === "brush" ? paper : "#111", "stroke-width": 14, ...sh });
     const lab = txt(W / 2, 250, 54, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: "#111", "stroke-width": 9, ...sh });
     lab.textContent = rest.join(" ");
     draw = (p, life) => {
       const k = EASE.easeOutCubic(clamp01(p / 36));
-      big.textContent = Math.round(N * k).toLocaleString("en-US");
+      big.textContent = (p < 9 ? Math.round(N * EASE.easeOutCubic(clamp01(p / 9))) : N).toLocaleString("en-US");  // a quick roll: the number heard is the number seen
       const pop = 0.6 + 0.4 * EASE.easeOutBack(clamp01(p / 10));
       big.setAttribute("transform", `translate(${W / 2} 150) scale(${pop.toFixed(3)}) translate(${-W / 2} -150)`);
       lab.setAttribute("opacity", clamp01((p - 20) / 10).toFixed(3));
+      g.setAttribute("transform", d.x ? "translate(0 690)" : "");  // a head is up there: at the foot of the frame
       g.setAttribute("opacity", (clamp01(p / 4) * life.pOut).toFixed(3));
     };
   } else if (d.graphic === "map") {  // an inset map slides in at top right; a pin drops on the place and rings out
@@ -560,7 +875,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     el("rect", { width: bw, height: bh, rx: 12, fill: "#9cc3d6", stroke: ink, "stroke-width": 6 }, map);
     const pts = [], cx = bw * (0.4 + 0.2 * r()), cy = bh * (0.45 + 0.1 * r());
     for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * Math.PI, rad = 120 + 60 * r(); pts.push([cx + rad * 1.35 * Math.cos(a), cy + rad * 0.8 * Math.sin(a)]); }
-    el("path", { d: "M" + pts.map(q => q.map(v => v.toFixed(0)).join(" ")).join(" L") + " Z", fill: TH.style === "ink" ? "#e6dcc4" : "#d9c48f", stroke: ink, "stroke-width": 4, "stroke-linejoin": "round" }, map);
+    el("path", { d: "M" + pts.map(q => q.map(v => v.toFixed(0)).join(" ")).join(" L") + " Z", fill: TH.style === "brush" ? "#e6dcc4" : "#d9c48f", stroke: ink, "stroke-width": 4, "stroke-linejoin": "round" }, map);
     for (let i = 0; i < 5; i++) { const x = cx - 120 + 240 * r(), y = cy - 70 + 120 * r(); el("path", { d: `M${(x - 16).toFixed(0)} ${y.toFixed(0)} L${x.toFixed(0)} ${(y - 22).toFixed(0)} L${(x + 16).toFixed(0)} ${y.toFixed(0)}`, fill: "none", stroke: "#7a6a48", "stroke-width": 4 }, map); }
     const px = cx + 40 * (r() - 0.5), py = cy + 20 * (r() - 0.5);
     const ring = el("circle", { cx: px, cy: py, r: 10, fill: "none", stroke: TH.accent, "stroke-width": 5 }, map);
@@ -571,7 +886,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     tag.textContent = d.text;
     draw = (p, life) => {
       const k = EASE.easeOutCubic(clamp01(p / 12));
-      map.setAttribute("transform", `translate(${lerp(W + 40, W - bw - 70, k).toFixed(1)} 60)`);
+      map.setAttribute("transform", `translate(${(d.x ? lerp(-bw - 40, 70, k) : lerp(W + 40, W - bw - 70, k)).toFixed(1)} 60)`);
       const q = clamp01((p - 10) / 14);
       pin.setAttribute("transform", `translate(${px.toFixed(1)} ${lerp(py - 160, py, EASE.easeOutBack(q)).toFixed(1)})`);
       pin.setAttribute("opacity", q > 0 ? 1 : 0);
@@ -601,7 +916,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     const mid = el("g", {}, g);
     el("circle", { cx: 0, cy: -150, r: 58, fill: "none", stroke: "#fff", "stroke-width": 7 }, mid);
     el("path", { d: "M-18 -178 v56 M18 -178 v56", stroke: "#fff", "stroke-width": 14, "stroke-linecap": "round" }, mid);
-    txt(0, -60, 34, TH.accent === "#B5352A" ? "#f0b7a8" : TH.accent, { "font-family": BODY, "font-weight": 900, "letter-spacing": 6 }, mid).textContent = "PAUSE AND THINK";
+    txt(0, -60, 34, TH.accent, { "font-family": BODY, "font-weight": 900, "letter-spacing": 6 }, mid).textContent = "PAUSE AND THINK";
     const q = el("text", { x: 0, y: 40, "font-family": font, "font-weight": TH.weight, "font-size": 66, fill: "#fff", "text-anchor": "middle", "dominant-baseline": "central" }, mid);
     g.fit = () => { const ls = wrapText(q, d.text, 1300); q.textContent = ""; letter(q, ls.slice(0, 3), 80, 0); };
     draw = (p, life) => {
@@ -632,19 +947,21 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     };
   } else if (d.graphic === "end") {  // end screen: the story dims; a thank-you and two slots for YouTube's end-screen links
     const dim = el("rect", { width: W, height: H, fill: TH.plate }, g);
-    const t = txt(W / 2, 200, 86, TH.style === "ink" ? ink : TH.fill, { "font-weight": TH.weight }, g);
+    const t = txt(W / 2, 200, 86, TH.fill, { "font-weight": TH.weight }, g);
     t.textContent = d.text;
     const slots = [W / 2 - 430, W / 2 + 430].map((cx, j) => {
       const s = el("g", {}, g);
       el("rect", { x: -380, y: -214, width: 760, height: 428, rx: 18, fill: "#000", opacity: 0.25, stroke: TH.accent, "stroke-width": 5, "stroke-dasharray": "18 12" }, s);
-      txt(0, 0, 40, TH.style === "ink" ? ink : "#fff", { "font-family": BODY, "font-weight": 800 }, s).textContent = j ? "Next story \u25B6" : "Watch next \u25B6";
+      txt(0, 0, 40, "#fff", { "font-family": BODY, "font-weight": 800 }, s).textContent = j ? "Next story \u25B6" : "Watch next \u25B6";
       return [s, cx];
     });
     draw = (p, life) => {
       const k = EASE.easeOutCubic(clamp01(p / 18));
       dim.setAttribute("opacity", (0.86 * k).toFixed(3));
       t.setAttribute("opacity", k.toFixed(3));
-      slots.forEach(([s, cx], j) => { const q = EASE.easeOutBack(clamp01((p - 10 - 6 * j) / 14)); s.setAttribute("transform", `translate(${cx} ${620}) scale(${q.toFixed(3)})`); });
+      slots.forEach(([s, cx], j) => { const q = EASE.easeOutBack(clamp01((p - 10 - 6 * j) / 14)); s.setAttribute("transform", `translate(${cx} ${620}) scale(${q.toFixed(3)})`);
+        s.firstChild.setAttribute("stroke-dashoffset", (-1.5 * p).toFixed(1));  // the slots breathe and their borders march: never a frozen frame
+        s.firstChild.setAttribute("opacity", (0.25 + 0.07 * Math.sin(p * 0.1 + 1.6 * j)).toFixed(3)); });
     };
   } else {  // tv: the shot becomes a news broadcast, a bezel round the frame, a LIVE bug and a red ticker
     const frame = el("g", {}, g), m = 46;
@@ -699,9 +1016,9 @@ function buildSfx(d, parent, sc) {  // a sound effect: big tilted letters on a j
     },
   };
 }
-function buildFocus(d, parent) {  // comic focus lines: dark wedges from the panel edges toward the subject, flickering
-  const g = el("g", {}, parent), R = Math.hypot(W, H);
-  const sets = [0, 1].map(k => {
+function focusLines(g) {  // comic focus lines: two drawings of dark wedges from the panel edges toward the subject
+  const R = Math.hypot(W, H);
+  return [0, 1].map(k => {
     const r = rng(31 + k), p = [];
     for (let i = 0; i < 70; i++) {
       const a = r() * 2 * Math.PI, w = 0.004 + r() * 0.012, r0 = Math.min(W, H) * (0.38 + r() * 0.16);
@@ -710,6 +1027,9 @@ function buildFocus(d, parent) {  // comic focus lines: dark wedges from the pan
     }
     return el("path", { d: p.join(" "), fill: "#111111" }, g);
   });
+}
+function buildFocus(d, parent) {  // ...flickering over the picture
+  const g = el("g", {}, parent), sets = focusLines(g);
   return {
     g, fit() {}, render(s, f) {
       const life = lifetime(d, s, f);
@@ -724,60 +1044,6 @@ function buildFocus(d, parent) {  // comic focus lines: dark wedges from the pan
 
 // ---------- style textures (drawn once into canvases at init; deterministic) ----------
 function canvasUrl(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); return c.toDataURL("image/png"); }
-function blobs(x, w, h, r, n, rad, dark, light) {
-  for (let i = 0; i < n; i++) {
-    const cx = r() * w, cy = r() * h, rr = rad[0] + r() * rad[1], gr = x.createRadialGradient(cx, cy, 0, cx, cy, rr);
-    gr.addColorStop(0, r() < 0.55 ? dark : light); gr.addColorStop(1, "rgba(0,0,0,0)");
-    x.fillStyle = gr; x.fillRect(cx - rr, cy - rr, 2 * rr, 2 * rr);
-  }
-}
-const paperUrl = () => canvasUrl(W, H, (x, w, h) => {  // rice paper: warm ground, soft mottling, short fibres
-  const r = rng(41);
-  x.fillStyle = "#f4ecdc"; x.fillRect(0, 0, w, h);
-  blobs(x, w, h, r, 80, [80, 260], "rgba(150,128,96,0.08)", "rgba(255,252,244,0.12)");
-  x.lineCap = "round";
-  for (let i = 0; i < 2800; i++) {
-    const px = r() * w, py = r() * h, a = r() * Math.PI, l = 3 + r() * 16;
-    x.strokeStyle = `rgba(120,100,70,${(0.05 + r() * 0.1).toFixed(3)})`; x.lineWidth = 0.5 + r() * 0.8;
-    x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + l * 0.5 * Math.cos(a + 0.4), py + l * 0.5 * Math.sin(a + 0.4), px + l * Math.cos(a), py + l * Math.sin(a)); x.stroke();
-  }
-});
-const grainUrl = () => canvasUrl(256, 256, (x, w, h) => {  // film grain tile
-  const r = rng(43), img = x.createImageData(w, h);
-  for (let i = 0; i < w * h; i++) { const v = 128 + (r() - 0.5) * 140; img.data.set([v, v, v, 255], i * 4); }
-  x.putImageData(img, 0, 0);
-});
-const gouacheUrl = () => canvasUrl(1200, 540, (x, w, h) => {  // painted backgrounds: soft blotches and brush strokes
-  const r = rng(47);
-  blobs(x, w, h, r, 120, [30, 140], "rgba(40,24,10,0.16)", "rgba(255,248,228,0.2)");
-  x.lineCap = "round";
-  for (let i = 0; i < 520; i++) {
-    const px = r() * w, py = r() * h, a = (r() - 0.5) * 0.6, l = 20 + r() * 60;
-    x.strokeStyle = r() < 0.5 ? "rgba(40,24,10,0.07)" : "rgba(255,248,228,0.09)"; x.lineWidth = 4 + r() * 10;
-    x.beginPath(); x.moveTo(px, py); x.lineTo(px + l * Math.cos(a), py + l * Math.sin(a)); x.stroke();
-  }
-});
-
-const leafUrl = () => canvasUrl(256, 256, (x, w, h) => {  // gold leaf laid in squares: each its own tone, seams with a bright overlap ridge, specks of red bole
-  const r = rng(53), q = 64;
-  for (let i = 0; i < w; i += q) for (let j = 0; j < h; j += q) {
-    const t = r(), g = x.createLinearGradient(i, j, i + q, j + q);
-    x.fillStyle = `rgb(${190 + t * 40 | 0},${140 + t * 34 | 0},${50 + t * 22 | 0})`; x.fillRect(i, j, q, q);
-    g.addColorStop(0, `rgba(255,240,190,${(0.1 + 0.25 * r()).toFixed(2)})`); g.addColorStop(1, "rgba(90,50,10,0.2)"); x.fillStyle = g; x.fillRect(i, j, q, q);
-  }
-  const grid = (style, wd, off) => { x.strokeStyle = style; x.lineWidth = wd; x.beginPath(); for (let i = off; i <= w; i += q) { x.moveTo(i, 0); x.lineTo(i, h); x.moveTo(0, i); x.lineTo(w, i); } x.stroke(); };
-  grid("rgba(90,55,15,0.55)", 1.5, 0); grid("rgba(255,236,170,0.5)", 1, 2);
-  for (let k = 0; k < 40; k++) { x.fillStyle = r() < 0.5 ? "rgba(160,40,20,0.45)" : "rgba(80,45,10,0.4)"; x.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); }
-});
-const printUrl = () => canvasUrl(W, H, (x, w, h) => {  // print stock: a cream sheet, soft mottling, fine grain, a faint centre fold
-  const r = rng(59);
-  x.fillStyle = "#f8f2e4"; x.fillRect(0, 0, w, h);
-  blobs(x, w, h, r, 60, [120, 320], "rgba(150,120,80,0.07)", "rgba(255,255,250,0.1)");
-  for (let i = 0; i < 9000; i++) { x.fillStyle = r() < 0.5 ? "rgba(90,70,40,0.1)" : "rgba(255,255,255,0.25)"; x.fillRect(r() * w, r() * h, 1.2, 1.2); }
-  const fold = x.createLinearGradient(w / 2 - 40, 0, w / 2 + 40, 0);
-  fold.addColorStop(0, "rgba(0,0,0,0)"); fold.addColorStop(0.5, "rgba(80,60,30,0.08)"); fold.addColorStop(1, "rgba(0,0,0,0)");
-  x.fillStyle = fold; x.fillRect(w / 2 - 40, 0, 80, h);
-});
 const pigmentUrl = () => canvasUrl(W, H, (x, w, h) => {  // ground mineral pigment: coarse grains, not noise
   const r = rng(61);
   x.fillStyle = "#ffffff"; x.fillRect(0, 0, w, h);
@@ -785,45 +1051,60 @@ const pigmentUrl = () => canvasUrl(W, H, (x, w, h) => {  // ground mineral pigme
 });
 
 // ---------- sky and full-frame effects (screen space, driven only by frame number) ----------
-const skyOf = name => (TH.skies || SKIES)[name];
+const skyOf = name => TH.skies[name];
 function buildSky(name, parent) {
   const sk = skyOf(name), g = el("g", { display: "none" }, parent);
   const grad = el("linearGradient", { id: `sky_${name}`, x1: 0, y1: 0, x2: 0, y2: 1 }, el("defs", {}, g));
   el("stop", { offset: 0, "stop-color": sk.top }, grad); el("stop", { offset: 1, "stop-color": sk.bottom }, grad);
   el("rect", { x: -240, y: 0, width: 2400, height: 1080, fill: `url(#sky_${name})` }, g);
-  if (TH.gilt) {  // gold stars on the blue ground; the sun or moon a disc of laid leaf in an ink ring with a row of white-lead pearls
-    const r = rng(7);
-    if (name !== "storm") for (let i = 0; i < 46; i++) {
-      const x = -240 + r() * 2400, y = 20 + r() * 560, a = 5 + r() * 8, b = a * 0.28;
-      el("path", { d: `M${x} ${y - a}L${x + b} ${y - b}L${x + a} ${y}L${x + b} ${y + b}L${x} ${y + a}L${x - b} ${y + b}L${x - a} ${y}L${x - b} ${y - b}Z`, fill: "url(#leaf)", stroke: "#2a1a10", "stroke-width": 1.2 }, g);
-    }
-    if (sk.orb) {
-      const [x, y, rad] = sk.orb;
-      el("circle", { cx: x, cy: y, r: rad, fill: "url(#leaf)", stroke: "#2a1a10", "stroke-width": 4 }, g);
-      el("circle", { cx: x, cy: y, r: rad, fill: "url(#sheen)" }, g);
-      el("circle", { cx: x, cy: y, r: rad - 9, fill: "none", stroke: "#fff6dc", "stroke-width": 3, "stroke-dasharray": "0.1 11", "stroke-linecap": "round" }, g);
-    }
-  } else if (sk.stars) { const r = rng(7); for (let i = 0; i < 90; i++) el("circle", { cx: -240 + r() * 2400, cy: r() * 620, r: 1 + r() * 2.2, fill: "#f6efd2", opacity: 0.5 + r() * 0.5 }, g); }
-  if (sk.orb && !TH.gilt && !(TH.sun && name !== "night")) { const [x, y, rad, c] = sk.orb; el("circle", { cx: x, cy: y, r: rad * 1.8, fill: c, opacity: 0.25 }, g); el("circle", { cx: x, cy: y, r: rad, fill: c }, g); }
-  if (TH.style === "comic" && name !== "storm") {  // comic: inked clouds drift across the sky (a set's walls hide them indoors)
-    const r = rng(41), tone = { dawn: "#ffe9d6", day: "#fffdf5", dusk: "#f3c9a0", night: "#2d3c6e" }[name] || "#fffdf5";
-    const clouds = [...Array(5)].map(() => {
-      const c = el("g", {}, g), puffs = [...Array(4)].map((_, i) => [i * 70 - 105 + r() * 20, -r() * 40, 50 + r() * 30]);
-      for (const look of [{ fill: "none", stroke: TH.ink, "stroke-width": 9 }, { fill: tone }])  // outline pass under fill pass = one bumpy outline
-        for (const [x, y, rad] of puffs) el("ellipse", { cx: x, cy: y, rx: rad * 1.3, ry: rad, ...look }, c);
-      return [c, r() * 3400, 70 + r() * 300, 0.25 + r() * 0.35];
-    });
-    // 3400 = the 2400 backdrop plus a cloud's width each side: one wraps round only when wholly off it
-    LOOK.push(f => clouds.forEach(([c, x, y, v]) => c.setAttribute("transform", `translate(${((x + f * v) % 3400 - 740).toFixed(1)} ${y.toFixed(1)})`)));
+  const defs = g.firstChild, r = rng(hash(name) + 7), wrap = 3400;  // 3400 = the 2400 backdrop plus a cloud's width each side
+  const stars = sk.stars === true ? 90 : sk.stars || 0;
+  for (let i = 0; i < stars; i++) {  // mostly dust, a few bright ones that twinkle
+    const big = r() < 0.12, x = -240 + r() * 2400, y = 10 + r() * r() * 720, rad = big ? 2.6 + r() * 2 : 0.8 + r() * 1.4;
+    if (big) el("circle", { cx: x, cy: y, r: rad * 4, fill: "#dff4ff", opacity: 0.12 }, g);
+    const st = el("circle", { cx: x, cy: y, r: rad, fill: "#fbfbe8", opacity: 0.45 + r() * 0.5 }, g), ph = r() * 6;
+    if (big) LOOK.push(f => st.setAttribute("opacity", (0.6 + 0.4 * Math.sin(f / 17 + ph)).toFixed(2)));
   }
-  if (name === "storm") { const r = rng(3); for (let i = 0; i < 6; i++) el("ellipse", { cx: -240 + r() * 2400, cy: 80 + r() * 260, rx: 260 + r() * 200, ry: 60 + r() * 40, fill: "#5a6472", opacity: 0.8 }, g); }
+  if (sk.orb) {  // the sun or moon in its own glow
+    const [x, y, rad, c] = sk.orb, gl = el("radialGradient", { id: `orb_${name}` }, defs), soft = TH.style === "brush" ? 0 : name === "night" ? 5 : 8;
+    if (soft) {
+      for (const [o, a] of [[0, 0.95], [0.16, 0.5], [0.45, 0.16], [1, 0]]) el("stop", { offset: o, "stop-color": c, "stop-opacity": a }, gl);
+      el("circle", { cx: x, cy: y, r: rad * soft, fill: `url(#orb_${name})` }, g);
+    }
+    el("circle", { cx: x, cy: y, r: rad, fill: c }, g);
+  }
+  if (sk.cloud) {  // clouds drift on their own wind: torn facets (paint), brushed puffs (brush), soft flat banks (flat)
+    const clouds = [...Array(name === "storm" ? 9 : 5)].map((_, i) => {
+      const c = el("g", { opacity: TH.style === "paint" ? 0.5 : 0.92 }, g), w = 130 + r() * 130, h = w * (0.26 + r() * 0.12);
+      if (TH.style === "paint") {
+        const top = [...Array(6)].map((_, k) => [(-1 + (k + 0.5) / 3) * w, -h * (0.5 + 0.6 * r()) * Math.sin(((k + 0.8) / 6.6) * Math.PI)]);
+        const pts = [[-w * 1.15, 0], ...top, [w * 1.15, 0], [w * 0.4, h * 0.28], [-w * 0.5, h * 0.2]];
+        el("path", { d: `M${pts.map(q => q.map(v => v.toFixed(0)).join(" ")).join(" L")} Z`, fill: sk.cloud }, c);
+      } else {
+        const puffs = [[-0.75, 0, 0.5], [-0.3, -0.35, 0.72], [0.2, -0.5, 0.8], [0.65, -0.12, 0.6], [1.0, 0.05, 0.36]].map(([a, b, q]) => [a * w, b * h * (0.8 + r() * 0.4), q * h]);
+for (const [x, y, q] of puffs) el("ellipse", { cx: x.toFixed(0), cy: y.toFixed(0), rx: (q * 1.25).toFixed(0), ry: q.toFixed(0), fill: sk.cloud }, c);
+        el("rect", { x: -w * 1.1, y: h * 0.05, width: w * 2.4, height: h * 0.5, rx: h * 0.25, fill: sk.cloud }, c);
+      }
+      return [c, r() * wrap, 60 + r() * (name === "storm" ? 260 : 330), 0.2 + r() * 0.35];
+    });
+    LOOK.push(f => clouds.forEach(([c, x, y, v]) => c.setAttribute("transform", `translate(${((x + f * v) % wrap - 740).toFixed(1)} ${y.toFixed(1)})`)));
+  }
+  if (TH.squiggles) {  // the air is drawn too: white brush waves and specks (ref_zen), sliding slowly
+    const waves = [...Array(9)].map(() => {
+      const w = 190 + r() * 260, a = 22 + r() * 40, n = 3 + Math.floor(r() * 3); let d = "M0 0";
+      for (let k = 0; k < n; k++) d += ` q${w / n / 2} ${(k % 2 ? 1 : -1) * a} ${w / n} 0`;
+      return [el("path", { d, fill: "none", stroke: "#ffffff", "stroke-width": 4 + r() * 3, "stroke-linecap": "round", opacity: name === "night" ? 0.4 : 0.6 }, g), r() * wrap, 60 + r() * 560, 0.35 + r() * 0.5];
+    });
+    const specks = [...Array(40)].map(() => [el(r() < 0.5 ? "circle" : "path", r() < 0.5 ? { r: 3, d: "M-5 0 L5 0 M0 -5 L0 5", fill: "none", stroke: "#ffffff", "stroke-width": 2.4 } : { r: 2.6, d: "M-6 -3 L6 3", fill: "#ffffff", stroke: "#ffffff", "stroke-width": 2.4 }, g), r() * wrap, 20 + r() * 660, 0.15 + r() * 0.4]);
+    LOOK.push(f => [...waves, ...specks].forEach(([n, x, y, v]) => n.setAttribute("transform", `translate(${((x + f * v) % wrap - 740).toFixed(1)} ${y.toFixed(1)})`)));
+  }
   return g;
 }
 const FX_BUILDERS = {
   rays(g) {
-    const rays = el("g", { fill: "#fff4c2" }, g);
+    const rays = el("g", { fill: TH.rays || "#fff4c2" }, g);
     for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 0.9 + Math.PI * 0.05; el("path", { d: `M0 0 L${2600 * Math.cos(a - 0.04)} ${2600 * Math.sin(a - 0.04)} L${2600 * Math.cos(a + 0.04)} ${2600 * Math.sin(a + 0.04)} Z` }, rays); }
-    return t => { rays.setAttribute("transform", `translate(${W * 0.78} -120) rotate(${25 + 4 * Math.sin(t * 0.3)})`); rays.setAttribute("opacity", 0.16 * clamp01(t)); };
+    return t => { rays.setAttribute("transform", `translate(${W * 0.78} -120) rotate(${25 + 4 * Math.sin(t * 0.3)})`); rays.setAttribute("opacity", 0.09 * clamp01(t)); };
   },
   sparkle(g) {
     const r = rng(11), stars = [];
@@ -847,7 +1128,7 @@ const FX_BUILDERS = {
     return t => { const p = EASE.easeOutCubic(clamp01(t / 3)); d.setAttribute("transform", `translate(${W / 2 + 60 * Math.sin(t)} ${lerp(-60, H * 0.28, p) + 8 * Math.sin(t * 3)}) scale(2.4)`); wing.setAttribute("transform", `rotate(${25 * Math.sin(t * 9)} 4 -4)`); };
   },
   mist(g) {
-    const bands = [0, 1, 2].map(i => el("ellipse", { cx: W / 2, cy: H * 0.8 + i * 45, rx: W * 0.6, ry: 36 + i * 10, fill: "#ffffff", opacity: 0.16 }, g));
+    const bands = [0, 1, 2].map(i => el("ellipse", { cx: W / 2, cy: H * 0.97 + i * 26, rx: W * 0.7, ry: 40 + i * 14, fill: "#ffffff", opacity: 0.14 }, g));
     return t => bands.forEach((b, i) => b.setAttribute("transform", `translate(${120 * Math.sin(t * 0.15 + i * 2)} 0)`));
   },
   ripples(g) {
@@ -867,150 +1148,117 @@ const FX_BUILDERS = {
 };
 
 // ---------- stage ----------
-let M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, LOOK = [], current = -1;
-let SUN = null, PANEL = null, BLOOM = null;  // ink: the vermilion sun over the grade; comic: the panel border and gutters
+let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, RAYS = null, INKLINES = null, LOOK = [], current = -1;
+let SHAFT = null, BLOOM = null;
 async function init() {
   const video = PARAMS.get("video");
-  if (!video || !/^[a-z0-9-]+$/.test(video)) throw new Error("open stage.html?video=<video-id>");
-  M = JSON.parse(await getText(`../videos/${video}/manifest.json`));
+  const [, genre, id] = /^(gospel|zen|lore)\/([a-z0-9-]+)$/.exec(video || "") || [];
+  if (!id) throw new Error("open stage.html?video=<genre>/<video-id>");
+  M = JSON.parse(await getText(`../${genre}/videos/${id}/manifest.json`));
   W = M.width; H = M.height; TH = THEMES[M.theme];
   if (!TH) throw new Error(`unknown theme ${M.theme}`);
   const stage = document.getElementById("stage");
   for (const [a, v] of [["width", W], ["height", H], ["viewBox", `0 0 ${W} ${H}`]]) stage.setAttribute(a, v);
   for (const n of [document.documentElement, document.body]) { n.style.width = `${W}px`; n.style.height = `${H}px`; }
   const base = document.getElementById("base");
-  base.setAttribute("width", W); base.setAttribute("height", H); base.setAttribute("fill", TH.base || "#12151C");
+  base.setAttribute("width", W); base.setAttribute("height", H); base.setAttribute("fill", "#12151C");
   stage.classList.add(TH.style);
   const defs = el("defs", {}, stage);
-  // how each style inks the figures (the filter goes on each scene's world group):
-  // paper  cut-paper depth: a soft shadow onto the scenery behind
-  el("feDropShadow", { dx: 0, dy: 4, stdDeviation: 2.5, "flood-color": "#000", "flood-opacity": 0.3 }, el("filter", { id: "paper", x: "-10%", y: "-10%", width: "120%", height: "130%" }, defs));
-  // cel    one hard-edged shadow tone on the side away from the light (upper left) and a thin highlight on the lit side
-  const cel = el("filter", { id: "cel", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
-  el("feOffset", { in: "SourceAlpha", dx: -6, dy: -3, result: "o1" }, cel);
-  el("feComposite", { in: "SourceAlpha", in2: "o1", operator: "out", result: "rim" }, cel);
-  el("feFlood", { "flood-color": "#2a1405", "flood-opacity": 0.3, result: "c1" }, cel);
-  el("feComposite", { in: "c1", in2: "rim", operator: "in", result: "shade" }, cel);
-  el("feOffset", { in: "SourceAlpha", dx: 3, dy: 3, result: "o2" }, cel);
-  el("feComposite", { in: "SourceAlpha", in2: "o2", operator: "out", result: "lit" }, cel);
-  el("feFlood", { "flood-color": "#fff6dc", "flood-opacity": 0.22, result: "c2" }, cel);
-  el("feComposite", { in: "c2", in2: "lit", operator: "in", result: "hi" }, cel);
-  const m1 = el("feMerge", {}, cel); for (const n of ["SourceGraphic", "shade", "hi"]) el("feMergeNode", { in: n }, m1);
-  // inks   comic inking: a heavy black contour round every figure, and a spot-black shadow edge
-  const inks = el("filter", { id: "inks", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
-  el("feMorphology", { in: "SourceAlpha", operator: "dilate", radius: 3, result: "fat" }, inks);
-  el("feOffset", { in: "SourceAlpha", dx: 6, dy: 5, result: "mis" }, inks);
-  el("feFlood", { "flood-color": "#2f6bd8", "flood-opacity": 0.45, result: "k3" }, inks);
-  el("feComposite", { in: "k3", in2: "mis", operator: "in", result: "plate" }, inks);
-  el("feFlood", { "flood-color": "#0b0b0d", result: "k" }, inks);
-  el("feComposite", { in: "k", in2: "fat", operator: "in", result: "line" }, inks);
-  el("feOffset", { in: "SourceAlpha", dx: -7, dy: -4, result: "o3" }, inks);
-  el("feComposite", { in: "SourceAlpha", in2: "o3", operator: "out", result: "rim3" }, inks);
-  el("feFlood", { "flood-color": "#0b0b0d", "flood-opacity": 0.42, result: "k2" }, inks);
-  el("feComposite", { in: "k2", in2: "rim3", operator: "in", result: "spot" }, inks);
-  const m2 = el("feMerge", {}, inks); for (const n of ["plate", "line", "SourceGraphic", "spot"]) el("feMergeNode", { in: n }, m2);
-  if (TH.halftone) {  // printed comic: a Ben-Day dot screen, strongest toward the panel edges
-    const pat = el("pattern", { id: "dots", width: 11, height: 11, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-    el("circle", { cx: 5.5, cy: 5.5, r: 2.4, fill: "#141414" }, pat);
-    const hm = el("radialGradient", { id: "dotfade", cx: 0.5, cy: 0.45, r: 0.75 }, defs);
-    el("stop", { offset: 0.35, "stop-color": "#fff", "stop-opacity": 0 }, hm); el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 1 }, hm);
-    el("rect", { width: W, height: H, fill: "url(#dotfade)" }, el("mask", { id: "dotmask", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs));
-  }
-  if (TH.gilt) {
-    el("image", { href: leafUrl(), width: 256, height: 256 }, el("pattern", { id: "leaf", width: 256, height: 256, patternUnits: "userSpaceOnUse" }, defs));
-    const sheen = el("linearGradient", { id: "sheen", gradientUnits: "userSpaceOnUse", x1: -380, y1: 0, x2: 380, y2: 300 }, defs);
-    for (const [o, a] of [[0, 0], [0.5, 0.6], [1, 0]]) el("stop", { offset: o, "stop-color": "#fff3c4", "stop-opacity": a }, sheen);
-    LOOK.push(f => sheen.setAttribute("gradientTransform", `translate(${((f * 7) % (W + 1600)) - 800} 0)`));  // a band of light crosses the gold every ~16 s
-    // flat pigment: a darker band just inside every outline, white lead along the edges that face the light (upper left)
-    const gilt = el("filter", { id: "gilt", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
-    el("feMorphology", { in: "SourceAlpha", operator: "erode", radius: 3, result: "thin" }, gilt);
-    el("feComposite", { in: "SourceAlpha", in2: "thin", operator: "out", result: "band" }, gilt);
-    el("feFlood", { "flood-color": "#2a1a10", "flood-opacity": 0.3, result: "c1" }, gilt);
-    el("feComposite", { in: "c1", in2: "band", operator: "in", result: "rim" }, gilt);
-    el("feOffset", { in: "SourceAlpha", dx: 3, dy: 3, result: "o2" }, gilt);
-    el("feComposite", { in: "SourceAlpha", in2: "o2", operator: "out", result: "lit" }, gilt);
-    el("feFlood", { "flood-color": "#fffaf0", "flood-opacity": 0.6, result: "c2" }, gilt);
-    el("feComposite", { in: "c2", in2: "lit", operator: "in", result: "hi" }, gilt);
-    const m3 = el("feMerge", {}, gilt); for (const n of ["SourceGraphic", "rim", "hi"]) el("feMergeNode", { in: n }, m3);
-  }
+  // how each style lights the figures (the filter goes on each scene's world group; light comes from the upper left)
+  const filter = (id, build) => { const f = el("filter", { id, x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs), on = (tag, a) => el(tag, a, f); build(on); };
+  const band = (on, dx, dy, blur, color, alpha, out) => {  // the strip of every shape that faces away from (dx, dy)
+    on("feOffset", { in: "SourceAlpha", dx, dy, result: "o" }); if (blur) on("feGaussianBlur", { in: "o", stdDeviation: blur, result: "o" });
+    on("feComposite", { in: "SourceAlpha", in2: "o", operator: "out", result: "e" }); on("feFlood", { "flood-color": color, "flood-opacity": alpha, result: "c" });
+    on("feComposite", { in: "c", in2: "e", operator: "in", result: out });
+  };
+  const stack = (on, names) => { const m = on("feMerge", {}); for (const n of names) el("feMergeNode", { in: n }, m); };
+  if (TH.filter === "paint") filter("paint", on => { band(on, -15, -5, 5, "#1a0d14", 0.5, "shade"); band(on, 4, 3, 0, "#ffe0a0", 0.85, "rim"); stack(on, ["SourceGraphic", "shade", "rim"]); });
+  if (TH.filter === "flat") filter("flat", on => { band(on, -8, -3, 2, "#140a24", 0.3, "shade"); stack(on, ["SourceGraphic", "shade"]); });
+  if (TH.filter === "brush") filter("brush", on => {  // a loose line that boils: the same drawing, redrawn every fourth frame
+    const n = on("feTurbulence", { type: "fractalNoise", baseFrequency: 0.022, numOctaves: 2, seed: 1, result: "n" });
+    on("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 7, xChannelSelector: "R", yChannelSelector: "G" });
+    LOOK.push(f => n.setAttribute("seed", 1 + Math.floor(f / 4) % 5));
+  });
   if (TH.bloom) {  // ink bloom: a noisy edge for the circle the next scene grows inside
     const rg = el("filter", { id: "ragged", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
     el("feTurbulence", { type: "fractalNoise", baseFrequency: 0.011, numOctaves: 2, seed: 4, result: "n" }, rg);
     el("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 90, xChannelSelector: "R", yChannelSelector: "G" }, rg);
   }
-  if (TH.mist) {  // mist bands: mountains dissolve downward into the paper
-    const mg = el("linearGradient", { id: "mist", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    for (const [o, a] of [[0, 0], [0.55, 0.85], [1, 0]]) el("stop", { offset: o, "stop-color": TH.base, "stop-opacity": a }, mg);
-    const wg = el("radialGradient", { id: "wisp" }, defs);  // a drifting wisp: dense core, soft rim
-    for (const [o, a] of [[0, 0.9], [0.6, 0.7], [1, 0]]) el("stop", { offset: o, "stop-color": TH.base, "stop-opacity": a }, wg);
-  }
-  if (TH.halftone) {  // a second plate at another screen angle, heavier toward the bottom (lit from above)
-    const pat2 = el("pattern", { id: "dots2", width: 13, height: 13, patternUnits: "userSpaceOnUse", patternTransform: "rotate(15)" }, defs);
-    el("circle", { cx: 6.5, cy: 6.5, r: 2.8, fill: "#2f6bd8" }, pat2);
-    const ramp = el("linearGradient", { id: "dotramp", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    el("stop", { offset: 0.35, "stop-color": "#fff", "stop-opacity": 0 }, ramp); el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 1 }, ramp);
-    el("rect", { width: W, height: H, fill: "url(#dotramp)" }, el("mask", { id: "dotmask2", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs));
-  }
-  if (TH.grain) el("image", { href: grainUrl(), width: 256, height: 256 }, el("pattern", { id: "grain", width: 256, height: 256, patternUnits: "userSpaceOnUse" }, defs));
   const vig = el("radialGradient", { id: "vignette", cx: 0.5, cy: 0.5, r: 0.75 }, defs);
+  el("filter", { id: "newsprint" }, defs).append(el("feColorMatrix", { type: "matrix", values: "0.30 0.55 0.10 0 0.04  0.29 0.53 0.10 0 0.03  0.26 0.48 0.09 0 0.01  0 0 0 1 0" }));  // a photograph in a newspaper
   el("stop", { offset: 0.55, "stop-color": TH.vignette[0], "stop-opacity": 0 }, vig);
   el("stop", { offset: 1, "stop-color": TH.vignette[0], "stop-opacity": TH.vignette[1] }, vig);
   const world = el("g", {}, stage);
-  const sets = [...new Set(M.scenes.map(s => s.background))];
+  const cutSets = M.scenes.flatMap(s => s.cutaways || []);  // B-roll: other sets and skies a scene cuts away to
+  const sets = [...new Set([...M.scenes.map(s => s.background), ...cutSets.map(c => c.background)])];
   for (const [name, k] of PARALLAX) {
-    if (name === "bg_near") HAZE = el("rect", { width: W, height: H, opacity: 0 }, world);  // depth: air between backdrop and actors
-    const g = el("g", TH.layerAlpha ? { opacity: TH.layerAlpha[LAYERS.length] } : {}, world);  // ink: distance fades into the paper
+    if (name === "bg_near") {  // depth: air between backdrop and actors; behind a face, the colour of what they feel
+      HAZE = el("rect", { width: W, height: H, opacity: 0 }, world);
+      for (const [mood, c] of Object.entries(TH.moods)) {
+        const rg = el("radialGradient", { id: `mood-${mood}`, cx: 0.5, cy: 0.42, r: 0.75 }, defs);
+        for (const [o, tone] of [[0, mix(c, "#ffffff", 0.3)], [0.5, c], [1, mix(c, TH.ink, TH.twos ? 0.06 : 0.42)]]) el("stop", { offset: o, "stop-color": tone }, rg);
+      }
+      RAYS = el("g", { opacity: 0 }, world);  // strong feelings get slow rays behind the head
+      const spin = el("g", {}, RAYS);
+      for (let i = 0; i < 14; i++) el("path", { d: `M0 0 L${1500 * Math.cos((i * Math.PI) / 7 - 0.1)} ${1500 * Math.sin((i * Math.PI) / 7 - 0.1)} L${1500 * Math.cos((i * Math.PI) / 7 + 0.1)} ${1500 * Math.sin((i * Math.PI) / 7 + 0.1)} Z`, fill: "#ffffff" }, spin);
+      if (TH.style === "flat") {  // a comic panel of feeling: ink lines close in on the face, redrawn every 6 frames
+        INKLINES = el("g", { opacity: 0 }, world);
+        const sets = focusLines(INKLINES);
+        LOOK.push(f => sets.forEach((p, i) => p.setAttribute("display", (Math.floor(f / 6) % 2) === i ? "inline" : "none")));
+      }
+      LOOK.push(f => { if (RAYS.getAttribute("opacity") !== "0") spin.setAttribute("transform", `translate(${W / 2} ${H * 0.42}) rotate(${(f * 0.16).toFixed(2)})`); });
+    }
+    const g = el("g", {}, world);
     LAYERS.push({ g, k });
-    if (name === "bg_far") for (const sky of new Set(M.scenes.map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
+    if (name === "bg_far") for (const sky of new Set([...M.scenes, ...cutSets].map(s => s.sky).filter(Boolean))) SKY[sky] = buildSky(sky, g);
     for (const set of sets) {
       const holder = el("g", { display: "none", class: "bgset" }, g);
       const svg = await loadSvg(`backgrounds/${set}/${name}.svg`);
       for (const [a, v] of [["x", -240], ["y", 0], ["width", 2400], ["height", 1080]]) svg.setAttribute(a, v);
+      repaint(svg, TH.ramps?.[name]);
       holder.append(svg);
       (BG[set] ||= []).push(holder);
+      const runs = [...svg.querySelectorAll(".scroll")].map(n => [n, +n.dataset.w, +n.dataset.v]);  // what a train window passes: a strip drawn twice, w wide, v a frame
+      if (runs.length) LOOK.push(f => { if (holder.getAttribute("display") !== "none") for (const [n, w, v] of runs) n.setAttribute("transform", `translate(${(-(f * v) % w).toFixed(1)} 0)`); });
+      const amb = [...svg.querySelectorAll(".sway,.bob,.ripple")].map((n, i) => [n, n.getAttribute("class"), n.dataset.p || "0 0", i * 1.7]);
+      if (amb.length) LOOK.push(f => {  // the set breathes: palms and reeds sway, boats bob, water runs (only while shown)
+        if (holder.getAttribute("display") === "none") return;
+        for (const [n, k, p, ph] of amb) n.setAttribute("transform", k === "sway" ? `rotate(${(1.8 * Math.sin(f / 38 + ph)).toFixed(2)} ${p})`
+          : k === "bob" ? `translate(0 ${(5 * Math.sin(f / 26 + ph)).toFixed(1)})` : `translate(${(24 * Math.sin(f / 60 + ph)).toFixed(1)} ${(3 * Math.sin(f / 21 + ph)).toFixed(1)})`);
+      });
     }
-    if (TH.mist && name !== "bg_near") el("rect", { x: -240, y: name === "bg_far" ? 420 : 630, width: 2400, height: name === "bg_far" ? 380 : 240, fill: "url(#mist)", opacity: name === "bg_far" ? 0.75 : 0.5 }, g);
-    if (TH.mist && name !== "bg_near") {  // wisps drift through the bands on ones (the figures stay on twos): the paper is never still
-      const far = name === "bg_far", r = rng(far ? 31 : 37);
-      const wisps = [...Array(4)].map(() => [el("ellipse", { rx: 260 + r() * 220, ry: 24 + r() * 22, fill: "url(#wisp)", opacity: 0.5 + r() * 0.3 }, g),
-                                              r() * 3400, (far ? 470 : 660) + r() * 140, (far ? 0.6 : 0.95) * (0.7 + 0.6 * r())]);
-      // 3400 = the 2400 layer plus a wisp's width each side: one wraps round only when it is wholly off the backdrop
-      LOOK.push(f => wisps.forEach(([e, x, y, v]) => e.setAttribute("transform", `translate(${((x + f * v) % 3400 - 740).toFixed(1)} ${y.toFixed(1)})`)));
-    }
-    if (TH.gouache && name !== "bg_near") el("image", { href: gouacheUrl(), x: -240, y: 0, width: 2400, height: 1080, preserveAspectRatio: "none", class: "blend-soft-light", opacity: 0.6 }, g);  // cel: painted, not inked
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
-  TINT = el("rect", { width: W, height: H, opacity: 0 }, stage);  // light/mood wash over the world, under fx and text
+  // depth: a foreground in front of the actors at 1.35x parallax (grass leaning in from the frame's edges, outdoors only), soft
+  // and dark like something close to the lens; wide shots only, so it never covers a face
+  FRONT = el("g", { opacity: 0.8 }, world);
+  el("filter", { id: "fgsoft", x: -0.2, y: -0.2, width: 1.4, height: 1.4 }, defs).append(el("feGaussianBlur", { stdDeviation: 3 }));
+  const fgc = TH.fg, GRASSY = new Set(["hills", "field", "garden", "river", "forest", "mountain", "isle", "suburb", "farm", "graveyard", "gardentomb", "lakehouse", "indriver", "nightgarden", "ranch"]);  // where grass grows; nothing stands before the lens elsewhere
+  for (const set of sets) {
+    const g = el("g", { display: "none", filter: "url(#fgsoft)" }, FRONT), r = rng(hash(set) + 7), blades = [];
+    for (const [side, x0] of [[-1, -20], [1, 1940]]) {
+      if (!GRASSY.has(set.split("_")[0])) continue;
+      for (let k = 0; k < 9; k++) {  // a tuft of grass leaning out of the frame, each blade on its own sway
+        const bx = x0 - side * (60 + 24 * k + 10 * r()), h = 120 + 130 * r(), lean = side * (20 + 30 * r());
+        const blade = el("path", { d: `M${bx - 16} 1090 Q${bx + lean * 0.4} ${1090 - h * 0.6} ${bx + lean} ${1090 - h} Q${bx + lean * 0.3} ${1090 - h * 0.5} ${bx + 16} 1090Z`, fill: fgc }, g);
+        blades.push([blade, bx, r() * 6]);
+      }
+    }
+    FG[set] = g;
+    LOOK.push(f => { if (g.getAttribute("display") !== "none") blades.forEach(([b, bx, ph]) => b.setAttribute("transform", `rotate(${(2.2 * Math.sin(f / 26 + ph)).toFixed(2)} ${bx} 1090)`)); });
+  }
+  TINT = el("rect", { width: W, height: H, opacity: 0, class: "blend-multiply" }, stage);  // light/mood wash over the world, under fx and text
   el("rect", { width: W, height: H, fill: "url(#vignette)" }, stage);
   const fxLayer = el("g", {}, stage);
-  for (const [color, alpha, mode] of TH.grade) el("rect", { width: W, height: H, fill: color, opacity: alpha, class: `blend-${mode}` }, stage);
-  if (TH.sun) {  // ink: a vermilion sun painted over the wash (after the grade, so it keeps its colour), riding the far layer
-    SUN = el("g", { class: "blend-multiply" }, stage);
-    for (const [name, sk] of Object.entries(TH.skies)) if (name !== "night" && sk.orb) { const [x, y, r, c] = sk.orb; el("circle", { cx: x, cy: y, r, fill: c, opacity: 0.88, "data-sky": name }, SUN); }
+  if (TH.shaft) {  // one strong beam from the sun's side, breathing; cold and faint at night
+    const lg = el("linearGradient", { id: "shaft", x1: 1, y1: 0, x2: 0.25, y2: 1 }, defs);
+    for (const [o, a] of [[0, 0.6], [0.45, 0.2], [1, 0]]) el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, lg);
+    SHAFT = el("g", { class: "blend-soft-light" }, stage);
+    const beams = [[1500, 2050, 260, 1120], [1120, 1330, -260, 130], [1750, 1830, 1180, 1330]].map(([a, b, c, d]) => el("path", { d: `M${a} -40 L${b} -40 L${d} 1120 L${c} 1120 Z`, fill: "url(#shaft)" }, SHAFT));
+    LOOK.push(f => beams.forEach((b, i) => { b.setAttribute("transform", `translate(${(26 * Math.sin(f / 70 + i * 2)).toFixed(1)} 0)`); b.setAttribute("opacity", (0.8 + 0.2 * Math.sin(f / 41 + i)).toFixed(3)); }));
   }
   if (TH.pigment) el("image", { href: pigmentUrl(), width: W, height: H, preserveAspectRatio: "none", class: "blend-multiply", opacity: 0.7 }, stage);
-  if (TH.paper) el("image", { href: (TH.paper === "print" ? printUrl : paperUrl)(), width: W, height: H, preserveAspectRatio: "none", class: "blend-multiply" }, stage);  // the sheet it is all painted on
   const look = el("g", {}, stage);  // film texture of the theme (screen space, frame-driven)
-  if (TH.halftone) {
-    el("rect", { width: W, height: H, fill: "url(#dots)", mask: "url(#dotmask)", opacity: 0.22, class: "blend-multiply" }, look);
-    el("rect", { width: W, height: H, fill: "url(#dots2)", mask: "url(#dotmask2)", opacity: 0.16, class: "blend-multiply" }, look);
-  }
-  if (TH.grain) {  // 35 mm grain, a new patch of it every frame
-    const gr = el("rect", { width: W, height: H, fill: "url(#grain)", opacity: TH.grain, class: "blend-overlay" }, look);
-    const pat = defs.querySelector("#grain");
-    LOOK.push(f => pat.setAttribute("patternTransform", `translate(${(rand(f, 5) * 256).toFixed(0)} ${(rand(f, 6) * 256).toFixed(0)})`));
-    void gr;
-  }
-  if (TH.film) {  // old film: exposure flicker, dust specks, the odd scratch
-    const flick = el("rect", { width: W, height: H, fill: "#000" }, look);
-    const specks = [...Array(7)].map(() => el("circle", { fill: "#111" }, look));
-    const scratch = el("rect", { width: 2, height: H, fill: "#d8d2c4" }, look);
-    LOOK.push(f => {
-      flick.setAttribute("opacity", (0.02 + 0.05 * rand(f, 91)).toFixed(3));
-      specks.forEach((c, k) => { const on = rand(f, k + 3) < 0.35; c.setAttribute("opacity", on ? 0.55 : 0); if (on) { c.setAttribute("cx", (rand(f, k + 40) * W).toFixed(0)); c.setAttribute("cy", (rand(f, k + 80) * H).toFixed(0)); c.setAttribute("r", (1 + 3 * rand(f, k + 120)).toFixed(1)); c.setAttribute("fill", rand(f, k + 7) < 0.5 ? "#111" : "#e8e2d4"); } });
-      const s = Math.floor(f / 9), on = rand(s, 77) < 0.25; scratch.setAttribute("opacity", on ? 0.18 : 0); scratch.setAttribute("x", (rand(s, 78) * W).toFixed(0));
-    });
-  }
   if (TH.motes) {  // dust in the light, drifting up
     const r = rng(23), motes = [...Array(28)].map(() => [el("circle", { r: 1.5 + r() * 2.5, fill: "#fff3c8" }, look), r() * W, r() * H, r() * 6]);
     LOOK.push(f => { const t = f / 30; motes.forEach(([c, x, y, ph]) => { c.setAttribute("cx", (x + 14 * Math.sin(t * 0.4 + ph)).toFixed(1)); c.setAttribute("cy", (((y - t * 10) % H + H) % H).toFixed(1)); c.setAttribute("opacity", (0.18 + 0.22 * Math.max(0, Math.sin(t * 0.7 + ph))).toFixed(3)); }); });
@@ -1020,25 +1268,8 @@ async function init() {
     const m = el("mask", { id: "bloom", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs);
     el("rect", { width: W, height: H, fill: "#fff" }, m);
     BLOOM = [el("circle", { cx: W / 2, cy: H * 0.48, r: 0, fill: "#000", filter: "url(#ragged)" }, m),
-             el("circle", { cx: W / 2, cy: H * 0.48, r: 0, fill: "none", stroke: "#2a241e", "stroke-width": 14, opacity: 0, filter: "url(#ragged)" }, stage)];
+             el("circle", { cx: W / 2, cy: H * 0.48, r: 0, fill: "none", stroke: TH.accent, "stroke-width": 18, opacity: 0, filter: "url(#ragged)" }, stage)];
     DIPR.setAttribute("mask", "url(#bloom)");
-  }
-  if (TH.gilt) {  // the picture's own border: laid gold between ink rules, a vermilion fillet, a row of white-lead pearls
-    const b = Math.round(Math.min(W, H) * 0.042), fr = `M0 0H${W}V${H}H0Z M${b} ${b}V${H - b}H${W - b}V${b}Z`, bg = el("g", {}, stage);
-    el("path", { d: fr, fill: "url(#leaf)", "fill-rule": "evenodd" }, bg);
-    el("path", { d: fr, fill: "url(#sheen)", "fill-rule": "evenodd" }, bg);
-    el("rect", { x: 4, y: 4, width: W - 8, height: H - 8, fill: "none", stroke: "#2a1a10", "stroke-width": 5 }, bg);
-    el("rect", { x: b / 2, y: b / 2, width: W - b, height: H - b, fill: "none", stroke: "#fff6dc", "stroke-width": 4, "stroke-dasharray": "0.1 17", "stroke-linecap": "round", opacity: 0.9 }, bg);
-    el("rect", { x: b, y: b, width: W - 2 * b, height: H - 2 * b, fill: "none", stroke: "#2a1a10", "stroke-width": 6 }, bg);
-    el("rect", { x: b + 7, y: b + 7, width: W - 2 * b - 14, height: H - 2 * b - 14, fill: "none", stroke: "#c8321f", "stroke-width": 4 }, bg);
-  }
-  if (TH.letterbox && W > H) {  // cinema bars on long videos; captions sit just above the lower one
-    const bar = Math.round(H * 0.06);
-    el("rect", { width: W, height: bar, fill: TH.bars || "#000" }, stage); el("rect", { y: H - bar, width: W, height: bar, fill: TH.bars || "#000" }, stage);
-  }
-  if (TH.panel) {  // comic: the frame is a panel on a page - paper gutters round it, a heavy border
-    const pg = el("g", {}, stage);
-    PANEL = { gutter: el("path", { fill: "#F3EEE2", "fill-rule": "evenodd" }, pg), border: el("path", { fill: "none", stroke: "#111111", "stroke-width": 7, "stroke-linejoin": "miter" }, pg) };
   }
   const overlay = el("g", {}, stage);
   for (const s of M.scenes) {
@@ -1048,17 +1279,43 @@ async function init() {
       ...s.props.map(d => ({ d, z: d.z ?? 0, prop: true })),
       ...s.characters.map(d => ({ d, z: d.z ?? 2, prop: false })),
     ].sort((a, b) => a.z - b.z);
-    for (const it of items) { const a = it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s); sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a; }
+    for (const it of items) {
+      const last = sc.world.lastChild;
+      const a = it.prop ? await buildProp(it.d, sc.world) : await buildCharacter(it.d, sc.world, s);
+      sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a;
+      it.node = last ? last.nextSibling : sc.world.firstChild;  // its first node (a figure's shadow, else its group)
+      it.cur = it.z;
+    }
+    sc.items = items;  // draw order; a prop's `layer` [[frame, z], ...] moves it (picked up: in front of the holder)
     for (const name of s.fx || []) sc.fxs.push(FX_BUILDERS[name](el("g", {}, sc.fx)));
-    for (const t of s.text) sc.texts.push(buildText(t, sc.overlay, sc));
+    sc.cuts = [];
+    for (const c of s.cutaways || []) {  // each cutaway: its own world of props, shown only during its shot
+      const cw = { world: el("g", { display: "none", ...(TH.filter ? { filter: `url(#${TH.filter})` } : {}) }, near), actors: [] };
+      for (const d of [...c.props].sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) cw.actors.push(await buildProp(d, cw.world));
+      sc.cuts.push(cw);
+    }
+    for (const t of s.text) sc.texts.push(await buildText(t, sc.overlay, sc));
     sc.texts.sort((a, b) => (b.box ? 1 : 0) - (a.box ? 1 : 0));  // caption boxes first: balloons keep clear of them
     SCENES.push(sc);
   }
   await document.fonts.load(`${TH.weight} 60px ${TH.display.split(",")[0]}`);
   await document.fonts.load("700 46px 'Inter'");  // web fonts load on first use: before measuring
-  if (TH.style === "comic") { await document.fonts.load("700 36px 'Comic Neue'"); await document.fonts.load("130px 'Bangers'"); }
+  if (TH.style === "flat") { await document.fonts.load("700 36px 'Comic Neue'"); await document.fonts.load("130px 'Bangers'"); }
   await document.fonts.ready;
   for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.fx); hide(sc.overlay); }
+}
+function layer(sc, f) {  // depth at frame f from each prop's `layer` (a function of f alone: chunks render the same)
+  const moved = [];
+  for (const it of sc.items) {
+    if (!it.d.layer?.length) continue;
+    let z = it.z;
+    for (const [fr, zz] of it.d.layer) if (fr <= f) z = zz;
+    if (z !== it.cur) { it.cur = z; moved.push(it); }
+  }
+  for (const it of moved) {
+    const next = sc.items.reduce((m, o) => o !== it && o.cur > it.cur && (!m || o.cur < m.cur) ? o : m, null);  // (DOM order = cur order)
+    sc.world.insertBefore(it.node, next ? next.node : null);
+  }
 }
 function renderFrame(frameNumber, fps = 30) {
   if (!M) throw new Error("stage not ready: await window.stageReady first");
@@ -1066,28 +1323,31 @@ function renderFrame(frameNumber, fps = 30) {
   let i = SCENES.findIndex(sc => f < sc.d.end_frame);
   if (i < 0) i = SCENES.length - 1;
   const sc = SCENES[i], s = sc.d;
-  if (i !== current) {
-    SCENES.forEach((o, j) => { for (const k of ["world", "fx", "overlay"]) o[k].setAttribute("display", j === i ? "inline" : "none"); });
-    for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === s.background ? "inline" : "none"));
-    for (const [name, g] of Object.entries(SKY)) g.setAttribute("display", name === s.sky ? "inline" : "none");
-    const [color, alpha] = s.sky ? skyOf(s.sky).tint : ["#000", 0];
-    if (SUN) for (const c of SUN.children) c.setAttribute("display", c.getAttribute("data-sky") === s.sky ? "inline" : "none");
-    TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);
-    current = i;
-  }
   // coverage: the scene's shots cut on their start frames; each shot eases its own camera move
   const shots = s.shots || [{ start_frame: s.start_frame, camera: s.camera, camera_end: s.camera_end, camera_frames: s.camera_frames }];
   let k = 0;
   while (k + 1 < shots.length && shots[k + 1].start_frame <= f) k++;
   const sh = shots[k], shotEnd = k + 1 < shots.length ? shots[k + 1].start_frame : s.end_frame;
+  const cut = sh.cutaway != null ? s.cutaways[sh.cutaway] : null, view = cut ? sc.cuts[sh.cutaway] : sc;
+  const bg = cut ? cut.background : s.background, sky = cut ? cut.sky || s.sky : s.sky, key = `${i}|${bg}|${sky}|${sh.cutaway ?? -1}`;
+  if (key !== current) {  // a new scene, or a cutaway to (or back from) another set
+    SCENES.forEach((o, j) => {
+      for (const n of ["world", "fx", "overlay"]) o[n].setAttribute("display", j === i ? "inline" : "none");
+      o.cuts.forEach(c => c.world.setAttribute("display", "none"));
+    });
+    if (cut) { sc.world.setAttribute("display", "none"); view.world.setAttribute("display", "inline"); if (sky !== s.sky) sc.fx.setAttribute("display", "none"); }
+    for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === bg ? "inline" : "none"));
+    for (const [set, g] of Object.entries(FG)) g.setAttribute("display", set === bg ? "inline" : "none");
+    for (const [name, g] of Object.entries(SKY)) g.setAttribute("display", name === sky ? "inline" : "none");
+    const [color, alpha] = sky ? skyOf(sky).tint : ["#000", 0];
+    if (SHAFT) { SHAFT.setAttribute("opacity", { night: 0.25, storm: 0.3 }[sky] ?? 1); document.querySelectorAll("#shaft stop").forEach(n => n.setAttribute("stop-color", sky === "night" ? "#bfe6ff" : "#fff3cc")); }
+    TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);
+    current = key;
+  }
   const c0 = sh.camera, c1 = sh.camera_end || sh.camera;
   const [ca, cb] = sh.camera_frames || [sh.start_frame, shotEnd];
   const e = EASE[c1.easing || "easeInOutCubic"](clamp01((f - ca) / Math.max(1, cb - ca)));
   const cam = { x: lerp(c0.x, c1.x, e), y: lerp(c0.y, c1.y, e), zoom: lerp(c0.zoom, c1.zoom, e) };
-  if (TH.handheld) {  // a held camera: slow, small, never the same twice
-    cam.x += TH.handheld * (0.6 * Math.sin(f * 0.031 + 1.3) + 0.4 * Math.sin(f * 0.077)) / cam.zoom;
-    cam.y += TH.handheld * (0.6 * Math.sin(f * 0.023 + 0.4) + 0.4 * Math.sin(f * 0.061 + 2.1)) / cam.zoom;
-  }
   // impact: a sound effect, an explosion or a blow lands with a short, decaying jolt of the camera
   let jolt = 0;
   for (const t of s.text) if (t.style === "sfx" && !/^(WH|SW|FW|ZO|ZI|VR)/i.test(t.text) && f >= t.enter_frame && f < t.enter_frame + 14) jolt = Math.max(jolt, 1 - (f - t.enter_frame) / 14);
@@ -1097,28 +1357,36 @@ function renderFrame(frameNumber, fps = 30) {
   // visible in a close-up anyway, so close shots go without it
   if (TH.filter) {
     const ink = cam.zoom > 2 ? "none" : `url(#${TH.filter})`;
-    if (sc.world.getAttribute("filter") !== ink) sc.world.setAttribute("filter", ink);
+    if (view.world.getAttribute("filter") !== ink) view.world.setAttribute("filter", ink);
   }
-  HAZE.setAttribute("fill", s.sky ? skyOf(s.sky).bottom : TH.dip);
-  HAZE.setAttribute("opacity", sh.focus ? 0.32 : 0);
-  for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
-  if (SUN) SUN.setAttribute("transform", LAYERS[0].g.getAttribute("transform"));
+  // behind a medium or closer shot the set drops back: shaded (paint, flat), or gone under a card of flat colour (brush).
+  // The step between shot sizes is also what makes a cut read as a cut (the gate's scene score)
+  const [veil, medium, close] = TH.focus, tight = sh.focus && sh.shot !== "medium";
+  const mood = tight && TH.moods[sh.mood] ? sh.mood : null;
+  HAZE.setAttribute("fill", mood ? `url(#mood-${mood})` : veil);
+  HAZE.setAttribute("opacity", mood ? TH.card : tight ? close : sh.focus ? medium : 0);
+  RAYS.setAttribute("opacity", mood && ["joy", "anger", "fear", "will"].includes(mood) && !TH.twos ? 0.13 : 0);
+  INKLINES?.setAttribute("opacity", mood ? 0.4 : 0);
+  // depth (a theme's `depth`, 0-1): the camera steps in, so a far layer grows less than the people and more of the place
+  // stays behind them. The layers meet at SEAM, below the floor's edge, and always cover the frame's top and foot
+  const SEAM = 870, seam = H / 2 + cam.zoom * (SEAM - H / 2 - cam.y);
+  for (const { g, k } of LAYERS) {
+    if (!TH.depth || k === 1) { g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`); continue; }
+    const z = cam.zoom ** (1 - TH.depth * (1 - k)), y = Math.max(H * (1 - z), Math.min(0, seam - z * SEAM));
+    g.setAttribute("transform", `translate(${(W / 2 + z * (-960 - cam.x * k)).toFixed(3)} ${y.toFixed(3)}) scale(${z.toFixed(5)})`);
+  }
+  const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
+  FRONT.setAttribute("display", wide ? "inline" : "none");
+  if (wide) FRONT.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * 1.35} ${-540 - cam.y * 1.35})`);
   CAM = cam; BOXBOTTOM = 0;
-  if (PANEL) {  // each new shot lands as a new panel: the gutter closes in over 7 frames; some panels cut on a slant
-    const g0 = Math.round(20 * Math.min(W, H) / 1080), p = EASE.easeOutCubic(clamp01((f - sh.start_frame) / 7));
-    const gg = lerp(g0 * 3.5, g0, p), v = sh.shot === "establishing" ? 0 : hash(`${s.id}:${k}`) % 4, sl = 0.04 * W;
-    PANEL_G = gg;
-    const pts = [[gg + (v === 1 ? sl : 0), gg], [W - gg, gg], [W - gg - (v === 2 ? sl : 0), H - gg], [gg, H - gg]];
-    const poly = `M${pts.map(q => q.map(n => n.toFixed(1)).join(" ")).join(" L")} Z`;
-    PANEL.gutter.setAttribute("d", `M0 0 H${W} V${H} H0 Z ${poly}`);
-    PANEL.border.setAttribute("d", poly);
-  }
-  for (const a of sc.actors) a.render(s, f, t);
+  if (view === sc) layer(sc, f);
+  for (const a of view.actors) a.render(s, f, t);
   for (const fx of sc.fxs) fx((f - s.start_frame) / M.fps);
   for (const a of sc.texts) a.render(s, f, t);
   const next = SCENES[i + 1]?.d;
-  let dip = s.transition === "dip" ? 1 - (f - s.start_frame) / DIP : 0;
-  if (next?.transition === "dip") dip = Math.max(dip, 1 - (s.end_frame - 1 - f) / DIP);
+  // a chapter dips through the theme colour; inside it a scene (gospel, zen) fades most of the way, never to a held flat frame
+  const D = TH.dipLen || DIP, depth = tr => tr === "dip" ? 1 : tr === "fade" ? 0.85 : 0;
+  let dip = Math.max(depth(s.transition) * (1 - (f - s.start_frame) / D), depth(next?.transition) * (1 - (s.end_frame - 1 - f) / D));
   const last = SCENES[SCENES.length - 1].d.end_frame;
   dip = Math.max(dip, 1 - f / 15, 1 - (last - 1 - f) / 24);  // fade up from the theme colour at the start, out at the end
   const dd = EASE.easeInOutCubic(clamp01(dip));

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: Folder under videos/ holding script.json
+        description: Video id (<genre>/videos/<id> holds script.json)
         required: true
         type: string
       voice:

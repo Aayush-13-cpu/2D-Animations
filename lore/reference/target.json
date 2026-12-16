@@ -1,0 +1,34 @@
+{
+ "about": "The target: lore/reference/ (The ENTIRE History Of DOCTOR DOOM, a top 2D explainer), measured by review/study.py. A render passes a metric when it reaches reference x min (or stays under reference x max), after `allowance`. Re-measured 2026-12-16 with study.py's calibrated cut detector (an abrupt change between two frames; ffmpeg's scene score missed cuts on flat art), cuts left out of the motion figures.",
+ "reference": {
+  "cuts_per_min": 30.8,
+  "shot_s_median": 1.83,
+  "camera_moving_share": 0.45,
+  "inside_motion_median": 50.11,
+  "still_share (no camera, inside < 1)": 0.0,
+  "frame_use (grid cells with detail)": 0.77,
+  "saturation_mean": 0.404,
+  "inside_motion_p90": 103.05
+ },
+ "gate": {
+  "cuts_per_min": {
+   "min": 0.85
+  },
+  "shot_s_median": {
+   "max": 1.35
+  },
+  "camera_moving_share": {
+   "min": 0.85
+  },
+  "inside_motion_median": {
+   "min": 0.8
+  },
+  "still_share (no camera, inside < 1)": {
+   "max": 2.0
+  },
+  "frame_use (grid cells with detail)": {
+   "min": 0.92
+  }
+ },
+ "allowance": {}
+}

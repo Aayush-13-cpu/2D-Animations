@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """One command: make the next 2D videos, entirely on GitHub's runners (nothing renders here).
 
-Every video is a script in this repo, videos/<id>/script.json (format: schemas/script_schema.py). For each channel
-(jesus, osho, lore) it picks the next scripts not made yet, in their "order", validates them, starts one
+Every video is a script in this repo, <genre>/videos/<id>/script.json (format: schemas/script_schema.py), one folder per
+genre: gospel/ (channel jesus), zen/ (osho), lore/ (lore), each with reference/ (the video it aims at). For each channel it picks the next scripts not made yet, in their "order", validates them, starts one
 "3 - Make Video" run per pick (Kokoro narration -> render), waits, publishes the finished MP4s as the GitHub release
 videos-<date> (nothing is downloaded) and records them in generated.txt.
 
   ./generate.py                    the next video of each channel (3 videos)
   ./generate.py --per-channel 5    up to 5 per channel
+  ./generate.py --genre zen        only one genre (gospel, zen or lore)
   ./generate.py --status           what has been made and what is next
   ./generate.py --dry-run          show the picks, start nothing
   ./generate.py --no-wait          start the runs and exit (release later with workflow 4)
@@ -26,7 +27,8 @@ import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "schemas"))
-CHANNELS = ("jesus", "osho", "lore")
+GENRE = {"jesus": "gospel", "osho": "zen", "lore": "lore"}  # channel -> its genre folder
+CHANNELS = tuple(GENRE)
 STATE = os.path.join(ROOT, "generated.txt")  # "<channel> long <id> <date>"
 WORKFLOW = "3_make_video.yml"
 RELEASE = "4_release_videos.yml"  # publishes the finished videos as the GitHub release videos-<date>
@@ -39,6 +41,10 @@ def sh(*cmd, out=False):
     return r.stdout.strip() if out else ""
 
 
+def branch():  # the runs use this checkout's branch: the engine and scripts they render are the ones here
+    return sh("git", "rev-parse", "--abbrev-ref", "HEAD", out=True)
+
+
 def made():
     if not os.path.exists(STATE):
         return set()
@@ -48,7 +54,7 @@ def made():
 def queue(channel):
     """The channel's scripts, in order."""
     found = []
-    for path in glob.glob(os.path.join(ROOT, "videos", "*", "script.json")):
+    for path in glob.glob(os.path.join(ROOT, GENRE[channel], "videos", "*", "script.json")):
         with open(path, encoding="utf-8") as f:
             d = json.load(f)
         if d.get("channel") == channel:
@@ -56,9 +62,9 @@ def queue(channel):
     return [vid for _, vid in sorted(found)]
 
 
-def picks(n):
+def picks(n, channels=CHANNELS):
     done = made()
-    return [(ch, vid) for ch in CHANNELS for vid in [v for v in queue(ch) if v not in done][:n]]
+    return [(ch, vid) for ch in channels for vid in [v for v in queue(ch) if v not in done][:n]]
 
 
 def status():
@@ -71,7 +77,7 @@ def status():
 
 def start(pick, since):
     _, vid = pick
-    sh("gh", "workflow", "run", WORKFLOW, "--ref", "main", "-f", f"video={vid}")
+    sh("gh", "workflow", "run", WORKFLOW, "--ref", branch(), "-f", f"video={vid}")
     title = f"make {vid}"
     for _ in range(40):  # the run appears a few seconds after dispatch
         time.sleep(3)
@@ -89,10 +95,11 @@ def main():
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-wait", action="store_true")
+    ap.add_argument("--genre", choices=sorted(set(GENRE.values())), help="only this genre's channel")
     a = ap.parse_args()
     if a.status:
         return status()
-    chosen = picks(a.per_channel)
+    chosen = picks(a.per_channel, [c for c in CHANNELS if a.genre in (None, GENRE[c])])
     if not chosen:
         return print("Every script has been made.")
     for channel, vid in chosen:
@@ -134,7 +141,7 @@ def main():
     if done:  # publish on GitHub (a release keeps them; artifacts expire in a day): nothing is downloaded here
         tag = f"videos-{day}"
         since = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        sh("gh", "workflow", "run", RELEASE, "--ref", "main", "-f", f"tag={tag}", "-f", "videos=" + " ".join(
+        sh("gh", "workflow", "run", RELEASE, "--ref", branch(), "-f", f"tag={tag}", "-f", "videos=" + " ".join(
             f"{rid}:{vid}:{channel}-{vid}" for rid, (channel, vid) in done))
         rid = None
         for _ in range(40):

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: Folder under videos/ holding script.json
+        description: Video id (<genre>/videos/<id> holds script.json)
         required: true
         type: string
       voice:
@@ -72,14 +72,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in beats.json timestamps.json; do
-            [ -f "videos/$VIDEO/$f" ] && git add "videos/$VIDEO/$f"
+            for p in */videos/"$VIDEO"/$f; do [ -f "$p" ] && git add "$p"; done
           done
           git diff --cached --quiet || git commit -m "Narrate $VIDEO ($VOICE x$SPEED)"
           # parallel runs for other videos push to main too: rebase and retry
           for i in 1 2 3 4 5; do git pull --rebase --quiet && git push && break; sleep $((i * 5)); done
 
       - name: Convert voiceover to compact audio
-        run: ffmpeg -y -i "videos/$VIDEO/voice.wav" -c:a aac -b:a 128k voiceover.m4a
+        run: ffmpeg -y -i */videos/"$VIDEO"/voice.wav -c:a aac -b:a 128k voiceover.m4a
 
       - name: Prune previous voiceover artifacts for this video
         env:
