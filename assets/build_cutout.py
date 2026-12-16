@@ -274,6 +274,9 @@ HANDS = {
 }
 
 
+STAFFS = {"moses": 206, "shepherd": 226, "blind": 160, "beggar": 118}  # drawn in the right forearm: its top, above the feet
+
+
 def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str, genre: str = "lore") -> str:
     hair = HAIR["brown"] if kind in ("jesus", "shepherd") else HAIR["dark"]
     back, top, beard, held, waist, behind = [], [], "", "", "", ""  # behind: drawn first inside the torso (capes)
@@ -619,9 +622,11 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
         hands = "".join(f'<g id="hand_{side}_{k}"{"" if k == "rest" else " display=\"none\""} transform="translate({(sh + 9) * s} -42) scale({s * big:.2f} {big:.2f})">{v}</g>' for k, v in HANDS.items())
         crook = f'<path d="M{(sh + 1) * s} -73 Q{(sh + 5) * s} -70 {(sh + 11) * s} -71" fill="none" stroke="{deep}" stroke-width="1.8"/>' if length != "suit" else ""
         return (f'<g id="arm_{side}" data-pivot="{sh * s} -92">{limb(sh * s, -91, (sh + 6) * s, -65, 8.2 * thick, 6.8 * thick, shade)}{crook}'
-                f'<g id="forearm_{side}" data-pivot="{(sh + 6) * s} -65">{held if s > 0 else ""}<g fill="{skin}" stroke-width="{sw * 0.8:.2f}">{hands}</g>'
+                f'<g id="forearm_{side}" data-pivot="{(sh + 6) * s} -65">{f'<g class="tool{stands}">{held}</g>' if s > 0 and held else ""}<g fill="{skin}" stroke-width="{sw * 0.8:.2f}">{hands}</g>'
                 f'{limb((sh + 6) * s, -65, (sh + 8.6) * s, -51.5, 6.8 * thick, sleeve * thick, shade, True)}</g></g>')
     held = f'<g transform="translate({sh - 30} 0)">' + held.replace("M5 ", "M39 ").replace("L5 ", "L39 ").replace("Q5 ", "Q39 ").replace(" 24 -226", " 58 -226") + "</g>" if held else ""
+    # a staff stands on the floor whatever the arm does (stage.html): its top, and how far out it keeps clear of the face
+    stands = f' staff" data-top="{STAFFS[kind]}" data-clear="{46 * kx / kb + 8:.0f}' if kind in STAFFS else ""
     shoe = darken(pants, 0.45) if length == "suit" else "#4a3322" if genre != "lore" else "#2b2430"
 
     bare_leg = skin if genre == "gospel" and length == "short" and pants == shade else pants
@@ -652,6 +657,13 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     return svg("-130 -240 260 250",
                f'<g id="char_root" data-pivot="0 0" stroke="{LINE}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
                f'<g transform="scale({kb})">{legs}{torso}{head}<g id="arms" data-pivot="0 -30">{arm(-1)}{arm(1)}</g></g></g>')  # hands pass in front of a beard
+
+
+def dressed(art: str, over: str) -> str:
+    """Something sewn onto the clothes (patches, fur): part of the torso, so it folds with the robe when they sit."""
+    neck = '<path d="M-9 -106 L9 -106'
+    assert art.count(neck) == 1
+    return art.replace(neck, over + neck)
 
 
 # ---------------------------------------------------------------- props (base at 0,0 unless sky objects)
@@ -696,7 +708,6 @@ PROPS: dict[str, tuple[str, str, str]] = {  # name: (viewBox, body, anchor)
     "mirror": ("-40 -116 80 118", g(f'<path d="M-6 0 L-6 -50 L6 -50 L6 0 Z M-24 0 L24 0" fill="{P["wood"]}" stroke-width="3"/><circle cx="0" cy="-80" r="32" fill="#c9a640"/><circle cx="0" cy="-80" r="24" fill="#e8eef2"/><path d="M-12 -92 L4 -98" stroke="{WHITE}" stroke-width="4"/>'), "0 0"),
     "gate": ("-150 -264 300 266", g(f'<path d="M-100 0 L-100 -200 L-80 -200 L-80 0 Z M80 0 L80 -200 L100 -200 L100 0 Z" fill="#c0392b"/><path d="M-140 -210 Q0 -230 140 -210 L146 -238 Q0 -256 -146 -238 Z" fill="#2b2118"/><path d="M-120 -176 L120 -176 L120 -160 L-120 -160 Z" fill="#c0392b"/>'), "0 0"),
     "pagoda": ("-120 -344 240 346", g("".join(f'<path d="M-{70 - i * 14} -{i * 100} L-{70 - i * 14} -{i * 100 + 70} L{70 - i * 14} -{i * 100 + 70} L{70 - i * 14} -{i * 100} Z" fill="#e4cfa6"/><path d="M-{110 - i * 16} -{i * 100 + 66} Q0 -{i * 100 + 92} {110 - i * 16} -{i * 100 + 66} L{80 - i * 14} -{i * 100 + 96} L-{80 - i * 14} -{i * 100 + 96} Z" fill="#8a2c2c"/>' for i in range(3)) + '<path d="M0 -296 L0 -336" stroke-width="5"/><path d="M-14 0 L-14 -40 L14 -40 L14 0 Z" fill="#6e4a28"/>'), "0 0"),
-    "donkey": ("-90 -134 196 136", g(f'<path d="M-50 -40 L-50 0 M-30 -40 L-30 0 M30 -40 L30 0 M48 -40 L48 0" stroke="#6e6258" stroke-width="8"/><path d="M-66 -44 Q-70 -86 -20 -84 L40 -84 Q70 -84 64 -44 Q30 -30 -66 -44 Z" fill="#9a8e82"/><path d="M50 -80 L76 -116 L92 -100 L72 -66 Z" fill="#9a8e82"/><path d="M72 -112 L68 -128 M80 -108 L84 -126" stroke="#6e6258" stroke-width="5"/><circle cx="82" cy="-102" r="2.2" fill="{INK}" stroke="none"/>'), "0 0"),
     "drum": ("-60 -110 120 112", g(f'<path d="M-40 0 L-30 -30 M40 0 L30 -30" stroke="{P["wood_dark"]}" stroke-width="7"/><ellipse cx="0" cy="-64" rx="44" ry="40" fill="#a33b3b"/><ellipse cx="0" cy="-64" rx="30" ry="34" fill="#f2e2b8"/>'), "0 0"),
     "well": ("-80 -184 160 186", g(f'<path d="M-50 -60 L-50 -150 M50 -60 L50 -150" stroke="{P["wood_dark"]}" stroke-width="7"/><path d="M-70 -146 L0 -180 L70 -146 Z" fill="#8a2c2c"/><path d="M-60 0 L-60 -60 L60 -60 L60 0 Z" fill="{P["stone"]}"/><path d="M-60 -30 L60 -30 M-20 -60 L-20 -30 M20 -30 L20 0" stroke="{P["stone_dark"]}" stroke-width="3"/>'), "0 0"),
     "bucket": ("-26 -42 52 44", g(f'<path d="M-18 -30 L18 -30 L14 0 L-14 0 Z" fill="{P["wood"]}"/><path d="M-18 -30 Q0 -52 18 -30" fill="none" stroke-width="3"/><path d="M-16 -16 L16 -16" stroke="{P["wood_dark"]}" stroke-width="3"/>'), "0 0"),
@@ -762,7 +773,8 @@ PROPS.update({  # the rest of the content repos' cast vocabulary
     "eagle": ("-90 -40 180 70", g(f'<path d="M-84 -6 Q-40 -38 -8 -6 Q0 -14 8 -6 Q40 -38 84 -6 Q40 -14 10 10 L0 24 L-10 10 Q-40 -14 -84 -6 Z" fill="#6e4a28"/><circle cx="0" cy="-10" r="8" fill="{WHITE}"/><path d="M4 -10 L12 -6 L4 -4 Z" fill="{P["gold"]}"/>'), "0 0"),
     "butterfly": ("-24 -20 48 40", g(f'<path d="M0 0 Q-20 -22 -20 -4 Q-20 14 0 0 Q20 -22 20 -4 Q20 14 0 0 Z" fill="#f2a6c0"/><path d="M0 -10 L0 10" stroke-width="3"/>'), "0 0"),
     "basket": ("-40 -44 80 46", g(f'<path d="M-34 -30 L34 -30 L26 0 L-26 0 Z" fill="#c9a640"/><path d="M-30 -18 L30 -18 M-28 -8 L28 -8" stroke="#a8862e" stroke-width="2.5"/><path d="M-26 -30 Q0 -58 26 -30" fill="none" stroke="#a8862e" stroke-width="4"/>'), "0 0"),
-    "mat": ("-90 -16 180 18", g(f'<path d="M-84 0 L-74 -10 L74 -10 L84 0 Z" fill="#c0392b"/><path d="M-60 -5 L60 -5" stroke="{P["gold"]}" stroke-width="2.5"/>'), "0 0"),
+    "mat": ("-106 -32 212 36", g('<path d="M-100 2 L-84 -28 L84 -28 L100 2 Z" fill="#d8b36a"/><path d="M-96 -6 L96 -6 M-92 -13 L92 -13 M-88 -20 L88 -20" stroke="#b98f48" stroke-width="2"/>'
+                                 '<path d="M-100 2 L-84 -28 L-72 -28 L-86 2 Z M100 2 L84 -28 L72 -28 L86 2 Z" fill="#a8432e"/>'), "0 0"),  # seen from above a little: whoever lies on it lies on its middle
     "cushion": ("-44 -48 88 50", g(f'<ellipse cx="0" cy="-22" rx="38" ry="22" fill="#8a2c2c"/><path d="M-34 -22 Q0 -10 34 -22" fill="none" stroke="#5e1e1e" stroke-width="2.5"/>'), "0 0"),
     "jar": ("-30 -76 60 78", g(f'<path d="M-12 -70 L12 -70 L10 -58 Q30 -46 26 -18 Q22 0 0 0 Q-22 0 -26 -18 Q-30 -46 -10 -58 Z" fill="#c26a3a"/><path d="M-22 -34 L22 -34" stroke="#8e4a24" stroke-width="3"/>'), "0 0"),
     "rope": ("-40 -26 80 28", g(f'<ellipse cx="0" cy="-10" rx="34" ry="12" fill="none" stroke="#b08d5a" stroke-width="6"/><ellipse cx="0" cy="-10" rx="20" ry="7" fill="none" stroke="#b08d5a" stroke-width="6"/><path d="M30 -6 Q40 4 34 0" fill="none" stroke="#b08d5a" stroke-width="6"/>'), "0 0"),
@@ -776,8 +788,6 @@ PROPS.update({  # the rest of the content repos' cast vocabulary
     "frog": ("-30 -34 60 36", g(f'<path d="M-24 0 Q-30 -26 0 -26 Q30 -26 24 0 Z" fill="{P["leaf"]}"/><circle cx="-10" cy="-26" r="7" fill="{WHITE}"/><circle cx="10" cy="-26" r="7" fill="{WHITE}"/><circle cx="-10" cy="-26" r="2.5" fill="{INK}" stroke="none"/><circle cx="10" cy="-26" r="2.5" fill="{INK}" stroke="none"/>'), "0 0"),
     "fish": ("-36 -30 72 32", g(f'<path d="M-30 -14 Q0 -32 22 -14 L34 -24 L34 -4 L22 -14 Q0 4 -30 -14 Z" fill="#7aa6c8"/><circle cx="-18" cy="-16" r="2.5" fill="{INK}" stroke="none"/>'), "0 0"),
     "pig": ("-56 -64 112 66", g(f'<path d="M-30 0 L-30 -12 M-10 0 L-10 -12 M14 0 L14 -12 M32 0 L32 -12" stroke="#d98a9a" stroke-width="7"/><ellipse cx="0" cy="-30" rx="44" ry="24" fill="#f2b0bc"/><ellipse cx="42" cy="-34" rx="12" ry="10" fill="#f2b0bc"/><path d="M34 -50 L38 -62 L44 -50 Z" fill="#f2b0bc"/>'), "0 0"),
-    "wolf": ("-70 -84 140 86", g(f'<path d="M-40 0 L-40 -20 M-20 0 L-20 -20 M24 0 L24 -20 M42 0 L42 -20" stroke="#5a5a5a" stroke-width="7"/><path d="M-56 -28 Q-60 -56 -20 -54 L30 -54 Q56 -54 50 -28 Q20 -14 -56 -28 Z" fill="#8a8a8a"/><path d="M-56 -40 Q-74 -46 -66 -60" fill="none" stroke="#8a8a8a" stroke-width="8"/><path d="M40 -50 L66 -60 L54 -40 Z M42 -54 L46 -76 L54 -58 Z" fill="#8a8a8a"/><circle cx="54" cy="-54" r="2" fill="{INK}" stroke="none"/>'), "0 0"),
-    "oxen": ("-90 -126 180 128", g(f'<path d="M-50 0 L-50 -30 M-28 0 L-28 -30 M30 0 L30 -30 M52 0 L52 -30" stroke="#5e3e22" stroke-width="10"/><path d="M-70 -34 Q-74 -86 -20 -84 L40 -84 Q70 -84 66 -34 Q20 -22 -70 -34 Z" fill="#8e5e34"/><path d="M52 -82 Q80 -86 80 -60 Q76 -44 58 -48 Z" fill="#8e5e34"/><path d="M58 -84 Q50 -110 66 -112 M74 -84 Q86 -106 98 -100" fill="none" stroke="#f2efe8" stroke-width="5"/>'), "0 0"),
     "bush": ("-70 -80 140 82", g(f'<path d="M-62 0 Q-74 -40 -40 -50 Q-30 -80 0 -70 Q30 -82 44 -54 Q74 -44 62 0 Z" fill="{P["leaf_dark"]}"/>'), "0 0"),
     "fold": ("-140 -56 280 58", g(f'<path d="M-130 0 L-130 -40 L130 -40 L130 0 Z" fill="{P["stone"]}"/><path d="M-20 0 L-20 -40 L20 -40 L20 0 Z" fill="#6e4a28"/>' + "".join(f'<path d="M{x} -40 L{x} 0" stroke="{P["stone_dark"]}" stroke-width="2.5"/>' for x in (-90, -50, 60, 100)) + f'<path d="M-130 -20 L-20 -20 M20 -20 L130 -20" stroke="{P["stone_dark"]}" stroke-width="2.5"/>'), "0 0"),
     "bamboo": ("-40 -420 80 422", g("".join(f'<path d="M{x} 0 L{x} -{h}" stroke="#7da55a" stroke-width="14"/>' + "".join(f'<path d="M{x - 8} -{k} L{x + 8} -{k}"/>' for k in range(60, h, 70)) for x, h in ((-14, 400), (14, 340))) + f'<path d="M-14 -300 q-40 -10 -56 8 q30 6 56 -8 Z M14 -260 q40 -12 56 6 q-30 6 -56 -6 Z" fill="{P["leaf"]}"/>'), "0 0"),
@@ -923,10 +933,6 @@ PROPS.update({
     "calf": ("-66 -96 132 98", g(f'<path d="M-36 0 L-36 -24 M-18 0 L-18 -24 M22 0 L22 -24 M38 0 L38 -24" stroke="#7a4e2a" stroke-width="8"/>'
                                  f'<path d="M-52 -26 Q-56 -64 -16 -62 L28 -62 Q52 -62 48 -26 Q14 -16 -52 -26 Z" fill="#c8915a"/><path d="M-20 -60 Q-6 -44 10 -60 Z" fill="{WHITE}"/>'
                                  f'<path d="M38 -60 Q60 -64 60 -42 Q56 -30 42 -34 Z" fill="#c8915a"/><circle cx="52" cy="-52" r="2.5" fill="{INK}"/>'), "0 0"),
-    "horse": ("-110 -170 220 172", g(f'<path d="M-62 0 L-60 -60 M-38 0 L-40 -60 M48 0 L46 -60 M70 0 L68 -60" stroke="#5a3a22" stroke-width="11"/>'
-                                     f'<path d="M-84 -62 Q-88 -112 -30 -112 L44 -112 Q88 -110 84 -62 Q20 -46 -84 -62 Z" fill="#8a5a32"/>'
-                                     f'<path d="M56 -108 L78 -160 Q100 -166 104 -146 L86 -110 Z" fill="#8a5a32"/><path d="M60 -112 L78 -158 L70 -160 L52 -114 Z" fill="#3a2414"/>'
-                                     f'<path d="M-84 -96 Q-110 -70 -100 -30" fill="none" stroke="#3a2414" stroke-width="9"/><circle cx="92" cy="-148" r="2.6" fill="{INK}"/>'), "0 0"),
     "pods": ("-40 -22 80 24", g("".join(f'<path d="M{x} {y} q14 -12 30 -4 q-14 8 -30 4 Z" fill="#5a3a22"/>' for x, y in ((-34, -4), (-10, -10), (6, -2), (-20, -14)))), "0 0"),
     "robe": ("-50 -40 100 42", g(f'<path d="M-44 0 L-40 -30 Q0 -40 40 -30 L44 0 Z" fill="#b8323a"/><path d="M-40 -18 L40 -18" stroke="{P["gold"]}" stroke-width="5"/>'), "0 0"),
     "ring": ("-12 -24 24 26", g(f'<circle cx="0" cy="-10" r="7" fill="none" stroke="{P["gold"]}" stroke-width="4"/><circle cx="0" cy="-18" r="3" fill="#c0282c"/>', 1.6), "0 0"),
@@ -1620,11 +1626,11 @@ def main() -> None:
                 rags = (f'<path d="M-40 {hem} L-32 {hem + 9} L-24 {hem - 1} L-16 {hem + 11} L-8 {hem} L2 {hem + 10} L10 {hem - 1} L20 {hem + 12} L28 {hem} L38 {hem + 8} L42 {hem}" '
                         f'fill="#6e624e"/><path d="M-24 -84 L-8 -84 L-8 -68 L-24 -68 Z M10 -58 L24 -58 L24 -44 L10 -44 Z" fill="#a08a5e" stroke-width="1.6" stroke-dasharray="3 2"/>'
                         f'<path d="M-18 -60 L-10 -50 M16 -86 L22 -76" stroke="#4a4234" stroke-width="2"/>')
-                art = art.replace('<g id="arm_left"', rags + '<g id="arm_left"', 1)
+                art = dressed(art, rags)
             if name == "nasruddin_coat":  # fur at the collar, down the front and round the hem, gold braid
                 fur = "#e9dcc0"
-                art = art.replace('<g id="arm_left"', f'<path d="M-34 -98 Q0 -84 34 -98 L36 -86 Q10 -74 8 -74 L9 -8 L-9 -8 L-8 -74 Q-10 -74 -36 -86 Z M-46 -18 Q0 -6 46 -18 L48 -5 Q0 7 -48 -5 Z" fill="{fur}"/>'
-                                  '<path d="M-26 -64 L-12 -64 M-27 -50 L-12 -50 M-29 -36 L-12 -36 M26 -64 L12 -64 M27 -50 L12 -50 M29 -36 L12 -36" stroke="#e8b83a" stroke-width="3.4"/><g id="arm_left"', 1)
+                art = dressed(art, f'<path d="M-34 -98 Q0 -84 34 -98 L36 -86 Q10 -74 8 -74 L9 -8 L-9 -8 L-8 -74 Q-10 -74 -36 -86 Z M-46 -18 Q0 -6 46 -18 L48 -5 Q0 7 -48 -5 Z" fill="{fur}"/>'
+                                  '<path d="M-26 -64 L-12 -64 M-27 -50 L-12 -50 M-29 -36 L-12 -36 M26 -64 L12 -64 M27 -50 L12 -50 M29 -36 L12 -36" stroke="#e8b83a" stroke-width="3.4"/>')
             if name in SCARRED:
                 art = scar(art, SCARRED[name])
             (ASSETS / "characters" / genre / f"{name}.svg").write_text(art)

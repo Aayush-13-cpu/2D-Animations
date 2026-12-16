@@ -257,10 +257,10 @@
   },
   "neighbour": {
    "name": "Neighbour",
-   "art": "townsman",
+   "art": "crowd_india_1",
    "role": "The man next door",
    "description": "He was only cutting the grass.",
-   "look": "A black hat, a brown beard.",
+   "look": "A black cap, a moustache, a pale kurta.",
    "personality": "Easily alarmed.",
    "acting": "Jumps.",
    "aliases": [
@@ -453,6 +453,14 @@
       {
        "who": "lioness",
        "x": 420.0
+      },
+      {
+       "who": "young",
+       "x": 1180.0,
+       "art": "lioness",
+       "y": 850.0,
+       "s": 0.42,
+       "flip": true
       }
      ],
      "props": [
@@ -512,15 +520,21 @@
        "say": "She falls among the rocks. The cub is born there, and she dies.",
        "by": "narrator",
        "actors": [
-        "lioness"
+        "lioness",
+        "young"
        ],
        "emotion": {
-        "lioness": "grief"
+        "lioness": "grief",
+        "young": "weary"
        },
        "intensity": 3,
        "action": {
-        "lioness": "fall@falls"
+        "lioness": "fall@falls",
+        "young": "look:lioness@dies"
        },
+       "enter": [
+        "young:appear@born"
+       ],
        "pause": 1.0
       }
      ]
@@ -949,7 +963,7 @@
       {
        "who": "viewer",
        "x": 700.0,
-       "art": "sannyasin"
+       "art": "crowd_orange_2"
       },
       {
        "who": "crowd",
@@ -1295,15 +1309,15 @@
      "props": [
       {
        "art": "elephant",
-       "x": 1220.0,
+       "x": 1260.0,
        "y": 850.0,
        "s": 1.5
       },
       {
-       "art": "rope",
-       "x": 1010.0,
+       "art": "tether",
+       "x": 1055.0,
        "y": 850.0,
-       "s": 0.9
+       "s": 1.5
       }
      ],
      "lines": [
@@ -1320,7 +1334,7 @@
        },
        "intensity": 2,
        "action": {
-        "viewer": "walk:520@elephant+point:elephant@elephant",
+        "viewer": "walk:480@elephant+point:tether@peg",
         "keeper": "bow:viewer"
        },
        "enter": [
@@ -1362,9 +1376,6 @@
        "intensity": 2,
        "action": {
         "keeper": "laugh@course"
-       },
-       "move": {
-        "elephant": "hop@course"
        }
       },
       {
@@ -1381,7 +1392,7 @@
        },
        "intensity": 2,
        "action": {
-        "viewer": "walk:560@why"
+        "viewer": "walk:540@why"
        }
       },
       {
@@ -1398,7 +1409,7 @@
        },
        "intensity": 3,
        "action": {
-        "keeper": "hold:rope@tied+point:elephant@baby",
+        "keeper": "touch:tether@tied+point:elephant@baby",
         "viewer": "listen"
        }
       },
@@ -1415,13 +1426,11 @@
        },
        "intensity": 2,
        "action": {
-        "keeper": "drop:rope@rope",
+        "keeper": "kneel:tether@rope",
         "viewer": "cower@believes"
        },
-       "move": {
-        "elephant": "hop@believes"
-       },
-       "pause": 1.5
+       "pause": 1.5,
+       "graphic": "think:keeper/elephant~believes"
       }
      ]
     },
@@ -2864,7 +2873,7 @@
       },
       {
        "art": "pot",
-       "x": 1120.0,
+       "x": 1330.0,
        "y": 850.0,
        "s": 1.2
       }
@@ -2900,10 +2909,10 @@
        },
        "intensity": 2,
        "action": {
-        "son": "kneel:pot@drops+walk:1400@studied"
+        "son": "throw:salt:pot@drops+shake@shrugs+wave@studied"
        },
        "exit": [
-        "salt:vanish@drops"
+        "salt:vanish@shrugs"
        ],
        "pause": 0.5
       }
@@ -2947,7 +2956,7 @@
        },
        "intensity": 2,
        "action": {
-        "uddalaka": "reach:son@bring"
+        "uddalaka": "point:pot@bring"
        }
       },
       {
@@ -2964,7 +2973,7 @@
        },
        "intensity": 2,
        "action": {
-        "son": "kneel:pot@find"
+        "son": "walk:980@i+kneel:pot@find"
        }
       },
       {
@@ -3171,9 +3180,13 @@
      "props": [
       {
        "art": "table",
-       "x": 1040.0,
+       "x": 1060.0,
        "y": 850.0,
        "s": 1.5
+      },
+      {
+       "art": "stool",
+       "x": 860.0
       }
      ],
      "lines": [
@@ -3188,7 +3201,7 @@
        },
        "intensity": 2,
        "action": {
-        "viewer": "walk:820@table+sit@sure"
+        "viewer": "sit@table"
        },
        "graphic": "list:scroll=one opinion~opinion/wolf=one fear~fear"
       },

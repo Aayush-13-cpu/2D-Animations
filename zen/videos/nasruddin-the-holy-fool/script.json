@@ -234,8 +234,8 @@
      "props": [
       {
        "art": "lamp",
-       "x": 1120.0,
-       "y": 850.0,
+       "x": 1130.0,
+       "y": 600.0,
        "s": 1.4
       }
      ],
@@ -415,7 +415,7 @@
       {
        "art": "lamp",
        "x": 860.0,
-       "y": 850.0,
+       "y": 600.0,
        "s": 1.5
       },
       {
@@ -536,23 +536,20 @@
      "cast": [
       {
        "who": "nasruddin",
-       "x": 1200.0
+       "x": 1240.0
       },
       {
        "who": "son",
-       "x": 620.0
+       "x": 560.0
       }
      ],
      "props": [
       {
-       "art": "gate",
+       "art": "irongate",
        "x": 900.0,
+       "id": "gate",
        "y": 850.0,
-       "s": 1.3
-      },
-      {
-       "art": "key",
-       "x": 620.0
+       "s": 1.5
       }
      ],
      "lines": [
@@ -1640,8 +1637,8 @@
        },
        "intensity": 3,
        "action": {
-        "nasruddin": "hold:bowl@bowl+pray@sleeve",
-        "host": "cower@pours"
+        "nasruddin": "hold:bowl@bowl+pour@pours",
+        "host": "cower@sleeve"
        }
       },
       {
@@ -2100,9 +2097,16 @@
      "props": [
       {
        "art": "books",
-       "x": 640.0,
-       "y": 850.0,
+       "x": 560.0,
+       "y": 912.0,
        "s": 1.4
+      },
+      {
+       "art": "water",
+       "x": 960.0,
+       "id": "sea",
+       "y": 1160.0,
+       "s": 1.0
       }
      ],
      "lines": [
@@ -2275,16 +2279,24 @@
       },
       {
        "art": "basket",
-       "x": 1300.0,
+       "x": 1260.0,
        "id": "straw",
        "y": 850.0,
        "s": 1.3
       },
       {
-       "art": "gate",
-       "x": 1440.0,
+       "art": "basket",
+       "x": 1370.0,
+       "id": "straw2",
        "y": 850.0,
        "s": 1.2
+      },
+      {
+       "art": "irongate",
+       "x": 1640.0,
+       "id": "gate",
+       "y": 850.0,
+       "s": 1.25
       }
      ],
      "lines": [
@@ -2508,8 +2520,8 @@
        "art": "moon",
        "x": 860.0,
        "id": "drowned",
-       "y": 700.0,
-       "s": 0.5
+       "y": 738.0,
+       "s": 0.55
       },
       {
        "art": "moon",
@@ -2620,15 +2632,7 @@
        "x": 420.0
       }
      ],
-     "props": [
-      {
-       "art": "candle",
-       "x": 1640.0,
-       "id": "far",
-       "y": 600.0,
-       "s": 1.0
-      }
-     ],
+     "props": [],
      "lines": [
       {
        "say": "I bet you a silver coin that you can't last one night up here, with no fire and no blanket.",
@@ -3028,12 +3032,7 @@
        "n": 14
       }
      ],
-     "props": [
-      {
-       "art": "cushion",
-       "x": 620.0
-      }
-     ],
+     "props": [],
      "lines": [
       {
        "say": "The village begs him for a sermon. So he climbs up in front of everybody.",
@@ -3127,12 +3126,7 @@
        "n": 14
       }
      ],
-     "props": [
-      {
-       "art": "cushion",
-       "x": 620.0
-      }
-     ],
+     "props": [],
      "lines": [
       {
        "say": "The next week, he asks them again. Yes, they all shout, we do!",
@@ -3192,12 +3186,7 @@
        "n": 14
       }
      ],
-     "props": [
-      {
-       "art": "cushion",
-       "x": 620.0
-      }
-     ],
+     "props": [],
      "lines": [
       {
        "say": "The third week, they have a plan. Half of them shout yes, and half of them shout no.",
@@ -3483,7 +3472,7 @@
       {
        "who": "viewer",
        "x": 620.0,
-       "art": "sannyasin"
+       "art": "crowd_orange_2"
       },
       {
        "who": "crowd",
@@ -3545,7 +3534,8 @@
      "cast": [
       {
        "who": "nasruddin",
-       "x": 960.0,
+       "x": 1000.0,
+       "flip": true,
        "acts": [
         {
          "do": "kneel",
@@ -3555,14 +3545,14 @@
       },
       {
        "who": "viewer",
-       "x": 420.0
+       "x": 300.0
       }
      ],
      "props": [
       {
        "art": "lamp",
-       "x": 1180.0,
-       "y": 850.0,
+       "x": 800.0,
+       "y": 600.0,
        "s": 1.4
       }
      ],
@@ -3581,7 +3571,7 @@
        "intensity": 2,
        "action": {
         "nasruddin": "work@knees",
-        "viewer": "walk:640@street"
+        "viewer": "walk:580@street"
        },
        "enter": [
         "viewer:walk"
@@ -3662,7 +3652,7 @@
        "art": "key",
        "x": 1120.0,
        "y": 850.0,
-       "s": 1.6
+       "s": 2.4
       }
      ],
      "lines": [

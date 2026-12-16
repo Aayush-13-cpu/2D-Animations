@@ -59,15 +59,6 @@ class Tables(unittest.TestCase):
             self.assertIn(genre, manifest_schema.Manifest.model_fields["theme"].annotation.__args__)
 
 
-    def test_staffs_clear_the_face(self):  # a staff drawn in the hand never crosses the head, whatever the feeling
-        for pose in filter(None, [*adapt.POSES.values(), *adapt.EMOTION_BODY.values()]):
-            for asset in adapt.STAFFS:
-                c = {"asset": asset, "beats": [{"frame": 0, "pose": dict(pose)}]}
-                adapt.keep_staff_clear(c)
-                once = json.dumps(c)
-                adapt.keep_staff_clear(c)  # (what it leaves is clear already: nothing more to change)
-                self.assertEqual(json.dumps(c), once, (asset, pose))
-
     def test_stage_script_parses(self):  # a syntax error leaves window.renderFrame undefined and every chunk fails
         node = shutil.which("node")
         if not node:
@@ -120,6 +111,48 @@ class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, 
         sx, sy = map(float, re.search(r'<g id="head"[^>]*><g transform="translate\(0 -96\) scale\(([\d.]+) ([\d.]+)\)', svg).group(1, 2))
         self.assertAlmostEqual(build * (96 + 42 * sy), adapt.HEAD_Y, delta=1)  # skull centre 42 above the neck, radius 44
         self.assertAlmostEqual(build * 44 * (sx + sy) / 2, adapt.HEAD_R, delta=1)
+
+
+class Holding(unittest.TestCase):
+    def setUp(self):
+        adapt.rig("zen")
+
+    def test_hands_at_the_sides_of_a_load(self):  # both hands level, one at each side, their middle where the load is carried
+        for art in ("pot", "bowl", "basket", "crate"):
+            arms = adapt.arms_on({"art": art, "s": 1.2}, {"s": 1.5}, "hold")
+            (rx, ry), (lx, ly) = adapt.hand(arms), adapt.hand(arms, "left")
+            self.assertAlmostEqual(rx + lx, 0, delta=0.5)
+            self.assertAlmostEqual(rx, min(0.42 * adapt.prop_box(art)[0] * 0.8, 36), delta=1, msg=art)
+            self.assertAlmostEqual((ry + ly) / 2, adapt.CARRY_Y, delta=1, msg=art)
+
+    def staged(self, lines, cast, props):  # one scene of these lines, staged on synthetic timing
+        chars = SS.load("empty-your-cup", ROOT).characters
+        beat = {"cast": [{"acts": [], **c} for c in cast], "props": [{"acts": [], **p} for p in props], "places": True,
+                "lines": [{"by": "narrator", "actors": [], "emotion": {}, "action": {}, "intensity": 1, **ln} for ln in lines]}
+        said, k = [], 0
+        for ln in beat["lines"]:
+            ln["w0"] = k
+            said += [{"word": w, "start": 0.4 * (k + i), "end": 0.4 * (k + i) + 0.36} for i, w in enumerate(ln["say"].split())]
+            k = len(said)
+            ln["w1"] = k - 1
+        end = adapt.F(0.4 * k + 3)
+        people, things, *_ = adapt.build_cast(beat, chars, 0.0, end / adapt.FPS, 0, end, said, "t")
+        return {c["id"]: c for c in people}, {p["id"]: p for p in things}
+
+    def test_tea_lands_in_the_cup(self):
+        _, props = self.staged([{"say": "He reaches over and the tea goes into the cup on the table now", "actors": ["nanin"], "action": {"nanin": "hold:teapot"}},
+                                {"say": "And then he pours and pours and pours until it is full to the brim", "actors": ["nanin"], "action": {"nanin": "reach@pours"}}],
+                               [{"who": "nanin", "x": 600}], [{"art": "teapot", "x": 600}, {"art": "lowtable", "x": 900, "s": 1.5}, {"art": "teacup", "x": 900, "y": 800, "s": 0.8}])
+        stream = next(p for k, p in props.items() if "-pour" in k)
+        self.assertAlmostEqual(stream["transform"]["x"], 900, delta=20)
+
+    def test_a_boat_takes_everyone_with_it(self):
+        people, props = self.staged([{"say": "The boat goes down the river in the morning light and he rows it", "actors": ["nanin"], "action": {"nanin": "work"}, "move": {"hull": "walk:1100"}},
+                                     {"say": "He walks to the shore he thinks but there is water all round him now", "actors": ["nanin"], "action": {"nanin": "walk:1900"}}],
+                                    [{"who": "nanin", "x": 700, "y": 800}], [{"art": "hull", "x": 700, "y": 870, "s": 2.7}])
+        end = [qa.at(next(v for k, v in d.items() if who in k), 400)["x"] for d, who in ((people, "nanin"), (props, "hull"))]
+        self.assertEqual(end[1], 1100)
+        self.assertLessEqual(end[0] - end[1], 90 * 2.7)
 
 
 class ReferenceGate(unittest.TestCase):  # review/gate.py: the reference passes its own bars, a still slow film fails

@@ -8,18 +8,18 @@
 #driver teen curious voice=am_puck:1.0 | Driver | the driver | You, on an ordinary day | A young person in our own time, late and annoyed. | Spiky hair, a red top, jeans. | Restless. | Throws their hands up, checks the time. | everyman | Most collisions were never aimed at you
 #stranger blind worried voice=bm_daniel:0.9 | Stranger | the old stranger | The man who bumps into people | A blind man in a crowded street. | A bandage over the eyes, a staff. | Gentle. | Feels his way with the staff. | other | Look again before you shout
 #envoy samurai pride voice=am_onyx:0.95 | Envoy | the messenger, the official | The king's messenger | He carries the offer that every clever man in China is waiting for. | Dark blue silk, a topknot. | Polished, impatient. | Bows exactly as deep as he has to. | other | Power cannot imagine being refused
-#shi workman contempt voice=am_adam:0.97 | Carpenter Shi | the carpenter, the master carpenter | A carpenter who can price any tree | He has never looked at a tree without seeing planks. | A cap, a waistcoat. | Brisk, proud of his eye. | Points, measures, walks on. | everyman | Useful to whom?
+#shi crowd_east_5 contempt voice=am_adam:0.97 | Carpenter Shi | the carpenter, the master carpenter | A carpenter who can price any tree | He has never looked at a tree without seeing planks. | A straw hat, a brown tunic. | Brisk, proud of his eye. | Points, measures, walks on. | everyman | Useful to whom?
 #apprentice child curious voice=af_sky:1.02 | Apprentice | the apprentice, the boy | The carpenter's boy | He still looks at trees as trees. | A yellow tunic. | Full of questions. | Runs ahead, tugs, stares. | child | Wonder comes before use
 #oak elder serene voice=bm_lewis:0.82 | Oak | the tree, the oak | The tree, in a dream | A sacred oak that has spent centuries being good for nothing. | A long white beard, a violet robe. | Slow and dry. | Barely moves. | master | Uselessness can be a hiding place
-#ding servant calm voice=am_michael:0.9 | Cook Ding | the cook | The cook whose knife never dulls | A kitchen worker who has turned carving into a dance. | A plain cloth cap and tunic. | Unhurried, exact. | Sways, turns, finds the gap. | other | Follow the empty places
-#lord king curious voice=bm_george:0.92 | Lord Wenhui | the lord, the prince | The lord who comes down to the kitchen | A ruler who learns how to live from his cook. | A red robe, a gold crown. | Curious, generous. | Leans in, forgets his rank. | king | A kitchen can teach a palace
+#ding crowd_east_2 calm voice=am_michael:0.9 | Cook Ding | the cook | The cook whose knife never dulls | A kitchen worker who has turned carving into a dance. | A plain russet tunic. | Unhurried, exact. | Sways, turns, finds the gap. | other | Follow the empty places
+#lord emperor_east curious voice=bm_george:0.92 | Lord Wenhui | the lord, the prince | The lord who comes down to the kitchen | A ruler who learns how to live from his cook. | A yellow robe, a flat black hat with beads. | Curious, generous. | Leans in, forgets his rank. | king | A kitchen can teach a palace
 #hui seeker curious voice=am_liam:1.0 | Hui Shi | the logician, his friend | Chuang Tzu's best friend and worst opponent | A famous logician who wanted proof of everything. | A teal tunic, black hair. | Sharp, loyal, exasperated. | Jabs the air, folds his arms. | skeptic | You can win every argument and miss the fish
 #wife dancer love voice=af_nicole:0.9 | Wife | his wife, the wife | Chuang Tzu's wife | She shared his poverty and raised his children. | A bun, a rose and gold robe. | Warm. | Smiles, touches his arm. | lover | What comes also goes
-#marquis emperor pride voice=bm_lewis:1.0 | Marquis | the rich man | The rich man with no rice to spare today | He has money, land and excellent intentions. | A maroon robe, a tall crown. | Generous about next year. | Waves things away with a big sleeve. | other | Kindness that comes later is not kindness
+#marquis shogun pride voice=bm_lewis:1.0 | Marquis | the rich man | The rich man with no rice to spare today | He has money, land and excellent intentions. | A dark blue robe, a tall black hat. | Generous about next year. | Waves things away with a big sleeve. | other | Kindness that comes later is not kindness
 #sleeper man_ragged weary voice=am_fenrir:0.95 | Sleeper | the sleeping man | The man in the second boat | Somebody who rowed all night and dozed off. | A patched brown tunic. | Exhausted. | Slumped, then startled. | other | Even a full boat can be adrift
 
 == The Collision | A river in China
--- sea dawn fx=mist
+-- sea dawn fx=fog
 cast: boatman@700,800
 props: hull@700,870,2.7 waves=water@960,1160,1 other=hull@2500,870,2.4
 [a=boatman e=boatman:calm d=boatman:work@rowing] A man is rowing across a wide river, in a fog so thick that he can't see the end of his oar.
@@ -49,9 +49,9 @@ props: lotus@960,865,1.3
 [a=chuang,hui e=chuang:amused,hui:worried d=chuang:lie@nothing,hui:shake@nothing] And in a garden of lacquer trees worked a minor official who was selling nothing at all.
 [a=chuang,hui e=chuang:serene,hui:curious d=chuang:sit@called,hui:walk:960@called g=carve:CHUANG_TZU/Master_Chuang~chuang] He was called Chuang Tzu. He was poor, he was funny, and he would not take anything seriously, least of all himself.
 -- ashram day fx=rays
-cast: driver~sannyasin@640 crowd~crowd_orange@1340*16
-props: armchair@640 book@-300,850,1.5
-[a=driver,crowd e=driver:curious,crowd:calm in=crowd:walk d=crowd:sit@summer,driver:sit@day g=year:1974] In the summer of 1974, in an ashram in India, Osho gave day after day of talks about this one old man.
+cast: driver~crowd_orange_2@860< crowd~crowd_orange@1440*12
+props: armchair@420,850,1.4 book@-300,850,1.5
+[a=driver,crowd e=driver:curious,crowd:calm in=crowd:walk d=crowd:sit@summer,driver:bow:armchair@osho+sit@talks g=year:1974] In the summer of 1974, in an ashram in India, Osho gave day after day of talks about this one old man.
 [a=driver,crowd e=driver:awe,crowd:awe in=book:pop@book d=driver:hold:book@book,crowd:bow@boat g=carve:THE_EMPTY_BOAT~named o=hull] When they became a book, it was named after the shortest of his stories. The one about the boat.
 -- openair day fx=petals
 cast: chuang@960,700
@@ -71,10 +71,10 @@ props: cushion@700
 [a=chuang,driver e=chuang:amused,driver:surprise d=chuang:raise@take,driver:raise@nothing p=0.8] Take away the somebody, and the anger has nothing to stand on.
 -- town day
 cast: driver~man@520 stranger@1500< crowd~crowd_east@1700*5
-props: jar@-300,850,1.3
+props: jar@-300,850,1.3 bits=shards@900,850,1.4
 [a=driver e=driver:angry in=jar:pop@jar d=driver:hold:jar@jar+walk:820@hurrying] A man is hurrying through a market with a jar in his arms. He is late, and he is already angry with the day.
 [a=stranger,driver e=stranger:worried,driver:shocked d=stranger:walk:1060@into,driver:drop:jar@goes] Somebody walks straight into him, and the jar goes.
-[driver>stranger e=driver:rage,stranger:fear d=driver:strike:stranger,stranger:cower dl=shout] Are you blind?
+[driver>stranger e=driver:rage,stranger:fear out=jar:vanish@are in=bits:pop@are d=driver:strike:stranger,stranger:cower dl=shout] Are you blind?
 [a=driver,stranger e=driver:shame,stranger:sad d=driver:look:stranger@sees,stranger:reach:driver@old p=1.2] And then he sees the bandage, and the stick. Yes. The old stranger is blind.
 [a=driver,stranger,crowd e=driver:love,stranger:calm d=driver:reach:stranger@arm,stranger:nod,crowd:bow@home p=0.6] The fist opens. He takes the old man's arm, and walks him home. The jar is still broken. Only the story has changed.
 -- metro dusk
@@ -82,7 +82,7 @@ cast: driver@620 crowd~crowd_modern@1340*12
 props: phone@-300,850,1.4
 [a=driver,crowd e=driver:weary,crowd:weary in=phone:pop@worry d=driver:hold:phone@worry,crowd:walk@steering] Most people who hit you are not aiming. They are drifting on their own worry, in their own fog, with nobody steering.
 [a=driver,crowd e=driver:curious d=driver:raise@look,crowd:sit@empty g=think:driver/hull~boats p=0.8] Look closely, and a lot of those boats are nearly empty too.
--- deep night fx=mist
+-- deep night fx=fog
 cast: chuang@960,800!sit
 props: hull@960,870,2.7 waves=water@960,1160,1
 [a=chuang e=chuang:cunning d=chuang:stand@turns p=1] That's the comfortable half of the story. But Chuang Tzu doesn't stop there. He turns the boat around.
@@ -91,19 +91,19 @@ props: hull@960,870,2.7 waves=water@960,1160,1
 == Dragging Your Tail in the Mud | The king's offer
 -- river day
 cast: chuang@620 envoy@2000
-props: net@620 turtle@300,870,1
-[a=chuang e=chuang:calm d=chuang:hold:net@fishing] To see what he meant, look at how he lived. One day he is fishing.
+props: net@620 brook=stream@960,1085,1 f1=fish@960,1010,1
+[a=chuang e=chuang:calm d=chuang:hold:net@fishing m=f1:hop@fishing] To see what he meant, look at how he lived. One day he is fishing.
 [a=envoy,chuang e=envoy:pride,chuang:neutral in=envoy:walk d=envoy:walk:1080@arrives+bow:chuang@bows,chuang:look@shoes] A messenger arrives from the king of Chu, in very good shoes, and bows.
 [envoy>chuang e=envoy:pride,chuang:calm d=envoy:raise@kingdom,chuang:drop:net@whole] His Majesty would like to trouble you with the care of his whole kingdom.
 [a=chuang,envoy e=chuang:calm,envoy:surprise d=chuang:shake@turn,envoy:cower@even g=list:crown=power~power/coins=money~money/horse=horses~horses] It is the offer every clever man in China dreams of. Power, money, horses. Chuang Tzu doesn't even turn round.
-[chuang>envoy e=chuang:cunning,envoy:curious d=chuang:point:turtle@turtle] I hear the king has a sacred turtle. It has been dead for three thousand years.
+[chuang>envoy e=chuang:cunning,envoy:curious d=chuang:point:envoy@king g=think:chuang/turtle~turtle] I hear the king has a sacred turtle. It has been dead for three thousand years.
 -- palace dusk
 cast: lord@1200< crowd~crowd_council@420*4
 props: box=chest@820,850,1.7
 [a=lord,crowd e=lord:pride,crowd:awe d=lord:reach:box@silk,crowd:bow@temple g=think:lord/turtle~box] He keeps it wrapped in silk, in a box, in the temple of his ancestors, and everybody bows to it.
 -- river dusk
 cast: chuang@660 envoy@1080<
-props: turtle@860,900,1.1
+props: brook=stream@960,1085,1 turtle@860,890,1.1
 [chuang>envoy e=chuang:curious,envoy:worried d=chuang:reach:envoy@rather m=turtle:walk:960] Tell me. Would that turtle rather be dead and worshipped, or alive, and dragging its tail in the mud?
 [envoy>chuang e=envoy:shame d=envoy:bow:chuang@alive] Alive, of course. In the mud.
 [chuang>envoy e=chuang:joy,envoy:shocked d=chuang:laugh@tail,envoy:cower@away m=turtle:walk:1300] Then go away! I'm dragging my tail in the mud.
@@ -124,15 +124,15 @@ props: rut=puddle@1000,870,1.7 fish@1000,866,1.3
 [a=chuang e=chuang:pride d=chuang:stand@course+bless:fish@river m=fish:hop@whole] Of course, I said! In the spring I'll go to the king of the south, and have him send you the whole river.
 -- city dusk
 cast: chuang@660 marquis@1100<
-props: bowl@660 fish@880,850,1.2
+props: bowl@660 stall=table@900,850,1.2 fish@900,770,1.2
 [chuang>marquis e=chuang:cunning,marquis:shame in=fish:pop@fish d=chuang:hold:bowl@spring,marquis:cower@dried p=0.8] And the fish said, in the spring, you'd better look for me on the dried fish stall.
 [a=chuang,marquis e=chuang:amused,marquis:amused d=chuang:laugh@joked,marquis:laugh@joked p=1] We aren't told if he got his rice. But even hungry, with a fool in front of him, he didn't shout. He joked.
 
 == The Useless Tree | Good for nothing
 -- forest day
 cast: shi@420 apprentice@200
-props: shrine=tree@1240,850,1.7
-[a=shi,apprentice e=shi:pride,apprentice:awe in=shi:walk,apprentice:run d=apprentice:run:1000@oak,shi:walk:760 g=count:1000_oxen~thousand o=oxen] A master carpenter and his boy pass an oak so wide that a thousand oxen could stand in its shade.
+props: shrine=tree@1260,850,2.5 ox=oxen@1600,850,1
+[a=shi,apprentice e=shi:pride,apprentice:awe in=shi:walk,apprentice:run d=apprentice:run:1000@oak,shi:walk:760 g=count:1000_oxen~thousand m=ox:walk:1540] A master carpenter and his boy pass an oak so wide that a thousand oxen could stand in its shade.
 [apprentice>shi e=apprentice:joy,shi:contempt d=apprentice:point:shrine@wood] Master, look! I have never seen so much wood!
 [shi>apprentice e=shi:contempt,apprentice:sad d=shi:shake@boat+walk:560@nothing g=list:hull=it_sinks~sinks/chest=it_rots~rots/@elder=good_for_nothing~nothing] Make a boat of it, and it sinks. Make a box, and it rots. That tree is good for nothing.
 -- room night
@@ -148,16 +148,16 @@ cast: shi@640 apprentice@1000< chuang@1440<
 
 == The Knife That Never Dulled | Cook Ding
 -- hall day
-cast: ding@760 lord@1300<
-props: ox=oxen@1020,850,1.1 knife@760
+cast: ding@760 lord@1400<
+props: block=table@1040,850,1.5 ox=beef@1040,750,1.15 knife@760
 [a=ding,lord e=ding:calm,lord:curious in=lord:walk d=ding:hold:knife@cook+dance@dance,lord:look:ding] A cook is carving an ox for his lord, and it doesn't look like work. It looks like a dance.
 [lord>ding e=lord:awe,ding:calm d=lord:raise@skill] How can anyone have so much skill?
-[ding>lord e=ding:calm,lord:curious d=ding:walk:820@three+point:ox@spaces p=0.5] When I began, all I could see was an ox. After three years, I stopped seeing the ox. I saw the spaces.
+[ding>lord e=ding:calm,lord:curious d=ding:walk:790@three+point:ox@spaces p=0.5] When I began, all I could see was an ox. After three years, I stopped seeing the ox. I saw the spaces.
 -- hall dusk
-cast: ding@640 lord@1080<
-props: b1=knife@240,850,1.6 b2=knife@1500,850,1.6
-[ding>lord e=ding:amused,lord:surprise d=ding:strike:b1@hacks,lord:reach:ding@month g=list:knife=a_month~month/sword=a_year~year] A bad cook hacks, and he needs a new knife every month. A good one cuts, and he needs a new one every year.
-[ding>lord e=ding:serene,lord:awe d=ding:raise@nineteen,lord:cower@nineteen g=count:19_years~nineteen] I've had mine for nineteen years. The edge is as fresh as the day I bought it.
+cast: ding@620< lord@1120<
+props: block=table@300,850,1.4 ox=beef@300,750,1.05 knife@620
+[ding>lord e=ding:amused,lord:surprise d=ding:hold:knife@cook+strike:ox@hacks,lord:raise@month g=list:knife=a_month~month/sword=a_year~year] A bad cook hacks, and he needs a new knife every month. A good one cuts, and he needs a new one every year.
+[ding>lord e=ding:serene,lord:awe d=ding:hold:knife@mine,lord:cower@nineteen g=count:19_years~nineteen] I've had mine for nineteen years. The edge is as fresh as the day I bought it.
 [ding>lord e=ding:calm d=ding:reach:lord@room t p=1] There is room between the bones. A blade with no thickness goes where there is room.
 [a=lord,ding e=lord:joy,ding:shame d=lord:bow:ding@bows,ding:bow:lord@cook p=0.8] And the lord bows to the cook. He had come down for his dinner, and he had been told how to live.
 [a=lord,ding e=lord:curious,ding:serene d=ding:walk:840@through,lord:look:ding g=think:ding/hull~boat p=1] It's the empty boat again. There is nothing in it to get hit, so it slips through.
@@ -187,7 +187,7 @@ props: rock@640
 == The Happiness of Fish | An argument on a bridge
 -- river dawn
 cast: chuang@700 hui@1120<
-props: f1=fish@520,900,1.1 f2=fish@1320,920,1
+props: brook=stream@960,1085,1 f1=fish@520,1000,1.1 f2=fish@1320,1015,1
 [a=chuang,hui e=chuang:happy,hui:neutral in=chuang:walk,hui:walk d=chuang:look:f1,hui:walk:1060 m=f1:hop@friends,f2:hop@bridge] Those two friends could argue about anything. One morning, they stop beside a bridge.
 [chuang>hui e=chuang:joy,hui:curious d=chuang:point:f1@fish m=f1:hop,f2:walk:1200] Look at them, darting about. That's what makes a fish happy.
 [hui>chuang e=hui:contempt,chuang:amused d=hui:point:chuang@fish] You're not a fish. How do you know what makes a fish happy?
@@ -196,7 +196,7 @@ props: f1=fish@520,900,1.1 f2=fish@1320,920,1
 [chuang>hui e=chuang:serene,hui:weary d=chuang:sit@here,hui:shake@river m=f1:hop@here t p=1.2] I know it by standing here, above the river.
 -- hills dusk
 cast: chuang@700
-props: grave=stonepile@1060,850,1.4
+props: grave=mound@1080,850,1.5
 [a=chuang e=chuang:sad in=chuang:walk d=chuang:kneel:grave@grave p=1] Years later, Chuang Tzu stands at his friend's grave, and says that he has nobody left to talk to.
 [a=chuang e=chuang:grief d=chuang:weep@miss g=think:chuang/hull~boat p=1] Even an empty boat can miss another boat.
 
@@ -218,12 +218,11 @@ props: phone@-300,850,1.4
 [a=driver e=driver:pride d=driver:raise@name g=list:crown=my_name~name/shield=my_opinions~opinions/chest=my_old_wounds~wounds] He is made of your name, your opinions, and your old wounds. And he is always on duty.
 -- railcar night
 cast: driver@960!sit
-props: bag@1180,850,1.2
-[a=driver e=driver:weary d=driver:shoulder:bag@insult g=stamp:TEN_YEARS_AGO~ago] He keeps things. An insult from ten years ago is still in the bag, and he takes it everywhere.
+props: bag@1070,850,1
+[a=driver e=driver:weary d=driver:hold:bag@insult g=stamp:TEN_YEARS_AGO~ago] He keeps things. An insult from ten years ago is still in the bag, and he takes it everywhere.
 [a=driver e=driver:sad d=driver:drop:bag@forgot p=1] The person who said it forgot about it the same evening.
 -- zen night
 cast: chuang@1040< driver@620
-props: cushion@620
 [a=chuang,driver e=chuang:calm,driver:angry d=driver:scream@fight+sit@swallow,chuang:shake@fight] You don't have to fight him. Osho warned that anger you swallow doesn't go away. It goes underground, and waits.
 [chuang>driver e=chuang:serene,driver:curious d=chuang:sit@watch,driver:meditate@watch p=1.5] Just watch. Watch who it is that stands up to shout.
 -- openair dusk
@@ -232,18 +231,18 @@ props: c1=cloud@420,420,1.6 c2=cloud@1500,360,1.4
 [a=driver e=driver:calm d=driver:meditate m=c1:walk:760@heat,c2:walk:1240@words p=1] The heat in the chest. The words in the mouth. The story, how dare they, after everything I've done.
 [a=driver e=driver:serene d=driver:meditate m=c1:walk:2300@goes,c2:walk:-400@goes p=1.5] Nobody has to push it away. It comes, and you see it, and it goes.
 -- downtown dusk
-cast: driver@520 stranger~townsman@1120<
+cast: driver@520 stranger~crowd_modern_5@1120<
 [a=stranger,driver e=stranger:rage,driver:calm in=stranger:walk d=stranger:scream@doormat,driver:walk:840@round g=think:driver/hull~boat] It doesn't make you a doormat. An empty boat can still be steered. It can still go round a rock.
 [a=driver,stranger e=driver:amused,stranger:surprise d=driver:wave:stranger@missing,stranger:shake@missing p=0.8] There's only one thing missing. The passenger who takes it all personally.
 
 == The Same River | One more time
--- deep dawn fx=mist
+-- deep dawn fx=fog
 cast: boatman@620,800 sleeper@1500,800<!lie
 props: hull@620,870,2.5 waves=water@960,1160,1 other=hull@1500,870,2.3
 [a=boatman,sleeper e=boatman:calm,sleeper:weary d=boatman:work@rowing] So here is the river again, the next morning. The same fog. The same man, rowing.
 [a=boatman,sleeper e=boatman:shocked d=boatman:cower@out m=other:hop@hits,hull:hop@hits p=0.5] And out of the white comes another boat, and it hits him just as hard.
 [a=boatman,sleeper e=boatman:angry d=boatman:point:sleeper@somebody p=1.2] But this time, there is somebody in it.
--- sea day fx=mist
+-- sea day fx=fog
 cast: boatman@620,800 sleeper@1440,800<!lie
 props: hull@620,870,2.5 river=water@960,1160,1 other=hull@1440,870,2.3
 [a=boatman,sleeper e=boatman:rage d=boatman:raise@curse p=1] A man, fast asleep. And up comes the heat, and the good old curse is already in his mouth.
@@ -251,8 +250,8 @@ props: hull@620,870,2.5 river=water@960,1160,1 other=hull@1440,870,2.3
 [boatman>sleeper e=boatman:happy,sleeper:shocked d=boatman:wave:sleeper@morning,sleeper:stand@morning] Good morning!
 [a=sleeper,boatman e=sleeper:fear,boatman:joy d=sleeper:cower@shouted,boatman:laugh@laughing] The man wakes up, and waits to be shouted at. And he hears somebody laughing.
 [a=sleeper,boatman e=sleeper:joy,boatman:joy d=sleeper:laugh@laughs,boatman:wave:sleeper@fog m=other:walk:1700@fog p=1.2] So he laughs too. And the two of them drift apart, into the fog.
--- zen dawn
+-- garden dawn
 cast: chuang@960 driver@560
-props: b=hull@1480,850,1
+props: creek=stream@960,1085,1 b=hull@1480,1000,1
 [a=chuang,driver e=chuang:amused,driver:curious d=chuang:point:b@same,driver:sit@bang p=0.8] The same river. The same boat. The same bang. The only thing that had changed was who was sitting in his.
 [a=chuang,driver e=chuang:serene,driver:serene d=chuang:bow:driver@next,driver:bow:chuang@next q=ask:Is_there_really_somebody_in_the_boat? p=2] So the next time something hits you in the fog, look over the side first. Is there really somebody in the boat?

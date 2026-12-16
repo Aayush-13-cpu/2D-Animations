@@ -15,7 +15,7 @@ from script_schema import EMOTIONS  # noqa: E402  (the feelings a script can giv
 
 Expression = Literal[EMOTIONS]  # type: ignore[valid-type]
 Sky = Literal["dawn", "day", "dusk", "night", "storm"]
-Fx = Literal["rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals"]
+Fx = Literal["rays", "sparkle", "rain", "lightning", "dove", "mist", "fog", "ripples", "fireflies", "petals"]
 Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right", "bow"]
 Animation = Literal["pop", "fade", "slide_up", "wipe", "slam", "none"]
 
@@ -67,6 +67,8 @@ class Character(BaseModel):
     enter_frame: int | None = None
     exit_frame: int | None = None
     animation: Animation = "slide_up"
+    layer: list[tuple[int, float]] = Field(default_factory=list)  # [frame, z]: draw order from that frame (on an animal's back)
+    bare: bool = False  # the staff or blade drawn in the hand is left out: they hold something else
     shadow: bool = True  # contact shadow at the feet (off for flying or perched figures)
     beats: list[CharacterBeat] = Field(default_factory=list)
 

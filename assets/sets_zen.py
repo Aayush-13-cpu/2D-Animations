@@ -159,7 +159,7 @@ ROLLS=(P("M30-74L66-118L72-118L48-74Z","#bfe0ea")+S("M66-118L46-74","#8d9499",5)
  +wheel(-142,-28,30)+wheel(140,-28,30))
 PROPS={
  "rolls":prop(ROLLS,"-236 -128 474 130"),
- "armchair":prop(armchair(0,"#c5d1c8",0,180,170),"-115 -190 230 190"),"books":prop("".join(R(-60+i*5,-(i+1)*11,120-(i%3)*13,11,("#b55345","#d39b5b","#5d7e72")[i%3]) for i in range(7)),"-70 -95 145 95"),}
+ "armchair":prop(armchair(0,"#c5d1c8",0,180,170),"-115 -190 230 190"),"books":prop("".join(R((i%3)*6.5-60+(i*37%11-5),-(i+1)*11,120-(i%3)*13,11,("#b55345","#d39b5b","#5d7e72")[i%3]) for i in range(7)),"-70 -95 145 95"),}
 BOXES={"rolls":118,"armchair":170,"books":80,}
 PROPS.update({
  "jetliner":prop(jet(0,0),"-350 -180 700 235"), "bunkbed":prop(berth(0,0),"-100 -110 205 110"), "umbrella":prop(P("M-68-40Q0-125 68-40Z","#c65b55")+S("M0-42V0Q18 8 18-6","#704d43",4),"-80 -140 160 140"), })

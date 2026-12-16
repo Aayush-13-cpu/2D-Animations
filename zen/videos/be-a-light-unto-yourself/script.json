@@ -221,10 +221,10 @@
   },
   "elder": {
    "name": "Villager",
-   "art": "townsman",
+   "art": "crowd_india_3",
    "role": "A man who has heard too many teachers",
    "description": "He lives at a crossroads, and every prophet in India passes through.",
-   "look": "A black hat, a brown beard.",
+   "look": "A yellow turban, a grey moustache, a white dhoti.",
    "personality": "Fair, fed up.",
    "acting": "Counts them off.",
    "aliases": [
@@ -928,10 +928,16 @@
        "s": 1.7
       },
       {
-       "art": "baby",
+       "art": "cushion",
        "x": 900.0,
        "y": 850.0,
-       "s": 1.4
+       "s": 1.6
+      },
+      {
+       "art": "baby",
+       "x": 900.0,
+       "y": 780.0,
+       "s": 1.2
       }
      ],
      "lines": [
@@ -1335,7 +1341,7 @@
      "place": "sea",
      "sky": "dawn",
      "fx": [
-      "mist"
+      "fog"
      ],
      "cast": [
       {
@@ -1621,7 +1627,7 @@
      ]
     },
     {
-     "place": "openair",
+     "place": "field",
      "sky": "night",
      "fx": [
       "petals"
@@ -1630,7 +1636,6 @@
       {
        "who": "buddha",
        "x": 640.0,
-       "y": 760.0,
        "acts": [
         {
          "do": "sit",
@@ -1641,11 +1646,16 @@
       {
        "who": "mara",
        "x": 1240.0,
-       "y": 760.0,
        "flip": true
       }
      ],
      "props": [
+      {
+       "art": "bodhi",
+       "x": 640.0,
+       "y": 850.0,
+       "s": 2.6
+      },
       {
        "art": "arrow",
        "x": 1700.0,
@@ -1662,16 +1672,16 @@
       },
       {
        "art": "lily",
-       "x": 760.0,
+       "x": 820.0,
        "id": "f1",
-       "y": 760.0,
+       "y": 850.0,
        "s": 0.9
       },
       {
        "art": "lily",
-       "x": 480.0,
+       "x": 460.0,
        "id": "f2",
-       "y": 760.0,
+       "y": 850.0,
        "s": 0.9
       }
      ],
@@ -1700,8 +1710,8 @@
         "a2:vanish@flowers"
        ],
        "move": {
-        "a1": "fly:760@arrows",
-        "a2": "fly:500@arrows"
+        "a1": "fly:820@arrows",
+        "a2": "fly:460@arrows"
        }
       },
       {
@@ -1735,7 +1745,7 @@
        },
        "intensity": 2,
        "action": {
-        "buddha": "reach@ground"
+        "buddha": "touch@ground"
        },
        "pause": 1.0
       },
@@ -2120,11 +2130,13 @@
        "by": "narrator",
        "actors": [
         "gotami",
-        "sujata"
+        "sujata",
+        "elder"
        ],
        "emotion": {
         "gotami": "hope",
-        "sujata": "happy"
+        "sujata": "happy",
+        "elder": "sad"
        },
        "intensity": 2,
        "action": {
@@ -2534,7 +2546,7 @@
       {
        "who": "channa",
        "x": 640.0,
-       "art": "farmer",
+       "art": "crowd_india_1",
        "acts": [
         {
          "do": "sit",
@@ -2550,11 +2562,9 @@
      ],
      "props": [
       {
-       "art": "arrow",
+       "art": "arrowin",
        "x": 640.0,
-       "id": "shot",
-       "y": 790.0,
-       "s": 0.8
+       "id": "shot"
       }
      ],
      "lines": [
@@ -2571,8 +2581,8 @@
        },
        "intensity": 3,
        "action": {
-        "elder": "run:820@doctor+reach:channa@out",
-        "channa": "scream@wait"
+        "channa": "wear:shot+scream@wait",
+        "elder": "run:860@doctor+reach:channa@out"
        },
        "enter": [
         "elder:run"
@@ -2760,7 +2770,7 @@
       {
        "who": "viewer",
        "x": 760.0,
-       "art": "sannyasin"
+       "art": "crowd_orange_2"
       },
       {
        "who": "crowd",
@@ -2924,11 +2934,13 @@
        "by": "narrator",
        "actors": [
         "buddha",
-        "crowd"
+        "crowd",
+        "kashyapa"
        ],
        "emotion": {
         "buddha": "serene",
-        "crowd": "hope"
+        "crowd": "hope",
+        "kashyapa": "calm"
        },
        "intensity": 2,
        "action": {
@@ -3052,7 +3064,7 @@
        },
        "intensity": 2,
        "action": {
-        "elder": "hold:lamp@lamp+give:lamp:blind@gives",
+        "elder": "give:lamp:blind@gives",
         "blind": "laugh@blind"
        }
       },
@@ -3243,8 +3255,14 @@
        "s": 2.1
       },
       {
+       "art": "mat",
+       "x": 820.0,
+       "y": 850.0,
+       "s": 1.7
+      },
+      {
        "art": "lamp",
-       "x": 860.0
+       "x": 1080.0
       }
      ],
      "lines": [
@@ -3296,7 +3314,7 @@
        },
        "intensity": 3,
        "action": {
-        "buddha": "sit@light+hold:lamp@light+give:lamp:ananda@yourself"
+        "ananda": "hold:lamp@light"
        },
        "pause": 1.5
       },
@@ -3306,16 +3324,18 @@
        "to": "ananda",
        "actors": [
         "buddha",
-        "ananda"
+        "ananda",
+        "crowd"
        ],
        "emotion": {
         "buddha": "serene",
-        "ananda": "grief"
+        "ananda": "grief",
+        "crowd": "awe"
        },
        "intensity": 3,
        "action": {
-        "buddha": "bless:ananda@shelter",
-        "ananda": "weep@else"
+        "ananda": "kneel:buddha@shelter",
+        "crowd": "weep@else"
        },
        "pause": 1.0
       },
@@ -3334,8 +3354,8 @@
        },
        "intensity": 3,
        "action": {
-        "buddha": "lie@three",
-        "crowd": "bow@silent"
+        "crowd": "kneel@silent",
+        "ananda": "look@silent"
        },
        "pause": 0.8
       },
@@ -3354,8 +3374,8 @@
        },
        "intensity": 3,
        "action": {
-        "ananda": "pray@goes",
-        "crowd": "kneel@goes"
+        "ananda": "weep@goes",
+        "crowd": "bow@goes"
        },
        "pause": 1.5
       }
@@ -3425,21 +3445,25 @@
      "cast": [
       {
        "who": "viewer",
-       "x": 760.0
+       "x": 710.0
       }
      ],
      "props": [
       {
        "art": "table",
-       "x": 1080.0,
+       "x": 1060.0,
        "y": 850.0,
        "s": 1.5
       },
       {
        "art": "lamp",
-       "x": 1080.0,
+       "x": 1030.0,
        "y": 766.0,
        "s": 1.0
+      },
+      {
+       "art": "stool",
+       "x": 870.0
       }
      ],
      "lines": [
@@ -3454,7 +3478,7 @@
        },
        "intensity": 2,
        "action": {
-        "viewer": "walk:860@doors"
+        "viewer": "walk:750@doors"
        },
        "graphic": "list:@widow=the doors~doors/@robber=the stopping~stop/@monk=the lying down~down",
        "offscreen": [
@@ -3472,7 +3496,7 @@
        },
        "intensity": 2,
        "action": {
-        "viewer": "reach:lamp@lamp+sit@table"
+        "viewer": "point:lamp@lamp+sit@always"
        },
        "pause": 0.8
       }

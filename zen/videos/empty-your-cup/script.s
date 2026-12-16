@@ -7,15 +7,15 @@
 #professor professor pride voice=bm_lewis:1.02 | Professor | the professor, the visitor | The man who has come to learn about Zen | He has read everything about Zen, and tasted none of it. | Round glasses, a dark kimono. | Brilliant, breathless. | Talks with both hands, never stops. | skeptic | Knowing about a thing can keep you from it
 #student reporter curious voice=af_bella:1.0 | Student | the student | You, on an ordinary day | A young person in our own time with a very full head. | Auburn hair, a light jacket. | Quick, tired. | Nods before you finish. | everyman | Listening is not waiting to speak
 #soldier crowd_east_4 pride voice=am_fenrir:1.0 | Soldier | the soldier, the samurai | A soldier with a question | A samurai who has killed, and wants to know where he is going. | A grey robe, a topknot. | Proud, frightened underneath. | Hand on his sword. | seeker | Heaven and hell are both a moment away
-#hogen grandpa calm voice=bm_lewis:0.86 | Hogen | the master of the stone | A Chinese master with a garden | He lived alone in a small country temple. | A white moustache, a pale shawl. | Mild, deadly. | Never hurries a joke. | master | Put down what isn't there
-#emperor king curious voice=am_michael:0.98 | Emperor | the emperor | The emperor who studied Zen | He wants to know what happens after death, and who better to ask? | A red robe, a gold crown. | Direct. | Leans forward. | king | I don't know is also an answer
+#hogen zenmaster calm voice=bm_lewis:0.86 | Hogen | the master of the stone | A Chinese master with a garden | He lived alone in a small country temple. | A shaved head, a white goatee, a blue-grey robe. | Mild, deadly. | Never hurries a joke. | master | Put down what isn't there
+#emperor emperor_east curious voice=am_michael:0.98 | Emperor | the emperor | The emperor who studied Zen | He wants to know what happens after death, and who better to ask? | A yellow robe, a flat black hat with beads. | Direct. | Leans forward. | king | I don't know is also an answer
 #m1 crowd_monks_1 worried voice=am_puck:1.05 | Young monk | the first monk | The first of four silent monks | He means well, and he is afraid of the dark. | A shaved head, an orange robe. | Nervous. | Jumps. | fool | Silence is not holding your breath
 #m2 crowd_monks_3 contempt voice=am_eric:1.0 | Thin monk | the second monk | The second of four silent monks | He knows the rules. | A shaved head, an ochre robe. | Exact. | Wags a finger. | fool | You can break a rule by defending it
 #m3 monk angry voice=am_onyx:1.0 | Loud monk | the third monk | The third of four silent monks | He knows who is to blame. | A shaved head, a red robe. | Hot. | Throws up his arms. | fool | Blame is noisy
 #m4 elder_ochre pride voice=bm_lewis:0.95 | Old monk | the fourth monk | The last of four silent monks | He has nearly won. | A white beard, an ochre robe. | Serene, for now. | Smiles slowly. | fool | Pride speaks last
-#friend townsman angry voice=am_eric:1.02 | Friend | the friend | Somebody the student loves | The other full cup in the kitchen. | A black hat, a beard, a dark coat. | Warm, stubborn. | Interrupts. | everyman | Two can pour at once
-#rikyu merchant calm voice=bm_daniel:0.88 | Rikyu | the tea master | The man who took everything away | The great tea master of the sixteenth century. | A black cap, a plain robe. | Quiet, stubborn. | Bows, places one thing, steps back. | master | Space is a gift to the guest
-#warlord emperor pride voice=am_onyx:0.95 | Warlord | the warlord | The most powerful man in Japan | He has united a country, and he wants to see some flowers. | A tall crown, a maroon robe. | Loud, impatient, not stupid. | Strides, then has to crawl. | king | Even power has to bow at that door
+#friend crowd_modern_5 angry voice=am_eric:1.02 | Friend | the friend | Somebody the student loves | The other full cup in the kitchen. | Spiky brown hair, stubble, a purple shirt. | Warm, stubborn. | Interrupts. | everyman | Two can pour at once
+#rikyu teamaster calm voice=bm_daniel:0.88 | Rikyu | the tea master | The man who took everything away | The great tea master of the sixteenth century. | A black cap, a plain robe. | Quiet, stubborn. | Bows, places one thing, steps back. | master | Space is a gift to the guest
+#warlord shogun pride voice=am_onyx:0.95 | Warlord | the warlord | The most powerful man in Japan | He has united a country, and he wants to see some flowers. | A tall black hat, a dark blue robe. | Loud, impatient, not stupid. | Strides, then has to crawl. | king | Even power has to bow at that door
 #tanzan monk amused voice=bm_george:0.94 | Tanzan | the older monk | The monk who carries the girl | A Zen monk who enjoys rain. | A shaved head, a red robe. | Easy, direct. | Splashes, strides, laughs. | monk | Put it down when you put it down
 #ekido crowd_monks_3 worried voice=am_liam:1.0 | Ekido | the younger monk | The monk who can't put her down | He keeps all the rules, and counts them. | A shaved head, an ochre robe. | Tense, sincere. | Eyes down, lips tight. | seeker | What are you still carrying?
 #girl dancer worried voice=af_heart:1.0 | Girl | the girl, the young woman | The girl at the crossing | She is dressed for a wedding, and the road is a river of mud. | A bun, a rose silk kimono. | Polite. | Lifts her hem, bows. | other | Help leaves no debt
@@ -24,7 +24,7 @@
 #steward crowd_monks_2 curious voice=bm_lewis:0.95 | Head monk | the head monk | The monk who wants it explained | He runs the temple, and he likes things to make sense. | A shaved head, a dark red robe. | Correct. | Folds his hands, frowns. | skeptic | Even the question gets tea
 #hakuin elder serene voice=bm_george:0.86 | Hakuin | the old monk | The master falsely accused | A great Japanese master of the eighteenth century. | A white beard, a violet robe. | Unshakable, tender. | Hardly moves, except for the child. | master | Praise and blame are both visitors
 #father man rage voice=am_adam:1.0 | Father | the father, the grocer | The girl's father | A grocer with a good name to lose. | A blue tunic. | Proud, quick. | Points, shouts, later bows low. | everyman | Anger has to apologise later
-#daughter maid sad voice=af_nicole:0.95 | Daughter | the daughter, her | The grocer's daughter | She tells a lie because she is frightened. | A white cap, an apron. | Frightened, then brave. | Hides her face, then lifts it. | other | The truth is lighter
+#daughter crowd_east_3 sad voice=af_nicole:0.95 | Daughter | the daughter, her | The grocer's daughter | She tells a lie because she is frightened. | A blue kimono, a yellow sash, her hair in a bun. | Frightened, then brave. | Hides her face, then lifts it. | other | The truth is lighter
 #banzo samurai contempt voice=am_fenrir:0.9 | Banzo | the swordmaster | The swordmaster on the mountain | The greatest swordsman in the land, who would rather have his supper. | Dark blue, a topknot. | Gruff, sly. | Appears where you aren't looking. | master | Hurry is a kind of blindness
 #matajuro seeker determined voice=am_puck:1.03 | Matajuro | the young man, the pupil | The boy in a hurry | The son of a famous swordsman, thrown out for being no good. | A teal tunic. | Burning, impatient. | Everything at a run. | seeker | With one eye on the goal, only one is left for the path
 #ryokan beggar serene voice=am_michael:0.86 | Ryokan | the hermit, the poet | The hermit who owned nothing | A poet and monk who lived in a hut and played ball with children. | A brown beard, a patched robe, a staff. | Childlike, amused. | Open hands. | fool | What is really yours can't be stolen
@@ -33,13 +33,13 @@
 == Like This Cup | Tokyo, around 1890
 -- zen day
 cast: nanin@1100<!sit professor@-200
-props: table@860,850,1.4 teacup@800,766,1.1 spill=teacup_full@800,766,1.1 teapot@1100
+props: lowtable@860,850,1.4 teacup@920,802,1.1 spill=teacup_full@920,802,1.1 teapot@1100
 [a=professor,nanin e=professor:pride,nanin:serene in=professor:walk d=professor:walk:600@professor+sit@learn,nanin:nod] A famous professor has come to see an old Zen master. He says that he wants to learn about Zen.
 [professor>nanin e=professor:pride d=professor:point@read g=list:scroll=the_sutras~sutras/books=the_histories~histories/@professor=my_own_theory~theory] I've read the sutras, naturally. And the histories. And I have a theory of my own, which I think you'll enjoy.
 [a=nanin,professor e=nanin:calm d=nanin:hold:teapot@pot,professor:raise o=cup,jar,teacup,teacup_full] The master says nothing. He looks at the cup, and he lifts the pot.
 [professor>nanin e=professor:cunning d=professor:point:nanin@nerves] Now, a European would tell you that it's all in the nerves. What would you say?
 [a=professor,nanin e=professor:pride,nanin:calm d=nanin:reach:professor@pour,professor:raise@wait] He doesn't wait to hear. And the master begins to pour.
-[a=nanin,professor e=nanin:serene,professor:worried in=spill:pop@over out=teacup:vanish@over d=professor:cower@table p=0.6 o=table] The tea comes up to the brim. He goes on pouring. It runs over, and down, and right across the table.
+[a=nanin,professor e=nanin:serene,professor:worried in=spill:pop@over out=teacup:vanish@over d=nanin:reach:professor@goes,professor:cower@table p=0.6 o=table] The tea comes up to the brim. He goes on pouring. It runs over, and down, and right across the table.
 [professor>nanin e=professor:shocked d=professor:stand@stop dl=shout] Stop! It's full! It won't hold any more!
 [nanin>professor e=nanin:love,professor:shame d=nanin:look:professor,professor:sit@full t p=1] You are like this cup. You come here full, of opinions, and of theories.
 [nanin>professor e=nanin:serene d=nanin:bless:professor@empty g=carve:EMPTY_YOUR_CUP~empty t p=2] How can I show you Zen, unless you first empty your cup?
@@ -51,7 +51,7 @@ props: podium@1120,872
 
 == A Country in a Hurry | The age of Nan-in
 -- palace dusk
-cast: warlord~samurai@640 professor@1100< crowd~crowd_east@1560*6
+cast: warlord@640 professor@1100< crowd~crowd_east@1560*6
 props: t=train@-420,850,1
 [a=warlord,professor,crowd e=warlord:surprise,professor:joy,crowd:awe in=professor:walk d=warlord:cower@open,professor:raise@open,crowd:raise g=year:1868~doors+list:train=railways~railways/bulb=telegraphs~telegraphs/books=universities~universities o=warlord m=t:run:1300@railways] Japan had kept its doors shut for two hundred years. Now they were open, and in came railways, and telegraphs, and universities.
 [a=professor,warlord,crowd e=professor:pride d=professor:walk:860@man,warlord:bow:professor@everything,crowd:bow] And with them came a new kind of man. The professor. The one who can explain everything.
@@ -62,7 +62,7 @@ props: books@620,850,1.3
 [a=nanin,professor e=nanin:calm,professor:pride d=nanin:point:books@library,professor:hold:books@library g=list:books=a_full_library~library/teacup_full=a_full_ear~ear] There's nothing wrong with knowing things. A full library is wonderful. It's a full ear that is the trouble.
 -- kitchen night
 cast: student@640 friend@1100<
-props: c1=teacup_full@420,850,1.5 c2=teacup_full@1330,850,1.5
+props: table@870,850,1.5 c1=teacup_full@800,760,1.2 c2=teacup_full@940,760,1.2
 [a=student,friend e=student:angry,friend:angry d=student:scream@argue,friend:point:student@argue] Watch any two people argue, late at night, in a kitchen.
 [a=student,friend e=student:rage,friend:rage d=student:point:friend@pouring,friend:scream@pouring p=0.8 o=cup,jar,teacup,teacup_full] Two full cups, pouring at each other, and nothing going in.
 
@@ -116,27 +116,27 @@ props: lamp@820,850,1.2
 [tanzan>ekido e=tanzan:love,ekido:shame d=tanzan:reach:ekido@left,ekido:cower@carrying g=carve:I_LEFT_HER_THERE~left t p=2] I left her there, at the crossing. Are you still carrying her?
 -- railcar night
 cast: student@960!sit
-props: suitcase@1180,850,1
-[a=student e=student:weary d=student:shoulder:suitcase@insult g=list:bolt=an_insult~insult/letter=a_mistake~mistake/@townslady=a_quarrel~quarrel] An insult. A mistake. A quarrel with somebody who's been dead for years. It was over in a minute.
+props: suitcase@1040,850,1
+[a=student e=student:weary d=student:hold:suitcase@insult g=list:bolt=an_insult~insult/letter=a_mistake~mistake/@townslady=a_quarrel~quarrel] An insult. A mistake. A quarrel with somebody who's been dead for years. It was over in a minute.
 [a=student e=student:sad d=student:drop:suitcase@crossing p=1] How many years have you been walking away from that crossing?
 
 == Have a Cup of Tea | China, the ninth century
 -- room day
 cast: joshu@1100<!sit newcomer@-200
-props: teapot@1100 c1=teacup@820,850,1.5
+props: lowtable@860,850,1.4 teapot@1100 c1=teacup@920,802,1.1
 [a=newcomer,joshu e=newcomer:hope,joshu:amused in=newcomer:walk d=newcomer:walk:620@traveller+bow:joshu@deep] A traveller has walked for months to hear something deep from the old man Joshu.
 [joshu>newcomer e=joshu:calm,newcomer:hope d=joshu:point:newcomer@before] Have you been here before?
-[newcomer>joshu e=newcomer:shame d=newcomer:cower@never] No, master. Never.
+[newcomer>joshu e=newcomer:shame d=newcomer:cower@never,joshu:hold:teapot@never] No, master. Never.
 [joshu>newcomer e=joshu:happy,newcomer:surprise d=joshu:reach:newcomer@tea,newcomer:sit@tea p=0.8] Have a cup of tea.
 -- town dawn
 cast: joshu@760 newcomer~seeker@1160<
-props: c1=teacup@960,850,1.5
+props: c1=teacup@760
 [a=newcomer,joshu e=newcomer:pride in=newcomer:walk d=newcomer:bow:joshu@next,joshu:wave:newcomer@next] The next day, another one. Joshu asks him the same thing.
 [newcomer>joshu e=newcomer:pride,joshu:amused d=newcomer:raise@many] Oh yes, master. Many times.
-[joshu>newcomer e=joshu:happy,newcomer:surprise d=joshu:bless:newcomer@tea p=0.8] Have a cup of tea.
+[joshu>newcomer e=joshu:happy,newcomer:surprise d=joshu:give:c1:newcomer@tea p=0.8] Have a cup of tea.
 -- hall day
-cast: joshu@1100<!sit steward@600
-props: teapot@1100 c1=teacup@840,850,1.5
+cast: joshu@1100<!sit steward@640
+props: lowtable@830,850,1.4 teapot@1100 c1=teacup@880,802,1.1
 [steward>joshu e=steward:worried,joshu:calm in=steward:walk d=steward:point:joshu@same] Master, I don't understand. One has been here, and one hasn't. Why do you tell them both the same thing?
 [joshu>steward e=joshu:cunning,steward:surprise d=joshu:stand@monk dl=shout] Head monk!
 [steward>joshu e=steward:fear d=steward:bow:joshu@yes] Yes, master?
@@ -177,7 +177,6 @@ props: baby@1100,850,1.5
 == The Gates of Hell | A soldier's question
 -- forest day
 cast: soldier@-200 hakuin@1100<!sit
-props: katana@-300
 [a=soldier,hakuin e=soldier:pride,hakuin:calm in=soldier:walk d=soldier:walk:620@soldier+bow:hakuin@hakuin] Another day, a soldier comes up the hill to see Hakuin. He has killed men, and he can't sleep.
 [soldier>hakuin e=soldier:worried d=soldier:kneel:hakuin@hell] Tell me the truth. Is there really a heaven, and a hell?
 [hakuin>soldier e=hakuin:contempt,soldier:surprise d=hakuin:point:soldier@you] Who are you?
@@ -266,7 +265,7 @@ props: throne@1300,850,1.5
 == Pouring It Out | What would go first?
 -- room dusk
 cast: student@640 nanin@1080<
-props: teapot@1080 c1=teacup@860,850,1.5
+props: lowtable@860,850,1.4 teapot@1080 c1=teacup@900,802,1.1
 [a=nanin,student e=nanin:calm,student:curious d=nanin:hold:teapot@one,student:sit@cup g=list:@professor=opinions~opinions/@dancer=a_grudge~grudge/seal=a_good_name~name/@seeker=hurry~hurry] So many stories, and only one cup. It can be full of opinions, or a grudge, or a good name, or hurry.
 [a=student,nanin e=student:worried,nanin:amused d=student:cower@throw,nanin:raise@know g=think:nanin/@dancer~girl o=tanzan,girl,ekido] You don't have to throw away what you know. Tanzan still knew the rules. He just saw the girl first.
 -- openair dawn
@@ -283,5 +282,5 @@ props: c1=teacup@1080
 cast: professor@640 nanin@1100<
 props: c1=teacup@640 teapot@1100
 [a=professor,nanin e=professor:calm,nanin:serene in=professor:walk d=nanin:hold:teapot@next,professor:bow:nanin@back] Nobody wrote down what the professor did next. Perhaps he went home, and wrote an angry article. Perhaps he came back.
-[a=professor,nanin e=professor:hope,nanin:love d=professor:hold:c1@held,nanin:look:professor p=1.5] Perhaps he sat down, and said nothing at all, and held out his cup.
-[a=nanin,professor e=nanin:serene,professor:serene d=nanin:reach:professor@pour,professor:sit@yours q=ask:What_would_you_pour_out_first? p=2] And yours? If you had to make room tonight, what would you pour out first?
+[a=professor,nanin e=professor:hope,nanin:love d=professor:sit@sat+hold:c1@held,nanin:look:professor p=1.5] Perhaps he sat down, and said nothing at all, and held out his cup.
+[a=nanin,professor e=nanin:serene,professor:serene d=professor:nod@yours,nanin:reach:professor@pour q=ask:What_would_you_pour_out_first? p=2] And yours? If you had to make room tonight, what would you pour out first?

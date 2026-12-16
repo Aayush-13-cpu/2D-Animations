@@ -223,6 +223,8 @@ async function buildCharacter(d, parent, scene) {
   const g = el("g", {}, parent);
   const svg = await loadSvg(`characters/${M.theme}/${d.asset}.svg`);
   g.append(svg);
+  if (d.bare) svg.querySelectorAll(".tool").forEach(n => n.remove());
+  const staff = svg.querySelector(".staff");
   const joints = {};
   for (const j of JOINTS) {
     const n = svg.querySelector(`#${j}`);
@@ -253,12 +255,13 @@ async function buildCharacter(d, parent, scene) {
     const [x, y] = svg.querySelector(`#hand_${s}_rest`)?.getAttribute("transform").match(/translate\(([-\d.]+) ([-\d.]+)/).slice(1).map(Number) || [0, 0];
     return [svg.querySelector(`#forearm_${s}`), x, y + 2];
   });
-  const grasp = scene.props.flatMap(p => (p.held || []).filter(h => h[0] === d.id && h[4] === 1));  // when the forward hand is closed on something
+  const grasp = scene.props.flatMap(p => (p.held || []).filter(h => h[0] === d.id && h[4]));  // when a hand (or both) is closed on something
   const self = {
     g, svg, d, id: d.id, at: null, grips, render(s, f, t) {
       const life = lifetime(d, s, f), fp = TH.twos ? f - (f % 2) : f;  // ink: drawn on twos
       self.at = null;
-      if (!life || d.rig.visible === false) return hide(g);
+      if (!life || d.rig.visible === false) { if (shadow) hide(shadow); return hide(g); }
+      shadow?.setAttribute("display", "inline");
       g.setAttribute("display", "inline");
       const base = d.rig.transform || {};
       const an = animate(d.animation, life.pIn), tr = transformAt(d, base, f), flip = facing(d, f) ? -1 : 1;
@@ -325,6 +328,13 @@ async function buildCharacter(d, parent, scene) {
           n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
         }
       }
+      if (staff) {  // it stands on the floor beside them whatever the arm does, clear of the face; laid aside on the ground or in bed
+        const at = staff.ownerSVGElement.querySelector("#char_root > g"), [fore, x, y] = grips[1];
+        const m = at.getScreenCTM().inverse().multiply(fore.getScreenCTM()), hx = m.a * x + m.c * y + m.e, hy = m.b * x + m.d * y + m.f;
+        const t = m.inverse().translate(Math.max(hx, +staff.dataset.clear) - x, Math.min(0, hy + staff.dataset.top - 14));
+        staff.setAttribute("transform", `matrix(${[t.a, t.b, t.c, t.d, t.e, t.f].map(v => v.toFixed(4)).join(" ")})`);
+        staff.setAttribute("display", bent || self.at.lying ? "none" : "inline");
+      }
       const crying = d.beats.reduce((on, b) => (b.frame <= f && b.tears != null ? b.tears : on), false);
       tears.forEach(([n, e, k], i) => {
         const q = ((f + i * 11) % 34) / 34;
@@ -342,7 +352,7 @@ async function buildCharacter(d, parent, scene) {
       // hands: spread when the arm is flung out or up, closed in anger or at a run, else hanging
       ["left", "right"].forEach((s, i) => {
         const lift = Math.abs(turn[`arm_${s}`]) + 0.5 * Math.abs(turn[`forearm_${s}`]);
-        const want = i && grasp.some(h => f >= h[1] && f < h[2]) || CLENCH.has(expr) || gait?.gait === "run" ? "fist" : lift > 62 ? "open" : "rest";
+        const want = grasp.some(h => (i || h[4] === 2) && f >= h[1] && f < h[2]) || CLENCH.has(expr) || gait?.gait === "run" ? "fist" : lift > 62 ? "open" : "rest";
         show(hands[i], `hand_${s}_${want}`, `hand_${s}_rest`);
       });
       const blinking = blinkAt(f, phase) || (self.at.lying && mouth === "X" && RESTING.has(expr));  // laid down and still: asleep or worse
@@ -361,20 +371,31 @@ function handAt(who, hands, world) {  // the closed hand, or the middle of both,
   const at = who.grips.slice(-hands).map(([n, x, y]) => { const m = inv.multiply(n.getScreenCTM()); return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]; });
   return [0, 1].map(i => at.reduce((sum, p) => sum + p[i], 0) / at.length);
 }
-function buildGrip(who, hands, parent) {  // the fist (or, round a load, both arms) once more, in front of the thing
-  const root = el("g", {}, parent), target = who.svg.querySelector(hands === 1 ? "#hand_right_fist" : "#arms"), chain = [], pairs = [[root, who.g]];
-  for (let n = target.parentNode; n !== who.g; n = n.parentNode) chain.unshift(n);
-  let at = root;
-  for (const n of chain) { const c = n.cloneNode(false); at.append(c); pairs.push([c, n]); at = c; }
-  const copy = target.cloneNode(true);
-  at.append(copy);
-  const twins = copy.querySelectorAll("*");
-  pairs.push([copy, target], ...[...target.querySelectorAll("*")].map((n, i) => [twins[i], n]));
-  for (const [c] of pairs) c.removeAttribute("id");
+function wornAt(who, dy, world) {  // a thing worn: where the head (a crown) or the body (a garland) has gone, and its tilt
+  const inv = world.getScreenCTM().inverse(), at = part => inv.multiply(who.svg.querySelector(part).getScreenCTM());
+  let m = at("#torso");
+  const y = dy / Math.hypot(m.a, m.b);  // in the rig's own units, up from the feet
+  if (y < -110) m = at("#head");
+  const way = m.a * m.d < 0 ? -1 : 1;
+  return [m.c * y + m.e, m.d * y + m.f, Math.atan2(m.b * way, m.a * way) * 180 / Math.PI];
+}
+function buildGrip(who, hands, parent) {  // each closed fist once more, in front of the thing
+  const fists = ["right", "left"].slice(0, hands).map(side => {
+    const root = el("g", {}, parent), target = who.svg.querySelector(`#hand_${side}_fist`), chain = [], pairs = [[root, who.g]];
+    for (let n = target.parentNode; n !== who.g; n = n.parentNode) chain.unshift(n);
+    let at = root;
+    for (const n of chain) { const c = n.cloneNode(false); at.append(c); pairs.push([c, n]); at = c; }
+    const copy = target.cloneNode(true);
+    at.append(copy);
+    copy.setAttribute("display", "inline");
+    for (const c of [copy, ...copy.querySelectorAll("[id]"), ...pairs.map(p => p[0])]) c.removeAttribute("id");
+    return [root, pairs];
+  });
   return on => {
-    if (!on) return hide(root);
-    for (const [c, n] of pairs) for (const k of ["transform", "display", "opacity"]) { const v = n.getAttribute(k); if (v === null) c.removeAttribute(k); else c.setAttribute(k, v); }
-    if (hands === 1) copy.setAttribute("display", "inline");
+    for (const [root, pairs] of fists) {
+      if (!on) { hide(root); continue; }
+      for (const [c, n] of pairs) for (const k of ["transform", "display", "opacity"]) { const v = n.getAttribute(k); if (v === null) c.removeAttribute(k); else c.setAttribute(k, v); }
+    }
   };
 }
 async function buildProp(d, parent, cast = {}) {
@@ -404,21 +425,24 @@ async function buildProp(d, parent, cast = {}) {
       node.setAttribute("display", "inline");
       const an = animate(d.animation, life.pIn), tr = transformAt(d, d.transform || {}, f);
       let flip = facing(d, f) ? -1 : 1;
-      const h = (d.held || []).findLast(h => h[4] && h[1] <= f), who = h && cast[h[0]];
-      let grip = 0;
+      const h = (d.held || []).findLast(h => (h[4] || h[3] === "wear") && h[1] <= f), who = h && cast[h[0]], worn = h?.[3] === "wear";
+      let grip = 0, tilt = 0;
       if (who) {
         const way = facing(who.d, Math.min(f, h[2])) ? -1 : 1;
-        if (h[7]) flip = way;
+        if (h[7] || worn) flip = way;
         // into the hand over 12 frames (there already if they came on with it), out of it over 8
         if (who.at) grip = (h[1] < (d.enter_frame ?? s.start_frame) ? 1 : EASE.easeInOutCubic(clamp01((f - h[1] - 4) / 12))) * (1 - clamp01((f - h[2]) / 8));
-        if (grip > 0) {
+        if (grip > 0 && worn) {
+          const [x, y, turn] = wornAt(who, h[6], parent);
+          tr.x = lerp(tr.x, x, grip); tr.y = lerp(tr.y, y, grip); tilt = turn * grip;
+        } else if (grip > 0) {
           const [hx, hy] = handAt(who, h[4], parent), a = tr.rotation * Math.PI / 180, ox = h[5] * way, oy = h[6] ?? 0;
           tr.x = lerp(tr.x, hx + ox * Math.cos(a) - oy * Math.sin(a), grip);
           if (h[6] != null) tr.y = lerp(tr.y, hy + ox * Math.sin(a) + oy * Math.cos(a), grip);
         }
       }
       for (const [k, show] of Object.entries(hold)) if (!who || k !== `${h[0]}|${h[4]}`) show(false);
-      if (who) (hold[`${h[0]}|${h[4]}`] ||= buildGrip(who, h[4], node))(grip > 0.6 && f < h[2]);
+      if (who && !worn) (hold[`${h[0]}|${h[4]}`] ||= buildGrip(who, h[4], node))(grip > 0.6 && f < h[2]);
       if (ropes.length && f >= d.ropes[0] && f <= d.ropes[1] + 18) {  // the cords it hangs from, up out of the picture (drawn up just after it lands)
         const top = tr.y - 0.8 * ay * tr.scale;
         ropes.forEach((n, i) => {
@@ -427,7 +451,7 @@ async function buildProp(d, parent, cast = {}) {
           n.setAttribute("display", "inline");
         });
       }
-      let rot = tr.rotation, dy = an.dy, idleS = 1;
+      let rot = tr.rotation + tilt, dy = an.dy, idleS = 1;
       let moving = null;
       for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) moving = b.gait ? b : null; }
       if (wheels.length || rotors.length) {
@@ -1169,7 +1193,12 @@ function buildSky(name, parent) {
   }
   return g;
 }
+function fogBanks(g, n, y0, alpha) {  // soft banks of white sliding past, each at its own pace
+  const r = rng(29), banks = [...Array(n)].map((_, i) => [el("ellipse", { rx: 520 + 260 * r(), ry: 70 + 60 * r(), fill: "url(#fogbank)", opacity: alpha }, g), r() * 3000, y0 + (i / n) * 330 + 40 * r(), 14 + 22 * r()]);
+  return t => banks.forEach(([b, x, y, v], i) => b.setAttribute("transform", `translate(${((x + v * t) % 3200 - 640).toFixed(1)} ${(y + 10 * Math.sin(t * 0.4 + i)).toFixed(1)})`));
+}
 const FX_BUILDERS = {
+  fog: g => fogBanks(g, 4, H * 0.66, 0.45),
   rays(g) {
     const rays = el("g", { fill: TH.rays || "#fff4c2" }, g);
     for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 0.9 + Math.PI * 0.05; el("path", { d: `M0 0 L${2600 * Math.cos(a - 0.04)} ${2600 * Math.sin(a - 0.04)} L${2600 * Math.cos(a + 0.04)} ${2600 * Math.sin(a + 0.04)} Z` }, rays); }
@@ -1218,7 +1247,7 @@ const FX_BUILDERS = {
 
 // ---------- stage ----------
 let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, RAYS = null, INKLINES = null, LOOK = [], current = -1;
-let SHAFT = null, BLOOM = null;
+let SHAFT = null, BLOOM = null, FOG = null;
 async function init() {
   const video = PARAMS.get("video");
   const [, genre, id] = /^(gospel|zen|lore)\/([a-z0-9-]+)$/.exec(video || "") || [];
@@ -1298,6 +1327,17 @@ async function init() {
     }
   }
   const near = LAYERS[2].g;  // world props + characters ride the 1.0x layer
+  if (M.scenes.some(s => s.fx?.includes("fog"))) {  // the place drowns in white behind the people; a thinner bank passes in front of them (FX_BUILDERS.fog)
+    for (const [id, stops] of [["fogbank", [[0, 0.95], [0.5, 0.6], [1, 0]]], ["fogveil", [[0, 0.55], [0.55, 0.88], [1, 0.35]]]]) {
+      const gr = el(id === "fogbank" ? "radialGradient" : "linearGradient", id === "fogbank" ? { id } : { id, x2: 0, y2: 1 }, defs);
+      for (const [o, a] of stops) el("stop", { offset: o, "stop-color": "#f5f3ea", "stop-opacity": a }, gr);
+    }
+    FOG = el("g", { display: "none" });
+    world.insertBefore(FOG, near);
+    el("rect", { width: W, height: H, fill: "url(#fogveil)" }, FOG);
+    const drift = fogBanks(FOG, 6, H * 0.5, 0.9);
+    LOOK.push(f => { if (FOG.getAttribute("display") !== "none") drift(f / 30); });
+  }
   // depth: a foreground in front of the actors at 1.35x parallax (grass leaning in from the frame's edges, outdoors only), soft
   // and dark like something close to the lens; wide shots only, so it never covers a face
   FRONT = el("g", { opacity: 0.8 }, world);
@@ -1352,7 +1392,7 @@ async function init() {
       const last = sc.world.lastChild;
       const a = it.prop ? await buildProp(it.d, sc.world, sc.byId) : await buildCharacter(it.d, sc.world, s);
       sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a;
-      it.node = last ? last.nextSibling : sc.world.firstChild;  // its first node (a figure's shadow, else its group)
+      it.nodes = [...sc.world.childNodes].slice([...sc.world.childNodes].indexOf(last) + 1);  // a figure's shadow and group, a hung thing's ropes
       it.cur = it.z;
     }
     sc.items = items;  // draw order; a prop's `layer` [[frame, z], ...] moves it (picked up: in front of the holder)
@@ -1373,7 +1413,7 @@ async function init() {
   await document.fonts.ready;
   for (const sc of SCENES) { sc.texts.forEach(t => t.fit()); hide(sc.world); hide(sc.fx); hide(sc.overlay); }
 }
-function layer(sc, f) {  // depth at frame f from each prop's `layer` (a function of f alone: chunks render the same)
+function layer(sc, f) {  // depth at frame f from each item's `layer` (a function of f alone: chunks render the same)
   const moved = [];
   for (const it of sc.items) {
     if (!it.d.layer?.length) continue;
@@ -1383,7 +1423,7 @@ function layer(sc, f) {  // depth at frame f from each prop's `layer` (a functio
   }
   for (const it of moved) {
     const next = sc.items.reduce((m, o) => o !== it && o.cur > it.cur && (!m || o.cur < m.cur) ? o : m, null);  // (DOM order = cur order)
-    sc.world.insertBefore(it.node, next ? next.node : null);
+    for (const n of it.nodes) sc.world.insertBefore(n, next ? next.nodes[0] : null);
   }
 }
 function renderFrame(frameNumber, fps = 30) {
@@ -1408,6 +1448,7 @@ function renderFrame(frameNumber, fps = 30) {
     for (const [set, holders] of Object.entries(BG)) holders.forEach(h => h.setAttribute("display", set === bg ? "inline" : "none"));
     for (const [set, g] of Object.entries(FG)) g.setAttribute("display", set === bg ? "inline" : "none");
     for (const [name, g] of Object.entries(SKY)) g.setAttribute("display", name === sky ? "inline" : "none");
+    FOG?.setAttribute("display", !cut && s.fx?.includes("fog") ? "inline" : "none");
     const [color, alpha] = sky ? skyOf(sky).tint : ["#000", 0];
     if (SHAFT) { SHAFT.setAttribute("opacity", { night: 0.25, storm: 0.3 }[sky] ?? 1); document.querySelectorAll("#shaft stop").forEach(n => n.setAttribute("stop-color", sky === "night" ? "#bfe6ff" : "#fff3cc")); }
     TINT.setAttribute("fill", color); TINT.setAttribute("opacity", alpha);

@@ -535,8 +535,101 @@ def bokken():  # the same sword cut from one piece of oak
     return P("M-8 0Q-18-170 8-286Q18-272 15-254Q2-160 9 0Z", "#b07a42") + S("M-2-14Q-8-160 9-262", "#8a5a2c", 2.8) + R(-13, -92, 25, 10, "#7a4c24", 'rx="4"')
 
 
+def horse(c="#9a6436"):
+    d, m = dk(c, .26), "#3a2414"
+    leg = lambda x, k, b=0: P(f"M{x}-156Q{x + 4}-96 {x + 6 + b}-78L{x + 4 + b}-18H{x + 26 + b}L{x + 30 + b}-80Q{x + 40}-110 {x + 46}-156", k) + P(f"M{x + 1 + b}-20H{x + 29 + b}L{x + 33 + b} 0H{x - 3 + b}Z", "#2c2019")
+    body = P("M-160-190Q-164-250-92-250Q-20-234 58-248Q126-254 138-206Q142-148 96-138Q0-120-102-136Q-156-146-160-190Z", c) + P("M-140-156Q-10-128 120-152Q108-138 92-136Q0-120-102-136Q-128-140-140-156Z", d, N)
+    neck = P("M62-244Q100-292 116-334L168-318Q164-250 140-192Q108-168 78-204Z", c)
+    head = P("M110-318Q114-350 148-348L208-296Q226-276 212-260Q196-246 170-258L148-272Q124-270 112-292Z", c) + P("M192-310L208-296Q226-276 212-260Q198-248 178-254Q178-288 192-310Z", lt(c, .35), N) + S("M184-262Q198-262 208-270", INKY, 3) + C(206, -280, 3.4, INKY, N)
+    ears = P("M120-340L114-378L142-346Z", d) + P("M136-344L138-382L158-342Z", c)
+    mane = P("M134-346Q84-314 58-238Q78-254 92-246Q100-262 98-274Q112-274 112-294Q126-300 122-318Q138-322 140-344Z", m) + P("M134-350Q160-346 164-320Q146-326 134-336Z", m)
+    eye = C(156, -312, 7, "#1c1410", N) + C(158.500, -314.500, 2.4, "#ffffff", N)
+    tack = P("M-56-252Q-6-236 44-248L54-182Q0-166-62-180Z", "#b3402e") + S("M-60-190Q0-176 52-192", "#e2b23a", 5) + S("M172-322L150-272M190-300Q120-210 40-240", "#4a2f1a", 4.5)
+    return P("M-154-222Q-214-212-206-112Q-204-70-188-54Q-180-120-148-168Z", m) + leg(-118, d, -6) + leg(58, d, 8) + neck + body + leg(-150, c) + leg(86, c) + mane + head + ears + eye + tack
+
+
+def lowtable():  # for people who sit on the floor
+    return S("M-84-24L-90 0M84-24L90 0", "#4a2f1c", 9) + P("M-104-34H104L98-22H-98Z", "#7d4a2a") + S("M-92-30H92", "#a5693f", 3)
+
+
+def arrowin():  # one that has struck: the wound at the anchor, the shaft out of it toward the side they face
+    return C(0, 0, 11, "#8e1f1f", N) + f'<g transform="rotate(-24)">' + S("M0 0H104", "#8a6a48", 6) + P("M92 0L112-14H134L120 0L134 14H112Z", "#6a4fa8") + "</g>"
+
+
+def teastream():  # tea on its way into a cup: the top at the spout, the foot in the cup
+    return P("M-9-196Q-5-100-7 0H7Q5-100 5-196Z", "#b98a34") + S("M-1-186Q1-90 0-8", "#ecd08a", 3) + P("M-22 2Q-26-12-14-8Q0-18 14-8Q26-12 22 2Z", "#d9b25a")
+
+
+def donkey(c="#9b918a"):  # small, grey, all ears; a blanket for whoever rides it
+    d, l, m = dk(c, .24), "#e3dbd0", "#4c443f"
+    leg = lambda x, k, b=0: P(f"M{x}-140Q{x + 4}-92 {x + 6 + b}-74L{x + 4 + b}-16H{x + 26 + b}L{x + 30 + b}-76Q{x + 40}-104 {x + 46}-140", k) + P(f"M{x + 1 + b}-20H{x + 29 + b}L{x + 32 + b} 0H{x - 2 + b}Z", "#2c2019")
+    body = P("M-150-180Q-156-242-84-244Q-14-232 62-242Q126-246 134-196Q138-140 92-126Q0-104-96-122Q-146-132-150-180Z", c) + P("M-132-146Q-8-114 116-142Q106-128 92-126Q0-104-96-122Q-118-128-132-146Z", l, N)
+    neck = P("M62-236Q98-280 110-322L166-304Q162-240 140-188Q108-160 78-198Z", c)
+    head = P("M102-306Q106-346 144-344L214-284Q236-262 218-242Q200-228 172-242L144-258Q114-258 102-282Z", c) + P("M192-303L214-284Q236-262 218-242Q200-230 178-238Q174-276 192-303Z", l, N) + S("M186-248Q202-246 214-256", INKY, 3) + C(211, -268, 3.6, INKY, N)
+    ear = lambda x, k, a: f'<g transform="rotate({a} {x} -336)">' + P(f"M{x - 13}-334Q{x - 24}-396 {x}-440Q{x + 24}-396 {x + 13}-334Z", k) + P(f"M{x - 5}-342Q{x - 11}-394 {x}-422Q{x + 11}-394 {x + 5}-342Z", "#d9b3a2" if k == c else dk(k, .2), N) + "</g>"
+    mane = P("M112-340L100-352L98-328L84-332L86-308L72-308L78-284L62-280L72-256L58-240Q92-244 104-280Q112-310 124-338Z", m)
+    eye = E(150, -306, 8, 8.5, "#1c1410", N) + C(153, -309, 2.8, "#ffffff", N) + S("M138-320Q150-328 162-318", INKY, 4)
+    tack = P("M-62-248Q-8-232 46-246L56-176Q0-160-70-174Z", "#b3402e") + S("M-68-184Q0-170 54-186", "#e2b23a", 5) + S("M166-318L142-262M186-290Q120-200 40-236", "#4a2f1a", 4.5)
+    tail = S("M-146-206Q-184-176-176-112", d, 8) + P("M-182-118Q-196-84-178-64Q-162-84-170-118Z", m)
+    return tail + leg(-112, d, -6) + leg(54, d, 8) + ear(118, d, -16) + neck + body + leg(-142, c) + leg(82, c) + mane + head + ear(138, c, 10) + eye + tack
+
+
+def wolf(c="#7d8391"):  # lean and grey, head low, a bushy tail
+    d, l = dk(c, .28), "#d5d6da"
+    leg = lambda x, k: P(f"M{x - 4}-116Q{x + 6}-70 {x + 4}-50L{x + 1}-10H{x + 20}L{x + 24}-50Q{x + 34}-80 {x + 38}-116", k) + P(f"M{x - 1}-12H{x + 20}Q{x + 34}-10 {x + 34} 0H{x - 2}Z", dk(k, .12))
+    tail = P("M-120-164Q-182-172-206-122Q-222-84-204-58Q-196-74-184-76Q-186-62-176-60Q-158-84-154-104Q-140-128-112-128Z", c) + P("M-214-92Q-216-72-204-58Q-196-74-184-76Q-186-62-176-60Q-166-72-162-84Q-190-104-214-92Z", d, N)
+    body = P("M-132-142Q-138-188-74-186Q0-172 54-190Q112-196 118-150Q112-92 60-92Q36-92 0-100Q-40-112-78-94Q-126-96-132-142Z", c) + P("M-116-110Q-60-118-30-112Q20-98 108-122Q96-92 60-92Q36-92 0-100Q-40-112-78-94Q-102-96-116-110Z", l, N)
+    ruff = P("M36-184L52-208L66-204L80-226L96-218L126-232L146-152L128-146L128-124L108-126L100-104L84-114L70-100L62-118L46-118Z", c) + P("M128-146L128-124L108-126L100-104L84-114L70-100Q80-146 140-176L146-152Z", l, N)
+    ears = P("M104-234L96-284L130-250Z", d) + P("M122-242L124-296L152-250Z", c) + P("M128-250L129-280L144-252Z", "#3a3d46", N)
+    head = P("M92-200Q96-244 138-248Q160-248 172-228L226-206Q238-198 230-186Q206-172 178-174Q150-160 118-168Z", c) + P("M168-210L228-200Q236-194 230-186Q206-172 178-174Q150-160 128-166Q140-196 168-210Z", l, N)
+    jaw = S("M228-188Q200-180 176-186", INKY, 3.4) + P("M214-186L209-174L205-185ZM196-184L192-174L187-184Z", "#ffffff", 'stroke-width="1.4"') + E(229, -201, 8, 6.5, "#1c1a20", N)
+    eye = P("M144-222Q156-230 168-216Q156-210 144-222Z", "#f2b632", 'stroke-width="2"') + C(157, -218, 3.2, INKY, N) + S("M138-232L168-224", INKY, 5)
+    return tail + leg(-112, d) + leg(50, d) + body + leg(-138, c) + leg(76, c) + ruff + ears + head + jaw + eye
+
+
+def beef():  # a side of beef on the block: ribs, fat, a shank
+    r = "".join(S(f"M{x}-74Q{x + 12}-44 {x + 2}-14", "#f0dcc8", 6) for x in range(-58, 60, 24))
+    return P("M-150-30Q-156-84-96-92Q0-104 84-88Q120-84 128-62L176-70Q190-72 190-60Q196-48 180-46L128-34Q110 0 40-2H-104Q-146-2-150-30Z", "#b4382f") \
+        + P("M-150-30Q-156-84-96-92Q0-104 84-88Q112-84 124-68Q40-88-60-76Q-122-70-128-12Q-146-14-150-30Z", "#f0dcc8", N) + r + P("M128-62L176-70Q190-72 190-60Q196-48 180-46L128-40Z", "#f4ead8")
+
+
+def stream():  # a stream across the whole stage, lying on the ground in front of the bank: its bands run (stage.html .ripple)
+    c = "#4f9fb8"
+    edge = lambda y, n, a: f"M-1400 {y}" + "".join(f"q{1400 / n:.0f}-{a} {2800 / n:.0f} 0t{2800 / n:.0f} 0" for _ in range(n // 2))
+    band = lambda y, k, n, a: '<g class="ripple">' + P(edge(y, n, a) + "V8H-1400Z", k, N) + "".join(S(f"M{x} {y + 22 + (x * 7) % 18}q30-12 60 0t60 0", "#e4f5f8", 4, 'opacity="0.8"') for x in range(-1330 + (-y * 3 % 130), 1300, 230)) + "</g>"
+    bank = P(edge(-176, 18, 9) + "V8H-1400Z", "#6f5638", N)
+    return bank + band(-158, lt(c, .12), 22, 10) + band(-104, c, 18, 12) + band(-50, dk(c, .14), 14, 14)
+
+
+def irongate():  # a fort's gate: two stone towers, iron leaves, and one enormous padlock
+    st, ir = "#b9a88c", "#3d4248"
+    tower = lambda x: R(x, -330, 74, 330, st) + "".join(S(f"M{x + (0 if i % 2 else 30)}-{y}h{44}", dk(st, .22), 3) for i, y in enumerate(range(40, 320, 38))) + "".join(R(x - 6 + 30 * i, -356, 22, 30, st) for i in range(3)) + R(x, -330, 14, 330, lt(st, .3), N)
+    bars = "".join(R(x - 5, -262 + abs(x) * .22, 10, 262 - abs(x) * .22, ir) + P(f"M{x - 10}-{258 - abs(x) * .22:.0f}L{x}-{288 - abs(x) * .22:.0f}L{x + 10}-{258 - abs(x) * .22:.0f}Z", ir) for x in range(-112, 113, 28) if x)
+    rails = R(-128, -60, 256, 14, ir) + R(-128, -206, 256, 14, ir)
+    lock = S("M-30-146V-176Q-30-208 0-208Q30-208 30-176V-146", "#8d969e", 13) + R(-48, -150, 96, 84, "#d7a53a", 'rx="10"') + R(-40, -143, 12, 70, "#f0cf77", N) + C(0, -116, 11, INKY, N) + P("M-5-112H5L9-84H-9Z", INKY, N)
+    return bars + rails + tower(-200) + tower(126) + lock
+
+
+def tether():  # a little peg in the ground and a thin old rope to the foot it holds (the foot is to the right)
+    return S("M2-28Q44 4 84-18", "#b98a4a", 4) + S("M16-18l5 6M40-8l3 7M62-8l5 5", "#8a6230", 2) + P("M-6-34H8L5 0H-2Z", "#7d4a2a") + E(1, -35, 9, 4.5, "#a5703f") + S("M-6-27H8", "#b98a4a", 5)
+
+
+def mound():  # an old Chinese grave: grass over a heap of earth, a plain stone in front
+    return P("M-170 0Q-150-96-60-118Q0-132 60-116Q150-92 170 0Z", "#6f9a58") + P("M-170 0Q-150-96-60-118Q-20-126 0-124Q-92-92-104 0Z", "#8fb873", N) \
+        + "".join(S(f"M{x}-{y}q4-16 2-24M{x}-{y}q10-12 14-18", "#4d7440", 3) for x, y in ((-120, 40), (-84, 84), (-20, 112), (64, 96), (116, 52), (140, 18))) \
+        + P("M-42 0V-88Q-42-100-30-100H30Q42-100 42-88V0Z", "#a9a79c") + P("M18 0V-100H30Q42-100 42-88V0Z", "#87857c", N) + S("M-30-84V-14", "#cfcdc2", 5) + R(-58, -12, 116, 14, "#8d8b82")
+
+
+def stool():
+    return S("M-24-42L-32 0M24-42L32 0M-28-18H28", "#5d3b22", 8) + R(-40, -50, 80, 13, "#8a5730", 'rx="4"') + S("M-32-46H30", "#b07a48", 3)
+
+
 PROPS = {
     # zen
+    "stool": prop(stool(), 90, 52),
+    "mound": prop(mound(), 350, 126),
+    "donkey": prop(donkey(), 452, 444), "wolf": prop(wolf(), 476, 300), "beef": prop(beef(), 360, 104), "stream": prop(stream(), 2800, 190, 8), "irongate": prop(irongate(), 420, 362), "tether": prop(tether(), 190, 42), "oxen": prop(ox(0), 372, 210),
+    "horse": prop(horse(), 456, 388), "teastream": prop(teastream(), 60, 198), "lowtable": prop(lowtable(), 220, 40), "arrowin": prop(arrowin(), 290, 150, 75),
     "katana": prop(katana(), 90, 310), "bokken": prop(bokken(), 80, 300),
     "teacup": prop(teacup(), 160, 190), "teacup_full": prop(teacup(True), 400, 190, 18), "elephant": prop(elephant(), 490, 300), "lute": prop(lute(), 140, 352), "raft": prop(raft(), 410, 76),
     "salt": prop(salt(), 130, 72), "dharmawheel": prop(dharmawheel(), 290, 278),
@@ -556,7 +649,8 @@ PROPS = {
     "policecar": prop(policecar(), 356, 178), "cabrio": prop(cabrio(), 400, 126), "sandwich": prop(sandwich(), 136, 66), "chip": prop(chip(), 96, 84),
 }
 BOXES = {  # height beside a 190-tall person
-    "teacup": 56, "teacup_full": 56, "elephant": 270, "lute": 128, "raft": 62, "salt": 30, "dharmawheel": 170, "katana": 150, "bokken": 140,
+    "stool": 50, "mound": 104, "donkey": 146, "wolf": 108, "beef": 46, "stream": 190, "irongate": 250, "tether": 42, "oxen": 150,
+    "teacup": 56, "teacup_full": 56, "elephant": 270, "lute": 128, "raft": 62, "salt": 30, "dharmawheel": 170, "katana": 150, "bokken": 140, "horse": 176, "teastream": 100, "lowtable": 34, "arrowin": 68,
     "oxcart": 176, "oxcart_front": 88, "newspaper": 66, "sandalpair": 26, "passport": 56, "gavel": 52, "syringe": 58, "bus": 196, "ballotbox": 88, "mala": 78, "flask": 60, "tape": 50, "podium": 150, "saladbar": 132, "townsign": 150, "bonfire": 170,
     "garland": 56, "woolcap": 54, "microphone": 150, "slate": 60, "mirror_tall": 214, "grave": 104, "dam": 190, "barn": 230, "shopfront": 210, "cityblock": 250, "train": 220, "water": 350, "glow": 420, "cellbars": 480, "hull": 65.6, "dog": 78, "reddust": 560, "earth": 620, "exam": 62, "letter": 44,
     "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "crossking": 330, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,

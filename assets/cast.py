@@ -46,6 +46,7 @@ veil = lambda c: (p("M-54 -148 Q-58 -198 0 -198 Q58 -198 54 -148 Q62 -108 52 -78
 turban = lambda c, d: p("M-50 -152 Q-58 -206 0 -208 Q58 -206 50 -152 Q24 -168 0 -167 Q-24 -168 -50 -152 Z", c) + line("M-46 -172 Q0 -204 44 -166 M-40 -188 Q4 -196 48 -178", d, 3)
 kerchief = lambda c, d: p("M-50 -144 Q-54 -194 0 -194 Q54 -194 50 -144 Q26 -166 0 -165 Q-26 -166 -50 -144 Z", c) + line("M-50 -156 Q0 -176 50 -156", d, 4)
 cape = lambda c, d: p("M-34 -104 Q-84 -50 -78 -4 L78 -4 Q84 -50 34 -104 Z", c) + p("M-30 -98 Q-68 -50 -64 -8 L64 -8 Q68 -50 30 -98 Z", d, 'stroke="none"')
+kimono = lambda collar, sash: p("M-27 -101 L4 -71 L-3 -63 L-34 -95 Z", collar) + p("M27 -101 L-10 -60 L-2 -55 L34 -95 Z", collar) + p("M-35 -60 L35 -60 L37 -44 L-37 -44 Z", sash)
 mala = lambda: line("M-18 -99 Q-20 -64 0 -52 Q20 -64 18 -99", "#6b3a1e", 3) + dot(0, -48, 6, "#f1e6d0")
 coat = lambda c, d: p("M-33 -62 L-14 -62 L-20 -8 L-44 -8 Z M33 -62 L14 -62 L20 -8 L44 -8 Z", c) + line("M-14 -62 L-20 -8 M14 -62 L20 -8", d, 2)
 wings = lambda c, d: p("M-20 -96 Q-70 -170 -128 -188 Q-112 -150 -118 -120 Q-96 -120 -104 -86 Q-80 -92 -84 -58 Q-50 -62 -20 -70 Z M20 -96 Q70 -170 128 -188 Q112 -150 118 -120 Q96 -120 104 -86 Q80 -92 84 -58 Q50 -62 20 -70 Z", c) \
@@ -86,6 +87,10 @@ PEOPLE = {
     "vivekananda": ("#e8842a", "#c96c1c", "#b3262e", "#b98258", "long"),  # his student in Chicago: ochre coat, turban, crimson sash
     "prince": ("#2f7f86", "#24656b", "#e8b83a", "#d9a070", "long"),  # Siddhartha before he left: peacock silk, a gold circlet
     "ascetic": ("#b9a988", "#9c8d6e", "#7a6a4c", "#c08f62", "short"),  # ...and after six years of hunger: rags, ribs, matted hair
+    "shogun": ("#3a3658", "#2c2944", "#d9a441", "#e8bd94", "long"),  # the lord of all Japan: tall black court hat, gold crests
+    "teamaster": ("#57493c", "#43382e", "#a58f68", "#e3b68c", "long"),  # Rikyu: a flat black cap, a plain brown kimono
+    "zenmaster": ("#757b82", "#5c6168", "#8a5a2c", "#e0b288", "long"),  # an old Chinese master: shaved, grey robe, a wisp of beard
+    "emperor_east": ("#dfae38", "#bb8c22", "#b3262e", "#ecc49c", "long"),  # the Son of Heaven: imperial yellow, the flat crown with its strings of beads
     "osho_young": ("#f3eee0", "#ddd5c0", "#8a5a32", "#bd855e", "long"),
     "osho": ("#f4f1e8", "#dcd6c6", "#b9b2a0", "#c08a64", "long"),
     "osho_robe": ("#4a3f7a", "#3b3263", "#d8b04a", "#c08a64", "long"),
@@ -170,6 +175,13 @@ def looks(kind: str, robe: str, shade: str, acc: str, skin: str) -> dict:
                                waist=p("M-33 -99 L-16 -103 L34 -16 L12 -6 Z", "#d8487a") + line("M-25 -101 L23 -11", acc, 3) + p("M-26 -101 Q0 -72 26 -101 L20 -103 Q0 -82 -20 -103 Z", acc) + dot(0, -80, 4.5, "#c2342e")),
         "ascetic": lambda: dict(back=long_back("#3a2c22", -74), top=messy("#3a2c22"), beard=long_beard("#3a2c22", -62).replace("#c9c4b6", "#5a4a3a"), wide=0.78,
                                 waist=p("M-27 -97 L27 -97 L23 -60 L-23 -60 Z", skin, 'stroke="none"') + line("M-20 -90 Q0 -82 20 -90 M-21 -81 Q0 -73 21 -81 M-20 -72 Q0 -64 20 -72 M0 -96 L0 -64", shade, 2.6)),
+        "shogun": lambda: dict(top=crop(DARK) + p("M-27 -178 Q-32 -232 4 -238 Q34 -232 28 -178 Q0 -188 -27 -178 Z", "#1d1b22") + line("M-18 -196 Q0 -204 20 -196", "#4a4654", 2.4), beard=tache(DARK) + p("M-8 -106 Q0 -103 8 -106 L2 -92 L-2 -92 Z", DARK),
+                               waist=kimono("#f1ede2", acc) + dot(-22, -78, 5.5, acc) + dot(22, -78, 5.5, acc)),
+        "teamaster": lambda: dict(top=p("M-48 -152 Q-51 -192 0 -194 Q51 -192 48 -152 Q24 -164 0 -164 Q-24 -164 -48 -152 Z", "#221f1f") + line("M-44 -172 Q0 -180 44 -172", "#4a4543", 2.4), beard=tache("#8f8a80"), waist=kimono("#efe6d2", "#2f2822")),
+        "zenmaster": lambda: dict(top="", beard=p("M-11 -107 Q0 -101 11 -107 Q8 -84 0 -70 Q-8 -84 -11 -107 Z", "#eae5d8"), waist=line("M-18 -101 L-13 -80 M18 -101 L13 -80", acc, 4) + p("M-17 -82 L17 -82 L17 -56 L-17 -56 Z", acc) + line("M-17 -69 L17 -69 M0 -82 L0 -56", "#6a421e", 2)),
+        "emperor_east": lambda: dict(top=crop(DARK) + p("M-36 -176 Q-34 -200 0 -200 Q34 -200 36 -176 Q0 -186 -36 -176 Z", "#1f1c22") + p("M-66 -210 L66 -210 L60 -198 L-60 -198 Z", "#1f1c22") + line("M-66 -210 L66 -210", acc, 3)
+                                     + "".join(line(f"M{x} -198 L{x} -172", "#c9a13c", 2) + "".join(dot(x, y, 3.2, c) for y, c in ((-190, "#b3262e"), (-181, "#f1ede2"), (-172, "#3f8072"))) for x in (-58, -50, -42, 42, 50, 58)),
+                                     beard=tache(DARK) + p("M-7 -106 Q0 -103 7 -106 L2 -76 L-2 -76 Z", DARK), waist=kimono(acc, acc) + dot(0, -30, 11, acc) + dot(0, -30, 5, "#f4d060")),
         "osho_young": lambda: dict(back=long_back(DARK, -98), top=p("M-47 -138 Q-52 -192 0 -192 Q52 -192 47 -138 Q44 -166 24 -176 Q0 -184 -24 -176 Q-44 -166 -47 -138 Z", DARK), beard=long_beard("#33291f", -58).replace("#c9c4b6", "#54473a"), waist=p("M-33 -99 L-18 -102 L26 -20 L6 -12 Z", "#d9c79a") + line("M-22 -96 L18 -18", "#b9a678", 2)),
         "osho": lambda: dict(back=long_back("#d9d4c8", -92), top=sides("#e4dfd3") + p("M-30 -172 Q0 -186 30 -172 Q0 -180 -30 -172 Z", "#e4dfd3"), beard=long_beard("#f1ede2", -32), waist=line("M-26 -96 L-30 -14 M26 -96 L30 -14", "#c9c2b0", 2.4)),
         "osho_robe": lambda: dict(back=long_back("#d9d4c8", -92), top=p("M-48 -150 Q-52 -210 0 -212 Q52 -210 48 -150 Q24 -162 0 -162 Q-24 -162 -48 -150 Z", "#3b3263") + line("M-48 -154 Q0 -170 48 -154", acc, 6) + dot(-20, -188, 3, acc) + dot(16, -194, 3, acc) + dot(0, -178, 2.4, acc), beard=long_beard("#f1ede2", -32), waist=p("M-33 -99 L-14 -102 L-8 -10 L-28 -8 Z M33 -99 L14 -102 L8 -10 L28 -8 Z", "#5c5092") + line("M-11 -60 L-8 -10 M11 -60 L8 -10", acc, 3)),

@@ -17,7 +17,7 @@
 #son seeker pride voice=am_eric:1.02 | Shvetaketu | the boy, the son | The boy who knew everything | He has just finished twelve years of study. | A teal tunic, black hair. | Puffed up, honest underneath. | Chest out, then hands open. | seeker | Ask for the thing they never taught
 #leader householder shocked voice=am_michael:1.05 | Leader | the first of them, the leader | The man who counts | He has brought ten friends across a river, and can only find nine. | A white turban banded in gold, a wine red robe. | Loud, responsible. | Counts on his fingers, beats his chest. | everyman | Count the one who's counting
 #traveller beggar calm voice=bm_george:0.92 | Traveller | the traveller, a traveller | The man who counts again | He happened to be walking past. | A brown beard, a staff. | Plain, kind. | Looks once. | master | Somebody has to point at you
-#neighbour townsman shocked voice=am_fenrir:0.96 | Neighbour | the neighbour | The man next door | He was only cutting the grass. | A black hat, a brown beard. | Easily alarmed. | Jumps. | everyman | A loud sheep is still a sheep
+#neighbour crowd_india_1 shocked voice=am_fenrir:0.96 | Neighbour | the neighbour | The man next door | He was only cutting the grass. | A black cap, a moustache, a pale kurta. | Easily alarmed. | Jumps. | everyman | A loud sheep is still a sheep
 
 == The Bleat | At the edge of a forest
 -- hills dusk
@@ -34,11 +34,11 @@ cast: viewer@640 crowd~crowd_modern@1340*10
 
 == Born in the Wrong Flock | A long time ago
 -- mountain night
-cast: lioness@420
+cast: lioness@420 young~lioness@1180,850,0.42<
 props: prey=flock@1340,850,1.5 rock@960,850,1.5
 [a=lioness e=lioness:weary in=lioness:walk d=lioness:walk:620@down m=prey:hop@sheep] One night, a lioness comes down to a flock of sheep. She's starving, and she's about to give birth.
 [a=lioness e=lioness:determined d=lioness:jump@leaps+walk:800@far m=prey:walk:1500@leaps] She leaps. It's one leap too far.
-[a=lioness e=lioness:grief d=lioness:fall@falls p=1] She falls among the rocks. The cub is born there, and she dies.
+[a=lioness,young e=lioness:grief,young:weary in=young:appear@born d=lioness:fall@falls,young:look:lioness@dies p=1] She falls among the rocks. The cub is born there, and she dies.
 -- field dawn
 cast: young~lioness@1060,850,0.62!lie shepherd@-200
 props: s1=sheep@1380,850,1.1 s2=sheep@760,850,1
@@ -69,7 +69,7 @@ props: podium@960,872
 [a=crowd,vivekananda e=crowd:pride,vivekananda:calm d=crowd:shake@sinners,vivekananda:walk:780@podium] The hall was full of people who had been told all their lives that they were sinners. He stepped up to the podium.
 [vivekananda>crowd e=vivekananda:rage,crowd:shocked d=vivekananda:raise@lions,crowd:stand@shake p=1.2 o=sheep] Come up, O lions, and shake off the delusion that you are sheep!
 -- ashram day fx=rays
-cast: viewer~sannyasin@700 crowd~crowd_orange@1360*14
+cast: viewer~crowd_orange_2@700 crowd~crowd_orange@1360*14
 [a=viewer,crowd e=viewer:joy,crowd:joy d=viewer:sit@osho,crowd:laugh@laugh g=think:viewer/sheep~sheep] Eighty years later, Osho told it again and again, with a lion and some sheep. He let them laugh, and then he waited.
 
 == The Biggest Sheep in the Field | Years later
@@ -99,13 +99,13 @@ props: lamb@1160,850,0.9 s1=sheep@560,850,1.1 wolf@1900,850,1.5
 == The Thin Rope | Outside a house in India
 -- indvillage day
 cast: viewer@420 keeper@760
-props: elephant@1220,850,1.5 rope@1010,850,0.9
-[a=viewer,keeper e=viewer:surprise,keeper:calm in=viewer:walk d=viewer:walk:520@elephant+point:elephant@elephant,keeper:bow:viewer] Outside a house in India stands an elephant, tied to a little peg, with a thin old rope.
+props: elephant@1260,850,1.5 tether@1055,850,1.5
+[a=viewer,keeper e=viewer:surprise,keeper:calm in=viewer:walk d=viewer:walk:480@elephant+point:tether@peg,keeper:bow:viewer] Outside a house in India stands an elephant, tied to a little peg, with a thin old rope.
 [viewer>keeper e=viewer:worried,keeper:amused d=viewer:reach:keeper@snap o=thread] But it could snap that any time it wanted!
-[keeper>viewer e=keeper:amused d=keeper:laugh@course m=elephant:hop@course] Of course it could.
-[viewer>keeper e=viewer:curious d=viewer:walk:560@why] Then why doesn't it?
-[keeper>viewer e=keeper:calm,viewer:shocked d=keeper:hold:rope@tied+point:elephant@baby,viewer:listen] I tied it there when it was a baby. It pulled for a month. Then it stopped pulling.
-[a=keeper,viewer e=keeper:serene,viewer:awe d=keeper:drop:rope@rope,viewer:cower@believes m=elephant:hop@believes p=1.5] It isn't held by the rope any more. It's held by what it believes about the rope.
+[keeper>viewer e=keeper:amused d=keeper:laugh@course] Of course it could.
+[viewer>keeper e=viewer:curious d=viewer:walk:540@why] Then why doesn't it?
+[keeper>viewer e=keeper:calm,viewer:shocked d=keeper:touch:tether@tied+point:elephant@baby,viewer:listen] I tied it there when it was a baby. It pulled for a month. Then it stopped pulling.
+[a=keeper,viewer e=keeper:serene,viewer:awe d=keeper:kneel:tether@rope,viewer:cower@believes g=think:keeper/elephant~believes p=1.5] It isn't held by the rope any more. It's held by what it believes about the rope.
 -- schoolroom day
 cast: viewer~child@620,850,0.95 teacher@1100<
 props: slate@620,850,0.75 exam@1100
@@ -216,14 +216,14 @@ props: books@300,850,1.3
 [son>uddalaka e=son:worried d=son:reach:uddalaka@mentioned] They never mentioned it, father. What is it?
 -- indhome dusk
 cast: uddalaka@700 son@1120<
-props: salt@700 pot@1120,850,1.2
+props: salt@700 pot@1330,850,1.2
 [uddalaka>son e=uddalaka:calm,son:curious d=uddalaka:give:salt:son@salt] Put this salt in the water. Come back in the morning.
-[a=son,uddalaka e=son:contempt,uddalaka:amused out=salt:vanish@drops d=son:kneel:pot@drops+walk:1400@studied p=0.5] The boy drops it into the pot, and shrugs. Twelve years, and this isn't anything that he studied.
+[a=son,uddalaka e=son:contempt,uddalaka:amused out=salt:vanish@shrugs d=son:throw:salt:pot@drops+shake@shrugs+wave@studied p=0.5] The boy drops it into the pot, and shrugs. Twelve years, and this isn't anything that he studied.
 -- indriver dawn
 cast: uddalaka@640 son@1060<
 props: pot@860,850,1.2
-[uddalaka>son e=uddalaka:calm d=uddalaka:reach:son@bring] Bring me the salt.
-[son>uddalaka e=son:worried d=son:kneel:pot@find] I can't find it. It's gone.
+[uddalaka>son e=uddalaka:calm d=uddalaka:point:pot@bring] Bring me the salt.
+[son>uddalaka e=son:worried d=son:walk:980@i+kneel:pot@find] I can't find it. It's gone.
 [uddalaka>son e=uddalaka:amused,son:surprise d=uddalaka:point:pot@taste,son:eat@top] Then taste the water. From the top?
 [son>uddalaka e=son:surprise d=son:stand@salty] Salty.
 [uddalaka>son e=uddalaka:amused,son:shocked d=uddalaka:walk:700@bottom,son:eat@bottom] And from the bottom?
@@ -240,8 +240,8 @@ cast: viewer@480 neighbour@1200<
 [a=viewer,neighbour e=viewer:shame,neighbour:contempt d=viewer:wave:neighbour@loud,neighbour:shake p=0.8 o=sheep] That's only a very loud sheep.
 -- kitchen night
 cast: viewer@700
-props: table@1040,850,1.5
-[a=viewer e=viewer:curious d=viewer:walk:820@table+sit@sure g=list:scroll=one_opinion~opinion/wolf=one_fear~fear] Sit down at the table, with one thing that you're sure of. One opinion. Or one fear.
+props: table@1060,850,1.5 stool@860
+[a=viewer e=viewer:curious d=viewer:sit@table g=list:scroll=one_opinion~opinion/wolf=one_fear~fear] Sit down at the table, with one thing that you're sure of. One opinion. Or one fear.
 [a=viewer e=viewer:determined d=viewer:reach@simple g=think:viewer/house~here p=1] And ask it something very simple. Who put you here?
 -- railcar night
 cast: viewer@620 mother@1060<

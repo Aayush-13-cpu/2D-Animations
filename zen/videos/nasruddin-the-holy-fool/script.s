@@ -18,7 +18,7 @@
 == The Key | A street at night
 -- city night era=levant
 cast: nasruddin@860!kneel neighbour@1900<
-props: lamp@1120,850,1.4
+props: lamp@1130,600,1.4
 [a=nasruddin e=nasruddin:worried d=nasruddin:walk:960+kneel@searching] It's the middle of the night, and Mulla Nasruddin is on his hands and knees under a street lamp, searching.
 [a=neighbour,nasruddin e=neighbour:curious in=neighbour:walk d=neighbour:walk:1300,nasruddin:look:neighbour] His neighbour comes by.
 [neighbour>nasruddin e=neighbour:worried d=neighbour:point:nasruddin@lost] Mulla, what have you lost?
@@ -30,7 +30,7 @@ props: lamp@1120,850,1.4
 [nasruddin>neighbour e=nasruddin:joy,neighbour:despair d=nasruddin:bless:neighbour@light p=1.5] Because there's more light here.
 -- metro night
 cast: viewer@640
-props: lamp@860,850,1.5 phone@640
+props: lamp@860,600,1.5 phone@640
 [a=viewer e=viewer:curious d=viewer:hold:phone@laugh g=list:coins=money~money/phone=likes~likes/crown=a_better_job~job] You can laugh. Then think where you've been looking. Money. Likes. A better job. The lamps out there are wonderful.
 [a=viewer e=viewer:surprise d=viewer:drop:phone@lost+look g=think:viewer/house~house p=1] But what was it that you lost? And which house did you lose it in?
 
@@ -41,8 +41,8 @@ props: donkey@620,850,1.2
 [a=nasruddin,crowd e=nasruddin:happy,crowd:joy d=nasruddin:ride:donkey@turkey,crowd:wave m=donkey:walk:900 g=map:Turkey~turkey+list:@nasruddin=Hodja_in_Turkey~turkey/@elder=Mulla_in_Iran~iran/@merchant=Juha_in_Cairo~arabs] In Turkey they call him Hodja. In Iran he's the Mulla. The Arabs call him Juha. Everybody is sure that he was theirs.
 [a=nasruddin,crowd e=crowd:amused d=nasruddin:raise@teacher,crowd:laugh g=count:700_years~hundred] He may have been a real teacher, seven hundred years ago. Or he may just be where all the good jokes go to live.
 -- garden day era=levant
-cast: nasruddin@1200 son@620
-props: gate@900,850,1.3 key@620
+cast: nasruddin@1240 son@560
+props: gate=irongate@900,850,1.5
 [a=son,nasruddin e=son:curious,nasruddin:amused d=son:walk:820@tomb+point:gate@gate,nasruddin:wave:son g=stamp:LOCKED~locked o=tomb] The town of Aksehir will show you his tomb. It has a huge gate, with a huge padlock, and it's locked.
 [a=son,nasruddin e=son:joy,nasruddin:joy d=son:run:1060@round,nasruddin:hug:son@wall p=1.2] There's no wall. You just walk round it. Even dead, he's still telling one.
 
@@ -120,7 +120,7 @@ cast: nasruddin~nasruddin_coat@-200 host@1100< crowd~crowd@1560*6
 props: table@860,850,1.6 bowl@860,760,1.3
 [a=nasruddin,host,crowd e=nasruddin:pride,host:joy,crowd:awe in=nasruddin:walk d=nasruddin:walk:620@back,host:bow:nasruddin@fur,crowd:bow@fur] And he comes back, in a magnificent coat, trimmed with fur.
 [a=host,nasruddin e=host:love,nasruddin:calm d=host:hug:nasruddin@seat,nasruddin:sit@table] Now they bow. Now he has the best seat at the table, and the host brings him the soup himself.
-[a=nasruddin,host,crowd e=nasruddin:serene,host:shocked,crowd:shocked d=nasruddin:hold:bowl@bowl+pray@sleeve,host:cower@pours] Nasruddin takes the bowl. And he pours it, slowly, down his own sleeve.
+[a=nasruddin,host,crowd e=nasruddin:serene,host:shocked,crowd:shocked d=nasruddin:hold:bowl@bowl+pour@pours,host:cower@sleeve] Nasruddin takes the bowl. And he pours it, slowly, down his own sleeve.
 [nasruddin e=nasruddin:love d=nasruddin:bless@eat p=0.8] Eat, my coat. Eat.
 [host>nasruddin e=host:shocked,nasruddin:calm d=host:reach:nasruddin@doing] Mulla! What are you doing?
 [nasruddin>host e=nasruddin:amused,host:shame d=nasruddin:stand@coat+point:host@invited t p=1.5] It's the coat that you invited.
@@ -153,7 +153,7 @@ props: hull@870,870,2.9 river=water@960,1160,1
 [nasruddin>scholar e=nasruddin:sad,scholar:shocked d=nasruddin:bless:scholar@all m=hull:hop@sinking p=1.5] Then all of your life has been wasted. We're sinking.
 -- deep day
 cast: viewer@960,760
-props: books@640,850,1.4
+props: books@560,912,1.4 sea=water@960,1160,1
 [a=viewer e=viewer:pride d=viewer:swim:1160@water g=many:book/1000/about_water~every p=1] You can read every book about water there is, and it isn't the same as getting wet.
 
 == Keeping the Lions Away | It works
@@ -169,7 +169,7 @@ props: bread@420
 == The Smuggler | Thirty years at the border
 -- mountain dusk
 cast: nasruddin@300 officer@1080<
-props: donkey@520,850,1.2 straw=basket@1300,850,1.3 gate@1440,850,1.2
+props: donkey@520,850,1.2 straw=basket@1260,850,1.3 straw2=basket@1370,850,1.2 gate=irongate@1640,850,1.25
 [a=nasruddin,officer e=nasruddin:happy,officer:cunning in=nasruddin:walk,donkey:walk d=nasruddin:walk:420,officer:point:donkey@officer] Every week he comes to the border gate with a donkey, and two baskets of straw. The officer is sure that he's smuggling.
 [a=officer,nasruddin e=officer:determined,nasruddin:calm d=officer:hold:straw@straw+shake@nothing,nasruddin:raise@sleeves] He searches the straw. He searches the saddle, and the hooves, and the Mulla's sleeves. He finds nothing.
 -- forest storm fx=rain
@@ -186,7 +186,7 @@ props: c1=cup@860,850,1.4
 == The Moon in the Well | A rescue
 -- garden night fx=fireflies
 cast: nasruddin@420
-props: well@860,850,1.7 rope@420 drowned=moon@860,700,0.5 moon@1400,240,1.5
+props: well@860,850,1.7 rope@420 drowned=moon@860,738,0.55 moon@1400,240,1.5
 [a=nasruddin e=nasruddin:fear d=nasruddin:walk:640@well+look:well@well g=think:nasruddin/moon~moon] One night he looks down a well, and gets a terrible fright. The moon has fallen in.
 [a=nasruddin e=nasruddin:determined d=nasruddin:hold:rope@rope+work@pulls p=0.4] He finds a rope, and throws it down, and it catches on a stone. And he pulls, and he pulls.
 [a=nasruddin e=nasruddin:joy out=drowned:vanish@snaps d=nasruddin:drop:rope@snaps+fall@back g=think:nasruddin/moon~sky p=0.8] The rope snaps. He lands flat on his back. And there it is, up in the sky, where it belongs.
@@ -196,7 +196,6 @@ props: well@860,850,1.7 rope@420 drowned=moon@860,700,0.5 moon@1400,240,1.5
 == Dinner by Candlelight | A bet
 -- mountain night
 cast: nasruddin@860 friend@420
-props: far=candle@1640,600,1
 [friend>nasruddin e=friend:cunning,nasruddin:pride d=friend:point:nasruddin@night g=think:friend/coins~silver o=coin,coins,purse,fire] I bet you a silver coin that you can't last one night up here, with no fire and no blanket.
 [a=nasruddin,friend e=nasruddin:weary d=nasruddin:cower@freezes out=friend:walk@freezes g=think:nasruddin/candle~candle p=0.5] He freezes until morning. But he does it. There was one candle, he says, in a window, miles away. It kept him company.
 -- hills dawn
@@ -225,19 +224,16 @@ cast: nasruddin@960 neighbour@480 host@1480< wife@700
 == The Shortest Sermon | Three Fridays
 -- palace day era=levant
 cast: nasruddin@620 crowd~crowd@1340*14
-props: cushion@620
 [a=crowd,nasruddin e=crowd:hope,nasruddin:pride in=nasruddin:walk d=crowd:sit@sermon,nasruddin:raise@sermon] The village begs him for a sermon. So he climbs up in front of everybody.
 [nasruddin e=nasruddin:curious,crowd:worried d=nasruddin:point@know,crowd:shake@say] Good people, do you know what I'm about to say?
 [a=crowd,nasruddin e=crowd:shame,nasruddin:contempt d=crowd:cower@no] No, they say.
 [nasruddin e=nasruddin:contempt,crowd:shocked d=nasruddin:wave@point out=nasruddin:walk@point p=0.6] Then what's the point of talking to people who know nothing?
 -- palace dusk era=levant
 cast: nasruddin@620 crowd~crowd@1340*14
-props: cushion@620
 [a=crowd,nasruddin e=crowd:cunning,nasruddin:pride in=nasruddin:walk d=crowd:raise@yes,nasruddin:point@week] The next week, he asks them again. Yes, they all shout, we do!
 [nasruddin e=nasruddin:happy,crowd:shocked d=nasruddin:wave@home out=nasruddin:walk@home] Wonderful. Then you don't need me. I'm going home.
 -- palace dawn era=levant
 cast: nasruddin@620 crowd~crowd@1340*14
-props: cushion@620
 [a=crowd,nasruddin e=crowd:cunning,nasruddin:calm in=nasruddin:walk d=crowd:raise@half,nasruddin:listen] The third week, they have a plan. Half of them shout yes, and half of them shout no.
 [nasruddin e=nasruddin:joy,crowd:surprise d=nasruddin:bless@half,crowd:cower@tell p=1.5] Perfect! Then the half who know can tell the half who don't.
 [a=crowd,nasruddin e=crowd:amused,nasruddin:serene d=crowd:laugh@sermon out=nasruddin:walk@told p=1] Perhaps that was the sermon. Everybody in that room was waiting to be told.
@@ -260,19 +256,19 @@ props: book@620
 
 == The Holy Fool | Why Osho loved him
 -- ashram day
-cast: nasruddin@1040 viewer~sannyasin@620 crowd~crowd_orange@1560*10
+cast: nasruddin@1040 viewer~crowd_orange_2@620 crowd~crowd_orange@1560*10
 [a=viewer,crowd,nasruddin e=viewer:joy,crowd:joy,nasruddin:amused in=nasruddin:appear@stories d=viewer:laugh@laugh,crowd:laugh@laugh,nasruddin:bow:viewer@thirty] Osho told these stories for thirty years, in the middle of the most serious talks. He trusted a laugh more than a sermon.
 [a=viewer,nasruddin e=viewer:surprise,nasruddin:cunning d=viewer:cower@caught,nasruddin:point:viewer@caught g=think:viewer/mirror~mirror p=0.8] For one second, while you're laughing, nobody is defending anything. And in that second, you've been caught in the mirror.
 -- city night era=levant
-cast: nasruddin@960!kneel viewer@420
-props: lamp@1180,850,1.4
-[a=viewer,nasruddin e=viewer:curious,nasruddin:worried in=viewer:walk d=nasruddin:work@knees,viewer:walk:640@street] So here he is again, under the street lamp, on his hands and knees.
+cast: nasruddin@1000<!kneel viewer@300
+props: lamp@800,600,1.4
+[a=viewer,nasruddin e=viewer:curious,nasruddin:worried in=viewer:walk d=nasruddin:work@knees,viewer:walk:580@street] So here he is again, under the street lamp, on his hands and knees.
 [viewer>nasruddin e=viewer:amused,nasruddin:surprise d=viewer:reach:nasruddin@house,nasruddin:stand@house] Mulla. It's in the house.
 [nasruddin>viewer e=nasruddin:worried d=nasruddin:point@dark p=0.8] I know. But it's dark in there.
 [a=nasruddin,viewer e=nasruddin:hope,viewer:curious d=viewer:hold:lamp@lamp+give:lamp:nasruddin@take p=1] Yes. That's the only thing that was ever wrong with it. So take the lamp, and go in.
 -- indhome night
 cast: nasruddin@420
-props: lamp@420 key@1120,850,1.6
+props: lamp@420 key@1120,850,2.4
 [a=nasruddin e=nasruddin:hope d=nasruddin:hold:lamp@small+walk:960@nobody p=1] It's small in there, and nobody has swept for years. Nobody is watching. There's no applause.
 [a=nasruddin e=nasruddin:awe d=nasruddin:kneel:key@floor+look:key p=1.5] And there, on the floor, exactly where he dropped it.
 [a=nasruddin e=nasruddin:joy d=nasruddin:hold:key@looking q=ask:What_are_you_looking_for_under_the_lamp? p=2] What have you been looking for out there, just because the light was better?

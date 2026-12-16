@@ -209,11 +209,6 @@ def check(m: dict) -> list[tuple[str, str, str]]:
 
 GF = 850  # the floor (head size: adapt.HEAD_Y, adapt.HEAD_R)
 FX = {"impact", "beam", "aura", "streak", "bolt"}  # effects (beam_<colour> too): they hit faces on purpose
-def zat(it: dict, f: int) -> float:
-    """An item's draw order at frame f (stage.html: `layer` entries switch it, as a picked-up thing comes forward)."""
-    return next((z for fr, z in reversed(it.get("layer") or []) if fr <= f), it.get("z") or 0)
-
-
 def at(it: dict, f: int) -> dict:
     """An item's transform at frame f, eased between beats as stage.html track() does (easeInOutCubic)."""
     base = it["rig"]["transform"] if "rig" in it else it.get("transform") or {}
@@ -244,20 +239,31 @@ def props(m: dict) -> list[tuple[str, str, str]]:
     for s in m["scenes"]:
         items = {c["id"]: c for c in s["characters"] + s["props"]}
         people = [c for c in s["characters"] if not c["asset"].startswith("crowd")]
+        for h in (p for p in s["props"] if p["asset"] == "hull"):  # whoever sits in a boat is in it the whole scene
+            half = 0.5 * adapt.prop_box("hull")[0] * h["transform"]["scale"]
+            for c in people:
+                t0 = c["rig"]["transform"]
+                if t0["y"] <= h["transform"]["y"] - 30 and abs(t0["x"] - h["transform"]["x"]) < half:
+                    f = next((f for f in range(s["start_frame"], s["end_frame"], 10) if abs(at(c, f)["x"] - at(h, f)["x"]) > half - 40 * t0["scale"]), None)
+                    out += [("WARN", s["id"], f"{c['id']} steps out of the boat {h['id']} (frame {f})")] if f is not None else []
         for p in s["props"]:
             if p["asset"].partition("_")[0] in FX or not (ROOT / "assets" / "props" / f"{p['asset']}.svg").is_file():
                 continue
             l, t, r, b = adapt.art_box(p["asset"])
             f0, f1 = p.get("enter_frame") or s["start_frame"], min(p.get("exit_frame") or s["end_frame"], s["end_frame"])
             found, covered, astray = {}, {}, 0
+            if (u := items.get(p.get("rest"))) and (u.get("enter_frame") or 0) > max(f0, s["start_frame"]):
+                found["early"] = f"{p['id']} is there before {u['id']}, which it stands on"
+            if (h := (p.get("held") or [None])[-1]) and h[2] >= s["end_frame"] and (items[h[0]].get("exit_frame") or s["end_frame"]) < f1:
+                found["left"] = f"{p['id']} stays in the air after {h[0]}, who holds it, has gone"
             for f in range(f0 + 12, f1, 15):
                 tr, held = at(p, f), next((h for h in p.get("held") or [] if h[1] + 4 <= f < h[2]), None)  # (the lift into the hand starts 4 frames after the grip)
                 sc = tr["scale"]
                 busy = any(bt["frame"] - 1 <= f < bt["frame"] + (bt.get("ease") or 8) + 2 for bt in p.get("beats") or [] if bt.get("transform"))
-                if held and held[4] and p["asset"] not in adapt.LONG_TOOLS and held[1] + 16 <= f < held[2] - 16:  # the arm that holds it is where the thing is (it once stood on a hip, the scroll left in the air)
+                if held and held[4] and abs(tr["rotation"]) < 5 and p["asset"] not in adapt.LONG_TOOLS and held[1] + 16 <= f < held[2] - 16:  # the arm that holds it is where the thing is (it once stood on a hip, the scroll left in the air)
                     arms = arms_at(items[held[0]], f)
-                    hands = [adapt.hand(arms, side) for side in ("right", "left")[:held[4]]]
-                    off = max(math.dist(h, adapt.HOLD_HAND if held[4] == 1 else (0, adapt.CARRY_Y)) for h in hands)
+                    hands = [adapt.hand(arms, side) for side in ("right", "left")[:held[4]]]  # (two: the thing is at their middle)
+                    off = math.dist([sum(v) / len(hands) for v in zip(*hands)], adapt.HOLD_HAND if held[4] == 1 else (0, adapt.CARRY_Y))
                     astray = astray + 1 if off > 0.45 * adapt.HEAD_Y else 0
                     if astray >= 4:  # for two seconds (a sweep, a throw or a raised blade passes through)
                         found.setdefault("arm", f"{held[0]}'s hand is {off:.0f} from where they hold {p['id']} (frame {f})")
@@ -280,13 +286,14 @@ def props(m: dict) -> list[tuple[str, str, str]]:
                 cos, sin = math.cos(math.radians(tr["rotation"])), math.sin(math.radians(tr["rotation"]))
                 for c in people:
                     walks = any(b.get("gait") and b["frame"] <= f < b["frame"] + (b.get("ease") or 8) for b in c.get("beats") or [])  # on their way past it
-                    if walks or (c.get("z") or 0) >= zat(p, f) or not (c.get("enter_frame") or s["start_frame"]) <= f < (c.get("exit_frame") or s["end_frame"]):
+                    if walks or adapt.z_at(c, f) >= adapt.z_at(p, f) or not (c.get("enter_frame") or s["start_frame"]) <= f < (c.get("exit_frame") or s["end_frame"]):
                         covered[c["id"]] = 0
                         continue
                     ct = at(c, f)
                     hx, hy, rr = ct["x"], ct["y"] - adapt.HEAD_Y * ct["scale"], 0.7 * adapt.HEAD_R * ct["scale"]
                     ux, uy = (hx - tr["x"]) * cos + (hy - tr["y"]) * sin, (hy - tr["y"]) * cos - (hx - tr["x"]) * sin  # the face as the tilted thing sees it
-                    if abs(ct["rotation"]) <= 20 and l * sc < ux + rr and r * sc > ux - rr and t * sc < uy + rr and b * sc > uy - rr:
+                    top = -adapt.BACKS[p["asset"]] * (b - t) if p["asset"] in adapt.BACKS and (-ux if p.get("flip") else ux) < 0.2 * (r - l) * sc else t  # a rider: over its back, its head is out in front
+                    if abs(ct["rotation"]) <= 20 and l * sc < ux + rr and r * sc > ux - rr and top * sc < uy + rr and b * sc > uy - rr:
                         covered[c["id"]] = covered.get(c["id"], 0) + 1
                         if covered[c["id"]] >= 2:  # held over a face for a second (passing in front of a mover is fine)
                             found.setdefault("face", f"{p['id']} covers {c['id']}'s face (frame {f})")

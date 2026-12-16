@@ -81,10 +81,10 @@
   },
   "hogen": {
    "name": "Hogen",
-   "art": "grandpa",
+   "art": "zenmaster",
    "role": "A Chinese master with a garden",
    "description": "He lived alone in a small country temple.",
-   "look": "A white moustache, a pale shawl.",
+   "look": "A shaved head, a white goatee, a blue-grey robe.",
    "personality": "Mild, deadly.",
    "acting": "Never hurries a joke.",
    "aliases": [
@@ -98,10 +98,10 @@
   },
   "emperor": {
    "name": "Emperor",
-   "art": "king",
+   "art": "emperor_east",
    "role": "The emperor who studied Zen",
    "description": "He wants to know what happens after death, and who better to ask?",
-   "look": "A red robe, a gold crown.",
+   "look": "A yellow robe, a flat black hat with beads.",
    "personality": "Direct.",
    "acting": "Leans forward.",
    "aliases": [
@@ -183,10 +183,10 @@
   },
   "friend": {
    "name": "Friend",
-   "art": "townsman",
+   "art": "crowd_modern_5",
    "role": "Somebody the student loves",
    "description": "The other full cup in the kitchen.",
-   "look": "A black hat, a beard, a dark coat.",
+   "look": "Spiky brown hair, stubble, a purple shirt.",
    "personality": "Warm, stubborn.",
    "acting": "Interrupts.",
    "aliases": [
@@ -200,7 +200,7 @@
   },
   "rikyu": {
    "name": "Rikyu",
-   "art": "merchant",
+   "art": "teamaster",
    "role": "The man who took everything away",
    "description": "The great tea master of the sixteenth century.",
    "look": "A black cap, a plain robe.",
@@ -217,10 +217,10 @@
   },
   "warlord": {
    "name": "Warlord",
-   "art": "emperor",
+   "art": "shogun",
    "role": "The most powerful man in Japan",
    "description": "He has united a country, and he wants to see some flowers.",
-   "look": "A tall crown, a maroon robe.",
+   "look": "A tall black hat, a dark blue robe.",
    "personality": "Loud, impatient, not stupid.",
    "acting": "Strides, then has to crawl.",
    "aliases": [
@@ -373,10 +373,10 @@
   },
   "daughter": {
    "name": "Daughter",
-   "art": "maid",
+   "art": "crowd_east_3",
    "role": "The grocer's daughter",
    "description": "She tells a lie because she is frightened.",
-   "look": "A white cap, an apron.",
+   "look": "A blue kimono, a yellow sash, her hair in a bun.",
    "personality": "Frightened, then brave.",
    "acting": "Hides her face, then lifts it.",
    "aliases": [
@@ -488,22 +488,22 @@
      ],
      "props": [
       {
-       "art": "table",
+       "art": "lowtable",
        "x": 860.0,
        "y": 850.0,
        "s": 1.4
       },
       {
        "art": "teacup",
-       "x": 800.0,
-       "y": 766.0,
+       "x": 920.0,
+       "y": 802.0,
        "s": 1.1
       },
       {
        "art": "teacup_full",
-       "x": 800.0,
+       "x": 920.0,
        "id": "spill",
-       "y": 766.0,
+       "y": 802.0,
        "s": 1.1
       },
       {
@@ -620,6 +620,7 @@
        },
        "intensity": 2,
        "action": {
+        "nanin": "reach:professor@goes",
         "professor": "cower@table"
        },
        "enter": [
@@ -776,8 +777,7 @@
      "cast": [
       {
        "who": "warlord",
-       "x": 640.0,
-       "art": "samurai"
+       "x": 640.0
       },
       {
        "who": "professor",
@@ -932,18 +932,24 @@
      ],
      "props": [
       {
-       "art": "teacup_full",
-       "x": 420.0,
-       "id": "c1",
+       "art": "table",
+       "x": 870.0,
        "y": 850.0,
        "s": 1.5
       },
       {
        "art": "teacup_full",
-       "x": 1330.0,
+       "x": 800.0,
+       "id": "c1",
+       "y": 760.0,
+       "s": 1.2
+      },
+      {
+       "art": "teacup_full",
+       "x": 940.0,
        "id": "c2",
-       "y": 850.0,
-       "s": 1.5
+       "y": 760.0,
+       "s": 1.2
       }
      ],
      "lines": [
@@ -1689,7 +1695,7 @@
      "props": [
       {
        "art": "suitcase",
-       "x": 1180.0,
+       "x": 1040.0,
        "y": 850.0,
        "s": 1.0
       }
@@ -1706,7 +1712,7 @@
        },
        "intensity": 2,
        "action": {
-        "student": "shoulder:suitcase@insult"
+        "student": "hold:suitcase@insult"
        },
        "graphic": "list:bolt=an insult~insult/letter=a mistake~mistake/@townslady=a quarrel~quarrel"
       },
@@ -1756,15 +1762,21 @@
      ],
      "props": [
       {
+       "art": "lowtable",
+       "x": 860.0,
+       "y": 850.0,
+       "s": 1.4
+      },
+      {
        "art": "teapot",
        "x": 1100.0
       },
       {
        "art": "teacup",
-       "x": 820.0,
+       "x": 920.0,
        "id": "c1",
-       "y": 850.0,
-       "s": 1.5
+       "y": 802.0,
+       "s": 1.1
       }
      ],
      "lines": [
@@ -1818,7 +1830,8 @@
        },
        "intensity": 2,
        "action": {
-        "newcomer": "cower@never"
+        "newcomer": "cower@never",
+        "joshu": "hold:teapot@never"
        }
       },
       {
@@ -1861,10 +1874,8 @@
      "props": [
       {
        "art": "teacup",
-       "x": 960.0,
-       "id": "c1",
-       "y": 850.0,
-       "s": 1.5
+       "x": 760.0,
+       "id": "c1"
       }
      ],
      "lines": [
@@ -1919,7 +1930,7 @@
        },
        "intensity": 2,
        "action": {
-        "joshu": "bless:newcomer@tea"
+        "joshu": "give:c1:newcomer@tea"
        },
        "pause": 0.8
       }
@@ -1943,20 +1954,26 @@
       },
       {
        "who": "steward",
-       "x": 600.0
+       "x": 640.0
       }
      ],
      "props": [
+      {
+       "art": "lowtable",
+       "x": 830.0,
+       "y": 850.0,
+       "s": 1.4
+      },
       {
        "art": "teapot",
        "x": 1100.0
       },
       {
        "art": "teacup",
-       "x": 840.0,
+       "x": 880.0,
        "id": "c1",
-       "y": 850.0,
-       "s": 1.5
+       "y": 802.0,
+       "s": 1.1
       }
      ],
      "lines": [
@@ -2488,12 +2505,7 @@
        ]
       }
      ],
-     "props": [
-      {
-       "art": "katana",
-       "x": -300.0
-      }
-     ],
+     "props": [],
      "lines": [
       {
        "say": "Another day, a soldier comes up the hill to see Hakuin. He has killed men, and he can't sleep.",
@@ -3683,15 +3695,21 @@
      ],
      "props": [
       {
+       "art": "lowtable",
+       "x": 860.0,
+       "y": 850.0,
+       "s": 1.4
+      },
+      {
        "art": "teapot",
        "x": 1080.0
       },
       {
        "art": "teacup",
-       "x": 860.0,
+       "x": 900.0,
        "id": "c1",
-       "y": 850.0,
-       "s": 1.5
+       "y": 802.0,
+       "s": 1.1
       }
      ],
      "lines": [
@@ -3925,7 +3943,7 @@
        },
        "intensity": 2,
        "action": {
-        "professor": "hold:c1@held",
+        "professor": "sit@sat+hold:c1@held",
         "nanin": "look:professor"
        },
        "pause": 1.5
@@ -3943,8 +3961,8 @@
        },
        "intensity": 2,
        "action": {
-        "nanin": "reach:professor@pour",
-        "professor": "sit@yours"
+        "professor": "nod@yours",
+        "nanin": "reach:professor@pour"
        },
        "pause": 2.0,
        "prompt": "ask:What would you pour out first?"

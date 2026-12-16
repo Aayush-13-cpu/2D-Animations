@@ -15,7 +15,7 @@
 #mara mephisto menace voice=am_onyx:0.9 | Mara | the lord of desire and death | The voice that says you can't | He rules everything that people are afraid to lose. | Black horns, a black and red cloak. | Grand, mocking. | Looms, sneers, shrinks. | other | Doubt is the last army
 #gotami widow grief voice=af_bella:0.94 | Kisa Gotami | Kisa, the young mother, the mother | The mother who wouldn't let go | A poor young woman whose only child has died. | A violet headscarf and dress. | Desperate, then quiet. | Clutches, knocks, finally opens her arms. | seeker | Nobody's house is spared
 #bandit robber rage voice=am_fenrir:1.0 | Angulimala | the bandit | The bandit nobody could stop | Kings sent armies after him. | A black headscarf, a dark beard, a knife. | Furious, fast, exhausted. | Runs, shouts, drops everything. | other | It is you who hasn't stopped
-#elder townsman curious voice=am_adam:0.96 | Villager | the villager | A man who has heard too many teachers | He lives at a crossroads, and every prophet in India passes through. | A black hat, a brown beard. | Fair, fed up. | Counts them off. | everyman | Whom should we believe?
+#elder crowd_india_3 curious voice=am_adam:0.96 | Villager | the villager | A man who has heard too many teachers | He lives at a crossroads, and every prophet in India passes through. | A yellow turban, a grey moustache, a white dhoti. | Fair, fed up. | Counts them off. | everyman | Whom should we believe?
 #kashyapa elder_ochre amused voice=bm_lewis:0.8 | Mahakashyapa | one old monk | The one who smiled | A silent old disciple, and the first ancestor of Zen. | A long white beard, an ochre robe. | Dry, silent, delighted. | Barely moves. Smiles. | master | Some things are only caught
 #blind blind calm voice=am_michael:0.9 | Blind man | a blind man, the blind man | The man with the borrowed lamp | He visits a friend, and stays too late. | A bandage over his eyes, a staff. | Cheerful, sure of his way. | Feels ahead, strides off. | everyman | You're the last to know that it's gone out
 #viewer teen curious voice=am_puck:1.0 | Viewer | the viewer | You, tonight | A young person in our own time, with a phone that knows everything. | Spiky hair, a red top. | Restless. | Scrolls, sighs, looks up. | seeker | What are you waiting to be told?
@@ -65,7 +65,7 @@ props: bowl@1500
 == The Night He Left | A doorway
 -- indhome night
 cast: wife@1180!lie buddha~prince@420
-props: bed@1180,850,1.7 baby@900,850,1.4
+props: bed@1180,850,1.7 cushion@900,850,1.6 baby@900,780,1.2
 [a=buddha,wife e=buddha:love,wife:calm in=buddha:walk d=buddha:walk:620@doorway,wife:sleep] That night he stands in a doorway, and looks at his wife, and at his newborn baby son.
 [a=buddha e=buddha:grief d=buddha:reach:baby@touches+weep@never p=0.8 o=baby] He doesn't wake them. He knows that if he touches the boy, he'll never go.
 -- mountain night
@@ -94,7 +94,7 @@ cast: buddha~ascetic@860!sit crowd~crowd_monks@1400*5
 [a=buddha,crowd e=buddha:determined,crowd:awe d=buddha:meditate@six,crowd:kneel@holy] For six years, he tries everything that the holy men can teach him.
 [a=buddha,crowd e=buddha:weary,crowd:awe d=buddha:cower@spine,crowd:bow@rice g=count:1_grain_a_day~grain] Then he tries to starve his way out. One grain of rice a day. When he touches his stomach, he can feel his spine.
 [a=crowd,buddha e=crowd:love,buddha:despair d=crowd:raise@admire,buddha:fall@admire p=0.8] Five friends sit round him, and admire him enormously.
--- sea dawn fx=mist
+-- sea dawn fx=fog
 cast: musician@700,800 rahula~seeker@1080,800<
 props: hull@870,870,2.8 river=water@960,1160,1 lute@700,800,0.75
 [a=musician,rahula e=musician:amused,rahula:curious d=musician:hold:lute@lute,rahula:sit@student m=hull:walk:960@boat] They say that one morning a boat went past on the river, and an old musician was teaching his student the lute.
@@ -114,12 +114,12 @@ props: bodhi@860,850,2.8
 [a=buddha e=buddha:determined d=buddha:meditate@tree] He sits down under a fig tree, and he says that he won't get up until he knows.
 [a=mara,buddha e=mara:menace,buddha:calm in=mara:appear@mara d=mara:walk:1260@middle+point:buddha@desire,buddha:look:mara] And in the middle of the night Mara comes, the lord of desire and death.
 [a=mara,buddha e=mara:pride,buddha:serene d=mara:wave:buddha@beauty,buddha:meditate g=list:@dancer=beauty~beauty/@soldier=an_army~army/@mephisto=a_question~question p=0.5] First he sends beauty. Then he sends an army. And then he sends the worst one of all, a question.
--- openair night fx=petals
-cast: buddha@640,760!sit mara@1240,760<
-props: a1=arrow@1700,500,1.4 a2=arrow@1800,620,1.4 f1=lily@760,760,0.9 f2=lily@480,760,0.9
-[a=mara,buddha e=mara:rage,buddha:serene in=f1:pop@flowers,f2:pop@flowers m=a1:fly:760@arrows,a2:fly:500@arrows out=a1:vanish@flowers,a2:vanish@flowers d=mara:point:buddha@question] The army's arrows come down as flowers. But the question hits him.
+-- field night fx=petals
+cast: buddha@640!sit mara@1240<
+props: bodhi@640,850,2.6 a1=arrow@1700,500,1.4 a2=arrow@1800,620,1.4 f1=lily@820,850,0.9 f2=lily@460,850,0.9
+[a=mara,buddha e=mara:rage,buddha:serene in=f1:pop@flowers,f2:pop@flowers m=a1:fly:820@arrows,a2:fly:460@arrows out=a1:vanish@flowers,a2:vanish@flowers d=mara:point:buddha@question] The army's arrows come down as flowers. But the question hits him.
 [mara>buddha e=mara:contempt,buddha:calm d=mara:walk:1060@who dl=shout] Who do you think you are? Who says that you can sit there?
-[a=buddha,mara e=buddha:serene,mara:curious d=buddha:reach@ground p=1] He doesn't argue. He reaches down, and touches the ground with one hand.
+[a=buddha,mara e=buddha:serene,mara:curious d=buddha:touch@ground p=1] He doesn't argue. He reaches down, and touches the ground with one hand.
 [a=mara,buddha e=mara:fear,buddha:love d=mara:cower@shakes+fall@vanishes out=mara:vanish@vanishes p=0.6] And the earth shakes, as if to say, I do. And Mara vanishes.
 -- mountain dawn
 cast: buddha@860
@@ -151,7 +151,7 @@ props: baby@420,850,1.5
 -- town dusk era=levant
 cast: gotami@420 sujata~lady@820< elder@1240<
 props: bag@820
-[a=gotami,sujata e=gotami:hope,sujata:happy d=gotami:walk:560@knocks+reach:sujata@knocks,sujata:hold:bag@everybody o=seed] So she knocks, and she knocks. Everybody in town has mustard seed.
+[a=gotami,sujata,elder e=gotami:hope,sujata:happy,elder:sad d=gotami:walk:560@knocks+reach:sujata@knocks,sujata:hold:bag@everybody o=seed] So she knocks, and she knocks. Everybody in town has mustard seed.
 [sujata>gotami e=sujata:grief,gotami:shocked d=sujata:drop:bag@father+weep@father] Oh. No. My father, last winter.
 [elder>gotami e=elder:grief,gotami:sad d=elder:walk:1060@wife+shake] My wife. And then my son.
 [a=gotami,sujata,elder e=gotami:love,sujata:grief,elder:grief d=gotami:hug:sujata@evening,elder:walk:900@evening p=1] Nobody has that house. But by the evening, she knows the whole street, and she isn't alone any more.
@@ -183,9 +183,9 @@ cast: buddha@1060<!sit stranger~crowd_monks_3@560
 [a=stranger,buddha e=stranger:determined,buddha:amused in=stranger:walk d=stranger:walk:700+raise@universe,buddha:listen g=think:stranger/earth~universe] A young monk says that he's leaving, unless somebody tells him whether the universe goes on for ever.
 [buddha>stranger e=buddha:calm,stranger:curious d=buddha:reach:stranger@man o=arrow] Let me tell you about a man who was hit by an arrow.
 -- hills dawn
-cast: channa~farmer@640!sit elder@1300<
-props: shot=arrow@640,790,0.8
-[a=elder,channa e=elder:determined,channa:despair in=elder:run d=elder:run:820@doctor+reach:channa@out,channa:scream@wait] The doctor runs up to pull it out. And the man says, wait!
+cast: channa~crowd_india_1@640!sit elder@1300<
+props: shot=arrowin@640
+[a=elder,channa e=elder:determined,channa:despair in=elder:run d=channa:wear:shot+scream@wait,elder:run:860@doctor+reach:channa@out] The doctor runs up to pull it out. And the man says, wait!
 [channa>elder e=channa:pride,elder:shocked d=channa:point:elder@shot,elder:cower@tall g=list:@robber=who_shot_it~shot/ladder=how_tall_is_he~tall/eagle=whose_feathers~feathers o=arrow] First, who shot it? How tall is he? What village is he from? And which bird did the feathers come from?
 [a=channa,elder e=channa:weary,elder:grief d=channa:fall@dies,elder:kneel:channa@dies p=0.8] So he dies, with some excellent questions.
 [a=elder,channa e=elder:calm d=elder:bow:channa@arrow p=1] Take out the arrow first, the Buddha says.
@@ -198,7 +198,7 @@ cast: elder@560 buddha@1100< crowd~crowd_india@300*6
 [buddha>elder e=buddha:serene,elder:shocked,crowd:shocked d=buddha:bow:elder@say,crowd:cower@say p=1] And don't believe it because I say it.
 [buddha>elder e=buddha:love,elder:happy d=buddha:reach:elder@try,elder:bow:buddha@keep] Try it. If it does harm, let it go. If it does good, keep it.
 -- ashram dusk
-cast: viewer~sannyasin@760 crowd~crowd_orange@1400*12
+cast: viewer~crowd_orange_2@760 crowd~crowd_orange@1400*12
 props: book@760
 [a=viewer,crowd e=viewer:surprise,crowd:joy d=viewer:hold:book@osho,crowd:laugh@signed p=0.6] Osho came back to this again and again. How many founders of a religion would have signed that?
 -- river day
@@ -212,7 +212,7 @@ props: raft@420
 -- openair day fx=rays
 cast: buddha@640,760!sit crowd~crowd_monks@1380,760*10 kashyapa@1040,760<
 props: lotus@640,760
-[a=buddha,crowd e=buddha:serene,crowd:hope d=buddha:hold:lotus@flower,crowd:sit@crowd] One morning a great crowd has come to hear him speak. He holds up one flower.
+[a=buddha,crowd,kashyapa e=buddha:serene,crowd:hope,kashyapa:calm d=buddha:hold:lotus@flower,crowd:sit@crowd] One morning a great crowd has come to hear him speak. He holds up one flower.
 [a=crowd,buddha e=crowd:worried,buddha:calm d=crowd:look,buddha:raise@nothing p=1.2] And he says nothing. A minute goes by. Five minutes. Everybody looks very wise, and very worried.
 [a=kashyapa,buddha e=kashyapa:joy,buddha:love d=kashyapa:laugh@smiles,buddha:look:kashyapa@smiles p=0.6] And one old monk smiles.
 [buddha>kashyapa e=buddha:love,kashyapa:serene d=buddha:give:lotus:kashyapa@him] What can be said, I've said to all of you. What can't be said, I've given to him.
@@ -222,7 +222,7 @@ props: lotus@640,760
 -- room night
 cast: blind@560 elder~farmer@1060<
 props: lamp@1060
-[a=elder,blind e=elder:worried,blind:amused d=elder:hold:lamp@lamp+give:lamp:blind@gives,blind:laugh@blind] A blind man stays late at a friend's house, and the friend gives him a lamp to go home with.
+[a=elder,blind e=elder:worried,blind:amused d=elder:give:lamp:blind@gives,blind:laugh@blind] A blind man stays late at a friend's house, and the friend gives him a lamp to go home with.
 [blind>elder e=blind:amused,elder:calm d=blind:shake@me] What use is this to me?
 [elder>blind e=elder:love,blind:surprise d=elder:walk:900@others+point:blind@others o=lamp] It's so that the others can see you coming.
 -- town night
@@ -236,13 +236,13 @@ props: lamp@300
 == Between Two Trees | The last night
 -- forest dawn fx=petals
 cast: buddha@820!lie ananda@1240< crowd~crowd_monks@420*8
-props: t1=tree@560,850,2.1 t2=tree@1080,850,2.1 lamp@860
+props: t1=tree@560,850,2.1 t2=tree@1080,850,2.1 mat@820,850,1.7 lamp@1080
 [a=ananda,buddha e=ananda:fear,buddha:serene d=ananda:kneel:buddha@ananda,buddha:lie] And so, the two trees. Ananda has been beside him for twenty-five years. He remembers every single word. And he's terrified.
 [ananda>buddha e=ananda:despair,buddha:love d=ananda:reach:buddha@light] Who'll be our light?
-[buddha>ananda e=buddha:love,ananda:shocked d=buddha:sit@light+hold:lamp@light+give:lamp:ananda@yourself p=1.5] Be a light unto yourself.
-[buddha>ananda e=buddha:serene,ananda:grief d=buddha:bless:ananda@shelter,ananda:weep@else p=1] Don't look for shelter in anybody else.
-[a=buddha,crowd,ananda e=buddha:calm,crowd:grief,ananda:grief d=buddha:lie@three,crowd:bow@silent p=0.8] Three times, he asks them if there's anything that they still want to know. Three times, they're all silent.
-[a=ananda,buddha,crowd e=ananda:grief,buddha:serene,crowd:grief d=ananda:pray@goes,crowd:kneel@goes p=1.5] He'd woken up under one tree. He goes between two others.
+[buddha>ananda e=buddha:love,ananda:shocked d=ananda:hold:lamp@light p=1.5] Be a light unto yourself.
+[buddha>ananda e=buddha:serene,ananda:grief d=ananda:kneel:buddha@shelter,crowd:weep@else p=1] Don't look for shelter in anybody else.
+[a=buddha,crowd,ananda e=buddha:calm,crowd:grief,ananda:grief d=crowd:kneel@silent,ananda:look@silent p=0.8] Three times, he asks them if there's anything that they still want to know. Three times, they're all silent.
+[a=ananda,buddha,crowd e=ananda:grief,buddha:serene,crowd:grief d=ananda:weep@goes,crowd:bow@goes p=1.5] He'd woken up under one tree. He goes between two others.
 -- cave night
 cast: ananda@860
 props: mat@1080,850,1.6
@@ -251,10 +251,10 @@ props: mat@1080,850,1.6
 
 == Your Own | Tonight
 -- kitchen night
-cast: viewer@760
-props: table@1080,850,1.5 lamp@1080,766,1
-[a=viewer e=viewer:curious d=viewer:walk:860@doors g=list:@widow=the_doors~doors/@robber=the_stopping~stop/@monk=the_lying_down~down] Nobody could knock on those doors for her. Nobody could stop for him. Nobody could lie down for Ananda.
-[a=viewer e=viewer:hope d=viewer:reach:lamp@lamp+sit@table p=0.8] There's a lamp on the table, and it has always been yours. It's the thing that's listening now.
+cast: viewer@710
+props: table@1060,850,1.5 lamp@1030,766,1 stool@870
+[a=viewer e=viewer:curious d=viewer:walk:750@doors g=list:@widow=the_doors~doors/@robber=the_stopping~stop/@monk=the_lying_down~down] Nobody could knock on those doors for her. Nobody could stop for him. Nobody could lie down for Ananda.
+[a=viewer e=viewer:hope d=viewer:point:lamp@lamp+sit@always p=0.8] There's a lamp on the table, and it has always been yours. It's the thing that's listening now.
 -- cosmos night
 cast: viewer@960,620!sit
 [a=viewer e=viewer:awe d=viewer:meditate@everybody p=1] You've asked everybody else. There's one person that you haven't asked yet.

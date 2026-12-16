@@ -31,7 +31,7 @@ ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "b
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
            "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
            "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power",
-           "hang", "throw", "swim", "sink", "rise", "wear", "tear", "ears")
+           "hang", "throw", "swim", "sink", "rise", "wear", "tear", "ears", "touch", "pour")
 PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride", "throw", "wear"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
 # How someone or something comes on and goes off on a line's cue ("id" or "id:how"; first listed how is the default)
 ENTERS = {"person": ("walk", "run", "appear", "fly", "lower"), "prop": ("pop", "fade", "walk", "run", "fly", "land", "lower")}
@@ -41,8 +41,8 @@ DEMANDS = {r"sheep|lambs?|flocks?|ewes?": {"sheep", "flock", "lamb"}, r"coins?|s
            r"lamps?|lanterns?": {"lamp"}, r"candles?": {"candle"}, r"fires?|flames?|bonfire": {"fire", "bonfire", "firecoals", "burningbush", "torch"},
            r"bread|loaf|loaves": {"bread"}, r"cups?|chalice|wine": {"cup", "jar", "teacup", "teacup_full"}, r"boats?|ships?": {"boat", "hull"}, r"rafts?": {"raft"}, r"elephants?": {"elephant"}, r"lutes?": {"lute"},
            r"nets?": {"net"}, r"crowns?": {"crown", "crown_gold"}, r"scrolls?|letters?|deeds?": {"scroll", "creed", "codex", "letter"}, r"pigs?|swine|pods": {"pig", "pods"},
-           r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf", "oxcart"}, r"tables?|feast": {"table", "desk"}, r"bells?": {"bell"},
-           r"drums?": {"drum"}, r"mirrors?": {"mirror", "mirror_tall"}, r"ropes?|thread": {"rope"}, r"tombs?": {"tomb"}, r"buses": {"bus"}, r"fish": {"fish"},
+           r"donkeys?": {"donkey"}, r"ox|oxen|calf": {"oxen", "calf", "oxcart", "beef"}, r"tables?|feast": {"table", "desk", "lowtable"}, r"bells?": {"bell"},
+           r"drums?": {"drum"}, r"mirrors?": {"mirror", "mirror_tall"}, r"ropes?|thread": {"rope", "tether"}, r"tombs?": {"tomb"}, r"buses": {"bus"}, r"fish": {"fish"},
            r"brooms?|sweeps?": {"broom"}, r"robes?": {"robe"}, r"rings?": {"ring"}, r"teapot|tea": {"teapot", "cup", "teacup", "teacup_full"},
            r"lotus": {"lotus"}, r"swords?": {"sword", "katana", "bokken"}, r"bowls?": {"bowl", "teacup"}, r"knife|knives": {"knife", "sword"},
            r"beds?": {"bed", "mat", "bunkbed", "pallet"}, r"thrones?": {"throne"}, r"crates?": {"crate", "chest"}, r"cars?": {"car", "rolls", "cabrio", "policecar"}, r"trucks?": {"truck"},
@@ -61,7 +61,7 @@ SAID = {"katana": r"swords?", "bokken": r"swords?|sticks?", "teacup": r"cups?|te
         "swing": r"swing", "bike": r"bike|bicycle", "vest": r"vest", "parachute": r"parachute", "bomb": r"bombs?", "drive": r"drive|list", "vial": r"vials?|dust", "desk": r"desk",
         "dossier": r"files?|folder|secrets?", "suitcase": r"suitcase|bags?", "batons": r"batons|sticks", "bow": r"bow|arrow", "books": r"books", "slate": r"slate", "flask": r"flask|bottle",
         "grave": r"graves?|riddle|marble", "earth": r"earth|planet|world", "exam": r"exams?", "letter": r"letters?|complaints", "bus": r"bus|buses", "ballotbox": r"votes?|voted|elections?", "syringe": r"injections?|syringe",
-        "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "water": r"river|water|waves|sea", "cellbars": r"jails?|prison|cell|serves",
+        "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "arrowin": r"arrows?|shot|hit", "lowtable": r"tables?", "water": r"river|water|waves|sea", "stream": r"streams?|river|water|fish\w*", "irongate": r"gates?|padlock", "tether": r"ropes?|peg|tied", "beef": r"ox|meat|cuts?", "mound": r"graves?|buried|tomb", "cellbars": r"jails?|prison|cell|serves",
         "house": r"home|house", "cabrio": r"cars?", "policecar": r"police", "sandwich": r"sandwich", "chip": r"chip|tracker", "pistols": r"pistols?|guns?", "revolver": r"guns?|pistols?|revolver", "rifle": r"guns?|rifles?", "glow": r"light|lit|glow\w*", "reddust": r"dust", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
 # Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
 # enter/exit/move), or the prop must already be in the hands of someone in the line
@@ -105,7 +105,7 @@ def acted_by(say: str, cast: dict[str, list[str]], actors: list[str], by: str) -
 MOVES = ("walk", "run", "climb", "fly", "drift", "glide", "roll", "raise", "reach", "bless", "lower", "stand", "kneel",
          "bow", "sit", "lie", "collapse", "rock", "dance", "whirl", "sink", "grow", "appear", "vanish", "breathe", "flicker")
 SKIES = ("dawn", "day", "dusk", "night", "storm")
-FX = ("rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals")
+FX = ("rays", "sparkle", "rain", "lightning", "dove", "mist", "fog", "ripples", "fireflies", "petals")
 CHANNELS = {"jesus": "gospel", "osho": "zen", "lore": "lore"}  # channel -> genre (= stage.html theme)
 STYLES = {"gospel": "gilded illumination animation", "zen": "philosophical ink and paper animation", "lore": "motion comic animation"}
 QUOTES = re.compile(r"[\"“”]")
@@ -537,6 +537,7 @@ def unacted(s: "Script") -> list[str]:
                 used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(x - pr.x) <= 170 for x in busy)  # someone acts at it: sits in the chair, speaks at the stand
                          or re.search(rf"\b(?:{re.escape(pr.art.rstrip('s'))}|(?:{SAID.get(pr.art, '-')}|{re.escape(p)})\b)", ln.say, re.I)}
             used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(abs(m.x - pr.x) <= 260 and any(a.do in ("lie", "sit") for a in m.acts) for m in sc.cast)}  # what they lie or sit on
+            used |= {p for p, pr in zip(sc.prop_ids(), sc.props) if any(q is not pr and (q.y or 850) < (pr.y or 850) - 20 and abs(q.x - pr.x) <= 130 for q in sc.props)}  # what a thing is set on
             people = [m for m in sc.cast if m.who != "crowd"]
             if len(people) >= 2 and dealt * 3 < len(sc.lines):
                 out.append(f"{where}: {len(people)} people but only {dealt} of {len(sc.lines)} lines have them deal with each other")

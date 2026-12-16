@@ -328,7 +328,7 @@
         ]
       },
       "shepherd": {
-        "version": "8f0bd049da",
+        "version": "5d839f6772",
         "base": "shepherd",
         "robe": "#a0703a",
         "shade": "#7d5528",
@@ -1252,7 +1252,7 @@
         ]
       },
       "beggar": {
-        "version": "200cc3070e",
+        "version": "2ef94b6d07",
         "base": "beggar",
         "robe": "#8a7a5a",
         "shade": "#6e6046",
@@ -1294,7 +1294,7 @@
         ]
       },
       "blind": {
-        "version": "da303fb7f3",
+        "version": "be27c864fb",
         "base": "blind",
         "robe": "#9a8a6a",
         "shade": "#7a6c50",
@@ -1546,7 +1546,7 @@
         ]
       },
       "robber": {
-        "version": "e9d49ce4fc",
+        "version": "8f122a45b0",
         "base": "robber",
         "robe": "#4a3e32",
         "shade": "#352c24",
@@ -2176,7 +2176,7 @@
         ]
       },
       "warwoman": {
-        "version": "178198c9e1",
+        "version": "7841d8eeaa",
         "base": "warwoman",
         "robe": "#b8862a",
         "shade": "#8e6820",
@@ -2722,7 +2722,7 @@
         ]
       },
       "theseus": {
-        "version": "e8a011ef1d",
+        "version": "16f8266c1c",
         "base": "theseus",
         "robe": "#f2efe8",
         "shade": "#c98a4a",
@@ -4065,6 +4065,174 @@
           "X"
         ]
       },
+      "shogun": {
+        "version": "0be21bca3f",
+        "base": "shogun",
+        "robe": "#3a3658",
+        "shade": "#2c2944",
+        "accent": "#d9a441",
+        "skin": "#e8bd94",
+        "length": "long",
+        "joints": {
+          "char_root": "0 0",
+          "leg_left": "-11 -34",
+          "leg_right": "11 -34",
+          "torso": "0 -30",
+          "head": "0 -96",
+          "arms": "0 -30",
+          "arm_left": "-23 -92",
+          "forearm_left": "-29 -65",
+          "arm_right": "23 -92",
+          "forearm_right": "29 -65"
+        },
+        "expressions": [
+          "angry",
+          "closed",
+          "happy",
+          "narrow",
+          "neutral",
+          "sad",
+          "shocked"
+        ],
+        "mouths": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "S",
+          "X"
+        ]
+      },
+      "teamaster": {
+        "version": "05e3f90771",
+        "base": "teamaster",
+        "robe": "#57493c",
+        "shade": "#43382e",
+        "accent": "#a58f68",
+        "skin": "#e3b68c",
+        "length": "long",
+        "joints": {
+          "char_root": "0 0",
+          "leg_left": "-11 -34",
+          "leg_right": "11 -34",
+          "torso": "0 -30",
+          "head": "0 -96",
+          "arms": "0 -30",
+          "arm_left": "-23 -92",
+          "forearm_left": "-29 -65",
+          "arm_right": "23 -92",
+          "forearm_right": "29 -65"
+        },
+        "expressions": [
+          "angry",
+          "closed",
+          "happy",
+          "narrow",
+          "neutral",
+          "sad",
+          "shocked"
+        ],
+        "mouths": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "S",
+          "X"
+        ]
+      },
+      "zenmaster": {
+        "version": "96a5ed69ee",
+        "base": "zenmaster",
+        "robe": "#757b82",
+        "shade": "#5c6168",
+        "accent": "#8a5a2c",
+        "skin": "#e0b288",
+        "length": "long",
+        "joints": {
+          "char_root": "0 0",
+          "leg_left": "-11 -34",
+          "leg_right": "11 -34",
+          "torso": "0 -30",
+          "head": "0 -96",
+          "arms": "0 -30",
+          "arm_left": "-23 -92",
+          "forearm_left": "-29 -65",
+          "arm_right": "23 -92",
+          "forearm_right": "29 -65"
+        },
+        "expressions": [
+          "angry",
+          "closed",
+          "happy",
+          "narrow",
+          "neutral",
+          "sad",
+          "shocked"
+        ],
+        "mouths": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "S",
+          "X"
+        ]
+      },
+      "emperor_east": {
+        "version": "8a396c19fd",
+        "base": "emperor_east",
+        "robe": "#dfae38",
+        "shade": "#bb8c22",
+        "accent": "#b3262e",
+        "skin": "#ecc49c",
+        "length": "long",
+        "joints": {
+          "char_root": "0 0",
+          "leg_left": "-11 -34",
+          "leg_right": "11 -34",
+          "torso": "0 -30",
+          "head": "0 -96",
+          "arms": "0 -30",
+          "arm_left": "-23 -92",
+          "forearm_left": "-29 -65",
+          "arm_right": "23 -92",
+          "forearm_right": "29 -65"
+        },
+        "expressions": [
+          "angry",
+          "closed",
+          "happy",
+          "narrow",
+          "neutral",
+          "sad",
+          "shocked"
+        ],
+        "mouths": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "S",
+          "X"
+        ]
+      },
       "osho_young": {
         "version": "93bd15e585",
         "base": "osho_young",
@@ -4822,7 +4990,7 @@
         ]
       },
       "moses": {
-        "version": "cac8d56421",
+        "version": "443b5082e6",
         "base": "moses",
         "robe": "#8a5a3a",
         "shade": "#70472c",
@@ -5452,7 +5620,7 @@
         ]
       },
       "man_ragged": {
-        "version": "7ef494cb3e",
+        "version": "cfe938044b",
         "base": "man",
         "robe": "#8a7d66",
         "shade": "#6e624e",
@@ -5494,7 +5662,7 @@
         ]
       },
       "seeker_ragged": {
-        "version": "5633702a6b",
+        "version": "d506e33d22",
         "base": "seeker",
         "robe": "#8a7d66",
         "shade": "#6e624e",
@@ -5536,7 +5704,7 @@
         ]
       },
       "beggar_ragged": {
-        "version": "22576fe633",
+        "version": "f49b6811c3",
         "base": "beggar",
         "robe": "#8a7d66",
         "shade": "#6e624e",
@@ -5578,7 +5746,7 @@
         ]
       },
       "nasruddin_ragged": {
-        "version": "83e6dadec2",
+        "version": "8e1c045b96",
         "base": "nasruddin",
         "robe": "#8a7d66",
         "shade": "#6e624e",
@@ -5704,7 +5872,7 @@
         ]
       },
       "nasruddin_coat": {
-        "version": "ba2b4ea92c",
+        "version": "8dea66e44f",
         "base": "nasruddin",
         "robe": "#a8242c",
         "shade": "#861c24",
@@ -9782,6 +9950,7 @@
     "props": [
       "armchair",
       "arrow",
+      "arrowin",
       "aura_blue",
       "aura_gold",
       "aura_green",
@@ -9802,6 +9971,7 @@
       "beam_red",
       "beam_white",
       "bed",
+      "beef",
       "bell",
       "birds",
       "boat",
@@ -9885,6 +10055,7 @@
       "idol_goat",
       "idol_spring",
       "impact",
+      "irongate",
       "jar",
       "jet",
       "jetliner",
@@ -9899,6 +10070,7 @@
       "lily",
       "linen",
       "lotus",
+      "lowtable",
       "lute",
       "mala",
       "manger",
@@ -9908,6 +10080,7 @@
       "mirror_tall",
       "missile",
       "moon",
+      "mound",
       "nails",
       "net",
       "newspaper",
@@ -9970,12 +10143,14 @@
       "stone",
       "stonepile",
       "stones",
+      "stool",
       "streak_blue",
       "streak_gold",
       "streak_green",
       "streak_purple",
       "streak_red",
       "streak_white",
+      "stream",
       "sun",
       "sword",
       "syringe",
@@ -9986,6 +10161,8 @@
       "teacup",
       "teacup_full",
       "teapot",
+      "teastream",
+      "tether",
       "thorns",
       "throne",
       "tomb",
