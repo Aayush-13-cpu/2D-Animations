@@ -103,6 +103,23 @@ def pose_at(it: dict, f: int) -> tuple[float, float, float, float]:
     return v["x"], v["y"], v["scale"], v["rotation"]
 
 
+def trampled(m: dict) -> list[tuple[str, str, str, int]]:
+    """(scene, who stands, on whom, frames): someone on their feet in the same place as someone lying down."""
+    n: Counter = Counter()
+    for s in m["scenes"]:
+        people = [c for c in s["characters"] if not c["asset"].startswith("crowd")]
+        for f in range(s["start_frame"], s["end_frame"], 10):
+            at = [(c, *pose_at(c, f)) for c in people if (c.get("enter_frame") or s["start_frame"]) <= f < (c.get("exit_frame") or s["end_frame"])]
+            for a, x, y, z, r in at:
+                if abs(r) <= 60:
+                    continue
+                lo, hi = sorted((x + 30 * z * (1 if r > 0 else -1), x + 195 * z * math.sin(math.radians(r))))
+                for b, x2, y2, _, r2 in at:
+                    if b is not a and abs(r2) <= 45 and lo < x2 < hi and abs(y2 - y - 28 * z) < 30:  # (a body on the ground is drawn 28 above it; riders sit higher)
+                        n[s["id"], b["id"].split("-", 1)[-1], a["id"].split("-", 1)[-1]] += 10
+    return [(*k, v) for k, v in n.items()]
+
+
 def unseen(m: dict) -> list[tuple[str, str, str]]:
     """Lines whose speaker, actors or props are off screen (or cut at the head) for most of the line. A reaction
     shot inside a speech may leave the speaker off screen: that is the point of it (and a cutaway, to another set)."""

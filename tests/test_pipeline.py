@@ -59,6 +59,15 @@ class Tables(unittest.TestCase):
             self.assertIn(genre, manifest_schema.Manifest.model_fields["theme"].annotation.__args__)
 
 
+    def test_staffs_clear_the_face(self):  # a staff drawn in the hand never crosses the head, whatever the feeling
+        for pose in filter(None, [*adapt.POSES.values(), *adapt.EMOTION_BODY.values()]):
+            for asset in adapt.STAFFS:
+                c = {"asset": asset, "beats": [{"frame": 0, "pose": dict(pose)}]}
+                adapt.keep_staff_clear(c)
+                once = json.dumps(c)
+                adapt.keep_staff_clear(c)  # (what it leaves is clear already: nothing more to change)
+                self.assertEqual(json.dumps(c), once, (asset, pose))
+
     def test_stage_script_parses(self):  # a syntax error leaves window.renderFrame undefined and every chunk fails
         node = shutil.which("node")
         if not node:
@@ -207,6 +216,8 @@ class Videos(unittest.TestCase):
                 if m["theme"] in adapt.PULL:  # its places open on a detail and pull back past the set (but where that hid someone)
                     opens = [k["camera"]["zoom"] / k["camera_end"]["zoom"] for sc in m["scenes"] for k in sc["shots"] if k["shot"] == "establishing"]
                     self.assertGreaterEqual(sum(z > 1.2 for z in opens), 0.8 * len(opens), opens)
+                on_top = [t for t in qa.trampled(m) if t[3] >= 20]  # whoever falls lands on clear floor
+                self.assertLess(sum(t[3] for t in on_top) / adapt.FPS, 6, on_top)
                 late = [a for a in adapt.ACTED if a[3] - a[2] > adapt.FPS // 2]  # actions land on their verb, not long after
                 self.assertLess(len(late), 0.3 * len(adapt.ACTED), late[:5])
                 if adapt.LANDED:  # poses land on their word (anticipated), not half a second after it

@@ -187,7 +187,7 @@ MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "
 # seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
 # gospel and zen have their own targets (<genre>/reference): BibleProject holds shots ~8 s, TED-Ed ~4 s; a long video
 # cuts faster than they do, inside each genre's band (target.json)
-PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.3, 2.8)}
+PACE = {"lore": (1.1, 2.4), "gospel": (2.0, 4.6), "zen": (1.3, 2.8)}
 # how hard figures act (vigor): feelings snap in (ease / ACT) and from intensity 2 the body takes them (hop, recoil, lean x ACT).
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
 ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
@@ -199,13 +199,13 @@ REVEAL = {"lore": 0.0, "gospel": 0.16, "zen": 0.0}
 # ...and pulls back as it travels: it opens PULL times closer at one edge of the set and ends on the whole place, the
 # people coming in past the near layers (a 3 s shot; a shorter one pulls back less, at the same speed; compose() lays it
 # out). Simulated on the film's own lands (2026-12-16): 32% of establishing samples reach the gate's p90 bar, 8% without
-PULL = {"gospel": 1.6, "zen": 1.6}  # zen: TED-Ed's still conversations are broken by sweeps past a whole place
+PULL = {"gospel": 1.7, "zen": 1.6}  # zen: TED-Ed's still conversations are broken by sweeps past a whole place
 # scenes fade into each other (a chapter dips; inside it a scene fades): the gospel and zen references' other peaks of
 # inside motion are fades, light swells and blooms between scenes. Lore cuts hard (its bar is 26 cuts a minute)
 SOFT = {"gospel", "zen"}
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
-DRIFT = {"lore": 1.15, "gospel": 1.3, "zen": 1.05}  # raised 2026-12-09 (twice): gate inside motion gospel 37, zen 21.6 (bars 40, 24)
+DRIFT = {"lore": 0.9, "gospel": 1.1, "zen": 1.05}  # raised 2026-12-09 (twice): gate inside motion gospel 37, zen 21.6 (bars 40, 24)
 # ...but TED-Ed's camera stands still in 80% of its time and lets the figures move: a zen conversation drifts in one shot of
 # LOCKED, the others are locked off (walks, pushes, inserts and places keep their moves)
 LOCKED = {"zen": 5}
@@ -678,7 +678,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             if act == "fall":  # thrown: flung clear and down in one motion, no polite step
                 p["x"] = mount[1]["x"] + 200 * s * (-1 if facing_left(p, f) else 1)
                 add(p, f, ease=6, pose={**LEGS_STAND, **POSES["fear"]}, transform={"x": p["x"], "y": p["y"] - 60 * s, "rotation": 0}, gait="walk")
-                add(p, f + 7, ease=8, transform={"rotation": 82 * (-1 if p["x"] >= 960 else 1), "y": p["y"] - 30 * s}, pose=POSES["rest"])
+                add(p, f + 7, ease=8, transform={"rotation": 82 * clear_side(p, f), "y": p["y"] - 30 * s}, pose=POSES["rest"])
                 return
             add(p, f, ease=12, pose={**LEGS_STAND, **POSES["rest"]}, transform={"x": p["x"], "y": p["y"]}, gait="walk")
             if act in ("drop", "stand"):
@@ -838,7 +838,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 add(p, f + k * 10, ease=8, pose=strokes[k % 2])
             add(p, f + 62, ease=10, pose=rest_arms(posture(p["item"]["beats"], f)))
         elif act == "fall":
-            d = -1 if p["x"] >= 960 else 1
+            d = clear_side(p, f)
             add(p, f, ease=5, pose={**POSES["fear"], "leg_left": 28, "leg_right": -22, "torso": 7}, transform={"y": p["y"] + 16 * s, "rotation": 14 * d})  # the knees go
             add(p, f + 6, ease=8, transform={"rotation": 84 * d, "y": p["y"] - 26 * s}, pose={**POSES["flat"], "torso": 0})
             add(p, f + 14, ease=4, transform={"rotation": 78 * d, "y": p["y"] - 36 * s})  # the ground gives them one bounce
@@ -853,7 +853,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             add(p, f + 20, mouth="X")
             transient(p, f, POSES["fear"], 40)
         elif act in ("sleep", "lie"):
-            add(p, f, ease=14, transform={"rotation": -90, "y": p["y"] - 40 * s})
+            add(p, f, ease=14, transform={"rotation": 90 * (clear_side(p, f) if any(q is not p for q in people) else -1), "y": p["y"] - 40 * s})
             if act == "sleep":
                 add(p, f, expression="calm")
         elif act == "wave":
@@ -1066,6 +1066,27 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             return q["x"], 0
         return q["x"] + 0.5 * 195 * q["s"] * math.sin(math.radians(r)), 0.5 * 195 * q["s"]
 
+    def clear_side(p, f):
+        """Which way p goes down (1: head to the right): the side with nobody standing where the body will lie, on stage;
+        as clear either way, toward the middle."""
+        home = -1 if p["x"] >= 960 else 1
+        def crowded(d):  # how deep anyone stands in the place the body will take
+            lo, hi = sorted((p["x"] + 40 * d * p["s"], p["x"] + 195 * p["s"] * d))
+            deep = sum(max(0, min(q["x"] - lo, hi - q["x"]) + 62 * q["s"]) for q in people
+                       if q is not p and abs(q["y"] - p["y"]) < 70 and q["item"].get("enter_frame", 0) <= f + 30
+                       and (q["item"].get("exit_frame") or 10 ** 9) > f + 18)
+            return deep + 200 * (not 40 < p["x"] + 195 * p["s"] * d < 1880)
+        return min((home, -home), key=crowded)
+
+    def off_bodies(p, x, f):
+        """Where p can stop at or next to x without standing on someone who is lying down."""
+        for q in people:
+            mid, half = lies_at(q, f)
+            gap = half + 62 * p["s"]
+            if q is not p and half and abs(x - mid) < gap and abs(q["y"] - p["y"]) < 70:
+                x = min((mid - gap, mid + gap), key=lambda e: (any(o is not p and abs(o["x"] - e) < 80 * p["s"] for o in people), abs(e - x)))
+        return x
+
     def facing_left(p, f):
         left = bool(p["item"].get("flip"))
         for b in sorted(p["item"]["beats"], key=lambda b: b["frame"]):
@@ -1247,6 +1268,8 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                                          {"frame": fm + 7, "ease": 6, "transform": {"y": ent["y"]}}]
             else:
                 how, x = m.split(":")
+                if who in byid and how in ("walk", "run"):
+                    x = off_bodies(ent, float(x), fm)
                 lift = how == "lift"  # carried in someone's arms: raised and tipped back, at the carrier's walking pace
                 dur = go(ent["item"], float(x), ent["y"] - (200 if how == "fly" else max(70 * ent["s"], 105) if lift else 0), fm, how, ent["s"])
                 if how == "fly" and who in things:  # a thing in flight rests on nothing
@@ -1365,7 +1388,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         # a hand (else); the other looks back and nods
         on_line = [q for q in people if (q["item"].get("enter_frame") or 0) <= f0 and (q["item"].get("exit_frame") or 10 ** 9) > f1]  # on stage
         contact = any(st.verb in CONTACT for st in does)
-        if f1 - f0 > 36:  # sub-beats: a line's actors keep acting through it on its stressed words (~0.7 s apart, the reference's subject ~0.6 s)
+        if f1 - f0 > 24:  # sub-beats: a line's actors keep acting through it on its stressed words (~0.7 s apart, the reference's subject ~0.6 s)
             met = False  # one exchange a line
             for i, w in enumerate(a for a in ln["actors"] if a in byid and byid[a] is not speaker):
                 p, done = byid[w], False
@@ -1594,6 +1617,32 @@ def build_cast(beat: dict, chars: dict, t0: float, t1: float, start_f: int, end_
                     b.setdefault("ease", max(4, round(8 * tempo)))
     focus += [b["transform"]["x"] for p in people for b in p["item"]["beats"] if "x" in b.get("transform", {})]
     return characters, props, focus, talk, cues
+
+
+STAFFS = {"moses": 206, "shepherd": 226, "blind": 160, "beggar": 118, "beggar_ragged": 118}  # drawn in the right forearm: its top, above the feet
+
+
+def keep_staff_clear(c: dict) -> None:
+    """A staff drawn in the hand swings with the arm: a pose that would lay it across the face holds it upright instead,
+    and one that brings the hand itself to the face leaves that arm down."""
+    top = STAFFS.get(c["asset"])
+    if not top:
+        return
+    def turn(x, y, px, py, deg):
+        a = math.radians(deg)
+        return px + (x - px) * math.cos(a) - (y - py) * math.sin(a), py + (x - px) * math.sin(a) + (y - py) * math.cos(a)
+    def crosses(arm, fore):  # any of the staff within the head (the rig: shoulder 23 -92, elbow 29 -65, the grip at 32 -36)
+        pts = [turn(*turn(32, -36 - (top - 36) * k / 8, 29, -65, fore), 23, -92, arm) for k in range(9)]
+        return any(math.hypot(x, y + HEAD_Y) < HEAD_R + 8 for x, y in pts)
+    arm = fore = 0.0
+    for b in sorted(c["beats"], key=lambda b: b["frame"]):
+        pose = b.get("pose")
+        if not pose:
+            continue
+        arm, fore = pose.get("arm_right", arm), pose.get("forearm_right", fore)
+        if crosses(arm, fore):
+            arm, fore = (arm, 8 - arm) if not crosses(arm, 8 - arm) else (0.0, 8.0)
+            b["pose"] = {**pose, "arm_right": arm, "forearm_right": fore}
 
 
 def art_box(asset: str) -> tuple[float, float, float, float]:
@@ -2296,6 +2345,8 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
         notes += shot_notes
         lines = must_show(beat["lines"], said, sid, chars, props, beat["props"])
         compose(shots, lines, chars, props, sf, ef)
+        for c in chars:
+            keep_staff_clear(c)
         come_into_frame(shots, chars, props, sf, ef)
         for sh, note in zip(shots, shot_notes):
             note["shot"] = sh["shot"]
@@ -2311,7 +2362,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
 
 # How big a figure stands in the frame: its height (hair to feet) in frame heights, by kind of shot
 FACE_ACTS = {"nod", "shake", "look", "listen", "laugh", "weep", "scream", "stand", "appear", "vanish"}  # read on the face: a close-up may hold them
-SIZE = {"close": 1.32, "reaction": 1.2, "push": 1.32, "medium": 0.98, "full": 0.8, "tracking": 0.64, "establishing": 0.42}
+SIZE = {"close": 1.32, "reaction": 1.2, "push": 1.32, "medium": 1.08, "full": 0.88, "tracking": 0.64, "establishing": 0.42}
 MIN_SIZE = 0.46  # nobody a line is about stands smaller than this, outside an establishing shot
 TALL, HALF = 212, 54  # a figure's height with its hair and half its width at the shoulders, at scale 1
 
@@ -2585,6 +2636,29 @@ def inset_sides(texts: list[dict], shots: list[dict], chars: list[dict], sf: int
     boxes = {"map": ((1370, 50, 1860, 400), (60, 50, 550, 400)), "year": ((60, 60, 470, 230), (1450, 60, 1860, 230)),
              "count": ((700, 50, 1220, 300), (700, 780, 1220, 1050))}
     for t in texts:
+        who = next((c for c in chars if t.get("graphic") == "think" and c["id"] == t.get("speaker")), None)
+        if who:  # a thought (stage.html: beside the thinker's head, x = side, y = size): the side and size that cover no face
+            def covered(side, size):
+                n = 0.0
+                for f in range(t["enter_frame"] + 8, t["exit_frame"], 12):
+                    cam, _ = camera_at(scene, f)
+                    z, heads = cam["zoom"], {}
+                    for c in chars:
+                        if (c.get("enter_frame") or sf) <= f < (c.get("exit_frame") or ef) and not c["asset"].startswith("crowd"):
+                            x, y, s, _ = pose_at(c, f)
+                            heads[c["id"]] = W / 2 + z * (x - 960 - cam["x"]), H / 2 + z * (y - HEAD_Y * s - 540 - cam["y"]), HEAD_R * s * z
+                    if who["id"] not in heads:
+                        continue
+                    hx, hy, r = heads[who["id"]]
+                    bx = min(W - 330 * size, max(330 * size, hx + side * (r + 300 * size)))
+                    by = min(H * 0.5, max(250 * size, hy - r * 0.7))
+                    for i, (x, y, q) in heads.items():
+                        wide = max(0.0, min(bx + 295 * size, x + q) - max(bx - 295 * size, x - q)) / (2 * q)
+                        n += wide * max(0.0, min(by + 215 * size, y + q) - max(by - 215 * size, y - q)) / (2 * q)
+                return n
+            x0 = W / 2 + camera_at(scene, t["enter_frame"])[0]["zoom"] * (pose_at(who, t["enter_frame"])[0] - 960 - camera_at(scene, t["enter_frame"])[0]["x"])
+            home = -1 if x0 > W / 2 else 1
+            t["x"], t["y"] = min(((d, k) for k in (1.25, 1.0, 0.8, 0.62) for d in (home, -home)), key=lambda q: round(covered(*q), 1))
         if t.get("graphic") not in boxes:
             continue
         hits = [0, 0]
