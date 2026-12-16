@@ -192,9 +192,10 @@ PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.4, 3.2)}
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
 ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
-# an establishing shot travels sideways across the set by this share of the frame each way: BibleProject's biggest
-# moments are such moves past its painted layers (93% of its top-10% inside motion comes with the camera moving)
-REVEAL = {"lore": 0.0, "gospel": 0.16, "zen": 0.0}
+# an establishing shot travels sideways across the set (share of the frame each way) while it eases out from closer
+# in (extra zoom): BibleProject's biggest moments are such moves past its painted layers (93% of its top-10% inside
+# motion comes with the camera moving; our reveals crossed 4% of the frame a second)
+REVEAL = {"lore": (0.0, 0.0), "gospel": (0.16, 0.3), "zen": (0.0, 0.0)}
 # a held shot is never locked off: the reference moves the camera in 96% of its shots, at a median 1.2 % zoom or
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
 DRIFT = {"lore": 1.15, "gospel": 1.3, "zen": 1.05}  # raised 2026-12-09 (twice): gate inside motion gospel 37, zen 21.6 (bars 40, 24)
@@ -1855,8 +1856,9 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         face = False  # a follow on the walker's face (softened behind like a close-up)
         if kind == "establishing":
             z, cx, cy = fit(leads, 0.3, focus)
-            span = (1 if (i + n) % 2 else -1) * REVEAL.get(theme, 0.0) * W / z
-            c0, c1 = cam(z * (1 + 0.12 * mv), cx - span, cy), {**cam(z, cx + span, cy), "easing": "linear"}  # the reveal runs the whole shot at one speed
+            travel, closer = REVEAL.get(theme, (0.0, 0.0))
+            span = (1 if (i + n) % 2 else -1) * travel * W / z
+            c0, c1 = cam(z * (1 + 0.12 * mv + closer), cx - span, cy), {**cam(z, cx + span, cy), "easing": "linear"}  # the reveal runs the whole shot at one speed
         elif kind == "tracking":
             f0, f1, mover, x1 = walking
             group = people + ([] if mover in people else [mover])
