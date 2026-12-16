@@ -261,7 +261,7 @@ props: drive@760 dust=reddust@1000,1010,1.3
 [a=crowd,yelena e=crowd:grief,yelena:love d=crowd:reach,yelena:bless@anything] One of them asks what they are supposed to do now. Anything, says Yelena. Anything you want.
 [a=nat,melina e=nat:determined,melina:determined in=melina:run@melina d=nat:hold:drive@copies,melina:work@engines g=stamp:ENGINES_OFF~off] Natasha copies every light on that map, and Melina turns the engines off.
 [a=nat,yelena,crowd e=yelena:fear,nat:determined d=nat:run:1060,yelena:run:700 out=crowd:run s=KABOOM] The whole fortress starts to fall.
--- openair day
+-- skywreck day
 cast: dreykov@1420,760< yelena@940,680 nat~nat_white@480,560
 props: parachute@480,900 jet@1420,790,1.3
 [a=dreykov,yelena e=dreykov:cunning,yelena:rage d=dreykov:cower@sees,yelena:walk:1100@wing] Dreykov almost gets away. He is in his jet when he sees the little one, standing on the wing.

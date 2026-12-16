@@ -841,9 +841,7 @@ LANDS["cosmos"] = (  # the multiverse: endless Earths hanging in the dark, each 
     + '<path d="M0 960 Q1200 1000 2400 960 L2400 1080 L0 1080 Z" fill="#0b1030"/>',
 )
 LANDS["metro"] = (  # New York: a skyline of towers, brownstones, a university portico, the sidewalk
-    "".join(f'<rect x="{x}" y="{760 - h}" width="{w}" height="{h + 100}" fill="#6a7690"/>' for x, w, h in
-            ((0, 160, 300), (180, 120, 420), (320, 200, 260), (540, 140, 520), (700, 180, 340), (900, 120, 600), (1040, 220, 300),
-             (1280, 160, 460), (1460, 200, 380), (1680, 140, 560), (1840, 220, 320), (2080, 160, 440), (2260, 140, 300)))
+    kit.skyline(-40, 2440, 760, 5, "#6a7690", "#ffe9a8", 240, 600)
     + '<path d="M960 160 L960 100 L972 40 L984 100 L984 160 Z" fill="#6a7690"/>',
     f'<g stroke="{INK}" stroke-width="4">' + "".join(
         f'<rect x="{x}" y="{850 - h}" width="300" height="{h}" fill="{c}"/>' + "".join(f'<rect x="{x + 30 + 90 * i}" y="{850 - h + 40 + 90 * j}" width="50" height="60" fill="{"#f4c95d" if (i + j + x) % 3 else "#2a3040"}" stroke-width="3"/>'
@@ -1118,6 +1116,12 @@ LANDS["desert"] = (  # the Judean wilderness: far purple ranges, a hill town, an
     + scrub(10, 880, 1060, 45, "#9a9a58") + scatter("thorns", [420, 1880], 1010, 1.0),
 )
 
+LANDS["desert_lore"] = (  # the desert in the lore look: tall crags at the sides, a telegraph line along the road
+    LANDS["desert"][0] + crag(420, 720, 300, 500, "#c99a70", "#a8805a") + crag(1990, 720, 280, 440, "#c99a70", "#a8805a"),
+    LANDS["desert"][1] + "".join(kit.post(x, 300, "power", y=790) for x in (520, 1040, 1560, 2080)) + "".join(kit.wires(a, b, 510, 3, "#3a3440", 30) for a, b in ((-40, 520), (520, 1040), (1040, 1560), (1560, 2080), (2080, 2440))),
+    LANDS["desert"][2],
+)
+
 LANDS["hills"] = (  # Galilee: blue far hills with a white village and cypresses, olive groves on terraces, a shepherd's path
     ridge(580, 120, 6, 46, "#a9c4c8") + ridge(660, 80, 7, 47, "#9cc0a0") + far_town(620, 670, 0.7, "#e8e2d0", "#8a9a90")
     + "".join(cypress(x, 690, h, "#6f9670") for x, h in ((1500, 110), (1530, 90), (1560, 120), (2060, 100))),
@@ -1207,6 +1211,16 @@ LANDS["isle"] = (  # an empty island far out at sea: open water to the horizon, 
     ridge(780, 120, 4, 57, "#c9b48e", True) + crag(560, 800, 380, 170, "#a89a86", "#86796a") + crag(1840, 790, 300, 130, "#a89a86", "#86796a")
     + scatter("bush", (1100, 1350), 790, 0.9) + scrub(26, 770, 840, 59, "#8a9a5a"),
     f'<path d="M0 850 L2400 850 L2400 1080 L0 1080 Z" fill="#d8c08a" stroke="{INK}" stroke-width="{BG_SW}"/>' + scatter("rock", (240, 2160), 880, 0.9) + tufts(880, 1060, 30, 58, "#a8925a"),
+)
+
+LANDS["isle_lore"] = (  # the island in the lore look: a lighthouse on the far point, a ship's lights, the moon's path, palms framing it
+    LANDS["isle"][0] + '<path d="M-20 660 Q180 560 560 652 Z" fill="#5f7a70"/>' + kit.block(330, 470, 44, 186, "#e8e2d4") + "".join(kit.R(330, y, 44, 22, "#b5483a", kit.N) for y in (500, 560, 620))
+    + kit.R(322, 446, 60, 26, "#3a3f48") + kit.C(352, 458, 13, "#fff1b2", kit.N) + kit.P("M352 458 L960 390 L960 530 Z", "#fff1b2", f'{kit.N} opacity=".16"')
+    + kit.G(kit.P("M1820 640 h240 l-30 22 h-190 Z", "#3a3f48") + kit.R(1880, 612, 90, 28, "#e8e2d4") + kit.S("M1925 612 V570", "#3a3f48", 5)) + "".join(kit.C(x, 626, 4, "#ffe9a0", kit.N) for x in (1892, 1912, 1932, 1952))
+    + kit.G(kit.R(1180, 672, 330, 14, "#8a6a4a") + "".join(kit.R(x, 680, 10, 40, "#6a4a32") for x in range(1190, 1510, 64))) + kit.boat(1450, 200, "#a8563a", 684),  # a jetty, a boat tied up
+    LANDS["isle"][1] + "".join(kit.tree(x, "palm", h, "#4f7a4a", y=kit.FOOT, seed=x) for x, h in ((300, 560), (720, 440), (1720, 480), (2120, 560))),
+    LANDS["isle"][2],
+
 )
 
 LANDS["river"] = (  # a river valley: far hills and trees, a footbridge, reeds and willows on the banks, stepping stones
@@ -1353,14 +1367,17 @@ LANDS["palace_zen"] = (  # an emperor's hall: gold-tiled roof, red lacquer colum
 
 LANDS["hall_lore"] = (  # a modern press hall: a blue backdrop of logo panels, flags, a podium on a low stage, spotlights
     f'<rect width="2400" height="860" fill="#2c3a52"/><rect y="0" width="2400" height="120" fill="#1e2838"/>'
-    + "".join(f'<path d="M{x} 120 L{x - 60} 0 L{x + 60} 0 Z" fill="#fff6d0" opacity="0.08"/><circle cx="{x}" cy="110" r="16" fill="#fff2b0"/>' for x in range(200, 2400, 400)),
+    + "".join(f'<path d="M{x} 120 L{x - 60} 0 L{x + 60} 0 Z" fill="#fff6d0" opacity="0.08"/><circle cx="{x}" cy="110" r="16" fill="#fff2b0"/>' for x in range(200, 2400, 400))
+    + kit.S("M-20 60 H2420 M-20 96 H2420", "#8a8a90", 6) + "".join(kit.S(f"M{x} 60 L{x + 40} 96", "#8a8a90", 3) for x in range(-20, 2420, 40))  # the lighting truss
+    + "".join(kit.G(kit.R(x - 22, 96, 44, 44, "#2a2e36") + kit.C(x, 140, 14, "#fff2b0")) + kit.P(f"M{x - 14} 150 L{x - 150} 780 H{x + 150} L{x + 14} 150 Z", "#fff6d0", f'{kit.N} opacity=".07"') for x in (400, 800, 1600, 2000)),
     f'<g stroke="{INK}" stroke-width="{BG_SW}" stroke-linejoin="round"><path d="M300 760 L300 240 L2100 240 L2100 760 Z" fill="#3e5a86"/>'
     + "".join(f'<rect x="{x}" y="{y}" width="160" height="90" rx="10" fill="#4f6fa0" stroke-width="3"/><circle cx="{x + 80}" cy="{y + 45}" r="24" fill="none" stroke="#c9d6ea" stroke-width="5"/>' for x in range(340, 2060, 200) for y in (280, 420, 560))
-    + "".join(f'<path d="M{x} 860 L{x} 300" stroke="#8a8a90" stroke-width="8"/><g class="sway" data-p="{x} 310"><path d="M{x} 310 L{x + 110} 320 L{x + 104} 420 L{x} 410 Z" fill="{c}"/><path d="M{x} 345 L{x + 108} 355 M{x} 380 L{x + 106} 390" stroke="#f4f4f4" stroke-width="10"/></g>' for x, c in ((120, "#c0392b"), (2200, "#c0392b")))
+    + "".join(f'<path d="M{x} 860 L{x} 300" stroke="#8a8a90" stroke-width="8"/><g class="sway" data-p="{x} 310"><path d="M{x} 310 L{x + 110} 320 L{x + 104} 420 L{x} 410 Z" fill="{c}"/><path d="M{x} 345 L{x + 108} 355 M{x} 380 L{x + 106} 390" stroke="#f4f4f4" stroke-width="10"/></g>' for x, c in ((120, "#c0392b"), (960, "#2a4f8a"), (1440, "#2a4f8a"), (2200, "#c0392b")))
     + '<path d="M200 860 L220 800 L2180 800 L2200 860 Z" fill="#46505e"/><path d="M1110 800 L1130 640 L1270 640 L1290 800 Z" fill="#5a4636"/><path d="M1120 640 L1280 640 L1280 620 L1120 620 Z" fill="#7a5e48"/>'
     + '<circle cx="1200" cy="720" r="34" fill="#c9d6ea" stroke-width="3"/><path d="M1180 620 L1170 580 M1220 620 L1230 580" stroke-width="4"/></g>',
     f'<rect y="850" width="2400" height="230" fill="#3a3e48" stroke="{INK}" stroke-width="{BG_SW}"/>'
-    + "".join(f'<path d="M{x} 1080 L{x} 1000 Q{x + 40} 980 {x + 80} 1000 L{x + 80} 1080" fill="#2a2e36" stroke="{INK}" stroke-width="3"/>' for x in range(30, 2400, 130)),
+    + "".join(f'<path d="M{x} 1080 L{x} 1000 Q{x + 40} 980 {x + 80} 1000 L{x + 80} 1080" fill="#2a2e36" stroke="{INK}" stroke-width="3"/>' for x in range(30, 2400, 130))
+    + "".join(kit.G(kit.S(f"M{x} 930 L{x - 40} 1050 M{x} 930 L{x + 40} 1050 M{x} 930 V1050", "#3a3f48", 6) + kit.R(x - 50, 870, 100, 60, "#30343c") + kit.C(x + d * 56, 900, 22, "#4a5a70") + kit.R(x - 40, 850, 40, 20, "#30343c")) for x, d in ((90, 1), (2310, -1))),  # TV cameras at the edges
 )
 
 LANDS["room_lore"] = (  # a modern family home: a big window on the suburb, a sofa, lamp, shelves, framed photos, a TV
@@ -1375,10 +1392,14 @@ LANDS["room_lore"] = (  # a modern family home: a big window on the suburb, a so
     + "".join(f'<rect x="{x}" y="{y - h}" width="22" height="{h}" fill="{c}" stroke-width="2"/>' for y in (420, 540, 660) for x, h, c in ((140, 80, "#c0503a"), (166, 90, "#4f7fc0"), (192, 70, "#e8c85a"), (300, 86, "#6aa84f"), (330, 76, "#8a77b8")))
     + "".join(f'<rect x="{x}" y="260" width="{w}" height="{h}" fill="#f4f0e6" stroke-width="6"/><rect x="{x + 14}" y="274" width="{w - 28}" height="{h - 28}" fill="{c}" stroke-width="2"/>' for x, w, h, c in ((640, 160, 120, "#9cc8ec"), (860, 120, 150, "#e8c0a0"), (1040, 160, 120, "#b8d8a0")))
     + '<path d="M1820 860 L1820 760 L2180 760 L2180 860 Z" fill="#6e5a46"/><path d="M1860 760 L1860 600 L2140 600 L2140 760 Z" fill="#22262e"/><path d="M1876 616 L2124 616 L2124 744 L1876 744 Z" fill="#3a5a7a"/></g>'
-    + scatter("plant", [470], 860, 1.4),
+    + scatter("plant", [470], 860, 1.4) + kit.S("M-20 36 H2420", "#f4f0e6", 14) + kit.S("M-20 48 H2420", "#a89a80", 4)  # crown moulding
+    + kit.G(kit.C(1300, 230, 46, "#f4f0e6") + kit.S("M1300 230 V200 M1300 230 L1322 242", "#2b2118", 5)) + kit.hang(1010, 170, "pendant", "#e8b84a")  # a wall clock, a pendant lamp
+    + kit.curtain(1420, 1530, "#b5543a", 640, 4) + kit.curtain(2030, 2140, "#b5543a", 640, 4)
+    + "".join(kit.S(f"M{x} 652 V850", "#a89a80", 4) for x in range(30, 2400, 64) if not 560 < x < 1200),  # the panelled dado
     f'<rect y="850" width="2400" height="230" fill="#b08a62" stroke="{INK}" stroke-width="{BG_SW}"/>'
     + "".join(f'<path d="M0 {y} L2400 {y}" stroke="#8e6c48" stroke-width="3"/>' for y in range(890, 1080, 45))
-    + '<ellipse cx="860" cy="960" rx="420" ry="60" fill="#a8463a" stroke="#2b2118" stroke-width="3"/><ellipse cx="860" cy="960" rx="360" ry="44" fill="none" stroke="#e8c050" stroke-width="4"/>',
+    + '<ellipse cx="860" cy="960" rx="420" ry="60" fill="#a8463a" stroke="#2b2118" stroke-width="3"/><ellipse cx="860" cy="960" rx="360" ry="44" fill="none" stroke="#e8c050" stroke-width="4"/>'
+    + kit.table(860, 260, 60, "#6e5a46", y=905) + kit.plant(1480, 170, "#527b62", y=880),
 )
 
 

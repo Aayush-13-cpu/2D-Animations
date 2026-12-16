@@ -1,4 +1,5 @@
 """Production lore sets, composed from the shared drawing kit."""
+import random
 from kit import *
 from kit import far as air
 
@@ -43,6 +44,9 @@ def bridge():
 def hangar():
     c="#637882";o=shadow(1160,FOOT,500)+P("M680 779V470Q760 250 1160 250Q1560 250 1640 470V779Z",c)+P("M755 779V485Q820 350 1160 350Q1500 350 1565 485V779Z","#293e47")
     for x in range(820,1510,100):o+=S(f"M{x} 740V455",lt(c,.25),7)
+    o+=S("M800 430Q1160 300 1520 430M800 470Q1160 340 1520 470",lt(c,.3),6)+"".join(S(f"M{x} {430-120*(1-((x-1160)/360)**2):.0f}L{x+60} {470-120*(1-((x+60-1160)/360)**2):.0f}",lt(c,.3),4)for x in range(820,1480,60))
+    o+="".join(S(f"M{x} {360+abs(x-1160)*.2:.0f}V560","#1c2a30",3)+P(f"M{x-26} 560h52l-10-22h-32z","#c9d2d4")+P(f"M{x-24} 562L{x-90} 760H{x+90}L{x+24} 562Z","#fff1c0",f'{N} opacity=".12"')for x in(930,1160,1390))
+    o+="".join(R(x,560,150,8,"#8a9aa0")+R(x,640,150,8,"#8a9aa0")+S(f"M{x+4} 520V779M{x+146} 520V779","#8a9aa0",6)+"".join(R(x+10+40*k,600-20*(k%2),32,40-20*(k%2)*-1,("#b58a52","#5d7280","#c84e35")[k%3])for k in range(3))for x in(780,1390))
     return G(o+table(940,190,70,"#76503a",y=FOOT)+crates(800,3,y=FOOT)+jars(1320,3,"#b9683d",4,y=FOOT))
 
 def cliff():
@@ -59,7 +63,8 @@ def suburb():
 
 def redroom():
     far=wall("#3b1427","panel",2,dado="#281b2b")+light(800,700,650,1050,0,780,"#ffd9a4",.1)+picture(260,220,150,210,"portrait","#dfb166",2)+picture(2140,220,150,210,"portrait","#dfb166",3)+picture(520,370,110,150,"portrait","#dfb166",4)+picture(1860,370,110,150,"portrait","#dfb166",5)
-    mirror=G(R(680,150,1040,410,"#dfb166")+R(710,180,980,350,"#b47c7d")+S("M740 490L1060 220M1160 510L1510 210","#fff0df",5,'opacity=".5"')+heads(920,1470,345,5,"#49313e",27,130)+S("M710 530H1690",dk("#dfb166",.5),14))
+    mirror=G(R(680,150,1040,410,"#dfb166")+R(710,180,980,350,"#b47c7d")+S("M740 490L1060 220M1160 510L1510 210","#fff0df",5,'opacity=".5"')+heads(920,1470,345,5,"#49313e",27,130)+"".join(S(f"M{x} 180V530","#dfb166",8)for x in(905,1100,1295,1490))+S("M710 530H1690",dk("#dfb166",.5),14))
+    mirror+=S("M640 470H1760","#d9b36a",12)+"".join(S(f"M{x} 470v60",dk("#d9b36a",.3),8)for x in(700,1020,1380,1700))+"".join(R(x,600,170,150,"none",f'stroke="{lt("#3b1427",.18)}" stroke-width="6"')for x in range(40,2400,210))
     mid=mirror+curtain(0,270,"#842c3d")+curtain(2130,2400,"#842c3d")+hang(520,120,"chandelier","#e0b25e")+hang(1200,75,"chandelier","#e0b25e")+hang(1880,120,"chandelier","#e0b25e")+bench(340,240,"#74472f",FOOT,True)+bench(2060,240,"#74472f",FOOT,True)
     near=floor("#402333","boards",4)+rug(1200,930,350,"#9d3942","#e1b565")+armchair(400,"#75363a")+armchair(2000,"#75363a")+lamp(680,220)+lamp(1730,220)
     return far,mid,near
@@ -83,26 +88,33 @@ def budapest():
     return far,mid,near
 
 def command():
-    far=wall("#152630","metal",3,dado="#1c3039")+light(130,260,210,700,0,780,"#9ef0ef",.08)+screen(300,230,360,190,"graph","#1f4b6a","#6de0e3",2)+screen(840,200,420,240,"map","#1f4b6a","#6de0e3",3)+screen(1430,230,350,190,"face","#1f4b6a","#6de0e3",4)+screen(1980,200,380,240,"radar","#1f4b6a","#6de0e3",5)
+    far=wall("#152630","metal",3,dado="#1c3039")+light(130,260,210,700,0,780,"#9ef0ef",.08)+screen(300,230,360,190,"graph","#1f4b6a","#6de0e3",2)+screen(840,200,420,240,"map","#1f4b6a","#6de0e3",3)+screen(1430,230,350,190,"face","#1f4b6a","#6de0e3",4)+screen(1980,200,380,240,"radar","#1f4b6a","#6de0e3",5)+"".join(block(x,640,230,139,"#2a3d48")+R(x+20,655,110,60,"#173a52",f'stroke="#6de0e3" stroke-width="3"')+S(f"M{x+30} 700l20-18 20 10 20-24 20 14","#6de0e3",3)+"".join(C(x+155+18*(k%3),668+22*(k//3),6,("#6de0e3","#f0be58","#e0604a")[(x//260+k)%3],N)for k in range(6))+S(f"M{x+20} 735H{x+210}",lt("#2a3d48",.2),4)for x in range(40,2400,260))
     mid=screen(1200,480,500,170,"map","#1f4b6a","#6de0e3",8)+desk(380,340,105,"#526873",FOOT)+desk(2020,340,105,"#526873",FOOT)+chair(620,"#414c53",True,FOOT)+chair(1780,"#414c53",False,FOOT)+heads(470,650,670,2,"#414c53",20,70)+heads(1750,1930,670,4,"#414c53",20,70)
     near=floor("#162731","tiles",6,"#294653")+P("M1200 795l170 120-170 120-170-120Z","#6de0e3",f'{N} opacity=".25"')+S("M1200 805V1010M1100 910H1300","#6de0e3",7)+crates(100,2,"#53666b")+jars(2200,3,"#526b73",4)
     return far,mid,near
 
 def skyfort():
-    far=wall("#25313c","panel",5,dado="#20303b")+R(70,70,1470,540,"#abd8e0")+clouds(310,"#f0f3e9",4,7,1.3)+S("M70 610H1540M430 70V610M800 70V610M1170 70V610","#e8f4ed",18)+screen(1950,340,370,245,"map","#174057","#78e4e6",12)
+    far=wall("#25313c","panel",5,dado="#20303b")+R(70,70,1470,540,"#abd8e0")+"".join(P(f"M{x-w} 500L{x} {500-h}L{x+w} 500Z","#8fa7b8",N)+P(f"M{x} {500-h}L{x-w*.3:.0f} {500-h*.62:.0f}L{x+w*.25:.0f} {500-h*.66:.0f}Z","#f4f6f0",N)for x,w,h in((300,150,170),(760,110,120),(1250,170,200)))+cloudsea(70,1540,430,180,"#f4f3df",3)+cloudsea(70,1540,520,90,"#e6e6da",5)+S("M70 610H1540M430 70V610M800 70V610M1170 70V610","#e8f4ed",18)+screen(1950,340,370,245,"map","#174057","#78e4e6",12)
     mid=desk(1240,600,150,"#704931",FOOT)+armchair(1070,"#70443a",FOOT)+armchair(1450,"#70443a",FOOT)+shelf(170,FOOT,250,470,5,"books","#704931",4)+shelf(2160,FOOT,210,420,4,"books","#704931",5)+rug(1200,925,330,"#9c2e38","#e5bd63",True)
     near=floor("#5e2b33","boards",8)+sofa(420,330,"#6b534c")+table(420,190,75,"#704931",y=FRONT)+lamp(700,220)+plant(2190,145,"#527b62")
     return far,mid,near
 
-def vormir():
-    far=R(0,0,2400,785,"#382750",N)+C(1550,220,130,"#191727",N)+C(1550,220,157,"none",'stroke="#e6b7a4" stroke-width="18"')+hills(700,110,"#9b84a0",5,kind="peaks")+rocks(300,330,"#655568",FOOT,2)+rocks(2050,330,"#655568",FOOT,3)
-    mid=column(440,650,125,"#655568",FOOT)+column(1900,570,110,"#655568",FOOT)+arch(1200,470,440,"#655568",FOOT,view="#382750",thick=70)+steps(1200,680,5,"#7c6b7d",FOOT)+rocks(850,220,"#655568",FOOT,6)+rocks(1500,250,"#655568",FOOT,8)
+def vormir():  # the summit: an arch onto the stars and the needle peaks, columns, the stair, a dead eclipse
+    far=R(0,0,2400,785,"#382750",N)+sparks(60,7,560)+C(1550,220,130,"#191727",N)+C(1550,220,157,"none",'stroke="#e6b7a4" stroke-width="18"')+"".join(spire(x,780,w,h,"#7d639a")for x,w,h in((260,140,380),(700,110,300),(1060,150,420),(1330,120,330),(1900,170,460),(2200,120,320)))+hills(700,110,"#9b84a0",5,kind="peaks")+rocks(300,330,"#655568",FOOT,2)+rocks(2050,330,"#655568",FOOT,3)
+    mid=column(440,650,125,"#655568",FOOT)+column(1900,570,110,"#655568",FOOT)+arch(1200,470,440,"#655568",FOOT,thick=70)+steps(1200,680,5,"#7c6b7d",FOOT)+rocks(850,220,"#655568",FOOT,6)+rocks(1500,250,"#655568",FOOT,8)
     near=floor("#5b4960","snow",6)+rug(1210,910,330,"#5a435d","#b69ab3",True)+rocks(200,230,"#70647a",FRONT,3)+rocks(2200,210,"#70647a",FRONT,4)
     return far,mid,near
 
+def chapel(c="#a8a39a",roof="#4f5866"):  # a stone chapel about its foot (0,0): the nave, a bell tower and spire, lit arched windows
+    o=shadow(0,0,260)+block(-210,-230,420,230,c)+P("M-236-230L0-370L236-230Z",roof)+block(-62,-470,124,470,lt(c,.08))+P("M-80-470L0-680L80-470Z",roof)+S("M0-680v-60M-22-716h44",dk(c,.5),7)
+    return G(o+window(0,-440,54,90,"#3a3448",dk(c,.4),panes=(1,1),arch=True,sill=False)+"".join(window(x,-190,50,110,"#ffe5a3",dk(c,.4),panes=(2,2),arch=True,sill=False)for x in(-140,140))+door(0,"#5a3a2a",70,140,0,arch=True))
+
+def crows(spots,c="#2c2a33"):  # birds wheeling: a wing-stroke each
+    return "".join(sway(x,y,S(f"M{x-22*k:.0f} {y}q{11*k:.0f}-{10*k:.0f} {22*k:.0f} 0q{11*k:.0f}-{10*k:.0f} {22*k:.0f} 0",c,4),"bob")for x,y,k in spots)
+
 def graveyard():
-    far=clouds(150,"#eef5eb",7,4)+hills(680,80,"#829a79",8,trees=18)+palace(2100,FOOT,270,350,"#68706d",2)
-    mid=tree(350,"maple",520,"#56764d",seed=3)+"".join(stonehead(x,w,h,k)for k,(x,w,h)in enumerate(((120,90,120),(250,74,150),(480,84,110),(600,64,140),(1750,96,150),(1870,70,110),(1990,84,160))))+fence(620,1780,"rail","#394950",FOOT,105)+P("M800 779Q1200 660 1600 779Z","#b4a588")
+    far=clouds(150,"#eef5eb",7,4)+hills(680,80,"#829a79",8,trees=18)+"".join(tree(x,"cypress",h,"#4d6b4f",y=FOOT,seed=x)for x,h in((830,330),(930,400),(1470,400),(1570,330)))+at(1200,FOOT,chapel(),.72)+palace(2100,FOOT,270,350,"#68706d",2)+crows(((1080,170,1),(1180,120,.8),(1330,190,1.1),(1460,140,.7),(560,230,.8)))
+    mid=tree(350,"maple",520,"#56764d",seed=3)+"".join(stonehead(x,w,h,k)for k,(x,w,h)in enumerate(((120,90,120),(250,74,150),(480,84,110),(600,64,140),(1750,96,150),(1870,70,110),(1990,84,160))))+"".join(stonehead(x,52,70+(k*23)%40,k)for k,x in enumerate(range(700,1720,92)))+fence(620,1780,"rail","#394950",FOOT,105)+post(690,300,"lamp","#394950",FOOT)+post(1710,300,"lamp","#394950",FOOT,True)+P("M800 779Q1200 660 1600 779Z","#b4a588")
     near=floor("#67865f","grass",4)+P("M900 814Q1200 770 1500 814L1600 1080H800Z","#b8a886")+flowers(80,700,20,seed=4)+flowers(1760,2340,18,seed=5)+rocks(360,180,"#9da5a0",FRONT,5)+rocks(2070,200,"#9da5a0",FRONT,6)
     return far,mid,near
 
@@ -138,21 +150,76 @@ def tower():
     near=floor("#d7e2e1","tiles",7,"#bdcbd0")+table(230,220,60,"#a77b51",y=FRONT)
     return far,mid,near
 
+def spire(x,y,w,h,c,rim="#e9bea8"):  # a needle of rock: a lit face with a rim of light, a shaded face, ledges of strata
+    o=S(f"M{x-w/2:.0f} {y}L{x-w*.2:.0f} {y-h*.55:.0f}L{x-w*.04:.0f} {y-h}",rim,7)+P(f"M{x-w/2:.0f} {y}L{x-w*.2:.0f} {y-h*.55:.0f}L{x-w*.04:.0f} {y-h}L{x+w*.14:.0f} {y-h*.6:.0f}L{x+w/2:.0f} {y}Z",c)+P(f"M{x-w*.04:.0f} {y-h}L{x+w*.14:.0f} {y-h*.6:.0f}L{x+w/2:.0f} {y}H{x+w*.06:.0f}Z",dk(c,.28),N)
+    return G(o+"".join(S(f"M{x-w*(.42-.3*t):.0f} {y-h*t:.0f}h{w*(.5-.3*t):.0f}",dk(c,.36),4)for t in(.12,.3,.48,.66)))
+
+def sparks(n,seed,y1=700,c="#f6e7ff"):  # stars: four-point glints and dots
+    rng=random.Random(seed)
+    return "".join(P(f"M{x} {y-r}L{x+r*.25:.0f} {y}L{x} {y+r}L{x-r*.25:.0f} {y}ZM{x-r} {y}L{x} {y+r*.25:.0f}L{x+r} {y}L{x} {y-r*.25:.0f}Z",c,N) if r>9 else C(x,y,r*.35,c,N)for x,y,r in((rng.randint(0,2400),rng.randint(0,y1),rng.choice((5,6,7,12,16)))for _ in range(n)))
+
 def vormiredge():  # a shelf of rock that ends at stage x 1180 (1420 here): past it there is only sky, and the far peaks a long way down
-    far=R(0,0,2400,1080,"#35234e",N)+P("M0 560Q700 470 1400 540T2400 500V1080H0Z","#4a3263",N)+C(1850,260,170,"#161424",N)+C(1850,260,200,"none",'stroke="#e9bea8" stroke-width="20"')+C(1850,260,300,"#e9bea8",N+' opacity=".10"')+hills(880,150,"#6b4f80",6,kind="peaks")+hills(1000,110,"#503a66",9,kind="peaks")+clouds(960,"#8a6f9c",5,9,1.2)
-    mid=column(250,620,120,"#57495e",FOOT)+column(560,460,120,"#57495e",FOOT)+R(170,150,470,44,"#65566d")+rocks(860,300,"#57495e",FOOT,3)+C(250,120,0,"none")
+    far=R(0,0,2400,1080,"#35234e",N)+sparks(70,11,620)+hills(560,90,"#4a3263",13,kind="peaks")+hills(650,110,"#553d72",14,kind="peaks")+C(1850,260,170,"#161424",N)+C(1850,260,200,"none",'stroke="#e9bea8" stroke-width="20"')+C(1850,260,300,"#e9bea8",N+' opacity=".10"')
+    far+="".join(spire(x,900,w,h,"#7d639a")for x,w,h in((760,150,420),(1010,110,330),(1290,170,500),(1560,120,360),(2050,190,560),(2290,130,380)))+R(0,800,2400,70,"#c9a9d6",f'{N} opacity=".35"')+hills(880,150,"#6b4f80",6,kind="peaks")+"".join(spire(x,1000,w,h,"#5f4a7c")for x,w,h in((880,120,330),(1180,90,250),(1700,150,420),(1950,100,280)))+hills(1000,110,"#503a66",9,kind="peaks")+inkclouds(960,"#8a6f9c",5,6,1.0,40)
+    mid=column(250,620,120,"#57495e",FOOT)+column(560,460,120,"#57495e",FOOT)+R(170,150,470,44,"#65566d")+column(1050,300,100,"#57495e",FOOT)+P("M995 485l40-28 30 18 22-20 18 26z","#57495e")+rocks(860,300,"#57495e",FOOT,3)+rocks(1180,200,"#57495e",FOOT,5)
     c="#5d4f6b"
     near=P("M0 776H1360L1420 800L1390 880L1408 960L1360 1080H0Z",c)+P("M0 776H1360L1420 800L1360 826H0Z",lt(c,.22))+P("M1360 826L1420 800L1390 880L1408 960L1360 1080H1250L1300 950Z",dk(c,.34),N)+"".join(S(f"M{x} 840q-18 70 12 150",dk(c,.3),5)for x in(140,360,600,820,980,1180))+"".join(E(x,y,w,7,lt(c,.34),N)for x,y,w in((200,806,90),(520,812,120),(850,804,80),(1230,812,70)))+rocks(210,230,"#73657b",FRONT,2)+P("M1500 1010l60-34 70 20 40 60-90 24h-80z",dk(c,.2))+P("M1760 1060l40-30 60 12 20 38h-110z",dk(c,.2))
     return far,mid,near
 
-def openair():
-    far=R(0,0,2400,1080,"#9ccdde",N)+clouds(690,"#f4f3df",4,10,1.5)+C(1940,250,70,"#ffe6a0",N)+light(1870,120,1750,520,250,780,"#fff1b2",.15)
-    wreck=P("M-80 100H620L760 230L540 310L420 520L210 430L-80 480Z","#566977")+P("M40 160H560L470 230H80Z",lt("#566977",.15))+"".join(P(f"M{x-10} {y+60}q-46-60-6-120q10 34 30 40q-6-60 34-100q0 56 34 78q16-20 14-44q44 70 4 146q-56 34-110 0Z","#e16643",N)+P(f"M{x+10} {y+58}q-20-40 10-70q8 24 22 26q0-34 22-54q6 40 18 60q8 30-12 42q-30 14-60-4Z","#f5b54a",N)for x,y in((240,330),(420,290),(550,255)))+"".join(E(x,y,70,45,"#7c8790",f'{N} opacity=".6"')for x,y in((320,190),(450,150),(570,120)))
-    mid=G(wreck)+"".join(sway(x,y,G(P("M-45-30L50-10L20 45L-40 20Z","#566977")+P("M-12-25L25-12L10 25Z",lt("#566977",.15))),"bob")for x,y in((760,350),(1050,210),(1450,390),(1780,280),(2150,450)))
-    near=clouds(990,"#f4f3df",8,7,1.2)+G(P("M0 950l180-70 110 90-170 110Z","#566977")+P("M2300 940l100-80 120 70-95 130Z","#566977"))
+def windpump(x,y=FOOT,h=330,c="#7d848a"):  # a farm's wind pump: a lattice tower, the tail vane, a wheel of blades
+    o=S(f"M{x-40} {y}L{x-8} {y-h}M{x+40} {y}L{x+8} {y-h}",c,7)+"".join(S(f"M{x-40+32*t:.0f} {y-h*t:.0f}L{x+8+32*(.8-t):.0f} {y-h*(t+.2):.0f}M{x+40-32*t:.0f} {y-h*t:.0f}L{x-8-32*(.8-t):.0f} {y-h*(t+.2):.0f}",c,3)for t in(0,.2,.4,.6))
+    o+=P(f"M{x} {y-h-6}h120l20-24v60l-20-24h-120z",lt(c,.2))+C(x,y-h,72,"none",f'stroke="{c}" stroke-width="6"')+"".join(S(f"M{x} {y-h}l{72*math.cos(k*math.pi/9):.0f} {72*math.sin(k*math.pi/9):.0f}",c,5)for k in range(18))
+    return G(o+C(x,y-h,11,dk(c,.3)))
+
+def silo(x,y,w,h,c="#c9ccc4"):  # a grain silo: banded drum, a domed cap
+    return G(shadow(x,y,w*.7)+block(x-w/2,y-h,w,h,c,.3)+P(f"M{x-w/2} {y-h}Q{x} {y-h-w*.7:.0f} {x+w/2} {y-h}Z",lt(c,.15))+"".join(S(f"M{x-w/2} {yy}h{w}",dk(c,.25),3)for yy in range(int(y-h+40),int(y),46)))
+
+def field_lore():  # a Midwest farm at harvest: a tree line, the barn, silo and farmhouse, a wind pump, poles, wheat rows to the yard
+    far=clouds(160,"#ffffff",12,4)+hills(690,60,"#a9c48e",13,trees=26)+"".join(tree(x,"round",h,"#6f9955",y=FOOT-40,seed=x)for x,h in((90,220),(260,260),(2130,240),(2300,200)))
+    far+=house(820,"cabin",300,210,"#e8e1cf","#5a4a44",FOOT-40,seed=21,storeys=2)+house(1240,"barn",330,300,"#b94336","#5b3a32",FOOT-40,seed=22)+silo(1470,FOOT-40,110,360)+silo(1590,FOOT-40,90,300,"#b9bdb5")+windpump(1880,FOOT-40,300)
+    poles=((60,FOOT,400),(330,FOOT-8,300),(540,FOOT-16,220),(700,FOOT-22,160))  # a power line receding toward the farm
+    mid="".join(post(x,h,"power",y=y)for x,y,h in poles)+"".join(wires(x0,x1,y0-h0+20,3,"#3a3440",18)for(x0,y0,h0),(x1,_,_)in zip(poles,poles[1:]))+fence(800,2400,"rail","#7a5f48",FOOT,70)
+    rows=[(x,1200+(x-1200)*3.2)for x in range(-200,2700,150)]  # wheat rows run from the yard (y 790) to the bottom of the frame
+    near=floor("#c9a95a","grass",9)+"".join(P(f"M{a} 790L{b} 790L{d:.0f} 1080L{c:.0f} 1080Z",("#d6b65e","#c2a04c")[k%2],N)for k,((a,c),(b,d))in enumerate(zip(rows,rows[1:])))
+    near+="".join(S(f"M{x} {y}l-8-{h}M{x+10} {y}l3-{h+10}M{x+20} {y}l12-{h-6}",col,3.5)for x,y,h,col in((k*83%2400,830+k*37%250,30+k*29%50,("#b08d3a","#e3c56a","#9a7a30")[k%3])for k in range(110)))
     return far,mid,near
 
-SETS={n:f()for n,f in {'kitchen':kitchen,'bathroom':bathroom,'suburb':suburb,'redroom':redroom,'airstrip':airstrip,'budapest':budapest,'command':command,'skyfort':skyfort,'vormir':vormir,'graveyard':graveyard,'rink':rink,'shadowcity':shadowcity,'snowprison':snowprison,'farm':farm,'tower':tower,'vormiredge':vormiredge,'openair':openair}.items()}
+def cloudsea(x0,x1,y,h,c,seed=1):  # cloud tops seen from above: an inked, bumpy crest over a shaded body
+    rng,d,x=random.Random(seed),f"M{x0} {y+h}V{y}",x0
+    while x<x1:
+        w=min(rng.randint(60,150),x1-x);d+=f"A{w/2:.0f} {w*.4:.0f} 0 0 1 {x+w} {y+rng.randint(-14,14) if x+w<x1 else y}";x+=w
+    return P(d+f"V{y+h}Z",c,'stroke="var(--line, #2b2118)" stroke-width="5"')+R(x0,y+h*.55,x1-x0,h*.45,dk(c,.1),N)
+
+def below(y0=850,seed=1):  # the land far below, seen from the air: field patches, a river, roads, a town's lights
+    rng=random.Random(seed);o=R(0,y0,2400,1080-y0,"#86a873",N)
+    for _ in range(70):
+        x,y,w,h=rng.randint(-100,2400),rng.randint(y0,1060),rng.randint(80,200),rng.randint(16,40)
+        o+=P(f"M{x} {y}h{w}l{-h*.6:.0f} {h}h{-w}Z",rng.choice(("#9dbb7d","#c9b77a","#7c9b66","#b0c58a","#a08f64")),N)
+    o+=S("M-50 900C400 880 700 1000 1100 960S1800 880 2450 940","#6fa3c4",16)+S("M0 1000L2400 905M600 1080L1500 850","#d8d0b4",4)
+    o+="".join(C(x+rng.randint(-34,34),y+rng.randint(-9,9),3.5,"#ffe9a0",N)for x,y in((420,930),(1500,900),(1960,990))for _ in range(9))
+    return o+R(0,y0,2400,46,"#ffffff",f'{N} opacity=".35"')
+
+def inkclouds(y,c="#f4f3df",seed=1,n=5,s=1.0,spread=60):  # comic cumulus: a key line round each bank, a shaded belly, a lit crown
+    rng,o=random.Random(seed),""
+    for i in range(n):
+        x,yy,k=(i+rng.uniform(.1,.9))*W/n,y+rng.randint(-spread,spread),s*rng.uniform(.6,1.4)
+        lobes=[(x+a*k,yy+b*k,r*k,f)for a,b,r,f in((-90,16,78,dk(c,.14)),(100,18,84,dk(c,.14)),(0,22,120,dk(c,.14)),(-70,0,70,c),(70,2,78,c),(0,-22,86,c))]
+        o+=sway(x,yy,"".join(E(a,b,r,r*.62,"none",'stroke="var(--line, #2b2118)" stroke-width="7"')for a,b,r,_ in lobes)+"".join(E(a,b,r,r*.62,f,N)for a,b,r,f in lobes)+E(x-30*k,yy-34*k,40*k,25*k,lt(c,.5),N),"bob")
+    return o
+
+def openair():  # the open sky (the stage's own: day, dusk or night): inked cloud banks at three depths, the land far below
+    far=below(820)+S("M80 200q260-30 520-6M700 120q300-26 560 4M1500 230q240-24 480 0M1900 150q200-20 380 6","#ffffff",6,'opacity=".55"')+inkclouds(770,"#eef0e2",3,4,.6,30)+inkclouds(330,"#f4f3df",5,3,.8,90)
+    mid=inkclouds(540,"#f4f3df",4,4,1.2,120)+inkclouds(140,"#f4f3df",6,3,1.0,50)
+    near=inkclouds(1010,"#f4f3df",8,5,1.4,30)+inkclouds(10,"#f4f3df",9,3,1.6,20)
+    return far,mid,near
+
+def skywreck():  # the open sky where the fortress breaks up: its burning hull overhead, debris tumbling past
+    far,mid,near=openair()
+    wreck=P("M-80 100H620L760 230L540 310L420 520L210 430L-80 480Z","#566977")+P("M40 160H560L470 230H80Z",lt("#566977",.15))+"".join(P(f"M{x-10} {y+60}q-46-60-6-120q10 34 30 40q-6-60 34-100q0 56 34 78q16-20 14-44q44 70 4 146q-56 34-110 0Z","#e16643",N)+P(f"M{x+10} {y+58}q-20-40 10-70q8 24 22 26q0-34 22-54q6 40 18 60q8 30-12 42q-30 14-60-4Z","#f5b54a",N)for x,y in((240,330),(420,290),(550,255)))+"".join(E(x,y,70,45,"#7c8790",f'{N} opacity=".6"')for x,y in((320,190),(450,150),(570,120)))
+    mid=G(wreck)+"".join(sway(x,y,G(P("M-45-30L50-10L20 45L-40 20Z","#566977")+P("M-12-25L25-12L10 25Z",lt("#566977",.15))),"bob")for x,y in((760,350),(1050,210),(1450,390),(1780,280),(2150,450)))+mid
+    return far,mid,near+G(P("M0 950l180-70 110 90-170 110Z","#566977")+P("M2300 940l100-80 120 70-95 130Z","#566977"))
+
+SETS={n:f()for n,f in {'kitchen':kitchen,'bathroom':bathroom,'suburb':suburb,'redroom':redroom,'airstrip':airstrip,'budapest':budapest,'command':command,'skyfort':skyfort,'vormir':vormir,'graveyard':graveyard,'rink':rink,'shadowcity':shadowcity,'snowprison':snowprison,'farm':farm,'tower':tower,'vormiredge':vormiredge,'openair':openair,'skywreck':skywreck,'field_lore':field_lore}.items()}
 
 def prop(body,view,height):return view,G(body),'0 0'
 PLANE=(P('M-330-108Q-344-196-300-206L-258-204L-214-128Z','#c84b43')+P('M-330-104Q-200-150-40-156L60-158Q150-156 200-138Q262-128 268-100Q262-72 190-60L-60-58Q-220-70-330-92Z','#efe8d4')+P('M-330-98Q-200-96 268-92Q258-70 190-60L-60-58Q-220-70-330-92Z',dk('#efe8d4',.14),N)
