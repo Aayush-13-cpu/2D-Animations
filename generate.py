@@ -41,6 +41,10 @@ def sh(*cmd, out=False):
     return r.stdout.strip() if out else ""
 
 
+def branch():  # the runs use this checkout's branch: the engine and scripts they render are the ones here
+    return sh("git", "rev-parse", "--abbrev-ref", "HEAD", out=True)
+
+
 def made():
     if not os.path.exists(STATE):
         return set()
@@ -73,7 +77,7 @@ def status():
 
 def start(pick, since):
     _, vid = pick
-    sh("gh", "workflow", "run", WORKFLOW, "--ref", "main", "-f", f"video={vid}")
+    sh("gh", "workflow", "run", WORKFLOW, "--ref", branch(), "-f", f"video={vid}")
     title = f"make {vid}"
     for _ in range(40):  # the run appears a few seconds after dispatch
         time.sleep(3)
@@ -137,7 +141,7 @@ def main():
     if done:  # publish on GitHub (a release keeps them; artifacts expire in a day): nothing is downloaded here
         tag = f"videos-{day}"
         since = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        sh("gh", "workflow", "run", RELEASE, "--ref", "main", "-f", f"tag={tag}", "-f", "videos=" + " ".join(
+        sh("gh", "workflow", "run", RELEASE, "--ref", branch(), "-f", f"tag={tag}", "-f", "videos=" + " ".join(
             f"{rid}:{vid}:{channel}-{vid}" for rid, (channel, vid) in done))
         rid = None
         for _ in range(40):

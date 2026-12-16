@@ -374,9 +374,14 @@ async function buildProp(d, parent) {
       if (!life || d.visible === false) return hide(g);
       g.setAttribute("display", "inline");
       const an = animate(d.animation, life.pIn), tr = transformAt(d, d.transform || {}, f), flip = facing(d, f) ? -1 : 1;
-      if (ropes.length && f >= d.ropes[0] && f <= d.ropes[1] + 18)  // the cords it hangs from, up out of the picture (drawn up just after it lands)
-        ropes.forEach((n, i) => { const x = tr.x + (i ? 0.4 : -0.4) * w * tr.scale, y = tr.y - 0.8 * ay * tr.scale;
-          for (const [k, v] of Object.entries({ display: "inline", x1: x, y1: y, x2: x, y2: y - 1800 })) n.setAttribute(k, v); });
+      if (ropes.length && f >= d.ropes[0] && f <= d.ropes[1] + 18) {  // the cords it hangs from, up out of the picture (drawn up just after it lands)
+        const top = tr.y - 0.8 * ay * tr.scale;
+        ropes.forEach((n, i) => {
+          const x = tr.x + (i ? 0.4 : -0.4) * w * tr.scale;
+          n.setAttribute("x1", x); n.setAttribute("x2", x); n.setAttribute("y1", top); n.setAttribute("y2", top - 1800);
+          n.setAttribute("display", "inline");
+        });
+      }
       let rot = tr.rotation, dy = an.dy, idleS = 1;
       let moving = null;
       for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) moving = b.gait ? b : null; }

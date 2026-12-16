@@ -1,4 +1,4 @@
-# HANDOFF — read this first (new Claude account, 2026-12-07)
+# HANDOFF — read this first (updated 2026-12-16)
 
 The previous Claude account expired. This file says where the project stands and how to carry on.
 Read `CLAUDE.md` next (the rules), then the memory index the harness loads (`~/.claude/projects/-home-sisyphus-Music-live-2D-animation/memory/MEMORY.md`, same machine).
@@ -11,11 +11,12 @@ Goal: lift quality from ~6/10 to 10/10.
 
 ## Hard rules (the user's, never break)
 - No paid APIs or tools. No heavy local compute: no local rendering, TTS, Whisper or FFmpeg. Heavy work runs on runners.
-  A few half-size single-frame previews are fine (headless Chrome screenshot, below).
+  Local headless Chrome is killed for lack of memory on this machine: preview on the runner (workflow 2 `preview=true`).
 - `retention-days: 1` on every artifact. Never commit mp4/wav/png/manifest.json/storyboard.json.
 - Scratch files in `~/.cache/2d-anim-scratch` (not /tmp). The user's email is private: never send it anywhere.
 - Commit only when asked; commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
-- Ask before rendering (unless the user asked for the render). Don't depict Osho as a character.
+- Ask before rendering (unless the user asked for the render). Don't depict Osho as a character (one exception the
+  user approved on 2026-12-12: `zen/videos/the-life-of-osho`, an original cartoon, documented facts only).
 - The user likes short, plain replies that end with what was skipped and the risks (ponytail mode).
 - GateGuard hooks block the first edit of each file and destructive commands until you state the facts (importers,
   affected functions, the user's instruction verbatim). State them, then retry.
@@ -24,7 +25,7 @@ Goal: lift quality from ~6/10 to 10/10.
 | What | Where |
 |---|---|
 | Scripts (authored) | `<genre>/videos/<id>/script.json` (validated by `schemas/script_schema.py`) |
-| Script sources (DSL, local only) | `~/.cache/2d-anim-scratch/scripts/*.s`, compiled by `~/.cache/2d-anim-scratch/fixo.py` + `scriptc2.py` |
+| Script sources (DSL) | `<genre>/videos/<id>/script.s` -> `python schemas/compose.py <path>` -> `script.json` (older videos: script.json only; their old sources are in `~/.cache/2d-anim-scratch/scripts/`) |
 | Python venv | `~/.cache/2d-anim-scratch/venv/bin/python` |
 | Engine | `engine/adapt.py` (script + timing -> manifest), `engine/stage.html` (renderer, THEMES = looks), `engine/qa.py` |
 | Tests | `tests/test_pipeline.py` (all scripts: validate, build, QA, nothing unseen, no skipped actions) |
@@ -40,11 +41,13 @@ cd "/home/sisyphus/Music/live/2D animation"
 ~/.cache/2d-anim-scratch/venv/bin/python tests/test_pipeline.py          # must be OK
 # rebuild a narrated video's manifest on its real timing + QA (videos with beats.json):
 ~/.cache/2d-anim-scratch/venv/bin/python -c "import sys,json; sys.path[:0]=['engine','schemas']; import adapt,qa; v='the-prodigal-son'; m,_=adapt.build(v); json.dump(m,open(f'gospel/videos/{v}/manifest.json','w')); print([i for i in qa.check(m) if i[0]=='ERROR'][:3], len(qa.unseen(m)))"
-# preview one frame (half size):
-python3 -m http.server 8765 --bind 127.0.0.1 &   # from the repo root
-google-chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1920,1080 --force-device-scale-factor=0.5 \
-  --virtual-time-budget=20000 --screenshot=$HOME/.cache/2d-anim-scratch/shots/x.png \
-  "http://127.0.0.1:8765/engine/stage.html?video=gospel/the-prodigal-son&frame=300"
+# QA every film on synthetic timing (and 'real' for one with matching beats.json), the per-shot view of one scene:
+~/.cache/2d-anim-scratch/venv/bin/python ~/.cache/2d-anim-scratch/fq.py <video> [real]
+~/.cache/2d-anim-scratch/venv/bin/python ~/.cache/2d-anim-scratch/sc.py <video> <scene id> ...
+# see every line as Codex will (on the runner), then have Codex judge it:
+gh workflow run 2_render_video.yml --ref v2-skills -f video=<id> -f test_mode=false -f preview=true
+gh run download <run> -n lines-<id> -D review/out/<id>/lines_<run>
+~/.cache/2d-anim-scratch/venv/bin/python review/lines.py check <run> <id>
 ```
 
 ## Render and release (GitHub Actions, repo Aayush-13-cpu/2D-Animations)

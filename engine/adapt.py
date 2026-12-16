@@ -51,8 +51,8 @@ POSES = {
     "bow": {"arm_left": -35, "forearm_left": -108, "arm_right": 35, "forearm_right": 108, "head": 6, "bow": 1},  # bow 0-1: bent forward, toward us (stage.html)
     "weep": {"arm_left": 134, "forearm_left": 108, "arm_right": -134, "forearm_right": -108, "head": 9, "bow": 0.25},  # both hands over the eyes
     "ears": {"arm_left": 123, "forearm_left": 63, "arm_right": -123, "forearm_right": -63, "head": -5, "bow": 0},  # both hands over the ears
-    "tear": {"arm_left": -22, "forearm_left": -133, "arm_right": 22, "forearm_right": 133, "head": 6, "bow": 0},  # both fists at the collar...
-    "tear2": {"arm_left": 74, "forearm_left": -60, "arm_right": -74, "forearm_right": 60, "head": -8, "torso": -3, "bow": 0},  # ...wrenched apart
+    "haul": {"arm_left": -22, "forearm_left": -133, "arm_right": 22, "forearm_right": 133, "head": 6, "bow": 0},  # both fists pulled in to the collar
+    "rend": {"arm_left": 74, "forearm_left": -60, "arm_right": -74, "forearm_right": 60, "head": -8, "torso": -3, "bow": 0},  # fists wrenched apart
     "explain": {"arm_left": 15, "forearm_left": -70, "arm_right": -15, "forearm_right": 70},
     "open": {"arm_left": 35, "forearm_left": -20, "arm_right": -60, "forearm_right": -30},
     "embrace": {"arm_left": -60, "forearm_left": -40, "arm_right": 60, "forearm_right": 40, "head": 4},
@@ -252,8 +252,8 @@ RIGS = {"lore": {**BIG, "KICKS": True}, "zen": BIG, "gospel": {"KICKS": False, "
 
 
 # where hands meet (right arm, forearm; the left mirrors them): the gospel figure has longer arms and a smaller head
-HANDS_MEET = {"big": {"pray": (35, 108), "bow": (35, 108), "weep": (-134, -108), "ears": (-123, -63), "tear": (22, 133), "tear2": (-74, 60)},
-              "gospel": {"pray": (12, 114), "bow": (7, 103), "weep": (-147, -119), "ears": (-121, -132), "tear": (46, 137), "tear2": (-86, 155)}}
+HANDS_MEET = {"big": {"pray": (35, 108), "bow": (35, 108), "weep": (-134, -108), "ears": (-123, -63), "haul": (22, 133), "rend": (-74, 60)},
+              "gospel": {"pray": (12, 114), "bow": (7, 103), "weep": (-147, -119), "ears": (-121, -132), "haul": (46, 137), "rend": (-86, 155)}}
 
 
 def rig(theme: str) -> None:  # build() and qa set it first: one video has one genre
@@ -449,6 +449,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
     things, extra_props, fxs = things or {}, extra_props if extra_props is not None else [], fxs or {}
     byid = {p["who"]: p for p in people}
     attached = []  # [thing, holder, kind, from frame, to frame or None]
+    in_hand = set()  # ids of the `attached` entries a thing starts the scene (or its entrance) in: placed by the follow loop
     riding = []  # [rider, animal, backwards, seat offset] while mounted
     feeling = {p["who"]: p["item"]["rig"].get("expression", "neutral") for p in people}
 
@@ -779,10 +780,11 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             for k in range(4):
                 add(p, f + k * 6, ease=4, pose={**(POSES["belly"] if k == 0 else {}), "head": -9 if k % 2 else 2, "torso": 3 if k % 2 else -3})
             add(p, f + 34, ease=10, pose={**rest_arms(posture(p["item"]["beats"], f)), "head": 0, "torso": 0})
-        elif act == "tear":  # both fists at the collar, then wrenched apart: the robe torn
-            f += 20 if near(p, f) else 0
-            add(p, f, ease=6, pose=POSES["tear"])
-            add(p, f + 10, ease=5, pose=POSES["tear2"])
+        elif act == "tear":  # a robe rent: both fists at the collar, then wrenched apart
+            if near(p, f):
+                f += 20
+            add(p, f, ease=6, pose=POSES["haul"])
+            add(p, f + 10, ease=5, pose=POSES["rend"])
             add(p, f + 56, ease=14, pose=rest_arms(posture(p["item"]["beats"], f)))
         elif act == "ears":
             transient(p, f, POSES["ears"], 70)
@@ -808,16 +810,18 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             add(p, f - 5, ease=5, pose={"arm_right": 35, "forearm_right": 70, "arm_left": -20, "torso": -6, "head": -4})  # wind-up
             add(p, f, ease=3, pose=blow, transform={"x": p["x"] + 30 * s * d})
             held = next((a[0] for a in attached if a[1] is p and a[4] is None), None)
-            p["x"] -= 0.6 * prop_box(held["art"])[0] * held["s"] * d if held else 0  # armed: back out of reach after the blow (not left in their face)
+            if held:  # armed: back out of reach after the blow, not left standing with it in their face
+                p["x"] -= 0.6 * prop_box(held["art"])[0] * held["s"] * d
             add(p, f + 16, ease=10, pose={**LEGS_STAND, **POSES["rest"], "torso": 0}, transform={"x": p["x"]})
             if o and not near(o, f + 3, 10):  # it lands: the head snaps back, they stagger off it and find their feet
                 add(o, f + 3, ease=4, pose={**POSES["fear"], "head": -16, "torso": -9}, transform={"x": o["x"] + 34 * o["s"] * d})
                 add(o, f + 12, ease=10, pose={"head": 6, "torso": 4})
                 add(o, f + 34, ease=12, pose={**rest_arms(posture(o["item"]["beats"], f)), "torso": 0}, transform={"x": o["x"]})
-        elif act == "work":  # kneading, hammering: hands busy in front; in a boat, rowing: forward low, then hauled to the chest
+        elif act == "work":  # hands busy in front (kneading, hammering); in a boat it is rowing: reach low, haul to the chest
             row = any(t["art"] == "hull" and abs(t["x"] - p["x"]) < 520 for t in things.values())
+            strokes = ({**POSES["carry"], "torso": 4}, {**POSES["haul"], "torso": -5}) if row else (POSES["knead_b"], POSES["knead_a"])
             for k in range(6):
-                add(p, f + k * 10, ease=8, pose={**POSES["tear" if k % 2 else "carry"], "torso": -5 if k % 2 else 4} if row else POSES["knead_a" if k % 2 else "knead_b"])
+                add(p, f + k * 10, ease=8, pose=strokes[k % 2])
             add(p, f + 62, ease=10, pose=rest_arms(posture(p["item"]["beats"], f)))
         elif act == "fall":
             d = -1 if p["x"] >= 960 else 1
@@ -1187,10 +1191,9 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             attach(th, holder, "hold", fa)
             th["item"]["enter_frame"] = max(th["item"].get("enter_frame") or fa, fa)  # never seen before the one who brings it
             th["item"]["beats"].pop()  # no flight into the hand: placed there, then every move of the holder's is copied
-            dx, dy, ps = carry_spot(th, holder, "hold")
-            th["item"]["transform"].update(x=x_at(holder, fa) + dx * side(holder, fa), y=x_at(holder, fa, "y") + dy, scale=ps)
+            th["item"]["transform"]["scale"] = carry_spot(th, holder, "hold")[2]  # (its spot: the follow loop, once every move is staged)
             attached[-1][3] = fa - 1  # the follow loop copies moves that start after fa: include the entrance itself
-            th["_first"] = attached[-1]  # (its first spot is set again there, once the holder's later-staged moves are known)
+            in_hand.add(id(attached[-1]))
     talk, cues = [], []
     for st in SS.steps(lines[0].get("action")) if lines else []:  # in the car or the cart as the scene opens
         if st.verb == "ride" and st.who in byid and things.get(st.arg, {}).get("art") in RIDERS:
@@ -1423,7 +1426,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         th, p, kind, fa, fb = at
         fb = end_f if fb is None else fb
         dx, dy, _ = carry_spot(th, p, kind)
-        first = th.pop("_first", None) is at
+        first = id(at) in in_hand
         if first:  # in the hand from the first: where the holder really is (and faces) by then
             th["item"]["transform"].update(x=x_at(p, fa + 1) + dx * side(p, fa + 1), y=x_at(p, fa + 1, "y") + dy)
             if th["item"].get("mark"):  # (the camera frames marks: its mark is the hand, not where the script set it down)

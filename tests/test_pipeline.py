@@ -83,6 +83,12 @@ class Hands(unittest.TestCase):  # adapt's hand and head numbers are the rig's, 
             x, y = at(adapt.POSES["carry"], side)
             self.assertLess(abs(x), 6)
             self.assertAlmostEqual(y, adapt.CARRY_Y, delta=3)
+        R, Y = adapt.HEAD_R, adapt.HEAD_Y  # hands that meet the body (adapt.HANDS_MEET, solved on this rig): where they land
+        for pose, (tx, ty) in {"ears": (R, -Y + 0.08 * R), "haul": (0.3 * R, -(Y - R) + 0.22 * R), "weep": (None, -Y + 0.4 * R)}.items():
+            x, y = at(adapt.POSES[pose], "right")
+            self.assertLess(abs(y - ty), 0.45 * R, pose)
+            if tx is not None:
+                self.assertLess(abs(x - tx), 0.25 * R, pose)
         sx, sy = map(float, re.search(r'<g id="head"[^>]*><g transform="translate\(0 -96\) scale\(([\d.]+) ([\d.]+)\)', svg).group(1, 2))
         self.assertAlmostEqual(build * (96 + 42 * sy), adapt.HEAD_Y, delta=1)  # skull centre 42 above the neck, radius 44
         self.assertAlmostEqual(build * 44 * (sx + sy) / 2, adapt.HEAD_R, delta=1)
