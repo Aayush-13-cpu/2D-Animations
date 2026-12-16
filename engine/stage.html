@@ -234,6 +234,8 @@ async function buildCharacter(d, parent, scene) {
   const shins = ["leg_left", "leg_right"].map(j => svg.querySelector(`#${j} > g > path:first-child`)).filter(Boolean);
   const laps = ["kneel", "sit", "chair"].map(k => svg.querySelector(`#lap_${k}`));
   const rigBuild = +(svg.querySelector("#char_root > g")?.getAttribute("transform")?.match(/scale\(([\d.]+)/)?.[1] ?? 1);
+  const arms = svg.querySelector("#arms"), headG = svg.querySelector("#head > g") || svg.querySelector("#head");
+  const tears = [-1, 1].flatMap(e => [0, 1].map(k => [el("path", { d: "M0-9Q7 1 0 6Q-7 1 0-9Z", fill: "#9fdcf2", stroke: "#4f9fc4", "stroke-width": 1.6, display: "none" }, headG), e, k]));
   let hem = null;
   const groups = Object.fromEntries(["eyes", "eyebrows", "mouth"].map(p => [p, [...svg.querySelectorAll(`[id^="${p}_"]`)]]));
   const hands = ["left", "right"].map(s => [...svg.querySelectorAll(`[id^="hand_${s}_"]`)]);
@@ -297,16 +299,18 @@ async function buildCharacter(d, parent, scene) {
       const bent = down > 0.5 && laps[0];
       for (const n of shoes) n.setAttribute("transform", gap ? `translate(0 ${gap.toFixed(2)})` : "");
       for (const n of shins) n.setAttribute("transform", gap ? `translate(0 -34) scale(1 ${(1 + gap / 34).toFixed(3)}) translate(0 34)` : "");
-      const turn = {};
+      const turn = {}, bow = track(d.beats, b => b.pose?.bow, 0, fp);  // bent forward, seen from the front: the body shortens toward us, the head comes down
+      const lean = `rotate(${torso.toFixed(3)} 0 -30) translate(0 -30) scale(1 ${(1 - 0.2 * bow).toFixed(3)}) translate(0 30)`;
+      arms?.setAttribute("transform", lean);
       for (const [j, { n, pivot }] of Object.entries(joints)) {
-        if (j === "torso") { n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${pivot})`); continue; }
+        if (j === "torso") { n.setAttribute("transform", lean); continue; }
         const legs = j.startsWith("leg");
         const at = b => legs && Math.abs(b.pose?.[j]) >= 30 ? 0 : b.pose?.[j];  // (a folded leg is not swung)
         let deg = track(d.beats, at, 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
         turn[j] = deg;
         if (j === "head") {
           deg += 2.0 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
-          n.setAttribute("transform", `rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
+          n.setAttribute("transform", `translate(0 ${((rigBuild > 1.2 ? 22 : 34) * bow).toFixed(2)}) rotate(${torso.toFixed(3)} ${joints.torso.pivot}) rotate(${deg.toFixed(3)} ${pivot})`);
         } else if (legs && down > 0) {  // going down: the legs shorten toward us until the lap takes over
           const [px, py] = pivot.split(" ").map(Number);
           n.setAttribute("display", bent ? "none" : "inline");
@@ -316,6 +320,12 @@ async function buildCharacter(d, parent, scene) {
           n.setAttribute("transform", `rotate(${deg.toFixed(3)} ${pivot})`);
         }
       }
+      const crying = d.beats.reduce((on, b) => (b.frame <= f && b.tears != null ? b.tears : on), false);
+      tears.forEach(([n, e, k], i) => {
+        const q = ((f + i * 11) % 34) / 34;
+        n.setAttribute("display", crying ? "inline" : "none");
+        if (crying) { n.setAttribute("transform", `translate(${(e * (19 + 8 * q + 5 * k)).toFixed(1)} ${(-124 + 44 * q * q + 5 * k).toFixed(1)}) rotate(${e * -14})`); n.setAttribute("opacity", (q < 0.12 ? q / 0.12 : clamp01((1 - q) / 0.25)).toFixed(2)); }
+      });
       let expr = d.rig.expression || "neutral", mouth = "X", aim = lookDir;
       for (const b of d.beats) { if (b.frame > f) break; if (b.expression) expr = b.expression; if (b.mouth) mouth = b.mouth; if (b.look != null) aim = b.look; }
       // Eyes: look where they walk, else mostly at whom they attend to (the speaker, the one spoken to; at first the
@@ -339,6 +349,7 @@ async function buildCharacter(d, parent, scene) {
   return self;
 }
 async function buildProp(d, parent) {
+  const ropes = d.ropes ? [0, 1].map(() => el("line", { stroke: "#5b3f26", "stroke-width": 3.5, "stroke-linecap": "round" }, parent)) : [];  // behind it
   const g = el("g", {}, parent);
   const svg = await loadSvg(`props/${d.asset}.svg`);
   for (const [id, value] of Object.entries(d.text || {})) {
@@ -359,9 +370,13 @@ async function buildProp(d, parent) {
   return {
     g, render(s, f) {
       const life = lifetime(d, s, f);
+      ropes.forEach(n => n.setAttribute("display", "none"));
       if (!life || d.visible === false) return hide(g);
       g.setAttribute("display", "inline");
       const an = animate(d.animation, life.pIn), tr = transformAt(d, d.transform || {}, f), flip = facing(d, f) ? -1 : 1;
+      if (ropes.length && f >= d.ropes[0] && f <= d.ropes[1] + 18)  // the cords it hangs from, up out of the picture (drawn up just after it lands)
+        ropes.forEach((n, i) => { const x = tr.x + (i ? 0.4 : -0.4) * w * tr.scale, y = tr.y - 0.8 * ay * tr.scale;
+          for (const [k, v] of Object.entries({ display: "inline", x1: x, y1: y, x2: x, y2: y - 1800 })) n.setAttribute(k, v); });
       let rot = tr.rotation, dy = an.dy, idleS = 1;
       let moving = null;
       for (const b of d.beats) { if (b.frame > f) break; if (b.transform?.x != null) moving = b.gait ? b : null; }
@@ -713,7 +728,7 @@ async function buildDevice(d, parent, sc) {
     draw = p => {
       turn(p);
       items.forEach(([n, x, y], i) => { const k = EASE.easeOutBack(clamp01((p + 5 - (i * 34) / shown) / 9)); n.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.12 + i * 0.7)).toFixed(1)}) scale(${Math.max(0, k).toFixed(3)})`); });
-      num.textContent = Math.round(N * EASE.easeOutCubic(clamp01((p + 4) / 40))).toLocaleString("en-US");
+      num.textContent = (p < 10 ? Math.round(N * EASE.easeOutCubic(clamp01((p + 2) / 12))) : N).toLocaleString("en-US");
       num.setAttribute("transform", `translate(${W / 2} 838) scale(${(0.7 + 0.3 * EASE.easeOutBack(clamp01(p / 12))).toFixed(3)}) translate(${-W / 2} -838)`);
       lab.setAttribute("opacity", clamp01((p - 14) / 10).toFixed(2));
     };
@@ -843,7 +858,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     lab.textContent = rest.join(" ");
     draw = (p, life) => {
       const k = EASE.easeOutCubic(clamp01(p / 36));
-      big.textContent = Math.round(N * k).toLocaleString("en-US");
+      big.textContent = (p < 9 ? Math.round(N * EASE.easeOutCubic(clamp01(p / 9))) : N).toLocaleString("en-US");  // a quick roll: the number heard is the number seen
       const pop = 0.6 + 0.4 * EASE.easeOutBack(clamp01(p / 10));
       big.setAttribute("transform", `translate(${W / 2} 150) scale(${pop.toFixed(3)}) translate(${-W / 2} -150)`);
       lab.setAttribute("opacity", clamp01((p - 20) / 10).toFixed(3));

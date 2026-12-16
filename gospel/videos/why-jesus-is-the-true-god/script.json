@@ -492,7 +492,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach:peter"
+        "jesus": "reach:peter@you"
        },
        "verse": "Mark 8:29"
       },
@@ -552,7 +552,7 @@
        },
        "intensity": 3,
        "action": {
-        "crowd": "raise@sing",
+        "crowd": "raise@pray",
         "john": "hold:codex@bible"
        },
        "verse": "Mark 8:29",
@@ -580,7 +580,7 @@
       },
       {
        "art": "scroll",
-       "x": 620.0
+       "x": -300.0
       }
      ],
      "lines": [
@@ -642,6 +642,9 @@
        "action": {
         "john": "hold:scroll@plan"
        },
+       "enter": [
+        "scroll:pop@plan"
+       ],
        "graphic": "think:john/@jesus~hands"
       }
      ]
@@ -704,7 +707,7 @@
        },
        "intensity": 3,
        "action": {
-        "moses": "drop:sandals@sandals+kneel@holy"
+        "moses": "drop:sandals@sandals+kneel:burningbush@holy"
        },
        "verse": "Exodus 3:5"
       },
@@ -734,7 +737,7 @@
        },
        "intensity": 2,
        "action": {
-        "moses": "bow@answers"
+        "moses": "bow:burningbush@answers"
        },
        "verse": "Exodus 3:14",
        "graphic": "carve:I AM/WHO I AM~am"
@@ -750,10 +753,10 @@
        },
        "intensity": 2,
        "action": {
-        "moses": "pray"
+        "moses": "pray:burningbush@nobody"
        },
        "verse": "Exodus 3:14",
-       "graphic": "list:idol_goat=had a birthday~birthday/burningbush=just is~is"
+       "graphic": "list:idol_goat=had a birthday~birthday/burningbush=just is~one"
       }
      ]
     },
@@ -784,6 +787,13 @@
       {
        "art": "stonepile",
        "x": 1300.0
+      },
+      {
+       "art": "stones",
+       "x": 1230.0,
+       "id": "rocks",
+       "y": 850.0,
+       "s": 0.5
       }
      ],
      "lines": [
@@ -860,8 +870,8 @@
        },
        "intensity": 3,
        "action": {
-        "scribe": "cower@bush",
-        "jesus": "bless@name"
+        "scribe": "cower:jesus@bush",
+        "jesus": "bless:scribe@name"
        },
        "verse": "John 8:58",
        "graphic": "think:scribe/burningbush~bush"
@@ -881,8 +891,9 @@
        },
        "intensity": 3,
        "action": {
-        "scribe": "hold:stonepile@stones",
-        "crowd": "raise@oh"
+        "scribe": "hold:rocks@pick",
+        "crowd": "raise@oh",
+        "jesus": "look:scribe@understand"
        },
        "verse": "John 8:59"
       },
@@ -905,7 +916,7 @@
         "crowd": "point@god"
        },
        "exit": [
-        "jesus:walk@law"
+        "jesus:walk@saying"
        ],
        "verse": "John 8:59",
        "graphic": "stamp:BLASPHEMY~god"
@@ -927,7 +938,7 @@
        "art": "dovelight",
        "x": 1080.0,
        "id": "spirit",
-       "y": 560.0,
+       "y": 640.0,
        "s": 1.6
       },
       {
@@ -984,10 +995,10 @@
        },
        "intensity": 2,
        "action": {
-        "john": "cower@light"
+        "john": "cower:spirit@voice"
        },
        "enter": [
-        "spirit:fly@light"
+        "spirit:fly@deep"
        ],
        "verse": "Genesis 1:1-3"
       },
@@ -1104,6 +1115,13 @@
       {
        "art": "pallet",
        "x": 720.0
+      },
+      {
+       "art": "shards",
+       "x": 1250.0,
+       "id": "tiles",
+       "y": 850.0,
+       "s": 1.0
       }
      ],
      "lines": [
@@ -1123,9 +1141,12 @@
        "intensity": 3,
        "action": {
         "jesus": "raise@teaching",
-        "peter": "point@ceiling",
+        "peter": "point:tiles@ceiling",
         "crowd": "cower@ceiling"
        },
+       "enter": [
+        "tiles:fly@capernaum"
+       ],
        "verse": "Mark 2:1-4"
       },
       {
@@ -1166,7 +1187,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "kneel:paralytic"
+        "jesus": "kneel:paralytic@son"
        },
        "delivery": "soft",
        "verse": "Mark 2:5"
@@ -1202,7 +1223,7 @@
        },
        "intensity": 2,
        "action": {
-        "scribe": "walk:560@corner"
+        "scribe": "walk:560@corner+look:jesus@maths"
        },
        "verse": "Mark 2:6-7",
        "graphic": "think:scribe/slate~maths"
@@ -1221,7 +1242,7 @@
        },
        "intensity": 2,
        "action": {
-        "scribe": "point:jesus"
+        "scribe": "point:jesus@god"
        },
        "verse": "Mark 2:7"
       }
@@ -1234,11 +1255,11 @@
      "cast": [
       {
        "who": "peter",
-       "x": 760.0
+       "x": 860.0
       },
       {
        "who": "thomas",
-       "x": 1120.0,
+       "x": 1100.0,
        "flip": true
       }
      ],
@@ -1322,7 +1343,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach:paralytic@up"
+        "jesus": "reach:paralytic@know"
        },
        "verse": "Mark 2:9-11"
       },
@@ -1341,7 +1362,7 @@
        },
        "intensity": 3,
        "action": {
-        "paralytic": "stand@gets",
+        "paralytic": "stand@up",
         "jesus": "raise",
         "crowd": "raise"
        },
@@ -1364,10 +1385,13 @@
        },
        "intensity": 3,
        "action": {
-        "paralytic": "shoulder:pallet@carrying",
-        "peter": "raise",
-        "crowd": "wave"
+        "paralytic": "shoulder:pallet@walks",
+        "peter": "raise@carrying",
+        "crowd": "wave@carrying"
        },
+       "exit": [
+        "paralytic:walk@door"
+       ],
        "verse": "Mark 2:12"
       }
      ]
@@ -1500,7 +1524,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "raise"
+        "jesus": "raise@quiet"
        },
        "verse": "Mark 4:39"
       }
@@ -1613,7 +1637,7 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "kneel:jesus@lord"
+        "peter": "kneel:jesus@song"
        },
        "verse": "Psalm 107:29",
        "graphic": "list:@isaiah=not a prophet~prophet/lightfigure=not an angel~angel/@jesus=the Lord~lord"
@@ -1820,7 +1844,7 @@
        "intensity": 2,
        "action": {
         "jesus": "reach:peter@catches",
-        "peter": "rise@hand"
+        "peter": "reach:jesus@catches+rise@hand"
        },
        "verse": "Matthew 14:31"
       },
@@ -1839,8 +1863,9 @@
        },
        "intensity": 2,
        "action": {
-        "john": "kneel:jesus@worship",
-        "peter": "bow:jesus@man"
+        "jesus": "walk:1060@then",
+        "peter": "walk:1240@then+bow:jesus@man",
+        "john": "kneel:jesus@worship"
        },
        "verse": "Matthew 14:33"
       }
@@ -1916,6 +1941,13 @@
      "props": [
       {
        "art": "lightfigure",
+       "x": 960.0,
+       "id": "father",
+       "y": 700.0,
+       "s": 1.1
+      },
+      {
+       "art": "lightfigure",
        "x": 1320.0,
        "id": "son"
       },
@@ -1942,7 +1974,8 @@
         "daniel": "point@throne"
        },
        "enter": [
-        "daniel:walk"
+        "daniel:walk",
+        "father:fade@god"
        ],
        "verse": "Daniel 7:9",
        "offscreen": [
@@ -1979,7 +2012,7 @@
        },
        "intensity": 2,
        "action": {
-        "daniel": "raise"
+        "daniel": "point:son@like"
        },
        "verse": "Daniel 7:13"
       },
@@ -1996,12 +2029,12 @@
        },
        "intensity": 2,
        "action": {
-        "daniel": "kneel@serve",
+        "daniel": "kneel:son@serve",
         "crowd": "bow@serve"
        },
        "enter": [
-        "crown:pop@kingdom",
-        "crowd:walk@nations"
+        "crowd:walk@given",
+        "crown:pop@kingdom"
        ],
        "verse": "Daniel 7:14",
        "offscreen": [
@@ -2066,7 +2099,13 @@
       {
        "who": "caiaphas",
        "x": 1180.0,
-       "flip": true
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
       },
       {
        "who": "scribe",
@@ -2119,7 +2158,7 @@
        },
        "intensity": 2,
        "action": {
-        "caiaphas": "walk:jesus@gets"
+        "caiaphas": "stand@gets+walk:jesus@goes"
        },
        "verse": "Mark 14:60-61"
       },
@@ -2137,7 +2176,7 @@
        },
        "intensity": 2,
        "action": {
-        "caiaphas": "point:jesus"
+        "caiaphas": "point:jesus@messiah"
        },
        "verse": "Mark 14:61"
       },
@@ -2193,7 +2232,7 @@
        },
        "intensity": 3,
        "action": {
-        "caiaphas": "cower@throne"
+        "caiaphas": "cower:jesus@name"
        },
        "verse": "Mark 14:62",
        "graphic": "list:burningbush=the name~name/lightfigure=the man~man/throne=the throne~throne",
@@ -2218,7 +2257,7 @@
        },
        "intensity": 3,
        "action": {
-        "caiaphas": "scream@tears+point:jesus@condemn",
+        "caiaphas": "tear@tears+point:jesus@condemn",
         "crowd": "point@condemn",
         "scribe": "strike:jesus@said"
        },
@@ -2280,7 +2319,7 @@
        },
        "intensity": 3,
        "action": {
-        "jesus": "look:peter@same+kneel@praying"
+        "jesus": "look:peter@same+kneel@garden"
        },
        "enter": [
         "jesus:walk"
@@ -2298,7 +2337,7 @@
        },
        "intensity": 3,
        "action": {
-        "jesus": "raise"
+        "jesus": "raise@want"
        },
        "verse": "Mark 14:36"
       },
@@ -2513,7 +2552,7 @@
        },
        "intensity": 2,
        "action": {
-        "john": "raise"
+        "john": "raise@one"
        },
        "verse": "1 Corinthians 8:6",
        "graphic": "list:lightfigure=one God~god/@jesus=one Lord~lord",
@@ -2643,7 +2682,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "raise"
+        "peter": "raise@feet"
        },
        "verse": "John 13:8"
       },
@@ -2661,7 +2700,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach:peter"
+        "jesus": "reach:peter@later"
        },
        "delivery": "soft",
        "verse": "John 13:7"
@@ -2681,8 +2720,8 @@
        },
        "intensity": 2,
        "action": {
-        "john": "kneel:jesus@knees",
-        "thomas": "shake@power"
+        "thomas": "shake@power",
+        "john": "point:jesus@knees"
        },
        "verse": "John 13:12-15",
        "graphic": "think:john/crown_gold~power"
@@ -2744,7 +2783,7 @@
       },
       {
        "art": "nails",
-       "x": 720.0
+       "x": -300.0
       }
      ],
      "lines": [
@@ -2766,9 +2805,13 @@
        "intensity": 3,
        "action": {
         "jesus": "ride:cross",
+        "centurion": "hold:nails@nail",
         "magdalene": "kneel:jesus@hands",
         "john": "weep@wood"
        },
+       "enter": [
+        "nails:pop@nail"
+       ],
        "verse": "Mark 15:25"
       },
       {
@@ -2819,7 +2862,7 @@
        },
        "intensity": 2,
        "action": {
-        "centurion": "kneel:jesus"
+        "centurion": "kneel:jesus@truly"
        },
        "verse": "Mark 15:39"
       },
@@ -2884,6 +2927,7 @@
       {
        "who": "jesus",
        "x": 1240.0,
+       "art": "jesus_risen",
        "flip": true
       }
      ],
@@ -2968,7 +3012,7 @@
        },
        "intensity": 3,
        "action": {
-        "magdalene": "drop:linen+run:jesus@knows"
+        "magdalene": "drop:linen@one+run:jesus@word"
        },
        "verse": "John 20:16"
       },
@@ -3014,6 +3058,7 @@
       {
        "who": "jesus",
        "x": 1160.0,
+       "art": "jesus_risen",
        "flip": true
       }
      ],
@@ -3071,7 +3116,7 @@
        "intensity": 2,
        "action": {
         "thomas": "walk:660@days",
-        "john": "walk:1600@doors"
+        "john": "walk:1400@doors"
        },
        "verse": "John 20:26",
        "graphic": "count:8 days~eight"
@@ -3131,7 +3176,7 @@
        },
        "intensity": 2,
        "action": {
-        "thomas": "kneel:jesus"
+        "thomas": "kneel:jesus@lord"
        },
        "verse": "John 20:28"
       },
@@ -3148,7 +3193,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "bless:thomas"
+        "jesus": "bless:thomas@face"
        },
        "verse": "John 20:29"
       }
@@ -3184,7 +3229,7 @@
        },
        "intensity": 3,
        "action": {
-        "centurion": "kneel:peter@kneels",
+        "centurion": "kneel:peter@kneels+stand@up",
         "peter": "reach:centurion@pulls+shake@only"
        },
        "verse": "Acts 10:25-26"
@@ -3237,6 +3282,7 @@
       {
        "who": "jesus",
        "x": 1040.0,
+       "art": "jesus_risen",
        "flip": true
       },
       {
@@ -3288,6 +3334,7 @@
        },
        "intensity": 2,
        "action": {
+        "thomas": "stand@says",
         "jesus": "hug:thomas@blessed"
        },
        "verse": "John 20:29"
@@ -3318,7 +3365,14 @@
      "props": [
       {
        "art": "stonepile",
-       "x": 1300.0
+       "x": 1080.0
+      },
+      {
+       "art": "stones",
+       "x": 1180.0,
+       "id": "rocks",
+       "y": 850.0,
+       "s": 0.5
       }
      ],
      "lines": [
@@ -3357,7 +3411,7 @@
        },
        "intensity": 2,
        "action": {
-        "stephen": "raise"
+        "stephen": "raise@heaven"
        },
        "verse": "Acts 7:56",
        "graphic": "think:stephen/lightfigure~son"
@@ -3377,8 +3431,8 @@
        },
        "intensity": 3,
        "action": {
-        "scribe": "hold:stonepile@stones",
-        "crowd": "scream@cover"
+        "crowd": "ears@cover",
+        "scribe": "hold:rocks@reach"
        },
        "verse": "Acts 7:57-58",
        "offscreen": [
@@ -3396,7 +3450,7 @@
        },
        "intensity": 2,
        "action": {
-        "stephen": "kneel"
+        "stephen": "kneel@lord"
        },
        "verse": "Acts 7:59"
       },
@@ -3436,8 +3490,8 @@
        },
        "intensity": 2,
        "action": {
-        "scribe": "drop:stonepile",
         "stephen": "fall@dies",
+        "scribe": "drop:rocks@name",
         "crowd": "cower@mouth"
        },
        "verse": "Acts 7:60"
@@ -3568,8 +3622,8 @@
        },
        "intensity": 2,
        "action": {
-        "john": "kneel@singing",
-        "isaiah": "bow:john@jesus"
+        "john": "kneel@first",
+        "isaiah": "bow@singing"
        },
        "verse": "Philippians 2:9-11",
        "offscreen": [
@@ -3687,7 +3741,7 @@
        },
        "intensity": 2,
        "action": {
-        "lydia": "raise"
+        "lydia": "raise@hymn"
        }
       },
       {
@@ -3704,7 +3758,7 @@
        "intensity": 2,
        "action": {
         "pliny": "hold:scroll@letter",
-        "crowd": "bow"
+        "crowd": "bow@exists"
        },
        "offscreen": [
         "constantine"
@@ -3723,8 +3777,8 @@
        },
        "intensity": 2,
        "action": {
-        "pliny": "shake@madness",
-        "felix": "kneel"
+        "pliny": "shake:felix@madness",
+        "felix": "kneel@christian"
        }
       },
       {
@@ -3743,7 +3797,7 @@
        },
        "intensity": 2,
        "action": {
-        "felix": "give:bread:lydia",
+        "felix": "give:bread:lydia@one",
         "pliny": "look:lydia@sang"
        }
       }
@@ -3766,11 +3820,17 @@
      ],
      "props": [
       {
-       "art": "bonfire",
+       "art": "pyre",
        "x": 1480.0,
-       "id": "pyre",
        "y": 850.0,
        "s": 1.3
+      },
+      {
+       "art": "fire",
+       "x": 1480.0,
+       "id": "flames",
+       "y": 764.0,
+       "s": 1.0
       }
      ],
      "lines": [
@@ -3849,7 +3909,7 @@
         "centurion": "kneel@people"
        },
        "enter": [
-        "pyre:pop@fire"
+        "flames:pop@fire"
        ]
       }
      ]
@@ -3924,8 +3984,8 @@
        },
        "intensity": 2,
        "action": {
-        "constantine": "bow",
-        "crowd": "reach@hands"
+        "constantine": "bow@about",
+        "crowd": "reach@missing"
        },
        "graphic": "many:@polycarp/300/bishops~three"
       },
@@ -3943,7 +4003,7 @@
        "intensity": 2,
        "action": {
         "athanasius": "kneel@scars",
-        "crowd": "raise@lord"
+        "crowd": "raise@saying"
        },
        "offscreen": [
         "jesus"
@@ -3982,7 +4042,7 @@
        },
        "intensity": 2,
        "action": {
-        "arius": "raise"
+        "arius": "raise@made"
        }
       },
       {
@@ -3999,7 +4059,7 @@
        "intensity": 2,
        "action": {
         "arius": "dance@music",
-        "crowd": "point"
+        "crowd": "point@first"
        },
        "graphic": "stamp:JUST A CREATURE~thing",
        "offscreen": [
@@ -4019,7 +4079,7 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "stand+walk:680@stubborn"
+        "athanasius": "stand@small+walk:680@stubborn"
        }
       },
       {
@@ -4036,7 +4096,7 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "point:arius"
+        "athanasius": "point:arius@creature"
        }
       },
       {
@@ -4052,8 +4112,8 @@
        },
        "intensity": 2,
        "action": {
-        "athanasius": "walk:800",
-        "arius": "cower@instead"
+        "athanasius": "walk:arius@only",
+        "arius": "cower:athanasius@instead"
        },
        "graphic": "think:athanasius/letter~sent"
       }
@@ -4091,7 +4151,7 @@
       },
       {
        "art": "quill",
-       "x": 820.0
+       "x": -300.0
       }
      ],
      "lines": [
@@ -4164,7 +4224,7 @@
        "intensity": 2,
        "action": {
         "athanasius": "walk:constantine",
-        "constantine": "bow:athanasius@wrote"
+        "constantine": "bow:athanasius@notice"
        },
        "graphic": "list:ballotbox=not a vote~vote/quill=written down~wrote/chains=died for~dying",
        "offscreen": [
@@ -4209,6 +4269,7 @@
       {
        "who": "jesus",
        "x": 1100.0,
+       "art": "jesus_risen",
        "flip": true
       },
       {
@@ -4246,8 +4307,8 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "kneel@together",
-        "peter": "sit@name"
+        "jesus": "kneel@put",
+        "peter": "sit@together"
        },
        "verse": "John 21:9-12",
        "graphic": "list:burningbush=the name~name/earth=the works~works/throne=the throne~throne/lamp=the worship~worship"
@@ -4303,7 +4364,7 @@
        },
        "intensity": 3,
        "action": {
-        "peter": "stand+hug:jesus@god"
+        "peter": "stand@turns+hug:jesus@says"
        },
        "verse": "John 14:9"
       },
@@ -4358,11 +4419,10 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "bow@down",
-        "peter": "point@cliff"
+        "peter": "point@cliff+raise@reaching",
+        "jesus": "bow@came"
        },
-       "verse": "Philippians 2:6-8",
-       "graphic": "list:idol_goat=reaching up~up/@jesus=came down~down"
+       "verse": "Philippians 2:6-8"
       },
       {
        "say": "So we're back at the cliff. All the little gods are still standing in their holes, and one carpenter is standing in the road.",
@@ -4395,7 +4455,7 @@
        },
        "intensity": 2,
        "action": {
-        "jesus": "reach:peter"
+        "jesus": "reach:peter@you"
        },
        "verse": "Mark 8:29"
       },
@@ -4413,7 +4473,7 @@
        },
        "intensity": 2,
        "action": {
-        "peter": "kneel:jesus"
+        "peter": "kneel:jesus@messiah"
        },
        "verse": "Matthew 16:16"
       },
@@ -4430,6 +4490,7 @@
        },
        "intensity": 3,
        "action": {
+        "peter": "stand@got",
         "jesus": "hug:peter@end"
        },
        "verse": "Mark 8:29"

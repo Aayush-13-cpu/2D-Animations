@@ -16,7 +16,7 @@ from script_schema import EMOTIONS  # noqa: E402  (the feelings a script can giv
 Expression = Literal[EMOTIONS]  # type: ignore[valid-type]
 Sky = Literal["dawn", "day", "dusk", "night", "storm"]
 Fx = Literal["rays", "sparkle", "rain", "lightning", "dove", "mist", "ripples", "fireflies", "petals"]
-Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right"]
+Joint = Literal["head", "torso", "arm_left", "forearm_left", "arm_right", "forearm_right", "leg_left", "leg_right", "bow"]
 Animation = Literal["pop", "fade", "slide_up", "wipe", "slam", "none"]
 
 
@@ -54,6 +54,7 @@ class CharacterBeat(BaseModel):
     transform: Transform | None = None
     gait: Literal["walk", "run", "fly", "ride", "lift"] | None = None  # with a transform x: legs cycle (a prop trots) while it moves
     flip: bool | None = None  # face left (true) / right (false) from this frame on
+    tears: bool | None = None  # weeping from this frame on / no longer
     look: Literal[-1, 0, 1] | None = None  # eyes toward world left / camera / right from this frame on (who they attend to)
 
 
@@ -74,6 +75,7 @@ class Prop(BaseModel):
     id: str
     asset: str
     transform: Transform = Field(default_factory=Transform)
+    ropes: list[int] | None = None  # let down on two cords from above, frames [from, to] (stage.html draws them)
     enter_frame: int | None = None
     exit_frame: int | None = None
     visible: bool = True

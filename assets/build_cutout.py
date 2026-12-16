@@ -635,7 +635,7 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
     laps = lap(length, robe, bare_leg, shoe, kb, sh)
     deco = f'<g clip-path="url(#{clip})">{waist}</g>' if waist and not blush_off and "circle" not in waist and kind not in ("emperor",) else waist
     neck = f'<path d="M-9 -106 L9 -106 L11 -95 Q0 -88 -11 -95 Z" fill="{darken(skin, 0.18)}" stroke="none"/>'
-    torso = f'<g id="torso" data-pivot="0 -30"><g transform="scale({sh / 30:.3f} 1)">{behind}</g>{body}<g transform="scale({sh / 30:.3f} 1)">{deco}</g>{neck}{laps}{arm(-1)}{arm(1)}</g>'
+    torso = f'<g id="torso" data-pivot="0 -30"><g transform="scale({sh / 30:.3f} 1)">{behind}</g>{body}<g transform="scale({sh / 30:.3f} 1)">{deco}</g>{neck}{laps}</g>'
     face, nose = face_groups(genre, skin, *eyes, female=female, brow=BROWS.get(kind, INK), iris=cast.IRIS.get(kind, "#6b4426"), young=kind in cast.YOUNG)
     if rest:  # a character's own resting mouth (the sneer)
         face = re.sub(r'(<g id="mouth_X"[^>]*>).*?</g></g>', lambda m: m.group(1) + rest + "</g>", face)
@@ -651,7 +651,7 @@ def character(kind: str, robe: str, shade: str, acc: str, skin: str, length: str
             f'<path d="{skull}" fill="none"/>{blush}{beard}{"".join(top)}{"" if blush_off else nose}{face}{front}</g></g>')
     return svg("-130 -240 260 250",
                f'<g id="char_root" data-pivot="0 0" stroke="{LINE}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
-               f'<g transform="scale({kb})">{legs}{torso}{head}</g></g>')
+               f'<g transform="scale({kb})">{legs}{torso}{head}<g id="arms" data-pivot="0 -30">{arm(-1)}{arm(1)}</g></g></g>')  # hands pass in front of a beard
 
 
 # ---------------------------------------------------------------- props (base at 0,0 unless sky objects)
@@ -1561,6 +1561,18 @@ for _sets in (sets_gospel, sets_zen, sets_lore, props_story):  # each title's ow
                         " ".join(f"{float(v) * _k:.1f}" for v in _anchor.split()))
 
 RAGGED = ("man", "seeker", "beggar")
+# Marks a story needs on one person: the bishops of Nicaea (an eye lost, hands burnt useless), the risen Jesus's hands
+SCARRED = {"crowd_bishops_2": "eye", "crowd_bishops_5": "eye", "crowd_bishops_3": "hands", "crowd_bishops_6": "hands", "jesus_risen": "wounds"}
+
+
+def scar(art: str, kind: str) -> str:
+    if kind == "eye":  # a patch over the near eye on a strap, above the eyes and brows (head units)
+        patch = ('<path d="M-46 -147 L-30 -141 M-8 -143 L46 -158" fill="none" stroke="#2b2118" stroke-width="4.5"/>'
+                 '<ellipse cx="-19" cy="-140" rx="15" ry="12.5" fill="#2b2118" stroke="none"/>')
+        return art.replace('<g id="mouth_A"', patch + '<g id="mouth_A"', 1)
+    mark = ('<path d="M-7.5 -4.5 L7.5 -4.5 L7.5 0.5 L-7.5 0.5 Z M-7.5 3.5 L7.5 3.5 L7.5 8.5 L-7.5 8.5 Z" fill="#f2ecdc" stroke-width="1.3"/>'
+            if kind == "hands" else '<circle cx="0.5" cy="3" r="3.3" fill="#8e2b22" stroke="none"/>')  # bandages / a nail wound in each palm
+    return re.sub(r'(<g id="hand_(?:left|right)_(?:rest|open|fist)"[^>]*>(?:(?!</g>).)*)(</g>)', lambda m: m.group(1) + mark + m.group(2), art)
 
 
 def main() -> None:
@@ -1568,6 +1580,7 @@ def main() -> None:
     PEOPLE.update(cast.PEOPLE)
     people = {kind: (kind, *colours) for kind, colours in PEOPLE.items()}
     people |= {f"{k}_ragged": (k, "#8a7d66", "#6e624e", *PEOPLE[k][2:]) for k in RAGGED}  # the same person after hard times
+    people["jesus_risen"] = people["jesus"]
     people |= {f"crowd_{i}": (base, robe, shade, *PEOPLE[base][2:]) for i, (base, robe, shade) in enumerate(CROWD, 1)}
     people |= {f"crowd_{kind}_{i}": (base, robe, shade, *PEOPLE[base][2:]) for kind, six in cast.CROWDS.items() for i, (base, robe, shade) in enumerate(six, 1)}
     for genre in GENRES:
@@ -1580,6 +1593,8 @@ def main() -> None:
                         f'fill="#6e624e"/><path d="M-24 -84 L-8 -84 L-8 -68 L-24 -68 Z M10 -58 L24 -58 L24 -44 L10 -44 Z" fill="#a08a5e" stroke-width="1.6" stroke-dasharray="3 2"/>'
                         f'<path d="M-18 -60 L-10 -50 M16 -86 L22 -76" stroke="#4a4234" stroke-width="2"/>')
                 art = art.replace('<g id="arm_left"', rags + '<g id="arm_left"', 1)
+            if name in SCARRED:
+                art = scar(art, SCARRED[name])
             (ASSETS / "characters" / genre / f"{name}.svg").write_text(art)
             written += 1
             registry.setdefault(name, registry_entry(art, dict(zip(("base", "robe", "shade", "accent", "skin", "length"), look))))

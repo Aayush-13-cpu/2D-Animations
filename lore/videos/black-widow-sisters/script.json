@@ -1255,7 +1255,7 @@
        },
        "intensity": 3,
        "enter": [
-        "nat:appear@light"
+        "nat:appear@behind"
        ],
        "move": {
         "plane": "fly:1320"
@@ -1478,8 +1478,8 @@
         "dreykov": "raise@sends"
        },
        "enter": [
-        "truck1:run@separate",
-        "truck2:run@trucks"
+        "truck1:run@sends",
+        "truck2:run@place"
        ]
       }
      ]

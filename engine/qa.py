@@ -74,7 +74,8 @@ def composition(m: dict) -> dict:
                 half = 54 * sc * z if abs(r) < 45 else 100 * sc * z
                 v = max(0.0, min(sx + half, W) - max(sx - half, 0)) / (2 * half)
                 seen += v > 0.3
-                if 0.12 < v < 0.85 and not (it["asset"].startswith("crowd") and kind != "full"):
+                walks = any(b.get("gait") and b["frame"] <= f < b["frame"] + (b.get("ease") or 8) for b in it["beats"])  # (across the edge: coming on, or leaving)
+                if 0.12 < v < 0.85 and not walks and not (it["asset"].startswith("crowd") and kind != "full"):
                     cut = it["id"]
                 elif v >= 0.85:
                     big = max(big, 212 * sc * z / H * (0.5 if abs(r) > 45 else 1))

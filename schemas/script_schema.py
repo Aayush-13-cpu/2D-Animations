@@ -31,7 +31,7 @@ ACTIONS = ("pray", "kneel", "bow", "sit", "stand", "raise", "reach", "point", "b
            "listen", "jump", "strike", "work", "read", "fall", "cower", "scream", "sleep", "eat", "carry", "wave", "walk",
            "run", "appear", "vanish", "lie", "laugh", "weep", "meditate",
            "hold", "shoulder", "give", "drop", "ride", "sweep", "dance", "hug", "fly", "land", "dash", "blast", "punch", "power",
-           "hang", "throw", "swim", "sink", "rise", "wear")
+           "hang", "throw", "swim", "sink", "rise", "wear", "tear", "ears")
 PROP_ACTIONS = {"hold", "shoulder", "give", "drop", "ride", "throw", "wear"}  # need a prop: "hold:coin" (give hands it to the line's `to`)
 # How someone or something comes on and goes off on a line's cue ("id" or "id:how"; first listed how is the default)
 ENTERS = {"person": ("walk", "run", "appear", "fly", "lower"), "prop": ("pop", "fade", "walk", "run", "fly", "land", "lower")}
@@ -62,7 +62,7 @@ SAID = {"townsign": r"signs?|name", "saladbar": r"salads?|bars?", "bonfire": r"f
         "dossier": r"files?|folder|secrets?", "suitcase": r"suitcase|bags?", "batons": r"batons|sticks", "bow": r"bow|arrow", "books": r"books", "slate": r"slate", "flask": r"flask|bottle",
         "grave": r"graves?|riddle|marble", "earth": r"earth|planet|world", "exam": r"exams?", "letter": r"letters?|complaints", "bus": r"bus|buses", "ballotbox": r"votes?|voted|elections?", "syringe": r"injections?|syringe",
         "statue": r"statues?|emperor|caesar", "idol_spring": r"spring", "idol_goat": r"goats?", "fridge": r"fridge", "skullflag": r"hydra", "shield": r"shield", "arrow": r"arrows?", "water": r"river|water|waves|sea", "cellbars": r"jails?|prison|cell|serves",
-        "house": r"home|house", "cabrio": r"cars?", "policecar": r"police", "sandwich": r"sandwich", "chip": r"chip|tracker", "pistols": r"pistols?|guns?", "glow": r"light|lit|glow\w*", "reddust": r"dust", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
+        "house": r"home|house", "cabrio": r"cars?", "policecar": r"police", "sandwich": r"sandwich", "chip": r"chip|tracker", "pistols": r"pistols?|guns?", "revolver": r"guns?|pistols?|revolver", "rifle": r"guns?|rifles?", "glow": r"light|lit|glow\w*", "reddust": r"dust", "crossking": r"cross|wood", "microphone": r"microphones?", "umbrella": r"umbrella", "lamb": r"lamb"}
 # Words that handle a thing: a line that says one and names a scene prop must stage it (hold/give/drop/shoulder,
 # enter/exit/move), or the prop must already be in the hands of someone in the line
 HANDLE = re.compile(r"\b(took|takes?|taking|picked|picks?|grab\w*|seiz\w*|snatch\w*|pull(?:ed|s)? out|lift\w*|carr(?:y|ied|ies|ying)|"

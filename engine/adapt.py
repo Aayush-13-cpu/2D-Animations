@@ -43,21 +43,26 @@ SKY_OBJECTS = {"star", "moon", "sun", "cloud", "dove", "birds", "eagle"}  # neve
 FLICKER = {"lamp", "candle", "fire"}
 FLYERS = {"angel"}  # no contact shadow
 POSES = {
-    "rest": {"arm_left": 0, "forearm_left": 0, "arm_right": 0, "forearm_right": 0, "head": 0},
+    "rest": {"arm_left": 0, "forearm_left": 0, "arm_right": 0, "forearm_right": 0, "head": 0, "bow": 0},
     "raise": {"arm_left": 150, "forearm_left": 0, "arm_right": -150, "forearm_right": 0, "head": -3},
     "reach": {"arm_left": 0, "forearm_left": 0, "arm_right": -80, "forearm_right": -10, "head": -4},
     "bless": {"arm_left": 0, "forearm_left": 0, "arm_right": -130, "forearm_right": 30, "head": 4},
-    "pray": {"arm_left": -25, "forearm_left": -60, "arm_right": 25, "forearm_right": 60, "head": 5},
+    "pray": {"arm_left": -35, "forearm_left": -108, "arm_right": 35, "forearm_right": 108, "head": 5, "bow": 0},  # palms together under the chin
+    "bow": {"arm_left": -35, "forearm_left": -108, "arm_right": 35, "forearm_right": 108, "head": 6, "bow": 1},  # bow 0-1: bent forward, toward us (stage.html)
+    "weep": {"arm_left": 134, "forearm_left": 108, "arm_right": -134, "forearm_right": -108, "head": 9, "bow": 0.25},  # both hands over the eyes
+    "ears": {"arm_left": 123, "forearm_left": 63, "arm_right": -123, "forearm_right": -63, "head": -5, "bow": 0},  # both hands over the ears
+    "tear": {"arm_left": -22, "forearm_left": -133, "arm_right": 22, "forearm_right": 133, "head": 6, "bow": 0},  # both fists at the collar...
+    "tear2": {"arm_left": 74, "forearm_left": -60, "arm_right": -74, "forearm_right": 60, "head": -8, "torso": -3, "bow": 0},  # ...wrenched apart
     "explain": {"arm_left": 15, "forearm_left": -70, "arm_right": -15, "forearm_right": 70},
     "open": {"arm_left": 35, "forearm_left": -20, "arm_right": -60, "forearm_right": -30},
     "embrace": {"arm_left": -60, "forearm_left": -40, "arm_right": 60, "forearm_right": 40, "head": 4},
     "fear": {"arm_left": 70, "forearm_left": -70, "arm_right": -70, "forearm_right": 70, "head": -4},
     "sad": {"arm_left": -15, "forearm_left": -40, "arm_right": 15, "forearm_right": 40, "head": 10},
-    "sit_arms": {"arm_left": 15, "forearm_left": -50, "arm_right": -15, "forearm_right": 50, "head": 0},
+    "sit_arms": {"arm_left": 15, "forearm_left": -50, "arm_right": -15, "forearm_right": 50, "head": 0, "bow": 0},
     "read": {"arm_left": -30, "forearm_left": -95, "arm_right": 30, "forearm_right": 95, "head": 12},
     "carry": {"arm_left": -20, "forearm_left": -75, "arm_right": 20, "forearm_right": 75, "head": 4},  # both hands meet at (0, -64)
     "hold": {"arm_right": -25, "forearm_right": -55, "head": 2},  # one thing in the forward hand, out beside the body: HOLD_HAND
-    "eat": {"arm_left": 0, "forearm_left": 0, "arm_right": 20, "forearm_right": 150, "head": -3},
+    "eat": {"arm_left": 0, "forearm_left": 0, "arm_right": 59, "forearm_right": 128, "head": -3},  # the hand at the mouth
     "knead_a": {"arm_left": -30, "forearm_left": -40, "arm_right": 30, "forearm_right": 40, "head": 12},
     "knead_b": {"arm_left": -15, "forearm_left": -70, "arm_right": 15, "forearm_right": 70, "head": 10},
     "wave": {"arm_left": 0, "forearm_left": 0, "arm_right": -155, "forearm_right": -20, "head": -3},
@@ -65,7 +70,7 @@ POSES = {
     "sweep_a": {"arm_left": -45, "forearm_left": -25, "arm_right": 5, "forearm_right": 35, "head": 10, "torso": -3},
     "sweep_b": {"arm_left": -5, "forearm_left": -35, "arm_right": 45, "forearm_right": 25, "head": 10, "torso": 3},
     "point": {"arm_left": 4, "forearm_left": 12, "arm_right": -88, "forearm_right": 0, "head": -3},
-    "hug": {"arm_left": 48, "forearm_left": 52, "arm_right": -48, "forearm_right": -52, "head": 6, "torso": 5},  # arms round the other
+    "hug": {"arm_left": -62, "forearm_left": -38, "arm_right": -74, "forearm_right": -20, "head": 8, "torso": 6},  # both arms go round the other, the near one over their back
     "kick": {"arm_left": 60, "forearm_left": -70, "arm_right": 30, "forearm_right": 80, "leg_right": -88, "leg_left": 4, "torso": -8, "head": 4},
     "belly": {"arm_left": -35, "forearm_left": -60, "arm_right": 35, "forearm_right": 60},  # hands on the belly: laughing
     "flat": {"arm_left": 35, "forearm_left": 20, "arm_right": -50, "forearm_right": -30, "leg_left": 14, "leg_right": -10, "head": 4},  # sprawled
@@ -117,7 +122,7 @@ LEGS_SIT = {"leg_left": -75, "leg_right": 75}  # cross-legged on the ground
 LEGS_CHAIR = {"leg_left": -90, "leg_right": 90}  # on a seat, feet down to the floor
 LEGS_RIDE = {"leg_left": 25, "leg_right": -25}  # astride: one leg down each flank
 CROWD_POSES = {"raise": POSES["raise"], "laugh": POSES["raise"], "wave": POSES["wave"], "cower": POSES["fear"], "scream": POSES["fear"],
-               "bow": {**POSES["pray"], "head": 14}, "pray": POSES["pray"], "point": POSES["reach"], "reach": POSES["reach"], "bless": POSES["bless"]}
+               "bow": POSES["bow"], "pray": POSES["pray"], "point": POSES["reach"], "reach": POSES["reach"], "bless": POSES["bless"], "ears": POSES["ears"]}
 # The words that say an action happens: a narrated action lands on its verb, not on the line's first word
 VERB_WORDS = {k: re.compile(v) for k, v in {
     "fly": r"fl(y|ew|ies|ying|own)|soar\w*|launch\w*|rocket\w*|swoop\w*|zoom\w*", "land": r"land\w*|touch\w*",
@@ -129,6 +134,7 @@ VERB_WORDS = {k: re.compile(v) for k, v in {
     "walk": r"walk\w*|came|comes|went|goes|step\w*|stroll\w*|limp\w*|wander\w*|climb\w*",
     "raise": r"rais\w*|lift\w*|held|hold\w*|toss\w*|threw|throws?|cheer\w*", "point": r"point\w*|show\w*|order\w*",
     "laugh": r"laugh\w*|chuckl\w*|grin\w*|smil\w*|whoop\w*", "weep": r"wept|weep\w*|cr(y|ied|ies)|tears|sob\w*",
+    "tear": r"t[eo]ars?|tore|torn|rip\w*|rent", "ears": r"ears?|cover\w*|deaf\w*",
     "nod": r"nod\w*|agree\w*", "shake": r"shook|shak\w*|refus\w*", "embrace": r"embrac\w*|hug\w*|arms", "hug": r"embrac\w*|hug\w*|held|arms",
     "kneel": r"kneel\w*|knelt", "sit": r"sat|sits?|sitting|seated", "stand": r"stood|stands?|standing|rose|climb\w*|jump\w*|got|gets",
     "look": r"look\w*|star(e|ed|es|ing)|watch\w*|saw|sees?|gaz\w*|turn\w*|noticed", "listen": r"listen\w*|heard|hears?",
@@ -245,16 +251,23 @@ BIG = {"HOLD_HAND": (70, -69), "CARRY_Y": -64, "HEAD_Y": 138, "HEAD_R": 44, "CLO
 RIGS = {"lore": {**BIG, "KICKS": True}, "zen": BIG, "gospel": {"KICKS": False, "HOLD_HAND": (88, -97), "CARRY_Y": -89, "HEAD_Y": 163, "HEAD_R": 28, "CLOSE": (2.0, 5.4), "HIP": 47}}
 
 
+# where hands meet (right arm, forearm; the left mirrors them): the gospel figure has longer arms and a smaller head
+HANDS_MEET = {"big": {"pray": (35, 108), "bow": (35, 108), "weep": (-134, -108), "ears": (-123, -63), "tear": (22, 133), "tear2": (-74, 60)},
+              "gospel": {"pray": (12, 114), "bow": (7, 103), "weep": (-147, -119), "ears": (-121, -132), "tear": (46, 137), "tear2": (-86, 155)}}
+
+
 def rig(theme: str) -> None:  # build() and qa set it first: one video has one genre
     globals().update(RIGS[theme])
+    for pose, (a, b) in HANDS_MEET.get(theme, HANDS_MEET["big"]).items():
+        POSES[pose].update(arm_right=a, forearm_right=b, arm_left=-a, forearm_left=-b)
 
 
 rig("lore")
 GRIP = {"sword": 0.15, "knife": 0.2, "torch": 0.25, "teapot": 0.7, "bucket": 0.9, "lamp": 0.6, "candle": 0.3}  # where the hand closes, up from the base
 TWO_HANDS = {"baby", "jar", "basket", "crate", "chest", "pot", "case", "bag", "bucket", "bowl", "stone", "stones", "pods", "robe", "net", "rope"}  # (cloth and rope: folded in the arms)
-LONG_TOOLS = {"broom", "spear", "staff", "crook"}
+LONG_TOOLS = {"rifle", "broom", "spear", "staff", "crook"}
 WORN = {"garland": "neck", "mala": "neck", "woolcap": "head", "vest": "chest", "crown": "head", "crown_gold": "head"}  # wear:it, or given: on the body, not in the hand
-HANDHELD = {"cup", "bread", "coin", "coins", "ring", "key", "phone", "scroll", "book", "pearl", "bowl", "knife", "seed", "fish",
+HANDHELD = {"revolver", "exam", "letter", "cup", "bread", "coin", "coins", "ring", "key", "phone", "scroll", "book", "pearl", "bowl", "knife", "seed", "fish",
             "teapot", "candle", "lamp", "purse", "bag", "sandal", "sandals", "reactor", "torch", "vial", "drive", "photostrip", "soulstone", "bomb", "dossier",
             "icepick", "mala", "flask", "tape", "passport", "gavel", "newspaper", "garland", "woolcap", "slate", "codex", "quill", "nails", "seal", "linen", "crown_gold", "tablets", "chains", "bow", "batons", "vest", "vialcase"}
 HAND_MAX = 0.4 * 285  # a thing for one hand is never taller than a forearm and a half (a figure is ~285 tall at S0)
@@ -262,7 +275,7 @@ HAND_MAX = 0.4 * 285  # a thing for one hand is never taller than a forearm and 
 # starts there) or on another prop: never on furniture painted in the set (that layer slides at 0.6x as the camera
 # moves). SURFACE: a support's top (art units above its base) and half its width there, measured from the art.
 SURFACE = {"table": (60, 104), "chest": (55, 30), "crate": (100, 58), "bed": (46, 110), "rock": (84, 40), "stone": (130, 30),
-           "case": (70, 56), "desk": (108, 120), "well": (60, 60), "mat": (10, 74), "cushion": (44, 30), "stones": (38, 30), "fold": (40, 130)}
+           "case": (70, 56), "desk": (108, 120), "well": (60, 60), "mat": (10, 74), "cushion": (44, 30), "stones": (38, 30), "fold": (40, 130), "pyre": (66, 50)}
 AIRBORNE = {"star", "moon", "sun", "cloud", "dove", "birds", "eagle", "jet", "helicopter", "butterfly", "impact", "bolt", "portal", "parachute", "dovelight"}
 SEATS = {"armchair": 66, "throne": 70, "swing": 44, "bunkbed": 44, "bed": 46, "crate": 70, "rock": 60, "chest": 48}  # height of the seat, art units: whoever sits by one sits on it
 STANDS = {"lamp": "stand", "candle": "stand", "camera": "tripod"}  # raised with nothing under it: it stands on one
@@ -326,6 +339,8 @@ SWAYERS = {"tree", "bush", "plant", "bamboo", "lily", "lotus", "vine", "thorns",
 GRAZERS = {"sheep", "flock", "pig", "oxen", "donkey", "hen", "calf", "frog", "fish", "wolf"}  # small idle life
 FX_DEFAULT = "blue"
 SKIPPED = []  # scripted actions that staged nothing (test_pipeline keeps this empty)
+AIMS: dict = {}  # (id, staged frame) -> the id of the person that action is done to
+CROWD_ACTS: list = []  # (a crowd member's id, staged frame) of every scripted crowd action
 ACTED = []  # every scripted action: (id, act, cue frame, staged frame); a busy figure makes it land late
 LANDED = []  # frames from each scripted action's cue to the moment its pose lands (0 = on the word)
 
@@ -495,10 +510,14 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 it["beats"].append({"frame": f + go(it, x, None, f, "run" if how == "run" else "walk", s) + 4, "flip": fl})
             return
         if how in ("walk", "run"):
-            tr["x"] = edge(x)
+            tr["x"] = max(EDGE[0], x - 760) if x < 960 else min(EDGE[1], x + 760)
             dur = go(it, x, None, f, how, s)
+            if how == "walk":  # they come in at a purposeful pace: the line is waiting for them
+                it["beats"][-1]["ease"] = dur = min(dur, round(760 / 7))
+            if person:
+                it["_in"] = it["beats"][-1]  # (come_into_frame() sets where from, once the camera is known)
             it["beats"].append({"frame": f + dur + 4, "flip": fl})  # arrived: turn to face the scene again
-            it.update(enter_frame=f, animation="none")
+            it.update(enter_frame=f, animation="none" if abs(tr["x"] - edge(x)) < 1 else "fade")
         elif how == "land":  # a plane: down a long slope, then along the ground to its place
             d, f = -1 if fl else 1, max(start_f, f - 45)  # already over the field when the words say it lands
             tr.update(x=x - 1700 * d, y=y - 640, rotation=-6 * d)
@@ -508,7 +527,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         elif how == "lower":  # let down slowly on ropes, as they are (lying on their mat, say)
             end_y = next((b["transform"]["y"] for b in reversed(it["beats"]) if b["frame"] <= f and "y" in (b.get("transform") or {})), y)
             it["beats"] += [{"frame": f, "ease": 1, "transform": {"y": end_y - 520}}, {"frame": f + 2, "ease": 112, "transform": {"y": end_y}, "gait": "fly"}]
-            it.update(enter_frame=f + 1, animation="none", shadow=False) if person else it.update(enter_frame=f + 1, animation="none")
+            it.update(enter_frame=f + 1, animation="none", shadow=False) if person else it.update(enter_frame=f + 1, animation="none", ropes=[f + 1, f + 114])
         elif how == "fly":
             tr["y"], tr["x"] = y - 900, x
             it["beats"].append({"frame": f, "ease": 30, "transform": {"y": y}, "gait": "fly"})
@@ -549,7 +568,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
 
 
     def near(p, f, gap=18):  # something already moves this character around f
-        return any(abs(b["frame"] - f) <= gap and (set(b.get("pose") or {}) - {"head", "torso"} or "transform" in b)  # head bobs don't count
+        return any(abs(b["frame"] - f) <= gap and (set(b.get("pose") or {}) - {"head", "torso", "bow"} or "transform" in b)  # head bobs, a kneel's lean don't count
                    for b in p["item"]["beats"])
 
     def transient(p, f, pose, hold=40):
@@ -581,11 +600,23 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             if not b.get("_act") and f - 30 <= b["frame"] <= f + 60 and b.get("pose") and not set(b) & {"transform", "gait", "flip"}:  # 30 = near()'s reach
                 del b["pose"]
         cue = f = max(f, start_f)  # (a line may start a few frames before its scene: a beat out there is never seen)
+        if act.partition(":")[0] not in FACE_ACTS | {"walk", "run", "dash", "fly", "swim", "wave"}:  # on their way somewhere: they get there in time for it, or it waits
+            way = next((b for b in p["item"]["beats"] if b.get("gait") in ("walk", "run") and "x" in (b.get("transform") or {}) and b["frame"] < f < b["frame"] + (b.get("ease") or 8)), None)
+            if way:
+                least = min(way["ease"], 30 if way is p["item"].get("_in") else way["ease"] // 2)
+                for q in p["item"]["beats"]:
+                    if q.get("flip") is not None and q["frame"] == way["frame"] + way["ease"] + 4:
+                        q["frame"] = way["frame"] + max(least, f - way["frame"]) + 4
+                way["ease"] = max(least, f - way["frame"])
+                f = way["frame"] + way["ease"]
         f = next((g for g in range(f, end_f - 10, 6) if g > f + 90 or not near(p, g, 30)), f)
         aim = (byid.get(to) or things.get(to)) if face else None
-        if aim and aim["x"] != p["x"] and not moving(p, f):  # the script names who (or what) it is for: turned to them
-            add(p, f - 2, flip=aim["x"] < p["x"], look=1 if aim["x"] > p["x"] else -1)
+        ax = (2 * lies_at(aim, f)[0] - aim["x"] if aim and to in byid else aim and aim["x"])  # (someone lying down: their head)
+        if aim and ax != p["x"] and not moving(p, f):  # the script names who (or what) it is for: turned to them
+            add(p, f - 2, flip=ax < p["x"], look=1 if ax > p["x"] else -1)
         ACTED.append((p["item"]["id"], act, cue, f))
+        if (o := byid.get(to) or (things.get(to) if face else None)) is not None and o is not p and (face or act.partition(":")[0] in CONTACT):
+            AIMS[p["item"]["id"], f] = o["item"]["id"]
         was, scripted[0] = scripted[0], True
         staged = lambda: (sum(len(q["item"]["beats"]) for q in people), len(extra_props), len(attached), len(riding),
                           sum(len(t["item"]["beats"]) for t in (things or {}).values()))
@@ -618,8 +649,8 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             f, standing = f + 12, True
         if (act in ("embrace", "give", "punch", "strike") or act == "reach" and to in byid) and standing and not moving(p, f):  # contact: close the gap first
             o = byid.get(to) if act == "give" else other(p, to, f)
-            gap = (150 if act == "embrace" else 170 if act == "reach" else 190) * s
-            if o is not None and o is not p and abs(o["x"] - p["x"]) > gap + 60:
+            gap = {"embrace": 150, "give": 155, "reach": 165}.get(act, 150) * s
+            if o is not None and o is not p and abs(o["x"] - p["x"]) > gap + 25:
                 tx = o["x"] - gap * (1 if o["x"] > p["x"] else -1)
                 dur = max(24, round(abs(tx - p["x"]) / 4.5))
                 add(p, f, flip=o["x"] < p["x"])  # walk forwards, toward them
@@ -727,10 +758,13 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 add(p, f, ease=12, pose={**LEGS_CHAIR, **rest_arms("sit")}, transform={"y": p["y"] + (HIP + 3) * s - up, "rotation": 0})
             else:
                 set_posture(p, f, "sit" if act == "meditate" else act)
+                if act == "kneel":  # down, then the head bows and the body leans in: it reads behind a gunwale or a crowd
+                    add(p, f + 14, ease=12, pose={"bow": 0.35, "head": 9}, _act=True)
+                    add(p, f + 60, ease=16, pose={"bow": 0, "head": 2}, _act=True)
             if act == "meditate":
                 add(p, f, expression="calm")
         elif act == "bow":
-            transient(p, f, {**POSES["pray"], "head": 14}, 36)
+            transient(p, f, POSES["bow"], 44)
         elif act in ("nod", "shake"):
             a = 7 if act == "nod" else -7
             for k, d in enumerate((a, -a if act == "shake" else -1, a, 0)):
@@ -739,14 +773,26 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             o = other(p, to, f)  # nobody else there: looks up and out
             transient(p, f, {"head": ((-6 if o["x"] > p["x"] else 6) if o else -9) + (4 if act == "listen" else 0)}, 50)
         elif act == "laugh":
+            for k in range(9):
+                add(p, f + k * 5, mouth="D" if k % 2 == 0 else "C")
+            add(p, f + 46, mouth="X")
             for k in range(4):
                 add(p, f + k * 6, ease=4, pose={**(POSES["belly"] if k == 0 else {}), "head": -9 if k % 2 else 2, "torso": 3 if k % 2 else -3})
             add(p, f + 34, ease=10, pose={**rest_arms(posture(p["item"]["beats"], f)), "head": 0, "torso": 0})
+        elif act == "tear":  # both fists at the collar, then wrenched apart: the robe torn
+            f += 20 if near(p, f) else 0
+            add(p, f, ease=6, pose=POSES["tear"])
+            add(p, f + 10, ease=5, pose=POSES["tear2"])
+            add(p, f + 56, ease=14, pose=rest_arms(posture(p["item"]["beats"], f)))
+        elif act == "ears":
+            transient(p, f, POSES["ears"], 70)
         elif act == "weep":
-            transient(p, f, {**EMOTION_BODY["grief"], "torso": 6}, 80)
+            transient(p, f, {**POSES["weep"], "torso": 4}, 80)
+            add(p, f + 4, tears=True)
             for k in range(5):  # sobs shake the shoulders
-                add(p, f + 14 + k * 11, ease=5, pose={"torso": 3 if k % 2 == 0 else 7, "head": 18 if k % 2 == 0 else 13}, _keep=True)
+                add(p, f + 14 + k * 11, ease=5, pose={"torso": 2 if k % 2 == 0 else 5, "head": 12 if k % 2 == 0 else 7}, _keep=True)
             add(p, f + 82, ease=10, pose={"torso": 0})
+            add(p, f + 110, tears=False)
         elif act == "jump" and standing:
             up = 30 * s
             add(p, f, ease=4, pose={"leg_left": 12, "leg_right": -12, **POSES["fear"]}, transform={"y": p["y"] + 6 * s})
@@ -761,14 +807,17 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             add(p, f - 5, flip=d < 0)  # squared up to them: the rig mirrors, so one blow serves both sides
             add(p, f - 5, ease=5, pose={"arm_right": 35, "forearm_right": 70, "arm_left": -20, "torso": -6, "head": -4})  # wind-up
             add(p, f, ease=3, pose=blow, transform={"x": p["x"] + 30 * s * d})
+            held = next((a[0] for a in attached if a[1] is p and a[4] is None), None)
+            p["x"] -= 0.6 * prop_box(held["art"])[0] * held["s"] * d if held else 0  # armed: back out of reach after the blow (not left in their face)
             add(p, f + 16, ease=10, pose={**LEGS_STAND, **POSES["rest"], "torso": 0}, transform={"x": p["x"]})
             if o and not near(o, f + 3, 10):  # it lands: the head snaps back, they stagger off it and find their feet
                 add(o, f + 3, ease=4, pose={**POSES["fear"], "head": -16, "torso": -9}, transform={"x": o["x"] + 34 * o["s"] * d})
                 add(o, f + 12, ease=10, pose={"head": 6, "torso": 4})
                 add(o, f + 34, ease=12, pose={**rest_arms(posture(o["item"]["beats"], f)), "torso": 0}, transform={"x": o["x"]})
-        elif act == "work":
+        elif act == "work":  # kneading, hammering: hands busy in front; in a boat, rowing: forward low, then hauled to the chest
+            row = any(t["art"] == "hull" and abs(t["x"] - p["x"]) < 520 for t in things.values())
             for k in range(6):
-                add(p, f + k * 10, ease=8, pose=POSES["knead_a" if k % 2 else "knead_b"])
+                add(p, f + k * 10, ease=8, pose={**POSES["tear" if k % 2 else "carry"], "torso": -5 if k % 2 else 4} if row else POSES["knead_a" if k % 2 else "knead_b"])
             add(p, f + 62, ease=10, pose=rest_arms(posture(p["item"]["beats"], f)))
         elif act == "fall":
             d = -1 if p["x"] >= 960 else 1
@@ -1062,6 +1111,8 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                             **({"gait": how} if how in ("walk", "run", "fly", "ride", "lift") else {})})
         if gone:
             it["exit_frame"] = min(end_f, f + dur)
+            if "rig" in it:
+                it["_off"] = it["beats"][-1]  # (the camera lets them go: compose())
         return dur
 
     def moving(p, f):  # on the way somewhere (walk/run/fly): the feeling shows in the face, not the arms
@@ -1118,7 +1169,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         elif who == "crowd":
             for j, c in enumerate(crowd):
                 tr = c["rig"]["transform"]
-                come_on(c, tr["x"], tr["y"], tr["scale"], how, cue_frame(li, word=on_word.get((who, li), "")) + 5 * j, True, back)
+                come_on(c, tr["x"], tr["y"], tr["scale"], how, cue_frame(li, word=on_word.get((who, li), "")) + round(min(5, 45 / len(crowd)) * j), True, back)
         elif who in things:
             t = things[who]
             rx = next((rx for rx, arts in SS.DEMANDS.items() if t["art"] in arts), re.escape(t["art"])) + r"|" + re.escape(t["id"])
@@ -1132,13 +1183,14 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         use, th = next((st for ln in lines for st in SS.steps(ln.get("action")) if st.arg == tid), None), things[tid]
         if use and use.who in byid and (use.verb in ("give", "drop", "throw") or use.verb == "hold" and not 0 <= th["x"] <= FR["W"]):
             holder = byid[use.who]
-            fa = max(start_f, holder["item"].get("enter_frame") or start_f)
+            fa = max(start_f, holder["item"].get("enter_frame") or start_f, th["item"].get("enter_frame") or start_f)
             attach(th, holder, "hold", fa)
             th["item"]["enter_frame"] = max(th["item"].get("enter_frame") or fa, fa)  # never seen before the one who brings it
             th["item"]["beats"].pop()  # no flight into the hand: placed there, then every move of the holder's is copied
             dx, dy, ps = carry_spot(th, holder, "hold")
             th["item"]["transform"].update(x=x_at(holder, fa) + dx * side(holder, fa), y=x_at(holder, fa, "y") + dy, scale=ps)
             attached[-1][3] = fa - 1  # the follow loop copies moves that start after fa: include the entrance itself
+            th["_first"] = attached[-1]  # (its first spot is set again there, once the holder's later-staged moves are known)
     talk, cues = [], []
     for st in SS.steps(lines[0].get("action")) if lines else []:  # in the car or the cart as the scene opens
         if st.verb == "ride" and st.who in byid and things.get(st.arg, {}).get("art") in RIDERS:
@@ -1201,6 +1253,8 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 fv = max(fv + 8 * bool(k), (on_verb(ws, act) if ln["by"] == "narrator" else None) or f0 + 3 * k)
                 fv = min(fv, max(f0, F(ws[-1]["end"]) - 10))
             fa = mine[who] = max(at_word(st.word, fv), mine.get(who, -99) + 12)  # one thing after another
+            if who == "crowd" and crowd:
+                CROWD_ACTS.append((crowd[0]["id"], fa))
             if who in byid:
                 if st.whom and act in ("walk", "run", "dash"):  # to a person (or a thing): up to them, never into them
                     o = byid.get(st.whom) or things[st.whom]
@@ -1365,9 +1419,15 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 b["transform"] = {k: v for k, v in tr.items() if k != "x"}
                 if not b["transform"]:
                     del b["transform"]
-    for th, p, kind, fa, fb in attached:  # a carried thing goes where its holder goes (and turns with them); the hands stay on it
+    for at in attached:  # a carried thing goes where its holder goes (and turns with them); the hands stay on it
+        th, p, kind, fa, fb = at
         fb = end_f if fb is None else fb
         dx, dy, _ = carry_spot(th, p, kind)
+        first = th.pop("_first", None) is at
+        if first:  # in the hand from the first: where the holder really is (and faces) by then
+            th["item"]["transform"].update(x=x_at(p, fa + 1) + dx * side(p, fa + 1), y=x_at(p, fa + 1, "y") + dy)
+            if th["item"].get("mark"):  # (the camera frames marks: its mark is the hand, not where the script set it down)
+                th["item"]["mark"][:2] = th["item"]["transform"]["x"], th["item"]["transform"]["y"]
         th["item"].setdefault("held", []).append([p["item"]["id"], fa, fb, kind])  # for qa.props: in the hand from fa until fb
         x, y = p["item"]["rig"]["transform"]["x"], p["item"]["rig"]["transform"]["y"]
         goes = [(b["frame"], b["frame"] + (b.get("ease") or 8)) for b in p["item"]["beats"] if fa + 16 < b["frame"] < fb and b.get("gait") and "x" in (b.get("transform") or {})]
@@ -1379,8 +1439,10 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             x, y = tr.get("x", x), tr.get("y", y)
             if fa < b["frame"] < fb and ("x" in tr or "y" in tr or dx and b.get("flip") is not None):
                 th["item"]["beats"].append({"frame": b["frame"], "ease": b.get("ease", 8), "transform": {"x": x + dx * side(p, b["frame"]), "y": y + dy}})
-            elif b["frame"] <= fa + 4 < b["frame"] + (b.get("ease") or 0) - 16 and "x" in tr:  # picked up mid-walk: keep walking with them
-                th["item"]["beats"].append({"frame": fa + 16, "ease": b["frame"] + b["ease"] - fa - 16, "transform": {"x": x + dx * side(p, fa + 16)}})
+            elif b["frame"] <= fa + 4 < b["frame"] + (b.get("ease") or 0) and "x" in tr:  # taken mid-walk: it goes on with them to the end
+                end = b["frame"] + b["ease"]
+                g = fa + 1 if first else min(fa + 16, end - 2)  # (else after its flight into the hand, or a catch-up as they arrive)
+                th["item"]["beats"].append({"frame": g, "ease": max(2, end - g), "transform": {"x": x + dx * side(p, end)}})
             if kind != "wear" and fa < b["frame"] < fb and b.get("pose") and not b.get("_keep"):  # one hand holds: the other still talks
                 b["pose"] = {j: v for j, v in b["pose"].items() if j not in (ARMS if not dx else {"arm_right", "forearm_right"})}
     for p in people:  # a grip holds until the hanging one falls: no gesture opens that hand
@@ -1674,7 +1736,8 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
     main = next((c for c in people), None)
     movers = people + [p for p in props if p["asset"] not in SKY_OBJECTS]  # a walking sheep is followed like a walking man
     walks = sorted(((b["frame"], b["frame"] + (b.get("ease") or 8), c, b["transform"]["x"]) for c in movers
-                    for b in c.get("beats", []) if b.get("gait") and "x" in (b.get("transform") or {})), key=lambda w: w[0])
+                    for b in c.get("beats", []) if b.get("gait") and "x" in (b.get("transform") or {})
+                    and b is not c.get("_off")), key=lambda w: w[0])  # (who walks out is let go: the camera stays with the scene)
     busy = lambda p, a, b: any(a <= q["frame"] < b and "transform" in q for q in p.get("beats", []))
     shots, notes, last, shown = [], [], (prev["shot"], prev["subject"]) if prev else (None, None), {}
     pace = PACE if people else {k: (max(lo, 3.0), max(hi, 6.0)) for k, (lo, hi) in PACE.items()}  # empty set: longer moves
@@ -1684,6 +1747,29 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         k = next((k for k in range(w0 + 1, w1 + 1) if F(said[k]["start"]) >= a + EST_MAX * FPS), None)
         if k is not None:
             segs = [(w0, k - 1, a, F(said[k]["start"]) - 3), (k, w1, F(said[k]["start"]) - 3, b)] + list(segs[1:])
+    # a spoken line shows who hears it: both of them first, then the speaker's face; the next line the other way round
+    # (the face, then how it lands). One too short to cut stays on the two of them.
+    by_who, two, turn, pieces = {c["id"].partition("-")[2]: c for c in chars}, {}, 0, []
+    for w0, w1, a, b in segs:
+        ln = next((ln for ln in lines if w1 >= w0 and ln["w0"] == w0 and ln["by"] in by_who), None)
+        spk = by_who[ln["by"]] if ln else None
+        hear = [by_who[ln["to"]]] if ln and ln.get("to") in by_who else \
+            sorted((c for c in chars if c["asset"].startswith("crowd")), key=lambda c: abs(at(c, a)[0] - at(spk, a)[0]))[:3] if ln and ln.get("to") == "crowd" else \
+            sorted((c for c in people if c is not spk and on(c, a, b) and abs(at(c, a)[0] - at(spk, a)[0]) < 800), key=lambda c: abs(at(c, a)[0] - at(spk, a)[0]))[:1] if ln else []
+        hear = [c["id"] for c in hear if c is not spk and on(c, a, b)]
+        if not hear:
+            pieces.append((w0, w1, a, b))
+            continue
+        mid = [k for k in range(w0 + 1, w1 + 1) if F(said[k]["start"]) - 3 - a >= 34 and b - F(said[k]["start"]) + 3 >= 34]
+        if b - a < 2.4 * FPS or not mid:
+            two[len(pieces)] = hear
+            pieces.append((w0, w1, a, b))
+            continue
+        k = min(mid, key=lambda k: abs(F(said[k]["start"]) - a - 0.46 * (b - a)))
+        two[len(pieces) + turn % 2] = hear
+        pieces += [(w0, k - 1, a, F(said[k]["start"]) - 3), (k, w1, F(said[k]["start"]) - 3, b)]
+        turn += 1
+    segs = pieces
     every, all_leads = people, leads
     for n, (w0, w1, s0, s1) in enumerate(segs):
         people = [c for c in every if on(c, s0, s1)]  # only who is on screen during this shot
@@ -1726,7 +1812,9 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             listener = min((c for c in people if c is not spk), key=lambda c: abs(at(c)[0] - at(spk)[0]), default=None)
             line = next((ln for ln in lines if ln["w0"] <= w0 <= ln["w1"]), None)
             mid_speech = line is not None and w0 > line["w0"] and not any(k.split("-", 1)[-1] == line["by"] for k in (line.get("action") or {}))
-            if last == ("close", spk["asset"]) and listener is not None and mid_speech:  # cut away only inside one long speech
+            if n in two:
+                kind, why, subj = "medium", f"{spk['asset']} speaks to {', '.join(i.partition('-')[2] for i in two[n])}: both of them", spk
+            elif last == ("close", spk["asset"]) and listener is not None and mid_speech:  # cut away only inside one long speech
                 kind, why, subj = "reaction", f"{listener['asset']} listens to {spk['asset']}", listener
             else:
                 kind, why, subj = "close", f"{spk['asset']} speaks: on the speaker", spk
@@ -1755,7 +1843,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         if last[0] == "push" and kind in ("close", "reaction"):  # a push ends on the face: the next shot opens wide
             kind, why = "full", why + " (after a push: wide)"
         elif theme == "gospel" and kind in ("full", "medium") and last[0] in ("full", "medium") and subj is not None \
-                and "rig" in subj and not (kind == "medium" and doers):  # two loose shots look alike in the pale town (0.24-0.28
+                and "rig" in subj and n not in two and not (kind == "medium" and doers):  # two loose shots look alike in the pale town (0.24-0.28
             kind, why = "close", why + " (after a wide: on the face)"  # on the gate's detector); zen's ink reads best wide (2026-12-10)
 
         face = False  # a follow on the walker's face (softened behind like a close-up)
@@ -1822,7 +1910,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             c0, c1, frames = *drift(c0["zoom"], c0["x"] + 960, c0["y"] + 540, (s1 - s0) / FPS, i + n, theme), None
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {}),
-                **({"_subject": subj["id"]} if subj is not None else {}), **({"_mob": True} if mob else {})}  # (for compose())
+                **({"_subject": subj["id"]} if subj is not None else {}), **({"_mob": True} if mob else {}), **({"_with": set(two[n])} if n in two else {})}  # (for compose())
         if frames:
             shot["camera_frames"] = frames
         if face or kind in ("close", "reaction", "insert", "push", "medium"):  # the reference softens the set behind a medium too
@@ -1969,8 +2057,10 @@ FULL_CARDS = {"headline", "carve", "many", "list", "route"}  # devices that take
 HOLD = {"whistle": (54, 70), "sing": (70, 150), "stamp": (26, 80), "think": (50, 900), "headline": (66, 100), "carve": (66, 96), "many": (60, 100), "list": (60, 900), "route": (80, 160)}  # frames: least, most
 
 
-def device(kind: str, parts: list[str], word: str, ws: list[dict], sid: str, sf: int, ef: int) -> dict:
-    """One explainer device (stage.html buildDevice) on its word, held to the end of the line within its limits."""
+def device(kind: str, parts: list[str], word: str, ws: list[dict], sid: str, sf: int, ef: int, events: list[int] = ()) -> dict:
+    """One explainer device (stage.html buildDevice) on its word, held to the end of the line within its limits. A card
+    that takes the whole frame waits for what is just happening (events: an act landing, someone arriving or leaving),
+    and goes before the next thing does."""
     at = lambda q: next((F(w["start"]) for w in ws if norm(w["word"]) == q), None) if q else None
     first, end = F(ws[0]["start"]), F(ws[-1]["end"])
     a, marks = at(word), None
@@ -1986,6 +2076,13 @@ def device(kind: str, parts: list[str], word: str, ws: list[dict], sid: str, sf:
     a = min(max(a if a is not None else first, sf), ef - 1) - (3 if kind == "stamp" and a else 0)
     least, most = HOLD[kind]
     b = min(ef, max(a + least, min(end + 5, a + most), (marks or [0])[-1] + 34))
+    if kind in FULL_CARDS:
+        for g in sorted(g for g in events if first - 12 <= g <= end + 8):
+            if kind != "list" and a - 22 < g < a + 14 and end - (g + 24) >= 24:  # it would come down on an action: let that be seen first
+                a = g + 24
+            elif g >= a + 36 and g < b:  # gone before the next one
+                b = g - 6
+                break
     if kind not in ("whistle", "list", "stamp") and b > end + 12:  # named late in its line: come in early enough to be read, not over the next line
         a, b = max(sf, min(a, max(first, end + 8 - least))), min(b, max(end + 8, min(a, max(first, end + 8 - least)) + least))
     if b - a < least:
@@ -1994,7 +2091,14 @@ def device(kind: str, parts: list[str], word: str, ws: list[dict], sid: str, sf:
             **({"marks": marks} if marks else {}), **({"speaker": f"{sid}-{parts[0]}"} if kind in ("think", "whistle", "sing") else {})}
 
 
-def graphics(beat: dict, said: list[dict], sf: int, ef: int, last: dict, sid: str) -> list[dict]:
+def happenings(sid: str, chars: list, props: list, sf: int) -> list[int]:
+    """The frames at which something can be seen to happen in a scene: an act landing, someone or something coming on, someone leaving."""
+    return sorted({f + 8 for i, _, _, f in ACTED if i.startswith(f"{sid}-")} | {f + 8 for i, f in CROWD_ACTS if i.startswith(f"{sid}-")}
+                  | {it["enter_frame"] + (26 if "_in" in it else 6) for it in chars + props if (it.get("enter_frame") or 0) > sf + 4 and not re.search(r"-crowd\d+-[1-9]", it["id"])}
+                  | {it["_off"]["frame"] + 12 for it in chars if "_off" in it})
+
+
+def graphics(beat: dict, said: list[dict], sf: int, ef: int, last: dict, sid: str, events: list[int] = ()) -> list[dict]:
     """Explainer graphics for a scene: a tagged line's (year / map / count / tv), else what the narration says: a
     year ("in 1963", "30 AD"), a big number ("five thousand men"), the news ("on the television"). Each lands on its
     words and holds at least 3.5 s; `last` (frame of the last one) carries across scenes."""
@@ -2008,18 +2112,21 @@ def graphics(beat: dict, said: list[dict], sf: int, ef: int, last: dict, sid: st
         simple = []
         for k, parts, cue in SS.graphics(ln.get("graphic")):  # the script's own: always shown
             if k in HOLD:
-                out.append(device(k, parts, cue, ws, sid, sf, ef))
+                out.append(device(k, parts, cue, ws, sid, sf, ef, events))
                 last["f"] = out[-1]["enter_frame"]
                 prev = out[-2] if len(out) > 1 and out[-2].get("graphic") in FULL_CARDS else None
                 if prev and prev["exit_frame"] > out[-1]["enter_frame"] >= prev["enter_frame"] + 30:  # two in one line: the second takes over on its word
                     prev["exit_frame"] = out[-1]["enter_frame"]
             else:
                 simple.append((k, parts[0], cue))
+        for k, what, cue in simple[1:]:  # a second one (a map and a number): each has its own corner
+            at = next((F(w["start"]) for w in ws if norm(w["word"]) == cue), F(ws[0]["start"]) + 6)
+            out.append({"text": what, "x": 0, "y": 0, "enter_frame": at, "exit_frame": min(ef, max(at + 60, F(ws[-1]["end"] + 0.5))), "style": "graphic", "graphic": k, "animation": "none"})
         if simple:
             kind, word, cue = simple[0]
             at = next((F(w["start"]) for w in ws if norm(w["word"]) == cue), None) if cue else F(ws[0]["start"]) + 6
             last["f"] = -10 ** 9
-        elif ln.get("graphic"):
+        elif ln.get("graphic") or beat.get("places"):  # standard 2: only what the script asks for
             continue
         elif (m := YEAR_RX.search(text)):
             g = next(i for i in (1, 2, 3, 4) if m.group(i))
@@ -2080,6 +2187,8 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
     video's beats.json/timestamps.json (tests pass synthetic ones)."""
     vdir = SS.video_dir(video, ROOT)
     ACTED.clear()
+    AIMS.clear()
+    CROWD_ACTS.clear()
     LANDED.clear()
     script = SS.load(video, ROOT)
     flat = SS.beats(script)
@@ -2101,7 +2210,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
     for i, (beat, t) in enumerate(zip(flat, spoken)):
         ci, bi = beat["chapter"], beat["beat"]
         s0 = starts[i]
-        s1 = starts[i + 1] if i + 1 < len(flat) else timing["duration"]
+        s1 = starts[i + 1] if i + 1 < len(flat) else timing["duration"] + (END_CARD - 2 if beat.get("places") else 0)  # standard 2: the end card comes after the last word
         sf, ef = F(s0), F(s1)
         sid = f"c{ci + 1:02d}b{bi + 1:02d}"
         heard = [w for w in words if t["start"] - 0.3 <= w["start"] < t["end"] + 0.3]
@@ -2117,7 +2226,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
         new_place = i == 0 or bi == 0 or beat["place"] != flat[i - 1]["place"] or beat["sky"] != flat[i - 1]["sky"]  # new light: re-establish
         shots, shot_notes = plan_coverage(chars, props, focus, said, beat["lines"], talk, cues, new_place,
                                           notes[-1] if notes else None, i, sf, ef, theme)
-        texts = lettering(beat, script.characters, said, sid, s0, s1, theme, named) + graphics(beat, said, sf, ef, last_graphic, sid)
+        texts = lettering(beat, script.characters, said, sid, s0, s1, theme, named) + graphics(beat, said, sf, ef, last_graphic, sid, happenings(sid, chars, props, sf))
         texts += engagement(beat, said, sf, ef, last_graphic, i == len(flat) - 1, theme)
         for lb in texts:  # a name label waits until its person has arrived (walked or flown on), then stays 3 s
             c = next((c for c in chars if c["id"] == lb.get("speaker")), None) if lb["style"] == "label" else None
@@ -2166,6 +2275,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
         notes += shot_notes
         lines = must_show(beat["lines"], said, sid, chars, props, beat["props"])
         compose(shots, lines, chars, props, sf, ef)
+        come_into_frame(shots, chars, props, sf, ef)
         for sh, note in zip(shots, shot_notes):
             note["shot"] = sh["shot"]
         inset_sides(texts, shots, chars, sf, ef)
@@ -2179,6 +2289,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
 
 
 # How big a figure stands in the frame: its height (hair to feet) in frame heights, by kind of shot
+FACE_ACTS = {"nod", "shake", "look", "listen", "laugh", "weep", "scream", "stand", "appear", "vanish"}  # read on the face: a close-up may hold them
 SIZE = {"close": 1.32, "reaction": 1.2, "push": 1.32, "medium": 0.98, "full": 0.74, "tracking": 0.64, "establishing": 0.42}
 MIN_SIZE = 0.46  # nobody a line is about stands smaller than this, outside an establishing shot
 TALL, HALF = 212, 54  # a figure's height with its hair and half its width at the shoulders, at scale 1
@@ -2213,24 +2324,63 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
                     v[q] += (x - v[q]) * t
         return v["x"], v["y"], v["scale"], v["rotation"]
 
+    def coming(it, f) -> bool:  # on their way in
+        return bool(it.get("_in")) and it["_in"]["frame"] <= f < it["_in"]["frame"] + it["_in"]["ease"]
+
     def box(it, f, tight=False) -> tuple[float, float, float, float]:  # left, top, right, bottom; tight: head and chest
         x, y, s, r = place(it, f)
         if "rig" not in it:
             l, t, rt, b = art_box(it["asset"])
             return x + l * s, y + t * s, x + rt * s, y + b * s
+        if coming(it, f):  # the camera waits where they are going
+            x = it["_in"]["transform"]["x"]
+        elif it.get("_off") and f > it["_off"]["frame"]:  # walking out: it stays where they were
+            x = place(it, it["_off"]["frame"])[0]
         if abs(r) > 45:  # lying: the body runs to the head
             reach = 195 * s * math.sin(math.radians(r))
             return min(x, x + reach) - 20 * s, y - 70 * s, max(x, x + reach) + 20 * s, y + 10 * s
         return x - HALF * s, y - TALL * s, x + HALF * s, y - ((HEAD_Y - HEAD_R) * s if tight else 0)
+
+    # what is done in this scene, by whom, to whom: no cut falls between the start of it and its landing, and the shot it
+    # lands in is loose enough to show the body and holds both of them
+    acts = sorted([(f, i, act, AIMS.get((i, f))) for i, act, _, f in ACTED if i in items] + [(f, i, "crowd", None) for i, f in CROWD_ACTS if i in items], key=lambda q: q[0])
+    for k in range(1, len(shots)):
+        c = shots[k]["start_frame"]
+        for f, i, act, _ in acts:
+            if act.partition(":")[0] in FACE_ACTS or not f - 3 < c < f + 18 or shots[k]["shot"] == "cutaway" or shots[k - 1]["shot"] == "cutaway":
+                continue
+            for to in sorted((f - 5, f + 20), key=lambda to: abs(to - c)):
+                if to - shots[k - 1]["start_frame"] >= 26 and end(k) - to >= 26:
+                    shots[k]["start_frame"] = c = to
+                    break
+    for f, i, act, aim in acts:
+        k = max([k for k, sh in enumerate(shots) if sh["start_frame"] <= f + 9] or [0])
+        sh, verb = shots[k], act.partition(":")[0]
+        if sh["shot"] in ("cutaway", "establishing"):
+            continue
+        if verb in FACE_ACTS and sh["shot"] not in ("insert", "pan", "drift-in"):
+            sh.setdefault("_with", set()).add(i)
+            continue
+        if sh["shot"] == "insert" and verb in ("hold", "give", "drop", "throw", "wear") and end(k) - sh["start_frame"] <= 54 and k and shots[k - 1]["shot"] not in ("insert", "cutaway"):
+            continue  # the thing itself, as the hand takes it (the shot before shows whose hand)
+        if sh["shot"] not in ("medium", "full", "tracking"):
+            sh.update(shot="medium", focus=True, _subject=i, subject=items[i]["asset"])
+            sh.pop("mood", None)
+            sh.pop("camera_frames", None)
+        sh.setdefault("_with", set()).update({i} | ({aim} if aim in items else set()))
+        if act == "crowd":
+            sh["_mob"] = True
 
     def solve(k: int, extra: set) -> None:
         sh = shots[k]
         kind, a, b = sh["shot"], sh["start_frame"], end(k)
         if kind not in SIZE:
             return
-        subj = items.get(sh.get("_subject"))
+        subj, with_ = items.get(sh.get("_subject")), sh.get("_with") or set()
         if extra and kind in ("close", "reaction", "push", "medium"):
             kind = "full"
+        if with_ - {sh.get("_subject")} and kind in ("close", "reaction", "push"):
+            kind = "medium"
         tight = kind in ("close", "reaction", "push")
         f0, f1 = a + 2, max(a + 3, b - 3)
         fs = (f0, (f0 + f1) // 2, f1)
@@ -2241,16 +2391,27 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
         elif kind == "establishing":
             must = there or [items[i] for i in heard]
         else:
-            ids = heard | extra | ({subj["id"]} if subj is not None else set()) | {c["id"] for c in there if sh.get("_mob") and c["asset"].startswith("crowd")}
+            ids = heard | extra | with_ | ({subj["id"]} if subj is not None else set()) | {c["id"] for c in there if sh.get("_mob") and c["asset"].startswith("crowd")}
             must = [it for it in items.values() if it["id"] in ids and any(here(it, f) for f in fs)] or there
         if kind == "establishing":  # the place: who is there and the things that make it
             must = there + [p for p in props if here(p, fs[1]) and p["asset"] not in SKY_OBJECTS and 0 < place(p, fs[1])[0] < W
                             and p["asset"] not in SETTING] or must
-        if subj is not None and not extra and kind not in ("establishing", "close", "reaction", "push"):
+        if subj is not None and kind not in ("establishing", "close", "reaction", "push"):
             mid = lambda it: 0.5 * (box(it, fs[1])[0] + box(it, fs[1])[2])
             tall_ = TALL * max([place(it, fs[1])[2] for it in must if "rig" in it], default=1.5)
-            while len(must) > 1 and max(box(it, fs[1])[2] for it in must) - min(box(it, fs[1])[0] for it in must) > 0.93 * W * tall_ / (MIN_SIZE * H):
-                must.remove(max(must, key=lambda it: (it is not subj, abs(mid(it) - mid(subj)))))  # too far apart for one shot: the rest get theirs
+            spare = [it for it in must if it is not subj and it["id"] not in with_ | extra]
+            while spare and max(box(it, fs[1])[2] for it in must) - min(box(it, fs[1])[0] for it in must) > 0.93 * W * tall_ / (MIN_SIZE * H):
+                spare.remove(far := max(spare, key=lambda it: abs(mid(it) - mid(subj))))  # too far apart for one shot: the rest get theirs
+                must.remove(far)
+        empty = lambda f: not any(here(it, f) and not coming(it, f) for it in must)
+        if must and kind != "establishing" and empty(f0) and empty(min(f0 + 16, f1)):  # nobody there yet: wait for them with someone who is
+            also = [c for c in there if c not in must and here(c, f0) and not coming(c, f0)]
+            if also:
+                must.append(min(also, key=lambda c: abs(place(c, f0)[0] - box(must[0], f1)[0])))
+                if tight:
+                    kind, tight = "medium", False
+                    sh.pop("mood", None)
+                    sh.pop("camera_frames", None)
         people = [it for it in must if "rig" in it]
         if not must:
             return
@@ -2339,11 +2500,49 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
                         if x != "in" and i not in need.get(k, set()) and shots[k]["shot"] in SIZE:
                             need.setdefault(k, set()).add(i)
                             more = True
+        for f, i, act, aim in acts:  # and whatever is done is done in the picture, where its pose has landed
+            g = min(f + 12, ef - 1)
+            k = max([k for k, sh in enumerate(shots) if sh["start_frame"] <= g] or [0])
+            for q in {i, aim} & set(items):
+                if shots[k]["shot"] in SIZE and q not in need.get(k, set()) and framed(items[q], g, scene, W, H) in ("out", "headcut"):
+                    need.setdefault(k, set()).add(q)
+                    more = True
         if not more:
             break
     for sh in shots:
-        sh.pop("_subject", None)
-        sh.pop("_mob", None)
+        for q in ("_subject", "_mob", "_with"):
+            sh.pop(q, None)
+
+
+def come_into_frame(shots: list[dict], chars: list[dict], props: list[dict], sf: int, ef: int) -> None:
+    """Whoever walks on starts just outside the picture the camera is holding at that moment, not somewhere in it, and
+    takes as long as that walk needs; what they carry comes with them."""
+    from qa import camera_at  # noqa: PLC0415
+    scene, W = {"start_frame": sf, "end_frame": ef, "shots": shots}, FR["W"]
+    for c in chars:
+        b, _ = c.pop("_in", None), c.pop("_off", None)
+        if b is None:
+            continue
+        tr, x = c["rig"]["transform"], b["transform"]["x"]
+        cam_, _ = camera_at(scene, b["frame"])
+        out = W / (2 * cam_["zoom"]) + 62 * tr["scale"]  # half the picture and half of them
+        left, right = 960 + cam_["x"] - out, 960 + cam_["x"] + out
+        if not (left < x < right or left < tr["x"] < right):
+            continue
+        old, tr["x"] = tr["x"], round(max(EDGE[0], left) if tr["x"] < x else min(EDGE[1], right), 1)
+        dur = max(18, min(b["ease"], round(abs(x - tr["x"]) / 5)))
+        for q in c["beats"]:  # turned back to the scene when they get there
+            if q.get("flip") is not None and q["frame"] == b["frame"] + b["ease"] + 4 and set(q) == {"frame", "flip"}:
+                q["frame"] = b["frame"] + dur + 4
+        for p in props:
+            if any(h[0] == c["id"] and h[1] <= b["frame"] for h in p.get("held") or []):
+                p["transform"]["x"] += tr["x"] - old
+                for q in p["beats"]:
+                    if q["frame"] == b["frame"] and "x" in (q.get("transform") or {}):
+                        q["ease"] = dur
+        c["beats"].sort(key=lambda q: q["frame"])
+        b["ease"], c["animation"] = dur, "none"
+
 
 def inset_sides(texts: list[dict], shots: list[dict], chars: list[dict], sf: int, ef: int) -> None:
     """A map (top right), a year (top left) or a number (top middle) takes its other place (x = 1: the other corner, the
@@ -2377,12 +2576,15 @@ def must_show(lines: list[dict], said: list[dict], sid: str, chars: list, props:
     ids, out, gone = {c["id"] for c in chars} | {p["id"] for p in props}, [], set()
     pid = {sp["id"]: f"{sid}-p{j}-{sp['art']}" for j, sp in enumerate(script_props)}  # script prop id -> manifest id
     for ln in lines:
-        gone = (gone - {SS.cue(e)[0] for e in ln.get("enter") or []}) | {SS.cue(e)[0] for e in ln.get("exit") or []}
+        off = {SS.cue(e)[0] for e in ln.get("exit") or []}
+        gone -= {SS.cue(e)[0] for e in ln.get("enter") or []}
         ws = said[ln["w0"]:ln["w1"] + 1]
         if not ws:
+            gone |= off
             continue
-        who = [a for a in ln["actors"] if a not in gone and f"{sid}-{a}" in ids]
-        acted = [a for a in who if a in ln["action"] or a == ln["by"]] or who[:1]
+        who = [a for a in [*ln["actors"], *(off - set(ln["actors"]))] if a not in gone and f"{sid}-{a}" in ids]
+        gone |= off
+        acted = [a for a in who if a in ln["action"] or a == ln["by"] or a in off] or who[:1]
         things = {t for st in SS.steps(ln["action"]) for t in (st.arg, st.whom) if t} | {SS.cue(e)[0] for e in ln.get("enter") or []}
         sky = {sp["id"] for sp in script_props if sp["art"] in SKY_OBJECTS}
         show = [f"{sid}-{a}" for a in acted] + [pid[t] for t in sorted(things - sky) if pid.get(t) in ids and t not in ln["actors"]]

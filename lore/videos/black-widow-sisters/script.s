@@ -73,7 +73,7 @@ props: plane=propplane@1300,850,1.3 truck@560,850,1.2 police=policecar@240,862,1
 -- openair night
 cast: nat~nat_kid@960
 props: plane=propplane@360,560,1.1 house@1500,860,0.5
-[a=nat e=nat:grief in=nat:appear@light o=nat m=plane:fly:1320 g=think:nat/@yelena_kid~home] Behind them, the only home they ever had gets smaller, until it is just another light.
+[a=nat e=nat:grief in=nat:appear@behind o=nat m=plane:fly:1320 g=think:nat/@yelena_kid~home] Behind them, the only home they ever had gets smaller, until it is just another light.
 
 == The Red Room | 1995 to 2008
 -- isle night
@@ -88,7 +88,7 @@ props: gun=pistols@640 syringe@860
 -- desert night
 cast: dreykov@960
 props: truck1=truck@420,850,1.2 truck2=truck@1560,850,1.2
-[a=dreykov e=dreykov:pride in=truck1:run@separate,truck2:run@trucks d=dreykov:raise@sends] He sends them to the same place, in separate trucks.
+[a=dreykov e=dreykov:pride in=truck1:run@sends,truck2:run@place d=dreykov:raise@sends] He sends them to the same place, in separate trucks.
 -- redroom night
 cast: dreykov@360 nat~nat_kid@820,850,1.2 crowd~crowd_ballet@1360*8
 [a=dreykov,crowd e=dreykov:menace,crowd:fear in=dreykov:walk d=crowd:cower@girls g=many:@ballet/20/taken~girls+stamp:1_KEPT~keeps] The Red Room takes girls nobody will look for, and it keeps one in twenty.

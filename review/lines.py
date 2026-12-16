@@ -23,6 +23,7 @@ import adapt  # noqa: E402
 SS = adapt.SS
 MOMENTS = (0.12, 0.37, 0.63, 0.88)  # of a line; the nearest one moves to where a scripted action has landed
 LANDED = 14  # frames from an action's first beat to its pose
+LATER = {"give": 32, "throw": 26, "fall": 20, "embrace": 18, "hug": 18}  # these take longer to arrive
 W, H = 480, 270
 BATCH = 14  # strips per Codex call
 STR = {"type": "string"}
@@ -62,11 +63,15 @@ def moments(video: str) -> list[dict]:
         for n, (ln, at) in enumerate(zip(b["lines"], sc["lines"])):
             f0, f1 = at["start_frame"], at["end_frame"]
             pick = [f0 + round(k * (f1 - f0)) for k in MOMENTS]
-            for id_, act, _, f in adapt.ACTED:
-                g = f + LANDED
-                if id_.startswith(sc["id"] + "-") and f0 <= g < f1:
+            done = [(a[0], a[3] + LATER.get(a[1].partition(":")[0], LANDED)) for a in adapt.ACTED] + [(i, f + LANDED) for i, f in adapt.CROWD_ACTS]
+            done += [(sc["id"] + "-", t["enter_frame"] + 10) for t in sc["text"] if t.get("graphic") == "stamp"]
+            done += [(sc["id"] + "-", t["marks"][-1] + 12) for t in sc["text"] if t.get("marks")]  # a card's last item, once it is up
+            for id_, g in done:
+                if id_.startswith(sc["id"] + "-") and f0 <= g < f1 + 20:  # (one on the last word lands just after it)
                     k = min(range(4), key=lambda k: abs(pick[k] - g))
                     pick[k] = g
+            rolls = [t["enter_frame"] for t in sc["text"] if t.get("graphic") == "count"]
+            pick = [next((r + 10 for r in rolls if r <= f < r + 10), f) for f in pick]  # never mid-roll (stage.html: 9 frames)
             pick = sorted(min(f, sc["end_frame"] - 1) for f in pick)
             said = []
             for f in pick:

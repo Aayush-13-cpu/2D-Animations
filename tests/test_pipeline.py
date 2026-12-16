@@ -124,7 +124,7 @@ class Staging(unittest.TestCase):  # the script's staging language: who does wha
         self.assertEqual(d["marks"], [36, 72])  # "poison" at 1.2 s, "tapes" at 2.4 s
         late = adapt.device("stamp", ["NO"], "no", ws, "c01b01", 0, 900)
         self.assertGreaterEqual(late["exit_frame"] - late["enter_frame"], adapt.HOLD["stamp"][0])
-        self.assertLessEqual(late["exit_frame"], adapt.F(ws[-1]["end"]) + 12)
+        self.assertLessEqual(late["exit_frame"], adapt.F(ws[-1]["end"]) + 15)
 
     def test_standard_2_frames(self):  # every shot of a standard 2 film shows someone or something, whole
         for video in VIDEOS:

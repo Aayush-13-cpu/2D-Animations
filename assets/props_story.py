@@ -437,6 +437,22 @@ def greenfist():
     return P("M-34 0L-40-58Q-48-112-20-114H30Q56-112 50-70L38 0Z", c) + "".join(P(f"M{x}-112Q{x - 4}-134 {x + 9}-134Q{x + 22}-134 {x + 20}-110V-84Q{x + 10}-76 {x}-84Z", lt(c, .08 * i)) for i, x in enumerate((-32, -11, 10, 30))) + P("M-46-84Q-62-70-46-54L6-58Q18-70 6-82Z", lt(c, .12)) + P("M-38-14L-60-2 -44-30ZM38-14L58-2 44-30Z", "#6a4fa8") + S("M-26-40q8-10 18-4M4-34q10-8 20 0", dk(c, .3), 4)
 
 
+def revolver():  # side on, barrel to the right, held by its grip
+    return P("M-34-20Q-50-4-52 20L-26 24Q-24 6-12-4Z", "#7a4a2b") + P("M-40-44L64-44L64-28L-8-28L-12-10L-30-14L-44-26Z", "#59636b") + R(58, -50, 8, 8, "#59636b") \
+        + R(-22, -50, 34, 28, "#79858e", 'rx="6"') + S("M-12-48V-24M0-48V-24", "#4a535a", 2.4) + S("M-8-10Q-6 6 10-2Q12-14 6-26", INKY, 3.4) + P("M-40-44L-50-56L-38-58L-30-44Z", "#59636b")
+
+
+def rifle():  # stands on its stock
+    return P("M-16 0L14 0L9-46L-6-48Z", "#7a4a2b") + P("M-6-48L9-46L7-92L-5-92Z", "#8d5a36") + R(-5, -190, 9, 100, "#59636b") + R(-8, -118, 15, 34, "#8d5a36") \
+        + R(-5, -196, 9, 7, INKY) + S("M7-64Q22-60 16-46", INKY, 3) + S("M9-70L20-74", "#59636b", 4)
+
+
+def pyre():  # a stake in a stack of split logs, not yet lit (fire: a separate prop that pops onto it)
+    logs = "".join(f'<g transform="translate(0 {y}) rotate({a} 0 -12)">' + R(-w / 2, -22, w, 20, "#6f4a30", 'rx="9"') + C(w / 2 - 2, -12, 9, "#c99a6a") + C(w / 2 - 2, -12, 4.5, "#8a5f3c", N) + "</g>"
+                   for y, a, w in ((0, -9, 190), (0, 9, 190), (-20, -6, 160), (-20, 7, 150), (-40, 0, 120), (-56, -4, 84)))
+    return E(0, -2, 120, 12, "#3a2a24", N) + R(-8, -228, 16, 214, "#5a3a24", 'rx="4"') + S("M-9-168h18M-9-158h18", "#3a2a1c", 3) + logs
+
+
 def pistols():
     one = lambda a, x: f'<g transform="translate({x} -44) rotate({a})">' + R(-20, -20, 92, 21, "#3a434c", 'rx="3"') + R(-20, -20, 92, 7, "#6d7a86", N) + R(-14, 0, 60, 9, "#2b323a") + P("M-16 6L-30 46H-6L6 6Z", "#22272e") + S("M6 10q4 18 18 16l4-16", "#22272e", 5) + S("M-20 18l14 2M-23 28l14 2", "#566270", 3) + "</g>"
     return one(-32, -26) + f'<g transform="scale(-1 1)">{one(-32, -26)}</g>'
@@ -479,7 +495,7 @@ PROPS = {
     # lore
     "vial": prop(vial(), 108, 108), "drive": prop(drive(), 124, 42), "vest": prop(vest(), 140, 168), "soulstone": prop(soulstone(), 124, 108), "batons": prop(batons(), 170, 130), "vialcase": prop(vialcase(), 226, 148),
     "gravestone": prop(gravestone(), 190, 180), "quinjet": prop(quinjet(), 590, 194), "bomb": prop(bomb(), 130, 116), "shield": prop(shield(), 124, 132), "fridge": prop(fridge(), 160, 240), "skullflag": prop(skullflag(), 260, 212), "arrow": prop(arrow(), 196, 56),
-    "hammer": prop(hammer(), 190, 166), "helmet": prop(helmet(), 124, 126), "greenfist": prop(greenfist(), 136, 138), "pistols": prop(pistols(), 190, 108), "bulb": prop(bulb(), 190, 164),
+    "hammer": prop(hammer(), 190, 166), "helmet": prop(helmet(), 124, 126), "greenfist": prop(greenfist(), 136, 138), "pistols": prop(pistols(), 190, 108), "revolver": prop(revolver(), 150, 96, 34), "rifle": prop(rifle(), 60, 204), "pyre": prop(pyre(), 260, 236, 14), "bulb": prop(bulb(), 190, 164),
     "policecar": prop(policecar(), 356, 178), "cabrio": prop(cabrio(), 400, 126), "sandwich": prop(sandwich(), 136, 66), "chip": prop(chip(), 96, 84),
 }
 BOXES = {  # height beside a 190-tall person
@@ -488,5 +504,5 @@ BOXES = {  # height beside a 190-tall person
     "burningbush": 196, "tablets": 84, "linen": 36, "codex": 62, "creed": 112, "nails": 40, "pallet": 42, "crown_gold": 58, "signboard": 56, "lamb": 74, "crossking": 330, "firecoals": 54, "chains": 40, "scales": 116, "quill": 64, "dovelight": 80, "seal": 52,
     "idol_spring": 96, "idol_goat": 106, "statue": 264,
     "vial": 58, "drive": 24, "vest": 92, "soulstone": 64, "batons": 88, "vialcase": 92, "gravestone": 168, "quinjet": 190, "bomb": 72, "shield": 100, "fridge": 226, "skullflag": 190, "arrow": 30,
-    "hammer": 110, "helmet": 84, "greenfist": 100, "pistols": 74, "bulb": 90, "policecar": 150, "cabrio": 118, "sandwich": 44, "chip": 46,
+    "hammer": 110, "helmet": 84, "greenfist": 100, "pistols": 74, "revolver": 40, "rifle": 168, "pyre": 205, "bulb": 90, "policecar": 150, "cabrio": 118, "sandwich": 44, "chip": 46,
 }
