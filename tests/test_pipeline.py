@@ -202,6 +202,9 @@ class Videos(unittest.TestCase):
                 self.assertLess(cam["push"], 0.6, cam)
                 cuts = [k["start_frame"] for sc in m["scenes"] for k in sc.get("shots") or [sc]]  # each genre's pace (adapt.PACE)
                 self.assertLessEqual(m["scenes"][-1]["end_frame"] / len(cuts) / adapt.FPS, adapt.PACE[m["theme"]][1])
+                if m["theme"] in adapt.PULL:  # its places open on a detail and pull back past the set (but where that hid someone)
+                    opens = [k["camera"]["zoom"] / k["camera_end"]["zoom"] for sc in m["scenes"] for k in sc["shots"] if k["shot"] == "establishing"]
+                    self.assertGreaterEqual(sum(z > 1.2 for z in opens), 0.8 * len(opens), opens)
                 late = [a for a in adapt.ACTED if a[3] - a[2] > adapt.FPS // 2]  # actions land on their verb, not long after
                 self.assertLess(len(late), 0.3 * len(adapt.ACTED), late[:5])
                 if adapt.LANDED:  # poses land on their word (anticipated), not half a second after it

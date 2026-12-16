@@ -192,10 +192,14 @@ PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.4, 3.2)}
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
 ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
-# an establishing shot travels sideways across the set by this share of the frame each way (cam() keeps it on the
-# backdrop): BibleProject's biggest moments are dollies past its painted layers. At 0.16 the gospel establishing shots
-# moved a median 47.7 inside, under the 97.6 its p90 bar needs (2026-12-16 window, 20% of the screen time)
-REVEAL = {"lore": 0.0, "gospel": 0.30, "zen": 0.0}
+# an establishing shot travels sideways across the set by this share of the frame each way: BibleProject's biggest
+# moments are dollies past its painted layers. cam() keeps the frame on the 2400 px backdrop, which at a wide zoom
+# (1.0-1.2) caps the travel near +-280 px: 0.30 moved no further than 0.16 (2026-12-16 window, inside median 47 both)
+REVEAL = {"lore": 0.0, "gospel": 0.16, "zen": 0.0}
+# ...and pulls back as it travels: it opens PULL times closer at one edge of the set and ends on the whole place, the
+# people coming in past the near layers (a 3 s shot; a shorter one pulls back less, at the same speed; compose() lays it
+# out). Simulated on the film's own lands (2026-12-16): 32% of establishing samples reach the gate's p90 bar, 8% without
+PULL = {"gospel": 1.6}
 # scenes fade into each other (a chapter dips; inside it a scene fades): the gospel and zen references' other peaks of
 # inside motion are fades, light swells and blooms between scenes. Lore cuts hard (its bar is 26 cuts a minute)
 SOFT = {"gospel", "zen"}
@@ -1921,7 +1925,8 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             c0, c1, frames = *drift(c0["zoom"], c0["x"] + 960, c0["y"] + 540, (s1 - s0) / FPS, i + n, theme), None
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {}),
-                **({"_subject": subj["id"]} if subj is not None else {}), **({"_mob": True} if mob else {}), **({"_with": set(two[n])} if n in two else {})}  # (for compose())
+                **({"_subject": subj["id"]} if subj is not None else {}), **({"_mob": True} if mob else {}), **({"_with": set(two[n])} if n in two else {}),
+                **({"_pull": (PULL[theme] ** min(1.0, (s1 - s0) / FPS / 3), math.copysign(1, span))} if kind == "establishing" and theme in PULL else {})}  # (for compose())
         if frames:
             shot["camera_frames"] = frames
         if face or kind in ("close", "reaction", "insert", "push", "medium"):  # the reference softens the set behind a medium too
@@ -2394,6 +2399,9 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
         if with_ - {sh.get("_subject")} and kind in ("close", "reaction", "push"):
             kind = "medium"
         tight = kind in ("close", "reaction", "push")
+        if extra:  # someone a line is about, or an act, the pull-back kept out of frame too long: the plain reveal
+            sh.pop("_pull", None)
+        pull = sh.get("_pull") if kind == "establishing" else None
         f0, f1 = a + 2, max(a + 3, b - 3)
         fs = (f0, (f0 + f1) // 2, f1)
         there = [c for c in folk if any(here(c, f) and -60 < place(c, f)[0] < W + 60 for f in fs)]
@@ -2461,8 +2469,12 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
                     top, foot = min(q[1] for q in span), max(q[3] for q in span)
                     cy = foot - 0.38 * H / z if (foot - top) * z < 0.86 * H and not tight else top + 0.43 * H / z  # feet low in the frame, or the head just under its top
                     cs.append(cam(z, cx, cy))
+                if pull:  # opens on a detail of the place at its edge: only the middle and the end have to hold the people
+                    cs[0] = cam(cs[1]["zoom"] * pull[0], 960 - 700 * pull[1], cs[1]["y"] + 540)
                 cost = 0.0
                 for j, f in enumerate(fs):
+                    if pull and not j:
+                        continue
                     t = j / 2
                     z, x, y = (cs[0][q] + (cs[1][q] - cs[0][q]) * t for q in ("zoom", "x", "y"))
                     sx, sy = (lambda v: W / 2 + z * (v - 960 - x)), (lambda v: H / 2 + z * (v - 540 - y))
@@ -2525,7 +2537,7 @@ def compose(shots: list[dict], lines: list[dict], chars: list[dict], props: list
         if not more:
             break
     for sh in shots:
-        for q in ("_subject", "_mob", "_with"):
+        for q in ("_subject", "_mob", "_with", "_pull"):
             sh.pop(q, None)
 
 
