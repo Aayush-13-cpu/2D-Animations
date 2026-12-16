@@ -187,7 +187,7 @@ MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "
 # seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
 # gospel and zen have their own targets (<genre>/reference): BibleProject holds shots ~8 s, TED-Ed ~4 s; a long video
 # cuts faster than they do, inside each genre's band (target.json)
-PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.4, 3.2)}
+PACE = {"lore": (1.1, 2.6), "gospel": (2.0, 4.6), "zen": (1.4, 3.0)}
 # how hard figures act (vigor): feelings snap in (ease / ACT) and from intensity 2 the body takes them (hop, recoil, lean x ACT).
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
 ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
@@ -207,8 +207,8 @@ SOFT = {"gospel", "zen"}
 # 0.7 % of the frame's width a second, pushing in and pulling out about equally. DRIFT scales that rate per genre.
 DRIFT = {"lore": 1.15, "gospel": 1.3, "zen": 1.05}  # raised 2026-12-09 (twice): gate inside motion gospel 37, zen 21.6 (bars 40, 24)
 # ...but TED-Ed's camera stands still in 80% of its time and lets the figures move: a zen conversation drifts in one shot of
-# HOLD, the others are locked off (walks, pushes, inserts and places keep their moves)
-HOLD = {"zen": 5}
+# LOCKED, the others are locked off (walks, pushes, inserts and places keep their moves)
+LOCKED = {"zen": 5}
 DRIFT_ZOOM, DRIFT_PAN = 0.012, 0.015  # per second: zoom factor, pan in frame widths (study.py at 640 px: the
 # reference camera slides in 74% of moments, median ~1.4 % of the width a second; its pushes slide too)
 EST_MAX = 3.0  # seconds an establishing shot holds before cutting in to the people
@@ -1929,7 +1929,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
         sub_name = subj["asset"] if subj is not None else None
         shot = {"start_frame": s0, "shot": kind, "camera": c0, "camera_end": c1, **({"subject": sub_name} if sub_name else {}),
                 **({"_subject": subj["id"]} if subj is not None else {}), **({"_mob": True} if mob else {}), **({"_with": set(two[n])} if n in two else {}),
-                **({"_hold": True} if kind in ("medium", "full", "close", "reaction") and (i + n) % HOLD.get(theme, 1) else {}),
+                **({"_hold": True} if kind in ("medium", "full", "close", "reaction") and (i + n) % LOCKED.get(theme, 1) else {}),
                 **({"_pull": (PULL[theme] ** min(1.0, (s1 - s0) / FPS / 3), math.copysign(1, span))} if kind == "establishing" and theme in PULL else {})}  # (for compose())
         if frames:
             shot["camera_frames"] = frames

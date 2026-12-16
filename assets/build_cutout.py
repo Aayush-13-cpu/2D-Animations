@@ -841,7 +841,7 @@ LANDS["cosmos"] = (  # the multiverse: endless Earths hanging in the dark, each 
     + '<path d="M0 960 Q1200 1000 2400 960 L2400 1080 L0 1080 Z" fill="#0b1030"/>',
 )
 LANDS["metro"] = (  # New York: a skyline of towers, brownstones, a university portico, the sidewalk
-    kit.skyline(-40, 2440, 760, 5, "#6a7690", "#ffe9a8", 240, 600)
+    kit.R(-40, 750, 2480, 170, "#5c677e", kit.N) + kit.skyline(-40, 2440, 760, 5, "#6a7690", "#ffe9a8", 240, 600)
     + '<path d="M960 160 L960 100 L972 40 L984 100 L984 160 Z" fill="#6a7690"/>',
     f'<g stroke="{INK}" stroke-width="4">' + "".join(
         f'<rect x="{x}" y="{850 - h}" width="300" height="{h}" fill="{c}"/>' + "".join(f'<rect x="{x + 30 + 90 * i}" y="{850 - h + 40 + 90 * j}" width="50" height="60" fill="{"#f4c95d" if (i + j + x) % 3 else "#2a3040"}" stroke-width="3"/>'

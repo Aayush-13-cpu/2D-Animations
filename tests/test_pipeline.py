@@ -198,7 +198,9 @@ class Videos(unittest.TestCase):
                 unseen = qa.unseen(m)
                 self.assertLessEqual(len(unseen), 0.01 * lines, unseen[:5])
                 cam = qa.camera_stats(m)  # as the reference explainer: the camera moves in nearly every shot, in and out alike
-                self.assertGreaterEqual(cam["moving"], 0.3 if m["theme"] in adapt.HOLD else 0.9, cam)
+                locked = m["theme"] in adapt.LOCKED  # ...but a genre whose reference holds its camera does hold it
+                self.assertGreaterEqual(cam["moving"], 0.3 if locked else 0.9, cam)
+                self.assertTrue(not locked or cam["moving"] < 0.85, cam)
                 self.assertLess(cam["push"], 0.6, cam)
                 cuts = [k["start_frame"] for sc in m["scenes"] for k in sc.get("shots") or [sc]]  # each genre's pace (adapt.PACE)
                 self.assertLessEqual(m["scenes"][-1]["end_frame"] / len(cuts) / adapt.FPS, adapt.PACE[m["theme"]][1])

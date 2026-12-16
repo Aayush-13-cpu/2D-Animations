@@ -179,9 +179,12 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   hide a speaker or an act) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
   talking hands beat on stressed words ~0.6 s apart through five shapes (`talk_pose`); medium and closer shots soften
   the set behind (haze); no jump cuts (the composition solver makes every cut change the size or the place). Eyes go to the speaker (`look` beats); a scripted action pre-empts gestures.
-- **Holding the camera:** a zen conversation drifts in one ordinary shot of `HOLD` (5), the rest are locked off: TED-Ed's
+- **Holding the camera:** a zen conversation drifts in one ordinary shot of `LOCKED` (5), the rest are locked off: TED-Ed's
   camera stands still 80% of the time and the figures move. Talking gestures travel over 8 frames. A lore close-up with a
   feeling gets inked focus lines round the face (`focusLines`). Invented signs on sets, never runes or real symbols.
+- **Depth (lore, `depth` in THEMES):** as the camera steps in, far layers grow less than the people, so the place stays
+  readable behind them (+0.05 frame use). A far layer must run down to y 870 or a gap opens above the floor. Not on gospel:
+  it takes a quarter off the pull-backs' motion, and its p90 bar has no room for that.
 - **Scene changes:** a chapter dips through the theme colour; gospel and zen scenes inside a chapter fade most of the way
   (`SOFT` in adapt.py, `dipLen` per theme in stage.html), lore cuts. Lore nights are moonlit (`FLAT_SKIES` tint 0.65): the
   reference keeps its sets legible at night. A set is judged by its medium shots: fill the y 300-850 band behind the people.

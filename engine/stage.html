@@ -86,9 +86,9 @@ const THEMES = {
             moods: { joy: "#b07a1f", love: "#a04a3c", calm: "#2f7466", sad: "#2d5278", fear: "#4b3d70", anger: "#8e2f25", will: "#9a5f22" }, card: 0.86,
             deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, dipLen: 24, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.10, 0.28], fg: "#120c0a" },
   // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette
-  lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.42], shadow: 0.34,
+  lore:   { display: BANG, weight: 400, fill: "#FFE14D", accent: "#E8382B", cc: "#111111", ink: "#0B0B0D", plate: "#14213D", dip: "#0B0B0D", vignette: ["#05070f", 0.3], shadow: 0.34,
             moods: { joy: "#f0a92e", love: "#d4567a", calm: "#2f7fae", sad: "#2f5590", fear: "#57408f", anger: "#c23a2e", will: "#d9702a" }, card: 0.9,
-            deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0.12, 0.3], fg: "#161a2a" },
+            deco: "burst", style: "flat", filter: "flat", skies: FLAT_SKIES, focus: ["#0d1224", 0.12, 0.3], fg: "#161a2a", depth: 0.5 },
   // zen as TED-Ed's koans: a loose boiling brush line, two-tone grounds in mint, coral and violet, white squiggles in
   // the air, close-ups on a flat card of colour; figures drawn on twos
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 700, fill: "#FFF8E6", accent: "#E4502E", cc: "#3A1A14", ink: "#5a1f14", plate: "#1F6F6A", dip: "#F8D63A", vignette: ["#5a1f14", 0.12], shadow: 0.16,
@@ -1367,7 +1367,14 @@ function renderFrame(frameNumber, fps = 30) {
   HAZE.setAttribute("opacity", mood ? TH.card : tight ? close : sh.focus ? medium : 0);
   RAYS.setAttribute("opacity", mood && ["joy", "anger", "fear", "will"].includes(mood) && !TH.twos ? 0.13 : 0);
   INKLINES?.setAttribute("opacity", mood ? 0.4 : 0);
-  for (const { g, k } of LAYERS) g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`);
+  // depth (a theme's `depth`, 0-1): the camera steps in, so a far layer grows less than the people and more of the place
+  // stays behind them. The layers meet at SEAM, below the floor's edge, and always cover the frame's top and foot
+  const SEAM = 870, seam = H / 2 + cam.zoom * (SEAM - H / 2 - cam.y);
+  for (const { g, k } of LAYERS) {
+    if (!TH.depth || k === 1) { g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`); continue; }
+    const z = cam.zoom ** (1 - TH.depth * (1 - k)), y = Math.max(H * (1 - z), Math.min(0, seam - z * SEAM));
+    g.setAttribute("transform", `translate(${(W / 2 + z * (-960 - cam.x * k)).toFixed(3)} ${y.toFixed(3)}) scale(${z.toFixed(5)})`);
+  }
   const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
   FRONT.setAttribute("display", wide ? "inline" : "none");
   if (wide) FRONT.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * 1.35} ${-540 - cam.y * 1.35})`);

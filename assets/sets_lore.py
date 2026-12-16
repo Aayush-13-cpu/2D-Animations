@@ -119,7 +119,7 @@ def crows(spots,c="#2c2a33"):  # birds wheeling: a wing-stroke each
     return "".join(sway(x,y,S(f"M{x-22*k:.0f} {y}q{11*k:.0f}-{10*k:.0f} {22*k:.0f} 0q{11*k:.0f}-{10*k:.0f} {22*k:.0f} 0",c,4),"bob")for x,y,k in spots)
 
 def graveyard():
-    far=clouds(150,"#eef5eb",7,4)+hills(680,80,"#829a79",8,trees=18)+"".join(tree(x,"cypress",h,"#4d6b4f",y=FOOT,seed=x)for x,h in((830,330),(930,400),(1470,400),(1570,330)))+at(1200,FOOT,chapel(),.72)+palace(2100,FOOT,270,350,"#68706d",2)+crows(((1080,170,1),(1180,120,.8),(1330,190,1.1),(1460,140,.7),(560,230,.8)))
+    far=clouds(150,"#eef5eb",7,4)+hills(680,80,"#829a79",8,trees=18)+R(0,775,2400,130,"#74906c",N)+"".join(tree(x,"cypress",h,"#4d6b4f",y=FOOT,seed=x)for x,h in((830,330),(930,400),(1470,400),(1570,330)))+at(1200,FOOT,chapel(),.72)+palace(2100,FOOT,270,350,"#68706d",2)+crows(((1080,170,1),(1180,120,.8),(1330,190,1.1),(1460,140,.7),(560,230,.8)))
     mid=tree(350,"maple",520,"#56764d",seed=3)+"".join(stonehead(x,w,h,k)for k,(x,w,h)in enumerate(((120,90,120),(250,74,150),(480,84,110),(600,64,140),(1750,96,150),(1870,70,110),(1990,84,160))))+"".join(stonehead(x,52,70+(k*23)%40,k)for k,x in enumerate(range(700,1720,92)))+fence(620,1780,"rail","#394950",FOOT,105)+post(690,300,"lamp","#394950",FOOT)+post(1710,300,"lamp","#394950",FOOT,True)+P("M800 779Q1200 660 1600 779Z","#b4a588")
     near=floor("#67865f","grass",4)+P("M900 814Q1200 770 1500 814L1600 1080H800Z","#b8a886")+flowers(80,700,20,seed=4)+flowers(1760,2340,18,seed=5)+rocks(360,180,"#9da5a0",FRONT,5)+rocks(2070,200,"#9da5a0",FRONT,6)
     return far,mid,near
