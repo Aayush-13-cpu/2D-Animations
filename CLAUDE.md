@@ -163,7 +163,8 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Sets (build_cutout.py LANDS):** every land is dressed in three depths like the reference (far silhouettes in haze, the
   place's things in the y 450-850 band behind the figures, a textured ground); groups marked `sway`/`bob`/`ripple`
   (`data-p` = pivot) move in stage.html, so a set is never still. Inserts slide ~1 px/frame (slower encodes as frozen).
-  A land `<place>_<theme>` is a genre's own version (zen: East Asian palace/town/city/tatami room; gospel: Judean house; lore: press hall, modern home); `downtown` (bank,
+  A land `<place>_<theme>` is a genre's own version (zen: East Asian palace/town/city/tatami room; gospel: Judean house; lore: press hall, modern home, and its own
+  `field`/`forest`/`isle`/`desert`, in `assets/sets_lore.py`; `openair` is clear sky, `skywreck` the same with a burning wreck); `downtown` (bank,
   news, bus stop, cafe, glass towers) is a second modern street beside `metro`; scene `era: levant` keeps the
   Near-Eastern set (Nasruddin, the Sufi king).
 - **Units:** figure ~190 tall at s=1, horizon 760, ground 850. Z-order follows y (a prop lower on screen is in front).
@@ -174,9 +175,15 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
   So: PACE per genre (lore ~2.1 s, gospel ~1.9, zen ~2.7 a shot; gospel close-ups sit on a tooled ultramarine ground
   and its shots alternate tight/loose, so its pale-town cuts register on the gate); speech = close-up on the speaker, object = insert,
   action = medium, emotion = push; motivated moves (reveal, follow a walk, push, insert, scenery pan; `MOVE` per
-  genre; a gospel reveal travels sideways past the set's layers, `REVEAL`) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
+  genre; a gospel place opens on a detail at the set's edge and pulls back past its layers, `PULL`, unless that would
+  hide a speaker or an act) and every other shot drifts at the reference rate (`drift()`: in, slide, out, slide back; `DRIFT` per genre);
   talking hands beat on stressed words ~0.6 s apart through five shapes (`talk_pose`); medium and closer shots soften
   the set behind (haze); no jump cuts (the composition solver makes every cut change the size or the place). Eyes go to the speaker (`look` beats); a scripted action pre-empts gestures.
+- **Scene changes:** a chapter dips through the theme colour; gospel and zen scenes inside a chapter fade most of the way
+  (`SOFT` in adapt.py, `dipLen` per theme in stage.html), lore cuts. Lore nights are moonlit (`FLAT_SKIES` tint 0.65): the
+  reference keeps its sets legible at night. A set is judged by its medium shots: fill the y 300-850 band behind the people.
+- **Comparing two versions of the engine:** render the same `frames=` window at both commits on the runners (tag the old
+  one). A release video cut and re-encoded locally differs by 0.04 in frame use and 3 in p90, enough to fake a result.
 - **Motion QA (workflow 2):** per chunk, frames identical to the one before; on the joined video, a frame-count check
   (fails on drift) and ffmpeg freezedetect (0.5 s+). `frames=start-end` renders a benchmark window. Keep both at 0.
   `reframe()` widens any shot that loses a line's speaker/actor/named prop (qa `unseen` must stay 0).
