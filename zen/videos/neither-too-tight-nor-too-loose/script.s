@@ -69,7 +69,7 @@ cast: buddha@760!sit sujata@1300<
 props: bowl@-300
 [a=buddha e=buddha:weary d=buddha:meditate@years] For six years he went the other way. He starved himself until he was skin and bone.
 [a=buddha e=buddha:despair d=buddha:cower@killed p=0.8] It nearly killed him, and it didn't bring him one step closer.
-[a=sujata,buddha e=sujata:love,buddha:surprise in=sujata:walk d=sujata:hold:bowl+give:bowl:buddha@rice,buddha:eat@ate] Then a village girl called Sujata offered him a bowl of rice and milk, and he ate it.
+[a=sujata,buddha e=sujata:love,buddha:surprise in=sujata:walk d=sujata:hold:bowl+give:bowl:buddha@offered,buddha:eat@ate] Then a village girl called Sujata offered him a bowl of rice and milk, and he ate it.
 [a=buddha,sujata e=buddha:serene,sujata:happy d=buddha:bless:sujata@middle p=1.2] What he found after that, he called the middle way.
 
 == The Strings | The same night

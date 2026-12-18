@@ -189,7 +189,7 @@ MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "
 # seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
 # gospel and zen have their own targets (<genre>/reference): BibleProject holds shots ~8 s, TED-Ed ~4 s; a long video
 # cuts faster than they do, inside each genre's band (target.json)
-PACE = {"lore": (1.1, 2.4), "gospel": (2.0, 4.6), "zen": (1.3, 2.8)}
+PACE = {"lore": (1.1, 2.4), "gospel": (2.0, 4.6), "zen": (1.4, 2.8)}
 # how hard figures act (vigor): feelings snap in (ease / ACT) and from intensity 2 the body takes them (hop, recoil, lean x ACT).
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
 ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
