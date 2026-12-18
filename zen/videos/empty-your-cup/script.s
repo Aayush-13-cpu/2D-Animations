@@ -53,7 +53,7 @@ props: podium@1120,872
 -- palace dusk
 cast: warlord@640 professor@1100< crowd~crowd_east@1560*6
 props: t=train@-420,850,1
-[a=warlord,professor,crowd e=warlord:surprise,professor:joy,crowd:awe in=professor:walk d=warlord:cower@open,professor:raise@open,crowd:raise g=year:1868~doors+list:train=railways~railways/bulb=telegraphs~telegraphs/books=universities~universities o=warlord m=t:run:1300@railways] Japan had kept its doors shut for two hundred years. Now they were open, and in came railways, and telegraphs, and universities.
+[a=warlord,professor,crowd e=warlord:surprise,professor:joy,crowd:awe in=professor:walk d=warlord:cower@open,professor:raise@open,crowd:raise g=year:1868~doors+list:train=railways~railways/letter=telegraphs~telegraphs/books=universities~universities o=warlord m=t:run:1300@railways] Japan had kept its doors shut for two hundred years. Now they were open, and in came railways, and telegraphs, and universities.
 [a=professor,warlord,crowd e=professor:pride d=professor:walk:860@man,warlord:bow:professor@everything,crowd:bow] And with them came a new kind of man. The professor. The one who can explain everything.
 -- zen dusk
 cast: professor@620 nanin@1080<
@@ -87,22 +87,22 @@ cast: warlord@500 rikyu@1120<
 props: hut@1480,850,1.3
 [a=warlord,rikyu e=warlord:pride,rikyu:calm in=warlord:walk d=warlord:walk:760@dawn,rikyu:bow:warlord@dawn] He comes at dawn, to see a garden full of flowers.
 [a=warlord,rikyu e=warlord:rage d=warlord:point:rikyu@cut dl=shout p=0.8] There are no flowers. Every single one has been cut.
-[a=warlord e=warlord:angry d=warlord:walk:1200@furious+kneel:hut@crawls p=0.4] He is furious. He crawls in through the little door, to say so.
+[a=warlord e=warlord:angry d=warlord:walk:1390@furious+kneel:hut@crawls out=warlord:vanish@so p=0.4] He is furious. He crawls in through the little door, to say so.
 -- room dawn
 cast: warlord@640!kneel rikyu@1240<
-props: flower=lily@940,850,1.5
+props: flower=budvase@940,850,1.4
 [a=warlord,rikyu e=warlord:awe,rikyu:serene d=warlord:look:flower@empty,rikyu:point:flower@one p=2] And there, in an empty room, in the first light, is one.
 [a=warlord,rikyu e=warlord:awe d=warlord:bow:flower@hundred,rikyu:sit@hundred p=1.2] He could have looked at a hundred flowers, and seen a garden. He looked at one, and he saw a flower.
 
 == The Muddy Road | Two monks in the rain
 -- field storm fx=rain
-cast: tanzan@300 ekido@80 girl@1240<
+cast: tanzan@300 ekido@80 girl@700<
 props: mud=puddle@960,866,3.4
-[a=tanzan,ekido e=tanzan:joy,ekido:worried in=tanzan:walk,ekido:walk d=tanzan:walk:640@monks,ekido:walk:420@monks] Two monks are walking home through the rain. The road has turned into mud.
+[a=tanzan,ekido,girl e=tanzan:joy,ekido:worried,girl:worried in=tanzan:walk,ekido:walk d=tanzan:walk:460@monks,ekido:walk:260@monks] Two monks are walking home through the rain. The road has turned into mud.
 [a=girl,tanzan e=girl:worried d=girl:raise@silk,tanzan:look:girl] At the crossing stands a girl in a silk kimono. If she takes one step, it's ruined.
-[tanzan>girl e=tanzan:happy,girl:surprise,ekido:shocked d=tanzan:walk:1000@come,ekido:cower@come] Come on, then.
-[a=tanzan,girl,ekido e=tanzan:amused,girl:surprise,ekido:shocked d=tanzan:hug:girl@picks,ekido:point:tanzan@arms] And Tanzan picks her up in his arms. Monks are not allowed to touch a woman. They are not even supposed to look.
-[a=tanzan,girl,ekido e=tanzan:calm,girl:happy d=girl:bow:tanzan@down,tanzan:walk:1480@walks,ekido:shake g=whistle:tanzan~whistling] He carries her across the mud, and puts her down, and walks on, whistling.
+[tanzan>girl e=tanzan:happy,girl:surprise,ekido:shocked d=tanzan:reach:girl@come,ekido:cower@come] Come on, then.
+[a=tanzan,girl,ekido e=tanzan:amused,girl:surprise,ekido:shocked d=tanzan:carry:girl@picks+walk:1300@allowed,ekido:point:tanzan@arms] And Tanzan picks her up in his arms. Monks are not allowed to touch a woman. They are not even supposed to look.
+[a=tanzan,girl,ekido e=tanzan:calm,girl:happy d=girl:bow:tanzan@down,tanzan:walk:1760@walks,ekido:shake g=whistle:tanzan~whistling] He carries her across the mud, and puts her down, and walks on, whistling.
 -- mountain dusk
 cast: tanzan@820 ekido@420
 props: rock@1200,850,1.2
@@ -115,9 +115,9 @@ props: lamp@820,850,1.2
 [tanzan>ekido e=tanzan:surprise,ekido:angry d=tanzan:stand@girl g=think:tanzan/@dancer~girl p=0.6] The girl?
 [tanzan>ekido e=tanzan:love,ekido:shame d=tanzan:reach:ekido@left,ekido:cower@carrying g=carve:I_LEFT_HER_THERE~left t p=2] I left her there, at the crossing. Are you still carrying her?
 -- railcar night
-cast: student@960!sit
+cast: student@960
 props: suitcase@1040,850,1
-[a=student e=student:weary d=student:hold:suitcase@insult g=list:bolt=an_insult~insult/letter=a_mistake~mistake/@townslady=a_quarrel~quarrel] An insult. A mistake. A quarrel with somebody who's been dead for years. It was over in a minute.
+[a=student e=student:weary d=student:hold:suitcase@insult g=list:impact=an_insult~insult/letter=a_mistake~mistake/@townslady=a_quarrel~quarrel] An insult. A mistake. A quarrel with somebody who's been dead for years. It was over in a minute.
 [a=student e=student:sad d=student:drop:suitcase@crossing p=1] How many years have you been walking away from that crossing?
 
 == Have a Cup of Tea | China, the ninth century

@@ -331,7 +331,7 @@ async function buildCharacter(d, parent, scene) {
       if (staff) {  // it stands on the floor beside them whatever the arm does, clear of the face; laid aside on the ground or in bed
         const at = staff.ownerSVGElement.querySelector("#char_root > g"), [fore, x, y] = grips[1];
         const m = at.getScreenCTM().inverse().multiply(fore.getScreenCTM()), hx = m.a * x + m.c * y + m.e, hy = m.b * x + m.d * y + m.f;
-        const t = m.inverse().translate(Math.max(hx, +staff.dataset.clear) - x, Math.min(0, hy + staff.dataset.top - 14));
+        const t = m.inverse().translate(Math.max(hx, +staff.dataset.clear) - x, Math.min(0, hy + Math.max(staff.dataset.top - 14, 182 / rigBuild)));  // lifted only by a hand above the head (adapt HEAD_Y + HEAD_R), never by a gesture at the chest
         staff.setAttribute("transform", `matrix(${[t.a, t.b, t.c, t.d, t.e, t.f].map(v => v.toFixed(4)).join(" ")})`);
         staff.setAttribute("display", bent || self.at.lying ? "none" : "inline");
       }
@@ -902,11 +902,21 @@ async function buildDevice(d, parent, sc) {
     const lob = []; for (let i = 0; i < 11; i++) { const a = i / 11 * 2 * Math.PI; lob.push([215 * Math.cos(a), 150 * Math.sin(a), 74 + 16 * r()]); }
     lob.forEach(([x, y, q]) => el("circle", { cx: x, cy: y, r: q + 4, fill: ink }, cloud)); el("ellipse", { rx: 225, ry: 160, fill: "#fff" }, cloud); lob.forEach(([x, y, q]) => el("circle", { cx: x, cy: y, r: q - 3, fill: "#fff" }, cloud));
     const pic = el("g", {}, cloud); placeArt(await artOf(art), pic, 0, 0, 360, 270);
+    let pick = null;  // [side, size] in use: adapt.py inset_sides plans it on its idea of the camera; the faces in shot have the last word
     draw = p => {
       const a = sc.byId[d.speaker]?.at;
       if (!a) return g.setAttribute("opacity", 0);
-      const [hx, hy] = toScreen(a.x, a.y - 138 * a.s), hr = 48 * a.s * CAM.zoom, side = d.x || (hx > W / 2 ? -1 : 1), size = d.y || Math.min(1.25, Math.max(0.8, hr / 150));  // (adapt.py inset_sides: clear of every face)
-      const x = Math.min(W - 330 * size, Math.max(330 * size, hx + side * (hr + 300 * size))), y = Math.min(H * 0.5, Math.max(250 * size, hy - hr * 0.7)), k = EASE.easeOutBack(clamp01((p - 6) / 12));
+      const [hx, hy] = toScreen(a.x, a.y - 138 * a.s), hr = 48 * a.s * CAM.zoom;
+      const faces = Object.values(sc.byId).filter(o => o.at).map(o => { const [x, y] = toScreen(o.at.x, o.at.y - (o.at.lying ? 30 : 138) * o.at.s); return [x, y, 48 * o.at.s * CAM.zoom]; });
+      const spot = (side, size) => [Math.min(W - 330 * size, Math.max(330 * size, hx + side * (hr + 300 * size))), Math.min(H * 0.5, Math.max(250 * size, hy - hr * 0.7))];
+      const cover = (side, size) => { const [x, y] = spot(side, size); return faces.reduce((n, [fx, fy, q]) => n + Math.max(0, Math.min(x + 295 * size, fx + q) - Math.max(x - 295 * size, fx - q)) * Math.max(0, Math.min(y + 215 * size, fy + q) - Math.max(y - 215 * size, fy - q)) / (4 * q * q), 0); };
+      const home = d.x || (hx > W / 2 ? -1 : 1);
+      pick ??= [home, d.y || Math.min(1.25, Math.max(0.8, hr / 150))];
+      if (cover(...pick) > 0.15) {  // a cut put it on a face: the side and size that cover least, kept until that happens again
+        const best = [home, -home].flatMap(sd => [1.25, 1, 0.8, 0.62].map(z => [sd, z])).reduce((b, q) => (cover(...q) < cover(...b) - 0.05 ? q : b));
+        if (cover(...best) < cover(...pick) * 0.5) pick = best;
+      }
+      const [side, size] = pick, [x, y] = spot(side, size), k = EASE.easeOutBack(clamp01((p - 6) / 12));
       cloud.setAttribute("transform", `translate(${x.toFixed(1)} ${(y + 5 * Math.sin(p * 0.07)).toFixed(1)}) scale(${(size * Math.max(0.01, k)).toFixed(3)})`);
       pic.setAttribute("transform", `rotate(${(2 * Math.sin(p * 0.08)).toFixed(2)})`);
       const ex = hx + side * hr * 0.95, ey = hy - hr * 0.35, rim = x - side * 295 * size, room = side * (rim - ex);  // two puffs between the head and the cloud, if there is room

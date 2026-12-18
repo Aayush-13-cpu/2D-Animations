@@ -240,8 +240,7 @@ def carry_spot(th: dict, p: dict, kind: str) -> tuple[float, float, float]:
     """(x offset toward the way the holder faces, base y offset from their feet, prop scale) for a carried prop: where
     the hand that holds it is. One thing in one hand: its grip in the forward hand of POSES["hold"], out beside the
     body, never over the face. A load or a long tool: in both arms in front (POSES["carry"]). Across the shoulders
-    (an animal): centred on the neck behind the head, widened to show past both sides of it; anything else shouldered
-    is carried on the head."""
+    (an animal): centred on the neck behind the head, at its own size; anything else shouldered is carried on the head."""
     pw, ph = prop_box(th["art"])
     s, h = p["s"], ph * th["s"]
     if kind == "wear":  # round the neck its top at the chin, on the head its brim over the brows, a vest on the chest
@@ -256,8 +255,7 @@ def carry_spot(th: dict, p: dict, kind: str) -> tuple[float, float, float]:
         return HOLD_HAND[0] * s + out * pw * th["s"], min(-4 * s, HOLD_HAND[1] * s + up * h), th["s"]
     if th["art"] not in GRAZERS:  # an upright load (jar, basket, bundle) rides on the head, as drawn
         return 0, -186 * s, th["s"]
-    ps = max(th["s"], 2.6 * 88 * s / pw)  # ~2.6 head widths: the load shows well past both sides of the head
-    return 0, -112 * s + 0.5 * ph * ps, ps
+    return 0, -112 * s + 0.5 * h, th["s"]
 
 
 # Hands and head, from the rig of the video's genre (assets/build_cutout.py BUILD; a pose rotates the arm about the
@@ -330,7 +328,7 @@ GRIP = {"sword": (0, 0.1), "katana": (0, 0.14), "bokken": (0, 0.14), "suitcase":
 TURNS = {"revolver", "key", "lamp", "gavel", "icepick", "bow", "fish", "teapot", "quill"}  # has a front: turns with whoever holds it (nothing with writing on it)
 TWO_HANDS = {"chains", "vialcase", "lute", "books", "drum", "earth", "baby", "jar", "basket", "crate", "chest", "pot", "case", "bag", "bucket", "bowl", "stone", "stones", "pods", "robe", "net", "rope"}  # (cloth and rope: folded in the arms)
 VESSELS = {"teapot", "jar", "pot", "bucket", "cup", "teacup", "flask", "vial"}  # reaching with one is pouring
-CUPS = {"cup", "teacup", "bowl"}
+CUPS = {"cup": 0.6, "teacup": 0.6, "bowl": 0.9}  # what can be poured into: its mouth, as a share of the art's height (steam rises above)
 BACKS = {"donkey": 0.53, "horse": 0.61}  # how high the back is, of the whole animal: whoever rides sits behind that line
 FLAT = {"mat", "puddle", "stream"}  # lies on the ground: under everyone's feet
 TINY = {"ring", "coin", "coins", "seed", "pearl", "key"}  # held along with whatever else is in the hand
@@ -343,7 +341,7 @@ HAND_MAX = 0.4 * 285  # a thing for one hand is never taller than a forearm and 
 # Where a prop rests. Every prop rides the 1.0x layer, so it can only stand on the floor (y >= GF: the set's floor
 # starts there) or on another prop: never on furniture painted in the set (that layer slides at 0.6x as the camera
 # moves). SURFACE: a support's top (art units above its base) and half its width there, measured from the art.
-SURFACE = {"table": (60, 104), "lowtable": (34, 104), "chest": (55, 30), "crate": (100, 58), "bed": (46, 110), "rock": (84, 40), "stone": (130, 30),
+SURFACE = {"table": (60, 104), "lowtable": (28, 81), "chest": (55, 30), "crate": (100, 58), "bed": (46, 110), "rock": (84, 40), "stone": (130, 30),
            "case": (70, 56), "desk": (108, 120), "well": (60, 60), "mat": (10, 74), "cushion": (44, 30), "stones": (38, 30), "fold": (40, 130), "pyre": (66, 50)}
 AIRBORNE = {"star", "moon", "sun", "cloud", "dove", "birds", "eagle", "jet", "helicopter", "butterfly", "impact", "bolt", "portal", "parachute", "dovelight"}
 SEATS = {"stool": 48, "armchair": 66, "throne": 70, "swing": 44, "bunkbed": 44, "bed": 46, "crate": 70, "rock": 60, "chest": 48}  # height of the seat, art units: whoever sits by one sits on it
@@ -539,6 +537,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
     attached = []  # [thing, holder, kind, from frame, to frame or None]
     in_hand = set()  # ids of the `attached` entries a thing starts the scene (or its entrance) in: placed by the follow loop
     riding = []  # [rider, animal, backwards, seat offset, the ground they came from] while mounted
+    carried = {}  # id(carrier) -> (the person in their arms, where they sit from the carrier's feet)
     boats = {p["who"]: t for p in people for t in things.values() if t["art"] == "hull" and p["y"] <= t["y"] - 30 and abs(p["x"] - t["x"]) < 0.5 * prop_box("hull")[0] * t["s"]}
     rocked = []  # (boat, frame) each time something jolts one
 
@@ -760,9 +759,9 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             f, standing = f + 12, True
         held, how = next(((a[0], a[2]) for a in attached if a[1] is p and a[4] is None), (None, None))
         pours = held is not None and (act == "pour" or act == "reach" and held["art"] in VESSELS)
-        if (act in ("embrace", "give", "punch", "strike") or act == "reach" and to in byid and not pours) and standing and not moving(p, f):  # contact: close the gap first
-            o = byid.get(to) if act == "give" else other(p, to, f)
-            gap = {"embrace": 150, "give": 155, "reach": 165}.get(act, 150) * s
+        if (act in ("embrace", "give", "punch", "strike", "carry") or act == "reach" and to in byid and not pours) and standing and not moving(p, f):  # contact: close the gap first
+            o = byid.get(to) if act in ("give", "carry") else other(p, to, f)
+            gap = {"embrace": 150, "give": 155, "reach": 165, "carry": 70}.get(act, 150) * s
             if o is not None and o is not p and abs(o["x"] - p["x"]) > gap + 25:
                 tx = o["x"] - gap * (1 if o["x"] > p["x"] else -1)
                 dur = max(24, round(abs(tx - p["x"]) / 4.5))
@@ -856,7 +855,17 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 add(p, f, flip=o["x"] < p["x"])
             transient(p, f, POSES["point"], 48)
             return
-        if act in ("pray", "raise", "reach", "bless", "read", "carry", "eat", "touch"):
+        if act == "carry" and (o := byid.get(to)) is not None and o is not p and standing:  # up in their arms: sat on the forward one, clear of their face
+            d = 1 if o["x"] > p["x"] else -1
+            add(p, f, flip=d < 0)
+            add(p, f, ease=10, pose={**POSES["carry"], **{j: v for j, v in reach_to(60, -70).items() if j.endswith("right")}}, _keep=True)
+            add(o, f + 4, flip=d > 0)  # facing them, an arm round their neck, feet off the ground
+            add(o, f + 4, ease=12, pose={**LEGS_RIDE, **POSES["rest"], **{j: v for j, v in reach_to(50, -95).items() if j.endswith("right")}},
+                transform={"x": p["x"] + d * 70 * s, "y": p["y"] - 40 * s, "rotation": 0}, gait="ride")
+            o["item"].setdefault("layer", []).append([f + 4, z_at(p["item"], f + 4) + 0.5])
+            carried[id(p)] = (o, d * 70 * s)
+            o["x"] = p["x"] + d * 70 * s
+        elif act in ("pray", "raise", "reach", "bless", "read", "carry", "eat", "touch"):
             transient(p, f, POSES[act], {"pray": 70, "read": 70, "carry": 70, "touch": 80}.get(act, 45))
         elif act in ("kneel", "sit", "stand", "meditate"):
             seat = min((t for t in things.values() if t["art"] in SEATS and abs(t["x"] - p["x"]) < 260 and not any(q is not p and abs(q["x"] - t["x"]) < 60 for q in people)),
@@ -980,7 +989,8 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 add(p, f, ease=12, pose={**LEGS_STAND, **rest_arms("stand")}, transform={"y": p["y"], "rotation": 0})
                 f += 14
             dx =(target - p["x"]) if target is not None else (100 if act == "walk" else 200) * s * (1 if p["x"] < 960 else -1)
-            for q in sorted((q for q in people if q is not p), key=lambda q: abs(q["x"] - p["x"])):  # personal space: never end inside someone
+            load = carried.pop(id(p), None)
+            for q in sorted((q for q in people if q is not p and q is not (load or [None])[0] and (q["item"].get("exit_frame") or end_f + 1) > f), key=lambda q: abs(q["x"] - p["x"])):  # personal space: never end inside someone still here
                 tx, (qx, room) = p["x"] + dx, lies_at(q, f)  # someone lying down takes up the length of their body
                 if abs(tx - qx) < 150 * s + room and (qx - p["x"]) * dx > 0 and abs(q["y"] - p["y"]) < 120:  # (not someone hanging below the edge)
                     dx = qx - (150 * s + room) * (1 if dx > 0 else -1) - p["x"]
@@ -989,6 +999,14 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 add(p, f, flip=dx < 0)  # walk forwards, never backwards
             add(p, f, ease=dur, transform={"x": p["x"] + dx}, gait=act)
             p["x"] += dx  # later lines act from where they stopped
+            if load:  # whoever they carry goes with them on the forward arm, and is set down beside them at the end
+                o, ox = load[0], abs(load[1]) * (1 if dx > 0 else -1)
+                add(o, f, flip=dx > 0)
+                add(o, f, ease=dur, transform={"x": p["x"] + ox}, gait="ride")
+                o["x"] = p["x"] + 1.6 * ox
+                add(o, f + dur, ease=12, pose={**LEGS_STAND, **POSES["rest"]}, transform={"x": o["x"], "y": o["y"]}, gait="walk")
+                o["item"]["layer"].append([f + dur + 12, o["item"]["z"]])
+                add(p, f + dur, ease=10, pose=rest_arms("stand"), _keep=True)
         elif act == "appear":
             p["item"].update(enter_frame=min(max(f, start_f), end_f), animation="fade")
         elif act == "vanish":
@@ -1220,17 +1238,21 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             x = bx if final or f >= b["frame"] + e else x + (bx - x) * (f - b["frame"]) / e
         return x
 
-    def land(th, x, f):  # it comes down at x, on a table if there is one, and bounces once
-        gy, u = rest_on(x, GF, [t for t in things.values() if t["art"] in SURFACE], th)
+    def land(th, x, f, lie=0, y=GF):  # let go at (x, y), it comes down on a table there if there is one and bounces once; `lie` (+-1): topples that way
+        gy, u = rest_on(x, y, [t for t in things.values() if t["art"] in SURFACE], th)
         th["item"].setdefault("rests", []).append([f, u["item"]["id"] if u else "floor"])  # from now on it rests there
-        th["item"]["beats"] += [{"frame": f, "ease": 9, "transform": {"x": x, "y": gy}},
+        l, _, r, b = art_box(th["art"])
+        gy -= ((r if lie > 0 else -l) - b) * th["s"] if lie else 0  # on its side its half-width is under the anchor
+        th["item"]["beats"] += [{"frame": f, "ease": 9, "transform": {"x": x, "y": gy, **({"rotation": 90 * lie} if lie else {})}},
                                 {"frame": f + 9, "ease": 4, "transform": {"y": gy - 14 * th["s"]}},
                                 {"frame": f + 13, "ease": 4, "transform": {"y": gy}}]
         th["x"], th["y"] = x, gy
 
-    def fall(th, p, f, x):  # out of the hand of someone standing at x: it lands by them
+    def fall(th, p, f, x):  # out of the hand of someone standing at x: it lands by them, a long thing flat on the ground
+        how = next((a[2] for a in attached if a[0] is th and a[4] is None), "hold")
         release(th, f)
-        land(th, x + 50 * p["s"] * (-1 if facing_left(p, f) else 1), f)
+        d, (w, h) = -1 if facing_left(p, f) else 1, prop_box(th["art"])
+        land(th, x + 50 * p["s"] * d, f, d if h > 1.5 * w else 0, x_at(p, f, "y", True) + carry_spot(th, p, how)[1])  # (from the hand: onto the rim or the table it is over)
 
     def pour(th, how, p, f):
         """Tip a vessel. One in the forward hand goes over the nearest cup (a step closer if need be), its spout above
@@ -1250,7 +1272,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         if cups and carry_spot(th, p, how)[0]:
             _, cx, cy, cup = min(cups, key=lambda c: c[0])
             (w, h), (_, ch), (out, up) = prop_box(th["art"]), prop_box(cup["art"]), GRIP.get(th["art"], HAND)
-            a, ox, oy, rim = math.radians(tip), (out + 0.5) * w * th["s"], -(1 - up) * h * th["s"], cy - ch * cup["s"]
+            a, ox, oy, rim = math.radians(tip), (out + 0.5) * w * th["s"], -(1 - up) * h * th["s"], cy - CUPS[cup["art"]] * ch * cup["s"]
             sx, sy = ox * math.cos(a) - oy * math.sin(a), ox * math.sin(a) + oy * math.cos(a)  # the spout from the hand, once tipped
             if not moving(p, f):
                 d = 1 if cx > p["x"] else -1
@@ -1261,13 +1283,13 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                     add(p, f, ease=dur, transform={"x": p["x"] + gap}, gait="walk")
                     p["x"], f = p["x"] + gap, f + dur
             x0, y0 = p["x"], x_at(p, f, "y", True)
-            arm = {j: v for j, v in reach_to((cx - d * sx - x0) * d / s, (rim - 20 - sy - y0) / s).items() if j.endswith("right")}
+            arm = {j: v for j, v in reach_to((cx - d * sx - x0) * d / s, (rim - 12 - sy - y0) / s).items() if j.endswith("right")}
             hx, hy = hand(arm)
             x1, y1 = x0 + d * (hx * s + sx), y0 + hy * s + sy
             add(p, f, ease=10, pose={**arm, "head": 6}, _keep=True)
             add(p, f + 72, ease=12, pose=at_ease(p, f), _keep=True)
             if abs(x1 - cx) < 0.4 * prop_box(cup["art"])[0] * cup["s"] + 4 and y1 < rim and f + 24 < end_f:
-                length = cy - 0.35 * ch * cup["s"] - y1
+                length = cy - 0.35 * CUPS[cup["art"]] * ch * cup["s"] - y1
                 extra_props.append({"id": f"{th['item']['id']}-pour{f}", "asset": "teastream", "transform": {"x": round(x1, 1), "y": round(y1 + length, 1), "scale": round(length / 100, 3), "rotation": 0},
                                     "flip": False, "z": cup["item"]["z"] - 0.1, "enter_frame": f + 20, "exit_frame": min(end_f, f + 70), "animation": "fade", "beats": []})
         else:  # nothing to fill: it runs over the lip to the ground (or down a sleeve)
@@ -1302,7 +1324,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                     break
         if it.get("ropes"):
             it["ropes"][1] = min(it["ropes"][1], f)
-        it["beats"].append({"frame": f + 4, "ease": 12, "transform": {"x": x_at(p, f + 4) + dx * side(p, f + 4), "y": x_at(p, f + 4, "y", True) + dy, "scale": ps}})
+        it["beats"].append({"frame": f + 4, "ease": 12, "transform": {"x": x_at(p, f + 4) + dx * side(p, f + 4), "y": x_at(p, f + 4, "y", True) + dy, "scale": ps, "rotation": 0}})  # (upright again, if it fell)
         # in the hands: in front of the holder; across the shoulders: behind the head. Only from the grip (`layer`):
         # lying on the ground it stays behind whoever passes it
         it.setdefault("layer", []).append([f + 4, z_at(p["item"], f + 4) + (-0.5 if kind == "shoulder" else 0.5)])
@@ -1619,8 +1641,11 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
                 continue
             off = on_word.get((who, li, "exit"), "")
             if who in byid:
-                p = byid[who]
-                go_off(p["item"], p["x"], p["y"], p["s"], how, at_word(off, on_verb(ws, how) or f0 + 4) + 3 * k, True)
+                p, fo = byid[who], at_word(off, on_verb(ws, how) or f0 + 4) + 3 * k
+                if how in (None, "walk", "run") and posture(p["item"]["beats"], fo) != "stand":  # sitting or kneeling: on their feet first
+                    add(p, fo, ease=12, pose={**LEGS_STAND, **rest_arms("stand")}, transform={"y": p["y"], "rotation": 0})
+                    fo += 14
+                go_off(p["item"], p["x"], p["y"], p["s"], how, fo, True)
             elif who == "crowd":
                 for j, c in enumerate(crowd):
                     go_off(c, c["rig"]["transform"]["x"], c["rig"]["transform"]["y"], 1, how, at_word(off, f0 + 4) + 5 * j, True)

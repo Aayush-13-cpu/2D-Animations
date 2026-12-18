@@ -154,6 +154,28 @@ class Holding(unittest.TestCase):
         self.assertEqual(end[1], 1100)
         self.assertLessEqual(end[0] - end[1], 90 * 2.7)
 
+    def test_carried_across_and_set_down(self):  # up in his arms for the walk, on her feet beside him at its end
+        people, _ = self.staged([{"say": "And Tanzan picks her up in his arms and he does not even look at the mud", "actors": ["tanzan", "girl"], "action": {"tanzan": "carry:girl"}},
+                                 {"say": "He carries her right across the mud and puts her down on the other side", "actors": ["tanzan", "girl"], "action": {"tanzan": "walk:1400"}}],
+                                [{"who": "tanzan", "x": 500}, {"who": "girl", "x": 760, "dir": "left"}], [])
+        him, her = (next(v for k, v in people.items() if who in k) for who in ("tanzan", "girl"))
+        walk = next(b for b in him["beats"] if b.get("gait") == "walk" and b["transform"]["x"] == 1400)
+        mid, end = walk["frame"] + walk["ease"] // 2, walk["frame"] + walk["ease"] + 14
+        self.assertLess(qa.at(her, mid)["y"], 850 - 40)  # off the ground, going with him
+        self.assertLess(abs(qa.at(her, mid)["x"] - qa.at(him, mid)["x"]), 130)
+        self.assertEqual(qa.at(her, end)["y"], 850)  # set down, beside him
+        self.assertGreater(qa.at(her, end)["x"], 1400)
+
+    def test_dropped_things_land_where_they_fall(self):  # a broom lies down; a bowl let go over the table stays on it
+        _, props = self.staged([{"say": "He picks up the broom and the bowl and he looks at them both for a while", "actors": ["nanin"], "action": {"nanin": "hold:broom"}},
+                                {"say": "Then he lets the broom fall down on the floor and he walks over here", "actors": ["nanin"], "action": {"nanin": "drop:broom+hold:bowl"}},
+                                {"say": "And he puts the bowl down on the table in front of him very gently", "actors": ["nanin"], "action": {"nanin": "drop:bowl"}}],
+                               [{"who": "nanin", "x": 600}], [{"art": "broom", "x": 600}, {"art": "table", "x": 820, "s": 1.5}, {"art": "bowl", "x": 700}])
+        broom, bowl = (next(v for k, v in props.items() if k.endswith(art)) for art in ("broom", "bowl"))
+        self.assertEqual(abs(qa.at(broom, 10 ** 6)["rotation"]), 90)
+        self.assertEqual(bowl["rests"][-1][1], next(k for k in props if k.endswith("table")))
+        self.assertEqual(broom["rests"][-1][1], "floor")
+
 
 class ReferenceGate(unittest.TestCase):  # review/gate.py: the reference passes its own bars, a still slow film fails
     def test_bars(self):

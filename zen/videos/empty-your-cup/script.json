@@ -826,7 +826,7 @@
        "move": {
         "t": "run:1300@railways"
        },
-       "graphic": "year:1868~doors+list:train=railways~railways/bulb=telegraphs~telegraphs/books=universities~universities",
+       "graphic": "year:1868~doors+list:train=railways~railways/letter=telegraphs~telegraphs/books=universities~universities",
        "offscreen": [
         "warlord"
        ]
@@ -1301,8 +1301,11 @@
        },
        "intensity": 2,
        "action": {
-        "warlord": "walk:1200@furious+kneel:hut@crawls"
+        "warlord": "walk:1390@furious+kneel:hut@crawls"
        },
+       "exit": [
+        "warlord:vanish@say"
+       ],
        "pause": 0.4
       }
      ]
@@ -1330,11 +1333,11 @@
      ],
      "props": [
       {
-       "art": "lily",
+       "art": "budvase",
        "x": 940.0,
        "id": "flower",
        "y": 850.0,
-       "s": 1.5
+       "s": 1.4
       }
      ],
      "lines": [
@@ -1399,7 +1402,7 @@
       },
       {
        "who": "girl",
-       "x": 1240.0,
+       "x": 700.0,
        "flip": true
       }
      ],
@@ -1418,16 +1421,18 @@
        "by": "narrator",
        "actors": [
         "tanzan",
-        "ekido"
+        "ekido",
+        "girl"
        ],
        "emotion": {
         "tanzan": "joy",
-        "ekido": "worried"
+        "ekido": "worried",
+        "girl": "worried"
        },
        "intensity": 3,
        "action": {
-        "tanzan": "walk:640@monks",
-        "ekido": "walk:420@monks"
+        "tanzan": "walk:460@monks",
+        "ekido": "walk:260@monks"
        },
        "enter": [
         "tanzan:walk",
@@ -1467,7 +1472,7 @@
        },
        "intensity": 3,
        "action": {
-        "tanzan": "walk:1000@come",
+        "tanzan": "reach:girl@come",
         "ekido": "cower@come"
        }
       },
@@ -1486,7 +1491,7 @@
        },
        "intensity": 3,
        "action": {
-        "tanzan": "hug:girl@picks",
+        "tanzan": "carry:girl@picks+walk:1300@allowed",
         "ekido": "point:tanzan@arms"
        },
        "offscreen": [
@@ -1509,7 +1514,7 @@
        "intensity": 2,
        "action": {
         "girl": "bow:tanzan@down",
-        "tanzan": "walk:1480@walks",
+        "tanzan": "walk:1760@walks",
         "ekido": "shake"
        },
        "graphic": "whistle:tanzan~whistling",
@@ -1683,13 +1688,7 @@
      "cast": [
       {
        "who": "student",
-       "x": 960.0,
-       "acts": [
-        {
-         "do": "sit",
-         "at": 0
-        }
-       ]
+       "x": 960.0
       }
      ],
      "props": [
@@ -1714,7 +1713,7 @@
        "action": {
         "student": "hold:suitcase@insult"
        },
-       "graphic": "list:bolt=an insult~insult/letter=a mistake~mistake/@townslady=a quarrel~quarrel"
+       "graphic": "list:impact=an insult~insult/letter=a mistake~mistake/@townslady=a quarrel~quarrel"
       },
       {
        "say": "How many years have you been walking away from that crossing?",

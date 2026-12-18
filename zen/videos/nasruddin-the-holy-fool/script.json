@@ -908,7 +908,7 @@
        "art": "donkey",
        "x": 620.0,
        "y": 850.0,
-       "s": 1.0
+       "s": 1.2
       }
      ],
      "lines": [
@@ -1083,8 +1083,8 @@
      "era": "levant"
     },
     {
-     "place": "farm",
-     "sky": "day",
+     "place": "garden",
+     "sky": "dusk",
      "fx": [],
      "cast": [
       {
@@ -1099,10 +1099,17 @@
      ],
      "props": [
       {
-       "art": "donkey",
-       "x": 1680.0,
-       "id": "braying",
+       "art": "hut",
+       "x": 1560.0,
+       "id": "barn",
        "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "donkey",
+       "x": 1720.0,
+       "id": "braying",
+       "y": 838.0,
        "s": 1.2
       }
      ],
@@ -1163,6 +1170,9 @@
         "neighbour": "point:braying@behind",
         "nasruddin": "cower@loud"
        },
+       "enter": [
+        "braying:pop@bray"
+       ],
        "move": {
         "braying": "hop@loud"
        },
@@ -1186,7 +1196,8 @@
        },
        "pause": 1.2
       }
-     ]
+     ],
+     "era": "levant"
     }
    ]
   },
@@ -1618,8 +1629,8 @@
        },
        "intensity": 2,
        "action": {
-        "host": "hug:nasruddin@seat",
-        "nasruddin": "sit@table"
+        "nasruddin": "sit@table",
+        "host": "hold:bowl@brings"
        }
       },
       {
@@ -2153,6 +2164,27 @@
       {
        "art": "bread",
        "x": 420.0
+      },
+      {
+       "art": "seed",
+       "x": 560.0,
+       "id": "k1",
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "seed",
+       "x": 640.0,
+       "id": "k2",
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "seed",
+       "x": 720.0,
+       "id": "k3",
+       "y": 850.0,
+       "s": 1.3
       }
      ],
      "lines": [
@@ -2169,9 +2201,14 @@
        },
        "intensity": 2,
        "action": {
-        "nasruddin": "hold:bread@crumbs+walk:700@house",
+        "nasruddin": "hold:bread@evening+walk:820@house",
         "neighbour": "look:nasruddin"
        },
+       "enter": [
+        "k1:pop@throwing",
+        "k2:pop@crumbs",
+        "k3:pop@ground"
+       ],
        "graphic": "think:nasruddin/hut~house"
       },
       {
@@ -2526,6 +2563,7 @@
       {
        "art": "moon",
        "x": 1400.0,
+       "id": "skymoon",
        "y": 240.0,
        "s": 1.5
       }
@@ -2557,7 +2595,7 @@
        },
        "intensity": 2,
        "action": {
-        "nasruddin": "hold:rope@rope+work@pulls"
+        "nasruddin": "hold:rope@rope+walk:740@throws+drop:rope@down+reach:well@pulls"
        },
        "pause": 0.4
       },
@@ -2572,13 +2610,13 @@
        },
        "intensity": 3,
        "action": {
-        "nasruddin": "drop:rope@snaps+fall@back"
+        "nasruddin": "fall@back+look:skymoon@sky"
        },
        "exit": [
-        "drowned:vanish@snaps"
+        "drowned:vanish@snaps",
+        "rope:vanish@snaps"
        ],
-       "pause": 0.8,
-       "graphic": "think:nasruddin/moon~sky"
+       "pause": 0.8
       },
       {
        "say": "That was hard work. But I got it back up there.",
@@ -2769,7 +2807,7 @@
        "art": "pot",
        "x": 860.0,
        "id": "hung",
-       "y": 560.0,
+       "y": 660.0,
        "s": 1.5
       },
       {
@@ -3267,11 +3305,11 @@
       },
       {
        "who": "friend",
-       "x": 560.0
+       "x": 500.0
       },
       {
        "who": "stranger",
-       "x": -200.0
+       "x": 700.0
       }
      ],
      "props": [
@@ -3283,7 +3321,7 @@
       },
       {
        "art": "bowl",
-       "x": 800.0,
+       "x": 960.0,
        "id": "b1",
        "y": 772.0,
        "s": 1.2
@@ -3305,7 +3343,10 @@
        "action": {
         "friend": "sit@hare",
         "nasruddin": "reach:friend@soup"
-       }
+       },
+       "exit": [
+        "friend:vanish@table"
+       ]
       },
       {
        "say": "The next week, a stranger knocks. I'm a friend of the man who brought the hare. He gets soup too.",
@@ -3322,14 +3363,10 @@
        },
        "intensity": 2,
        "action": {
-        "nasruddin": "wave:stranger@soup",
-        "stranger": "walk:560"
+        "nasruddin": "wave:stranger@soup"
        },
        "enter": [
         "stranger:walk@knocks"
-       ],
-       "exit": [
-        "friend:walk@next"
        ]
       },
       {
@@ -3363,7 +3400,7 @@
        },
        "intensity": 2,
        "action": {
-        "nasruddin": "hold:b1@bowl+give:b1:stranger@water"
+        "nasruddin": "hold:b1@puts+look:stranger@bowl+drop:b1@water"
        }
       },
       {
@@ -3652,7 +3689,7 @@
        "art": "key",
        "x": 1120.0,
        "y": 850.0,
-       "s": 2.4
+       "s": 1.4
       }
      ],
      "lines": [

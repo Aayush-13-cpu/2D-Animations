@@ -273,14 +273,16 @@ def props(m: dict) -> list[tuple[str, str, str]]:
                     if abs(abs(tr["x"] - ht["x"]) - abs(dx)) > 12 or abs(tr["y"] - (ht["y"] + dy)) > 12:
                         found.setdefault("hand", f"{p['id']} is {tr['x'] - ht['x']:.0f}/{tr['y'] - ht['y']:.0f} from {held[0]}'s feet, not in the hand (frame {f})")
                 rest = next((r for fr, r in reversed(p.get("rests") or []) if fr <= f), p.get("rest"))  # dropped: where it landed
-                if not held and not busy and rest == "floor" and tr["y"] < GF - 2:
-                    found.setdefault("float", f"{p['id']} floats {GF - tr['y']:.0f} above the floor (frame {f})")
+                sn, cs = math.sin(math.radians(tr["rotation"])), math.cos(math.radians(tr["rotation"]))
+                low = tr["y"] + (max(x * sn + y * cs for x in (l, r) for y in (t, b)) - b) * sc  # its lowest edge (a dropped broom lies on its side)
+                if not held and not busy and rest == "floor" and low < GF - 2:
+                    found.setdefault("float", f"{p['id']} floats {GF - low:.0f} above the floor (frame {f})")
                 elif not held and not busy and rest in items:
                     u = items[rest]
                     ut = at(u, f)
                     top, half = adapt.SURFACE.get(u["asset"], (-adapt.art_box(u["asset"])[1], 30))  # a stand: its top is its height
-                    if abs(tr["y"] - (ut["y"] - top * ut["scale"])) > 3 or abs(tr["x"] - ut["x"]) > half * ut["scale"] + 2:
-                        found.setdefault("float", f"{p['id']} is off its support {u['id']} by {ut['y'] - top * ut['scale'] - tr['y']:.0f} (frame {f})")
+                    if abs(low - (ut["y"] - top * ut["scale"])) > 3 or abs(tr["x"] - ut["x"]) > half * ut["scale"] + 2:
+                        found.setdefault("float", f"{p['id']} is off its support {u['id']} by {ut['y'] - top * ut['scale'] - low:.0f} (frame {f})")
                 if p["asset"] in adapt.HANDHELD and "-dress" not in p["id"] and (b - t) * sc > adapt.HAND_MAX:
                     found.setdefault("giant", f"{p['id']} is {(b - t) * sc:.0f} tall: a hand-held thing bigger than a person's torso")
                 cos, sin = math.cos(math.radians(tr["rotation"])), math.sin(math.radians(tr["rotation"]))

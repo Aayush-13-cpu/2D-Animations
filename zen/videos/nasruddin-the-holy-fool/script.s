@@ -69,7 +69,7 @@ props: donkey@1000,850,1.2
 [a=crowd,nasruddin,son e=crowd:amused,nasruddin:despair,son:weary d=crowd:laugh@fools,nasruddin:walk:780,son:walk:520 m=donkey:walk:1120] Fools! say the next. They have a donkey, and they walk!
 -- city day era=levant
 cast: nasruddin@620 son@960 crowd~crowd@1560*6
-props: donkey@620,850,1
+props: donkey@620,850,1.2
 [a=nasruddin,son,crowd e=nasruddin:despair,son:weary,crowd:shocked d=nasruddin:shoulder:donkey@carrying,son:raise@carrying,crowd:point@town] And that's how they come into town, carrying the donkey.
 [son>nasruddin e=son:worried,nasruddin:weary d=son:reach:nasruddin@done] Father, what should we have done?
 [nasruddin>son e=nasruddin:love,son:curious d=nasruddin:drop:donkey+hug:son@somebody t p=1.5] Whatever you do, somebody will be ashamed of you. So please yourself, and be kind to the donkey.
@@ -81,12 +81,12 @@ props: donkey@760,850,1.2
 [neighbour>nasruddin e=neighbour:worried d=neighbour:walk:1240] Mulla, you're the wrong way round!
 [nasruddin>neighbour e=nasruddin:calm d=nasruddin:raise@rude g=list:@child=my_back_to_them~back/donkey=their_backs_to_me~theirs] If I face the front, my students get my back, which is rude. If they walk ahead, I get theirs.
 [nasruddin>neighbour e=nasruddin:joy,neighbour:despair d=nasruddin:bless:neighbour@everybody,neighbour:cower p=1] This way, everybody is polite.
--- farm day
+-- garden dusk era=levant
 cast: nasruddin@640 neighbour@1080<
-props: braying=donkey@1680,850,1.2
+props: barn=hut@1560,850,1.3 braying=donkey@1720,838,1.2
 [neighbour>nasruddin e=neighbour:happy,nasruddin:worried in=neighbour:walk d=neighbour:wave:nasruddin@borrow] Mulla, could I borrow that donkey of yours?
 [nasruddin>neighbour e=nasruddin:sad d=nasruddin:raise@lent o=donkey] I'm so sorry. I've lent it to my brother.
-[a=neighbour,nasruddin e=neighbour:cunning,nasruddin:shocked d=neighbour:point:braying@behind,nasruddin:cower@loud m=braying:hop@loud g=sing:neighbour~loud] And at that moment, from behind the barn, the donkey begins to bray, long and loud.
+[a=neighbour,nasruddin e=neighbour:cunning,nasruddin:shocked in=braying:pop@bray d=neighbour:point:braying@behind,nasruddin:cower@loud m=braying:hop@loud g=sing:neighbour~loud] And at that moment, from behind the barn, the donkey begins to bray, long and loud.
 [nasruddin>neighbour e=nasruddin:rage,neighbour:shame d=nasruddin:walk:820@believe p=1.2] So who are you going to believe? Me, or a donkey?
 
 == The Pot That Died | A matter of logic
@@ -119,7 +119,7 @@ props: table@1240,850,1.6 bread@1240,766,1.2
 cast: nasruddin~nasruddin_coat@-200 host@1100< crowd~crowd@1560*6
 props: table@860,850,1.6 bowl@860,760,1.3
 [a=nasruddin,host,crowd e=nasruddin:pride,host:joy,crowd:awe in=nasruddin:walk d=nasruddin:walk:620@back,host:bow:nasruddin@fur,crowd:bow@fur] And he comes back, in a magnificent coat, trimmed with fur.
-[a=host,nasruddin e=host:love,nasruddin:calm d=host:hug:nasruddin@seat,nasruddin:sit@table] Now they bow. Now he has the best seat at the table, and the host brings him the soup himself.
+[a=host,nasruddin e=host:love,nasruddin:calm d=nasruddin:sit@table,host:hold:bowl@brings] Now they bow. Now he has the best seat at the table, and the host brings him the soup himself.
 [a=nasruddin,host,crowd e=nasruddin:serene,host:shocked,crowd:shocked d=nasruddin:hold:bowl@bowl+pour@pours,host:cower@sleeve] Nasruddin takes the bowl. And he pours it, slowly, down his own sleeve.
 [nasruddin e=nasruddin:love d=nasruddin:bless@eat p=0.8] Eat, my coat. Eat.
 [host>nasruddin e=host:shocked,nasruddin:calm d=host:reach:nasruddin@doing] Mulla! What are you doing?
@@ -159,8 +159,8 @@ props: books@560,912,1.4 sea=water@960,1160,1
 == Keeping the Lions Away | It works
 -- hills dusk
 cast: nasruddin@420 neighbour@1200<
-props: bread@420
-[a=nasruddin,neighbour e=nasruddin:determined,neighbour:curious d=nasruddin:hold:bread@crumbs+walk:700@house,neighbour:look:nasruddin g=think:nasruddin/hut~house] Every evening, he walks round and round his house, throwing crumbs on the ground.
+props: bread@420 k1=seed@560,850,1.3 k2=seed@640,850,1.3 k3=seed@720,850,1.3
+[a=nasruddin,neighbour e=nasruddin:determined,neighbour:curious in=k1:pop@throwing,k2:pop@crumbs,k3:pop@ground d=nasruddin:hold:bread@evening+walk:820@house,neighbour:look:nasruddin g=think:nasruddin/hut~house] Every evening, he walks round and round his house, throwing crumbs on the ground.
 [neighbour>nasruddin e=neighbour:worried d=neighbour:walk:1060] What on earth is that for?
 [nasruddin>neighbour e=nasruddin:pride d=nasruddin:raise@lions g=think:nasruddin/@lioness~lions] It keeps the lions away.
 [neighbour>nasruddin e=neighbour:amused d=neighbour:laugh@thousand o=lion] But there isn't a lion for a thousand miles!
@@ -186,10 +186,10 @@ props: c1=cup@860,850,1.4
 == The Moon in the Well | A rescue
 -- garden night fx=fireflies
 cast: nasruddin@420
-props: well@860,850,1.7 rope@420 drowned=moon@860,738,0.55 moon@1400,240,1.5
+props: well@860,850,1.7 rope@420 drowned=moon@860,738,0.55 skymoon=moon@1400,240,1.5
 [a=nasruddin e=nasruddin:fear d=nasruddin:walk:640@well+look:well@well g=think:nasruddin/moon~moon] One night he looks down a well, and gets a terrible fright. The moon has fallen in.
-[a=nasruddin e=nasruddin:determined d=nasruddin:hold:rope@rope+work@pulls p=0.4] He finds a rope, and throws it down, and it catches on a stone. And he pulls, and he pulls.
-[a=nasruddin e=nasruddin:joy out=drowned:vanish@snaps d=nasruddin:drop:rope@snaps+fall@back g=think:nasruddin/moon~sky p=0.8] The rope snaps. He lands flat on his back. And there it is, up in the sky, where it belongs.
+[a=nasruddin e=nasruddin:determined d=nasruddin:hold:rope@rope+walk:740@throws+drop:rope@down+reach:well@pulls p=0.4] He finds a rope, and throws it down, and it catches on a stone. And he pulls, and he pulls.
+[a=nasruddin e=nasruddin:joy out=drowned:vanish@snaps,rope:vanish@snaps d=nasruddin:fall@back+look:skymoon@sky p=0.8] The rope snaps. He lands flat on his back. And there it is, up in the sky, where it belongs.
 [nasruddin e=nasruddin:pride d=nasruddin:stand@hard+raise@back p=1] That was hard work. But I got it back up there.
 [a=nasruddin e=nasruddin:serene d=nasruddin:bow@proud g=list:sun=the_sunrise~sunrise/cloud=the_weather~weather/@teen=the_children~children] What have you been proud of lately, that was going to happen anyway? The sunrise? The weather? Your children growing up?
 
@@ -205,7 +205,7 @@ props: purse@1080
 [nasruddin>friend e=nasruddin:calm,friend:happy d=nasruddin:bow:friend@quite+reach:friend@dinner p=0.5] Quite right. You must come to my house, and have dinner.
 -- room night era=levant
 cast: nasruddin@1100< friend@560 wife@1440<
-props: hung=pot@860,560,1.5 candle@860,850,1.1
+props: hung=pot@860,660,1.5 candle@860,850,1.1
 [a=friend,nasruddin,wife e=friend:weary,nasruddin:calm,wife:amused d=friend:sit@eight,nasruddin:look:hung,wife:laugh in=hung:lower@midnight g=stamp:MIDNIGHT~midnight] He arrives at six. At eight, there's no dinner. At ten, there's no dinner. At midnight, he goes to look.
 [friend>nasruddin e=friend:rage,nasruddin:calm d=friend:stand@candle+point:candle@candle] You've hung the pot from the ceiling, and lit one candle under it! That will never cook!
 [nasruddin>friend e=nasruddin:joy,friend:shame d=nasruddin:bless:friend@warm,friend:cower@warm p=1.5] Be patient. If a candle can warm a man from the next mountain, it can boil a soup.
@@ -240,12 +240,12 @@ cast: nasruddin@620 crowd~crowd@1340*14
 
 == The Soup of the Soup | A hare for dinner
 -- room dusk era=levant
-cast: nasruddin@1100< friend@560 stranger@-200
-props: table@840,850,1.5 b1=bowl@800,772,1.2
-[a=friend,nasruddin e=friend:happy,nasruddin:happy d=friend:sit@hare,nasruddin:reach:friend@soup] A friend brings him a hare from the country, and soon there's a wonderful soup on the table.
-[a=stranger,nasruddin,friend e=stranger:hope,nasruddin:calm out=friend:walk@next in=stranger:walk@knocks d=nasruddin:wave:stranger@soup,stranger:walk:560] The next week, a stranger knocks. I'm a friend of the man who brought the hare. He gets soup too.
+cast: nasruddin@1100< friend@500 stranger@700
+props: table@840,850,1.5 b1=bowl@960,772,1.2
+[a=friend,nasruddin e=friend:happy,nasruddin:happy out=friend:vanish@table d=friend:sit@hare,nasruddin:reach:friend@soup] A friend brings him a hare from the country, and soon there's a wonderful soup on the table.
+[a=stranger,nasruddin,friend e=stranger:hope,nasruddin:calm in=stranger:walk@knocks d=nasruddin:wave:stranger@soup] The next week, a stranger knocks. I'm a friend of the man who brought the hare. He gets soup too.
 [a=stranger,nasruddin e=stranger:pride,nasruddin:weary d=stranger:sit@friend,nasruddin:shake@friend g=many:@beggar/12/friends~friend] The week after that, it's a friend of the friend of the man who brought the hare.
-[a=nasruddin,stranger e=nasruddin:cunning,stranger:surprise d=nasruddin:hold:b1@bowl+give:b1:stranger@water] So Nasruddin puts down a bowl of hot water.
+[a=nasruddin,stranger e=nasruddin:cunning,stranger:surprise d=nasruddin:hold:b1@puts+look:stranger@bowl+drop:b1@water] So Nasruddin puts down a bowl of hot water.
 [stranger>nasruddin e=stranger:shocked d=stranger:look:nasruddin+stand@this] What is this?
 [nasruddin>stranger e=nasruddin:happy,stranger:shame d=nasruddin:bow:stranger@soup p=1.5] That's the soup of the soup of the hare.
 -- lecturehall night
@@ -268,7 +268,7 @@ props: lamp@800,600,1.4
 [a=nasruddin,viewer e=nasruddin:hope,viewer:curious d=viewer:hold:lamp@lamp+give:lamp:nasruddin@take p=1] Yes. That's the only thing that was ever wrong with it. So take the lamp, and go in.
 -- indhome night
 cast: nasruddin@420
-props: lamp@420 key@1120,850,2.4
+props: lamp@420 key@1120,850,1.4
 [a=nasruddin e=nasruddin:hope d=nasruddin:hold:lamp@small+walk:960@nobody p=1] It's small in there, and nobody has swept for years. Nobody is watching. There's no applause.
 [a=nasruddin e=nasruddin:awe d=nasruddin:kneel:key@floor+look:key p=1.5] And there, on the floor, exactly where he dropped it.
 [a=nasruddin e=nasruddin:joy d=nasruddin:hold:key@looking q=ask:What_are_you_looking_for_under_the_lamp? p=2] What have you been looking for out there, just because the light was better?
