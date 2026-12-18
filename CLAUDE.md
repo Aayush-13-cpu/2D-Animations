@@ -151,7 +151,7 @@ Execute one phase at a time. Stop and wait for user confirmation after each phas
 - **Scripts:** `<genre>/videos/<id>/script.json` in the genre's format (write to `<genre>/reference/brief.md`) (`schemas/script_schema.py`): a detailed character
   bible, then chapters -> scenes -> lines; every line (one sentence or utterance) names its speaker, actors, each
   actor's emotion (26, intensity 1-3) and action. Nothing is guessed from the wording, so fix staging in the script.
-  `order` sets each channel's queue. Do not depict Osho as a character: tell traditional parables in our own words.
+  `order` sets each channel's queue. Osho appears only as the teller of his own teaching films (`osho~osho_robe` in his chair at an evening talk; his ideas in our own words, never quoted) and in the-life-of-osho; nobody else may look like him. Parables are told in our own words.
 - **Current list:** gospel 10 (prodigal son, good samaritan, storms on the sea, Jericho, Lazarus, sermon on the mount,
   feeding of the 5000, woman at the well, parables of the kingdom, talents and ten lamps); zen 10 (empty boat, empty
   your cup, Nasruddin, lion/sheep, be a light, farmer who said maybe, man who ran from his shadow, this too shall pass,

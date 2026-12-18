@@ -1,0 +1,1963 @@
+{
+ "format": "zen/1",
+ "id": "let-the-mud-settle",
+ "title": "Let the Mud Settle",
+ "channel": "osho",
+ "order": 6,
+ "logline": "The Buddha is thirsty, and the only stream has just been churned into mud by a line of carts. He sends his friend back to it twice. Osho told this story for years as the whole of meditation: you cannot clean the mind by stirring it, only by sitting beside it and watching.",
+ "style": "philosophical ink and paper animation",
+ "standard": 2,
+ "characters": {
+  "osho": {
+   "name": "Osho",
+   "art": "osho",
+   "role": "The teacher who tells the story",
+   "description": "An Indian teacher, 1931 to 1990, who spoke every evening for decades and kept coming back to one word: watching.",
+   "look": "A long grey beard, a bald crown, a white robe.",
+   "personality": "Amused, unhurried, very still.",
+   "acting": "Sits in his chair, one hand moving slowly.",
+   "aliases": [
+    "the teacher",
+    "the master"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_fable",
+   "speed": 0.84,
+   "archetype": "other",
+   "teaching": "You are not the traffic"
+  },
+  "buddha": {
+   "name": "Buddha",
+   "art": "buddha",
+   "role": "The teacher who is thirsty",
+   "description": "Siddhartha Gautama, walking the roads of northern India about twenty-five centuries ago.",
+   "look": "A shaved head, a saffron robe.",
+   "personality": "Calm, quietly playful.",
+   "acting": "Sits under trees, sends people back.",
+   "aliases": [
+    "the Buddha"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_george",
+   "speed": 0.86,
+   "archetype": "monk",
+   "teaching": "The mud settles by itself"
+  },
+  "ananda": {
+   "name": "Ananda",
+   "art": "monk",
+   "role": "The friend who fetches the water",
+   "description": "The Buddha's cousin, who looked after him for twenty-five years.",
+   "look": "A dark red robe, an orange sash.",
+   "personality": "Eager, practical, a fixer.",
+   "acting": "Hurries, then learns to wait.",
+   "aliases": [
+    "his friend",
+    "his cousin"
+   ],
+   "default_emotion": "love",
+   "voice": "bm_daniel",
+   "speed": 0.97,
+   "archetype": "seeker",
+   "teaching": "Doing nothing is the hardest work"
+  },
+  "carter": {
+   "name": "Carter",
+   "art": "servant",
+   "role": "The carts that churn the stream",
+   "description": "A merchant hauling goods across the ford.",
+   "look": "A cloth cap, a plain tunic.",
+   "personality": "In a hurry.",
+   "acting": "Shouts at the oxen.",
+   "aliases": [
+    "the carter",
+    "the driver"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_eric",
+   "speed": 0.98,
+   "archetype": "everyman",
+   "teaching": "The world will always stir things up"
+  },
+  "viewer": {
+   "name": "Viewer",
+   "art": "teen",
+   "role": "You, at two in the morning",
+   "description": "A young person in our own time whose mind will not switch off.",
+   "look": "Spiky hair, a red top.",
+   "personality": "Tired and wired.",
+   "acting": "Scrolls, turns over, sits up.",
+   "aliases": [
+    "the viewer"
+   ],
+   "default_emotion": "weary",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "archetype": "seeker",
+   "teaching": "Who is watching the thoughts?"
+  }
+ },
+ "chapters": [
+  {
+   "title": "Clear Water",
+   "ref": "A stream in northern India",
+   "scenes": [
+    {
+     "place": "indriver",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "ananda",
+       "x": 600.0
+      },
+      {
+       "who": "buddha",
+       "x": 1380.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "stream",
+       "x": 860.0,
+       "y": 850.0,
+       "s": 1.5
+      },
+      {
+       "art": "tree",
+       "x": 1480.0,
+       "y": 850.0,
+       "s": 2.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Ananda kneels at the stream, and he can see every stone on the bottom.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "awe",
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "kneel:stream@kneels",
+        "buddha": "meditate"
+       }
+      },
+      {
+       "say": "An hour ago, this was mud.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "ananda": "look:stream@hour"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "So tell me. What did you do to make it clean?",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "amused",
+        "ananda": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "reach:ananda@clean"
+       }
+      },
+      {
+       "say": "Nothing. I only waited.",
+       "by": "ananda",
+       "to": "buddha",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "shame",
+        "buddha": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "shake@nothing"
+       },
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "place": "bombayflat",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "bed",
+       "x": 920.0,
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "phone",
+       "x": 700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "It's two in the morning. The email. The rent. The thing somebody said at lunch.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@two"
+       },
+       "graphic": "list:letter=the email~email/coins=the rent~rent/phone=what they said~said"
+      },
+      {
+       "say": "And the harder you try to stop thinking, the louder it gets.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "viewer": "drop:phone@harder+sit@louder"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "You lie back on the bed. Calm down, you tell it. It has never once listened.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "lie@bed"
+       },
+       "pause": 1.2,
+       "graphic": "stamp:CALM DOWN~calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Man in the Chair",
+   "ref": "Pune, India",
+   "scenes": [
+    {
+     "place": "ashram",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1100.0,
+       "art": "osho_robe",
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 560.0,
+       "art": "crowd_orange",
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1100.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "For years, a teacher called Osho sat in a chair like this one every evening, and talked to whoever came.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "sit@evening",
+        "osho": "sit@sat+bless@talked"
+       },
+       "enter": [
+        "crowd:walk"
+       ]
+      },
+      {
+       "say": "He was born in a village in central India in 1931.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@born"
+       },
+       "graphic": "year:1931~born"
+      },
+      {
+       "say": "He taught philosophy at a university before he taught anything else.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@philosophy",
+        "crowd": "laugh@else"
+       }
+      },
+      {
+       "say": "From the nineteen seventies, people came to him in Pune from all over the world.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "bless@pune",
+        "crowd": "bow@world"
+       },
+       "graphic": "map:Pune~pune"
+      },
+      {
+       "say": "He talked about the Buddha, about Zen and the Upanishads, and he told a great many jokes.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@buddha",
+        "crowd": "laugh@jokes"
+       },
+       "graphic": "list:lotus=the Buddha~buddha/scroll=Zen~zen/books=the Upanishads~upanishads",
+       "offscreen": [
+        "buddha"
+       ]
+      },
+      {
+       "say": "But underneath all of it, he kept coming back to one word. Watching.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@word"
+       },
+       "pause": 1.0,
+       "graphic": "carve:WATCHING~watching"
+      },
+      {
+       "say": "He even invented loud, wild meditations for restless modern people, with shaking and dancing and shouting.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "raise@shaking",
+        "crowd": "dance@dancing"
+       }
+      },
+      {
+       "say": "But every one of them ended the same way. In silence, just watching.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "sit@silence",
+        "osho": "bless@silence"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "Meditation is not forcing the mind to be quiet.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@forcing"
+       }
+      },
+      {
+       "say": "Concentration is only another fight, and the mind is very good at fighting.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "point@concentration",
+        "crowd": "laugh@fighting"
+       }
+      },
+      {
+       "say": "You simply sit beside the mind, and you watch it.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@beside"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "And to show what he meant, he would tell an old story about the Buddha, and a stream.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@story"
+       },
+       "pause": 1.0,
+       "offscreen": [
+        "buddha"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Ford",
+   "ref": "Northern India, twenty-five centuries ago",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 560.0
+      },
+      {
+       "who": "ananda",
+       "x": 320.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1180.0,
+       "y": 850.0,
+       "s": 2.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "The Buddha is walking from village to village with Ananda, his cousin and his closest friend.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "ananda": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "walk:1000@village",
+        "ananda": "walk:760@village"
+       },
+       "enter": [
+        "buddha:walk",
+        "ananda:walk"
+       ]
+      },
+      {
+       "say": "It is a hot afternoon. Under a tree, the Buddha sits down, and says that he is thirsty.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "weary",
+        "ananda": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "sit@tree+point:ananda@thirsty"
+       }
+      },
+      {
+       "say": "We crossed a little stream a while back. Bring me some water from it.",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "ananda": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "point@back"
+       }
+      },
+      {
+       "say": "Ananda bows, and he's off at once.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "determined",
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "bow:buddha@bows"
+       },
+       "exit": [
+        "ananda:run@once"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "indriver",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "ananda",
+       "x": 300.0
+      },
+      {
+       "who": "carter",
+       "x": 1560.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "stream",
+       "x": 860.0,
+       "y": 850.0,
+       "s": 1.5
+      },
+      {
+       "art": "jar",
+       "x": -300.0
+      },
+      {
+       "art": "oxcart",
+       "x": 1560.0,
+       "y": 850.0,
+       "s": 0.95
+      },
+      {
+       "art": "puddle",
+       "x": 860.0,
+       "id": "mud",
+       "y": 866.0,
+       "s": 3.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "But as he reaches the stream, a line of carts is coming through it.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "carter"
+       ],
+       "emotion": {
+        "ananda": "happy",
+        "carter": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "hold:jar@stream+walk:560@carts",
+        "carter": "ride:oxcart"
+       },
+       "enter": [
+        "ananda:walk"
+       ],
+       "move": {
+        "oxcart": "walk:900@carts"
+       }
+      },
+      {
+       "say": "He's pleased with himself. It's a small job, and he'll do it quickly.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "hold:jar@job"
+       }
+      },
+      {
+       "say": "The wheels and the oxen churn it into thick brown mud, and the carts roll on.",
+       "by": "narrator",
+       "actors": [
+        "carter",
+        "ananda"
+       ],
+       "emotion": {
+        "carter": "angry",
+        "ananda": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "carter": "wave@oxen",
+        "ananda": "cower@mud"
+       },
+       "enter": [
+        "mud:pop@mud"
+       ],
+       "move": {
+        "oxcart": "walk:-500@roll"
+       }
+      },
+      {
+       "say": "Nobody could drink that.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "kneel:mud@drink+shake@drink"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Leaves are spinning in it. Bits of straw. The water is the colour of the road.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "look:mud@leaves"
+       }
+      },
+      {
+       "say": "So he goes back with an empty jar.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "stand@back"
+       },
+       "exit": [
+        "ananda:walk@empty"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 1000.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "ananda",
+       "x": 720.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1180.0,
+       "y": 850.0,
+       "s": 2.2
+      },
+      {
+       "art": "jar",
+       "x": -300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He tells the Buddha that the stream is all mud.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "sad",
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "hold:jar+bow:buddha@mud"
+       },
+       "enter": [
+        "ananda:walk"
+       ]
+      },
+      {
+       "say": "I'll walk on to the river instead. It's a few miles, but the water there is clean.",
+       "by": "ananda",
+       "to": "buddha",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "determined",
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "point@river"
+       }
+      },
+      {
+       "say": "No. Go back to the same stream.",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "amused",
+        "ananda": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "shake@no+point@same",
+        "ananda": "cower@same"
+       }
+      },
+      {
+       "say": "But I've just seen it. It's filthy.",
+       "by": "ananda",
+       "to": "buddha",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "shocked",
+        "buddha": "calm"
+       },
+       "intensity": 3,
+       "action": {
+        "ananda": "shake@seen"
+       }
+      },
+      {
+       "say": "Go back, sit beside it, and don't touch it.",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "ananda": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless:ananda@touch"
+       }
+      },
+      {
+       "say": "Ananda can't see the point. But he goes.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "worried",
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "shake@point"
+       },
+       "exit": [
+        "ananda:walk@goes"
+       ],
+       "pause": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Second Time",
+   "ref": "The same stream",
+   "scenes": [
+    {
+     "place": "indriver",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "ananda",
+       "x": 420.0
+      }
+     ],
+     "props": [
+      {
+       "art": "stream",
+       "x": 860.0,
+       "y": 850.0,
+       "s": 1.5
+      },
+      {
+       "art": "puddle",
+       "x": 860.0,
+       "id": "mud",
+       "y": 866.0,
+       "s": 3.2
+      },
+      {
+       "art": "jar",
+       "x": -300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The water is still brown.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "hold:jar+look:mud@brown"
+       },
+       "enter": [
+        "ananda:walk"
+       ]
+      },
+      {
+       "say": "He wants to do something about it. Fish out the leaves. Stir it. Push the mud downstream.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "reach:mud@stir"
+       },
+       "offscreen": [
+        "fish"
+       ]
+      },
+      {
+       "say": "Instead, because he was told to, he puts the jar down, and he sits on the bank.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "drop:jar@down+sit@bank"
+       },
+       "pause": 1.2
+      },
+      {
+       "say": "And he waits.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "meditate@waits"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "After a minute, he stands up to check. Still mud.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "stand@stands+look:mud@still"
+       }
+      },
+      {
+       "say": "He sits down again. This is ridiculous. The river is only a few miles away, and its water is clean.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "sit@sits+shake@ridiculous"
+       }
+      },
+      {
+       "say": "Then he notices that he's thinking about the river, and he lets that go too.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "meditate@notices"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "Slowly, the leaves drift away. The mud sinks, grain by grain, to the bottom.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "look:stream@leaves"
+       },
+       "exit": [
+        "mud:vanish@sinks"
+       ],
+       "pause": 1.2
+      },
+      {
+       "say": "The water is clear again. He fills the jar, and he runs back with it.",
+       "by": "narrator",
+       "actors": [
+        "ananda"
+       ],
+       "emotion": {
+        "ananda": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "kneel:stream@clear+hold:jar@fills+run:-300@runs"
+       }
+      }
+     ]
+    },
+    {
+     "place": "forest",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 1000.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "ananda",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1140.0,
+       "y": 850.0,
+       "s": 2.2
+      },
+      {
+       "art": "jar",
+       "x": -300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He hurries back, out of breath, and he kneels and gives the Buddha the water.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "joy",
+        "buddha": "serene"
+       },
+       "intensity": 3,
+       "action": {
+        "ananda": "hold:jar+kneel:buddha@back+give:jar:buddha@water"
+       },
+       "enter": [
+        "ananda:run"
+       ]
+      },
+      {
+       "say": "And what did you do to the stream?",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "amused",
+        "ananda": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "hold:jar@stream"
+       }
+      },
+      {
+       "say": "Nothing. I only waited for it.",
+       "by": "ananda",
+       "to": "buddha",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "surprise",
+        "buddha": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "shake@nothing"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Your mind is the same. Leave it alone, and it clears by itself.",
+       "by": "buddha",
+       "to": "ananda",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "ananda": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless:ananda@mind"
+       },
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Side of the Road",
+   "ref": "What Osho made of it",
+   "scenes": [
+    {
+     "place": "ashram",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1100.0,
+       "art": "osho_robe",
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 560.0,
+       "art": "crowd_orange",
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1100.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "He loved this story, because Ananda does the hardest thing a person can do. Nothing.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@hardest"
+       },
+       "offscreen": [
+        "ananda"
+       ]
+      },
+      {
+       "say": "Every time you try to clean the mind, you step into the stream, and you stir up more mud.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "point@stream",
+        "crowd": "cower@mud"
+       }
+      },
+      {
+       "say": "Fighting a thought is still thinking. Believing it is thinking. Running away from it is thinking too.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@fighting"
+       },
+       "graphic": "list:impact=fighting it~fighting/bulb=believing it~believing/sandals=running from it~running"
+      },
+      {
+       "say": "So sit on the bank, and watch.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@bank"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "The mind is a wonderful servant. It only becomes a terrible master when you forget that you are the one watching it.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@servant",
+        "crowd": "laugh@master"
+       }
+      }
+     ]
+    },
+    {
+     "place": "downtown",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 520.0
+      }
+     ],
+     "props": [
+      {
+       "art": "car",
+       "x": 1700.0,
+       "y": 850.0,
+       "s": 1.0
+      },
+      {
+       "art": "bus",
+       "x": 2100.0,
+       "y": 850.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "One of his favourite pictures was a road. You sit at the side of the road, and you watch the traffic.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "sit@watch"
+       }
+      },
+      {
+       "say": "A car. A bus. A thought about the rent. A memory. A worry.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "look:car@car"
+       },
+       "move": {
+        "car": "walk:-400@car",
+        "bus": "walk:-500@bus"
+       },
+       "graphic": "list:coins=the rent~rent/photostrip=a memory~memory/impact=a worry~worry"
+      },
+      {
+       "say": "You don't try to stop them, and you don't get in.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "shake@stop"
+       }
+      },
+      {
+       "say": "Now and then, the road is empty for a moment. That gap, he said, is the first taste of meditation.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "raise@empty"
+       },
+       "pause": 1.2,
+       "graphic": "carve:THE GAP~gap"
+      }
+     ]
+    },
+    {
+     "place": "field",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "cloud",
+       "x": 1500.0,
+       "id": "c1",
+       "y": 300.0,
+       "s": 1.4
+      },
+      {
+       "art": "cloud",
+       "x": 1900.0,
+       "id": "c2",
+       "y": 220.0,
+       "s": 1.1
+      }
+     ],
+     "lines": [
+      {
+       "say": "Another of his pictures was the sky. The thoughts are clouds, and you are the sky.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "look:c1@sky"
+       },
+       "move": {
+        "c1": "fly:300@clouds",
+        "c2": "fly:600@clouds"
+       }
+      },
+      {
+       "say": "Clouds come, and clouds go. The sky has never once been hurt by a cloud.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "lie@hurt"
+       },
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Rude Message",
+   "ref": "An ordinary afternoon",
+   "scenes": [
+    {
+     "place": "metro",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": 700.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Or take an ordinary afternoon. A message arrives, and it's rude.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@message"
+       }
+      },
+      {
+       "say": "You feel the heat come up your neck.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@heat"
+       },
+       "graphic": "think:viewer/impact~heat"
+      },
+      {
+       "say": "There are two usual moves. Shout back. Or swallow it, and carry it around all day.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "rage"
+       },
+       "intensity": 3,
+       "action": {
+        "viewer": "raise@shout"
+       },
+       "graphic": "list:impact=shout back~shout/@teen=swallow it~swallow"
+      },
+      {
+       "say": "Osho kept pointing to a third. Don't throw it out, and don't push it down. Watch it.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "look:phone@third"
+       },
+       "offscreen": [
+        "osho"
+       ]
+      },
+      {
+       "say": "Watch it rise, and peak, and fade, the way the mud sank in the stream.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "meditate@rise"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "A few minutes later, it's gone, and you never had to fight it.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "raise@gone"
+       }
+      },
+      {
+       "say": "Then you can reply, or not, with a clear head.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@reply"
+       },
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Breath",
+   "ref": "What to actually do",
+   "scenes": [
+    {
+     "place": "ashram",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1100.0,
+       "art": "osho_robe",
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "viewer",
+       "x": 560.0
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1100.0
+      },
+      {
+       "art": "cushion",
+       "x": 560.0,
+       "y": 850.0,
+       "s": 1.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "Sit comfortably. Let the breath come and go on its own, and watch the belly rise and fall.",
+       "by": "osho",
+       "to": "viewer",
+       "actors": [
+        "osho",
+        "viewer"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "viewer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "point:viewer@sit",
+        "viewer": "sit@sit"
+       }
+      },
+      {
+       "say": "Thirty seconds later, you're thinking about the rent.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "meditate@seconds"
+       },
+       "graphic": "think:viewer/coins~rent"
+      },
+      {
+       "say": "That's fine. Don't fight it. Notice it, and come back to the breath.",
+       "by": "osho",
+       "to": "viewer",
+       "actors": [
+        "osho",
+        "viewer"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "viewer": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@fight"
+       }
+      },
+      {
+       "say": "Be like a mirror. It shows whatever comes in front of it, and it holds on to none of it.",
+       "by": "osho",
+       "to": "viewer",
+       "actors": [
+        "osho",
+        "viewer"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "viewer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@mirror"
+       },
+       "graphic": "think:viewer/mirror~mirror"
+      },
+      {
+       "say": "Again, and again, and again. That is the whole practice.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "meditate@again"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "The thoughts come and go. The one who watches them does not.",
+       "by": "osho",
+       "to": "viewer",
+       "actors": [
+        "osho",
+        "viewer"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "viewer": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless:viewer@watches"
+       },
+       "pause": 2.0,
+       "teaching": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two in the Morning",
+   "ref": "Tonight",
+   "scenes": [
+    {
+     "place": "bombayflat",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 920.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "bed",
+       "x": 920.0,
+       "y": 850.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "So, back to two in the morning.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "look@back"
+       }
+      },
+      {
+       "say": "The thoughts are still there. You don't stir them, and you don't argue with them.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "meditate@stir"
+       },
+       "pause": 1.0,
+       "graphic": "stamp:DONT STIR~stir"
+      },
+      {
+       "say": "You watch them, the way Ananda watched the stream. And somewhere in the watching, sleep comes.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "lie@somewhere"
+       },
+       "pause": 1.5,
+       "offscreen": [
+        "ananda"
+       ]
+      },
+      {
+       "say": "Not because you did something. Because, for once, you did nothing at all.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "sleep@nothing"
+       },
+       "pause": 1.5
+      }
+     ]
+    },
+    {
+     "place": "river",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "ananda",
+       "x": 640.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "buddha",
+       "x": 1260.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "stream",
+       "x": 900.0,
+       "y": 850.0,
+       "s": 1.5
+      }
+     ],
+     "lines": [
+      {
+       "say": "The mud settles by itself. It always has.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "serene",
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "ananda": "meditate",
+        "buddha": "bless:ananda@settles"
+       }
+      },
+      {
+       "say": "The Buddha was thirsty, and Ananda wanted to help. The help that worked was to wait.",
+       "by": "narrator",
+       "actors": [
+        "ananda",
+        "buddha"
+       ],
+       "emotion": {
+        "ananda": "calm",
+        "buddha": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "raise@thirsty"
+       }
+      },
+      {
+       "say": "So what are you still stirring?",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "ananda"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "ananda": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "prompt": "ask:What are you still stirring?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

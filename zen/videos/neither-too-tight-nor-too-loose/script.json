@@ -1,0 +1,1524 @@
+{
+ "format": "zen/1",
+ "id": "neither-too-tight-nor-too-loose",
+ "title": "Neither Too Tight Nor Too Loose",
+ "channel": "osho",
+ "order": 7,
+ "logline": "A rich young musician becomes the hardest-working monk in India, and nearly gives up. The Buddha asks him one question about his old instrument. Osho came back to this story for years: the mind swings between extremes, and the music is in between.",
+ "style": "philosophical ink and paper animation",
+ "standard": 2,
+ "characters": {
+  "osho": {
+   "name": "Osho",
+   "art": "osho",
+   "role": "The teacher who tells the story",
+   "description": "An Indian teacher, 1931 to 1990, who spoke every evening for decades about meditation, and about living fully at the same time.",
+   "look": "A long grey beard, a bald crown, a white robe.",
+   "personality": "Amused, unhurried, very still.",
+   "acting": "Sits in his chair, one hand moving slowly.",
+   "aliases": [
+    "the teacher",
+    "the master"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_fable",
+   "speed": 0.84,
+   "archetype": "other",
+   "teaching": "The music is in the middle"
+  },
+  "buddha": {
+   "name": "Buddha",
+   "art": "buddha",
+   "role": "The teacher who asks about the strings",
+   "description": "Siddhartha Gautama, teaching in the forests of northern India about twenty-five centuries ago.",
+   "look": "A shaved head, a saffron robe.",
+   "personality": "Calm, kind, exact.",
+   "acting": "Walks quietly, asks one question.",
+   "aliases": [
+    "the Buddha"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_george",
+   "speed": 0.86,
+   "archetype": "monk",
+   "teaching": "Tune the effort"
+  },
+  "sona": {
+   "name": "Sona",
+   "art": "monk",
+   "role": "The monk who tried too hard",
+   "description": "A young man from a rich merchant family, famous for his veena playing, who gave it all up to follow the Buddha.",
+   "look": "A shaved head, a dark red robe.",
+   "personality": "Intense, proud, exhausted.",
+   "acting": "Paces, clenches his fists, sits too straight.",
+   "aliases": [
+    "the young monk",
+    "the musician"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "archetype": "seeker",
+   "teaching": "Effort can be a string wound too tight"
+  },
+  "sujata": {
+   "name": "Sujata",
+   "art": "woman",
+   "role": "The girl with the rice",
+   "description": "A young woman from a village by the river, who saw a starving man and brought him a meal.",
+   "look": "A golden headscarf, a pink dress.",
+   "personality": "Practical, warm.",
+   "acting": "Holds out the bowl.",
+   "aliases": [
+    "the village girl"
+   ],
+   "default_emotion": "love",
+   "voice": "af_heart",
+   "speed": 0.98,
+   "archetype": "other",
+   "teaching": "Kindness ends the war on the body"
+  },
+  "viewer": {
+   "name": "Viewer",
+   "art": "teen",
+   "role": "You, on the first of January",
+   "description": "A young person in our own time who does everything all the way, and then nothing at all.",
+   "look": "Spiky hair, a red top.",
+   "personality": "Fierce, then flat.",
+   "acting": "Makes lists, crashes, makes new lists.",
+   "aliases": [
+    "the viewer"
+   ],
+   "default_emotion": "determined",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "archetype": "seeker",
+   "teaching": "Which way is your pendulum swinging?"
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Path at Night",
+   "ref": "A forest in northern India",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "sona",
+       "x": 560.0
+      },
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "art": "crowd_monks",
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "stones",
+       "x": 820.0,
+       "y": 850.0,
+       "s": 2.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "The other monks are asleep. Sona is still walking up and down the stony path, as he has all day.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "determined",
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "walk:1060@walking",
+        "crowd": "sleep@asleep"
+       }
+      },
+      {
+       "say": "He was up before dawn. Long after dark, he is still going.",
+       "by": "narrator",
+       "actors": [
+        "sona"
+       ],
+       "emotion": {
+        "sona": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "walk:600@dawn"
+       }
+      },
+      {
+       "say": "His feet are raw from the stones. At last he kneels on the path.",
+       "by": "narrator",
+       "actors": [
+        "sona"
+       ],
+       "emotion": {
+        "sona": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "walk:560@raw+kneel@kneels"
+       }
+      },
+      {
+       "say": "Months of this, and nothing has happened inside him. Nothing at all.",
+       "by": "narrator",
+       "actors": [
+        "sona"
+       ],
+       "emotion": {
+        "sona": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "sona": "weep@nothing"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Maybe he isn't made for this. His family is rich. He could go home.",
+       "by": "narrator",
+       "actors": [
+        "sona"
+       ],
+       "emotion": {
+        "sona": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "stand@home+walk:360@home"
+       },
+       "graphic": "think:sona/house~home"
+      },
+      {
+       "say": "And that is when the Buddha comes quietly down the path towards him.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "sona": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "sona": "bow:buddha@buddha"
+       },
+       "enter": [
+        "buddha:walk"
+       ]
+      }
+     ]
+    },
+    {
+     "place": "bombayflat",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": 700.0
+      },
+      {
+       "art": "bed",
+       "x": 1000.0,
+       "y": 850.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "On the first of January, you get up at five. Cold shower. No sugar. Two hours of study.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@january"
+       },
+       "graphic": "list:sun=up at five~five/water=cold shower~shower/books=two hours study~study"
+      },
+      {
+       "say": "You download three apps to track it, and you tell everybody.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@apps+dance@everybody"
+       }
+      },
+      {
+       "say": "Ten days in, you're unstoppable.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "dance@unstoppable"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "On the eleventh day, you sleep through the alarm, and the whole plan is gone.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "drop:phone@alarm+sit@gone"
+       }
+      },
+      {
+       "say": "For the next month, you hardly get out of bed.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "viewer": "lie@bed"
+       },
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Pendulum",
+   "ref": "Pune, India",
+   "scenes": [
+    {
+     "place": "ashram",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1100.0,
+       "art": "osho_robe",
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 560.0,
+       "art": "crowd_orange",
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1100.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The teacher Osho, who spoke every evening in Pune for years, had a word for this. The pendulum.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "sit@word",
+        "osho": "raise@pendulum"
+       },
+       "enter": [
+        "crowd:walk"
+       ]
+      },
+      {
+       "say": "The mind loves extremes. It swings from one to the other, and it calls the swinging a change.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@extremes",
+        "crowd": "listen"
+       }
+      },
+      {
+       "say": "Extremes are easy. You only need something to be against.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@easy",
+        "crowd": "laugh@against"
+       }
+      },
+      {
+       "say": "The middle is difficult, because there is nothing there to fight.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@nothing",
+        "crowd": "listen"
+       }
+      },
+      {
+       "say": "The glutton becomes the starving saint. The playboy becomes the monk who won't look at anybody.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "shake@glutton",
+        "crowd": "laugh@saint"
+       },
+       "graphic": "list:bread=the glutton~glutton/@monk=the starving saint~saint"
+      },
+      {
+       "say": "It is the same mind, going the other way. Only in the middle does it stop swinging.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@middle"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "And he would tell the story of a young man called Sona, who did exactly this.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@story",
+        "crowd": "bow@story"
+       },
+       "pause": 1.0,
+       "offscreen": [
+        "sona"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Musician",
+   "ref": "A rich house, twenty-five centuries ago",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sona",
+       "x": 760.0,
+       "art": "prince"
+      },
+      {
+       "who": "crowd",
+       "x": 1480.0,
+       "art": "crowd_india",
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "lute",
+       "x": 760.0,
+       "y": 850.0,
+       "s": 0.75
+      },
+      {
+       "art": "cushion",
+       "x": 760.0,
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Sona grew up in a rich merchant's house, and he played the veena so beautifully that people came just to listen.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "happy",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sona": "hold:lute@veena",
+        "crowd": "dance@listen"
+       }
+      },
+      {
+       "say": "He lived among silk cushions. His feet had never touched anything rough in his life.",
+       "by": "narrator",
+       "actors": [
+        "sona"
+       ],
+       "emotion": {
+        "sona": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "sona": "sit@silk+work@rough"
+       }
+      },
+      {
+       "say": "It was said that nobody in the city could tune a veena the way he could.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "pride",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "work@tune",
+        "crowd": "bow@tune"
+       }
+      },
+      {
+       "say": "Then, one day, he heard the Buddha speak.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "awe",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "stand@buddha",
+        "crowd": "bow@buddha"
+       },
+       "offscreen": [
+        "buddha"
+       ]
+      },
+      {
+       "say": "He gave it all up, the house, the silk and the veena, and he became a monk.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "determined",
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "sona": "drop:lute@veena+walk:1260@monk",
+        "crowd": "cower@veena"
+       }
+      }
+     ],
+     "era": "levant"
+    },
+    {
+     "place": "forest",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sona",
+       "x": 480.0
+      },
+      {
+       "who": "crowd",
+       "x": 1480.0,
+       "art": "crowd_monks",
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "stones",
+       "x": 860.0,
+       "y": 850.0,
+       "s": 2.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "Sona never did anything by halves. So he set out to be the hardest-working monk of all.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "determined",
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "walk:1080@halves",
+        "crowd": "meditate"
+       }
+      },
+      {
+       "say": "The others rested. He walked the path. Up and down. Up and down.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "pride",
+        "crowd": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "walk:480@up+walk:1080@down",
+        "crowd": "sleep@rested"
+       }
+      },
+      {
+       "say": "He barely ate, and he barely slept. When the others told him to slow down, he thought they were lazy.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "crowd"
+       ],
+       "emotion": {
+        "sona": "pride",
+        "crowd": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "shake@lazy",
+        "crowd": "reach@slow"
+       }
+      },
+      {
+       "say": "His feet began to bleed on the stones, and he kept going.",
+       "by": "narrator",
+       "actors": [
+        "sona"
+       ],
+       "emotion": {
+        "sona": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "cower@bleed+walk:640@kept"
+       }
+      },
+      {
+       "say": "And after all of it, nothing had changed.",
+       "by": "narrator",
+       "actors": [
+        "sona"
+       ],
+       "emotion": {
+        "sona": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "sona": "kneel@nothing"
+       },
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Teacher's Own Swing",
+   "ref": "Years before",
+   "scenes": [
+    {
+     "place": "palace",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 760.0,
+       "art": "prince"
+      },
+      {
+       "who": "crowd",
+       "x": 1480.0,
+       "art": "crowd_india",
+       "n": 5
+      }
+     ],
+     "props": [
+      {
+       "art": "cushion",
+       "x": 760.0,
+       "y": 850.0,
+       "s": 1.4
+      }
+     ],
+     "lines": [
+      {
+       "say": "The Buddha knew this swing from the inside. He had grown up a prince, in palaces full of music.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "crowd"
+       ],
+       "emotion": {
+        "buddha": "happy",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "buddha": "sit@palaces",
+        "crowd": "dance@music"
+       }
+      },
+      {
+       "say": "At twenty-nine, he left all of it for the forest.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "crowd"
+       ],
+       "emotion": {
+        "buddha": "weary",
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "buddha": "stand@left+walk:1300@forest",
+        "crowd": "cower@forest"
+       }
+      }
+     ],
+     "era": "levant"
+    },
+    {
+     "place": "indriver",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "buddha",
+       "x": 760.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "sujata",
+       "x": 1300.0,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "art": "bowl",
+       "x": -300.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "For six years he went the other way. He starved himself until he was skin and bone.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "meditate@years"
+       }
+      },
+      {
+       "say": "It nearly killed him, and it didn't bring him one step closer.",
+       "by": "narrator",
+       "actors": [
+        "buddha"
+       ],
+       "emotion": {
+        "buddha": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "buddha": "cower@killed"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Then a village girl called Sujata offered him a bowl of rice and milk, and he ate it.",
+       "by": "narrator",
+       "actors": [
+        "sujata",
+        "buddha"
+       ],
+       "emotion": {
+        "sujata": "love",
+        "buddha": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "sujata": "hold:bowl+give:bowl:buddha@rice",
+        "buddha": "eat@ate"
+       },
+       "enter": [
+        "sujata:walk"
+       ]
+      },
+      {
+       "say": "What he found after that, he called the middle way.",
+       "by": "narrator",
+       "actors": [
+        "buddha",
+        "sujata"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "sujata": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless:sujata@middle"
+       },
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Strings",
+   "ref": "The same night",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sona",
+       "x": 560.0,
+       "acts": [
+        {
+         "do": "kneel",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "buddha",
+       "x": 960.0,
+       "flip": true
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Sona. Before you came to us, you played the veena, didn't you?",
+       "by": "buddha",
+       "to": "sona",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "sona": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless:sona@veena"
+       }
+      },
+      {
+       "say": "Yes. I was good at it.",
+       "by": "sona",
+       "to": "buddha",
+       "actors": [
+        "sona",
+        "buddha"
+       ],
+       "emotion": {
+        "sona": "sad",
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "bow:buddha@yes"
+       }
+      },
+      {
+       "say": "When the strings were wound too tight, was there music?",
+       "by": "buddha",
+       "to": "sona",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "curious",
+        "sona": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "reach:sona@tight"
+       },
+       "graphic": "think:sona/lute~strings"
+      },
+      {
+       "say": "No. They screech, and then they snap.",
+       "by": "sona",
+       "to": "buddha",
+       "actors": [
+        "sona",
+        "buddha"
+       ],
+       "emotion": {
+        "sona": "surprise",
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "cower@snap"
+       }
+      },
+      {
+       "say": "And when they were too loose?",
+       "by": "buddha",
+       "to": "sona",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "sona": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless:sona@loose"
+       }
+      },
+      {
+       "say": "Nothing. Just a dull thud.",
+       "by": "sona",
+       "to": "buddha",
+       "actors": [
+        "sona",
+        "buddha"
+       ],
+       "emotion": {
+        "sona": "amused",
+        "buddha": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "laugh@thud"
+       }
+      },
+      {
+       "say": "And when they were neither too tight nor too loose?",
+       "by": "buddha",
+       "to": "sona",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "amused",
+        "sona": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "reach:sona@neither"
+       }
+      },
+      {
+       "say": "Then there was music.",
+       "by": "sona",
+       "to": "buddha",
+       "actors": [
+        "sona",
+        "buddha"
+       ],
+       "emotion": {
+        "sona": "awe",
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "stand@music+raise@music"
+       }
+      },
+      {
+       "say": "Your effort is a string too. Wound too tight, it breaks. Too loose, it makes no sound.",
+       "by": "buddha",
+       "to": "sona",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "sona": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless:sona@effort"
+       },
+       "pause": 2.0,
+       "teaching": true
+      },
+      {
+       "say": "Too much effort makes you restless. Too little makes you lazy.",
+       "by": "buddha",
+       "to": "sona",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "calm",
+        "sona": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "reach:sona@restless"
+       }
+      },
+      {
+       "say": "Find the pitch in between. And then keep finding it.",
+       "by": "buddha",
+       "to": "sona",
+       "actors": [
+        "buddha",
+        "sona"
+       ],
+       "emotion": {
+        "buddha": "serene",
+        "sona": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "buddha": "bless:sona@pitch"
+       },
+       "pause": 1.2
+      },
+      {
+       "say": "Sona stayed. He tuned his effort the way he used to tune his strings, and before long, the old story says, he was free.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "buddha"
+       ],
+       "emotion": {
+        "sona": "serene",
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "meditate@tuned",
+        "buddha": "walk:1400@stayed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Tightrope",
+   "ref": "What Osho made of it",
+   "scenes": [
+    {
+     "place": "ashram",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1100.0,
+       "art": "osho_robe",
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 560.0,
+       "art": "crowd_orange",
+       "n": 8
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1100.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "The middle, he said, is not a lukewarm place where nothing happens. It is the most alive place there is.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@lukewarm",
+        "crowd": "laugh@lukewarm"
+       }
+      },
+      {
+       "say": "Think of a tightrope walker.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@tightrope"
+       },
+       "graphic": "think:osho/rope~tightrope"
+      },
+      {
+       "say": "He is never standing still. A little to the left, a little to the right, all the time.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "dance@left",
+        "crowd": "laugh@right"
+       }
+      },
+      {
+       "say": "Balance is not a place you arrive at. It is something you do, moment to moment.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@moment"
+       },
+       "pause": 1.0,
+       "graphic": "carve:BALANCE IS ALIVE~balance"
+      },
+      {
+       "say": "He was wary of seriousness. To him, a spirituality that couldn't laugh was just another string wound too tight.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "shake@seriousness",
+        "crowd": "laugh@laugh"
+       }
+      },
+      {
+       "say": "He wanted people who could enjoy the world and meditate too. Both, not one instead of the other.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "joy",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "raise@both",
+        "crowd": "dance@meditate"
+       }
+      },
+      {
+       "say": "He even had a name for that person. Zorba the Buddha.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@name",
+        "crowd": "laugh@buddha"
+       },
+       "pause": 1.0,
+       "graphic": "carve:ZORBA THE BUDDHA~zorba",
+       "offscreen": [
+        "buddha"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tuning",
+   "ref": "Tonight",
+   "scenes": [
+    {
+     "place": "bombayflat",
+     "sky": "night",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": 700.0
+      },
+      {
+       "art": "bed",
+       "x": 1000.0,
+       "y": 850.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "So, back to February, and the bed you can hardly leave.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "hold:phone@february"
+       }
+      },
+      {
+       "say": "The answer isn't another January, five in the morning again with your jaw clenched.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "cower@january"
+       }
+      },
+      {
+       "say": "First, just notice which way you're leaning today. Too tight, or too loose.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "stand@notice"
+       }
+      },
+      {
+       "say": "Maybe it's a walk. Ten quiet minutes. One page.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "drop:phone@walk+walk:420@quiet"
+       },
+       "graphic": "list:sandals=a walk~walk/@teen=ten quiet minutes~quiet/books=one page~page"
+      },
+      {
+       "say": "Not too tight. Not too loose.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "meditate@loose"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Then listen to how it sounds, and turn the peg a little.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "listen@listen"
+       },
+       "pause": 1.2
+      },
+      {
+       "say": "Tomorrow it will need tuning again. Strings always do.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "walk:700@tomorrow+nod@always"
+       }
+      },
+      {
+       "say": "Swinging too far isn't failure. Noticing it, and coming back, is the practice itself.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "meditate@noticing"
+       },
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "place": "hills",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "sona",
+       "x": 640.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "buddha",
+       "x": 1200.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "tree",
+       "x": 1340.0,
+       "y": 850.0,
+       "s": 2.2
+      }
+     ],
+     "lines": [
+      {
+       "say": "The strings were never the problem. The tuning was.",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "buddha"
+       ],
+       "emotion": {
+        "sona": "serene",
+        "buddha": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "sona": "meditate",
+        "buddha": "meditate@tuning"
+       }
+      },
+      {
+       "say": "So, right now, how tightly is yours wound?",
+       "by": "narrator",
+       "actors": [
+        "sona",
+        "buddha"
+       ],
+       "emotion": {
+        "sona": "calm",
+        "buddha": "calm"
+       },
+       "intensity": 2,
+       "pause": 2.0,
+       "prompt": "ask:How tightly is yours wound today?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

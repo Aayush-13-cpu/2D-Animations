@@ -26,5 +26,6 @@ A resting camera (moving only 21% of the time), few cuts (7.9 a minute), simple 
   ~2,200-2,800 words at a slow voice (the target's pace; set the narrator speed lower than lore's).
 - Three movements: the question and its context; the parable(s), told bare with their punch lines in direct speech;
   the readings, then the question handed back. Humour comes from the characters, never from the narrator mocking them.
-- Never depict Osho as a character; tell traditional parables in our own words.
+- Osho appears only as the teller of a teaching film (in his chair at an evening talk), his ideas paraphrased, never quoted;
+  nobody else may look like him. Tell traditional parables in our own words.
 - Model so far: `zen/videos/empty-your-cup/script.json` (rewrite toward this voice).
