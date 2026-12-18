@@ -693,10 +693,19 @@ function buildLabel(d, parent, sc) {  // explainer name tag: a lowercase name be
       g.setAttribute("display", "inline");
       const [hx, hy] = toScreen(a.x, a.y - (a.lying ? 30 : 138) * a.s), hr = 46 * a.s * CAM.zoom;
       if (hx < 40 || hx > W - 40 || hy < 40 || hy > H - 40) return hide(g);  // never point at someone out of shot
-      const side = hx > W / 2 ? -1 : 1, gap = hr + 120;  // on the roomier side of the head
-      const tx = Math.min(W - 60 - tw, Math.max(60, side > 0 ? hx + gap : hx - gap - tw)), ty = Math.max(90, hy - hr * 0.9 - 40);
+      const others = Object.values(sc.byId).filter(o => o.at && o.at !== a).map(o => {  // every other face in shot (.at is null off stage)
+        const [x, y] = toScreen(o.at.x, o.at.y - (o.at.lying ? 30 : 138) * o.at.s); return [x, y, 46 * o.at.s * CAM.zoom]; });
+      const spot = k => {  // k: 1 right of the head, -1 left of it, 0 above it
+        const tx = k ? Math.min(W - 60 - tw, Math.max(60, k > 0 ? hx + hr + 120 : hx - hr - 120 - tw)) : Math.min(W - 60 - tw, Math.max(60, hx - tw / 2));
+        const ty = Math.max(90, k ? hy - hr * 0.9 - 40 : hy - hr - 110);
+        const hit = others.reduce((n, [x, y, q]) => n + Math.max(0, Math.min(tx + tw, x + q) - Math.max(tx, x - q)) * Math.max(0, Math.min(ty + 40, y + q) - Math.max(ty - 40, y - q)), 0);
+        return { k, tx, ty, hit };
+      };
+      const home = hx > W / 2 ? -1 : 1;  // the roomier side of the head first, then the other, then above it: the first that covers no face
+      const { k: side, tx, ty } = [home, -home, 0].map(spot).reduce((b, q) => (b.hit > 0 && q.hit < b.hit ? q : b));
       n.setAttribute("x", tx.toFixed(1)); n.setAttribute("y", ty.toFixed(1));
-      const sx = side > 0 ? tx - 14 : tx + tw + 14, sy = ty + 18, ex = hx + side * (hr + 14), ey = hy - hr * 0.2;
+      const sx = side > 0 ? tx - 14 : side < 0 ? tx + tw + 14 : tx + tw / 2, sy = side ? ty + 18 : ty + 34;
+      const ex = side ? hx + side * (hr + 14) : hx, ey = side ? hy - hr * 0.2 : hy - hr - 12;
       const p = clamp01((f - d.enter_frame + 1) / 10), mx = (sx + ex) / 2, my = Math.max(sy, ey) + 40;
       const qx = sx + (mx - sx) * p * 2, qy = sy + (my - sy) * p * 2;  // the arrow draws itself out
       const bx = lerp(sx, ex, p), by = lerp(sy, ey, p), ang = Math.atan2(by - my, bx - mx);
@@ -936,7 +945,7 @@ function buildGraphic(d, parent) {  // explainer graphics over the shot: a year 
     g.fit = () => { w = Math.max(360, t.getComputedTextLength() + 90); box.setAttribute("width", w); t.setAttribute("x", w / 2); rule.setAttribute("d", `M40 124 L${w - 40} 124`); };
   } else if (d.graphic === "count") {  // a number counts up at the top of the frame, what it counts beneath
     const [num, ...rest] = d.text.split(" "), N = parseInt(num, 10) || 0;
-    const big = txt(W / 2, 150, 150, TH.fill, { "font-weight": TH.weight, stroke: TH.style === "brush" ? paper : "#111", "stroke-width": 14, ...sh });
+    const big = txt(W / 2, 150, 150, TH.fill, { "font-weight": TH.weight, stroke: TH.style === "brush" ? TH.ink : "#111", "stroke-width": 14, ...sh });  // a pale number needs a dark rim on any sky
     const lab = txt(W / 2, 250, 54, "#ffffff", { "font-family": BODY, "font-weight": 800, stroke: "#111", "stroke-width": 9, ...sh });
     lab.textContent = rest.join(" ");
     draw = (p, life) => {

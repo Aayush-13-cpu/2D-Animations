@@ -55,7 +55,7 @@ props: armchair@420,850,1.4 book@-300,850,1.5
 [a=driver,crowd e=driver:awe,crowd:awe in=book:pop@book d=driver:hold:book@book,crowd:bow@boat g=carve:THE_EMPTY_BOAT~named o=hull] When they became a book, it was named after the shortest of his stories. The one about the boat.
 -- openair day fx=petals
 cast: chuang@960,700
-props: butterfly@-200,560,2
+props: butterfly@-200,560,3.4
 [a=chuang e=chuang:joy in=butterfly:fly@butterfly d=chuang:fly] Once, he said, he dreamed that he was a butterfly, dancing about in the sunlight, with no idea that he was Chuang Tzu.
 -- garden night fx=fireflies
 cast: chuang@900,850!lie hui@1280<
@@ -67,13 +67,13 @@ props: mat@860,862,1.6 butterfly@560,600,1.5
 -- zen day
 cast: chuang@700 driver@1120<
 props: cushion@700
-[a=chuang,driver e=chuang:calm,driver:worried d=chuang:sit@noticed,driver:look:chuang g=list:rock=a_hurt~hurt/@farmer=somebody_to_blame~blame] The old man had noticed that anger needs two things. It needs a hurt, and it needs somebody to blame.
+[a=chuang,driver e=chuang:calm,driver:worried d=chuang:sit@noticed,driver:look:chuang g=list:thorns=a_hurt~hurt/@farmer=somebody_to_blame~blame] The old man had noticed that anger needs two things. It needs a hurt, and it needs somebody to blame.
 [a=chuang,driver e=chuang:amused,driver:surprise d=chuang:raise@take,driver:raise@nothing p=0.8] Take away the somebody, and the anger has nothing to stand on.
 -- town day
 cast: driver~man@520 stranger@1500< crowd~crowd_east@1700*5
 props: jar@-300,850,1.3 bits=shards@900,850,1.4
-[a=driver e=driver:angry in=jar:pop@jar d=driver:hold:jar@jar+walk:820@hurrying] A man is hurrying through a market with a jar in his arms. He is late, and he is already angry with the day.
-[a=stranger,driver e=stranger:worried,driver:shocked d=stranger:walk:1060@into,driver:drop:jar@goes] Somebody walks straight into him, and the jar goes.
+[a=driver,stranger e=driver:angry,stranger:calm in=jar:pop@jar d=driver:hold:jar@jar+walk:820@hurrying,stranger:walk:1240@late] A man is hurrying through a market with a jar in his arms. He is late, and he is already angry with the day.
+[a=stranger,driver e=stranger:worried,driver:shocked d=stranger:walk:1060@somebody,driver:drop:jar@goes] Somebody walks straight into him, and the jar goes.
 [driver>stranger e=driver:rage,stranger:fear out=jar:vanish@are in=bits:pop@are d=driver:strike:stranger,stranger:cower dl=shout] Are you blind?
 [a=driver,stranger e=driver:shame,stranger:sad d=driver:look:stranger@sees,stranger:reach:driver@old p=1.2] And then he sees the bandage, and the stick. Yes. The old stranger is blind.
 [a=driver,stranger,crowd e=driver:love,stranger:calm d=driver:reach:stranger@arm,stranger:nod,crowd:bow@home p=0.6] The fist opens. He takes the old man's arm, and walks him home. The jar is still broken. Only the story has changed.
@@ -156,7 +156,7 @@ props: block=table@1040,850,1.5 ox=beef@1040,750,1.15 knife@760
 -- hall dusk
 cast: ding@620< lord@1120<
 props: block=table@300,850,1.4 ox=beef@300,750,1.05 knife@620
-[ding>lord e=ding:amused,lord:surprise d=ding:hold:knife@cook+strike:ox@hacks,lord:raise@month g=list:knife=a_month~month/sword=a_year~year] A bad cook hacks, and he needs a new knife every month. A good one cuts, and he needs a new one every year.
+[ding>lord e=ding:amused,lord:surprise d=ding:hold:knife@cook+strike:ox@hacks,lord:raise@month g=list:knife=a_month~month/knife=a_year~year] A bad cook hacks, and he needs a new knife every month. A good one cuts, and he needs a new one every year.
 [ding>lord e=ding:serene,lord:awe d=ding:hold:knife@mine,lord:cower@nineteen g=count:19_years~nineteen] I've had mine for nineteen years. The edge is as fresh as the day I bought it.
 [ding>lord e=ding:calm d=ding:reach:lord@room t p=1] There is room between the bones. A blade with no thickness goes where there is room.
 [a=lord,ding e=lord:joy,ding:shame d=lord:bow:ding@bows,ding:bow:lord@cook p=0.8] And the lord bows to the cook. He had come down for his dinner, and he had been told how to live.
@@ -170,7 +170,7 @@ props: basket@1040
 [a=chuang,wife e=chuang:grief,wife:serene d=chuang:kneel:wife@died,wife:bless:chuang out=wife:vanish@died p=1.5] And then she died.
 -- room dusk
 cast: hui@1500 chuang@760!sit
-props: pot@900,850,1.5
+props: pot@850,850,1.5
 [a=hui,chuang e=hui:sad,chuang:serene in=hui:walk d=hui:walk:1200@comes,chuang:strike:pot@drumming] His best friend, Hui Shi, comes to weep with him. He finds him on the floor, drumming on a pot, and singing.
 [hui>chuang e=hui:shocked,chuang:calm d=hui:point:chuang@old] She grew old with you! Not to cry is bad enough. But singing?
 [chuang>hui e=chuang:grief,hui:worried d=chuang:weep@grieve p=0.8] When she died, do you think I didn't grieve, like anyone else?

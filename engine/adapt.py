@@ -753,7 +753,9 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
         if act == "hug":
             act = "embrace"
         s, standing = p["s"], posture(p["item"]["beats"], f) == "stand"
-        if act in UPRIGHT and not (standing and not lies_at(p, f)[1]) or act in FROM_LYING and lies_at(p, f)[1]:  # sitting, kneeling or lying: on their feet first
+        drum = thing if thing is not None else things.get(to) if act == "strike" else None
+        drums = drum is not None and act == "strike" and not standing and not lies_at(p, f)[1]  # sat at a thing: beat it where they sit
+        if act in UPRIGHT and not drums and not (standing and not lies_at(p, f)[1]) or act in FROM_LYING and lies_at(p, f)[1]:  # sitting, kneeling or lying: on their feet first
             add(p, f, ease=10, pose={**LEGS_STAND, **rest_arms("stand")}, transform={"y": p["y"], "rotation": 0})
             f, standing = f + 12, True
         held, how = next(((a[0], a[2]) for a in attached if a[1] is p and a[4] is None), (None, None))
@@ -913,6 +915,12 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             add(p, f + 4, ease=10, pose={"leg_left": -25, "leg_right": 25, **POSES["raise"]}, transform={"y": p["y"] - up})
             add(p, f + 22, ease=9, transform={"y": p["y"]})
             add(p, f + 31, ease=6, pose={**LEGS_STAND, **POSES["rest"]})
+        elif drums:  # a pot, a drum: the hands come down on it in turn, the head nods with them
+            add(p, f - 4, flip=drum["x"] < p["x"])
+            beat_l, beat_r = POSES["touch"], {"arm_right": -15, "forearm_right": 50, "arm_left": 8, "forearm_left": -2, "head": 9}
+            for k in range(8):
+                add(p, f + 6 * k, ease=3, pose={**(beat_l if k % 2 == 0 else beat_r), "head": 9 - 5 * (k % 2)}, _keep=True)
+            add(p, f + 52, ease=10, pose=rest_arms(posture(p["item"]["beats"], f)))
         elif act == "strike" and standing:
             o = other(p, to, f)
             d = 1 if (o["x"] if o else 1920) > p["x"] else -1

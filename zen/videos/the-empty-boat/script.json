@@ -754,7 +754,7 @@
        "art": "butterfly",
        "x": -200.0,
        "y": 560.0,
-       "s": 2.0
+       "s": 3.4
       }
      ],
      "lines": [
@@ -900,7 +900,7 @@
         "chuang": "sit@noticed",
         "driver": "look:chuang"
        },
-       "graphic": "list:rock=a hurt~hurt/@farmer=somebody to blame~blame"
+       "graphic": "list:thorns=a hurt~hurt/@farmer=somebody to blame~blame"
       },
       {
        "say": "Take away the somebody, and the anger has nothing to stand on.",
@@ -964,14 +964,17 @@
        "say": "A man is hurrying through a market with a jar in his arms. He is late, and he is already angry with the day.",
        "by": "narrator",
        "actors": [
-        "driver"
+        "driver",
+        "stranger"
        ],
        "emotion": {
-        "driver": "angry"
+        "driver": "angry",
+        "stranger": "calm"
        },
        "intensity": 2,
        "action": {
-        "driver": "hold:jar@jar+walk:820@hurrying"
+        "driver": "hold:jar@jar+walk:820@hurrying",
+        "stranger": "walk:1240@late"
        },
        "enter": [
         "jar:pop@jar"
@@ -990,7 +993,7 @@
        },
        "intensity": 3,
        "action": {
-        "stranger": "walk:1060@into",
+        "stranger": "walk:1060@somebody",
         "driver": "drop:jar@goes"
        }
       },
@@ -2142,7 +2145,7 @@
         "ding": "hold:knife@cook+strike:ox@hacks",
         "lord": "raise@month"
        },
-       "graphic": "list:knife=a month~month/sword=a year~year"
+       "graphic": "list:knife=a month~month/knife=a year~year"
       },
       {
        "say": "I've had mine for nineteen years. The edge is as fresh as the day I bought it.",
