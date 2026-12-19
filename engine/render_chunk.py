@@ -51,6 +51,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--frames", default="", help="comma-separated frames: write PNG stills into --output (a folder)")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--layers", action="store_true", help="also write <output>_bg.mp4 (the set alone) and <output>_fg.webm "
+                        "(people, props and words on transparency, VP9 alpha) for compositing b-roll and effects")
     args = parser.parse_args(argv)
     if not args.frames and (args.start_frame < 0 or args.end_frame <= args.start_frame or args.fps <= 0):
         parser.error("need 0 <= start-frame < end-frame and fps > 0, or --frames")
@@ -73,6 +75,13 @@ def main(argv: list[str] | None = None) -> int:
          args.output],
         stdin=subprocess.PIPE,
     )
+    base = str(Path(args.output).with_suffix(""))
+    enc = lambda out, codec: subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-vcodec", "png", "-r", str(args.fps), "-i", "-",
+                                               *codec, "-r", str(args.fps), out], stdin=subprocess.PIPE)
+    layers = {} if stills or not args.layers else {  # mode -> encoder
+        "bg": enc(f"{base}_bg.mp4", ["-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", str(2 * args.fps)]),
+        "fg": enc(f"{base}_fg.webm", ["-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "34", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1"]),
+    }
     errors: list[str] = []
     frames = stills or list(range(args.start_frame, args.end_frame))
     started = time.time()
@@ -89,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
             page.goto(url, wait_until="load")
             page.evaluate("window.stageReady")
             cdp = page.context.new_cdp_session(page)
+            if layers:  # where nothing is drawn the capture stays transparent (the full frame is covered by #base anyway)
+                cdp.send("Emulation.setDefaultBackgroundColorOverride", {"color": {"r": 0, "g": 0, "b": 0, "a": 0}})
 
             def shoot(frame: int) -> bytes:
                 page.evaluate("([f, fps]) => window.renderFrame(f, fps)", [frame, args.fps])
@@ -115,6 +126,11 @@ def main(argv: list[str] | None = None) -> int:
                     (Path(args.output) / f"frame_{frame:06d}.png").write_bytes(png)
                 else:
                     ffmpeg.stdin.write(png)
+                    for mode, proc in layers.items():  # the same frame again, one layer at a time
+                        page.evaluate("m => window.setLayer(m)", mode)
+                        proc.stdin.write(base64.b64decode(cdp.send("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})["data"]))
+                    if layers:
+                        page.evaluate("() => window.setLayer(null)")
                 if (k + 1) % 150 == 0 or k + 1 == len(frames):
                     print(f"{k + 1}/{len(frames)} frames ({(k + 1) / (time.time() - started):.1f} fps)", flush=True)
             again = shoot(frames[0])
@@ -138,9 +154,12 @@ def main(argv: list[str] | None = None) -> int:
                     summary.write(line + "\n")
     finally:
         code = 0
+        for proc in layers.values():
+            proc.stdin.close()
+            code = proc.wait() or code
         if ffmpeg:
             ffmpeg.stdin.close()
-            code = ffmpeg.wait()
+            code = ffmpeg.wait() or code
         server.shutdown()
     if code != 0:
         print(f"ffmpeg exited with {code}", file=sys.stderr)

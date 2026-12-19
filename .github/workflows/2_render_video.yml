@@ -27,6 +27,11 @@ on:
         required: false
         default: ""
         type: string
+      layers:
+        description: Also export the set and the people as separate layers (layers-<id>; ~2.5x render time)
+        required: false
+        default: false
+        type: boolean
   workflow_call:  # used by 3_make_video.yml
     inputs:
       video: {required: true, type: string}
@@ -34,6 +39,7 @@ on:
       preview: {required: false, type: boolean, default: false}
       audio_run_id: {required: false, type: string, default: ""}
       frames: {required: false, type: string, default: ""}
+      layers: {required: false, type: boolean, default: false}
 
 permissions:
   contents: read
@@ -188,17 +194,18 @@ jobs:
 
       - name: Render chunk
         run: |
+          if [ "${{ inputs.layers }}" = true ]; then ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libvpx-vp9 || { echo "::error::this ffmpeg has no VP9 encoder for the layers"; exit 1; }; fi
           python engine/render_chunk.py \
             --video "$VIDEO" \
             --start-frame "${{ matrix.start }}" \
             --end-frame "${{ matrix.end }}" \
             --fps 30 \
-            --output "chunk_${{ matrix.index }}.mp4"
+            --output "chunk_${{ matrix.index }}.mp4" ${{ inputs.layers && '--layers' || '' }}
 
       - uses: actions/upload-artifact@v4
         with:
           name: chunk_${{ matrix.index }}
-          path: chunk_${{ matrix.index }}.mp4
+          path: chunk_${{ matrix.index }}*  # with layers: also chunk_N_bg.mp4, chunk_N_fg.webm
           retention-days: 1
 
   assemble_final:
@@ -242,7 +249,7 @@ jobs:
 
       - name: Concatenate chunks
         run: |
-          printf "file '%s'\n" chunk_*.mp4 | sort -V > concat.txt
+          ls | grep -E '^chunk_[0-9]+\.mp4$' | sort -V | sed "s/.*/file '&'/" > concat.txt  # not the layer files
           # fresh timestamps across the joins: iOS refuses files whose DTS jump or go negative at a chunk boundary
           ffmpeg -y -fflags +genpts -f concat -safe 0 -i concat.txt -c copy -avoid_negative_ts make_zero concatenated.mp4
 
@@ -365,17 +372,49 @@ jobs:
           # the reference gate (<genre>/reference/target.json); then locally: python review/validate.py <this run id> <video> (Codex verdict)
           { echo '### Reference gate (review/gate.py)'; echo '```'; python review/gate.py stills/study.json "$genre"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Assemble the layers (set alone; people on transparency)
+        if: ${{ inputs.layers }}
+        run: |
+          mkdir -p layers
+          ls | grep -E '^chunk_[0-9]+_bg\.mp4$' | sort -V | sed "s/.*/file '&'/" > bg.txt
+          ls | grep -E '^chunk_[0-9]+_fg\.webm$' | sort -V | sed "s/.*/file '&'/" > fg.txt
+          ffmpeg -y -loglevel error -fflags +genpts -f concat -safe 0 -i bg.txt -c copy -avoid_negative_ts make_zero layers/background.mp4
+          ffmpeg -y -loglevel error -fflags +genpts -f concat -safe 0 -i fg.txt -c copy layers/people_alpha.webm
+          ls -la layers
+
+      - name: Finish (film grain, grade, vignette)  # after QA and the study: grain would hide frozen frames from both
+        run: |
+          genre=$(ls -d */videos/"$VIDEO" | cut -d/ -f1)
+          case "$genre" in
+            zen)    vf="eq=contrast=1.03:saturation=1.05,vignette=angle=PI/6,noise=c0s=5:c0f=t+u" ;;
+            gospel) vf="eq=contrast=1.05:saturation=1.07,vignette=angle=PI/5,noise=c0s=5:c0f=t+u" ;;
+            *)      vf="noise=c0s=3:c0f=t+u" ;;
+          esac
+          count() { ffmpeg -hide_banner -i "$1" -map 0:v -c copy -f null - 2>&1 | grep -o 'frame= *[0-9]*' | tail -1 | tr -dc 0-9; }
+          ffmpeg -y -loglevel error -i final_video.mp4 -map 0 -vf "$vf" -c:v libx264 -crf 20 -preset veryfast -pix_fmt yuv420p \
+            -profile:v high -level:v 4.1 -g 60 -c:a copy -movflags +faststart -tag:v avc1 finished.mp4
+          [ "$(count finished.mp4)" = "$(count final_video.mp4)" ] || { echo "::error::the finish changed the frame count"; exit 1; }
+          echo "finish ($genre): $vf; $(du -h final_video.mp4 | cut -f1) -> $(du -h finished.mp4 | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          mv finished.mp4 final_video.mp4
+
       - name: Prune previous final artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name=="final-${{ inputs.video }}" or .name=="stills-${{ inputs.video }}") and .expired==false) | .id' |
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name=="final-${{ inputs.video }}" or .name=="stills-${{ inputs.video }}" or .name=="layers-${{ inputs.video }}") and .expired==false) | .id' |
           while read -r id; do gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done
 
       - uses: actions/upload-artifact@v4
         with:
           name: final-${{ inputs.video }}
           path: final_video.mp4
+          retention-days: 1
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.layers }}
+        with:
+          name: layers-${{ inputs.video }}
+          path: layers/
           retention-days: 1
 
       - uses: actions/upload-artifact@v4

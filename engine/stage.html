@@ -13,7 +13,12 @@
   @font-face { font-family: "Bangers"; src: url("../assets/fonts/Bangers.ttf"); }
   @font-face { font-family: "Comic Neue"; src: url("../assets/fonts/ComicNeue.ttf"); font-weight: 700; }
   .blend-multiply { mix-blend-mode: multiply; } .blend-soft-light { mix-blend-mode: soft-light; } .blend-saturation { mix-blend-mode: saturation; }
-  .blend-overlay { mix-blend-mode: overlay; }
+  .blend-overlay { mix-blend-mode: overlay; } .blend-screen { mix-blend-mode: screen; }
+  /* layer export (render_chunk --layers): bg = the set without its people, fg = people, props and words on transparency */
+  [data-layer=bg] .lay-fg { display: none !important; }
+  [data-layer=fg] #stage *:not(defs):not(defs *) { visibility: hidden; }
+  [data-layer=fg] .lay-fg, [data-layer=fg] .lay-fg * { visibility: visible !important; }
+  html[data-layer=fg], html[data-layer=fg] body { background: transparent !important; }
   /* the contour colour of everything drawn by build_cutout.py, per look; a set's line sits back behind the figures' */
   .paint { --line: rgba(30, 16, 12, 0.34); } .paint .bgset { --line: rgba(30, 16, 12, 0.12); }
   .brush { --line: #8a2f1e; } .brush .bgset { --line: rgba(120, 50, 40, 0.35); }
@@ -82,7 +87,7 @@ const FLAT_SKIES = {
 const THEMES = {
   // the gospels as BibleProject paints them: no outlines, one strong light with a warm rim, deep shade on the far side,
   // dust in the beam, chiaroscuro close-ups
-  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.4], shadow: 0.42,
+  gospel: { display: "'Cinzel', " + SERIF, weight: 700, fill: "#F6EAC8", accent: "#E2A13C", cc: "#FFFDF6", ink: "#1C120C", plate: "#14323A", dip: "#0A1417", vignette: ["#0c0806", 0.4], shadow: 0.42, orbit: 1, leak: "#ffd98a",
             moods: { joy: "#b07a1f", love: "#a04a3c", calm: "#2f7466", sad: "#2d5278", fear: "#4b3d70", anger: "#8e2f25", will: "#9a5f22" }, card: 0.86,
             deco: "rules", style: "paint", filter: "paint", skies: PAINT_SKIES, dipLen: 24, pigment: true, motes: true, shaft: true, rays: "#ffe2a0", focus: ["#1d120c", 0.06, 0.18], fg: "#120c0a" },
   // the legends as the Doom explainer draws them: flat saturated shapes, a soft edge of shade, a quiet dark vignette
@@ -92,7 +97,7 @@ const THEMES = {
   // zen as TED-Ed's koans: a loose boiling brush line, two-tone grounds in mint, coral and violet, white squiggles in
   // the air, close-ups on a flat card of colour; figures drawn on twos
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 700, fill: "#FFF8E6", accent: "#E4502E", cc: "#3A1A14", ink: "#5a1f14", plate: "#1F6F6A", dip: "#F8D63A", vignette: ["#5a1f14", 0.12], shadow: 0.16,
-            deco: "enso", style: "brush", filter: "brush", skies: BRUSH_SKIES, dipLen: 18, twos: true, bloom: true, squiggles: true, slow: 1.8, boil: [8, 4],
+            deco: "enso", style: "brush", filter: "brush", skies: BRUSH_SKIES, dipLen: 18, twos: true, bloom: true, squiggles: true, slow: 1.8, boil: [8, 4], orbit: 1, leak: "#ffc27a",
             moods: { joy: "#f8d977", love: "#f2b7c0", calm: "#8fd8c8", sad: "#9fd3e8", fear: "#a9a4ee", anger: "#f08f70", will: "#f6bf86" }, card: 0.92, focus: ["#ffffff", 0.16, 0.3], fg: "#2f8d84",
             ramps: { bg_far: ["#4ea79d", "#d3f3e8"], bg_mid: ["#8a4a3c", "#fbe6bd"], bg_near: ["#a8553a", "#fbcf9c"] } },
 };
@@ -1267,7 +1272,7 @@ const FX_BUILDERS = {
 
 // ---------- stage ----------
 let SWEEPS = 0, FRONT = null, FG = {}, M = null, SCENES = [], LAYERS = [], BG = {}, SKY = {}, TINT = null, DIPR = null, HAZE = null, RAYS = null, INKLINES = null, LOOK = [], current = -1;
-let SHAFT = null, BLOOM = null, FOG = null;
+let SHAFT = null, BLOOM = null, FOG = null, WORLD = null, LEAK = null;
 async function init() {
   const video = PARAMS.get("video");
   const [, genre, id] = /^(gospel|zen|lore)\/([a-z0-9-]+)$/.exec(video || "") || [];
@@ -1307,7 +1312,7 @@ async function init() {
   el("filter", { id: "newsprint" }, defs).append(el("feColorMatrix", { type: "matrix", values: "0.30 0.55 0.10 0 0.04  0.29 0.53 0.10 0 0.03  0.26 0.48 0.09 0 0.01  0 0 0 1 0" }));  // a photograph in a newspaper
   el("stop", { offset: 0.55, "stop-color": TH.vignette[0], "stop-opacity": 0 }, vig);
   el("stop", { offset: 1, "stop-color": TH.vignette[0], "stop-opacity": TH.vignette[1] }, vig);
-  const world = el("g", {}, stage);
+  const world = WORLD = el("g", {}, stage);
   const cutSets = M.scenes.flatMap(s => s.cutaways || []);  // B-roll: other sets and skies a scene cuts away to
   const sets = [...new Set([...M.scenes.map(s => s.background), ...cutSets.map(c => c.background)])];
   for (const [name, k] of PARALLAX) {
@@ -1361,7 +1366,7 @@ async function init() {
   }
   // depth: a foreground in front of the actors at 1.35x parallax (grass leaning in from the frame's edges, outdoors only), soft
   // and dark like something close to the lens; wide shots only, so it never covers a face
-  FRONT = el("g", { opacity: 0.8 }, world);
+  FRONT = el("g", { opacity: 0.8, class: "lay-fg" }, world);
   el("filter", { id: "fgsoft", x: -0.2, y: -0.2, width: 1.4, height: 1.4 }, defs).append(el("feGaussianBlur", { stdDeviation: 3 }));
   const fgc = TH.fg, GRASSY = new Set(["hills", "field", "garden", "river", "forest", "mountain", "isle", "suburb", "farm", "graveyard", "gardentomb", "lakehouse", "indriver", "nightgarden", "ranch"]);  // where grass grows; nothing stands before the lens elsewhere
   for (const set of sets) {
@@ -1393,6 +1398,11 @@ async function init() {
     const r = rng(23), motes = [...Array(28)].map(() => [el("circle", { r: 1.5 + r() * 2.5, fill: "#fff3c8" }, look), r() * W, r() * H, r() * 6]);
     LOOK.push(f => { const t = f / 30; motes.forEach(([c, x, y, ph]) => { c.setAttribute("cx", (x + 14 * Math.sin(t * 0.4 + ph)).toFixed(1)); c.setAttribute("cy", (((y - t * 10) % H + H) % H).toFixed(1)); c.setAttribute("opacity", (0.18 + 0.22 * Math.max(0, Math.sin(t * 0.7 + ph))).toFixed(3)); }); });
   }
+  if (TH.leak) {  // a light leak: warm light washes across the lens as one scene gives way to the next
+    const rg = el("radialGradient", { id: "leak", cx: 0.5, cy: 0.4, r: 0.6 }, defs);
+    for (const [o, a] of [[0, 0.9], [0.45, 0.35], [1, 0]]) el("stop", { offset: o, "stop-color": TH.leak, "stop-opacity": a }, rg);
+    LEAK = el("ellipse", { rx: W * 0.7, ry: H * 0.9, fill: "url(#leak)", opacity: 0, class: "blend-screen" }, stage);
+  }
   DIPR = el("rect", { width: W, height: H, fill: TH.dip, opacity: 0 }, stage);  // chapter change: dip through the theme colour
   if (TH.bloom) {  // ink: the next scene grows inside a spreading bloom on the paper, a dark tide-line at its edge
     const m = el("mask", { id: "bloom", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs);
@@ -1401,7 +1411,7 @@ async function init() {
              el("circle", { cx: W / 2, cy: H * 0.48, r: 0, fill: "none", stroke: TH.accent, "stroke-width": 18, opacity: 0, filter: "url(#ragged)" }, stage)];
     DIPR.setAttribute("mask", "url(#bloom)");
   }
-  const overlay = el("g", {}, stage);
+  const overlay = el("g", { class: "lay-fg" }, stage);
   for (const s of M.scenes) {
     const sc = { d: s, world: el("g", TH.filter ? { filter: `url(#${TH.filter})` } : {}, near), fx: el("g", {}, fxLayer), overlay: el("g", {}, overlay), actors: [], texts: [], fxs: [], byId: {} };
     // world draw order: explicit z (adapter: by y, farther first); default keeps props behind the cast
@@ -1415,6 +1425,7 @@ async function init() {
       sc.actors.push(a); if (!it.prop) sc.byId[it.d.id] = a;
       it.nodes = [...sc.world.childNodes].slice([...sc.world.childNodes].indexOf(last) + 1);  // a figure's shadow and group, a hung thing's ropes
       it.cur = it.z;
+      it.nodes.forEach(n => n.classList?.add("lay-fg"));  // the figure, its shadow and ropes: the people layer
     }
     sc.items = items;  // draw order; a prop's `layer` [[frame, z], ...] moves it (picked up: in front of the holder)
     for (const name of s.fx || []) sc.fxs.push(FX_BUILDERS[name](el("g", {}, sc.fx)));
@@ -1502,14 +1513,27 @@ function renderFrame(frameNumber, fps = 30) {
   // depth (a theme's `depth`, 0-1): the camera steps in, so a far layer grows less than the people and more of the place
   // stays behind them. The layers meet at SEAM, below the floor's edge, and always cover the frame's top and foot
   const SEAM = 870, seam = H / 2 + cam.zoom * (SEAM - H / 2 - cam.y);
+  const P = TH.orbit && !TH.depth ? orbit(sh, shotEnd, f) : null;
   for (const { g, k } of LAYERS) {
-    if (!TH.depth || k === 1) { g.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`); continue; }
+    if (!TH.depth || k === 1) {
+      const [z, dx, dy] = P ? parallax(P, cam, k) : [cam.zoom, 0, 0];
+      g.setAttribute("transform", `translate(${(W / 2 + dx).toFixed(2)} ${(H / 2 + dy).toFixed(2)}) scale(${z.toFixed(5)}) translate(${-960 - cam.x * k} ${-540 - cam.y * k})`); continue;
+    }
     const z = cam.zoom ** (1 - TH.depth * (1 - k)), y = Math.max(H * (1 - z), Math.min(0, seam - z * SEAM));
     g.setAttribute("transform", `translate(${(W / 2 + z * (-960 - cam.x * k)).toFixed(3)} ${y.toFixed(3)}) scale(${z.toFixed(5)})`);
   }
   const wide = !["close", "reaction", "insert", "push"].includes(sh.shot) && cam.zoom < 1.7;
   FRONT.setAttribute("display", wide ? "inline" : "none");
-  if (wide) FRONT.setAttribute("transform", `translate(${W / 2} ${H / 2}) scale(${cam.zoom}) translate(${-960 - cam.x * 1.35} ${-540 - cam.y * 1.35})`);
+  if (wide) FRONT.setAttribute("transform", `translate(${W / 2 + (P ? -0.35 * P.ax : 0)} ${H / 2 + (P ? -0.35 * P.ay : 0)}) scale(${cam.zoom}) translate(${-960 - cam.x * 1.35} ${-540 - cam.y * 1.35})`);
+  // dutch angle: fear and anger in a close shot tip the world a few degrees (scaled so the frame stays covered)
+  const tilt = TH.orbit && tight && ["fear", "anger"].includes(mood) ? (rand(sh.start_frame, 5) < 0.5 ? -2.5 : 2.5) * EASE.easeOutCubic(clamp01((f - sh.start_frame) / 20)) : 0;
+  const tr = tilt * Math.PI / 180, cover = Math.cos(Math.abs(tr)) + (Math.max(W, H) / Math.min(W, H)) * Math.sin(Math.abs(tr));
+  WORLD.setAttribute("transform", tilt ? `rotate(${tilt.toFixed(3)} ${W / 2} ${H / 2}) translate(${W / 2} ${H / 2}) scale(${cover.toFixed(4)}) translate(${-W / 2} ${-H / 2})` : "");
+  if (LEAK) {  // the leak crosses the frame over the first 2.5 s of a scene that fades or dips in
+    const q = s.transition !== "cut" && i > 0 ? (f - s.start_frame) / 75 : -1;
+    LEAK.setAttribute("opacity", q >= 0 && q < 1 ? (0.3 * Math.sin(Math.PI * q)).toFixed(3) : 0);
+    if (q >= 0 && q < 1) { LEAK.setAttribute("cx", (W * (rand(i, 3) < 0.5 ? 0.1 + 0.8 * q : 0.9 - 0.8 * q)).toFixed(1)); LEAK.setAttribute("cy", (H * 0.3).toFixed(1)); }
+  }
   CAM = cam; BOXBOTTOM = 0;
   if (view === sc) layer(sc, f);
   for (const late of [false, true]) for (const a of view.actors) if (!!a.prop === late) a.render(s, f, t);  // things after people: some are in their hands
@@ -1532,6 +1556,21 @@ function renderFrame(frameNumber, fps = 30) {
   for (const fn of LOOK) fn(f);
   return f;
 }
+// 2.5D: inside a shot the camera arcs round its subject (far layers slide against the people, the foreground the other
+// way), some shots crane (the horizon drifts), and a felt push swells the set behind the people (a gentle dolly-zoom).
+// The people's layer never moves, so adapt's framing and qa's checks still hold.
+function orbit(sh, end, f) {
+  const len = Math.max(1, end - sh.start_frame), p = EASE.easeInOutCubic(clamp01((f - sh.start_frame) / len));
+  const amt = TH.orbit * Math.min(1, len / 120), dir = rand(sh.start_frame, 77) < 0.5 ? -1 : 1;
+  return { ax: dir * 70 * amt * (2 * p - 1), ay: rand(sh.start_frame, 91) < 0.35 ? 36 * amt * (1 - 2 * p) : 0,
+           d: sh.mood || sh.shot === "push" ? 0.08 * amt * p : 0 };
+}
+function parallax(P, cam, k) {  // [zoom, dx, dy] of a depth-k layer, kept covering the frame (backdrop x -240..2160, y 0..1080)
+  const z = cam.zoom * (1 + P.d * (1 - k)), cx = cam.x * k, cy = cam.y * k;
+  const fit = (v, lo, hi) => lo > hi ? 0 : Math.min(hi, Math.max(lo, v));
+  return [z, fit(P.ax * (1 - k), W / 2 - z * (1200 - cx), -W / 2 + z * (1200 + cx)), fit(P.ay * (1 - k), H / 2 - z * (540 - cy), -H / 2 + z * (540 + cy))];
+}
+window.setLayer = m => { if (m) document.documentElement.dataset.layer = m; else delete document.documentElement.dataset.layer; };
 window.renderFrame = renderFrame;
 window.stageReady = init()
   .then(() => { const q = PARAMS.get("frame"); renderFrame(q ? Number(q) : 0, M.fps); return true; })

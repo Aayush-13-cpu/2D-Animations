@@ -18,6 +18,10 @@ on:
         description: Speaking speed
         default: "0.95"
         type: string
+      layers:
+        description: Also export the set and the people as separate layers
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -37,3 +41,4 @@ jobs:
     with:
       video: ${{ inputs.video }}
       test_mode: false
+      layers: ${{ inputs.layers }}
