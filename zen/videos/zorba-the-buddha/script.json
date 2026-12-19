@@ -1,0 +1,2335 @@
+{
+ "format": "zen/1",
+ "id": "zorba-the-buddha",
+ "title": "Zorba the Buddha",
+ "channel": "osho",
+ "order": 12,
+ "logline": "Three monks who laughed in marketplaces, a Zen master who only ate his rice, and a funeral that ended in fireworks. Osho's picture of a whole human being: one who can feast and dance like Zorba, and sit in silence like the Buddha.",
+ "style": "philosophical ink and paper animation",
+ "standard": 2,
+ "characters": {
+  "osho": {
+   "name": "Osho",
+   "art": "osho",
+   "role": "The teacher who tells the story",
+   "description": "An Indian teacher, 1931 to 1990, who in his later years spoke of a new kind of human being he called Zorba the Buddha.",
+   "look": "A long grey beard, a bald crown, a white robe.",
+   "personality": "Amused, unhurried, very still.",
+   "acting": "Sits in his chair, one hand moving slowly.",
+   "aliases": [
+    "the teacher",
+    "the master"
+   ],
+   "default_emotion": "calm",
+   "voice": "bm_fable",
+   "speed": 0.84,
+   "archetype": "other",
+   "teaching": "Both wings"
+  },
+  "hotei": {
+   "name": "Old monk",
+   "art": "monk",
+   "role": "The oldest of the three laughing monks",
+   "description": "A wandering monk of old China whose name nobody kept.",
+   "look": "A shaved head, a patched saffron robe, a round belly.",
+   "personality": "Delighted by everything, afraid of nothing.",
+   "acting": "Laughs with his whole body, belly first.",
+   "aliases": [
+    "the old monk",
+    "the oldest",
+    "the eldest monk"
+   ],
+   "default_emotion": "joy",
+   "voice": "bm_george",
+   "speed": 0.9,
+   "archetype": "monk",
+   "teaching": "Have the last laugh"
+  },
+  "second": {
+   "name": "Second monk",
+   "art": "crowd_monks_2",
+   "role": "The second laughing monk",
+   "description": "The old monk's companion on the road for thirty years.",
+   "look": "A shaved head, a grey robe.",
+   "personality": "Gentle, mischievous.",
+   "acting": "Laughs with his eyes shut.",
+   "aliases": [
+    "the second monk"
+   ],
+   "default_emotion": "joy",
+   "voice": "bm_daniel",
+   "speed": 0.95,
+   "archetype": "monk",
+   "teaching": "He won the bet"
+  },
+  "third": {
+   "name": "Third monk",
+   "art": "crowd_monks_3",
+   "role": "The third laughing monk",
+   "description": "The youngest of the three, still learning how to laugh without a reason.",
+   "look": "A shaved head, a brown robe.",
+   "personality": "Warm, a little shy.",
+   "acting": "Dances when the others laugh.",
+   "aliases": [
+    "the third monk",
+    "the youngest monk"
+   ],
+   "default_emotion": "joy",
+   "voice": "am_eric",
+   "speed": 0.95,
+   "archetype": "monk",
+   "teaching": "How else could we say goodbye"
+  },
+  "dazhu": {
+   "name": "Dazhu",
+   "art": "zenmaster",
+   "role": "The master who eats his rice",
+   "description": "Dazhu Huihai, a Zen master of Tang China, about twelve hundred years ago.",
+   "look": "A thin old man in a dark robe.",
+   "personality": "Plain, amused, completely present.",
+   "acting": "Eats slowly, answers in few words.",
+   "aliases": [
+    "the master",
+    "the Zen master"
+   ],
+   "default_emotion": "serene",
+   "voice": "bm_lewis",
+   "speed": 0.86,
+   "archetype": "monk",
+   "teaching": "When hungry, eat"
+  },
+  "yuan": {
+   "name": "Yuan",
+   "art": "master",
+   "role": "The scholar who came to test him",
+   "description": "A master of the monastery rules, proud of knowing every one of them.",
+   "look": "A tall man in a stiff formal robe.",
+   "personality": "Clever, suspicious, honest in the end.",
+   "acting": "Bows correctly, frowns often.",
+   "aliases": [
+    "the scholar",
+    "the visitor"
+   ],
+   "default_emotion": "pride",
+   "voice": "am_michael",
+   "speed": 0.98,
+   "archetype": "seeker",
+   "teaching": "Everybody does that"
+  },
+  "rich": {
+   "name": "The rich man",
+   "art": "man",
+   "role": "The half who only enjoys",
+   "description": "A man of our own time who has done everything right.",
+   "look": "A good suit, a tired face.",
+   "personality": "Busy, restless, quietly lost.",
+   "acting": "Checks his phone, never sits still.",
+   "aliases": [
+    "the rich man",
+    "the businessman"
+   ],
+   "default_emotion": "worried",
+   "voice": "am_adam",
+   "speed": 0.97,
+   "archetype": "everyman",
+   "teaching": "There must be more than this"
+  },
+  "ascetic": {
+   "name": "The hermit",
+   "art": "ascetic",
+   "role": "The half who only renounces",
+   "description": "A man who has given up everything and lives alone on a mountain.",
+   "look": "Thin, bearded, in rags.",
+   "personality": "Severe, holy, joyless.",
+   "acting": "Sits rigid, frowns at the valley.",
+   "aliases": [
+    "the hermit",
+    "the ascetic"
+   ],
+   "default_emotion": "angry",
+   "voice": "bm_daniel",
+   "speed": 0.9,
+   "archetype": "seeker",
+   "teaching": "Pleasure is a trap"
+  },
+  "viewer": {
+   "name": "Viewer",
+   "art": "teen",
+   "role": "You, tomorrow morning",
+   "description": "A young person in our own time.",
+   "look": "Spiky hair, a red top.",
+   "personality": "Tired, curious, willing to try.",
+   "acting": "Wakes up slowly.",
+   "aliases": [
+    "the viewer"
+   ],
+   "default_emotion": "weary",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "archetype": "seeker",
+   "teaching": "Why not laugh?"
+  }
+ },
+ "chapters": [
+  {
+   "title": "Fireworks",
+   "ref": "A town in old China, at night",
+   "scenes": [
+    {
+     "place": "town_zen",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "second",
+       "x": 760.0,
+       "art": "crowd_monks_2"
+      },
+      {
+       "who": "third",
+       "x": 1160.0,
+       "art": "crowd_monks_3",
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1560.0,
+       "art": "crowd_east",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "pyre",
+       "x": 960.0,
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "fire",
+       "x": 960.0,
+       "y": 780.0,
+       "s": 1.0
+      },
+      {
+       "art": "star",
+       "x": 700.0,
+       "id": "s1",
+       "y": 260.0,
+       "s": 0.7
+      },
+      {
+       "art": "star",
+       "x": 1260.0,
+       "id": "s2",
+       "y": 200.0,
+       "s": 0.8
+      },
+      {
+       "art": "star",
+       "x": 990.0,
+       "id": "s3",
+       "y": 140.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "A funeral fire is burning in the square of a small town, and from inside it, something goes bang.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "crowd": "shocked",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower@bang"
+       },
+       "enter": [
+        "s1:pop@bang"
+       ],
+       "pause": 1.0
+      },
+      {
+       "say": "Then again. Red stars, and green stars, climbing out of the flames into the dark.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "crowd": "fear",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower@green"
+       },
+       "enter": [
+        "s2:pop@red",
+        "s3:pop@green"
+       ],
+       "pause": 0.8
+      },
+      {
+       "say": "Two old monks stand beside the pyre and laugh until they can hardly stand.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "second": "laugh@laugh",
+        "third": "laugh@laugh"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "And after a long moment of confusion, the whole town begins to laugh with them.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "crowd": "amused",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "laugh@begins"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "The man on the fire was their friend. This was his last prank, and the last thing he ever taught.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "second": "bless:third@prank"
+       },
+       "pause": 2.0,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "To understand it, you need a strange idea about what a human being could be.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third",
+        "crowd"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "serene",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "meditate@understand"
+       },
+       "pause": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Halves",
+   "ref": "Pune, India",
+   "scenes": [
+    {
+     "place": "ashram",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1100.0,
+       "art": "osho_robe",
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 700.0,
+       "art": "crowd_orange",
+       "n": 6,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1100.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "For many years, a teacher called Osho sat in a chair like this one every evening, and talked to whoever came.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "sit@sat+bless@talked"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "He liked to say that humanity had been cut into two halves, and that each half was starving.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@two"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "One half said that only this world is real. Money, food, comfort, and a body to enjoy them with.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "reach@real"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "The other half said that this world is a trap, and real life begins only when you give it up.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@trap",
+        "crowd": "bow@trap"
+       },
+       "pause": 0.8,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "He thought both were wrong, and that both were miserable, in exactly opposite ways.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@both",
+        "crowd": "laugh@miserable"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "For centuries the religions had taught the second way. The body was a prison. Pleasure was a sin.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "point@centuries"
+       },
+       "pause": 0.6,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "So people went on enjoying things anyway, and felt guilty every time they did.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "cower@guilty"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "The one who only enjoys becomes rich outside, and poor inside.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@outside"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "The one who only renounces becomes rich inside, and forgets how to eat, or sing, or love.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "reach@inside"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "So he gave his picture of a whole human being a strange name. Zorba the Buddha.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@name"
+       },
+       "pause": 1.5,
+       "graphic": "carve:ZORBA THE BUDDHA~zorba"
+      },
+      {
+       "say": "Zorba comes from a Greek novel. An old workman who dances on the beach when everything he built has fallen down.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@novel"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "The Buddha is the man under the tree, sitting in perfect silence, awake.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "meditate@silence",
+        "crowd": "meditate@silence"
+       },
+       "pause": 1.5,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "Osho wanted both in one body. Not a compromise between them. Each of them, completely.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "raise@both",
+        "crowd": "laugh@compromise"
+       },
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Two Hungers",
+   "ref": "Our own time",
+   "scenes": [
+    {
+     "place": "downtown",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "rich",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "phone",
+       "x": 700.0
+      },
+      {
+       "art": "car",
+       "x": 1500.0,
+       "y": 850.0,
+       "s": 1.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Here is the first half, in a city you know. A man who has done everything right.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "worried"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "hold:phone@half"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "The apartment, the car, the holidays, the job that makes his parents proud.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "walk:1200@car"
+       },
+       "pause": 0.6,
+       "offscreen": [
+        "ascetic"
+       ]
+      },
+      {
+       "say": "He works twelve hours, and then he relaxes by scrolling through other people's holidays.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "hold:phone@scrolling"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "And every night, somewhere between dinner and the next episode, he feels a hole open up in the middle of him.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "despair"
+       },
+       "intensity": 3,
+       "action": {
+        "rich": "drop:phone@hole"
+       },
+       "pause": 1.2
+      },
+      {
+       "say": "He tries to fill it the only way he was taught. Another purchase. Another promotion. Another trip.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "determined"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "reach@fill"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Nobody ever told him that the hole is on the inside, and that nothing from the outside can reach it.",
+       "by": "narrator",
+       "actors": [
+        "rich"
+       ],
+       "emotion": {
+        "rich": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "rich": "sit@inside"
+       },
+       "pause": 1.5
+      }
+     ]
+    },
+    {
+     "place": "cave",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "ascetic",
+       "x": 900.0,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "And here is the other half. A man who has given everything up, and lives alone on a mountain.",
+       "by": "narrator",
+       "actors": [
+        "ascetic"
+       ],
+       "emotion": {
+        "ascetic": "pride"
+       },
+       "intensity": 2,
+       "action": {
+        "ascetic": "meditate@mountain"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "One meal a day, the cold floor of a cave to lie on, and every pleasure counted as a betrayal.",
+       "by": "narrator",
+       "actors": [
+        "ascetic"
+       ],
+       "emotion": {
+        "ascetic": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "ascetic": "shake@betrayal"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "He is holy, and very serious, and he cannot stand the sound of music from the village below.",
+       "by": "narrator",
+       "actors": [
+        "ascetic"
+       ],
+       "emotion": {
+        "ascetic": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "ascetic": "ears@music"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "He is hungry too. His hunger simply faces the other way.",
+       "by": "narrator",
+       "actors": [
+        "ascetic"
+       ],
+       "emotion": {
+        "ascetic": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "ascetic": "pray@hungry"
+       },
+       "pause": 1.2
+      },
+      {
+       "say": "One man starves his soul to feed his body. The other starves his body, and calls it a soul.",
+       "by": "narrator",
+       "actors": [
+        "ascetic"
+       ],
+       "emotion": {
+        "ascetic": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "ascetic": "meditate@starves"
+       },
+       "pause": 2.0,
+       "offscreen": [
+        "rich"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rice",
+   "ref": "Tang China, about twelve hundred years ago",
+   "scenes": [
+    {
+     "place": "hall_zen",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "dazhu",
+       "x": 1060.0,
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "yuan",
+       "x": 700.0
+      }
+     ],
+     "props": [
+      {
+       "art": "bowl",
+       "x": 1060.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "Twelve hundred years ago in China, a Zen master called Dazhu was eating his lunch.",
+       "by": "narrator",
+       "actors": [
+        "dazhu"
+       ],
+       "emotion": {
+        "dazhu": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "hold:bowl+eat@eating"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "A visitor arrived. He was an expert in the monastery rules, and he had come to see whether this famous master was real.",
+       "by": "narrator",
+       "actors": [
+        "yuan",
+        "dazhu"
+       ],
+       "emotion": {
+        "yuan": "pride",
+        "dazhu": "serene"
+       },
+       "intensity": 2,
+       "enter": [
+        "yuan:walk@visitor"
+       ],
+       "pause": 0.6
+      },
+      {
+       "say": "Master, do you still practise? Do you still make an effort on the Way?",
+       "by": "yuan",
+       "to": "dazhu",
+       "actors": [
+        "yuan",
+        "dazhu"
+       ],
+       "emotion": {
+        "yuan": "curious",
+        "dazhu": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "yuan": "bow:dazhu@master"
+       }
+      },
+      {
+       "say": "Certainly.",
+       "by": "dazhu",
+       "to": "yuan",
+       "actors": [
+        "dazhu",
+        "yuan"
+       ],
+       "emotion": {
+        "dazhu": "amused",
+        "yuan": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "bless:yuan@certainly"
+       },
+       "pause": 0.4
+      },
+      {
+       "say": "How?",
+       "by": "yuan",
+       "to": "dazhu",
+       "actors": [
+        "yuan",
+        "dazhu"
+       ],
+       "emotion": {
+        "yuan": "curious",
+        "dazhu": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "yuan": "reach:dazhu@how"
+       }
+      },
+      {
+       "say": "When I am hungry, I eat. When I am tired, I lie down.",
+       "by": "dazhu",
+       "to": "yuan",
+       "actors": [
+        "dazhu",
+        "yuan"
+       ],
+       "emotion": {
+        "dazhu": "serene",
+        "yuan": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "hold:bowl+eat@hungry"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "But everybody does that!",
+       "by": "yuan",
+       "to": "dazhu",
+       "actors": [
+        "yuan",
+        "dazhu"
+       ],
+       "emotion": {
+        "yuan": "angry",
+        "dazhu": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "yuan": "wave@everybody"
+       }
+      },
+      {
+       "say": "No. When they eat, they are not eating. They are thinking of a hundred other things.",
+       "by": "dazhu",
+       "to": "yuan",
+       "actors": [
+        "dazhu",
+        "yuan"
+       ],
+       "emotion": {
+        "dazhu": "amused",
+        "yuan": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "shake@no+point:yuan@hundred"
+       }
+      },
+      {
+       "say": "And when they lie down, they are still arguing with the whole day. That is the difference.",
+       "by": "dazhu",
+       "to": "yuan",
+       "actors": [
+        "dazhu",
+        "yuan"
+       ],
+       "emotion": {
+        "dazhu": "serene",
+        "yuan": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "bless:yuan@difference"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "The scholar went away very quiet. The answer had sounded like nothing at all.",
+       "by": "narrator",
+       "actors": [
+        "yuan",
+        "dazhu"
+       ],
+       "emotion": {
+        "yuan": "awe",
+        "dazhu": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "yuan": "bow:dazhu@quiet"
+       },
+       "exit": [
+        "yuan:walk@away"
+       ],
+       "pause": 1.5,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "Dazhu went back to his rice. Totally. As if nothing else in the universe existed.",
+       "by": "narrator",
+       "actors": [
+        "dazhu"
+       ],
+       "emotion": {
+        "dazhu": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "hold:bowl+eat@rice"
+       },
+       "pause": 2.0
+      },
+      {
+       "say": "Think of your own lunch today. Eaten at a desk, over a screen, half tasted, already forgotten.",
+       "by": "narrator",
+       "actors": [
+        "dazhu"
+       ],
+       "emotion": {
+        "dazhu": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "meditate@lunch"
+       },
+       "pause": 1.5,
+       "offscreen": [
+        "desk"
+       ]
+      },
+      {
+       "say": "Osho called this totality. Whatever you do, be all of it. That one word is the door between Zorba and the Buddha.",
+       "by": "narrator",
+       "actors": [
+        "dazhu"
+       ],
+       "emotion": {
+        "dazhu": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "dazhu": "hold:bowl@totality"
+       },
+       "pause": 2.0,
+       "offscreen": [
+        "osho"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Laughing Monks",
+   "ref": "China, long ago",
+   "scenes": [
+    {
+     "place": "town_zen",
+     "sky": "day",
+     "fx": [],
+     "cast": [
+      {
+       "who": "hotei",
+       "x": 760.0
+      },
+      {
+       "who": "second",
+       "x": 560.0,
+       "art": "crowd_monks_2"
+      },
+      {
+       "who": "third",
+       "x": 960.0,
+       "art": "crowd_monks_3"
+      },
+      {
+       "who": "crowd",
+       "x": 1500.0,
+       "art": "crowd_east",
+       "n": 6
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Osho loved to tell an old story about three monks in China whose names nobody remembers.",
+       "by": "narrator",
+       "actors": [
+        "hotei",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "hotei": "joy",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "enter": [
+        "hotei:walk",
+        "second:walk",
+        "third:walk"
+       ],
+       "pause": 0.8,
+       "offscreen": [
+        "osho"
+       ]
+      },
+      {
+       "say": "They were known only as the laughing monks, because laughing was the only thing they ever did.",
+       "by": "narrator",
+       "actors": [
+        "hotei",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "hotei": "joy",
+        "second": "amused",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "hotei": "laugh@known"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "They would walk into a market, stand in the very middle of it, and laugh.",
+       "by": "narrator",
+       "actors": [
+        "hotei",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "hotei": "joy",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "hotei": "laugh@laugh",
+        "second": "laugh@laugh",
+        "third": "laugh@laugh"
+       },
+       "pause": 0.6
+      },
+      {
+       "say": "No sermon. No explanation. They held their bellies and laughed from the soles of their feet.",
+       "by": "narrator",
+       "actors": [
+        "hotei",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "hotei": "joy",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "hotei": "laugh@bellies",
+        "second": "dance@feet"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "At first people stopped and stared, and somebody always said what everyone was thinking. Three fools.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "contempt"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "shake@fools"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "But laughter spreads like fire in dry grass. A child would start, then a fishwife, then a soldier in the corner.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "hotei"
+       ],
+       "emotion": {
+        "crowd": "amused",
+        "hotei": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "laugh@corner"
+       },
+       "pause": 0.6,
+       "offscreen": [
+        "fire"
+       ]
+      },
+      {
+       "say": "Within an hour, the whole market would be laughing, and nobody could have told you why.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "hotei",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "crowd": "joy",
+        "hotei": "joy",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "dance@market"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "And at the height of it, the three would quietly pick up their bundles and walk on to the next town.",
+       "by": "narrator",
+       "actors": [
+        "hotei",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "hotei": "serene",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "exit": [
+        "hotei:walk",
+        "second:walk",
+        "third:walk@next"
+       ],
+       "pause": 1.0
+      },
+      {
+       "say": "Osho said that for one hour, nobody in that market was thinking. And that hour did more for them than a hundred sermons.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "meditate@thinking"
+       },
+       "pause": 2.0,
+       "offscreen": [
+        "osho"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Bet",
+   "ref": "A village, years later",
+   "scenes": [
+    {
+     "place": "forest",
+     "sky": "dusk",
+     "fx": [],
+     "cast": [
+      {
+       "who": "hotei",
+       "x": 960.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "second",
+       "x": 700.0,
+       "art": "crowd_monks_2"
+      },
+      {
+       "who": "third",
+       "x": 1220.0,
+       "art": "crowd_monks_3",
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1640.0,
+       "art": "crowd_east",
+       "n": 5
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Years later, in a village at the edge of a forest, the oldest of the three died quietly in the night.",
+       "by": "narrator",
+       "actors": [
+        "hotei",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "hotei": "serene",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "second": "kneel:hotei@died"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "The villagers gathered to weep. Now, at last, they thought, the other two will have to be serious.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "pray@weep"
+       },
+       "pause": 0.8,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "Instead the two old monks were laughing and dancing around the body, as if it were a wedding.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "second": "laugh@laughing",
+        "third": "dance@dancing"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "The village was shocked, and said so. Had these men no shame at all?",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "angry"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "point:second@shame"
+       },
+       "pause": 0.6,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "For thirty years the three of us had a bet. Which one of us would go first?",
+       "by": "second",
+       "to": "crowd",
+       "actors": [
+        "second",
+        "crowd"
+       ],
+       "emotion": {
+        "second": "joy",
+        "crowd": "surprise"
+       },
+       "intensity": 3,
+       "action": {
+        "second": "dance@bet"
+       }
+      },
+      {
+       "say": "He won. We are laughing at our own defeat.",
+       "by": "second",
+       "to": "crowd",
+       "actors": [
+        "second",
+        "crowd"
+       ],
+       "emotion": {
+        "second": "amused",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "second": "point:hotei@won+laugh@defeat"
+       }
+      },
+      {
+       "say": "And he laughed with us for thirty years. How else could we say goodbye to him?",
+       "by": "third",
+       "to": "crowd",
+       "actors": [
+        "third",
+        "crowd"
+       ],
+       "emotion": {
+        "third": "serene",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "bless:hotei@goodbye"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "Then they told the village his last wishes. Don't wash my body. Don't change my clothes.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third",
+        "crowd"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "serene",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "second": "reach:hotei@wishes"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "I was never dirty, he had told them. I laughed my whole life. No dust could stick to me.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third",
+        "crowd"
+       ],
+       "emotion": {
+        "second": "amused",
+        "third": "amused",
+        "crowd": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "shake@dust"
+       },
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Last Laugh",
+   "ref": "That night",
+   "scenes": [
+    {
+     "place": "town_zen",
+     "sky": "night",
+     "fx": [
+      "sparkle"
+     ],
+     "cast": [
+      {
+       "who": "second",
+       "x": 760.0,
+       "art": "crowd_monks_2"
+      },
+      {
+       "who": "third",
+       "x": 1160.0,
+       "art": "crowd_monks_3",
+       "flip": true
+      },
+      {
+       "who": "crowd",
+       "x": 1560.0,
+       "art": "crowd_east",
+       "n": 6
+      }
+     ],
+     "props": [
+      {
+       "art": "pyre",
+       "x": 960.0,
+       "y": 850.0,
+       "s": 1.3
+      },
+      {
+       "art": "fire",
+       "x": 960.0,
+       "y": 780.0,
+       "s": 1.0
+      },
+      {
+       "art": "star",
+       "x": 700.0,
+       "id": "s1",
+       "y": 260.0,
+       "s": 0.7
+      },
+      {
+       "art": "star",
+       "x": 1260.0,
+       "id": "s2",
+       "y": 200.0,
+       "s": 0.8
+      },
+      {
+       "art": "star",
+       "x": 990.0,
+       "id": "s3",
+       "y": 140.0,
+       "s": 0.6
+      }
+     ],
+     "lines": [
+      {
+       "say": "So they carried him into the square in his old clothes, laid him on the pyre, and set it alight.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third",
+        "crowd"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "serene",
+        "crowd": "sad"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "bow@pyre"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "The town stood around it, silent, waiting for the sadness to begin.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "grief"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "pray@silent"
+       },
+       "pause": 1.5,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "And then the fire went bang.",
+       "by": "narrator",
+       "actors": [
+        "crowd"
+       ],
+       "emotion": {
+        "crowd": "shocked"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "cower@bang"
+       },
+       "enter": [
+        "s1:pop@bang"
+       ],
+       "pause": 0.6
+      },
+      {
+       "say": "Red stars, and green, and gold. The old man had filled his clothes with fireworks.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "crowd": "surprise",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "enter": [
+        "s2:pop@red",
+        "s3:pop@gold"
+       ],
+       "pause": 0.8,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "He had planned his own funeral as a joke. And the joke was on death.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "second": "laugh@joke",
+        "third": "laugh@joke"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Somebody laughed. Then everybody did. A whole town, around a burning body, laughing until the tears came.",
+       "by": "narrator",
+       "actors": [
+        "crowd",
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "crowd": "joy",
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "laugh@everybody"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "That was his last lesson. Death is not the opposite of life. It is the last thing life does.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "second": "bless:third@lesson"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "And if a life has been a celebration, why should its last moment be anything else?",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third",
+        "crowd"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "awe",
+        "crowd": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "meditate@celebration"
+       },
+       "pause": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Wings",
+   "ref": "Pune, India",
+   "scenes": [
+    {
+     "place": "ashram",
+     "sky": "night",
+     "fx": [
+      "fireflies"
+     ],
+     "cast": [
+      {
+       "who": "osho",
+       "x": 1100.0,
+       "art": "osho_robe",
+       "flip": true,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "who": "crowd",
+       "x": 700.0,
+       "art": "crowd_orange",
+       "n": 6,
+       "acts": [
+        {
+         "do": "sit",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "armchair",
+       "x": 1100.0
+      }
+     ],
+     "lines": [
+      {
+       "say": "When Osho told that story, his listeners usually laughed. And then they went very quiet.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "crowd": "laugh@laughed"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "He thought seriousness was a sickness that religion had mistaken for holiness.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@sickness"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "A real laugh is closer to prayer than a thousand long faces in a temple.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@prayer",
+        "crowd": "laugh@faces"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Meditation and celebration were, for him, the two wings of one bird.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@wings"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "With one wing you can flap as hard as you like. You will only go round in circles.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@circles",
+        "crowd": "laugh@circles"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "The rich man in the city has one wing. The hermit in the cave has the other.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "curious"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "point@city"
+       },
+       "pause": 0.8,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "Zorba without the Buddha becomes a hungry animal. Always eating, never full.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "shame"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "reach@animal"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "The Buddha without Zorba becomes a pale ghost. Always holy, never alive.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "calm",
+        "crowd": "surprise"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "shake@ghost"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Together, they fly. You can work, and cook a good meal, and dance at your daughter's wedding.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "joy",
+        "crowd": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "osho": "bless@fly",
+        "crowd": "dance@wedding"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "And you can sit in silence for an hour, watch your own breathing, and know that you are more than this body.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "crowd": "meditate@silence",
+        "osho": "meditate@silence"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "Not one or the other. Both, totally. Laugh totally. And when it is time to be silent, be totally silent.",
+       "by": "osho",
+       "to": "crowd",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "serene",
+        "crowd": "awe"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "bless@totally"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "That is all Dazhu meant about his rice. And all the old monk meant with his fireworks.",
+       "by": "narrator",
+       "actors": [
+        "osho",
+        "crowd"
+       ],
+       "emotion": {
+        "osho": "amused",
+        "crowd": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "osho": "raise@rice",
+        "crowd": "laugh@rice"
+       },
+       "pause": 2.0,
+       "offscreen": [
+        "hotei",
+        "dazhu"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tomorrow Morning",
+   "ref": "Your room",
+   "scenes": [
+    {
+     "place": "bombayflat",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "viewer",
+       "x": 920.0,
+       "acts": [
+        {
+         "do": "lie",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "art": "bed",
+       "x": 920.0,
+       "y": 850.0,
+       "s": 1.3
+      }
+     ],
+     "lines": [
+      {
+       "say": "Osho gave people a simple practice for this, and it costs nothing. Tomorrow morning, when you wake up, don't get up yet.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "weary"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "lie@wake"
+       },
+       "pause": 0.8,
+       "offscreen": [
+        "osho"
+       ]
+      },
+      {
+       "say": "Before you open your eyes, stretch the way a cat stretches. Every muscle, slowly.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "raise@stretch"
+       },
+       "pause": 0.8
+      },
+      {
+       "say": "Then laugh. For no reason at all. Three minutes. Five, if you can.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "viewer": "laugh@laugh"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "It will feel ridiculous. Good. The ridiculousness is the joke, and soon you will be laughing at that.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "amused"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "sit@ridiculous+laugh@ridiculousness"
+       },
+       "pause": 1.0,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "The first thing you do sets the tone of the day. Begin it with laughter, and the day tends to follow.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "happy"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "stand@tone"
+       },
+       "pause": 0.8,
+       "offscreen": [
+        "rich",
+        "ascetic"
+       ]
+      },
+      {
+       "say": "At breakfast, only eat. Taste every mouthful, the way Dazhu tasted his rice.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "calm"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "sit@breakfast"
+       },
+       "pause": 0.8,
+       "offscreen": [
+        "dazhu"
+       ]
+      },
+      {
+       "say": "And in the evening, sit for ten minutes doing nothing at all, and let the day settle.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "meditate@evening"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "That is both wings. A small Zorba in the morning. A small Buddha at night.",
+       "by": "narrator",
+       "actors": [
+        "viewer"
+       ],
+       "emotion": {
+        "viewer": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "viewer": "lie@wings"
+       },
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Road",
+   "ref": "At first light",
+   "scenes": [
+    {
+     "place": "hills",
+     "sky": "dawn",
+     "fx": [],
+     "cast": [
+      {
+       "who": "second",
+       "x": 900.0,
+       "art": "crowd_monks_2"
+      },
+      {
+       "who": "third",
+       "x": 640.0,
+       "art": "crowd_monks_3"
+      }
+     ],
+     "props": [],
+     "lines": [
+      {
+       "say": "Somewhere on a road in old China, two monks are walking to the next town, one fewer than before.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "enter": [
+        "second:walk",
+        "third:walk"
+       ],
+       "pause": 1.0
+      },
+      {
+       "say": "They are still laughing. They knew something the rest of us spend our whole lives forgetting.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "joy",
+        "third": "joy"
+       },
+       "intensity": 3,
+       "action": {
+        "second": "laugh@laughing",
+        "third": "laugh@laughing"
+       },
+       "pause": 1.0
+      },
+      {
+       "say": "Life is not an exam you are taking. It is a feast you have been invited to.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "second": "bless:third@feast"
+       },
+       "pause": 1.5,
+       "offscreen": [
+        "table"
+       ]
+      },
+      {
+       "say": "So here is the question they would leave you with, if they ever stopped laughing long enough to ask it.",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "amused",
+        "third": "serene"
+       },
+       "intensity": 2,
+       "action": {
+        "third": "meditate@ask"
+       },
+       "pause": 1.5
+      },
+      {
+       "say": "When did you last laugh for no reason at all?",
+       "by": "narrator",
+       "actors": [
+        "second",
+        "third"
+       ],
+       "emotion": {
+        "second": "serene",
+        "third": "serene"
+       },
+       "intensity": 2,
+       "pause": 3.0,
+       "prompt": "ask:When did you last laugh for no reason?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
