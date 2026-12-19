@@ -1,5 +1,5 @@
 {
- "about": "The target: zen/reference/ (TED-Ed, \"Zen koans: Unsolvable enigmas designed to break your brain\", Puqun Li, Cabong Studios, 3.1M views, youtu.be/9p5Oi4wPVVo): the most-watched crafted animation of zen parables, measured by review/study.py on its story (0-281 s; the credits left out). Few cuts (7.9 a minute), a camera that mostly rests (moving 21%), still moments broken by big, rubbery acting (inside motion p90 129), simple sets with air around the figures (frame use 0.53). Each bar is a band around it: cuts up to 2x its rate for a long video. Re-measured 2026-12-16 with study.py's calibrated cut detector (an abrupt change between two frames; ffmpeg's scene score missed cuts on flat art), cuts left out of the motion figures.",
+ "about": "The target: zen/reference/ (TED-Ed, \"Zen koans: Unsolvable enigmas designed to break your brain\", Puqun Li, Cabong Studios, 3.1M views, youtu.be/9p5Oi4wPVVo): the most-watched crafted animation of zen parables, measured by review/study.py on its story (0-281 s; the credits left out). Few cuts (7.9 a minute), a camera that mostly rests (moving 21%), still moments broken by big, rubbery acting (inside motion p90 129), simple sets with air around the figures (frame use 0.53). Each bar is a band around it: cuts up to 2x its rate for a long video. Re-measured 2026-12-16 with study.py's calibrated cut detector (an abrupt change between two frames; ffmpeg's scene score missed cuts on flat art), cuts left out of the motion figures. 2026-12-19: the user found our zen films over-cut; zen now runs long takes (adapt LONG_TAKE), so the cut bars allow down to 0.2x the reference's rate and shots up to 4x its median.",
  "reference": {
   "cuts_per_min": 11.3,
   "shot_s_median": 2.88,
@@ -12,11 +12,11 @@
  },
  "gate": {
   "cuts_per_min": {
-   "min": 1.0,
+   "min": 0.2,
    "max": 2.0
   },
   "shot_s_median": {
-   "max": 1.0
+   "max": 4.0
   },
   "camera_moving_share": {
    "min": 0.85

@@ -231,9 +231,10 @@ class Staging(unittest.TestCase):  # the script's staging language: who does wha
                 continue
             with self.subTest(video=video):
                 flat = SS.beats(SS.load(video))
-                c = qa.composition(json.loads(json.dumps(adapt.build(video, *fake_timing(flat))[0])))
+                m = json.loads(json.dumps(adapt.build(video, *fake_timing(flat))[0]))
+                c = qa.composition(m)
                 self.assertLess(len(c["sliced"]) / c["shots"], 0.08, c["sliced"][:5])
-                self.assertLess(len(c["small"]) / c["shots"], 0.15, c["small"][:5])
+                self.assertLess(len(c["small"]) / c["shots"], 0.3 if m["theme"] in adapt.LONG_TAKE else 0.15, c["small"][:5])  # a long take keeps air round the figures
                 self.assertLessEqual(len(c["empty"]), 3, c["empty"])
 
 
@@ -280,12 +281,12 @@ class Videos(unittest.TestCase):
                 cam = qa.camera_stats(m)  # as the reference explainer: the camera moves in nearly every shot, in and out alike
                 locked = m["theme"] in adapt.LOCKED  # ...but a genre whose reference holds its camera does hold it
                 self.assertGreaterEqual(cam["moving"], 0.3 if locked else 0.9, cam)
-                self.assertTrue(not locked or cam["moving"] < 0.85, cam)
+                self.assertTrue(not locked or cam["moving"] < 0.9, cam)  # zen long takes breathe (2026-12-19)
                 self.assertLess(cam["push"], 0.6, cam)
                 cuts = [k["start_frame"] for sc in m["scenes"] for k in sc.get("shots") or [sc]]  # each genre's pace (adapt.PACE)
                 self.assertLessEqual(m["scenes"][-1]["end_frame"] / len(cuts) / adapt.FPS, adapt.PACE[m["theme"]][1])
                 if m["theme"] in adapt.PULL:  # its places open on a detail and pull back past the set (but where that hid someone)
-                    opens = [k["camera"]["zoom"] / k["camera_end"]["zoom"] for sc in m["scenes"] for k in sc["shots"] if k["shot"] == "establishing"]
+                    opens = [k["camera"]["zoom"] / k["camera_end"]["zoom"] for sc in m["scenes"] for k in sc.get("shots") or [] if k["shot"] == "establishing"]  # a long take: one shot, no list
                     self.assertGreaterEqual(sum(z > 1.2 for z in opens), 0.8 * len(opens), opens)
                 on_top = [t for t in qa.trampled(m) if t[3] >= 20]  # whoever falls lands on clear floor
                 self.assertLess(sum(t[3] for t in on_top) / adapt.FPS, 6, on_top)

@@ -3,7 +3,14 @@
 **Target:** TED-Ed, *Zen kōans: Unsolvable enigmas designed to break your brain* (Puqun Li, animated by Cabong
 Studios, 3.1M views): `script.txt` here. Bars: `target.json`.
 
-## The voice: a calm guide who refuses to give the answer
+## The voice (2026-12-19, the user: "more philosophical and beautiful")
+Contemplative, warm, unhurried: an image first, then the thought it holds ("Morning comes slowly to the river").
+Short sentences that breathe, pauses after every turn (`p=1`-`2.5`), no jokes from the narrator, no explainer cards
+unless a word truly needs one. Few places (7-9 scenes for ~10-15 min), each long enough to live in: a parable is staged
+where it happens, and the waiting, the light and the silence get their own lines. End on a quiet question to the viewer.
+Model: `zen/videos/let-the-mud-settle/script.s`.
+
+## The target's voice: a calm guide who refuses to give the answer
 Unhurried, curious, a little amused. It tells short parables crisply, offers readings ("one popular reading
 suggests..."), and never claims to have solved them: the point is to sit with the puzzle.
 

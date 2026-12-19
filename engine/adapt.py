@@ -189,10 +189,15 @@ MOUTH = {"a": "D", "e": "C", "i": "C", "o": "E", "u": "F", "y": "C", "m": "A", "
 # seconds per shot: min, max. The reference explainer cuts every 2.1 s (median 1.9, 90% under 3.2 s, 28 cuts a minute)
 # gospel and zen have their own targets (<genre>/reference): BibleProject holds shots ~8 s, TED-Ed ~4 s; a long video
 # cuts faster than they do, inside each genre's band (target.json)
-PACE = {"lore": (1.1, 2.4), "gospel": (2.0, 4.6), "zen": (1.4, 2.8)}
+PACE = {"lore": (1.1, 2.4), "gospel": (2.0, 4.6), "zen": (6.0, 12.0)}
+# zen is told in long takes (user, 2026-12-19: "too many cuts"): a shot holds several lines, whoever speaks, a spoken
+# line is not split into two-shot + close-up, at most one b-roll cutaway a scene (~3.5 s); the camera breathes slowly
+LONG_TAKE = {"zen"}
 # how hard figures act (vigor): feelings snap in (ease / ACT) and from intensity 2 the body takes them (hop, recoil, lean x ACT).
 # The gospel and zen targets get their energy from acting, not cutting (inside motion p90 122 and 129, lore 104)
-ACT = {"lore": 1.0, "gospel": 1.6, "zen": 2.0}
+ACT = {"lore": 1.0, "gospel": 1.6, "zen": 1.2}  # zen 2.0 -> 1.2 (2026-12-19): rubbery hops read cheap in long, quiet takes
+# how slowly a genre talks with its hands: x the gap between hand beats and their travel (zen: a gesture ~ every 1.5 s)
+CALM = {"zen": 2.5}
 MOVE = {"lore": 1.0, "gospel": 0.75, "zen": 0.5}  # how far a motivated camera move travels: zen barely moves
 # an establishing shot travels sideways across the set by this share of the frame each way: BibleProject's biggest
 # moments are dollies past its painted layers. cam() keeps the frame on the 2400 px backdrop, which at a wide zoom
@@ -526,7 +531,7 @@ def walk_frames(dist: float, how: str) -> int:
 
 def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines: list[dict], start_f: int, end_f: int,
                   things: dict | None = None, extra_props: list | None = None, fxs: dict | None = None,
-                  stay: set | None = None, vigor: float = 1.0) -> tuple[list, list]:
+                  stay: set | None = None, vigor: float = 1.0, calm: float = 1.0) -> tuple[list, list]:
     """Act the scene's lines. people: {item, who, kind, x, y, s} (beats are added to item in place); things: prop id ->
     {item, id, art, x, y, s}. Everyone and everything comes on and goes off on the line that cues it (`enter`/`exit`,
     or, for a person, the first line that uses them), props move and are carried (hold/shoulder/give/drop).
@@ -1581,9 +1586,9 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
             body = {j: round(v * min(vigor, 1.25), 1) for j, v in (EMOTION_BODY.get(feeling.get(speaker["who"])) or POSES["explain"]).items()}
             # hands beat on the stressed words, about every 0.6 s as a reference explainer's speaker does, through
             # five shapes of the line's feeling so the rhythm never reads as a loop
-            for k, g in enumerate(stresses(ws, f0 - 6, f1 - 10, 18)):
+            for k, g in enumerate(stresses(ws, f0 - 6, f1 - 10, round(18 * calm))):
                 if not near(speaker, g, 8):
-                    add(speaker, g, ease=8, pose=talk_pose(body, k))  # seen to travel: at 4-5 frames it read as a snap and a freeze (Codex, 2026-12-16)
+                    add(speaker, g, ease=round(8 * calm), pose=talk_pose(body, k))  # seen to travel: at 4-5 frames it read as a snap and a freeze (Codex, 2026-12-16)
             add(speaker, f1 + 6, ease=10, pose=at_ease(speaker, f1))
             there = [q for q in people if q is not speaker and q["item"].get("enter_frame", 0) <= f0 < (q["item"].get("exit_frame") or 10 ** 9)]
             to = ln.get("to") if ln.get("to") in byid else there[0]["who"] if len(there) == 1 else None  # two on stage: said to the other
@@ -1761,7 +1766,7 @@ def perform_lines(people: list[dict], crowd: list[dict], said: list[dict], lines
 
 
 def build_cast(beat: dict, chars: dict, t0: float, t1: float, start_f: int, end_f: int, said: list[dict], sid: str,
-               stay: set | None = None, vigor: float = 1.0):
+               stay: set | None = None, vigor: float = 1.0, calm: float = 1.0):
     """Scene cast and props -> manifest characters and props, acted. Returns (characters, props, focus xs, talk, cues)."""
     characters, props, focus, people, crowd = [], [], [], [], []
     for j, c in enumerate(beat["cast"]):
@@ -1858,7 +1863,7 @@ def build_cast(beat: dict, chars: dict, t0: float, t1: float, start_f: int, end_
     stands = settle(things, cued, people, picked)
     fxs = {cid: getattr(ch, "fx", None) for cid, ch in chars.items()}
     extra_props: list = []
-    talk, cues = perform_lines(people, crowd, said, beat["lines"], start_f, end_f, things, extra_props, fxs, stay, vigor)
+    talk, cues = perform_lines(people, crowd, said, beat["lines"], start_f, end_f, things, extra_props, fxs, stay, vigor, calm)
     for back, front in fronts:  # the near side goes wherever the rest goes
         front.update({k: back[k] for k in ("beats", "enter_frame", "exit_frame", "animation", "transform", "rest") if k in back})
     for t in things.values():
@@ -1911,7 +1916,11 @@ def segments(said: list[dict], lines: list[dict], sf: int, ef: int, theme: str, 
         return [(0, -1, sf, ef)]
     groups = [list(range(ln["w0"], ln["w1"] + 1)) for ln in lines if ln["w1"] < len(said)]
     who = {k: (ln["by"], (ln["actors"] or [None])[0]) for ln in lines for k in range(ln["w0"], ln["w1"] + 1)}
-    same = lambda a, b: who.get(a[-1]) == who.get(b[0])  # a short line by someone else gets its own shot
+    # a long take still breaks round a line where someone enters, leaves or travels: that line gets its own framing
+    travels = lambda ln: ln.get("enter") or ln.get("exit") or ln.get("move") or any(
+        st.split(":")[0] in ("walk", "run", "ride", "fly") for v in (ln.get("action") or {}).values() for st in v.split("+"))
+    staged = {ln["w0"] for ln in lines if travels(ln)}
+    same = lambda a, b: (theme in LONG_TAKE and not {a[0], b[0]} & staged) or who.get(a[-1]) == who.get(b[0])  # a short line by someone else gets its own shot
     def cut(g):  # a long line splits at the comma (else the "and"/"but"...) nearest its middle, until it fits
         dur = said[g[-1]]["end"] - said[g[0]]["start"]
         if dur <= hi or len(g) < 6:
@@ -2067,7 +2076,7 @@ def plan_coverage(chars: list, props: list, focus: list[float], said: list[dict]
             pieces.append((w0, w1, a, b))
             continue
         mid = [k for k in range(w0 + 1, w1 + 1) if F(said[k]["start"]) - 3 - a >= 34 and b - F(said[k]["start"]) + 3 >= 34]
-        if b - a < 2.4 * FPS or not mid:
+        if b - a < 2.4 * FPS or not mid or theme in LONG_TAKE:
             two[len(pieces)] = hear
             pieces.append((w0, w1, a, b))
             continue
@@ -2529,7 +2538,7 @@ def build(video: str, timing: dict | None = None, words: list[dict] | None = Non
             gone = {SS.cue(e)[0] for ln in flat[i - 1]["lines"] for e in ln.get("exit") or []}
             stay = {c["who"] for c in flat[i - 1]["cast"]} - gone
             stay -= {c["who"] for c in beat["cast"] if not 0 <= c.get("x", 960) <= 1920}  # marked offscreen: walks on again
-        chars, props, focus, talk, cues = build_cast(beat, script.characters, t["start"], s1, sf, ef, said, sid, stay, ACT[theme])
+        chars, props, focus, talk, cues = build_cast(beat, script.characters, t["start"], s1, sf, ef, said, sid, stay, ACT[theme], CALM.get(theme, 1.0))
         if not beat.get("places"):  # standard 2 sets are drawn whole, and their props are the story's own
             props += dress(beat, theme, chars, props, sid)
         new_place = i == 0 or bi == 0 or beat["place"] != flat[i - 1]["place"] or beat["sky"] != flat[i - 1]["sky"]  # new light: re-establish
@@ -3052,11 +3061,15 @@ def cutaways(beat: dict, said: list[dict], shots: list[dict], notes: list[dict],
     (their shot resumes its move where it was). A line's `cut` ("sea", "sea/night") asks for one; "-" waives it.
     Never over a scripted action, a name label or a chapter card. Returns the scene's cutaway sets."""
     W, H = FR["W"], FR["H"]
+    long_ = theme in LONG_TAKE  # b-roll in a long-take film: one unhurried insert a scene, never a flash
+    cut_len, cut_min = (round(3.5 * FPS), round(2.5 * FPS)) if long_ else (CUT_LEN, CUT_MIN)
     have = {p["asset"] for p in props} | {c["asset"] for c in chars}
     acted = [f for id_, act, _, f in ACTED if id_.startswith(f"{sid}-") and act.partition(":")[0] not in GESTURES]
     blocked = [(t["enter_frame"], t["exit_frame"]) for t in texts if t["style"] == "label" or t.get("card")]
     out = []
     for ln in beat["lines"]:
+        if long_ and out:
+            break
         ws = said[ln["w0"]:ln["w1"] + 1]
         cut = ln.get("cut")
         if beat.get("places") and not cut:  # standard 2: every line has its own picture, the engine guesses none
@@ -3074,7 +3087,7 @@ def cutaways(beat: dict, said: list[dict], shots: list[dict], notes: list[dict],
             continue
         k = k if place is not None else things[0][1]
         a = max(sf, F(ws[min(k, len(ws) - 1)]["start"]) - 3)
-        b = min(a + CUT_LEN, max(F(ws[-1]["end"]) + 6, a + CUT_MIN), ef - 6)
+        b = min(a + cut_len, max(F(ws[-1]["end"]) + 6, a + cut_min), ef - 6)
         j = max(n for n, sh in enumerate(shots) if sh["start_frame"] <= a)
         s0, s1 = shots[j]["start_frame"], shots[j + 1]["start_frame"] if j + 1 < len(shots) else ef
         a = s0 if a - s0 < 15 else a

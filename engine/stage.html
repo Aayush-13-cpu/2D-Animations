@@ -92,7 +92,7 @@ const THEMES = {
   // zen as TED-Ed's koans: a loose boiling brush line, two-tone grounds in mint, coral and violet, white squiggles in
   // the air, close-ups on a flat card of colour; figures drawn on twos
   zen:    { display: "'Cormorant Garamond', " + SERIF, weight: 700, fill: "#FFF8E6", accent: "#E4502E", cc: "#3A1A14", ink: "#5a1f14", plate: "#1F6F6A", dip: "#F8D63A", vignette: ["#5a1f14", 0.12], shadow: 0.16,
-            deco: "enso", style: "brush", filter: "brush", skies: BRUSH_SKIES, dipLen: 18, twos: true, bloom: true, squiggles: true,
+            deco: "enso", style: "brush", filter: "brush", skies: BRUSH_SKIES, dipLen: 18, twos: true, bloom: true, squiggles: true, slow: 1.8, boil: [8, 4],
             moods: { joy: "#f8d977", love: "#f2b7c0", calm: "#8fd8c8", sad: "#9fd3e8", fear: "#a9a4ee", anger: "#f08f70", will: "#f6bf86" }, card: 0.92, focus: ["#ffffff", 0.16, 0.3], fg: "#2f8d84",
             ramps: { bg_far: ["#4ea79d", "#d3f3e8"], bg_mid: ["#8a4a3c", "#fbe6bd"], bg_near: ["#a8553a", "#fbcf9c"] } },
 };
@@ -182,14 +182,14 @@ function animate(type, p) {
   return a;
 }
 // Value of one animated channel at frame f: each beat eases (over its own `ease` frames) from wherever the channel is.
-function track(beats, pick, initial, f, ease = EASE.easeInOutCubic) {
+function track(beats, pick, initial, f, ease = EASE.easeInOutCubic, slow = 1) {  // slow: x the default ease (a calm genre's limbs)
   let from = initial, to = initial, t0 = -Infinity, len = POSE_EASE;
   for (const b of beats) {
     if (b.frame > f) break;
     const target = pick(b);
     if (target === undefined || target === null) continue;
     from = lerp(from, to, ease(clamp01((b.frame - t0) / len)));
-    to = target; t0 = b.frame; len = Math.max(1, b.ease ?? POSE_EASE);
+    to = target; t0 = b.frame; len = Math.max(1, b.ease ?? POSE_EASE * slow);  // timed beats (scripted acts, adapt's talk) keep their own ease
   }
   return lerp(from, to, ease(clamp01((f - t0) / len)));
 }
@@ -287,7 +287,7 @@ async function buildCharacter(d, parent, scene) {
         shadow.setAttribute("opacity", (TH.shadow * an.o * life.pOut * k).toFixed(3));
       }
       // Idle breathing so a held pose never looks frozen. Head is a sibling of torso, so it inherits torso rotation here.
-      const torso = track(d.beats, b => b.pose?.torso, 0, fp) + 1.0 * Math.sin((fp / 90) * 2 * Math.PI + phase);
+      const torso = track(d.beats, b => b.pose?.torso, 0, fp, EASE.easeInOutCubic, TH.slow || 1) + 1.0 * Math.sin((fp / 90) * 2 * Math.PI + phase);
       const cycle = { leg_left: swing, leg_right: -swing, arm_left: -0.6 * swing, arm_right: -0.6 * swing, head: -0.12 * swing };
       // Front-view kneeling: the thighs foreshorten to the knees and the feet go out of sight; a robe folds wide onto
       // the floor (sitting too). adapt.SINK lowers the hips by the same amounts.
@@ -307,14 +307,14 @@ async function buildCharacter(d, parent, scene) {
       const bent = down > 0.5 && laps[0];
       for (const n of shoes) n.setAttribute("transform", gap ? `translate(0 ${gap.toFixed(2)})` : "");
       for (const n of shins) n.setAttribute("transform", gap ? `translate(0 -34) scale(1 ${(1 + gap / 34).toFixed(3)}) translate(0 34)` : "");
-      const turn = {}, bow = track(d.beats, b => b.pose?.bow, 0, fp);  // bent forward, seen from the front: the body shortens toward us, the head comes down
+      const turn = {}, bow = track(d.beats, b => b.pose?.bow, 0, fp, EASE.easeInOutCubic, TH.slow || 1);  // bent forward, seen from the front: the body shortens toward us, the head comes down
       const trunk = `rotate(${torso.toFixed(3)} 0 -30) translate(0 -30) scale(1 ${(1 - 0.2 * bow).toFixed(3)}) translate(0 30)`;
       arms?.setAttribute("transform", trunk);
       for (const [j, { n, pivot }] of Object.entries(joints)) {
         if (j === "torso") { n.setAttribute("transform", trunk); continue; }
         const legs = j.startsWith("leg");
         const at = b => legs && Math.abs(b.pose?.[j]) >= 30 ? 0 : b.pose?.[j];  // (a folded leg is not swung)
-        let deg = track(d.beats, at, 0, fp - (LAG[j] || 0), legs ? EASE.easeInOutCubic : EASE.gesture) + (cycle[j] || 0);
+        let deg = track(d.beats, at, 0, fp - (LAG[j] || 0) * (TH.slow || 1), legs ? EASE.easeInOutCubic : EASE.gesture, legs ? 1 : TH.slow || 1) + (cycle[j] || 0);
         turn[j] = deg;
         if (j === "head") {
           deg += 2.0 * Math.sin((fp / 70) * 2 * Math.PI + phase * 1.3);
@@ -1294,8 +1294,9 @@ async function init() {
   if (TH.filter === "flat") filter("flat", on => { band(on, -8, -3, 2, "#140a24", 0.3, "shade"); stack(on, ["SourceGraphic", "shade"]); });
   if (TH.filter === "brush") filter("brush", on => {  // a loose line that boils: the same drawing, redrawn every fourth frame
     const n = on("feTurbulence", { type: "fractalNoise", baseFrequency: 0.022, numOctaves: 2, seed: 1, result: "n" });
-    on("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 7, xChannelSelector: "R", yChannelSelector: "G" });
-    LOOK.push(f => n.setAttribute("seed", 1 + Math.floor(f / 4) % 5));
+    const [every, amp] = TH.boil || [4, 7];  // a calm genre's line breathes instead of jittering
+    on("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: amp, xChannelSelector: "R", yChannelSelector: "G" });
+    LOOK.push(f => n.setAttribute("seed", 1 + Math.floor(f / every) % 5));
   });
   if (TH.bloom) {  // ink bloom: a noisy edge for the circle the next scene grows inside
     const rg = el("filter", { id: "ragged", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
