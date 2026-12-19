@@ -308,14 +308,16 @@ jobs:
           read -r lufs _ <<<"$(meter mix.wav)"
           gain=$(awk -v l="$lufs" 'BEGIN{print -14 - l}') ceiling=0.84
           for pass in 1 2 3 4; do
-            ffmpeg -y -loglevel error -i mix.wav -af "volume=${gain}dB,alimiter=limit=${ceiling}:attack=1:release=60:level=false" -c:a pcm_s24le norm.wav
+            # the limiter runs 4x oversampled so it also catches the peaks between samples (2026-12-19: at 48 kHz they
+            # slipped past by up to 4 dB, the loop then lowered the ceiling until the film was 2.5 LU too quiet)
+            ffmpeg -y -loglevel error -i mix.wav -af "aresample=192000,volume=${gain}dB,alimiter=limit=${ceiling}:attack=1:release=60:level=false,aresample=48000" -c:a pcm_s24le norm.wav
             ffmpeg -y -loglevel error -i concatenated.mp4 -i norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -t "$dur" \
               -movflags +faststart -tag:v avc1 final_video.mp4
             read -r got tp <<<"$(meter final_video.mp4)"
             echo "pass ${pass}: gain ${gain} dB, ceiling ${ceiling} -> ${got} LUFS, true peak ${tp} dBTP"
             awk -v l="$got" -v p="$tp" 'BEGIN{exit !(l > -14.25 && l < -13.75 && p <= -1)}' && break
             gain=$(awk -v g="$gain" -v l="$got" 'BEGIN{print g + (-14 - l)}')
-            ceiling=$(awk -v c="$ceiling" -v p="$tp" 'BEGIN{print (p > -1) ? c * 10 ^ (-(p + 1.2) / 20) : c}')
+            ceiling=$(awk -v c="$ceiling" -v p="$tp" 'BEGIN{c = (p > -1) ? c * 10 ^ (-(p + 1.2) / 20) : c; print (c < 0.6) ? 0.6 : c}')  # never squash the film
           done
 
       - name: Export check (streams, loudness, layout)
